@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v15.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v16.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -98,6 +98,15 @@
       .sz-subj-bar-f{height:100%;border-radius:6px;background:#2fa36b;width:0}
       .sz-hint{margin:12px 4px 0;color:#4a6572;font-size:12px;line-height:1.8}
       .sz-panel-body.is-list{padding-top:0}
+      .sz-quizlist{display:flex;flex-direction:column;gap:10px}
+      .sz-quiz{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;width:100%;padding:12px 14px;border-radius:14px;
+        border:1px solid #cfe5da;background:#fff;color:#0f5132;text-align:right;cursor:pointer;box-shadow:0 1px 4px rgba(15,81,50,.05)}
+      .sz-quiz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .sz-quiz-name{font-size:14.5px;line-height:1.5;color:#0f5132}
+      .sz-quiz-count{flex:0 0 auto;min-width:30px;text-align:center;padding:2px 8px;border-radius:8px;background:#eef7f2;color:#0f5132;font-size:12px}
+      .sz-quiz-prog{display:flex;flex-direction:column;gap:5px}
+      .sz-quiz-prog-t{font-size:11.5px;color:#4a6572}
+      .sz-quiz-all{margin-top:4px;background:#f4fbf7;border-style:dashed}
       .sz-qbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;
         margin:0 -14px 12px;padding:12px 14px;background:#fff;border-bottom:1px solid #d7e9df;box-shadow:0 4px 12px rgba(15,81,50,.07)}
       .sz-qbar-t{font-size:13px;color:#0f5132}
@@ -317,7 +326,7 @@
     </script>
     <script>
       /* قسمين جداد تحت صف الصلاة: بنك الأسئلة وملخصاتي.
-         بنك الأسئلة فيه كارت لكل مادة، وجوّاه الأسئلة بالترتيب مع تصحيح فوري. */
+         بنك الأسئلة: كارت لكل مادة، وجوّه كويزات، وجوّه كل كويز أسئلته بالتصحيح الفوري. */
       (function () {
         var SECTIONS = [
           { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة' },
@@ -326,7 +335,7 @@
         var DONE_KEY = 'sz.qbank.done.v1';
         var DATA_URL = './assets/qbank.json';
         var LETTERS = 'ABCD';
-        var openKey = null, level = 0, data = null, loadState = 'idle', pending = null;
+        var openKey = null, level = 0, quiz = -1, data = null, loadState = 'idle', pending = null;
 
         function el(tag, cls, txt) {
           var e = document.createElement(tag);
@@ -336,12 +345,16 @@
         }
         function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
         function doneMap() { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { return {}; } }
-        function setDone(n, on) {
+        function setDone(k, on) {
           var m = doneMap();
-          if (on) m[n] = 1; else delete m[n];
+          if (on) m[k] = 1; else delete m[k];
           try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {}
         }
-        function doneCount() { return Object.keys(doneMap()).length; }
+        function doneIn(from, to) {
+          var m = doneMap(), n = 0;
+          for (var k in m) { var v = parseInt(k, 10); if (v >= from && v <= to) n++; }
+          return n;
+        }
 
         function panel() {
           var p = document.getElementById('sz-sec-panel');
@@ -388,13 +401,15 @@
           document.body.classList.add('sz-sec-open');
           openKey = key;
           level = 0;
-          if (push !== false) { try { history.pushState({ szSec: key, level: 0 }, '', '#/' + key); } catch (e) {} }
+          quiz = -1;
+          if (push !== false) { try { history.pushState({ szSec: key, level: 0, quiz: -1 }, '', '#/' + key); } catch (e) {} }
           window.scrollTo(0, 0);
           render();
         }
         function hide() {
           openKey = null;
           level = 0;
+          quiz = -1;
           var p = document.getElementById('sz-sec-panel');
           if (p) p.classList.remove('is-open');
           document.body.classList.remove('sz-sec-open');
@@ -433,14 +448,18 @@
             loadData(function () { if (openKey === 'bank') renderBank(); });
             return;
           }
-          if (level === 1) renderQuestions(b); else renderBankHome(b);
+          if (level === 2) renderQuiz(b);
+          else if (level === 1) renderQuizList(b);
+          else renderBankHome(b);
         }
+
+        function allQuestions() { return data.q; }
+        function subjectDone() { return doneIn(1, 100000); }
 
         function renderBankHome(b) {
           setTitle('بنك الأسئلة');
-          var total = data.q.length;
-          var mcq = 0, tf = 0, ess = 0;
-          data.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+          var total = allQuestions().length;
+          var quizzes = data.quizzes || [];
           var card = el('button', 'sz-subj');
           card.type = 'button';
           card.id = 'sz-subj-0';
@@ -448,12 +467,12 @@
           top.appendChild(el('span', 'sz-subj-ic', '\u{1F9EA}'));
           var txt = el('div', 'sz-subj-txt');
           txt.appendChild(el('strong', 'sz-subj-name', data.name));
-          txt.appendChild(el('span', 'sz-subj-sub', data.code + ' · ' + arNum(total) + ' سؤال'));
+          txt.appendChild(el('span', 'sz-subj-sub', data.code + ' · ' + arNum(quizzes.length) + ' كويز · ' + arNum(total) + ' سؤال'));
           top.appendChild(txt);
           top.appendChild(el('span', 'sz-subj-go', '\u2039'));
           card.appendChild(top);
           var prog = el('div', 'sz-subj-prog');
-          var done = doneCount();
+          var done = subjectDone();
           prog.appendChild(el('span', 'sz-subj-prog-t', 'خلصت ' + arNum(done) + ' من ' + arNum(total)));
           var bar = el('div', 'sz-subj-bar');
           var fill = el('div', 'sz-subj-bar-f');
@@ -461,26 +480,81 @@
           bar.appendChild(fill);
           prog.appendChild(bar);
           card.appendChild(prog);
-          card.addEventListener('click', openSubject);
+          card.addEventListener('click', openQuizList);
           b.appendChild(card);
-          var bits = [];
-          bits.push(arNum(mcq) + ' اختيار من متعدد');
+          var mcq = 0, tf = 0, ess = 0;
+          allQuestions().forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+          var bits = [arNum(mcq) + ' اختيار من متعدد'];
           if (tf) bits.push(arNum(tf) + ' صح / خطأ');
           bits.push(arNum(ess) + ' مقالي');
           b.appendChild(el('p', 'sz-hint', bits.join(' · ')));
         }
 
-        function openSubject() {
+        function openQuizList() {
           level = 1;
+          quiz = -1;
           setTitle(data ? data.name : 'بنك الأسئلة');
-          try { history.pushState({ szSec: 'bank', level: 1 }, '', '#/bank/1'); } catch (e) {}
+          try { history.pushState({ szSec: 'bank', level: 1, quiz: -1 }, '', '#/bank/quizzes'); } catch (e) {}
           render();
+        }
+        function openQuiz(i) {
+          level = 2;
+          quiz = i;
+          try { history.pushState({ szSec: 'bank', level: 2, quiz: i }, '', '#/bank/q' + i); } catch (e) {}
+          render();
+        }
+
+        function quizRange(i) {
+          var qs = data.quizzes || [];
+          if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة', a: 1, b: 100000, all: true };
+          return { name: qs[i].n, a: qs[i].a, b: qs[i].b };
+        }
+
+        function renderQuizList(b) {
+          setTitle(data.name);
+          var qs = data.quizzes || [];
+          var list = el('div', 'sz-quizlist');
+          qs.forEach(function (q, i) {
+            var count = q.b - q.a + 1;
+            var done = doneIn(q.a, q.b);
+            var row = el('button', 'sz-quiz');
+            row.type = 'button';
+            row.id = 'sz-quiz-' + i;
+            var head = el('div', 'sz-quiz-head');
+            head.appendChild(el('strong', 'sz-quiz-name', q.n));
+            head.appendChild(el('span', 'sz-quiz-count', arNum(count)));
+            row.appendChild(head);
+            var prog = el('div', 'sz-quiz-prog');
+            prog.appendChild(el('span', 'sz-quiz-prog-t', 'خلصت ' + arNum(done) + ' من ' + arNum(count)));
+            var bar = el('div', 'sz-subj-bar');
+            var fill = el('div', 'sz-subj-bar-f');
+            fill.style.width = (count ? Math.round(done / count * 100) : 0) + '%';
+            bar.appendChild(fill);
+            prog.appendChild(bar);
+            row.appendChild(prog);
+            row.addEventListener('click', function () { openQuiz(i); });
+            list.appendChild(row);
+          });
+          b.appendChild(list);
+          var all = allQuestions().length;
+          var allRow = el('button', 'sz-quiz sz-quiz-all');
+          allRow.type = 'button';
+          allRow.id = 'sz-quiz-all';
+          var ah = el('div', 'sz-quiz-head');
+          ah.appendChild(el('strong', 'sz-quiz-name', 'كل الأسئلة بالترتيب'));
+          ah.appendChild(el('span', 'sz-quiz-count', arNum(all)));
+          allRow.appendChild(ah);
+          allRow.appendChild(el('span', 'sz-quiz-prog-t', 'خلصت ' + arNum(subjectDone()) + ' من ' + arNum(all)));
+          allRow.addEventListener('click', function () { openQuiz(-1); });
+          b.appendChild(allRow);
         }
 
         function updateBar() {
           var t = document.getElementById('sz-qbar-t');
           if (!t || !data) return;
-          t.textContent = 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length);
+          var r = quizRange(quiz);
+          var count = r.all ? allQuestions().length : (r.b - r.a + 1);
+          t.textContent = 'خلصت ' + arNum(doneIn(r.a, r.b)) + ' من ' + arNum(count);
         }
 
         function qCard(q) {
@@ -538,6 +612,12 @@
               val.setAttribute('dir', 'rtl');
               line.appendChild(val);
               card.appendChild(line);
+              if (q.why) {
+                var why = el('div', 'sz-q-why');
+                why.setAttribute('dir', 'rtl');
+                why.textContent = q.why;
+                card.appendChild(why);
+              }
             });
             opts.push(btn);
             wrap.appendChild(btn);
@@ -546,16 +626,18 @@
           return card;
         }
 
-        function renderQuestions(b) {
-          setTitle(data.name);
+        function renderQuiz(b) {
+          var r = quizRange(quiz);
+          var qs = allQuestions().filter(function (q) { return q.n >= r.a && q.n <= r.b; });
+          setTitle(r.name);
           var bar = el('div', 'sz-qbar');
-          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length));
+          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneIn(r.a, r.b)) + ' من ' + arNum(qs.length));
           barT.id = 'sz-qbar-t';
           bar.appendChild(barT);
           bar.id = 'sz-qbar';
           b.appendChild(bar);
           var list = el('div', 'sz-qlist');
-          data.q.forEach(function (q) { list.appendChild(qCard(q)); });
+          qs.forEach(function (q) { list.appendChild(qCard(q)); });
           b.appendChild(list);
           b.classList.add('is-list');
         }
@@ -563,8 +645,9 @@
         window.addEventListener('popstate', function () {
           var st = history.state;
           if (!st || !st.szSec) { hide(); return; }
-          if (st.szSec !== openKey) { show(st.szSec, false); return; }
+          if (st.szSec !== openKey) { show(st.szSec, false); }
           level = st.level || 0;
+          quiz = (typeof st.quiz === 'number') ? st.quiz : -1;
           render();
         });
 
@@ -585,10 +668,8 @@
             btn.type = 'button';
             btn.id = id;
             btn.className = 'sz-sec';
-            var ic = el('span', 'sz-sec-row-ic', s.icon);
-            var st = el('strong', null, s.title);
-            btn.appendChild(ic);
-            btn.appendChild(st);
+            btn.appendChild(el('span', 'sz-sec-row-ic', s.icon));
+            btn.appendChild(el('strong', null, s.title));
             btn.addEventListener('click', function () { show(s.key); });
             wrap.appendChild(btn);
           });
