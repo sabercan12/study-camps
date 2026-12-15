@@ -1,6 +1,8 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets */
-const CACHE = 'camps-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+const CACHE = 'camps-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
+  'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
+  'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -19,11 +21,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
   if (event.request.mode === 'navigate') {
+    // صفحة الصلاة ليها شِل لوحدها، والباقي بيروح لشِل التطبيق.
+    const isPrayer = /\/prayer\/(index\.html)?$/.test(url.pathname);
+    const shell = isPrayer ? 'prayer/index.html' : 'index.html';
     event.respondWith(
       fetch(new Request(event.request.url, { cache: 'no-cache' })).then(response => {
-        if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); }
+        if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put(shell, copy)); }
         return response;
-      }).catch(() => caches.match('index.html', { ignoreSearch: true }))
+      }).catch(() => caches.match(shell, { ignoreSearch: true }))
     );
     return;
   }
