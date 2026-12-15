@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v21.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v22.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -696,6 +696,28 @@
         function all() { rows(); }
         all();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* سطر الكريدت: بياخد مكان جملة الوصف تحت اسم التطبيق. */
+      (function () {
+        var TEXT = 'By : DOCTOR SABOOOOR \u{1F97C}\u{1FA7A}';
+        function credit() {
+          var intro = document.querySelector('.cp-top .file-header > .file-intro');
+          if (!intro || !intro.parentElement) return;
+          var el = document.getElementById('sz-credit');
+          if (!el) {
+            el = document.createElement('p');
+            el.id = 'sz-credit';
+            el.className = 'sz-credit';
+            el.setAttribute('dir', 'ltr');
+            el.textContent = TEXT;
+          }
+          /* السطر فوق جملة الوصف، بين الاسم والوصف. */
+          if (intro.previousSibling !== el) intro.parentElement.insertBefore(el, intro);
+        }
+        credit();
+        new MutationObserver(credit).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
   </body>
