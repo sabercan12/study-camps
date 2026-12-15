@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v8.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v9.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -49,8 +49,10 @@
       .sz-no-camp .file-card > .cp-note{display:none}
           /* سطر الكريدت مكان الوصف تحت اسم التطبيق، بخط عرض لاتيني أنيق. */
       @font-face{font-family:SabCinzel;src:url(./assets/cinzel-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
-      .sz-credit{margin:10px 0 0;padding:0;text-align:center;color:#0f5132;direction:ltr;unicode-bidi:isolate;
-        font-family:SabCinzel,SabReem,SabNaskh,serif;font-weight:600;font-size:1.02em;letter-spacing:.05em;line-height:1.6}
+      /* :not(#sab-x) بيرفع الأولوية فوق قاعدة الخط العامة اللي التطبيق بيحطها بـ !important. */
+      .cp-top .file-header > p.sz-credit:not(#sab-x){margin:10px 0 0;padding:0;text-align:center;color:#0f5132;
+        direction:ltr;unicode-bidi:isolate;font-family:SabCinzel,SabReem,SabNaskh,serif!important;font-weight:600!important;
+        font-size:1.05em;letter-spacing:.04em;line-height:1.6;font-synthesis:none}
       /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
       .sz-secs{display:flex;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
       .sz-sec{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;
