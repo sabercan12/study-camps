@@ -32,6 +32,21 @@
         box-shadow:0 4px 10px rgba(15,81,50,.22)}
       .sz-hdr-lb{font-size:9px;font-weight:700;line-height:1.15;color:#0f5132;white-space:nowrap}
       .sz-hdr-btn:active .sz-hdr-ic{transform:scale(.94)}
+      /* حذف المعسكر + الحالة الفاضية */
+      .sz-camp-del{margin-top:18px;padding-top:14px;border-top:1px solid #e2ece6;display:flex;flex-direction:column;gap:10px}
+      .sz-camp-del-btn{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #e0b4b4;background:#fdeeee;color:#a33b3b;font:inherit;font-weight:700;cursor:pointer}
+      .sz-camp-del-confirm{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#fdf6f6;border:1px solid #e7c4c4;color:#7a3030}
+      .sz-camp-del-confirm span{line-height:1.7}
+      .sz-camp-del-yes{min-height:44px;border-radius:12px;border:1px solid #a33b3b;background:#a33b3b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+      .sz-camp-del-no{min-height:44px;border-radius:12px;border:1px solid #b7dcc8;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:700;cursor:pointer}
+      .sz-empty-camp{margin:14px 0 0;padding:16px;border-radius:16px;background:#fff;border:1px dashed #b7dcc8;display:flex;flex-direction:column;gap:8px;text-align:center}
+      .sz-empty-camp strong{color:#0f5132;font-size:1.1em}
+      .sz-empty-camp p{margin:0;color:#4a6572;line-height:1.8;font-size:.95em}
+      .sz-empty-go{min-height:44px;border-radius:12px;border:1px solid #1e7a50;background:#1e7a50;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+      /* مفيش معسكر: نخفي كارت المعسكر والليستة ونسيب كارت البداية */
+      .sz-no-camp .cp-hero{display:none}
+      .sz-no-camp .cp-list{display:none}
+      .sz-no-camp .file-card > .cp-note{display:none}
     </style>
   </head>
   <body>
@@ -116,6 +131,106 @@
         all();
         window.addEventListener('load', place);
         window.addEventListener('resize', place);
+        new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* حذف المعسكر: زرار في الإعدادات + تأكيد باسم المعسكر + حالة فاضية بعد الحذف. */
+      (function () {
+        var PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1', EMPTY = 'sz.camp.empty.v1';
+        function readPlan() { try { return JSON.parse(localStorage.getItem(PLAN) || 'null') || {}; } catch (e) { return {}; } }
+        function todayISO() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+        function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+        function arDate(d) {
+          if (!d) return '';
+          try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch (e) { return d; }
+        }
+        function campName() { return 'معسكر المذاكرة'; }
+
+        function buildConfirm() {
+          var p = readPlan();
+          /* الأرقام من الشاشة نفسها: الشيبس المتعلّم عليها والتاريخ اللي في الإعدادات */
+          var n = document.querySelectorAll('.cp-chk.is-on').length || (p.subjects || []).length;
+          var dates = document.querySelectorAll('.cp-box input[type=date]');
+          var end = (dates[1] && dates[1].value) || p.end || '';
+          var bits = [];
+          if (n === 1) bits.push('مادة واحدة'); else if (n === 2) bits.push('مادتين'); else if (n) bits.push(arNum(n) + ' مواد');
+          if (end) bits.push('لحد ' + arDate(end));
+          var box = document.createElement('div');
+          box.className = 'sz-camp-del-confirm';
+          box.innerHTML = '<span>تمسح «' + campName() + '»' + (bits.length ? ' (' + bits.join(' · ') + ')' : '') + '؟ هيتشال الجدول وعلامات اللي خلصته.</span>';
+          var yes = document.createElement('button');
+          yes.type = 'button'; yes.className = 'sz-camp-del-yes'; yes.textContent = 'أيوه، امسح';
+          var no = document.createElement('button');
+          no.type = 'button'; no.className = 'sz-camp-del-no'; no.textContent = 'لأ';
+          box.appendChild(yes); box.appendChild(no);
+          yes.addEventListener('click', function () {
+            var cur = readPlan();
+            var next = {
+              plan: {}, perDay: cur.perDay || 3, order: cur.order || [],
+              subjects: [], days: [], start: todayISO(), end: todayISO()
+            };
+            try {
+              localStorage.setItem(PLAN, JSON.stringify(next));
+              localStorage.removeItem(DONE);
+              localStorage.setItem(EMPTY, '1');
+            } catch (e) {}
+            location.reload();
+          });
+          no.addEventListener('click', function () { box.remove(); });
+          return box;
+        }
+
+        function deleteControl() {
+          var box = document.querySelector('.cp-box');
+          if (!box || box.querySelector('.sz-camp-del')) return;
+          var wrap = document.createElement('div');
+          wrap.className = 'sz-camp-del';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sz-camp-del-btn';
+          btn.textContent = '🗑 حذف المعسكر';
+          btn.addEventListener('click', function () {
+            if (wrap.querySelector('.sz-camp-del-confirm')) return;
+            wrap.appendChild(buildConfirm());
+          });
+          wrap.appendChild(btn);
+          box.appendChild(wrap);
+        }
+
+        function emptyState() {
+          var p = readPlan();
+          var flagged = false;
+          try { flagged = localStorage.getItem(EMPTY) === '1'; } catch (e) {}
+          var hasCamp = (p.subjects || []).length > 0;
+          /* علم الحذف بيتشال أول ما يبني معسكر جديد، عشان الكارت مايفضلش ظاهر */
+          if (hasCamp && flagged) { try { localStorage.removeItem(EMPTY); } catch (e) {} flagged = false; }
+          var existing = document.getElementById('sz-camp-empty');
+          if (!flagged) { if (existing) existing.remove(); return; }
+          if (existing) return;
+          var hero = document.querySelector('.cp-hero');
+          if (!hero || !hero.parentElement) return;
+          var card = document.createElement('div');
+          card.id = 'sz-camp-empty';
+          card.className = 'sz-empty-camp';
+          card.innerHTML = '<strong>مفيش معسكر دلوقتي</strong>' +
+            '<p>اختار المواد والأيام والتواريخ من «إعدادات»، وبعدين اضغط «وزّع تاني» عشان يبدأ معسكر جديد.</p>';
+          var go = document.createElement('button');
+          go.type = 'button'; go.className = 'sz-empty-go';
+          go.textContent = '⚙️ افتح الإعدادات';
+          go.addEventListener('click', function () { var b = document.querySelectorAll('.cp-tabs button')[2]; if (b) b.click(); });
+          card.appendChild(go);
+          hero.parentElement.insertBefore(card, hero.nextSibling);
+        }
+
+        function all() {
+          emptyState();
+          deleteControl();
+          var flagged = false;
+          try { flagged = localStorage.getItem(EMPTY) === '1'; } catch (e) {}
+          document.body.classList.toggle('sz-no-camp', flagged);
+        }
+        all();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
