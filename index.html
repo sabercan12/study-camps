@@ -21,6 +21,17 @@
         box-shadow:0 6px 18px rgba(15,81,50,.18)}
       .sz-prayer strong{font-size:1.05em;font-weight:700}
       .sz-prayer span{font-size:.85em;opacity:.9}
+      /* لينكات جروبات المذاكرة في الهيدر، على يمين وشمال اللوجو */
+      .cp-top{position:relative}
+      .sz-hdr-links{position:absolute;left:0;right:0;display:flex;align-items:center;
+        justify-content:space-between;pointer-events:none}
+      .sz-hdr-side{display:flex;align-items:center;gap:8px;pointer-events:auto}
+      .sz-hdr-btn{display:flex;flex-direction:column;align-items:center;gap:1px;width:40px;text-decoration:none;color:#0f5132}
+      .sz-hdr-ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+        background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff;font-size:17px;line-height:1;
+        box-shadow:0 4px 10px rgba(15,81,50,.22)}
+      .sz-hdr-lb{font-size:9px;font-weight:700;line-height:1.15;color:#0f5132;white-space:nowrap}
+      .sz-hdr-btn:active .sz-hdr-ic{transform:scale(.94)}
     </style>
   </head>
   <body>
@@ -33,9 +44,61 @@
       }
     </script>
     <script>
-      /* مدخل قسم الصلاة جوه التطبيق، وبيتبني تاني لو ريندر جديد مسحه. */
+      /* مدخل قسم الصلاة + لينكات جروبات المذاكرة في الهيدر، وبيتبنوا تاني لو ريندر جديد مسحهم. */
       (function () {
-        function inject() {
+        var LINKS = [
+          { side: 'right', href: 'https://chat.whatsapp.com/KbqrWzXuQX0Hmo3SdaDfMH?s=cl&p=a&iam=2', icon: '\u{1F4AC}', label: '\u0648\u0627\u062a\u0633\u0627\u0628', aria: '\u062c\u0631\u0648\u0628 \u0648\u0627\u062a\u0633\u0627\u0628 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
+          { side: 'right', href: 'https://t.me/+1otJrg0EUGEyMGFk', icon: '\u2708\uFE0F', label: '\u062a\u0644\u064a\u062c\u0631\u0627\u0645', aria: '\u062c\u0631\u0648\u0628 \u062a\u0644\u064a\u062c\u0631\u0627\u0645 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
+          { side: 'left', href: 'https://t.me/nurse_onee1', icon: '\u{1F399}\uFE0F', label: '\u062a\u0633\u062c\u064a\u0644\u0627\u062a', aria: '\u0642\u0646\u0627\u0629 \u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' }
+        ];
+        function headerLinks() {
+          var top = document.querySelector('.cp-top');
+          if (!top) return;
+          var logo = top.querySelector('.cp-logo');
+          var existing = document.getElementById('sz-hdr-links');
+          if (existing) {
+            /* سطر اللوجو هو المرجع: نفس الارتفاع ونفس السنتر */
+            if (logo) {
+              var tb = top.getBoundingClientRect(), lb = logo.getBoundingClientRect();
+              existing.style.top = (lb.top - tb.top) + 'px';
+              existing.style.height = lb.height + 'px';
+            }
+            return;
+          }
+          var wrap = document.createElement('div');
+          wrap.id = 'sz-hdr-links';
+          wrap.className = 'sz-hdr-links';
+          var right = document.createElement('div');
+          right.className = 'sz-hdr-side';
+          var left = document.createElement('div');
+          left.className = 'sz-hdr-side';
+          LINKS.forEach(function (l) {
+            var a = document.createElement('a');
+            a.className = 'sz-hdr-btn';
+            a.href = l.href;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.setAttribute('aria-label', l.aria);
+            var ic = document.createElement('span');
+            ic.className = 'sz-hdr-ic';
+            ic.textContent = l.icon;
+            var lb = document.createElement('span');
+            lb.className = 'sz-hdr-lb';
+            lb.textContent = l.label;
+            a.appendChild(ic);
+            a.appendChild(lb);
+            (l.side === 'right' ? right : left).appendChild(a);
+          });
+          wrap.appendChild(right);
+          wrap.appendChild(left);
+          top.appendChild(wrap);
+          if (logo) {
+            var t2 = top.getBoundingClientRect(), l2 = logo.getBoundingClientRect();
+            wrap.style.top = (l2.top - t2.top) + 'px';
+            wrap.style.height = l2.height + 'px';
+          }
+        }
+        function prayerRow() {
           var tabs = document.querySelector('.cp-tabs');
           if (!tabs || !tabs.parentElement || document.getElementById('sz-prayer')) return;
           var a = document.createElement('a');
@@ -45,8 +108,9 @@
           a.innerHTML = '<strong>\u{1F54C} \u0627\u0644\u0635\u0644\u0627\u0629</strong><span>\u0627\u0644\u0645\u0648\u0627\u0642\u064a\u062a \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u0648\u0627\u0644\u0645\u0635\u062d\u0641 \u0648\u0648\u0631\u062f\u0643</span>';
           tabs.parentElement.insertBefore(a, tabs.nextSibling);
         }
-        inject();
-        new MutationObserver(inject).observe(document.documentElement, { childList: true, subtree: true });
+        function all() { headerLinks(); prayerRow(); }
+        all();
+        new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
   </body>
