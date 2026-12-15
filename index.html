@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v10.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v11.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -69,12 +69,63 @@
       .sz-panel-back{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #b7dcc8;background:#f4fbf7;
         color:#0f5132;font:inherit;font-weight:700;cursor:pointer}
       .sz-panel-title{font-size:20px;font-weight:700}
-      .sz-panel-body{flex:1;overflow:auto;padding:20px 16px;display:flex;align-items:center;justify-content:center}
+
       .sz-sec-empty{width:100%;max-width:420px;padding:24px 18px;border-radius:18px;background:#fff;border:1px dashed #b7dcc8;
         display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
       .sz-sec-ic{font-size:34px;line-height:1}
       .sz-sec-empty strong{font-size:18px;color:#0f5132}
       .sz-sec-empty p{margin:0;color:#4a6572;line-height:1.9;font-size:15px}
+      /* ===== بنك الأسئلة ===== */
+      /* الخط هنا للنص الإنجليزي: نظام واضح بدل خط العرض العربي، والأولوية فوق قاعدة الخط العامة. */
+      .sz-panel, .sz-panel *:not(#sab-x){font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif!important}
+      .sz-panel strong:not(#sab-x), .sz-panel button:not(#sab-x){font-weight:700!important}
+      .sz-panel .sz-opt-t:not(#sab-x), .sz-panel .sz-q-t:not(#sab-x){font-weight:400!important}
+      .sz-panel-body{flex:1;overflow:auto;padding:14px 14px 30px;display:block}
+      .sz-panel-body.is-center{display:flex;align-items:center;justify-content:center;padding:20px 16px}
+      .sz-load{margin:0;color:#4a6572;font-size:15px}
+      .sz-subj{display:flex;flex-direction:column;gap:10px;box-sizing:border-box;width:100%;padding:14px;border-radius:16px;
+        border:1px solid #cfe5da;background:#fff;color:#0f5132;text-align:right;cursor:pointer;box-shadow:0 1px 4px rgba(15,81,50,.06)}
+      .sz-subj-top{display:flex;align-items:center;gap:10px}
+      .sz-subj-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;
+        background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff;font-size:20px;flex:0 0 auto}
+      .sz-subj-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+      .sz-subj-name{font-size:16px;color:#0f5132}
+      .sz-subj-sub{font-size:13px;color:#4a6572}
+      .sz-subj-go{color:#8aa79a;font-size:20px;line-height:1}
+      .sz-subj-prog{display:flex;flex-direction:column;gap:6px}
+      .sz-subj-prog-t{font-size:12px;color:#4a6572}
+      .sz-subj-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden}
+      .sz-subj-bar-f{height:100%;border-radius:6px;background:#2fa36b;width:0}
+      .sz-hint{margin:12px 4px 0;color:#4a6572;font-size:12px;line-height:1.8}
+      .sz-qbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;
+        margin:-14px -14px 12px;padding:10px 14px;background:#f4fbf7;border-bottom:1px solid #d7e9df}
+      .sz-qbar-t{font-size:13px;color:#0f5132}
+      .sz-qlist{display:flex;flex-direction:column;gap:10px}
+      .sz-q{box-sizing:border-box;padding:12px;border-radius:14px;background:#fff;border:1px solid #dfeae4;display:flex;flex-direction:column;gap:8px}
+      .sz-q-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      .sz-q-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 7px;border-radius:8px;
+        background:#0f5132;color:#fff;font-size:12px;font-weight:700!important;direction:ltr}
+      .sz-q-done{min-height:32px;padding:4px 10px;border-radius:9px;border:1px solid #b7dcc8;background:#f4fbf7;color:#0f5132;font-size:12px;cursor:pointer}
+      .sz-q-done.is-on{background:#1e7a50;border-color:#1e7a50;color:#fff}
+      .sz-q-t{margin:0;font-size:14px;line-height:1.7;color:#20302a;text-align:left}
+      .sz-opts{display:flex;flex-direction:column;gap:6px}
+      .sz-opt{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;
+        border-radius:11px;border:1px solid #dfeae4;background:#fbfefc;color:#20302a;text-align:left;font-size:13.5px;cursor:pointer}
+      .sz-opt-l{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+        background:#eef7f2;color:#0f5132;font-size:11px;font-weight:700!important;flex:0 0 auto;direction:ltr}
+      .sz-opt-t{flex:1;min-width:0;line-height:1.6}
+      .sz-opt.is-right{background:#e8f5e9;border-color:#2fa36b}
+      .sz-opt.is-right .sz-opt-l{background:#2fa36b;color:#fff}
+      .sz-opt.is-wrong{background:#fdeeee;border-color:#d98c8c;color:#8c2f2f}
+      .sz-opt.is-wrong .sz-opt-l{background:#a33b3b;color:#fff}
+      .sz-opt.is-locked{cursor:default}
+      .sz-q-ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:11px;background:#f4fbf7;border:1px solid #d7e9df}
+      .sz-q-ans-l{font-size:12px;font-weight:700!important}
+      .sz-q-ans-l.is-ok{color:#1e7a50}
+      .sz-q-ans-l.is-no{color:#a33b3b}
+      .sz-q-ans-v{font-size:13px;color:#20302a;line-height:1.6}
+      .sz-q-na{margin:0;padding:8px 10px;border-radius:11px;background:#fdf6e6;border:1px dashed #e3c98a;color:#7a5a1e;font-size:13px;line-height:1.7}
+      .sz-q-na.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       body.sz-sec-open{overflow:hidden}
     </style>
   </head>
@@ -264,16 +315,32 @@
       })();
     </script>
     <script>
-      /* قسمين جداد تحت صف الصلاة: بنك الأسئلة وملخصاتي. كل واحد بيفتح شاشته جوه التطبيق،
-         ولسه مفيهومش محتوى، فبيتعرض فيهم حالة فاضية + رجوع. */
+      /* قسمين جداد تحت صف الصلاة: بنك الأسئلة وملخصاتي.
+         بنك الأسئلة فيه كارت لكل مادة، وجوّاه الأسئلة بالترتيب مع تصحيح فوري. */
       (function () {
         var SECTIONS = [
-          { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة', sub: 'أسئلة وامتحانات',
-            emptyTitle: 'لسه مفيش أسئلة', emptyText: 'القسم لسه فاضي. أول ما نضيف أسئلة أو امتحانات هتلاقيها هنا.' },
-          { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي', sub: 'الملخصات اللي تكتبها',
-            emptyTitle: 'لسه مفيش ملخصات', emptyText: 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.' }
+          { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة' },
+          { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي' }
         ];
-        var openKey = null;
+        var DONE_KEY = 'sz.qbank.done.v1';
+        var DATA_URL = './assets/qbank.json';
+        var LETTERS = 'ABCD';
+        var openKey = null, level = 0, data = null, loadState = 'idle', pending = null;
+
+        function el(tag, cls, txt) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (txt != null) e.textContent = txt;
+          return e;
+        }
+        function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+        function doneMap() { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+        function setDone(n, on) {
+          var m = doneMap();
+          if (on) m[n] = 1; else delete m[n];
+          try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {}
+        }
+        function doneCount() { return Object.keys(doneMap()).length; }
 
         function panel() {
           var p = document.getElementById('sz-sec-panel');
@@ -288,47 +355,218 @@
               '<button type="button" class="sz-panel-back" id="sz-panel-back">\u2192 رجوع</button>' +
               '<strong class="sz-panel-title" id="sz-panel-title"></strong>' +
             '</div>' +
-            '<div class="sz-panel-body"><div class="sz-sec-empty">' +
-              '<div class="sz-sec-ic" id="sz-panel-ic"></div>' +
-              '<strong id="sz-panel-et"></strong>' +
-              '<p id="sz-panel-ep"></p>' +
-            '</div></div>';
+            '<div class="sz-panel-body" id="sz-panel-body"></div>';
           document.body.appendChild(p);
           p.querySelector('#sz-panel-back').addEventListener('click', function () {
             if (history.state && history.state.szSec) history.back(); else hide();
           });
           return p;
         }
-
-        function show(s) {
-          var p = panel();
-          document.getElementById('sz-panel-title').textContent = s.title;
-          document.getElementById('sz-panel-ic').textContent = s.icon;
-          document.getElementById('sz-panel-et').textContent = s.emptyTitle;
-          document.getElementById('sz-panel-ep').textContent = s.emptyText;
-          p.classList.add('is-open');
-          document.body.classList.add('sz-sec-open');
-          if (openKey !== s.key) {
-            openKey = s.key;
-            try { history.pushState({ szSec: s.key }, '', '#/' + s.key); } catch (e) {}
-          }
-          window.scrollTo(0, 0);
+        function setTitle(t) { document.getElementById('sz-panel-title').textContent = t; }
+        function clearBody() {
+          var b = document.getElementById('sz-panel-body');
+          b.innerHTML = '';
+          b.className = 'sz-panel-body';
+          return b;
+        }
+        function emptyCard(icon, title, text) {
+          var wrap = el('div', 'sz-sec-empty');
+          wrap.appendChild(el('div', 'sz-sec-ic', icon));
+          wrap.appendChild(el('strong', null, title));
+          wrap.appendChild(el('p', null, text));
+          return wrap;
         }
 
+        function show(key, push) {
+          var s = null;
+          SECTIONS.forEach(function (x) { if (x.key === key) s = x; });
+          if (!s) return;
+          var p = panel();
+          setTitle(s.title);
+          p.classList.add('is-open');
+          document.body.classList.add('sz-sec-open');
+          openKey = key;
+          level = 0;
+          if (push !== false) { try { history.pushState({ szSec: key, level: 0 }, '', '#/' + key); } catch (e) {} }
+          window.scrollTo(0, 0);
+          render();
+        }
         function hide() {
           openKey = null;
+          level = 0;
           var p = document.getElementById('sz-sec-panel');
           if (p) p.classList.remove('is-open');
           document.body.classList.remove('sz-sec-open');
         }
 
-        /* زرار الرجوع في الموبايل يقفل القسم، مش يخرج من التطبيق. */
-        window.addEventListener('popstate', function () { if (openKey) hide(); });
+        function render() {
+          if (openKey === 'notes') {
+            var nb = clearBody();
+            nb.classList.add('is-center');
+            nb.appendChild(emptyCard('\u{1F4DD}', 'لسه مفيش ملخصات', 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.'));
+            return;
+          }
+          if (openKey === 'bank') renderBank();
+        }
+
+        function loadData(cb) {
+          if (data) return cb();
+          if (loadState === 'loading') { pending = cb; return; }
+          loadState = 'loading';
+          fetch(DATA_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (j) { data = j; loadState = 'ok'; var f = pending; pending = null; cb(); if (f && f !== cb) f(); })
+            .catch(function () { loadState = 'error'; var f = pending; pending = null; cb(); if (f && f !== cb) f(); });
+        }
+
+        function renderBank() {
+          var b = clearBody();
+          if (loadState === 'error') {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u2753', 'مش قادر أحمّل الأسئلة', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
+            return;
+          }
+          if (!data) {
+            b.classList.add('is-center');
+            b.appendChild(el('p', 'sz-load', 'بنجهّز الأسئلة…'));
+            loadData(function () { if (openKey === 'bank') renderBank(); });
+            return;
+          }
+          if (level === 1) renderQuestions(b); else renderBankHome(b);
+        }
+
+        function renderBankHome(b) {
+          var total = data.q.length;
+          var mcq = 0, tf = 0, ess = 0;
+          data.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+          var card = el('button', 'sz-subj');
+          card.type = 'button';
+          card.id = 'sz-subj-0';
+          var top = el('div', 'sz-subj-top');
+          top.appendChild(el('span', 'sz-subj-ic', '\u{1F9EA}'));
+          var txt = el('div', 'sz-subj-txt');
+          txt.appendChild(el('strong', 'sz-subj-name', data.name));
+          txt.appendChild(el('span', 'sz-subj-sub', data.code + ' · ' + arNum(total) + ' سؤال'));
+          top.appendChild(txt);
+          top.appendChild(el('span', 'sz-subj-go', '\u2039'));
+          card.appendChild(top);
+          var prog = el('div', 'sz-subj-prog');
+          var done = doneCount();
+          prog.appendChild(el('span', 'sz-subj-prog-t', 'خلصت ' + arNum(done) + ' من ' + arNum(total)));
+          var bar = el('div', 'sz-subj-bar');
+          var fill = el('div', 'sz-subj-bar-f');
+          fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+          bar.appendChild(fill);
+          prog.appendChild(bar);
+          card.appendChild(prog);
+          card.addEventListener('click', openSubject);
+          b.appendChild(card);
+          var bits = [];
+          bits.push(arNum(mcq) + ' اختيار من متعدد');
+          if (tf) bits.push(arNum(tf) + ' صح / خطأ');
+          bits.push(arNum(ess) + ' مقالي');
+          b.appendChild(el('p', 'sz-hint', bits.join(' · ')));
+        }
+
+        function openSubject() {
+          level = 1;
+          setTitle(data ? data.name : 'بنك الأسئلة');
+          try { history.pushState({ szSec: 'bank', level: 1 }, '', '#/bank/1'); } catch (e) {}
+          render();
+        }
+
+        function updateBar() {
+          var t = document.getElementById('sz-qbar-t');
+          if (!t || !data) return;
+          t.textContent = 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length);
+        }
+
+        function qCard(q) {
+          var card = el('div', 'sz-q');
+          card.id = 'sz-q-' + q.n;
+          card.setAttribute('dir', 'ltr');
+          var head = el('div', 'sz-q-head');
+          head.appendChild(el('span', 'sz-q-n', String(q.n)));
+          var on = !!doneMap()[q.n];
+          var doneBtn = el('button', 'sz-q-done' + (on ? ' is-on' : ''), on ? '\u2713 خلصته' : 'خلصته');
+          doneBtn.type = 'button';
+          doneBtn.setAttribute('dir', 'rtl');
+          doneBtn.addEventListener('click', function () {
+            var now = !doneMap()[q.n];
+            setDone(q.n, now);
+            doneBtn.classList.toggle('is-on', now);
+            doneBtn.textContent = now ? '\u2713 خلصته' : 'خلصته';
+            updateBar();
+          });
+          head.appendChild(doneBtn);
+          card.appendChild(head);
+
+          var t = el('p', 'sz-q-t', q.t);
+          t.setAttribute('dir', 'ltr');
+          card.appendChild(t);
+
+          if (q.k === 'ess') {
+            var note = el('div', 'sz-q-na');
+            note.setAttribute('dir', 'rtl');
+            note.textContent = q.ans ? ('الإجابة النموذجية: ' + q.ans) : 'مالوش إجابة على المنصة';
+            if (!q.ans) note.classList.add('is-none');
+            card.appendChild(note);
+            return card;
+          }
+
+          var opts = [];
+          var wrap = el('div', 'sz-opts');
+          q.o.forEach(function (text, i) {
+            var btn = el('button', 'sz-opt');
+            btn.type = 'button';
+            btn.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
+            var ot = el('span', 'sz-opt-t', text);
+            ot.setAttribute('dir', 'ltr');
+            btn.appendChild(ot);
+            btn.addEventListener('click', function () {
+              if (card.getAttribute('data-answered')) return;
+              card.setAttribute('data-answered', '1');
+              var right = i === q.a;
+              btn.classList.add(right ? 'is-right' : 'is-wrong');
+              if (!right) opts[q.a].classList.add('is-right');
+              opts.forEach(function (o) { o.classList.add('is-locked'); });
+              var line = el('div', 'sz-q-ans');
+              line.appendChild(el('span', 'sz-q-ans-l' + (right ? ' is-ok' : ' is-no'), right ? '\u2713 صح' : '\u2717 غلط'));
+              var val = el('span', 'sz-q-ans-v', 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              val.setAttribute('dir', 'rtl');
+              line.appendChild(val);
+              card.appendChild(line);
+            });
+            opts.push(btn);
+            wrap.appendChild(btn);
+          });
+          card.appendChild(wrap);
+          return card;
+        }
+
+        function renderQuestions(b) {
+          setTitle(data.name);
+          var bar = el('div', 'sz-qbar');
+          bar.appendChild(el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length)));
+          bar.id = 'sz-qbar';
+          b.appendChild(bar);
+          var list = el('div', 'sz-qlist');
+          data.q.forEach(function (q) { list.appendChild(qCard(q)); });
+          b.appendChild(list);
+          b.classList.add('is-list');
+        }
+
+        window.addEventListener('popstate', function () {
+          var st = history.state;
+          if (!st || !st.szSec) { hide(); return; }
+          if (st.szSec !== openKey) { show(st.szSec, false); return; }
+          level = st.level || 0;
+          render();
+        });
 
         function rows() {
           var tabs = document.querySelector('.cp-tabs');
           if (!tabs || !tabs.parentElement) return;
-          /* الترتيب: صف الصلاة كامل العرض، وبعده الكارتين جنب بعض. */
           var anchor = document.getElementById('sz-prayer') || tabs;
           var wrap = document.getElementById('sz-secs');
           if (!wrap) {
@@ -343,14 +581,11 @@
             btn.type = 'button';
             btn.id = id;
             btn.className = 'sz-sec';
-            var ic = document.createElement('span');
-            ic.className = 'sz-sec-row-ic';
-            ic.textContent = s.icon;
-            var st = document.createElement('strong');
-            st.textContent = s.title;
+            var ic = el('span', 'sz-sec-row-ic', s.icon);
+            var st = el('strong', null, s.title);
             btn.appendChild(ic);
             btn.appendChild(st);
-            btn.addEventListener('click', function () { show(s); });
+            btn.addEventListener('click', function () { show(s.key); });
             wrap.appendChild(btn);
           });
           if (anchor.nextSibling !== wrap) anchor.parentElement.insertBefore(wrap, anchor.nextSibling);
@@ -359,28 +594,6 @@
         function all() { rows(); }
         all();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
-      })();
-    </script>
-    <script>
-      /* سطر الكريدت: بياخد مكان جملة الوصف تحت اسم التطبيق. */
-      (function () {
-        var TEXT = 'By : DOCTOR SABOOOOR \u{1F97C}\u{1FA7A}';
-        function credit() {
-          var intro = document.querySelector('.cp-top .file-header > .file-intro');
-          if (!intro || !intro.parentElement) return;
-          var el = document.getElementById('sz-credit');
-          if (!el) {
-            el = document.createElement('p');
-            el.id = 'sz-credit';
-            el.className = 'sz-credit';
-            el.setAttribute('dir', 'ltr');
-            el.textContent = TEXT;
-          }
-          /* السطر فوق جملة الوصف، بين الاسم والوصف. */
-          if (intro.previousSibling !== el) intro.parentElement.insertBefore(el, intro);
-        }
-        credit();
-        new MutationObserver(credit).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
   </body>
