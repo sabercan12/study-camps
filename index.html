@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v4.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v5.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -47,6 +47,28 @@
       .sz-no-camp .cp-hero{display:none}
       .sz-no-camp .cp-list{display:none}
       .sz-no-camp .file-card > .cp-note{display:none}
+          /* صفوف الأقسام الجديدة (بنك الأسئلة / ملخصاتي): نفس شكل صف الصلاة. */
+      .sz-sec{display:flex;flex-direction:column;gap:2px;box-sizing:border-box;width:100%;margin:0 0 12px;padding:12px 14px;
+        border-radius:14px;border:0;background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff;text-align:right;
+        font:inherit;font-family:SabKufi,SabNaskh,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,81,50,.18)}
+      .sz-sec strong{font-size:1.05em;font-weight:700}
+      .sz-sec span{font-size:.85em;opacity:.9;font-weight:400}
+      .sz-sec:active{transform:scale(.995)}
+      /* القسم نفسه: شاشة جوه التطبيق بحتة، فوق كل حاجة، وفيها رجوع. */
+      .sz-panel{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#eef7f2;
+        font-family:SabKufi,SabNaskh,sans-serif;color:#0f5132}
+      .sz-panel.is-open{display:flex}
+      .sz-panel-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #d7e9df}
+      .sz-panel-back{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #b7dcc8;background:#f4fbf7;
+        color:#0f5132;font:inherit;font-weight:700;cursor:pointer}
+      .sz-panel-title{font-size:20px;font-weight:700}
+      .sz-panel-body{flex:1;overflow:auto;padding:20px 16px;display:flex;align-items:center;justify-content:center}
+      .sz-sec-empty{width:100%;max-width:420px;padding:24px 18px;border-radius:18px;background:#fff;border:1px dashed #b7dcc8;
+        display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+      .sz-sec-ic{font-size:34px;line-height:1}
+      .sz-sec-empty strong{font-size:18px;color:#0f5132}
+      .sz-sec-empty p{margin:0;color:#4a6572;line-height:1.9;font-size:15px}
+      body.sz-sec-open{overflow:hidden}
     </style>
   </head>
   <body>
@@ -230,6 +252,99 @@
           try { flagged = localStorage.getItem(EMPTY) === '1'; } catch (e) {}
           document.body.classList.toggle('sz-no-camp', flagged);
         }
+        all();
+        new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* قسمين جداد تحت صف الصلاة: بنك الأسئلة وملخصاتي. كل واحد بيفتح شاشته جوه التطبيق،
+         ولسه مفيهومش محتوى، فبيتعرض فيهم حالة فاضية + رجوع. */
+      (function () {
+        var SECTIONS = [
+          { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة', sub: 'أسئلة وامتحانات',
+            emptyTitle: 'لسه مفيش أسئلة', emptyText: 'القسم لسه فاضي. أول ما نضيف أسئلة أو امتحانات هتلاقيها هنا.' },
+          { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي', sub: 'الملخصات اللي تكتبها',
+            emptyTitle: 'لسه مفيش ملخصات', emptyText: 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.' }
+        ];
+        var openKey = null;
+
+        function panel() {
+          var p = document.getElementById('sz-sec-panel');
+          if (p) return p;
+          p = document.createElement('div');
+          p.id = 'sz-sec-panel';
+          p.className = 'sz-panel';
+          p.setAttribute('role', 'dialog');
+          p.setAttribute('aria-modal', 'true');
+          p.innerHTML =
+            '<div class="sz-panel-top">' +
+              '<button type="button" class="sz-panel-back" id="sz-panel-back">\u2192 رجوع</button>' +
+              '<strong class="sz-panel-title" id="sz-panel-title"></strong>' +
+            '</div>' +
+            '<div class="sz-panel-body"><div class="sz-sec-empty">' +
+              '<div class="sz-sec-ic" id="sz-panel-ic"></div>' +
+              '<strong id="sz-panel-et"></strong>' +
+              '<p id="sz-panel-ep"></p>' +
+            '</div></div>';
+          document.body.appendChild(p);
+          p.querySelector('#sz-panel-back').addEventListener('click', function () {
+            if (history.state && history.state.szSec) history.back(); else hide();
+          });
+          return p;
+        }
+
+        function show(s) {
+          var p = panel();
+          document.getElementById('sz-panel-title').textContent = s.title;
+          document.getElementById('sz-panel-ic').textContent = s.icon;
+          document.getElementById('sz-panel-et').textContent = s.emptyTitle;
+          document.getElementById('sz-panel-ep').textContent = s.emptyText;
+          p.classList.add('is-open');
+          document.body.classList.add('sz-sec-open');
+          if (openKey !== s.key) {
+            openKey = s.key;
+            try { history.pushState({ szSec: s.key }, '', '#/' + s.key); } catch (e) {}
+          }
+          window.scrollTo(0, 0);
+        }
+
+        function hide() {
+          openKey = null;
+          var p = document.getElementById('sz-sec-panel');
+          if (p) p.classList.remove('is-open');
+          document.body.classList.remove('sz-sec-open');
+        }
+
+        /* زرار الرجوع في الموبايل يقفل القسم، مش يخرج من التطبيق. */
+        window.addEventListener('popstate', function () { if (openKey) hide(); });
+
+        function rows() {
+          var tabs = document.querySelector('.cp-tabs');
+          if (!tabs || !tabs.parentElement) return;
+          /* الترتيب: صف الصلاة، وبعده بنك الأسئلة، وبعده ملخصاتي. */
+          var prev = document.getElementById('sz-prayer') || tabs;
+          SECTIONS.forEach(function (s) {
+            var id = 'sz-sec-' + s.key;
+            var btn = document.getElementById(id);
+            if (!btn) {
+              btn = document.createElement('button');
+              btn.type = 'button';
+              btn.id = id;
+              btn.className = 'sz-sec';
+              var st = document.createElement('strong');
+              st.textContent = s.icon + ' ' + s.title;
+              var sp = document.createElement('span');
+              sp.textContent = s.sub;
+              btn.appendChild(st);
+              btn.appendChild(sp);
+              btn.addEventListener('click', function () { show(s); });
+            }
+            if (prev.nextSibling !== btn) prev.parentElement.insertBefore(btn, prev.nextSibling);
+            prev = btn;
+          });
+        }
+
+        function all() { rows(); }
         all();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
