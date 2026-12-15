@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v17.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v18.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -336,7 +336,7 @@
         var DONE_KEY = 'sz.qbank.done.v1';
         var DATA_URL = './assets/qbank.json';
         var LETTERS = 'ABCD';
-        var openKey = null, level = 0, quiz = -1, data = null, loadState = 'idle', pending = null;
+        var openKey = null, level = 0, quiz = -1, si = 0, data = null, loadState = 'idle', pending = null;
 
         function el(tag, cls, txt) {
           var e = document.createElement(tag);
@@ -351,11 +351,15 @@
           if (on) m[k] = 1; else delete m[k];
           try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {}
         }
-        function doneIn(from, to) {
+        function subj() { return data.subjects[si]; }
+        function qKey(q) { return subj().dp + q.n; }
+        function isDone(q) { return !!doneMap()[qKey(q)]; }
+        function doneInList(qs) {
           var m = doneMap(), n = 0;
-          for (var k in m) { var v = parseInt(k, 10); if (v >= from && v <= to) n++; }
+          qs.forEach(function (q) { if (m[qKey(q)]) n++; });
           return n;
         }
+        function subjectQuestions(s) { return s.q; }
 
         function panel() {
           var p = document.getElementById('sz-sec-panel');
@@ -403,6 +407,7 @@
           openKey = key;
           level = 0;
           quiz = -1;
+          si = 0;
           if (push !== false) { try { history.pushState({ szSec: key, level: 0, quiz: -1 }, '', '#/' + key); } catch (e) {} }
           window.scrollTo(0, 0);
           render();
@@ -411,6 +416,7 @@
           openKey = null;
           level = 0;
           quiz = -1;
+          si = 0;
           var p = document.getElementById('sz-sec-panel');
           if (p) p.classList.remove('is-open');
           document.body.classList.remove('sz-sec-open');
@@ -454,70 +460,80 @@
           else renderBankHome(b);
         }
 
-        function allQuestions() { return data.q; }
-        function subjectDone() { return doneIn(1, 100000); }
+        function allQuestions() { return subj().q; }
+        function subjectDone() { return doneInList(subj().q); }
 
         function renderBankHome(b) {
           setTitle('بنك الأسئلة');
-          var total = allQuestions().length;
-          var quizzes = data.quizzes || [];
-          var card = el('button', 'sz-subj');
-          card.type = 'button';
-          card.id = 'sz-subj-0';
-          var top = el('div', 'sz-subj-top');
-          top.appendChild(el('span', 'sz-subj-ic', '\u{1F9EA}'));
-          var txt = el('div', 'sz-subj-txt');
-          txt.appendChild(el('strong', 'sz-subj-name', data.name));
-          txt.appendChild(el('span', 'sz-subj-sub', data.code + ' · ' + arNum(quizzes.length) + ' كويز · ' + arNum(total) + ' سؤال'));
-          top.appendChild(txt);
-          top.appendChild(el('span', 'sz-subj-go', '\u2039'));
-          card.appendChild(top);
-          var prog = el('div', 'sz-subj-prog');
-          var done = subjectDone();
-          prog.appendChild(el('span', 'sz-subj-prog-t', 'خلصت ' + arNum(done) + ' من ' + arNum(total)));
-          var bar = el('div', 'sz-subj-bar');
-          var fill = el('div', 'sz-subj-bar-f');
-          fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
-          bar.appendChild(fill);
-          prog.appendChild(bar);
-          card.appendChild(prog);
-          card.addEventListener('click', openQuizList);
-          b.appendChild(card);
-          var mcq = 0, tf = 0, ess = 0;
-          allQuestions().forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
-          var bits = [arNum(mcq) + ' اختيار من متعدد'];
-          if (tf) bits.push(arNum(tf) + ' صح / خطأ');
-          bits.push(arNum(ess) + ' مقالي');
-          b.appendChild(el('p', 'sz-hint', bits.join(' · ')));
+          data.subjects.forEach(function (s, i) {
+            var total = s.q.length;
+            var card = el('button', 'sz-subj');
+            card.type = 'button';
+            card.id = 'sz-subj-' + i;
+            var top = el('div', 'sz-subj-top');
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : '\u{1F9EA}'));
+            var txt = el('div', 'sz-subj-txt');
+            txt.appendChild(el('strong', 'sz-subj-name', s.name));
+            txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
+            top.appendChild(txt);
+            top.appendChild(el('span', 'sz-subj-go', '\u2039'));
+            card.appendChild(top);
+            var prog = el('div', 'sz-subj-prog');
+            var done = 0, m = doneMap();
+            s.q.forEach(function (q) { if (m[s.dp + q.n]) done++; });
+            prog.appendChild(el('span', 'sz-subj-prog-t', 'خلصت ' + arNum(done) + ' من ' + arNum(total)));
+            var bar = el('div', 'sz-subj-bar');
+            var fill = el('div', 'sz-subj-bar-f');
+            fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+            bar.appendChild(fill);
+            prog.appendChild(bar);
+            card.appendChild(prog);
+            card.addEventListener('click', function () { openQuizList(i); });
+            b.appendChild(card);
+            if (i === data.subjects.length - 1) {
+              var mcq = 0, tf = 0, ess = 0;
+              s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+              var bits = [arNum(mcq) + ' اختيار من متعدد'];
+              if (tf) bits.push(arNum(tf) + ' صح / خطأ');
+              if (ess) bits.push(arNum(ess) + ' مقالي');
+              b.appendChild(el('p', 'sz-hint', bits.join(' \u00b7 ')));
+            }
+          });
         }
 
-        function openQuizList() {
+        function openQuizList(i) {
           level = 1;
           quiz = -1;
-          setTitle(data ? data.name : 'بنك الأسئلة');
-          try { history.pushState({ szSec: 'bank', level: 1, quiz: -1 }, '', '#/bank/quizzes'); } catch (e) {}
+          si = i || 0;
+          setTitle(subj().name);
+          try { history.pushState({ szSec: 'bank', level: 1, quiz: -1, si: si }, '', '#/bank/s' + si); } catch (e) {}
           render();
         }
         function openQuiz(i) {
           level = 2;
           quiz = i;
-          try { history.pushState({ szSec: 'bank', level: 2, quiz: i }, '', '#/bank/q' + i); } catch (e) {}
+          try { history.pushState({ szSec: 'bank', level: 2, quiz: i, si: si }, '', '#/bank/s' + si + '/q' + i); } catch (e) {}
           render();
         }
 
         function quizRange(i) {
-          var qs = data.quizzes || [];
-          if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة', a: 1, b: 100000, all: true };
-          return { name: qs[i].n, a: qs[i].a, b: qs[i].b };
+          var qs = subj().quizzes || [];
+          if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة بالترتيب', i0: 0, i1: subj().q.length - 1, all: true };
+          return { name: qs[i].n, i0: qs[i].i0, i1: qs[i].i1 };
+        }
+        function quizQuestions(i) {
+          var r = quizRange(i);
+          return subj().q.slice(r.i0, r.i1 + 1);
         }
 
         function renderQuizList(b) {
-          setTitle(data.name);
-          var qs = data.quizzes || [];
+          setTitle(subj().name);
+          var qs = subj().quizzes || [];
           var list = el('div', 'sz-quizlist');
           qs.forEach(function (q, i) {
-            var count = q.b - q.a + 1;
-            var done = doneIn(q.a, q.b);
+            var items = subj().q.slice(q.i0, q.i1 + 1);
+            var count = items.length;
+            var done = doneInList(items);
             var row = el('button', 'sz-quiz');
             row.type = 'button';
             row.id = 'sz-quiz-' + i;
@@ -537,7 +553,7 @@
             list.appendChild(row);
           });
           b.appendChild(list);
-          var all = allQuestions().length;
+          var all = subj().q.length;
           var allRow = el('button', 'sz-quiz sz-quiz-all');
           allRow.type = 'button';
           allRow.id = 'sz-quiz-all';
@@ -553,9 +569,8 @@
         function updateBar() {
           var t = document.getElementById('sz-qbar-t');
           if (!t || !data) return;
-          var r = quizRange(quiz);
-          var count = r.all ? allQuestions().length : (r.b - r.a + 1);
-          t.textContent = 'خلصت ' + arNum(doneIn(r.a, r.b)) + ' من ' + arNum(count);
+          var items = quizQuestions(quiz);
+          t.textContent = 'خلصت ' + arNum(doneInList(items)) + ' من ' + arNum(items.length);
         }
 
         function qCard(q) {
@@ -564,13 +579,13 @@
           card.setAttribute('dir', 'ltr');
           var head = el('div', 'sz-q-head');
           head.appendChild(el('span', 'sz-q-n', String(q.n)));
-          var on = !!doneMap()[q.n];
+          var on = isDone(q);
           var doneBtn = el('button', 'sz-q-done' + (on ? ' is-on' : ''), on ? '\u2713 خلصته' : 'خلصته');
           doneBtn.type = 'button';
           doneBtn.setAttribute('dir', 'rtl');
           doneBtn.addEventListener('click', function () {
-            var now = !doneMap()[q.n];
-            setDone(q.n, now);
+            var now = !isDone(q);
+            setDone(qKey(q), now);
             doneBtn.classList.toggle('is-on', now);
             doneBtn.textContent = now ? '\u2713 خلصته' : 'خلصته';
             updateBar();
@@ -629,10 +644,10 @@
 
         function renderQuiz(b) {
           var r = quizRange(quiz);
-          var qs = allQuestions().filter(function (q) { return q.n >= r.a && q.n <= r.b; });
+          var qs = quizQuestions(quiz);
           setTitle(r.name);
           var bar = el('div', 'sz-qbar');
-          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneIn(r.a, r.b)) + ' من ' + arNum(qs.length));
+          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneInList(qs)) + ' من ' + arNum(qs.length));
           barT.id = 'sz-qbar-t';
           bar.appendChild(barT);
           bar.id = 'sz-qbar';
@@ -649,6 +664,7 @@
           if (st.szSec !== openKey) { show(st.szSec, false); }
           level = st.level || 0;
           quiz = (typeof st.quiz === 'number') ? st.quiz : -1;
+          si = (typeof st.si === 'number') ? st.si : 0;
           render();
         });
 
