@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v12.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v13.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -548,7 +548,9 @@
         function renderQuestions(b) {
           setTitle(data.name);
           var bar = el('div', 'sz-qbar');
-          bar.appendChild(el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length)));
+          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneCount()) + ' من ' + arNum(data.q.length));
+          barT.id = 'sz-qbar-t';
+          bar.appendChild(barT);
           bar.id = 'sz-qbar';
           b.appendChild(bar);
           var list = el('div', 'sz-qlist');
