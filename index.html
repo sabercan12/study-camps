@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v14.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v15.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -437,6 +437,7 @@
         }
 
         function renderBankHome(b) {
+          setTitle('بنك الأسئلة');
           var total = data.q.length;
           var mcq = 0, tf = 0, ess = 0;
           data.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
