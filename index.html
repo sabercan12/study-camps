@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v6.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v7.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
@@ -47,7 +47,12 @@
       .sz-no-camp .cp-hero{display:none}
       .sz-no-camp .cp-list{display:none}
       .sz-no-camp .file-card > .cp-note{display:none}
-          /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
+          /* سطر الكريدت مكان الوصف تحت اسم التطبيق، بخط عرض لاتيني أنيق. */
+      @font-face{font-family:SabCinzel;src:url(./assets/cinzel-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+      .cp-top .file-header > .file-intro{display:none}
+      .sz-credit{margin:8px 0 0;padding:0;text-align:center;color:#0f5132;direction:ltr;unicode-bidi:isolate;
+        font-family:SabCinzel,SabReem,SabNaskh,serif;font-weight:600;font-size:1.02em;letter-spacing:.05em;line-height:1.6}
+      /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
       .sz-secs{display:flex;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
       .sz-sec{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;
         min-height:56px;padding:12px 8px;border-radius:14px;border:0;background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);
@@ -353,6 +358,27 @@
         function all() { rows(); }
         all();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* سطر الكريدت: بياخد مكان جملة الوصف تحت اسم التطبيق. */
+      (function () {
+        var TEXT = 'By : DOCTOR SABOOOOR \u{1F97C}\u{1FA7A}';
+        function credit() {
+          var intro = document.querySelector('.cp-top .file-header > .file-intro');
+          if (!intro || !intro.parentElement) return;
+          var el = document.getElementById('sz-credit');
+          if (!el) {
+            el = document.createElement('p');
+            el.id = 'sz-credit';
+            el.className = 'sz-credit';
+            el.setAttribute('dir', 'ltr');
+            el.textContent = TEXT;
+          }
+          if (intro.nextSibling !== el) intro.parentElement.insertBefore(el, intro.nextSibling);
+        }
+        credit();
+        new MutationObserver(credit).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
   </body>
