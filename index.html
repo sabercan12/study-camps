@@ -86,9 +86,16 @@
           /* سطر الكريدت مكان الوصف تحت اسم التطبيق، بخط عرض لاتيني أنيق. */
       @font-face{font-family:SabDisplay;src:url(./assets/playfair-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
       /* :not(#sab-x) بيرفع الأولوية فوق قاعدة الخط العامة اللي التطبيق بيحطها بـ !important. */
-      .cp-top .file-header > p.sz-credit:not(#sab-x){margin:10px 0 0;padding:0;text-align:center;color:#0f5132;
+      .cp-top .file-header > p.sz-credit:not(#sab-x){margin:10px 0 0;padding:7px 20px;text-align:center;color:#0f5132;
+        align-self:center;width:auto;max-width:100%;box-sizing:border-box;
+        background:linear-gradient(135deg,#eaf7f0 0%,#d8efe2 60%,#eef8f2 100%);
+        border:1px solid #b7dcc8;border-radius:999px;
+        box-shadow:0 2px 6px #0f51321f, inset 0 0 0 1px #ffffffb3;
         direction:ltr;unicode-bidi:isolate;font-family:SabDisplay,SabNaskh,serif!important;font-weight:600!important;
         font-size:1.15em;letter-spacing:.02em;line-height:1.6;font-synthesis:none}
+      @media (max-width: 420px){
+        .cp-top .file-header > p.sz-credit:not(#sab-x){padding:6px 16px;font-size:1em;margin:8px 0 0}
+      }
       /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
       .sz-secs{display:flex;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
       .sz-sec{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;
