@@ -45,22 +45,12 @@
 </div>
 <div class="done" id="done"><div class="box">اتحفظ، شكرًا!<br><span style="font-weight:700;font-size:11.5px;color:#5b7b6f">الكارت بيقفل بعد الحفظ زي ما بيحصل في التطبيق.</span></div></div>
 
-<iframe name="szsink" id="szsink" style="display:none" title="sink"></iframe>
-<form id="szform" action="https://formsubmit.co/9c4b823d1b79b2800121e2fd69351465" method="POST" target="szsink" style="display:none">
-  <input type="hidden" name="_subject" value="معسكرات المذاكرة — زائر جديد" />
-  <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="الاسم" id="f-name" />
-  <input type="hidden" name="ID" id="f-id" />
-  <input type="hidden" name="الجهاز" id="f-dev" />
-  <input type="hidden" name="الدولة" id="f-country" />
-  <input type="hidden" name="كود الدولة" id="f-cc" />
-  <input type="hidden" name="الوقت" id="f-time" />
-</form>
+
 
 <script>
 (function(){
   var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
+  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
   function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function lss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
@@ -98,17 +88,23 @@
     err.style.display='none';
     lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()}));
     geo(function(g){
-      document.getElementById('f-name').value=n;
-      document.getElementById('f-id').value=i;
-      document.getElementById('f-dev').value=dev;
-      document.getElementById('f-country').value=(g&&g.country)||'';
-      document.getElementById('f-cc').value=(g&&g.cc)||'';
-      document.getElementById('f-time').value=new Date().toISOString();
-      document.getElementById('szform').submit();
+      fetch('https://api.web3forms.com/submit', {
+        method:'POST', mode:'cors', cache:'no-store',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
+          'الاسم': n, 'ID': i, 'الجهاز': dev,
+          'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
+          'الوقت': new Date().toISOString()
+        })
+      }).then(function(r){ return r.json(); }).then(function(j){
+        var d=document.getElementById('done');
+        if (j && j.success) { document.getElementById('sz-visitor-modal').style.display='none'; d.style.display='flex'; setTimeout(function(){ d.style.display='none'; }, 2400); }
+        else { var e=document.getElementById('err'); e.style.display='block'; e.textContent='حصلت مشكلة في الإرسال، جرّب تاني.'; }
+      }).catch(function(){
+        var e=document.getElementById('err'); e.style.display='block'; e.textContent='حصلت مشكلة في الإرسال، جرّب تاني.';
+      });
     });
-    document.getElementById('sz-visitor-modal').style.display='none';
-    var d=document.getElementById('done'); d.style.display='flex';
-    setTimeout(function(){ d.style.display='none'; }, 2200);
   });
 })();
 </script>
