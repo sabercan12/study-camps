@@ -437,6 +437,8 @@
       .sz-ex-opt{font-size:13.5px;line-height:1.7;color:#22493c;padding:2px 0 2px 4px}
       .sz-ex-opt b{color:#0f5132;margin-inline-end:4px}
       .sz-ex-ansline{font-size:13.5px;line-height:1.85;color:#15352c;padding:7px 0;border-top:1px dashed #dfe9e2}
+      .sz-ex-anshdr{margin:12px 0 2px;font-size:13px;font-weight:700;color:#0b6b46;background:#e3f5ea;border-radius:8px;padding:5px 9px}
+      .sz-ex-answhy{margin:0 0 6px;padding:4px 10px;font-size:12.5px;line-height:1.8;color:#3d6b57}
       .sz-ex-ansline:first-of-type{border-top:0}
       .sz-ex-key{font-weight:700;color:#0b6b46;margin-inline-end:6px}
     </style>
@@ -1393,7 +1395,15 @@
             top.appendChild(txt);
             top.appendChild(el('span', 'sz-subj-go', '\u2039'));
             card.appendChild(top);
-            card.appendChild(el('span', 'sz-subj-mix', '٤ أجزاء: اختيار من متعدد \u00b7 توصيل \u00b7 أكمل \u00b7 مقالي'));
+            var e0 = (s.exams || [])[0] || {};
+            var shape = [];
+            if ((e0.mcq || []).length) shape.push('اختيار من متعدد');
+            if ((e0.tf || []).length) shape.push('صح / خطأ');
+            if ((e0.match || []).length) shape.push('توصيل');
+            if ((e0.term || []).length) shape.push('مصطلح علمي');
+            if ((e0.fill || []).length) shape.push('أكمل');
+            if ((e0.essay || []).length) shape.push('مقالي');
+            card.appendChild(el('span', 'sz-subj-mix', arNum(shape.length) + ' أجزاء: ' + shape.join(' \u00b7 ')));
             card.addEventListener('click', function () { openExSubject(i); });
             b.appendChild(card);
           });
@@ -1444,7 +1454,9 @@
             txt.appendChild(el('strong', 'sz-sum-name', e.title));
             var bits = [];
             if (e.mcq && e.mcq.length) bits.push(arNum(e.mcq.length) + ' اختيار من متعدد');
+            if (e.tf && e.tf.length) bits.push(arNum(e.tf.length) + ' صح / خطأ');
             if (e.match && e.match.length) bits.push(arNum(e.match.length) + ' توصيل');
+            if (e.term && e.term.length) bits.push(arNum(e.term.length) + ' مصطلح علمي');
             if (e.fill && e.fill.length) bits.push(arNum(e.fill.length) + ' أكمل');
             if (e.essay && e.essay.length) bits.push(arNum(e.essay.length) + ' مقالي');
             txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
@@ -1458,14 +1470,27 @@
           setTitle(e.title);
           var head = el('div', 'sz-ex-head');
           head.appendChild(el('strong', null, e.title));
+          var headBits = [arNum((e.mcq || []).length) + ' اختيار'];
+          if (e.tf && e.tf.length) headBits.push(arNum(e.tf.length) + ' صح/خطأ');
+          if (e.match && e.match.length) headBits.push(arNum(e.match.length) + ' توصيل');
+          if (e.term && e.term.length) headBits.push(arNum(e.term.length) + ' مصطلح');
+          if (e.fill && e.fill.length) headBits.push(arNum(e.fill.length) + ' أكمل');
+          headBits.push(arNum((e.essay || []).length) + ' مقالي');
           var sub = el('span', null, s.name + (s.code ? ' \u00b7 ' + s.code : '') + ' \u00b7 ' +
-            arNum((e.mcq || []).length) + ' اختيار \u00b7 ' + arNum((e.match || []).length) + ' توصيل \u00b7 ' +
-            arNum((e.fill || []).length) + ' أكمل \u00b7 ' + arNum((e.essay || []).length) + ' مقالي \u00b7 الإجابات في آخر الورقة');
+            headBits.join(' \u00b7 ') + ' \u00b7 الإجابات في آخر الورقة');
           head.appendChild(sub);
           b.appendChild(head);
 
+          var ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+          var partNo = 0;
+          function nextPart(title, hint) {
+            var t = 'الجزء ' + (ORD[partNo] || arNum(partNo + 1)) + ' \u00b7 ' + title;
+            partNo++;
+            return exPart(t, hint);
+          }
+
           if (e.mcq && e.mcq.length) {
-            var p1 = exPart('الجزء الأول \u00b7 اختيار من متعدد', 'اختر إجابة واحدة');
+            var p1 = nextPart('اختيار من متعدد', 'اختر إجابة واحدة');
             e.mcq.forEach(function (q, i) {
               var d = exLine(p1, i + 1, q.q, 'ltr');
               (q.options || []).forEach(function (o, j) {
@@ -1482,8 +1507,18 @@
             b.appendChild(p1);
           }
 
+          if (e.tf && e.tf.length) {
+            var ptf = nextPart('صح أو خطأ', 'اكتب صح أو خطأ');
+            e.tf.forEach(function (q, i) {
+              var d = exLine(ptf, i + 1, q.q, 'ltr');
+              var mark = el('div', 'sz-ex-opt', '( صح / خطأ )');
+              d.appendChild(mark);
+            });
+            b.appendChild(ptf);
+          }
+
           if (e.match && e.match.length) {
-            var p2 = exPart('الجزء الثاني \u00b7 توصيل', 'وصّل كل بند برقمه');
+            var p2 = nextPart('توصيل', 'وصّل كل بند برقمه');
             var rot = e.match.length > 2 ? 2 : 1;
             e.match.forEach(function (m, i) { exLine(p2, i + 1, m.left, 'ltr'); });
             var rights = e.match.map(function (m) { return m.right; });
@@ -1503,19 +1538,32 @@
             b.appendChild(p2);
           }
 
+          if (e.term && e.term.length) {
+            var ptm = nextPart('مصطلح علمي', 'اكتب المصطلح');
+            e.term.forEach(function (q, i) {
+              var d = exLine(ptm, i + 1, q.q, 'ltr');
+              d.appendChild(el('div', 'sz-ex-opt', '________________'));
+            });
+            b.appendChild(ptm);
+          }
+
           if (e.fill && e.fill.length) {
-            var p3 = exPart('الجزء الثالث \u00b7 أكمل', 'كلمة أو رقم في كل فراغ');
+            var p3 = nextPart('أكمل', 'كلمة أو رقم في كل فراغ');
             e.fill.forEach(function (f, i) { exLine(p3, i + 1, f.q, 'ltr'); });
             b.appendChild(p3);
           }
 
           if (e.essay && e.essay.length) {
-            var p4 = exPart('الجزء الرابع \u00b7 مقالي', 'اكتب إجابة قصيرة');
+            var p4 = nextPart('مقالي', 'اكتب إجابة قصيرة');
             e.essay.forEach(function (q, i) { exLine(p4, i + 1, q.q, 'ltr'); });
             b.appendChild(p4);
           }
 
           var ans = exPart('الإجابات', 'راجع بعد ما تحل');
+          function ansHead(txt) {
+            var h = el('div', 'sz-ex-anshdr', txt);
+            ans.appendChild(h);
+          }
           function ansLine(k, text, dir) {
             var d = el('div', 'sz-ex-ansline');
             d.appendChild(el('span', 'sz-ex-key', arNum(k) + '.'));
@@ -1524,14 +1572,36 @@
             d.appendChild(sp);
             ans.appendChild(d);
           }
+          if (e.mcq && e.mcq.length) ansHead('اختيار من متعدد');
           (e.mcq || []).forEach(function (q, i) {
             ansLine(i + 1, LETTERS[q.answer] + ' \u2014 ' + (q.options || [])[q.answer], 'ltr');
           });
+          if (e.tf && e.tf.length) ansHead('صح أو خطأ');
+          (e.tf || []).forEach(function (q, i) {
+            ansLine(i + 1, q.a ? 'صح' : 'خطأ', null);
+            if (q.explain) {
+              var ex1 = el('div', 'sz-ex-answhy', q.explain);
+              ex1.setAttribute('dir', 'rtl');
+              ans.appendChild(ex1);
+            }
+          });
+          if (e.match && e.match.length) ansHead('توصيل');
           (e.match || []).forEach(function (m, i) {
             var k = (i - rot + e.match.length) % e.match.length;
             ansLine(i + 1, AR_LETTERS[k] + ' \u2014 ' + m.right, 'ltr');
           });
+          if (e.term && e.term.length) ansHead('مصطلح علمي');
+          (e.term || []).forEach(function (q, i) {
+            ansLine(i + 1, q.answer, 'ltr');
+            if (q.explain) {
+              var ex2 = el('div', 'sz-ex-answhy', q.explain);
+              ex2.setAttribute('dir', 'rtl');
+              ans.appendChild(ex2);
+            }
+          });
+          if (e.fill && e.fill.length) ansHead('أكمل');
           (e.fill || []).forEach(function (f, i) { ansLine(i + 1, f.answer, 'ltr'); });
+          if (e.essay && e.essay.length) ansHead('مقالي');
           (e.essay || []).forEach(function (q, i) { ansLine(i + 1, q.answer, null); });
           b.appendChild(ans);
         }
