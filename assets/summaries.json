@@ -636,11 +636,13 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-english.pdf",
-    "pages": 52,
-    "size_mb": 1.72,
+    "file": "assets/summaries/review-english.pdf",
+    "pages": 12,
+    "size_mb": 0.25,
     "lectures": 10,
-    "missing": 0
+    "missing": 0,
+    "kind": "review",
+    "lang": "en-ar"
    }
   },
   {
