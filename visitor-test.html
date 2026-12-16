@@ -105,8 +105,9 @@
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) setTimeout(ui, 900);
     }
-    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
-    else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
+    /* صفحة اختبار: الكارت بيظهر هنا دايمًا، حتى لو الجهاز عليه زائر محفوظ */
+    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(ui, 300);
+    else document.addEventListener('DOMContentLoaded', function(){ setTimeout(ui, 300); });
   })();
   </script>
 </body>
