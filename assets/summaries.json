@@ -97,11 +97,13 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-nursing.pdf",
-    "pages": 47,
-    "size_mb": 1.8,
+    "file": "assets/summaries/review-nursing.pdf",
+    "pages": 13,
+    "size_mb": 0.27,
     "lectures": 9,
-    "missing": 0
+    "missing": 0,
+    "kind": "review",
+    "lang": "en-ar"
    }
   },
   {
