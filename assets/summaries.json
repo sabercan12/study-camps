@@ -520,11 +520,13 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-ethics.pdf",
-    "pages": 62,
-    "size_mb": 1.99,
+    "file": "assets/summaries/review-ethics.pdf",
+    "pages": 14,
+    "size_mb": 0.3,
     "lectures": 12,
-    "missing": 0
+    "missing": 0,
+    "kind": "review",
+    "lang": "en-ar"
    }
   },
   {
