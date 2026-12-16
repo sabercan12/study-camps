@@ -368,11 +368,12 @@
    ],
    "final": {
     "file": "assets/summaries/review-physiology.pdf",
-    "pages": 8,
-    "size_mb": 0.21,
+    "pages": 12,
+    "size_mb": 0.23,
     "lectures": 10,
     "missing": 0,
-    "kind": "review"
+    "kind": "review",
+    "lang": "en-ar"
    }
   },
   {
