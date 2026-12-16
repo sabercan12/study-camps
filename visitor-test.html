@@ -48,6 +48,9 @@
     var SZ_ROOT_HARD = ['قلب','قمر','روح','حب','حياه','حياة','شبح','اسطوره','اسطورة','جوكر','برنس','امبراطور','امبراطوره'];
     var SZ_ROOT_SOFT = ['ملك','نور','ملاك','امير','اميره','سلطان','اسد','فارس','حبيب','نجم','بطل','ورد','قلوب','عاشق','حزين','وحيد'];
     var SZ_HARD_EN = ['boss','king','queen','prince','princess','angel','legend','hero','joker','dark','moon','rose','heart','soul','light','baby','star','master','best'];
+    /* كلمات بتبدأ بيها أسماء هزار: عمك، خالتك، ابن، بنت... */
+    var SZ_FAMILY = ['عمك','عمتك','خالك','خالتك','اخوك','اختك','ابن','بنت','جدك','جدتك','ابوك','امك','ابنك','ابنتك','ابن عمك','بنت عمك'];
+    var SZ_FAMILY_EN = ['uncle','aunt','brother','sister','son','daughter','dad','mom','father','mother'];
     function szNorm(s){
       return String(s||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
         .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
@@ -65,6 +68,8 @@
       var same = true;
       for (j = 1; j < w.length; j++) { if (w[j] !== w[0]) { same = false; break; } }
       if (same) return bad;
+      var fw = w[0].toLowerCase();
+      if (SZ_FAMILY.indexOf(fw) >= 0 || SZ_FAMILY_EN.indexOf(fw) >= 0) return bad;
       var allPoetic = true;
       for (k = 0; k < w.length; k++) {
         var lw = w[k].toLowerCase();
@@ -115,8 +120,7 @@
         if (!n || !i) { showErr('لازم تكتب الاسم والـ ID عشان تكمل.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
-        var idNum = /^[0-9]+$/.test(i) ? parseInt(i, 10) : NaN;
-        if (!(idNum >= 22610001 && idNum <= 22610167)) { showErr('الـ ID لازم يكون بين 22610001 و 22610167، راجع الرقم واكتبه تاني.'); return; }
+        if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
         var d = device();
         geo(function(g){
