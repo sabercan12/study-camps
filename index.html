@@ -1956,14 +1956,18 @@
         if (openNow) { abGet(SLOT).then(function(n){ if (n >= CAP) full(); }); }
         else { abGet(SLOT_NOW).then(function(n){ if (n >= CAP_NOW) full(); }); }
       }
+      /* دوسة واحدة بس في المرة: لو الإيد ضغطت مرتين بسرعة، الضغطة التانية بتتجاهل لحد ما الأولى تخلص */
+      var busy = false;
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
-        function showErr(msg){ errEl.textContent = msg; errEl.style.display = 'block'; }
+        function showErr(msg){ busy = false; errEl.textContent = msg; errEl.style.display = 'block'; }
         if (!n || !i) { showErr('لازم تكتب الاسم والـ ID عشان تكمل.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
         if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
+        if (busy) return;
+        busy = true;
         errEl.style.display = 'none';
         var d = device();
         function send(){
@@ -1979,9 +1983,9 @@
               })
             }).then(function(r){ return r.json(); }).then(function(j){
               if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); dropSlot(); close(); }
-              else { errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block'; }
+              else { showErr('حصلت مشكلة في الإرسال، جرّب تاني.'); }
             }).catch(function(){
-              errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
+              showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
             });
           });
         }
@@ -1993,7 +1997,7 @@
           if (held && held <= cap) { send(); return; }
           abClaim(key).then(function(v){
             if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
-            if (v > cap) { full(); return; }
+            if (v > cap) { busy = false; full(); return; }
             keepSlot(key, v);
             send();
           });
