@@ -117,7 +117,12 @@
       .sz-sum-view-top strong{font-size:14px;font-weight:700;line-height:1.4}
       .sz-sum-close{border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:700;
         border-radius:10px;padding:8px 12px;min-height:38px;cursor:pointer}
-      .sz-sum-frame{flex:1;width:100%;border:0;background:#fff}
+      .sz-sum-actions{display:flex;align-items:center;gap:8px}
+      .sz-sum-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;
+        border-radius:10px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+      .sz-sum-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 24px;background:#e9f0ec}
+      .sz-sum-page{display:block;width:100%;height:auto;border-radius:10px;background:#fff;margin:0 0 10px;
+        box-shadow:0 2px 10px rgba(15,81,50,.12)}
       .sz-subj-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden}
       .sz-subj-bar-f{height:100%;border-radius:6px;background:#2fa36b;width:0}
       .sz-hint{margin:12px 4px 0;color:#4a6572;font-size:12px;line-height:1.8}
@@ -518,8 +523,9 @@
           v.id = 'sz-sum-view';
           v.className = 'sz-sum-view';
           v.innerHTML = '<div class="sz-sum-view-top"><strong id="sz-sum-title"></strong>' +
-            '<button type="button" class="sz-sum-close" id="sz-sum-close">إغلاق \u2715</button></div>' +
-            '<iframe class="sz-sum-frame" id="sz-sum-frame" title=""></iframe>';
+            '<div class="sz-sum-actions"><a class="sz-sum-pdf" id="sz-sum-pdf" href="#" target="_blank" rel="noopener">PDF</a>' +
+            '<button type="button" class="sz-sum-close" id="sz-sum-close">إغلاق \u2715</button></div></div>' +
+            '<div class="sz-sum-pages" id="sz-sum-pages"></div>';
           document.body.appendChild(v);
           v.querySelector('#sz-sum-close').addEventListener('click', function () { closeSummary(true); });
           return v;
@@ -527,9 +533,22 @@
         function openSummary(it) {
           var v = sumView();
           document.getElementById('sz-sum-title').textContent = it.title;
-          var f = document.getElementById('sz-sum-frame');
-          f.setAttribute('title', it.title);
-          f.src = it.file;
+          var link = document.getElementById('sz-sum-pdf');
+          link.href = it.file;
+          link.setAttribute('aria-label', 'تحميل ' + it.title + ' كملف PDF');
+          var box = document.getElementById('sz-sum-pages');
+          box.innerHTML = '';
+          var n = it.pages || 0;
+          for (var i = 1; i <= n; i++) {
+            var img = document.createElement('img');
+            img.className = 'sz-sum-page';
+            img.loading = (i <= 2) ? 'eager' : 'lazy';
+            img.decoding = 'async';
+            img.alt = 'صفحة ' + arNum(i) + ' من ' + arNum(n);
+            img.src = (it.dir || '') + 'p' + i + '.webp';
+            box.appendChild(img);
+          }
+          box.scrollTop = 0;
           v.classList.add('is-open');
           try { history.pushState({ szSum: 1 }, '', '#/notes/pdf'); } catch (e) {}
         }
@@ -537,8 +556,8 @@
           var v = document.getElementById('sz-sum-view');
           if (v) {
             v.classList.remove('is-open');
-            var f = document.getElementById('sz-sum-frame');
-            if (f) f.removeAttribute('src');
+            var box = document.getElementById('sz-sum-pages');
+            if (box) box.innerHTML = '';
           }
           if (back && history.state && history.state.szSum) { try { history.back(); } catch (e) {} }
         }
@@ -786,8 +805,8 @@
           var sv = document.getElementById('sz-sum-view');
           if (sv && sv.classList.contains('is-open')) {
             sv.classList.remove('is-open');
-            var sf = document.getElementById('sz-sum-frame');
-            if (sf) sf.removeAttribute('src');
+            var sb = document.getElementById('sz-sum-pages');
+            if (sb) sb.innerHTML = '';
             if (!st || !st.szSec) return;
           }
           if (!st || !st.szSec) { hide(); return; }
