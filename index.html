@@ -1179,66 +1179,6 @@
   .sz-bell-empty{color:#4a6572;font-size:13.5px;text-align:center;padding:24px 10px}
 </style>
     <script>
-  /* بوابة اللينك الخاص: التطبيق بيفتح بلينك فيه مفتاح، أو بمفتاح اتحفظ على الجهاز من زيارة سابقة */
-  (function(){
-    var HASH = 'fca3d41a6ece010d322cdaf7425172165676f475e5444173610af4b1058256a3';
-    var STORE = 'camps3.key.v1';
-    window.__SZ_LOCKED = true;
-    function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-    function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-    function sha(s){
-      try {
-        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
-        return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(d){
-          var a = new Uint8Array(d), h = '';
-          for (var i = 0; i < a.length; i++) { h += ('0' + a[i].toString(16)).slice(-2); }
-          return h;
-        }).catch(function(){ return ''; });
-      } catch (e) { return Promise.resolve(''); }
-    }
-    function strip(){
-      try {
-        var u = new URL(location.href);
-        if (!u.searchParams.has('k')) return;
-        u.searchParams.delete('k');
-        var q = u.searchParams.toString();
-        history.replaceState(null, '', u.pathname + (q ? '?' + q : '') + u.hash);
-      } catch (e) {}
-    }
-    function draw(){
-      if (document.getElementById('sz-lock')) return;
-      var d = document.createElement('div');
-      d.id = 'sz-lock';
-      d.setAttribute('dir','rtl');
-      d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#eef4f0;display:flex;align-items:center;justify-content:center;padding:26px;font-family:inherit';
-      d.innerHTML = ''
-        + '<div style="max-width:360px;width:100%;background:#fff;border:1px solid #d7e9df;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 18px 50px rgba(15,81,50,.10)">'
-        +   '<div style="font-size:30px;line-height:1">\uD83D\uDD12</div>'
-        +   '<div style="font-size:17px;font-weight:800;color:#0f5132;margin:14px 0 8px">التطبيق ده لمجموعة المذاكرة بس</div>'
-        +   '<div style="font-size:13px;line-height:1.9;color:#4a6572">اللينك بييجي من اللي بيدير المجموعة. لو معاك اللينك، افتحه هو.</div>'
-        + '</div>';
-      document.body.appendChild(d);
-      try { document.documentElement.style.overflow = 'hidden'; } catch(e){}
-    }
-    function lock(){
-      if (document.body) draw();
-      else document.addEventListener('DOMContentLoaded', draw);
-    }
-    var k = '';
-    try { k = new URL(location.href).searchParams.get('k') || ''; } catch (e) {}
-    if (k) {
-      sha(k).then(function(h){
-        if (h && h === HASH) { lsSet(STORE, h); window.__SZ_LOCKED = false; strip(); return; }
-        if (lsGet(STORE) === HASH) { window.__SZ_LOCKED = false; strip(); return; }
-        lock();
-      });
-      return;
-    }
-    if (lsGet(STORE) === HASH) { window.__SZ_LOCKED = false; return; }
-    lock();
-  })();
-  </script>
-  <script>
   /* كارت الزائر: الاسم والـ ID مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
   (function(){
     var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
@@ -1366,7 +1306,6 @@
       });
     }
     function boot(){
-      if (window.__SZ_LOCKED) return;
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) setTimeout(ui, 900);
