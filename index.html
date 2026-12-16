@@ -710,7 +710,7 @@
             card.type = 'button';
             card.id = 'sz-subj-' + i;
             var top = el('div', 'sz-subj-top');
-            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : '\u{1F9EA}'));
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
             var txt = el('div', 'sz-subj-txt');
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
@@ -875,6 +875,22 @@
             return card;
           }
 
+          if (q.na) {
+            var naWrap = el('div', 'sz-opts');
+            q.o.forEach(function (text, i) {
+              var row = el('div', 'sz-opt is-locked');
+              row.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
+              var rt = el('span', 'sz-opt-t', text);
+              rt.setAttribute('dir', 'ltr');
+              row.appendChild(rt);
+              naWrap.appendChild(row);
+            });
+            card.appendChild(naWrap);
+            var naNote = el('div', 'sz-q-na is-none', 'مالوش إجابة على المنصة');
+            naNote.setAttribute('dir', 'rtl');
+            card.appendChild(naNote);
+            return card;
+          }
           var opts = [];
           var wrap = el('div', 'sz-opts');
           q.o.forEach(function (text, i) {
