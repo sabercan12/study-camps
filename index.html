@@ -357,13 +357,33 @@
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
+<style id="sz-ex-css">
+      /* امتحانات: ورقة كاملة بأربع أجزاء والإجابات في الآخر */
+      .sz-ex-head{background:#fff;border:1px solid #d7e6dd;border-radius:14px;padding:12px;margin:0 0 12px}
+      .sz-ex-head strong{display:block;font-size:16px;color:#0f5132;margin:0 0 4px}
+      .sz-ex-head span{font-size:12.5px;color:#4a6572;line-height:1.7}
+      .sz-ex-part{background:#fff;border:1px solid #d7e6dd;border-radius:14px;padding:12px;margin:0 0 12px}
+      .sz-ex-part-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+      .sz-ex-part-h strong{font-size:15px;color:#0f5132}
+      .sz-ex-hint{font-size:12px;color:#4a6572}
+      .sz-ex-q{padding:9px 0;border-top:1px solid #eef3ef}
+      .sz-ex-q:first-of-type{border-top:0}
+      .sz-ex-qt{font-size:14px;line-height:1.75;color:#15352c}
+      .sz-ex-n{font-weight:700;color:#0f5132;margin-inline-end:6px}
+      .sz-ex-opt{font-size:13.5px;line-height:1.7;color:#22493c;padding:2px 0 2px 4px}
+      .sz-ex-opt b{color:#0f5132;margin-inline-end:4px}
+      .sz-ex-ansline{font-size:13.5px;line-height:1.85;color:#15352c;padding:7px 0;border-top:1px dashed #dfe9e2}
+      .sz-ex-ansline:first-of-type{border-top:0}
+      .sz-ex-key{font-weight:700;color:#0b6b46;margin-inline-end:6px}
+    </style>
     <script>
       /* قسمين جداد تحت صف الصلاة: بنك الأسئلة وملخصاتي.
          بنك الأسئلة: كارت لكل مادة، وجوّه كويزات، وجوّه كل كويز أسئلته بالتصحيح الفوري. */
       (function () {
         var SECTIONS = [
           { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة' },
-          { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي' }
+          { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي' },
+          { key: 'exams', icon: '\u{1F4C3}', title: 'امتحانات' }
         ];
         var DONE_KEY = 'sz.qbank.done.v1';
         var DATA_URL = './assets/qbank.json';
@@ -457,6 +477,7 @@
         function render() {
           if (openKey === 'notes') { renderNotes(); return; }
           if (openKey === 'bank') renderBank();
+          if (openKey === 'exams') renderExams();
         }
 
         var SUM_URL = './assets/summaries.json';
@@ -861,8 +882,212 @@
           level = st.level || 0;
           quiz = (typeof st.quiz === 'number') ? st.quiz : -1;
           si = (typeof st.si === 'number') ? st.si : 0;
+          exEi = (typeof st.exam === 'number') ? st.exam : -1;
           render();
         });
+
+        /* امتحانات: خمس مواد، عشر ورقات لكل مادة، أربع أجزاء والإجابات في آخر الورقة. */
+        var EX_URL = './assets/exams.json';
+        var exData = null, exState = 'idle', exPending = null, exEi = -1;
+        var AR_LETTERS = ['\u0623', '\u0628', '\u062c', '\u062f', '\u0647\u0640', '\u0648'];
+
+        function loadEx(cb) {
+          if (exData) return cb();
+          if (exState === 'loading') { exPending = cb; return; }
+          exState = 'loading';
+          fetch(EX_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (j) { exData = j; exState = 'ok'; var f = exPending; exPending = null; cb(); if (f && f !== cb) f(); })
+            .catch(function () { exState = 'error'; var f = exPending; exPending = null; cb(); if (f && f !== cb) f(); });
+        }
+        function exSubjects() {
+          return (exData && exData.subjects ? exData.subjects : []).filter(function (s) {
+            return s && s.exams && s.exams.length;
+          });
+        }
+        function exIcon(id) {
+          return id === 'micro' ? '\u{1F9A0}' : id === 'ethics' ? '\u2696\uFE0F' : id === 'english' ? '\u{1F4D8}' : id === 'physio' ? '\u{1FAC0}' : '\u{1F9EA}';
+        }
+        function renderExams() {
+          var b = clearBody();
+          if (exState === 'error') {
+            setTitle('امتحانات');
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F4C3}', 'مش قادر أحمّل الامتحانات', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
+            return;
+          }
+          if (!exData) {
+            setTitle('امتحانات');
+            b.classList.add('is-center');
+            b.appendChild(el('p', 'sz-load', 'بنجهّز الامتحانات…'));
+            loadEx(function () { if (openKey === 'exams') renderExams(); });
+            return;
+          }
+          var subs = exSubjects();
+          if (!subs.length) {
+            setTitle('امتحانات');
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F4C3}', 'لسه مفيش امتحانات', 'القسم لسه فاضي.'));
+            return;
+          }
+          if (level >= 2 && subs[si] && subs[si].exams[exEi]) { renderExamPaper(b, subs[si], subs[si].exams[exEi]); return; }
+          if (level >= 1 && subs[si]) { renderExamList(b, subs[si]); return; }
+          setTitle('امتحانات');
+          subs.forEach(function (s, i) {
+            var card = el('button', 'sz-subj');
+            card.type = 'button';
+            card.id = 'sz-ex-sub-' + i;
+            var top = el('div', 'sz-subj-top');
+            top.appendChild(el('span', 'sz-subj-ic', exIcon(s.subject)));
+            var txt = el('div', 'sz-subj-txt');
+            txt.appendChild(el('strong', 'sz-subj-name', s.name));
+            txt.appendChild(el('span', 'sz-subj-sub',
+              (s.code ? s.code + ' \u00b7 ' : '') + arNum(s.exams.length) + ' امتحانات'));
+            top.appendChild(txt);
+            top.appendChild(el('span', 'sz-subj-go', '\u2039'));
+            card.appendChild(top);
+            card.appendChild(el('span', 'sz-subj-mix', '٤ أجزاء: اختيار من متعدد \u00b7 توصيل \u00b7 أكمل \u00b7 مقالي'));
+            card.addEventListener('click', function () { openExSubject(i); });
+            b.appendChild(card);
+          });
+        }
+        function openExSubject(i) {
+          level = 1;
+          si = i || 0;
+          exEi = -1;
+          var subs = exSubjects();
+          setTitle(subs[si] ? subs[si].name : 'امتحانات');
+          try { history.pushState({ szSec: 'exams', level: 1, si: si, exam: -1 }, '', '#/exams/s' + si); } catch (e) {}
+          render();
+        }
+        function openExam(i) {
+          level = 2;
+          exEi = i;
+          var subs = exSubjects();
+          setTitle(subs[si].exams[exEi] ? subs[si].exams[exEi].title : 'امتحان');
+          try { history.pushState({ szSec: 'exams', level: 2, si: si, exam: exEi }, '', '#/exams/s' + si + '/e' + exEi); } catch (e) {}
+          render();
+        }
+        function exPart(title, hint) {
+          var p = el('div', 'sz-ex-part');
+          var h = el('div', 'sz-ex-part-h');
+          h.appendChild(el('strong', null, title));
+          if (hint) h.appendChild(el('span', 'sz-ex-hint', hint));
+          p.appendChild(h);
+          return p;
+        }
+        function exLine(parent, n, text, dir) {
+          var d = el('div', 'sz-ex-q');
+          var t = el('div', 'sz-ex-qt');
+          t.appendChild(el('span', 'sz-ex-n', arNum(n) + '.'));
+          var sp = el('span', null, text);
+          if (dir) { sp.setAttribute('dir', dir); d.setAttribute('dir', dir); d.style.textAlign = 'left'; }
+          t.appendChild(sp);
+          d.appendChild(t);
+          parent.appendChild(d);
+          return d;
+        }
+        function renderExamList(b, s) {
+          setTitle(s.name);
+          (s.exams || []).forEach(function (e, i) {
+            var row = el('button', 'sz-sum-row');
+            row.type = 'button';
+            row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C3}'));
+            var txt = el('div', 'sz-sum-txt');
+            txt.appendChild(el('strong', 'sz-sum-name', e.title));
+            var bits = [];
+            if (e.mcq && e.mcq.length) bits.push(arNum(e.mcq.length) + ' اختيار من متعدد');
+            if (e.match && e.match.length) bits.push(arNum(e.match.length) + ' توصيل');
+            if (e.fill && e.fill.length) bits.push(arNum(e.fill.length) + ' أكمل');
+            if (e.essay && e.essay.length) bits.push(arNum(e.essay.length) + ' مقالي');
+            txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
+            row.appendChild(txt);
+            row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            row.addEventListener('click', function () { openExam(i); });
+            b.appendChild(row);
+          });
+        }
+        function renderExamPaper(b, s, e) {
+          setTitle(e.title);
+          var head = el('div', 'sz-ex-head');
+          head.appendChild(el('strong', null, e.title));
+          var sub = el('span', null, s.name + (s.code ? ' \u00b7 ' + s.code : '') + ' \u00b7 ' +
+            arNum((e.mcq || []).length) + ' اختيار \u00b7 ' + arNum((e.match || []).length) + ' توصيل \u00b7 ' +
+            arNum((e.fill || []).length) + ' أكمل \u00b7 ' + arNum((e.essay || []).length) + ' مقالي \u00b7 الإجابات في آخر الورقة');
+          head.appendChild(sub);
+          b.appendChild(head);
+
+          if (e.mcq && e.mcq.length) {
+            var p1 = exPart('الجزء الأول \u00b7 اختيار من متعدد', 'اختر إجابة واحدة');
+            e.mcq.forEach(function (q, i) {
+              var d = exLine(p1, i + 1, q.q, 'ltr');
+              (q.options || []).forEach(function (o, j) {
+                var op = el('div', 'sz-ex-opt');
+                op.setAttribute('dir', 'ltr');
+                op.style.textAlign = 'left';
+                op.appendChild(el('b', null, LETTERS[j] + ')'));
+                var ot = el('span', null, ' ' + o);
+                ot.setAttribute('dir', 'ltr');
+                op.appendChild(ot);
+                d.appendChild(op);
+              });
+            });
+            b.appendChild(p1);
+          }
+
+          if (e.match && e.match.length) {
+            var p2 = exPart('الجزء الثاني \u00b7 توصيل', 'وصّل كل بند برقمه');
+            var rot = e.match.length > 2 ? 2 : 1;
+            e.match.forEach(function (m, i) { exLine(p2, i + 1, m.left, 'ltr'); });
+            var rights = e.match.map(function (m) { return m.right; });
+            var shown = rights.slice(rot).concat(rights.slice(0, rot));
+            shown.forEach(function (r, k) {
+              var d = el('div', 'sz-ex-q');
+              d.setAttribute('dir', 'ltr');
+              d.style.textAlign = 'left';
+              var t = el('div', 'sz-ex-qt');
+              t.appendChild(el('span', 'sz-ex-n', AR_LETTERS[k] + ')'));
+              var sp = el('span', null, r);
+              sp.setAttribute('dir', 'ltr');
+              t.appendChild(sp);
+              d.appendChild(t);
+              p2.appendChild(d);
+            });
+            b.appendChild(p2);
+          }
+
+          if (e.fill && e.fill.length) {
+            var p3 = exPart('الجزء الثالث \u00b7 أكمل', 'كلمة أو رقم في كل فراغ');
+            e.fill.forEach(function (f, i) { exLine(p3, i + 1, f.q, 'ltr'); });
+            b.appendChild(p3);
+          }
+
+          if (e.essay && e.essay.length) {
+            var p4 = exPart('الجزء الرابع \u00b7 مقالي', 'اكتب إجابة قصيرة');
+            e.essay.forEach(function (q, i) { exLine(p4, i + 1, q.q, 'ltr'); });
+            b.appendChild(p4);
+          }
+
+          var ans = exPart('الإجابات', 'راجع بعد ما تحل');
+          function ansLine(k, text, dir) {
+            var d = el('div', 'sz-ex-ansline');
+            d.appendChild(el('span', 'sz-ex-key', arNum(k) + '.'));
+            var sp = el('span', null, text);
+            if (dir) { sp.setAttribute('dir', dir); d.setAttribute('dir', dir); d.style.textAlign = 'left'; }
+            d.appendChild(sp);
+            ans.appendChild(d);
+          }
+          (e.mcq || []).forEach(function (q, i) {
+            ansLine(i + 1, LETTERS[q.answer] + ' \u2014 ' + (q.options || [])[q.answer], 'ltr');
+          });
+          (e.match || []).forEach(function (m, i) {
+            var k = (i - rot + e.match.length) % e.match.length;
+            ansLine(i + 1, AR_LETTERS[k] + ' \u2014 ' + m.right, 'ltr');
+          });
+          (e.fill || []).forEach(function (f, i) { ansLine(i + 1, f.answer, 'ltr'); });
+          (e.essay || []).forEach(function (q, i) { ansLine(i + 1, q.answer, null); });
+          b.appendChild(ans);
+        }
 
         function rows() {
           var tabs = document.querySelector('.cp-tabs');
@@ -891,6 +1116,21 @@
 
         function all() { rows(); }
         all();
+        (function () {
+          var m = /^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?/.exec(location.hash || '');
+          if (!m) return;
+          var key = m[1];
+          var i = m[2] ? parseInt(m[2], 10) : 0;
+          var j = m[3] ? parseInt(m[3], 10) : -1;
+          setTimeout(function () {
+            show(key, false);
+            si = i || 0;
+            if (key === 'notes') { sumSi = si; level = si ? 1 : 0; }
+            else if (key === 'exams') { exEi = j; level = j >= 0 ? 2 : (si ? 1 : 0); }
+            else { quiz = j; level = j >= 0 ? 2 : (si ? 1 : 0); }
+            render();
+          }, 80);
+        })();
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
