@@ -2024,7 +2024,8 @@
   </script>
 <style id="sz-find-css">
   /* صندوق البحث: بيقعد بين صف الصلاة والتابات التلاتة، ونتايجه بتفتح في لوحة كاملة */
-  #sz-find-bar{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 14px;
+  .cp-tabs{flex-wrap:wrap}
+  #sz-find-bar{flex:1 1 100%;order:-1;margin:0 0 6px;display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 14px;
     border:1px solid #b7dcc8;border-radius:14px;background:#fff;color:#4a6572;font:inherit;
     font-size:14px;text-align:start;cursor:pointer;box-shadow:0 1px 4px #0f513214;box-sizing:border-box}
   #sz-find-bar .sz-find-ic{font-size:15px;line-height:1}
@@ -2310,7 +2311,7 @@
     var app2 = window.__szApp;
     close();
     if (!app2 || !app2.openSummary) return;
-    app2.openSummary(it);
+    app2.openSummary({ title: it.t, file: it.f, dir: it.d, pages: it.n });
     setTimeout(function () {
       var imgs = document.querySelectorAll('#sz-sum-pages img');
       var img = imgs[page - 1];
@@ -2332,11 +2333,11 @@
     return b;
   }
   function place() {
-    /* البار بيقعد قبل صف التابات التلاتة، عشان التابات تفضل ملزوقة في ليستة الأيام. */
+    /* البار جوه صف التابات نفسَه، سطر فوق التلاتة، عشان التابات تفضل ملزوقة في ليستة الأيام. */
     var tabs = document.querySelector('.cp-tabs');
-    if (!tabs || !tabs.parentElement) return;
+    if (!tabs) return;
     var b = bar();
-    if (tabs.previousSibling !== b) tabs.parentElement.insertBefore(b, tabs);
+    if (tabs.firstChild !== b) tabs.insertBefore(b, tabs.firstChild);
   }
   place();
   [400, 1500, 4000].forEach(function (ms) { setTimeout(place, ms); });
