@@ -543,7 +543,7 @@
             txt.appendChild(el('strong', 'sz-sum-name', it.title));
             if (it.week || it.src) {
               var src = el('span', 'sz-sum-src');
-              if (it.week) src.appendChild(el('span', null, 'الأسبوع ' + arNum(it.week)));
+              if (it.week) src.appendChild(el('span', null, 'الأسبوع ' + it.week));
               if (it.src) {
                 if (it.week) src.appendChild(el('span', null, '\u00b7'));
                 var fn = el('span', 'sz-sum-file', it.src);
@@ -554,7 +554,7 @@
             }
             var bits = [];
             if (it.ar) bits.push(it.ar);
-            bits.push(arNum(it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));
+            bits.push((it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));
             txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
             row.appendChild(txt);
             row.appendChild(el('span', 'sz-sum-go', '\u2039'));
