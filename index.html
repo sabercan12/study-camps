@@ -337,7 +337,7 @@
         ];
         var DONE_KEY = 'sz.qbank.done.v1';
         var DATA_URL = './assets/qbank.json';
-        var LETTERS = 'ABCD';
+        var LETTERS = 'ABCDEFGHIJ';
         var openKey = null, level = 0, quiz = -1, si = 0, data = null, loadState = 'idle', pending = null;
 
         function el(tag, cls, txt) {
@@ -473,7 +473,7 @@
             card.type = 'button';
             card.id = 'sz-subj-' + i;
             var top = el('div', 'sz-subj-top');
-            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : '\u{1F9EA}'));
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : '\u{1F9EA}'));
             var txt = el('div', 'sz-subj-txt');
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
