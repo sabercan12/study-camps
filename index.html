@@ -1775,6 +1775,7 @@
     var ABACUS_GET = 'https://abacus.jasoncameron.dev/get/saber-camps/';
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
+    var SLOT_STORE = 'camps3.slot.v1';
     /* قفل التسجيل: مسموح بس للـ ID اللي في شيت الزوار وقت القفل، محفوظين كـ hash مش كأرقام */
     var SZ_WL_SALT = 'sz-2026-wl';
     var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a','3c07b9b7e2cf3b8aa255f9b6d743bd454a582f9ca013e6b63b7bf39c9c401225','2671141bfa1e2674bc26bca0c02551a33eb0b2fc00e422a9066bb49f2e719928'];
@@ -1830,6 +1831,10 @@
       if (j && j.error && String(j.error).indexOf('Key not found') >= 0) return 0;
       return -1;
     }
+    /* المكان اللي الجهاز حجزه: لو الإرسال فشل وحاول تاني، بيرجع لنفس المكان بدل ما ياخد مكان جديد */
+    function heldSlot(k){ try { var o = JSON.parse(ls(SLOT_STORE) || 'null'); return (o && o.k === k && typeof o.v === 'number') ? o.v : 0; } catch(e){ return 0; } }
+    function keepSlot(k, v){ try { localStorage.setItem(SLOT_STORE, JSON.stringify({k:k, v:v})); } catch(e){} }
+    function dropSlot(){ try { localStorage.removeItem(SLOT_STORE); } catch(e){} }
     function abGet(k){ try { return fetch(ABACUS_GET + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(abNum).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     function abClaim(k){ try { return fetch(ABACUS + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var v = abNum(j); return v < 0 ? -1 : v; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     /* لينك من غير عدّ: ?nc=1 بيفتح التطبيق من غير ما يزوّد أي عدّاد (بنستخدمه في الفحص والصور) */
@@ -1923,8 +1928,11 @@
         if (fu) fu.style.display = 'block';
         if (sb) sb.textContent = 'التسجيل اتقفل تاني — العدد اكتمل.';
       }
-      if (openNow) { abGet(SLOT).then(function(n){ if (n >= CAP) full(); }); }
-      else { abGet(SLOT_NOW).then(function(n){ if (n >= CAP_NOW) full(); }); }
+      /* لو الجهاز حاجز مكان بالفعل (إرسال فشل قبل كده) منقفلوش عليه حتى لو العدّاد وصل للسقف */
+      if (!heldSlot(openNow ? SLOT : SLOT_NOW)) {
+        if (openNow) { abGet(SLOT).then(function(n){ if (n >= CAP) full(); }); }
+        else { abGet(SLOT_NOW).then(function(n){ if (n >= CAP_NOW) full(); }); }
+      }
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
@@ -1947,7 +1955,7 @@
                 'الوقت': new Date().toISOString()
               })
             }).then(function(r){ return r.json(); }).then(function(j){
-              if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); close(); }
+              if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); dropSlot(); close(); }
               else { errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block'; }
             }).catch(function(){
               errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
@@ -1957,9 +1965,14 @@
         szAllowed(i).then(function(ok){
           if (ok) { send(); return; }
           var win = Date.now() >= OPEN_AT;
-          abClaim(win ? SLOT : SLOT_NOW).then(function(v){
+          var key = win ? SLOT : SLOT_NOW;
+          var cap = win ? CAP : CAP_NOW;
+          var held = heldSlot(key);
+          if (held && held <= cap) { send(); return; }
+          abClaim(key).then(function(v){
             if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
-            if (v > (win ? CAP : CAP_NOW)) { full(); return; }
+            if (v > cap) { full(); return; }
+            keepSlot(key, v);
             send();
           });
         });
