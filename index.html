@@ -1320,10 +1320,10 @@
   })();
   </script>
   <style id="sz-adhkar-css">
-    .sz-adhkar{margin:8px 0 0;height:32px;width:100%;max-width:100%;box-sizing:border-box;display:flex;
-      align-items:center;justify-content:center;padding:0 12px;border-radius:11px;background:#f4fbf7;
-      border:1px solid #dfeae3;overflow:hidden}
-    .sz-adhkar-t{font-size:12.5px;font-weight:700;color:#0f5132;line-height:1.2;white-space:nowrap;
+    .sz-adhkar{margin:8px 0 0;width:100%;max-width:100%;box-sizing:border-box;display:flex;
+      align-items:center;justify-content:center;padding:7px 12px;border-radius:12px;
+      background:#f1faf5;border:1px solid #d7e7dd;overflow:hidden}
+    .sz-adhkar-t{font-size:15px;font-weight:800;color:#0a3d24;line-height:1.35;white-space:nowrap;
       overflow:hidden;text-overflow:ellipsis;opacity:1;transition:opacity .45s ease;max-width:100%}
     @media (prefers-reduced-motion: reduce){ .sz-adhkar-t{transition:none} }
   </style>
@@ -1335,7 +1335,7 @@
       'لا حول ولا قوة إلا بالله',
       'اللهم صلِّ وسلِّم على نبينا محمد',
       'ربِّ زدني علماً',
-      'اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً',
+      'اللهم لا سهل إلا ما جعلته سهلاً',
       'أستغفر الله وأتوب إليه'
     ];
     var EVERY = 6000;
@@ -1362,16 +1362,28 @@
       return true;
     }
 
-    /* مقاس الخط حسب طول الذكر: الأذكار الطويلة بتصغر شوية عشان تفضل سطر واحد */
-    function sizeFor(t){
-      var n = t ? t.length : 0;
-      if (n <= 38) return 12.5;
-      if (n <= 50) return 11;
-      return 10;
-    }
+    /* مقاس الخط: 15px والأرضية 13px، ولو لسه مش داخل بيسيب علامة للفحص */
+    var BASE = 15, FLOOR = 13;
     function fit(){
       if (!txt) return;
-      txt.style.fontSize = sizeFor(txt.textContent) === 12.5 ? '' : sizeFor(txt.textContent) + 'px';
+      txt.style.fontSize = '';
+      var box = txt.getBoundingClientRect().width;
+      if (!box) return;
+      var w = 0;
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(txt);
+        w = r.getBoundingClientRect().width;
+        if (r.detach) r.detach();
+      } catch (e) { w = 0; }
+      if (!w || w <= box - 1) { stripEl && stripEl.removeAttribute('data-over'); return; }
+      var target = Math.floor(BASE * (box - 2) / w * 10) / 10;
+      if (target < FLOOR) target = FLOOR;
+      txt.style.fontSize = target === BASE ? '' : target + 'px';
+      if (stripEl) {
+        if (target <= FLOOR && w > box - 1) stripEl.setAttribute('data-over', txt.textContent);
+        else stripEl.removeAttribute('data-over');
+      }
     }
 
     function next(){
