@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>زوار معسكرات المذاكرة</title>
+<style>
+  :root{ --green:#0f5132; --teal:#17505f; --bg:#f3f7f4; --line:#d7e5dd; --muted:#5b7b6f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:#122a22;
+        font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif; }
+  .wrap{ max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+  header{ background:var(--green); color:#fff; border-radius:18px; padding:18px 18px 16px; box-shadow:0 10px 26px rgba(15,81,50,.18); }
+  header h1{ margin:0; font-size:19px; font-weight:800; }
+  header p{ margin:6px 0 0; font-size:12px; opacity:.85; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .card .k{ font-size:11.5px; color:var(--muted); font-weight:700; }
+  .card .v{ font-size:26px; font-weight:800; color:var(--teal); margin-top:6px; line-height:1; }
+  .card .v small{ font-size:12px; color:var(--muted); font-weight:700; }
+  h2{ font-size:14px; margin:20px 2px 8px; color:var(--green); }
+  table{ width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  th,td{ padding:10px 12px; font-size:12.5px; text-align:right; border-bottom:1px solid #eef4f0; }
+  th{ background:#e8f1eb; color:var(--green); font-weight:800; }
+  tr:last-child td{ border-bottom:0; }
+  .bar{ height:7px; background:#e6efe9; border-radius:99px; overflow:hidden; }
+  .bar i{ display:block; height:100%; background:var(--teal); }
+  .note{ margin-top:14px; font-size:11.5px; color:var(--muted); line-height:1.7; }
+  .err{ background:#fff3f2; border:1px solid #f3c6c2; color:#b3261e; border-radius:14px; padding:12px; font-size:12.5px; font-weight:700; margin-top:14px; display:none; }
+  .empty{ text-align:center; color:var(--muted); font-size:12.5px; padding:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>زوار معسكرات المذاكرة</h1>
+    <p>العدّاد بيتحدّث مع كل فتح للتطبيق. الأسماء والـ ID في شيت جوجل الخاص بيك.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="k">إجمالي الفتحات</div><div class="v" id="total">—</div></div>
+    <div class="card"><div class="k">أجهزة مختلفة سجّلت</div><div class="v" id="people">—</div></div>
+    <div class="card"><div class="k">موبايل</div><div class="v" id="phone">—</div></div>
+    <div class="card"><div class="k">كمبيوتر / تابلت</div><div class="v" id="desktop">—</div></div>
+  </div>
+
+  <div class="err" id="err">مش قادر أوصل لبيانات الزوار دلوقتي. جرّب تحديث الصفحة بعد شوية.</div>
+
+  <h2>الفتحات حسب الدولة</h2>
+  <table id="ct"><thead><tr><th>الدولة</th><th>عدد الفتحات</th><th style="width:34%"></th></tr></thead><tbody></tbody></table>
+
+  <h2>الفتحات حسب الجهاز</h2>
+  <table id="dt"><thead><tr><th>الجهاز</th><th>عدد الفتحات</th><th style="width:34%"></th></tr></thead><tbody></tbody></table>
+
+  <p class="note">الصفحة دي بتقرأ الأرقام من خدمة التجميع بس، ومش بتعرض أي أسماء أو ID. قائمة الأسماء والـ ID بتفتحها من شيت جوجل.</p>
+</div>
+<script>
+  var ABACUS = 'https://abacus.jasoncameron.dev/get/saber-camps/';
+  var COUNTRIES = [['EG','مصر'],['SA','السعودية'],['AE','الإمارات'],['KW','الكويت'],['QA','قطر'],['BH','البحرين'],['OM','عمان'],['JO','الأردن'],['SD','السودان'],['LY','ليبيا'],['SY','سوريا'],['IQ','العراق'],['PS','فلسطين'],['LB','لبنان'],['YE','اليمن'],['MA','المغرب'],['DZ','الجزائر'],['TN','تونس'],['TR','تركيا'],['US','أمريكا'],['GB','بريطانيا'],['DE','ألمانيا'],['FR','فرنسا'],['CA','كندا'],['AU','أستراليا'],['IN','الهند'],['PK','باكستان'],['PH','الفلبين'],['NG','نيجيريا'],['KE','كينيا']];
+  var deviceNames = { phone:'موبايل', tablet:'تابلت', computer:'كمبيوتر' };
+  function row(label, n, max){
+    var pct = max ? Math.round(n * 100 / max) : 0;
+    return '<tr><td>' + label + '</td><td>' + n + '</td><td><div class="bar"><i style="width:' + pct + '%"></i></div></td></tr>';
+  }
+  function render(d){
+    document.getElementById('total').textContent = d.visits || 0;
+    document.getElementById('people').textContent = (d.people === null || d.people === undefined) ? '—' : d.people;
+    var dev = d.byDevice || {};
+    document.getElementById('phone').textContent = (dev.phone || 0) + (dev.tablet || 0);
+    document.getElementById('desktop').textContent = dev.computer || 0;
+    var ct = (d.byCountry || []).slice(0, 25);
+    var maxC = ct.length ? ct[0][1] : 0;
+    document.querySelector('#ct tbody').innerHTML = ct.length
+      ? ct.map(function(r){ return row(r[0] || 'غير معروف', r[1], maxC); }).join('')
+      : '<tr><td colspan="3" class="empty">لسه مفيش زيارات مسجّلة</td></tr>';
+    var dl = Object.keys(dev).sort(function(a,b){ return dev[b]-dev[a]; });
+    var maxD = dl.length ? dev[dl[0]] : 0;
+    document.querySelector('#dt tbody').innerHTML = dl.length
+      ? dl.map(function(k){ return row(deviceNames[k] || k, dev[k], maxD); }).join('')
+      : '<tr><td colspan="3" class="empty">لسه مفيش بيانات</td></tr>';
+  }
+  function fail(){ document.getElementById('err').style.display = 'block'; }
+  function get(key){
+    return fetch(ABACUS + key, {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : {value:0}; })
+      .then(function(j){ return (j && j.value) || 0; })
+      .catch(function(){ return 0; });
+  }
+  function boot(){
+    Promise.all([get('visits'), get('device-phone'), get('device-tablet'), get('device-computer'),
+                 Promise.all(COUNTRIES.map(function(c){ return get('country-' + c[0]); }))])
+      .then(function(r){
+        var dev = { phone:r[1], tablet:r[2], computer:r[3] };
+        var byCountry = [];
+        COUNTRIES.forEach(function(c, i){ if (r[4][i]) byCountry.push([c[1] + ' (' + c[0] + ')', r[4][i]]); });
+        byCountry.sort(function(a,b){ return b[1]-a[1]; });
+        render({ visits:r[0], people:null, byDevice:dev, byCountry:byCountry });
+      })
+      .catch(fail);
+  }
+  boot();
+</script>
+</body>
+</html>
