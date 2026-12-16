@@ -133,6 +133,45 @@
      "dir": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1/"
     }
    ]
+  },
+  {
+   "id": "physiology",
+   "name": "فسيولوجي",
+   "code": "MED121",
+   "items": [
+    {
+     "title": "Blood 3 — Blood Groups",
+     "ar": "فصائل الدم",
+     "pages": 5,
+     "file": "assets/summaries/physio-blood-3-blood-groups-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-blood-3-blood-groups-v1/"
+    },
+    {
+     "title": "The Cardiovascular System",
+     "ar": "الجهاز الدوري",
+     "pages": 5,
+     "file": "assets/summaries/physio-cardiovascular-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-cardiovascular-system-v1/"
+    },
+    {
+     "title": "The Nervous System",
+     "ar": "الجهاز العصبي",
+     "pages": 4,
+     "file": "assets/summaries/physio-nervous-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-nervous-system-v1/"
+    },
+    {
+     "title": "The Endocrine System",
+     "ar": "الغدد",
+     "pages": 6,
+     "file": "assets/summaries/physio-endocrine-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-endocrine-system-v1/"
+    }
+   ]
   }
  ]
 }
