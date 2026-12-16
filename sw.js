@@ -1,8 +1,16 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets */
-const CACHE = 'camps-v80';
+const CACHE = 'camps-v81';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/summaries.json', 'assets/exams.json',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
-  'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2'];
+  'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2',
+  'assets/fonts/tajawal-400-arabic.woff2',
+  'assets/fonts/tajawal-400-latin.woff2',
+  'assets/fonts/tajawal-500-arabic.woff2',
+  'assets/fonts/tajawal-500-latin.woff2',
+  'assets/fonts/tajawal-700-arabic.woff2',
+  'assets/fonts/tajawal-700-latin.woff2',
+  'assets/fonts/tajawal-800-arabic.woff2',
+  'assets/fonts/tajawal-800-latin.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
