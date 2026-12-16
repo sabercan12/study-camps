@@ -352,6 +352,146 @@
      "src": "kidney.pptx"
     }
    ]
+  },
+  {
+   "id": "ethics",
+   "name": "أخلاقيات المهنة والتشريعات",
+   "code": "NUR111",
+   "dp": "",
+   "items": [
+    {
+     "lec": 1,
+     "title": "Introduction to Ethics and Professional Practice",
+     "ar": "مقدمة في الأخلاقيات وأخلاقيات المهنة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-01-introduction.pdf",
+     "dir": "assets/summaries/ethics-lecture-01-introduction/",
+     "added": "2026-12-16",
+     "week": 1,
+     "src": "Nursing_Ethics Lecture_1.pptx"
+    },
+    {
+     "lec": 2,
+     "title": "Ethical Principles in Practice",
+     "ar": "المبادئ الأخلاقية في الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-02-principles.pdf",
+     "dir": "assets/summaries/ethics-lecture-02-principles/",
+     "added": "2026-12-16",
+     "week": 3,
+     "src": "Nursing_Ethics_Ethical_Principles.pptx"
+    },
+    {
+     "lec": 3,
+     "title": "The Nursing Code of Ethics",
+     "ar": "ميثاق أخلاقيات مهنة التمريض",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-03-code-of-ethics.pdf",
+     "dir": "assets/summaries/ethics-lecture-03-code-of-ethics/",
+     "added": "2026-12-16",
+     "week": 3,
+     "src": "Nursing_Ethics_Code_of_Ethics.pptx"
+    },
+    {
+     "lec": 4,
+     "title": "Standards of Practice",
+     "ar": "معايير الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-04-standards-of-practice.pdf",
+     "dir": "assets/summaries/ethics-lecture-04-standards-of-practice/",
+     "added": "2026-12-16",
+     "week": 5,
+     "src": "Nursing ethics lec 4.pdf"
+    },
+    {
+     "lec": 5,
+     "title": "Crimes and Torts",
+     "ar": "الجرائم والأخطاء المدنية",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-05-crimes-and-torts.pdf",
+     "dir": "assets/summaries/ethics-lecture-05-crimes-and-torts/",
+     "added": "2026-12-16",
+     "week": 6,
+     "src": "Crimes and torts.pdf"
+    },
+    {
+     "lec": 6,
+     "title": "Negligence and Malpractice",
+     "ar": "الإهمال وسوء الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-06-negligence-and-malpractice.pdf",
+     "dir": "assets/summaries/ethics-lecture-06-negligence-and-malpractice/",
+     "added": "2026-12-16",
+     "week": 7,
+     "src": "Negligence and malpractices.pdf"
+    },
+    {
+     "lec": 7,
+     "title": "The Nurse's Rights and Responsibilities",
+     "ar": "حقوق الممرض ومسؤولياته",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-07-nurse-rights.pdf",
+     "dir": "assets/summaries/ethics-lecture-07-nurse-rights/",
+     "added": "2026-12-16",
+     "week": 9,
+     "src": "Nursings rights and responsibilities 7TH.pptx"
+    },
+    {
+     "lec": 8,
+     "title": "Patient Rights and Responsibilities",
+     "ar": "حقوق المريض ومسؤولياته",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-08-patient-responsibilities.pdf",
+     "dir": "assets/summaries/ethics-lecture-08-patient-responsibilities/",
+     "added": "2026-12-16",
+     "week": 9,
+     "src": "Nursings rights and responsibilities 7TH.pptx"
+    },
+    {
+     "lec": 9,
+     "title": "The Ethical Dilemma",
+     "ar": "المعضلة الأخلاقية",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-09-ethical-dilemma.pdf",
+     "dir": "assets/summaries/ethics-lecture-09-ethical-dilemma/",
+     "added": "2026-12-16",
+     "week": 11,
+     "src": "Chapter (9) Ethical dilemma and decision making.pptx"
+    },
+    {
+     "lec": 10,
+     "title": "Ethical Decision Making",
+     "ar": "اتخاذ القرار الأخلاقي",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-10-ethical-decision-making.pdf",
+     "dir": "assets/summaries/ethics-lecture-10-ethical-decision-making/",
+     "added": "2026-12-16",
+     "week": 11,
+     "src": "Chapter (9) Ethical dilemma and decision making.pptx"
+    },
+    {
+     "lec": 11,
+     "title": "Informed Consent",
+     "ar": "الموافقة المستنيرة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-11-informed-consent.pdf",
+     "dir": "assets/summaries/ethics-lecture-11-informed-consent/",
+     "added": "2026-12-16",
+     "week": 10,
+     "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
+    },
+    {
+     "lec": 12,
+     "title": "Ethical Issues in Nursing",
+     "ar": "القضايا الأخلاقية في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-12-ethical-issues.pdf",
+     "dir": "assets/summaries/ethics-lecture-12-ethical-issues/",
+     "added": "2026-12-16",
+     "week": 10,
+     "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
+    }
+   ]
   }
  ]
 }
