@@ -644,7 +644,7 @@
             ftxt.appendChild(el('strong', 'sz-sum-name', 'مراجعة نهائية'));
             var fb = [s.final.kind === 'review' ? 'مراجعة مركزة لأهم نقاط المادة' : 'كل المحاضرات في ملف واحد'];
             fb.push(arNum(s.final.pages) + ' صفحة');
-            if (s.final.size_mb) fb.push(s.final.size_mb + ' ميجا');
+            if (s.final.size_mb) fb.push(arNum(s.final.size_mb) + ' ميجا');
             ftxt.appendChild(el('span', 'sz-sum-sub', fb.join(' \u00b7 ')));
             frow.appendChild(ftxt);
             frow.appendChild(el('span', 'sz-sum-go', '\u2039'));
