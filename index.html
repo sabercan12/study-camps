@@ -1223,7 +1223,8 @@
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
-        if (!n || !i) { errEl.style.display = 'block'; return; }
+        if (!n || !i) { errEl.textContent = 'لازم تكتب الاسم والـ ID عشان تكمل.'; errEl.style.display = 'block'; return; }
+        if (!/^22610[0-9]{3,}$/.test(i)) { errEl.textContent = 'الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'; errEl.style.display = 'block'; return; }
         errEl.style.display = 'none';
         var d = device();
         geo(function(g){
