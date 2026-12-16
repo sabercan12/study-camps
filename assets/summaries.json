@@ -36,6 +36,22 @@
      "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/nursing-health-and-wellness-v1/"
+    },
+    {
+     "title": "The Nursing Process",
+     "ar": "العملية التمريضية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-the-nursing-process-v1/"
+    },
+    {
+     "title": "Communication in Nursing",
+     "ar": "التواصل في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-communication-in-nursing-v1/"
     }
    ]
   }
