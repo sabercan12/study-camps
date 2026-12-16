@@ -182,6 +182,21 @@
       .sz-mist.is-empty .sz-quiz-name{color:#0f5132}
       .sz-mist.is-empty .sz-quiz-count{background:#eef7f2;color:#0f5132}
       .sz-mist.is-empty .sz-mist-sub{color:#4a6572}
+      .sz-exam{margin:0 0 12px;border:1px solid #cfe5da;background:linear-gradient(180deg,#f2fbf6,#ffffff)}
+      .sz-exam .sz-quiz-name{color:#0f5132}
+      .sz-ex-t{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:#0f5132;padding:2px 10px;border-radius:8px;background:#eef7f2}
+      .sz-ex-t.is-low{background:#fbeaea;color:#8a1c1c}
+      .sz-ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .sz-ex-btn{flex:1 1 auto;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #cfe5da;background:#fff;color:#0f5132;font-size:13px;font-weight:700;cursor:pointer}
+      .sz-ex-btn.is-main{background:#0f5132;color:#fff;border-color:#0f5132}
+      .sz-ex-pick{display:flex;flex-direction:column;gap:8px}
+      .sz-ex-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #cfe5da;background:#fff;color:#0f5132;font-size:13.5px;cursor:pointer}
+      .sz-ex-opt.is-on{border-color:#0f5132;background:#eef7f2}
+      .sz-ex-note{margin:10px 0 0;font-size:12px;line-height:1.7;color:#4a6572}
+      .sz-ex-score{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:6px 0 4px}
+      .sz-ex-score b{font-size:34px;color:#0f5132;line-height:1}
+      .sz-ex-score span{font-size:14px;color:#4a6572}
+      .sz-ex-meta{text-align:center;font-size:12.5px;color:#4a6572;margin:0 0 14px}
       .sz-qbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;
         margin:0 -14px 12px;padding:12px 14px;background:#fff;border-bottom:1px solid #d7e9df;box-shadow:0 4px 12px rgba(15,81,50,.07)}
       .sz-qbar-t{font-size:13px;color:#0f5132}
@@ -707,7 +722,8 @@
             loadData(function () { if (openKey === 'bank') renderBank(); });
             return;
           }
-          if (level === 2) renderQuiz(b);
+          if (level === 3) renderExamView(b);
+          else if (level === 2) renderQuiz(b);
           else if (level === 1) renderQuizList(b);
           else renderBankHome(b);
         }
@@ -717,6 +733,19 @@
 
         function renderBankHome(b) {
           setTitle('بنك الأسئلة');
+          var exSt = examLoad();
+          var exCard = el('button', 'sz-quiz sz-exam');
+          exCard.type = 'button';
+          exCard.id = 'sz-exam';
+          var exHead = el('div', 'sz-quiz-head');
+          exHead.appendChild(el('strong', 'sz-quiz-name', '\u23F1\uFE0F امتحان تجريبي'));
+          exHead.appendChild(el('span', 'sz-quiz-count', arNum(20)));
+          exCard.appendChild(exHead);
+          exCard.appendChild(el('span', 'sz-mist-sub', exSt && !exSt.fin
+            ? 'فيه امتحان شغال — اضغط تكمل'
+            : '٢٠ سؤال عشوائي من أي مادة · تختار الوقت بنفسك'));
+          exCard.addEventListener('click', function () { openExam(); });
+          b.appendChild(exCard);
           data.subjects.forEach(function (s, i) {
             var total = s.q.length;
             var card = el('button', 'sz-subj');
@@ -870,6 +899,276 @@
           }
           var items = quizQuestions(quiz);
           t.textContent = 'خلصت ' + arNum(doneInList(items)) + ' من ' + arNum(items.length);
+        }
+
+        /* امتحان تجريبي مؤقت */
+        var EX_KEY = 'sz.qbank.exam.v1';
+        var exTimer = null, exPick = -1;
+
+        function examLoad() { try { return JSON.parse(localStorage.getItem(EX_KEY) || 'null'); } catch (e) { return null; } }
+        function examSave(st) {
+          try { if (st) localStorage.setItem(EX_KEY, JSON.stringify(st)); else localStorage.removeItem(EX_KEY); } catch (e) {}
+        }
+        function exStop() { if (exTimer) { clearInterval(exTimer); exTimer = null; } }
+        function exPad(n) { return n < 10 ? ('\u0660' + arNum(n)) : arNum(n); }
+        function exClock(ms) {
+          if (ms < 0) ms = 0;
+          var tot = Math.round(ms / 1000), m = Math.floor(tot / 60), sec = tot % 60;
+          return exPad(m) + ':' + exPad(sec);
+        }
+        function answeredOf(s) { return (s.q || []).filter(function (q) { return !q.na && typeof q.a === 'number'; }); }
+        function qOf(s, n) {
+          var hit = null;
+          (s.q || []).forEach(function (q) { if (q.n === n) hit = q; });
+          return hit;
+        }
+        function openExam() {
+          level = 3;
+          quiz = -1;
+          exPick = -1;
+          try { history.pushState({ szSec: 'bank', level: 3, quiz: -1, si: si }, '', '#/bank/x'); } catch (e) {}
+          render();
+        }
+        function exTick() {
+          var st = examLoad();
+          if (!st || st.fin) { exStop(); return; }
+          var left = st.endsAt - Date.now();
+          var t = document.getElementById('sz-ex-t');
+          if (t) {
+            t.textContent = exClock(left);
+            if (left <= 60000) t.classList.add('is-low');
+          }
+          if (left <= 0) finishExam();
+        }
+        function exStart() { exStop(); exTimer = setInterval(exTick, 1000); }
+        function startExam(i, dur) {
+          var s = data.subjects[i];
+          var pool = answeredOf(s).slice();
+          for (var k = pool.length - 1; k > 0; k--) {
+            var r = Math.floor(Math.random() * (k + 1));
+            var tmp = pool[k]; pool[k] = pool[r]; pool[r] = tmp;
+          }
+          pool = pool.slice(0, 20);
+          var now = Date.now();
+          examSave({ si: i, dur: dur, ids: pool.map(function (q) { return q.n; }), idx: 0, ans: {},
+            startedAt: now, endsAt: now + dur * 60000, fin: false });
+          si = i;
+          render();
+        }
+        function finishExam() {
+          exStop();
+          var st = examLoad();
+          if (!st || st.fin) { render(); return; }
+          var s = data.subjects[st.si];
+          var now = Date.now();
+          var used = Math.min(now, st.endsAt) - st.startedAt;
+          if (used < 0) used = 0;
+          var score = 0, wrong = [], blank = 0;
+          st.ids.forEach(function (n) {
+            var q = qOf(s, n);
+            if (!q) return;
+            var a = st.ans[n];
+            if (typeof a !== 'number') { blank++; return; }
+            if (a === q.a) { score++; setDone(s.dp + n, 1); }
+            else { wrong.push(n); setDone(s.dp + n, 'w'); }
+          });
+          st.fin = true; st.score = score; st.used = used; st.wrong = wrong; st.blank = blank;
+          examSave(st);
+          render();
+        }
+        function renderExamView(b) {
+          var st = examLoad();
+          if (st && !st.fin) {
+            if (st.endsAt - Date.now() <= 0) { finishExam(); return; }
+            renderExamRun(b, st);
+            return;
+          }
+          if (st && st.fin) { renderExamDone(b, st); return; }
+          renderExamStart(b);
+        }
+        function renderExamStart(b) {
+          setTitle('امتحان تجريبي');
+          if (exPick < 0) {
+            b.appendChild(el('p', 'sz-ex-note', 'اختار المادة الأول، وبعدها الوقت. الأسئلة بتتسحب عشوائي من اللي ليه إجابة على المنصة بس.'));
+            data.subjects.forEach(function (s, i) {
+              var n = answeredOf(s).length;
+              var card = el('button', 'sz-subj');
+              card.type = 'button';
+              card.id = 'sz-ex-sub-' + i;
+              var top = el('div', 'sz-subj-top');
+              top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
+              var txt = el('div', 'sz-subj-txt');
+              txt.appendChild(el('strong', 'sz-subj-name', s.name));
+              txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(n) + ' سؤال ليه إجابة'));
+              top.appendChild(txt);
+              top.appendChild(el('span', 'sz-subj-go', '\u2039'));
+              card.appendChild(top);
+              card.addEventListener('click', function () { exPick = i; render(); });
+              b.appendChild(card);
+            });
+            return;
+          }
+          var s = data.subjects[exPick];
+          var n = answeredOf(s).length;
+          var head = el('div', 'sz-q');
+          head.appendChild(el('strong', 'sz-quiz-name', s.name));
+          head.appendChild(el('p', 'sz-ex-meta', 'امتحان من ' + arNum(Math.min(n, 20)) + ' سؤال'));
+          head.appendChild(el('p', 'sz-ex-note', 'اختار وقت الامتحان:'));
+          var pick = el('div', 'sz-ex-pick');
+          [20, 30, 45].forEach(function (d) {
+            var btn = el('button', 'sz-ex-opt');
+            btn.type = 'button';
+            btn.appendChild(el('span', null, arNum(d) + ' دقيقة'));
+            btn.appendChild(el('span', 'sz-subj-go', '\u2039'));
+            btn.addEventListener('click', function () { if (n > 0) startExam(exPick, d); });
+            pick.appendChild(btn);
+          });
+          head.appendChild(pick);
+          if (n === 0) head.appendChild(el('p', 'sz-ex-note', 'المادة دي مفيها ولا سؤال ليه إجابة على المنصة، فمينفعش نعمل منها امتحان.'));
+          else if (n < 20) head.appendChild(el('p', 'sz-ex-note', 'المادة دي فيها ' + arNum(n) + ' سؤال بس ليه إجابة على المنصة، فهنجيب الـ ' + arNum(n) + ' كلهم مش ٢٠.'));
+          var acts = el('div', 'sz-ex-actions');
+          var back = el('button', 'sz-ex-btn', '\u2192 مادة تانية');
+          back.type = 'button';
+          back.addEventListener('click', function () { exPick = -1; render(); });
+          acts.appendChild(back);
+          head.appendChild(acts);
+          b.appendChild(head);
+        }
+        function renderExamRun(b, st) {
+          var s = data.subjects[st.si];
+          setTitle('امتحان تجريبي');
+          var qs = st.ids.map(function (n) { return qOf(s, n); }).filter(function (q) { return !!q; });
+          if (!qs.length) { examSave(null); render(); return; }
+          var i = Math.min(st.idx || 0, qs.length - 1);
+          var q = qs[i];
+          var bar = el('div', 'sz-qbar');
+          bar.appendChild(el('span', 'sz-qbar-t', 'سؤال ' + arNum(i + 1) + ' من ' + arNum(qs.length)));
+          var tm = el('span', 'sz-ex-t', exClock(st.endsAt - Date.now()));
+          tm.id = 'sz-ex-t';
+          bar.appendChild(tm);
+          bar.id = 'sz-qbar';
+          b.appendChild(bar);
+
+          var card = el('div', 'sz-q');
+          var head = el('div', 'sz-q-head');
+          head.appendChild(el('span', 'sz-q-n', String(i + 1)));
+          card.appendChild(head);
+          var t = el('p', 'sz-q-t', q.t);
+          t.setAttribute('dir', 'ltr');
+          card.appendChild(t);
+          var chosen = st.ans[q.n];
+          var wrap = el('div', 'sz-opts');
+          q.o.forEach(function (text, k) {
+            var btn = el('button', 'sz-opt' + (chosen === k ? ' is-right' : ''));
+            btn.type = 'button';
+            btn.appendChild(el('span', 'sz-opt-l', LETTERS[k]));
+            var ot = el('span', 'sz-opt-t', text);
+            ot.setAttribute('dir', 'ltr');
+            btn.appendChild(ot);
+            btn.addEventListener('click', function () {
+              var cur = examLoad();
+              if (!cur || cur.fin) return;
+              cur.ans[q.n] = k;
+              if (cur.idx < qs.length - 1) cur.idx = cur.idx + 1;
+              examSave(cur);
+              render();
+            });
+            wrap.appendChild(btn);
+          });
+          card.appendChild(wrap);
+          b.appendChild(card);
+
+          var acts = el('div', 'sz-ex-actions');
+          if (i > 0) {
+            var prev = el('button', 'sz-ex-btn', '\u2192 السؤال اللي فات');
+            prev.type = 'button';
+            prev.addEventListener('click', function () {
+              var cur = examLoad(); if (!cur || cur.fin) return;
+              cur.idx = i - 1; examSave(cur); render();
+            });
+            acts.appendChild(prev);
+          }
+          if (i < qs.length - 1) {
+            var skip = el('button', 'sz-ex-btn', 'تخطي');
+            skip.type = 'button';
+            skip.addEventListener('click', function () {
+              var cur = examLoad(); if (!cur || cur.fin) return;
+              cur.idx = i + 1; examSave(cur); render();
+            });
+            acts.appendChild(skip);
+          }
+          var fin = el('button', 'sz-ex-btn is-main', 'إنهاء الامتحان');
+          fin.type = 'button';
+          fin.addEventListener('click', function () { finishExam(); });
+          acts.appendChild(fin);
+          b.appendChild(acts);
+          exStart();
+        }
+        function renderExamDone(b, st) {
+          var s = data.subjects[st.si];
+          setTitle('نتيجة الامتحان');
+          var total = st.ids.length;
+          var box = el('div', 'sz-q');
+          var sc = el('div', 'sz-ex-score');
+          sc.appendChild(el('b', null, arNum(st.score)));
+          sc.appendChild(el('span', null, 'من ' + arNum(total)));
+          box.appendChild(sc);
+          box.appendChild(el('p', 'sz-ex-meta', s.name + ' \u00b7 الوقت ' + exClock(st.used) + ' من ' + arNum(st.dur) + ' دقيقة'));
+          if (st.blank) box.appendChild(el('p', 'sz-ex-meta', 'فيه ' + arNum(st.blank) + ' سؤال ماحلتهاش، محسبناهمش في الدرجة ومش هنضيفهم للأخطاء'));
+          b.appendChild(box);
+
+          var wrong = st.wrong || [];
+          if (wrong.length) {
+            var head = el('div', 'sz-q');
+            head.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء (' + arNum(wrong.length) + ')'));
+            head.appendChild(el('p', 'sz-ex-note', 'دخلوا كلهم في كارت الأخطاء بتاع المادة.'));
+            b.appendChild(head);
+            wrong.forEach(function (n) {
+              var q = qOf(s, n);
+              if (!q) return;
+              var c = el('div', 'sz-q');
+              var h = el('div', 'sz-q-head');
+              h.appendChild(el('span', 'sz-q-n', String(q.n)));
+              c.appendChild(h);
+              var qt = el('p', 'sz-q-t', q.t);
+              qt.setAttribute('dir', 'ltr');
+              c.appendChild(qt);
+              var his = st.ans[n];
+              var line = el('div', 'sz-q-ans');
+              line.appendChild(el('span', 'sz-q-ans-l is-no', '\u2717 إجابتك'));
+              var hv = el('span', 'sz-q-ans-v', typeof his === 'number' ? (LETTERS[his] + ' \u00b7 ' + q.o[his]) : 'ماحلتهاش');
+              hv.setAttribute('dir', 'rtl');
+              line.appendChild(hv);
+              c.appendChild(line);
+              var line2 = el('div', 'sz-q-ans');
+              line2.appendChild(el('span', 'sz-q-ans-l is-ok', '\u2713 الصح'));
+              var cv = el('span', 'sz-q-ans-v', LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              cv.setAttribute('dir', 'rtl');
+              line2.appendChild(cv);
+              c.appendChild(line2);
+              if (q.why) {
+                var why = el('div', 'sz-q-why' + (String(q.why).indexOf('مش موجود في الشرح') === 0 ? ' is-none' : ''));
+                why.setAttribute('dir', 'rtl');
+                why.textContent = q.why;
+                c.appendChild(why);
+              }
+              b.appendChild(c);
+            });
+          } else {
+            var okBox = el('div', 'sz-q');
+            okBox.appendChild(el('p', 'sz-ex-meta', '\u2705 مفيش ولا غلطة في الامتحان ده'));
+            b.appendChild(okBox);
+          }
+          var acts = el('div', 'sz-ex-actions');
+          var again = el('button', 'sz-ex-btn is-main', 'امتحان جديد');
+          again.type = 'button';
+          again.addEventListener('click', function () { examSave(null); exPick = -1; render(); });
+          acts.appendChild(again);
+          var out = el('button', 'sz-ex-btn', 'رجوع لبنك الأسئلة');
+          out.type = 'button';
+          out.addEventListener('click', function () { level = 0; quiz = -1; try { history.pushState({ szSec: 'bank', level: 0, quiz: -1, si: si }, '', '#/bank'); } catch (e) {} render(); });
+          acts.appendChild(out);
+          b.appendChild(acts);
         }
 
         function qCard(q) {
@@ -1246,10 +1545,10 @@
         function all() { rows(); }
         all();
         (function () {
-          var m = /^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?(?:\/(m))?/.exec(location.hash || '');
+          var m = /^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?(?:\/(m|x))?/.exec(location.hash || '');
           if (!m) return;
           var key = m[1];
-          var hasS = !!m[2], hasE = !!m[3], hasM = m[4] === 'm';
+          var hasS = !!m[2], hasE = !!m[3], hasM = m[4] === 'm', hasX = m[4] === 'x';
           var i = hasS ? parseInt(m[2], 10) : 0;
           var j = hasE ? parseInt(m[3], 10) : -1;
           setTimeout(function () {
@@ -1258,6 +1557,7 @@
             var lvl = hasE ? 2 : (hasS ? 1 : 0);
             if (key === 'notes') { sumSi = si; level = hasS ? 1 : 0; }
             else if (key === 'exams') { exEi = j; level = lvl; }
+            else if (hasX) { level = 3; quiz = -1; }
             else { quiz = hasM ? -2 : j; level = hasM ? 2 : lvl; }
             render();
           }, 80);
