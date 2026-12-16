@@ -12612,9 +12612,24 @@
        "explain": "المادة السطحية بتفرزها الخلايا السنخية نوع II."
       },
       {
+       "q": "Serum is plasma from which the clotting factors have been removed.",
+       "a": true,
+       "explain": "السيرم هو البلازما بعد سحب عوامل التجلط منها."
+      },
+      {
+       "q": "Total body water is about 60% of body weight in a normal adult male.",
+       "a": true,
+       "explain": "ماء الجسم الكلي حوالي ٦٠٪ من الوزن في الذكر البالغ الطبيعي."
+      },
+      {
        "q": "Plasma forms about 45% of the blood volume and the cells 55%.",
        "a": false,
        "explain": "العكس: البلازما ٥٥٪ والخلايا ٤٥٪."
+      },
+      {
+       "q": "The body is made of about 75 to 100 trillion cells.",
+       "a": true,
+       "explain": "الجسم بيتكوّن من ٧٥ لـ ١٠٠ تريليون خلية."
       },
       {
        "q": "The first step of digestion is chemical.",
@@ -12627,34 +12642,19 @@
        "explain": "في الراحة فيه فرق جهد ثابت بين داخل الخلية وخارجها."
       },
       {
-       "q": "Autorhythmic cells contract strongly to pump the blood.",
-       "a": false,
-       "explain": "الخلايا المنظّمة مابتنقبضش؛ وظيفتها توليد وتوصيل الإثارة."
-      },
-      {
-       "q": "Total body water is about 60% of body weight in a normal adult male.",
-       "a": true,
-       "explain": "ماء الجسم الكلي حوالي ٦٠٪ من الوزن في الذكر البالغ الطبيعي."
-      },
-      {
-       "q": "The body is made of about 75 to 100 trillion cells.",
-       "a": true,
-       "explain": "الجسم بيتكوّن من ٧٥ لـ ١٠٠ تريليون خلية."
-      },
-      {
-       "q": "Red cells are responsible for about 60% of the viscosity of blood.",
-       "a": true,
-       "explain": "الكرات مسؤولة عن ٦٠٪ من لزوجة الدم."
-      },
-      {
        "q": "Physiology is the study of the normal functions of the living body.",
        "a": true,
        "explain": "الفسيولوجي علم وظايف الجسم الطبيعية."
       },
       {
-       "q": "Serum is plasma from which the clotting factors have been removed.",
+       "q": "Autorhythmic cells contract strongly to pump the blood.",
+       "a": false,
+       "explain": "الخلايا المنظّمة مابتنقبضش؛ وظيفتها توليد وتوصيل الإثارة."
+      },
+      {
+       "q": "Red cells are responsible for about 60% of the viscosity of blood.",
        "a": true,
-       "explain": "السيرم هو البلازما بعد سحب عوامل التجلط منها."
+       "explain": "الكرات مسؤولة عن ٦٠٪ من لزوجة الدم."
       }
      ],
      "term": [
@@ -13210,26 +13210,6 @@
      ],
      "tf": [
       {
-       "q": "Each adult kidney weighs about 150 grams.",
-       "a": true,
-       "explain": "وزن الكلية البالغة حوالي ١٥٠ جم وحجمها قد قبضة اليد."
-      },
-      {
-       "q": "Surfactant is a mixture of phospholipids, apoproteins and calcium ions.",
-       "a": true,
-       "explain": "المادة السطحية فوسفوليبيدات وبروتينات ودهون مع أيونات كالسيوم."
-      },
-      {
-       "q": "The anterior pituitary stores and releases hormones made in the hypothalamus.",
-       "a": false,
-       "explain": "النخامية الخلفية هي اللي بتخزن هرمونات الهيبوثالاموس، والأمامية بتفرز هرموناتها بنفسها."
-      },
-      {
-       "q": "Blood group AB carries both anti-A and anti-B antibodies in the plasma.",
-       "a": false,
-       "explain": "فصيلة AB مالهاش أجسام مضادة في البلازما، عشان كده بتستقبل من كل الفصايل."
-      },
-      {
        "q": "Saliva contains pepsin which starts protein digestion in the mouth.",
        "a": false,
        "explain": "اللعاب فيه ptyalin (أميليز) للكربوهيدرات، والبيبسين بيتفرز في المعدة."
@@ -13245,9 +13225,29 @@
        "explain": "خصايص القلب الأربعة: النظم الذاتي، التوصيل، الاستثارة، والانقباضية."
       },
       {
-       "q": "Total body water is higher in obese people than in lean people.",
+       "q": "Blood group AB carries both anti-A and anti-B antibodies in the plasma.",
        "a": false,
-       "explain": "نسبة الماء بتقل في السمنة لأن الدهون فيها ماء أقل، وبتقل كذلك مع التقدم في العمر."
+       "explain": "فصيلة AB مالهاش أجسام مضادة في البلازما، عشان كده بتستقبل من كل الفصايل."
+      },
+      {
+       "q": "Each adult kidney weighs about 150 grams.",
+       "a": true,
+       "explain": "وزن الكلية البالغة حوالي ١٥٠ جم وحجمها قد قبضة اليد."
+      },
+      {
+       "q": "The anterior pituitary stores and releases hormones made in the hypothalamus.",
+       "a": false,
+       "explain": "النخامية الخلفية هي اللي بتخزن هرمونات الهيبوثالاموس، والأمامية بتفرز هرموناتها بنفسها."
+      },
+      {
+       "q": "Blood constitutes about 8% of body weight.",
+       "a": true,
+       "explain": "الدم حوالي ٨٪ من وزن الجسم، يعني ٥.٦ لتر في شخص ٧٠ كجم."
+      },
+      {
+       "q": "Surfactant is a mixture of phospholipids, apoproteins and calcium ions.",
+       "a": true,
+       "explain": "المادة السطحية فوسفوليبيدات وبروتينات ودهون مع أيونات كالسيوم."
       },
       {
        "q": "The SA node is slower than the rest of the conduction system.",
@@ -13255,9 +13255,9 @@
        "explain": "العقدة الجيبية أسرع نسيج منظّم، وده اللي بيخليها هي اللي بتحدد معدل القلب."
       },
       {
-       "q": "Blood constitutes about 8% of body weight.",
-       "a": true,
-       "explain": "الدم حوالي ٨٪ من وزن الجسم، يعني ٥.٦ لتر في شخص ٧٠ كجم."
+       "q": "Total body water is higher in obese people than in lean people.",
+       "a": false,
+       "explain": "نسبة الماء بتقل في السمنة لأن الدهون فيها ماء أقل، وبتقل كذلك مع التقدم في العمر."
       }
      ],
      "term": [
@@ -13813,29 +13813,9 @@
      ],
      "tf": [
       {
-       "q": "The red cell can repair itself because it contains mitochondria and a nucleus.",
-       "a": false,
-       "explain": "الكرية مالهاش نواة ولا ميتوكوندريا، وبتعتمد على الجلوكوز في التمثيل اللاهوائي."
-      },
-      {
-       "q": "A person of group O carries both A and B antigens on the red cells.",
-       "a": false,
-       "explain": "فصيلة O مالهاش أنتجينات A ولا B، نسبتها ٤٥٪."
-      },
-      {
-       "q": "The fluid filtered in Bowman's capsule is normally rich in protein.",
-       "a": false,
-       "explain": "المرشّح شبه خالي من البروتين، ووجود بروتين أو دم في البول معناه إن الفلتر نفسه اتضر."
-      },
-      {
        "q": "Only the oral stage of swallowing is voluntary.",
        "a": true,
        "explain": "مرحلة البلع الفموية بس إرادية، والباقي لا إرادي."
-      },
-      {
-       "q": "Bilateral nephrectomy is compatible with normal life.",
-       "a": false,
-       "explain": "الفشل الكلوي الثنائي أو استئصال الكليتين قاتل لأن وظايف الكلية أساسية للاتزان."
       },
       {
        "q": "Quiet expiration is normally a passive process.",
@@ -13843,24 +13823,44 @@
        "explain": "الزفير الهادي عملية سلبية، والشهيق والزفير القسري عمليتين نشطتين."
       },
       {
-       "q": "The red cell is about 8 micrometres in diameter and 2 micrometres thick at the edge.",
-       "a": true,
-       "explain": "قطرها ٨ ميكرومتر، وسُمكها ٢ ميكرومتر عند الحافة و١ في النص."
-      },
-      {
        "q": "Sympathetic stimulation slows the heart rate.",
        "a": false,
        "explain": "السمبثاوي بيسرّع القلب ويرفع الضغط، والباراسمبثاوي بيبطّأه."
       },
       {
-       "q": "Jaundice appears when total bilirubin exceeds 2 mg%.",
-       "a": true,
-       "explain": "الصفرا بتبان لما البيليروبين الكلي يعدي ٢ مجم٪، والطبيعي أقل من ١."
-      },
-      {
        "q": "About 99% of cardiac muscle cells are contractile cells.",
        "a": true,
        "explain": "٩٩٪ خلايا عضلة القلب انقباضية، و١٪ خلايا منظّمة للنبض."
+      },
+      {
+       "q": "A person of group O carries both A and B antigens on the red cells.",
+       "a": false,
+       "explain": "فصيلة O مالهاش أنتجينات A ولا B، نسبتها ٤٥٪."
+      },
+      {
+       "q": "Bilateral nephrectomy is compatible with normal life.",
+       "a": false,
+       "explain": "الفشل الكلوي الثنائي أو استئصال الكليتين قاتل لأن وظايف الكلية أساسية للاتزان."
+      },
+      {
+       "q": "The red cell is about 8 micrometres in diameter and 2 micrometres thick at the edge.",
+       "a": true,
+       "explain": "قطرها ٨ ميكرومتر، وسُمكها ٢ ميكرومتر عند الحافة و١ في النص."
+      },
+      {
+       "q": "The fluid filtered in Bowman's capsule is normally rich in protein.",
+       "a": false,
+       "explain": "المرشّح شبه خالي من البروتين، ووجود بروتين أو دم في البول معناه إن الفلتر نفسه اتضر."
+      },
+      {
+       "q": "The red cell can repair itself because it contains mitochondria and a nucleus.",
+       "a": false,
+       "explain": "الكرية مالهاش نواة ولا ميتوكوندريا، وبتعتمد على الجلوكوز في التمثيل اللاهوائي."
+      },
+      {
+       "q": "Jaundice appears when total bilirubin exceeds 2 mg%.",
+       "a": true,
+       "explain": "الصفرا بتبان لما البيليروبين الكلي يعدي ٢ مجم٪، والطبيعي أقل من ١."
       }
      ],
      "term": [
@@ -14416,19 +14416,19 @@
      ],
      "tf": [
       {
-       "q": "About 40% of the population carries the A antigen.",
-       "a": true,
-       "explain": "أنتيجين A موجود في ٤٠٪ من الناس."
+       "q": "The red blood cell is a true cell because it has a nucleus.",
+       "a": false,
+       "explain": "كرية الدم الحمرا مش خلية حقيقية، مالهاش نواة."
       },
       {
-       "q": "A neurohormone is produced and secreted by hypothalamus neurons.",
-       "a": true,
-       "explain": "النيوروهورمون بيتنتج ويتفرز من خلايا الهيبوثالاموس العصبية."
+       "q": "The parotid gland secretes a mixed secretion.",
+       "a": false,
+       "explain": "النكفية (parotid) إفرازها مائي مصلي فيه إنزيمات، وتحت الفكية هي المختلطة."
       },
       {
-       "q": "Plasma proteins are about 7.2 to 7.4 grams per decilitre.",
+       "q": "Glucose is normally filtered and completely reabsorbed, so it does not appear in urine.",
        "a": true,
-       "explain": "بروتينات البلازما ٧.٢ لـ ٧.٤ جم/دسل."
+       "explain": "الجلوكوز بيترشح وبيتعاد امتصاصه بالكامل، وظهوره في البول علامة على تجاوز العتبة الكلوية."
       },
       {
        "q": "The chief inorganic cation of plasma is potassium.",
@@ -14441,19 +14441,9 @@
        "explain": "عمر الكرية حوالي ١٢٠ يوم وتتكسر في الطحال."
       },
       {
-       "q": "The somatic nervous system controls involuntary functions of the internal organs.",
-       "a": false,
-       "explain": "الجسمي إرادي وبيتحكم في العضلات الهيكلية؛ اللاإرادي هو اللي بيتحكم في الأحشاء."
-      },
-      {
-       "q": "Glucose is normally filtered and completely reabsorbed, so it does not appear in urine.",
+       "q": "A neurohormone is produced and secreted by hypothalamus neurons.",
        "a": true,
-       "explain": "الجلوكوز بيترشح وبيتعاد امتصاصه بالكامل، وظهوره في البول علامة على تجاوز العتبة الكلوية."
-      },
-      {
-       "q": "The parotid gland secretes a mixed secretion.",
-       "a": false,
-       "explain": "النكفية (parotid) إفرازها مائي مصلي فيه إنزيمات، وتحت الفكية هي المختلطة."
+       "explain": "النيوروهورمون بيتنتج ويتفرز من خلايا الهيبوثالاموس العصبية."
       },
       {
        "q": "The internal environment of the body is the intracellular fluid.",
@@ -14461,9 +14451,19 @@
        "explain": "البيئة الداخلية هي السائل البيني (interstitial fluid) مش السائل داخل الخلايا."
       },
       {
-       "q": "The red blood cell is a true cell because it has a nucleus.",
+       "q": "The somatic nervous system controls involuntary functions of the internal organs.",
        "a": false,
-       "explain": "كرية الدم الحمرا مش خلية حقيقية، مالهاش نواة."
+       "explain": "الجسمي إرادي وبيتحكم في العضلات الهيكلية؛ اللاإرادي هو اللي بيتحكم في الأحشاء."
+      },
+      {
+       "q": "About 40% of the population carries the A antigen.",
+       "a": true,
+       "explain": "أنتيجين A موجود في ٤٠٪ من الناس."
+      },
+      {
+       "q": "Plasma proteins are about 7.2 to 7.4 grams per decilitre.",
+       "a": true,
+       "explain": "بروتينات البلازما ٧.٢ لـ ٧.٤ جم/دسل."
       }
      ],
      "term": [
@@ -15019,9 +15019,9 @@
      ],
      "tf": [
       {
-       "q": "The heart needs a nerve impulse from the brain to start each beat.",
-       "a": false,
-       "explain": "القلب بيدق لوحده؛ الخلايا المنظّمة بتفرغ نفسها تلقائيًا، والأعصاب بتنظّم السرعة بس."
+       "q": "Cyanosis appears when reduced haemoglobin exceeds 5 gm% in capillary blood.",
+       "a": true,
+       "explain": "الازرقاق بيظهر لما الهيموجلوبين المختزل يزيد عن ٥ جم٪ في الدم الشعري."
       },
       {
        "q": "Target cells are the cells that cannot respond to a hormone.",
@@ -15029,24 +15029,14 @@
        "explain": "الخلايا المستهدفة هي اللي بتتعرف على الهرمون وبتستجيب له."
       },
       {
-       "q": "Cyanosis appears when reduced haemoglobin exceeds 5 gm% in capillary blood.",
-       "a": true,
-       "explain": "الازرقاق بيظهر لما الهيموجلوبين المختزل يزيد عن ٥ جم٪ في الدم الشعري."
-      },
-      {
        "q": "The circulatory system works as the transport system of the body.",
        "a": true,
        "explain": "الجهاز الدوري هو نظام النقل في الجسم."
       },
       {
-       "q": "Intracellular fluid makes up about two thirds of total body water.",
-       "a": true,
-       "explain": "السائل داخل الخلايا تلتين ماء الجسم الكلي، يعني حوالي ٤٠٪ من الوزن."
-      },
-      {
-       "q": "Positive feedback is the usual way the body keeps hormone levels steady.",
+       "q": "The spinal cord has 12 cervical segments.",
        "a": false,
-       "explain": "الإيجابية نادرة ومتفجرة وبتعزز نفسها، زي موجة LH قبل التبويض."
+       "explain": "عنقي ٨، صدري ١٢، قطني ٥، عجزي ٥."
       },
       {
        "q": "Excretion equals what was filtered minus what was reabsorbed plus what was secreted.",
@@ -15054,9 +15044,9 @@
        "explain": "معادلة الإخراج: المرشّح ناقص المعاد امتصاصه زائد المفرز."
       },
       {
-       "q": "The spinal cord has 12 cervical segments.",
+       "q": "Positive feedback is the usual way the body keeps hormone levels steady.",
        "a": false,
-       "explain": "عنقي ٨، صدري ١٢، قطني ٥، عجزي ٥."
+       "explain": "الإيجابية نادرة ومتفجرة وبتعزز نفسها، زي موجة LH قبل التبويض."
       },
       {
        "q": "The central nervous system consists of the brain and the spinal cord.",
@@ -15067,6 +15057,16 @@
        "q": "Forced expiration is a passive process like quiet expiration.",
        "a": false,
        "explain": "الزفير القسري نشط، والهادي بس هو السلبي."
+      },
+      {
+       "q": "Intracellular fluid makes up about two thirds of total body water.",
+       "a": true,
+       "explain": "السائل داخل الخلايا تلتين ماء الجسم الكلي، يعني حوالي ٤٠٪ من الوزن."
+      },
+      {
+       "q": "The heart needs a nerve impulse from the brain to start each beat.",
+       "a": false,
+       "explain": "القلب بيدق لوحده؛ الخلايا المنظّمة بتفرغ نفسها تلقائيًا، والأعصاب بتنظّم السرعة بس."
       }
      ],
      "term": [
@@ -15622,39 +15622,14 @@
      ],
      "tf": [
       {
-       "q": "The liver makes albumin, fibrinogen and prothrombin.",
-       "a": true,
-       "explain": "الكبد بيفرز الألبومين والفيبرينوجين والبروثرومبين، وبيعمل ٥٠٪ من الجلوبيولين."
-      },
-      {
        "q": "Blood groups are antigens that are genetically determined on the surface of red cells.",
        "a": true,
        "explain": "فصايل الدم أنتجينات وراثية على سطح الكرات."
       },
       {
-       "q": "Apnea means maintained inspiration.",
-       "a": false,
-       "explain": "الـ apnea وقوف التنفس، والـ apneusis هي الشهيق المستمر."
-      },
-      {
-       "q": "Erythropoietin is secreted mainly by the liver in adult life.",
-       "a": false,
-       "explain": "في حياة البالغ الكلية بتفرز ٨٥٪ والكبد ١٥٪."
-      },
-      {
-       "q": "Cells can live and function normally within wide changes in pH.",
-       "a": false,
-       "explain": "الخلايا بتعيش في حدود ضيقة جدًا من الأس الهيدروجيني، وأي خروج كبير بيضرها."
-      },
-      {
-       "q": "The hydrostatic pressure of the peritubular capillaries is about 13 mmHg.",
+       "q": "The liver makes albumin, fibrinogen and prothrombin.",
        "a": true,
-       "explain": "الضغط الهيدروستاتيكي للشعيرات حول الأنابيب حوالي ١٣ مم زئبق، وده اللي بيسمح بإعادة الامتصاص."
-      },
-      {
-       "q": "Hormones travel to their target cells through the blood.",
-       "a": true,
-       "explain": "الهرمونات بتتفرز من الغدد وبتوصل لأجزاء الجسم كلها عن طريق الدم."
+       "explain": "الكبد بيفرز الألبومين والفيبرينوجين والبروثرومبين، وبيعمل ٥٠٪ من الجلوبيولين."
       },
       {
        "q": "Autorhythmic cells contract strongly to pump the blood.",
@@ -15670,6 +15645,31 @@
        "q": "The ABO system is used medico-legally to exclude that a person is the parent of a child.",
        "a": true,
        "explain": "نظام ABO بيستخدم قانونيًا لنفي الأبوة، مش لإثباتها."
+      },
+      {
+       "q": "Apnea means maintained inspiration.",
+       "a": false,
+       "explain": "الـ apnea وقوف التنفس، والـ apneusis هي الشهيق المستمر."
+      },
+      {
+       "q": "Hormones travel to their target cells through the blood.",
+       "a": true,
+       "explain": "الهرمونات بتتفرز من الغدد وبتوصل لأجزاء الجسم كلها عن طريق الدم."
+      },
+      {
+       "q": "The hydrostatic pressure of the peritubular capillaries is about 13 mmHg.",
+       "a": true,
+       "explain": "الضغط الهيدروستاتيكي للشعيرات حول الأنابيب حوالي ١٣ مم زئبق، وده اللي بيسمح بإعادة الامتصاص."
+      },
+      {
+       "q": "Erythropoietin is secreted mainly by the liver in adult life.",
+       "a": false,
+       "explain": "في حياة البالغ الكلية بتفرز ٨٥٪ والكبد ١٥٪."
+      },
+      {
+       "q": "Cells can live and function normally within wide changes in pH.",
+       "a": false,
+       "explain": "الخلايا بتعيش في حدود ضيقة جدًا من الأس الهيدروجيني، وأي خروج كبير بيضرها."
       }
      ],
      "term": [
@@ -16225,24 +16225,19 @@
      ],
      "tf": [
       {
+       "q": "The first step of digestion is chemical.",
+       "a": false,
+       "explain": "أول خطوة في الهضم ميكانيكية (المضغ) وبعدها الكيميائي."
+      },
+      {
        "q": "Plasma forms about 45% of the blood volume and the cells 55%.",
        "a": false,
        "explain": "العكس: البلازما ٥٥٪ والخلايا ٤٥٪."
       },
       {
-       "q": "The anterior pituitary stores and releases hormones made in the hypothalamus.",
-       "a": false,
-       "explain": "النخامية الخلفية هي اللي بتخزن هرمونات الهيبوثالاموس، والأمامية بتفرز هرموناتها بنفسها."
-      },
-      {
        "q": "The heart is enclosed in a double-walled membranous sac.",
        "a": true,
        "explain": "القلب محاط بكيس غشائي مزدوج الجدار (التامور)."
-      },
-      {
-       "q": "Hypoxia is the main stimulus for erythropoietin secretion.",
-       "a": true,
-       "explain": "نقص الأكسجين هو المحفز الأساسي لإفراز الإريثروبويتين من الكلية."
       },
       {
        "q": "The posterior pituitary is an extension of the hypothalamus.",
@@ -16255,24 +16250,29 @@
        "explain": "المادة السطحية بتفرزها الخلايا السنخية نوع II."
       },
       {
+       "q": "Hypoxia is the main stimulus for erythropoietin secretion.",
+       "a": true,
+       "explain": "نقص الأكسجين هو المحفز الأساسي لإفراز الإريثروبويتين من الكلية."
+      },
+      {
+       "q": "The anterior pituitary stores and releases hormones made in the hypothalamus.",
+       "a": false,
+       "explain": "النخامية الخلفية هي اللي بتخزن هرمونات الهيبوثالاموس، والأمامية بتفرز هرموناتها بنفسها."
+      },
+      {
        "q": "Negative feedback is the most common mechanism for regulating hormone secretion.",
        "a": true,
        "explain": "التغذية الراجعة السلبية هي الميكانيزم الأكثر شيوعًا في تنظيم الهرمونات."
       },
       {
-       "q": "The first step of digestion is chemical.",
+       "q": "A resting membrane potential means the cell has no charge difference across its membrane.",
        "a": false,
-       "explain": "أول خطوة في الهضم ميكانيكية (المضغ) وبعدها الكيميائي."
+       "explain": "في الراحة فيه فرق جهد ثابت بين داخل الخلية وخارجها."
       },
       {
        "q": "Erythroblastosis fetalis happens when an Rh-negative mother carries an Rh-positive fetus.",
        "a": true,
        "explain": "الأنيميا الانحلالية للجنين بتحصل لما الأم سالبة والجنين موجب."
-      },
-      {
-       "q": "A resting membrane potential means the cell has no charge difference across its membrane.",
-       "a": false,
-       "explain": "في الراحة فيه فرق جهد ثابت بين داخل الخلية وخارجها."
       }
      ],
      "term": [
@@ -16828,29 +16828,14 @@
      ],
      "tf": [
       {
-       "q": "The SA node is slower than the rest of the conduction system.",
-       "a": false,
-       "explain": "العقدة الجيبية أسرع نسيج منظّم، وده اللي بيخليها هي اللي بتحدد معدل القلب."
+       "q": "The autonomic nervous system is divided into sympathetic and parasympathetic parts.",
+       "a": true,
+       "explain": "اللاإرادي بينقسم سمبثاوي وباراسمبثاوي، والاتنين بيأثروا على نفس الأعضاء."
       },
       {
        "q": "Blood group AB carries both anti-A and anti-B antibodies in the plasma.",
        "a": false,
        "explain": "فصيلة AB مالهاش أجسام مضادة في البلازما، عشان كده بتستقبل من كل الفصايل."
-      },
-      {
-       "q": "The average respiratory rate in a resting adult is 12 breaths per minute.",
-       "a": true,
-       "explain": "معدل التنفس الطبيعي حوالي ١٢ نفس في الدقيقة."
-      },
-      {
-       "q": "Pepsinogen is activated into pepsin by hydrochloric acid.",
-       "a": true,
-       "explain": "البيبسينوجين بيتحول لبيبسين بواسطة حمض الهيدروكلوريك."
-      },
-      {
-       "q": "Saliva contains pepsin which starts protein digestion in the mouth.",
-       "a": false,
-       "explain": "اللعاب فيه ptyalin (أميليز) للكربوهيدرات، والبيبسين بيتفرز في المعدة."
       },
       {
        "q": "The reflex arc is made of five parts.",
@@ -16863,19 +16848,34 @@
        "explain": "نسبة الماء بتقل في السمنة لأن الدهون فيها ماء أقل، وبتقل كذلك مع التقدم في العمر."
       },
       {
-       "q": "Sympathetic stimulation slows the heart rate.",
+       "q": "Saliva contains pepsin which starts protein digestion in the mouth.",
        "a": false,
-       "explain": "السمبثاوي بيسرّع القلب ويرفع الضغط، والباراسمبثاوي بيبطّأه."
-      },
-      {
-       "q": "The autonomic nervous system is divided into sympathetic and parasympathetic parts.",
-       "a": true,
-       "explain": "اللاإرادي بينقسم سمبثاوي وباراسمبثاوي، والاتنين بيأثروا على نفس الأعضاء."
+       "explain": "اللعاب فيه ptyalin (أميليز) للكربوهيدرات، والبيبسين بيتفرز في المعدة."
       },
       {
        "q": "The functional unit of the kidney is the nephron.",
        "a": true,
        "explain": "النيفرون هو الوحدة الوظيفية للكلية، وكل واحد قادر يكوّن بول."
+      },
+      {
+       "q": "The SA node is slower than the rest of the conduction system.",
+       "a": false,
+       "explain": "العقدة الجيبية أسرع نسيج منظّم، وده اللي بيخليها هي اللي بتحدد معدل القلب."
+      },
+      {
+       "q": "Sympathetic stimulation slows the heart rate.",
+       "a": false,
+       "explain": "السمبثاوي بيسرّع القلب ويرفع الضغط، والباراسمبثاوي بيبطّأه."
+      },
+      {
+       "q": "Pepsinogen is activated into pepsin by hydrochloric acid.",
+       "a": true,
+       "explain": "البيبسينوجين بيتحول لبيبسين بواسطة حمض الهيدروكلوريك."
+      },
+      {
+       "q": "The average respiratory rate in a resting adult is 12 breaths per minute.",
+       "a": true,
+       "explain": "معدل التنفس الطبيعي حوالي ١٢ نفس في الدقيقة."
       }
      ],
      "term": [
@@ -17431,29 +17431,14 @@
      ],
      "tf": [
       {
-       "q": "Physiology is the study of the normal functions of the living body.",
+       "q": "The body is made of about 75 to 100 trillion cells.",
        "a": true,
-       "explain": "الفسيولوجي علم وظايف الجسم الطبيعية."
-      },
-      {
-       "q": "Red cells are responsible for about 60% of the viscosity of blood.",
-       "a": true,
-       "explain": "الكرات مسؤولة عن ٦٠٪ من لزوجة الدم."
+       "explain": "الجسم بيتكوّن من ٧٥ لـ ١٠٠ تريليون خلية."
       },
       {
        "q": "Bilateral nephrectomy is compatible with normal life.",
        "a": false,
        "explain": "الفشل الكلوي الثنائي أو استئصال الكليتين قاتل لأن وظايف الكلية أساسية للاتزان."
-      },
-      {
-       "q": "The fluid filtered in Bowman's capsule is normally rich in protein.",
-       "a": false,
-       "explain": "المرشّح شبه خالي من البروتين، ووجود بروتين أو دم في البول معناه إن الفلتر نفسه اتضر."
-      },
-      {
-       "q": "The somatic nervous system controls involuntary functions of the internal organs.",
-       "a": false,
-       "explain": "الجسمي إرادي وبيتحكم في العضلات الهيكلية؛ اللاإرادي هو اللي بيتحكم في الأحشاء."
       },
       {
        "q": "The red cell can repair itself because it contains mitochondria and a nucleus.",
@@ -17466,19 +17451,34 @@
        "explain": "السيرم هو البلازما بعد سحب عوامل التجلط منها."
       },
       {
-       "q": "Nerve and muscle are the most excitable tissues in the body.",
-       "a": true,
-       "explain": "أكثر الأنسجة استثارةً هما العصبي والعضلي."
+       "q": "The fluid filtered in Bowman's capsule is normally rich in protein.",
+       "a": false,
+       "explain": "المرشّح شبه خالي من البروتين، ووجود بروتين أو دم في البول معناه إن الفلتر نفسه اتضر."
       },
       {
-       "q": "The body is made of about 75 to 100 trillion cells.",
+       "q": "Red cells are responsible for about 60% of the viscosity of blood.",
        "a": true,
-       "explain": "الجسم بيتكوّن من ٧٥ لـ ١٠٠ تريليون خلية."
+       "explain": "الكرات مسؤولة عن ٦٠٪ من لزوجة الدم."
       },
       {
        "q": "A person of group O carries both A and B antigens on the red cells.",
        "a": false,
        "explain": "فصيلة O مالهاش أنتجينات A ولا B، نسبتها ٤٥٪."
+      },
+      {
+       "q": "Physiology is the study of the normal functions of the living body.",
+       "a": true,
+       "explain": "الفسيولوجي علم وظايف الجسم الطبيعية."
+      },
+      {
+       "q": "The somatic nervous system controls involuntary functions of the internal organs.",
+       "a": false,
+       "explain": "الجسمي إرادي وبيتحكم في العضلات الهيكلية؛ اللاإرادي هو اللي بيتحكم في الأحشاء."
+      },
+      {
+       "q": "Nerve and muscle are the most excitable tissues in the body.",
+       "a": true,
+       "explain": "أكثر الأنسجة استثارةً هما العصبي والعضلي."
       }
      ],
      "term": [
@@ -18034,24 +18034,9 @@
      ],
      "tf": [
       {
-       "q": "The red blood cell is a true cell because it has a nucleus.",
+       "q": "The internal environment of the body is the intracellular fluid.",
        "a": false,
-       "explain": "كرية الدم الحمرا مش خلية حقيقية، مالهاش نواة."
-      },
-      {
-       "q": "Total body water is about 60% of body weight in a normal adult male.",
-       "a": true,
-       "explain": "ماء الجسم الكلي حوالي ٦٠٪ من الوزن في الذكر البالغ الطبيعي."
-      },
-      {
-       "q": "The chief inorganic cation of plasma is potassium.",
-       "a": false,
-       "explain": "الكايتيون الأساسي في البلازما هو الصوديوم، والبوتاسيوم أساسي داخل الخلايا."
-      },
-      {
-       "q": "The liver forms about 0.5 to 1 litre of bile per day.",
-       "a": true,
-       "explain": "الكبد بيفرز من نص لتر لتر عصارة صفراوية في اليوم."
+       "explain": "البيئة الداخلية هي السائل البيني (interstitial fluid) مش السائل داخل الخلايا."
       },
       {
        "q": "Blood constitutes about 8% of body weight.",
@@ -18059,19 +18044,34 @@
        "explain": "الدم حوالي ٨٪ من وزن الجسم، يعني ٥.٦ لتر في شخص ٧٠ كجم."
       },
       {
-       "q": "Surfactant is a mixture of phospholipids, apoproteins and calcium ions.",
-       "a": true,
-       "explain": "المادة السطحية فوسفوليبيدات وبروتينات ودهون مع أيونات كالسيوم."
-      },
-      {
        "q": "Forced expiration is a passive process like quiet expiration.",
        "a": false,
        "explain": "الزفير القسري نشط، والهادي بس هو السلبي."
       },
       {
-       "q": "The internal environment of the body is the intracellular fluid.",
+       "q": "The chief inorganic cation of plasma is potassium.",
        "a": false,
-       "explain": "البيئة الداخلية هي السائل البيني (interstitial fluid) مش السائل داخل الخلايا."
+       "explain": "الكايتيون الأساسي في البلازما هو الصوديوم، والبوتاسيوم أساسي داخل الخلايا."
+      },
+      {
+       "q": "Total body water is about 60% of body weight in a normal adult male.",
+       "a": true,
+       "explain": "ماء الجسم الكلي حوالي ٦٠٪ من الوزن في الذكر البالغ الطبيعي."
+      },
+      {
+       "q": "Surfactant is a mixture of phospholipids, apoproteins and calcium ions.",
+       "a": true,
+       "explain": "المادة السطحية فوسفوليبيدات وبروتينات ودهون مع أيونات كالسيوم."
+      },
+      {
+       "q": "The red blood cell is a true cell because it has a nucleus.",
+       "a": false,
+       "explain": "كرية الدم الحمرا مش خلية حقيقية، مالهاش نواة."
+      },
+      {
+       "q": "Each adult kidney weighs about 150 grams.",
+       "a": true,
+       "explain": "وزن الكلية البالغة حوالي ١٥٠ جم وحجمها قد قبضة اليد."
       },
       {
        "q": "The parotid gland secretes a mixed secretion.",
@@ -18079,9 +18079,9 @@
        "explain": "النكفية (parotid) إفرازها مائي مصلي فيه إنزيمات، وتحت الفكية هي المختلطة."
       },
       {
-       "q": "Each adult kidney weighs about 150 grams.",
+       "q": "The liver forms about 0.5 to 1 litre of bile per day.",
        "a": true,
-       "explain": "وزن الكلية البالغة حوالي ١٥٠ جم وحجمها قد قبضة اليد."
+       "explain": "الكبد بيفرز من نص لتر لتر عصارة صفراوية في اليوم."
       }
      ],
      "term": [
