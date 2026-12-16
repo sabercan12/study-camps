@@ -1,0 +1,18 @@
+{
+ "subjects": [
+  {
+   "id": "nursing",
+   "name": "أساسيات التمريض (نظري)",
+   "code": "AHN1111",
+   "items": [
+    {
+     "title": "Lecture 1 — Introduction to Nursing",
+     "ar": "مقدمة في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf",
+     "added": "2026-12-16"
+    }
+   ]
+  }
+ ]
+}

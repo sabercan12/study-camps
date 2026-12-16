@@ -95,6 +95,29 @@
       .sz-subj-prog{display:flex;flex-direction:column;gap:6px}
       .sz-subj-prog-t{font-size:12px;color:#4a6572}
       .sz-subj-mix{font-size:12px;color:#4a6572;line-height:1.6}
+      /* ملخصاتي: مجموعات بالمادة، وصف لكل ملخص، وبيتفتح جوه التطبيق */
+      .sz-sum-group{margin:0 0 16px}
+      .sz-sum-group-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+      .sz-sum-group-h strong{font-size:15px;color:#0f5132}
+      .sz-sum-group-h span{font-size:12px;color:#4a6572}
+      .sz-sum-row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;
+        border:1px solid #dfeae3;border-radius:14px;padding:12px 14px;margin:0 0 8px;font:inherit;color:#173b2c;
+        cursor:pointer;box-shadow:0 2px 6px rgba(15,81,50,.05)}
+      .sz-sum-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+        background:#eaf5ef;font-size:17px}
+      .sz-sum-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+      .sz-sum-name{font-size:14px;font-weight:700;line-height:1.45}
+      .sz-sum-sub{font-size:12px;color:#4a6572;line-height:1.5}
+      .sz-sum-go{flex:0 0 auto;color:#9bb3a7;font-size:18px;line-height:1}
+      .sz-sum-row:active{transform:scale(.995)}
+      .sz-sum-view{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:#fff}
+      .sz-sum-view.is-open{display:flex}
+      .sz-sum-view-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+        background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff}
+      .sz-sum-view-top strong{font-size:14px;font-weight:700;line-height:1.4}
+      .sz-sum-close{border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:700;
+        border-radius:10px;padding:8px 12px;min-height:38px;cursor:pointer}
+      .sz-sum-frame{flex:1;width:100%;border:0;background:#fff}
       .sz-subj-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden}
       .sz-subj-bar-f{height:100%;border-radius:6px;background:#2fa36b;width:0}
       .sz-hint{margin:12px 4px 0;color:#4a6572;font-size:12px;line-height:1.8}
@@ -425,13 +448,99 @@
         }
 
         function render() {
-          if (openKey === 'notes') {
-            var nb = clearBody();
-            nb.classList.add('is-center');
-            nb.appendChild(emptyCard('\u{1F4DD}', 'لسه مفيش ملخصات', 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.'));
+          if (openKey === 'notes') { renderNotes(); return; }
+          if (openKey === 'bank') renderBank();
+        }
+
+        var SUM_URL = './assets/summaries.json';
+        var sumData = null, sumState = 'idle', sumPending = null;
+
+        function loadSums(cb) {
+          if (sumData) return cb();
+          if (sumState === 'loading') { sumPending = cb; return; }
+          sumState = 'loading';
+          fetch(SUM_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (j) { sumData = j; sumState = 'ok'; var f = sumPending; sumPending = null; cb(); if (f && f !== cb) f(); })
+            .catch(function () { sumState = 'error'; var f = sumPending; sumPending = null; cb(); if (f && f !== cb) f(); });
+        }
+
+        function renderNotes() {
+          var b = clearBody();
+          if (sumState === 'error') {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F4DD}', 'مش قادر أحمّل الملخصات', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
             return;
           }
-          if (openKey === 'bank') renderBank();
+          if (!sumData) {
+            b.classList.add('is-center');
+            b.appendChild(el('p', 'sz-load', 'بنجهّز الملخصات…'));
+            loadSums(function () { if (openKey === 'notes') renderNotes(); });
+            return;
+          }
+          var any = false;
+          (sumData.subjects || []).forEach(function (s) {
+            var items = s.items || [];
+            if (!items.length) return;
+            any = true;
+            var g = el('div', 'sz-sum-group');
+            var h = el('div', 'sz-sum-group-h');
+            h.appendChild(el('strong', null, s.name));
+            h.appendChild(el('span', null, s.code || ''));
+            g.appendChild(h);
+            items.forEach(function (it) {
+              var row = el('button', 'sz-sum-row');
+              row.type = 'button';
+              row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C4}'));
+              var txt = el('div', 'sz-sum-txt');
+              txt.appendChild(el('strong', 'sz-sum-name', it.title));
+              var bits = [];
+              if (it.ar) bits.push(it.ar);
+              bits.push(arNum(it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));
+              txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
+              row.appendChild(txt);
+              row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+              row.addEventListener('click', function () { openSummary(it); });
+              g.appendChild(row);
+            });
+            b.appendChild(g);
+          });
+          if (!any) {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F4DD}', 'لسه مفيش ملخصات', 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.'));
+          }
+        }
+
+        function sumView() {
+          var v = document.getElementById('sz-sum-view');
+          if (v) return v;
+          v = document.createElement('div');
+          v.id = 'sz-sum-view';
+          v.className = 'sz-sum-view';
+          v.innerHTML = '<div class="sz-sum-view-top"><strong id="sz-sum-title"></strong>' +
+            '<button type="button" class="sz-sum-close" id="sz-sum-close">إغلاق \u2715</button></div>' +
+            '<iframe class="sz-sum-frame" id="sz-sum-frame" title=""></iframe>';
+          document.body.appendChild(v);
+          v.querySelector('#sz-sum-close').addEventListener('click', function () { closeSummary(true); });
+          return v;
+        }
+        function openSummary(it) {
+          var v = sumView();
+          document.getElementById('sz-sum-title').textContent = it.title;
+          var f = document.getElementById('sz-sum-frame');
+          f.setAttribute('title', it.title);
+          f.src = it.file;
+          v.classList.add('is-open');
+          try { history.pushState({ szSum: 1 }, '', '#/notes/pdf'); } catch (e) {}
+        }
+        function closeSummary(back) {
+          var v = document.getElementById('sz-sum-view');
+          if (v) {
+            v.classList.remove('is-open');
+            var f = document.getElementById('sz-sum-frame');
+            if (f) f.removeAttribute('src');
+          }
+          if (back && history.state && history.state.szSum) { try { history.back(); } catch (e) {} }
         }
 
         function loadData(cb) {
@@ -674,6 +783,13 @@
 
         window.addEventListener('popstate', function () {
           var st = history.state;
+          var sv = document.getElementById('sz-sum-view');
+          if (sv && sv.classList.contains('is-open')) {
+            sv.classList.remove('is-open');
+            var sf = document.getElementById('sz-sum-frame');
+            if (sf) sf.removeAttribute('src');
+            if (!st || !st.szSec) return;
+          }
           if (!st || !st.szSec) { hide(); return; }
           if (st.szSec !== openKey) { show(st.szSec, false); }
           level = st.level || 0;
