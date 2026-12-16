@@ -339,6 +339,17 @@
      "dir": "assets/summaries/physio-digestive-system-v1/",
      "week": 11,
      "src": "digestive system.pptx"
+    },
+    {
+     "lec": 10,
+     "title": "Kidney Physiology",
+     "ar": "فسيولوجية الكلى",
+     "pages": 5,
+     "file": "assets/summaries/physio-kidney-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-kidney-v1/",
+     "week": 12,
+     "src": "kidney.pptx"
     }
    ]
   }
