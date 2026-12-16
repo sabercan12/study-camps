@@ -1158,6 +1158,26 @@
         new MutationObserver(credit).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
+<style id="sz-bell-css">
+  /* جرس التنبيهات: بيتحط جنب أيقونات الهيدر، وبيبان بس لو فيه تنبيهات */
+  .sz-bell{position:relative;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+  .sz-bell-dot{position:absolute;top:1px;left:6px;width:9px;height:9px;border-radius:50%;background:#e0402b;box-shadow:0 0 0 2px #eef4f0}
+  .sz-bell-n{position:absolute;top:-4px;left:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#e0402b;color:#fff;
+    font-size:10px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px #eef4f0}
+  #sz-bell-panel{position:fixed;inset:0;z-index:99997;display:none;flex-direction:column;background:#eef4f0}
+  #sz-bell-panel.is-open{display:flex}
+  .sz-bell-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #d7e9df}
+  .sz-bell-top strong{font-size:20px;font-weight:700;color:#0f5132}
+  .sz-bell-back{border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-weight:700;font-size:13px;
+    padding:7px 12px;border-radius:11px;cursor:pointer}
+  .sz-bell-body{flex:1;overflow:auto;padding:14px 14px 30px}
+  .sz-bell-item{background:#fff;border:1px solid #dfeae3;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+  .sz-bell-item.is-new{border-color:#9ecdb6;box-shadow:0 1px 6px rgba(15,81,50,.10)}
+  .sz-bell-date{font-size:11.5px;color:#4a6572}
+  .sz-bell-t{font-size:15px;font-weight:700;color:#0f5132;margin:3px 0 5px;line-height:1.5}
+  .sz-bell-b{font-size:13.5px;line-height:1.85;color:#15352c;white-space:pre-wrap}
+  .sz-bell-empty{color:#4a6572;font-size:13.5px;text-align:center;padding:24px 10px}
+</style>
     <script>
   /* كارت الزائر: الاسم والـ ID مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
   (function(){
@@ -1255,6 +1275,149 @@
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
+  })();
+  </script>
+  <script>
+  /* جرس التنبيهات: بيقرا assets/notices.json، ولو فاضي أو حصل خطأ مابيظهرش خالص */
+  (function () {
+    var URL_ = './assets/notices.json';
+    var SEEN = 'camps3.notices.seen.v1';
+    var list = [], seenTs = 0, built = false, bellBtn = null;
+
+    function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+    function tsOf(n) { var t = Date.parse(n.date || ''); return isNaN(t) ? 0 : t; }
+    function fmtDate(n) {
+      var t = tsOf(n);
+      if (!t) return '';
+      try {
+        return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t));
+      } catch (e) { return ''; }
+    }
+    function unreadCount() {
+      if (!seenTs) return list.length;
+      var n = 0;
+      list.forEach(function (x) { if (tsOf(x) > seenTs) n++; });
+      return n;
+    }
+
+    function paintBadge(btn) {
+      var old = btn.querySelector('.sz-bell-n'), dot = btn.querySelector('.sz-bell-dot');
+      if (old) old.remove();
+      if (dot) dot.remove();
+      var n = unreadCount();
+      if (!n) return;
+      if (n === 1) {
+        var d = document.createElement('span');
+        d.className = 'sz-bell-dot';
+        btn.appendChild(d);
+        return;
+      }
+      var b = document.createElement('span');
+      b.className = 'sz-bell-n';
+      b.textContent = n > 9 ? '٩+' : arNum(n);
+      btn.appendChild(b);
+    }
+
+    function panel() {
+      var p = document.getElementById('sz-bell-panel');
+      if (p) return p;
+      p = document.createElement('div');
+      p.id = 'sz-bell-panel';
+      p.setAttribute('dir', 'rtl');
+      p.innerHTML = '<div class="sz-bell-top"><button type="button" class="sz-bell-back" id="sz-bell-close">\u2192 رجوع</button>' +
+        '<strong>التنبيهات</strong></div><div class="sz-bell-body" id="sz-bell-body"></div>';
+      document.body.appendChild(p);
+      p.querySelector('#sz-bell-close').addEventListener('click', function () {
+        p.classList.remove('is-open');
+        try { document.documentElement.style.overflow = ''; } catch (e) {}
+      });
+      return p;
+    }
+
+    function openList(btn) {
+      var p = panel(), body = p.querySelector('#sz-bell-body');
+      body.innerHTML = '';
+      if (!list.length) {
+        var e = document.createElement('div');
+        e.className = 'sz-bell-empty';
+        e.textContent = 'مفيش تنبيهات دلوقتي.';
+        body.appendChild(e);
+      }
+      list.forEach(function (n) {
+        var it = document.createElement('div');
+        it.className = 'sz-bell-item' + (tsOf(n) > seenTs ? ' is-new' : '');
+        var d = document.createElement('div');
+        d.className = 'sz-bell-date';
+        d.textContent = fmtDate(n);
+        it.appendChild(d);
+        var t = document.createElement('div');
+        t.className = 'sz-bell-t';
+        t.textContent = n.title || '';
+        it.appendChild(t);
+        if (n.body) {
+          var b = document.createElement('div');
+          b.className = 'sz-bell-b';
+          b.textContent = n.body;
+          it.appendChild(b);
+        }
+        body.appendChild(it);
+      });
+      body.scrollTop = 0;
+      p.classList.add('is-open');
+      try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+      var newest = list.length ? tsOf(list[0]) : 0;
+      if (newest) { seenTs = newest; lss(SEEN, String(newest)); }
+      if (btn) paintBadge(btn);
+    }
+
+    function place() {
+      if (built) return true;
+      var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+      if (!host) return false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sz-hdr-btn sz-bell';
+      btn.setAttribute('aria-label', 'التنبيهات');
+      var ic = document.createElement('span');
+      ic.className = 'sz-hdr-ic';
+      ic.textContent = '\u{1F514}';
+      var lb = document.createElement('span');
+      lb.className = 'sz-hdr-lb';
+      lb.textContent = 'تنبيهات';
+      btn.appendChild(ic);
+      btn.appendChild(lb);
+      btn.addEventListener('click', function () { openList(btn); });
+      host.appendChild(btn);
+      bellBtn = btn;
+      paintBadge(btn);
+      built = true;
+      return true;
+    }
+
+    function boot() {
+      fetch(URL_, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) {
+          var arr = (j && j.notices) || [];
+          list = arr.filter(function (n) { return n && n.title; })
+            .sort(function (a, b) { return tsOf(b) - tsOf(a); });
+          if (!list.length) return;
+          var sv = parseInt(ls(SEEN) || '0', 10);
+          seenTs = isNaN(sv) ? 0 : sv;
+          function ready() {
+            if (location.hash.indexOf('#/bell') === 0 && bellBtn) openList(bellBtn);
+          }
+          if (!place()) {
+            var tries = 0;
+            var iv = setInterval(function () { tries++; if (place() || tries > 40) { clearInterval(iv); ready(); } }, 250);
+          } else { ready(); }
+        })
+        .catch(function () { /* مفيش تنبيهات: الجرس مايظهرش */ });
+    }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 400);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 400); });
   })();
   </script>
 </body>
