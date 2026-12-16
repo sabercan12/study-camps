@@ -1,711 +1,753 @@
 {
-  "subjects": [
+ "subjects": [
+  {
+   "id": "nursing",
+   "name": "أساسيات التمريض (نظري)",
+   "code": "AHN1111",
+   "items": [
     {
-      "id": "nursing",
-      "name": "أساسيات التمريض (نظري)",
-      "code": "AHN1111",
-      "items": [
-        {
-          "title": "Lecture 1 — Introduction to Nursing",
-          "ar": "مقدمة في التمريض",
-          "pages": 5,
-          "file": "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/",
-          "week": 2,
-          "src": "introduction in nursing theory 1st.pdf"
-        },
-        {
-          "title": "Asepsis and Infection Control",
-          "ar": "العقامة ومكافحة العدوى",
-          "pages": 5,
-          "file": "assets/summaries/nursing-asepsis-and-infection-control-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-asepsis-and-infection-control-v1/",
-          "week": 3,
-          "src": "INFECTION CONTROL Lec2 (1).pdf"
-        },
-        {
-          "title": "Vital Signs",
-          "ar": "العلامات الحيوية",
-          "pages": 5,
-          "file": "assets/summaries/nursing-vital-signs-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-vital-signs-v1/",
-          "week": 4,
-          "src": "Vital signs  3rd.pdf"
-        },
-        {
-          "title": "Human Needs and Their Application in Nursing Practice",
-          "ar": "الاحتياجات الأساسية وتطبيقها",
-          "pages": 5,
-          "file": "assets/summaries/nursing-human-needs-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-human-needs-v1/",
-          "week": 6,
-          "src": "Basic Human Needs- L 5 - Students.pdf"
-        },
-        {
-          "title": "The Nursing Process",
-          "ar": "العملية التمريضية",
-          "pages": 5,
-          "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-the-nursing-process-v1/",
-          "week": 7,
-          "src": "fund theory NURSING PROCESS.pdf.pdf"
-        },
-        {
-          "title": "Communication in Nursing",
-          "ar": "التواصل في التمريض",
-          "pages": 5,
-          "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-communication-in-nursing-v1/",
-          "week": 8,
-          "src": "communication.pdf"
-        },
-        {
-          "title": "Documentation and Reporting",
-          "ar": "التوثيق والتقارير",
-          "pages": 5,
-          "file": "assets/summaries/nursing-documentation-and-reporting-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-documentation-and-reporting-v1/",
-          "week": 9,
-          "src": "Documentation.pdf"
-        },
-        {
-          "title": "Pain Assessment and Management",
-          "ar": "تقييم الألم وإدارته",
-          "pages": 5,
-          "file": "assets/summaries/nursing-pain-assessment-and-management-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-pain-assessment-and-management-v1/",
-          "week": 10,
-          "src": "Pain.pdf"
-        },
-        {
-          "title": "Health and Wellness",
-          "ar": "الصحة والعافية",
-          "pages": 5,
-          "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/nursing-health-and-wellness-v1/",
-          "week": 11,
-          "src": "health and wellness.pdf"
-        }
-      ]
+     "title": "Lecture 1 — Introduction to Nursing",
+     "ar": "مقدمة في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/",
+     "week": 2,
+     "src": "introduction in nursing theory 1st.pdf"
     },
     {
-      "id": "micro",
-      "name": "مايكروبيولوجي ومكافحة العدوى",
-      "code": "MED226",
-      "items": [
-        {
-          "title": "Lecture 1 — What Is Microbiology?",
-          "ar": "إيه هو علم الميكروبيولوجي",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-1-what-is-microbiology-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-1-what-is-microbiology-v1/",
-          "lec": 1,
-          "week": 1,
-          "src": "Lecture 1--Microbiology--Nursing.pdf"
-        },
-        {
-          "title": "Lecture 2 — Structure of the Bacterial Cell",
-          "ar": "تركيب الخلية البكتيرية",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1/",
-          "lec": 2,
-          "week": 2,
-          "src": "Lecture 2--Microbiology--Nursing.pdf"
-        },
-        {
-          "title": "Lecture 3 — Inside the Cell Wall",
-          "ar": "جوه جدار الخلية",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1/",
-          "lec": 3,
-          "week": 3,
-          "src": "Lecture 3--Microbiology--Nursing.pdf"
-        },
-        {
-          "title": "Lecture 4 — Immunology 1",
-          "ar": "المناعة ١",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-4-immunology-1-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-4-immunology-1-v1/",
-          "lec": 4,
-          "week": 4,
-          "src": "Lecture 4---Nursing---Immunology-1.pdf"
-        },
-        {
-          "title": "Lecture 5 — Immunology 2",
-          "ar": "المناعة ٢",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-5-immunology-2-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-5-immunology-2-v1/",
-          "lec": 5,
-          "week": 5,
-          "src": "Lecture 5---Nursing---Immunology-2.pdf"
-        },
-        {
-          "title": "Lecture 6 — Chain of Infection and Gram-Positive Bacteria",
-          "ar": "سلسلة العدوى والبكتيريا موجبة الجرام",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1/",
-          "lec": 6,
-          "week": 6,
-          "src": "Lecture 6---Nursing---Chain of Infection + G+ve bacteria.pdf"
-        },
-        {
-          "lec": 7,
-          "title": "Lecture 7 — Gram-Negative Bacteria",
-          "ar": "البكتيريا سالبة الجرام",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-7-gram-negative-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-7-gram-negative-v1/",
-          "week": 7,
-          "src": "Lecture 7---Nursing---G-ve bacteria.pdf"
-        },
-        {
-          "lec": 8,
-          "title": "Lecture 8 — Virology",
-          "ar": "الفيروسات",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-8-virology-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-8-virology-v1/",
-          "week": 8,
-          "src": "Lecture 8---Nursing---Virology.pdf"
-        },
-        {
-          "lec": 9,
-          "title": "Lecture 9 — Antibiotics, Resistance and Sterilization",
-          "ar": "المضادات الحيوية والمقاومة والتعقيم",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1/",
-          "week": 9,
-          "src": "Lecture 9---Nursing---Antibiotics, Resistance, Disinfectants, sterilization.pdf"
-        },
-        {
-          "lec": 10,
-          "title": "Lecture 10 — Sterilization",
-          "ar": "التعقيم",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-10-sterilization-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-10-sterilization-v1/",
-          "week": 10,
-          "src": "Lecture 10---Nursing---sterilization.pdf"
-        },
-        {
-          "lec": 11,
-          "title": "Lecture 11 — Healthcare-Associated Infections",
-          "ar": "عدوى المستشفيات",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-11-hais-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-11-hais-v1/",
-          "week": 11,
-          "src": "lecture 11 HAIs.pdf"
-        },
-        {
-          "lec": 12,
-          "title": "Lecture 12 — Sampling",
-          "ar": "أخذ العينات",
-          "pages": 5,
-          "file": "assets/summaries/micro-lecture-12-sampling-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/micro-lecture-12-sampling-v1/",
-          "week": 12,
-          "src": "lecture 12 Sampling.pdf"
-        }
-      ]
+     "title": "Asepsis and Infection Control",
+     "ar": "العقامة ومكافحة العدوى",
+     "pages": 5,
+     "file": "assets/summaries/nursing-asepsis-and-infection-control-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-asepsis-and-infection-control-v1/",
+     "week": 3,
+     "src": "INFECTION CONTROL Lec2 (1).pdf"
     },
     {
-      "id": "physiology",
-      "name": "فسيولوجي",
-      "code": "MED121",
-      "items": [
-        {
-          "lec": 1,
-          "title": "Lecture 1 — Introduction to Physiology",
-          "ar": "مقدمة في الفسيولوجي",
-          "pages": 5,
-          "file": "assets/summaries/physio-lecture-1-introduction-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-lecture-1-introduction-v1/",
-          "week": 1,
-          "src": "introduction.pptx"
-        },
-        {
-          "lec": 2,
-          "title": "Lecture 2 — Blood and Plasma",
-          "ar": "الدم والبلازما",
-          "pages": 5,
-          "file": "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-lecture-2-blood-and-plasma-v1/",
-          "week": 2,
-          "src": "introduction 2.pptx"
-        },
-        {
-          "lec": 3,
-          "title": "Blood 2 — Anemia",
-          "ar": "الأنيميا",
-          "pages": 5,
-          "file": "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-lecture-3-blood-2-anemia-v1/",
-          "week": 3,
-          "src": "blood 2.pptx"
-        },
-        {
-          "title": "Blood 3 — Blood Groups",
-          "ar": "فصائل الدم",
-          "pages": 5,
-          "file": "assets/summaries/physio-blood-3-blood-groups-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-blood-3-blood-groups-v1/",
-          "lec": 4,
-          "week": 4,
-          "src": "blood 3.pptx"
-        },
-        {
-          "title": "The Cardiovascular System",
-          "ar": "الجهاز الدوري",
-          "pages": 5,
-          "file": "assets/summaries/physio-cardiovascular-system-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-cardiovascular-system-v1/",
-          "lec": 5,
-          "week": 5,
-          "src": "cvs.pptx"
-        },
-        {
-          "title": "The Nervous System",
-          "ar": "الجهاز العصبي",
-          "pages": 4,
-          "file": "assets/summaries/physio-nervous-system-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-nervous-system-v1/",
-          "lec": 6,
-          "week": 8,
-          "src": "nervous system.pptx"
-        },
-        {
-          "title": "The Endocrine System",
-          "ar": "الغدد",
-          "pages": 6,
-          "file": "assets/summaries/physio-endocrine-system-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-endocrine-system-v1/",
-          "lec": 7,
-          "week": 9,
-          "src": "endocrine1.pptx + endocrine2.pptx"
-        },
-        {
-          "lec": 8,
-          "title": "The Respiratory System",
-          "ar": "الجهاز التنفسي",
-          "pages": 5,
-          "file": "assets/summaries/physio-respiratory-system-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-respiratory-system-v1/",
-          "week": 10,
-          "src": "respiratory system.pptx"
-        },
-        {
-          "lec": 9,
-          "title": "The Digestive System",
-          "ar": "الجهاز الهضمي",
-          "pages": 5,
-          "file": "assets/summaries/physio-digestive-system-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-digestive-system-v1/",
-          "week": 11,
-          "src": "digestive system.pptx"
-        },
-        {
-          "lec": 10,
-          "title": "Kidney Physiology",
-          "ar": "فسيولوجية الكلى",
-          "pages": 5,
-          "file": "assets/summaries/physio-kidney-v1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/physio-kidney-v1/",
-          "week": 12,
-          "src": "kidney.pptx"
-        }
-      ]
+     "title": "Vital Signs",
+     "ar": "العلامات الحيوية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-vital-signs-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-vital-signs-v1/",
+     "week": 4,
+     "src": "Vital signs  3rd.pdf"
     },
     {
-      "id": "ethics",
-      "name": "أخلاقيات المهنة والتشريعات",
-      "code": "NUR111",
-      "dp": "",
-      "items": [
-        {
-          "lec": 1,
-          "title": "Introduction to Ethics and Professional Practice",
-          "ar": "مقدمة في الأخلاقيات وأخلاقيات المهنة",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-01-introduction.pdf",
-          "dir": "assets/summaries/ethics-lecture-01-introduction/",
-          "added": "2026-12-16",
-          "week": 1,
-          "src": "Nursing_Ethics Lecture_1.pptx"
-        },
-        {
-          "lec": 2,
-          "title": "Ethical Principles in Practice",
-          "ar": "المبادئ الأخلاقية في الممارسة",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-02-principles.pdf",
-          "dir": "assets/summaries/ethics-lecture-02-principles/",
-          "added": "2026-12-16",
-          "week": 3,
-          "src": "Nursing_Ethics_Ethical_Principles.pptx"
-        },
-        {
-          "lec": 3,
-          "title": "The Nursing Code of Ethics",
-          "ar": "ميثاق أخلاقيات مهنة التمريض",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-03-code-of-ethics.pdf",
-          "dir": "assets/summaries/ethics-lecture-03-code-of-ethics/",
-          "added": "2026-12-16",
-          "week": 3,
-          "src": "Nursing_Ethics_Code_of_Ethics.pptx"
-        },
-        {
-          "lec": 4,
-          "title": "Standards of Practice",
-          "ar": "معايير الممارسة",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-04-standards-of-practice.pdf",
-          "dir": "assets/summaries/ethics-lecture-04-standards-of-practice/",
-          "added": "2026-12-16",
-          "week": 5,
-          "src": "Nursing ethics lec 4.pdf"
-        },
-        {
-          "lec": 5,
-          "title": "Crimes and Torts",
-          "ar": "الجرائم والأخطاء المدنية",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-05-crimes-and-torts.pdf",
-          "dir": "assets/summaries/ethics-lecture-05-crimes-and-torts/",
-          "added": "2026-12-16",
-          "week": 6,
-          "src": "Crimes and torts.pdf"
-        },
-        {
-          "lec": 6,
-          "title": "Negligence and Malpractice",
-          "ar": "الإهمال وسوء الممارسة",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-06-negligence-and-malpractice.pdf",
-          "dir": "assets/summaries/ethics-lecture-06-negligence-and-malpractice/",
-          "added": "2026-12-16",
-          "week": 7,
-          "src": "Negligence and malpractices.pdf"
-        },
-        {
-          "lec": 7,
-          "title": "The Nurse's Rights and Responsibilities",
-          "ar": "حقوق الممرض ومسؤولياته",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-07-nurse-rights.pdf",
-          "dir": "assets/summaries/ethics-lecture-07-nurse-rights/",
-          "added": "2026-12-16",
-          "week": 9,
-          "src": "Nursings rights and responsibilities 7TH.pptx"
-        },
-        {
-          "lec": 8,
-          "title": "Patient Rights and Responsibilities",
-          "ar": "حقوق المريض ومسؤولياته",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-08-patient-responsibilities.pdf",
-          "dir": "assets/summaries/ethics-lecture-08-patient-responsibilities/",
-          "added": "2026-12-16",
-          "week": 9,
-          "src": "Nursings rights and responsibilities 7TH.pptx"
-        },
-        {
-          "lec": 9,
-          "title": "The Ethical Dilemma",
-          "ar": "المعضلة الأخلاقية",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-09-ethical-dilemma.pdf",
-          "dir": "assets/summaries/ethics-lecture-09-ethical-dilemma/",
-          "added": "2026-12-16",
-          "week": 11,
-          "src": "Chapter (9) Ethical dilemma and decision making.pptx"
-        },
-        {
-          "lec": 10,
-          "title": "Ethical Decision Making",
-          "ar": "اتخاذ القرار الأخلاقي",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-10-ethical-decision-making.pdf",
-          "dir": "assets/summaries/ethics-lecture-10-ethical-decision-making/",
-          "added": "2026-12-16",
-          "week": 11,
-          "src": "Chapter (9) Ethical dilemma and decision making.pptx"
-        },
-        {
-          "lec": 11,
-          "title": "Informed Consent",
-          "ar": "الموافقة المستنيرة",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-11-informed-consent.pdf",
-          "dir": "assets/summaries/ethics-lecture-11-informed-consent/",
-          "added": "2026-12-16",
-          "week": 10,
-          "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
-        },
-        {
-          "lec": 12,
-          "title": "Ethical Issues in Nursing",
-          "ar": "القضايا الأخلاقية في التمريض",
-          "pages": 5,
-          "file": "assets/summaries/ethics-lecture-12-ethical-issues.pdf",
-          "dir": "assets/summaries/ethics-lecture-12-ethical-issues/",
-          "added": "2026-12-16",
-          "week": 10,
-          "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
-        }
-      ]
+     "title": "Human Needs and Their Application in Nursing Practice",
+     "ar": "الاحتياجات الأساسية وتطبيقها",
+     "pages": 5,
+     "file": "assets/summaries/nursing-human-needs-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-human-needs-v1/",
+     "week": 6,
+     "src": "Basic Human Needs- L 5 - Students.pdf"
     },
     {
-      "id": "english",
-      "name": "لغة إنجليزية",
-      "code": "SUP131",
-      "items": [
-        {
-          "title": "Lecture 1 — Nurses and the Hospital Team",
-          "ar": "الممرض وفريق العمل في المستشفى",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-01-ward-team.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-01-ward-team/",
-          "week": 2,
-          "src": "First chapter.pdf"
-        },
-        {
-          "title": "Lecture 2 — Medical Terminology: How Words Are Built",
-          "ar": "المصطلحات الطبية: إزاي الكلمة بتتبني",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-02-medical-terminology.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-02-medical-terminology/",
-          "week": 3,
-          "src": "nursing-medical-terminology-quiz-v2 (1) (1).pdf"
-        },
-        {
-          "title": "Lecture 3 — Hospital Operations and Patient Care",
-          "ar": "تشغيل المستشفى ورعاية المريض",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-03-hospital-operations.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-03-hospital-operations/",
-          "week": 4,
-          "src": "Nursing_English_Chapter_and_Question_Bank.pdf"
-        },
-        {
-          "title": "Lecture 4 — Patient Admission",
-          "ar": "استقبال المريض ودخوله المستشفى",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-04-patient-admission.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-04-patient-admission/",
-          "week": 5,
-          "src": "English for Nursing 101 – Chapter 4 Patient Admission.pdf"
-        },
-        {
-          "title": "Lecture 5 — Triage: Prioritising Patients",
-          "ar": "الفرز: ترتيب أولويات المرضى",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-05-triage.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-05-triage/",
-          "week": 6,
-          "src": "English_for_Nursing_Freshmen_Chapter_5_Triage + question bank.pdf"
-        },
-        {
-          "title": "Lecture 6 — Describing Pain",
-          "ar": "وصف الألم",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-06-pain.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-06-pain/",
-          "week": 7,
-          "src": "English for Nursing Freshmen Lecture 6 Study Chapter (Pain).pdf"
-        },
-        {
-          "title": "Lecture 7 — Describing Symptoms",
-          "ar": "وصف الأعراض",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-07-describing-symptoms.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-07-describing-symptoms/",
-          "week": 8,
-          "src": "Chapter7_Describing_Symptoms_Study_Chapter (1).pdf"
-        },
-        {
-          "title": "Lecture 8 — Blood and Blood Tests",
-          "ar": "الدم وتحاليل الدم",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-08-blood-and-blood-tests.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-08-blood-and-blood-tests/",
-          "week": 9,
-          "src": "Nursing101_Lecture8_Study_Chapter.pdf"
-        },
-        {
-          "title": "Lecture 9 — Monitoring Body Temperature",
-          "ar": "قياس درجة حرارة الجسم",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-09-monitoring-body-temperature.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-09-monitoring-body-temperature/",
-          "week": 10,
-          "src": "Nursing101_Lecture9_Study_Chapter_with_Question_Bank.pdf"
-        },
-        {
-          "title": "Lecture 10 — The Recovery Room and AI in Nursing",
-          "ar": "غرفة الإفاقة والذكاء الاصطناعي في التمريض",
-          "pages": 5,
-          "file": "assets/summaries/english-lecture-10-recovery-room-and-ai.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/english-lecture-10-recovery-room-and-ai/",
-          "week": 11,
-          "src": "Nursing101_Chapter_and_Question_Bank_Recovery_AI.pdf"
-        }
-      ]
+     "title": "The Nursing Process",
+     "ar": "العملية التمريضية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-the-nursing-process-v1/",
+     "week": 7,
+     "src": "fund theory NURSING PROCESS.pdf.pdf"
     },
     {
-      "id": "biochem",
-      "name": "بيوكيمستري",
-      "code": "MED123",
-      "items": [
-        {
-          "title": "Lecture 1 — Carbohydrates",
-          "ar": "الكاربوهيدرات",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-01-carbohydrates.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-01-carbohydrates/",
-          "week": 1,
-          "src": "Lecture 1_BIO .pdf"
-        },
-        {
-          "title": "Lecture 2 — Amino Acids and Proteins I",
-          "ar": "الأحماض الأمينية والبروتينات ١",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-02-amino-acids-1.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-02-amino-acids-1/",
-          "week": 3,
-          "src": "Lecture 2 Amino acids and Proteins I.pdf"
-        },
-        {
-          "title": "Lecture 3 — Amino Acids and Proteins II",
-          "ar": "الأحماض الأمينية والبروتينات ٢",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-03-amino-acids-2.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-03-amino-acids-2/",
-          "week": 4,
-          "src": "Lecture 3 Amino acids and Proteins.pdf"
-        },
-        {
-          "title": "Lecture 4 — Lipid Chemistry",
-          "ar": "كيمياء الدهون",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-04-lipids.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-04-lipids/",
-          "week": 5,
-          "src": "lecture 4- Lipid Chemistry.pdf"
-        },
-        {
-          "title": "Lecture 5 — Nutrition Principles",
-          "ar": "مبادئ التغذية",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-05-nutrition-principles.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-05-nutrition-principles/",
-          "week": 6,
-          "src": "Lecture 5- Nutrition Principles.pdf"
-        },
-        {
-          "title": "Lecture 6 — Nutrition Assessment",
-          "ar": "تقييم التغذية",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-06-nutrition-assessment.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-06-nutrition-assessment/",
-          "week": 7,
-          "src": "L-6- Nutrition assessment.pdf"
-        },
-        {
-          "title": "Lecture 7 — Vitamins",
-          "ar": "الفيتامينات",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-07-vitamins.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-07-vitamins/",
-          "week": 8,
-          "src": "7- Vitamins.pdf"
-        },
-        {
-          "title": "Lecture 9 — Minerals",
-          "ar": "المعادن",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-08-minerals.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-08-minerals/",
-          "week": 9,
-          "src": "Minerals .pdf"
-        },
-        {
-          "title": "Lecture 10 — Nutrition in Obesity",
-          "ar": "التغذية في السمنة",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-09-obesity.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-09-obesity/",
-          "week": 10,
-          "src": "Lecture 10- Nutrition in obesity.pdf"
-        },
-        {
-          "title": "Lecture 11 — Nutrition in Diabetes",
-          "ar": "التغذية في مرض السكر",
-          "pages": 5,
-          "file": "assets/summaries/biochem-lecture-10-diabetes.pdf",
-          "added": "2026-12-16",
-          "dir": "assets/summaries/biochem-lecture-10-diabetes/",
-          "week": 11,
-          "src": "Week-11 Nutrition in DM.pdf"
-        }
-      ]
+     "title": "Communication in Nursing",
+     "ar": "التواصل في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-communication-in-nursing-v1/",
+     "week": 8,
+     "src": "communication.pdf"
+    },
+    {
+     "title": "Documentation and Reporting",
+     "ar": "التوثيق والتقارير",
+     "pages": 5,
+     "file": "assets/summaries/nursing-documentation-and-reporting-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-documentation-and-reporting-v1/",
+     "week": 9,
+     "src": "Documentation.pdf"
+    },
+    {
+     "title": "Pain Assessment and Management",
+     "ar": "تقييم الألم وإدارته",
+     "pages": 5,
+     "file": "assets/summaries/nursing-pain-assessment-and-management-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-pain-assessment-and-management-v1/",
+     "week": 10,
+     "src": "Pain.pdf"
+    },
+    {
+     "title": "Health and Wellness",
+     "ar": "الصحة والعافية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-health-and-wellness-v1/",
+     "week": 11,
+     "src": "health and wellness.pdf"
     }
-  ]
+   ],
+   "final": {
+    "file": "assets/summaries/final-nursing.pdf",
+    "pages": 47,
+    "size_mb": 1.8,
+    "lectures": 9,
+    "missing": 0
+   }
+  },
+  {
+   "id": "micro",
+   "name": "مايكروبيولوجي ومكافحة العدوى",
+   "code": "MED226",
+   "items": [
+    {
+     "title": "Lecture 1 — What Is Microbiology?",
+     "ar": "إيه هو علم الميكروبيولوجي",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-1-what-is-microbiology-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-1-what-is-microbiology-v1/",
+     "lec": 1,
+     "week": 1,
+     "src": "Lecture 1--Microbiology--Nursing.pdf"
+    },
+    {
+     "title": "Lecture 2 — Structure of the Bacterial Cell",
+     "ar": "تركيب الخلية البكتيرية",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1/",
+     "lec": 2,
+     "week": 2,
+     "src": "Lecture 2--Microbiology--Nursing.pdf"
+    },
+    {
+     "title": "Lecture 3 — Inside the Cell Wall",
+     "ar": "جوه جدار الخلية",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1/",
+     "lec": 3,
+     "week": 3,
+     "src": "Lecture 3--Microbiology--Nursing.pdf"
+    },
+    {
+     "title": "Lecture 4 — Immunology 1",
+     "ar": "المناعة ١",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-4-immunology-1-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-4-immunology-1-v1/",
+     "lec": 4,
+     "week": 4,
+     "src": "Lecture 4---Nursing---Immunology-1.pdf"
+    },
+    {
+     "title": "Lecture 5 — Immunology 2",
+     "ar": "المناعة ٢",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-5-immunology-2-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-5-immunology-2-v1/",
+     "lec": 5,
+     "week": 5,
+     "src": "Lecture 5---Nursing---Immunology-2.pdf"
+    },
+    {
+     "title": "Lecture 6 — Chain of Infection and Gram-Positive Bacteria",
+     "ar": "سلسلة العدوى والبكتيريا موجبة الجرام",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1/",
+     "lec": 6,
+     "week": 6,
+     "src": "Lecture 6---Nursing---Chain of Infection + G+ve bacteria.pdf"
+    },
+    {
+     "lec": 7,
+     "title": "Lecture 7 — Gram-Negative Bacteria",
+     "ar": "البكتيريا سالبة الجرام",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-7-gram-negative-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-7-gram-negative-v1/",
+     "week": 7,
+     "src": "Lecture 7---Nursing---G-ve bacteria.pdf"
+    },
+    {
+     "lec": 8,
+     "title": "Lecture 8 — Virology",
+     "ar": "الفيروسات",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-8-virology-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-8-virology-v1/",
+     "week": 8,
+     "src": "Lecture 8---Nursing---Virology.pdf"
+    },
+    {
+     "lec": 9,
+     "title": "Lecture 9 — Antibiotics, Resistance and Sterilization",
+     "ar": "المضادات الحيوية والمقاومة والتعقيم",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1/",
+     "week": 9,
+     "src": "Lecture 9---Nursing---Antibiotics, Resistance, Disinfectants, sterilization.pdf"
+    },
+    {
+     "lec": 10,
+     "title": "Lecture 10 — Sterilization",
+     "ar": "التعقيم",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-10-sterilization-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-10-sterilization-v1/",
+     "week": 10,
+     "src": "Lecture 10---Nursing---sterilization.pdf"
+    },
+    {
+     "lec": 11,
+     "title": "Lecture 11 — Healthcare-Associated Infections",
+     "ar": "عدوى المستشفيات",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-11-hais-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-11-hais-v1/",
+     "week": 11,
+     "src": "lecture 11 HAIs.pdf"
+    },
+    {
+     "lec": 12,
+     "title": "Lecture 12 — Sampling",
+     "ar": "أخذ العينات",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-12-sampling-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-12-sampling-v1/",
+     "week": 12,
+     "src": "lecture 12 Sampling.pdf"
+    }
+   ],
+   "final": {
+    "file": "assets/summaries/final-micro.pdf",
+    "pages": 62,
+    "size_mb": 2.02,
+    "lectures": 12,
+    "missing": 0
+   }
+  },
+  {
+   "id": "physiology",
+   "name": "فسيولوجي",
+   "code": "MED121",
+   "items": [
+    {
+     "lec": 1,
+     "title": "Lecture 1 — Introduction to Physiology",
+     "ar": "مقدمة في الفسيولوجي",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-1-introduction-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-1-introduction-v1/",
+     "week": 1,
+     "src": "introduction.pptx"
+    },
+    {
+     "lec": 2,
+     "title": "Lecture 2 — Blood and Plasma",
+     "ar": "الدم والبلازما",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-2-blood-and-plasma-v1/",
+     "week": 2,
+     "src": "introduction 2.pptx"
+    },
+    {
+     "lec": 3,
+     "title": "Blood 2 — Anemia",
+     "ar": "الأنيميا",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-3-blood-2-anemia-v1/",
+     "week": 3,
+     "src": "blood 2.pptx"
+    },
+    {
+     "title": "Blood 3 — Blood Groups",
+     "ar": "فصائل الدم",
+     "pages": 5,
+     "file": "assets/summaries/physio-blood-3-blood-groups-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-blood-3-blood-groups-v1/",
+     "lec": 4,
+     "week": 4,
+     "src": "blood 3.pptx"
+    },
+    {
+     "title": "The Cardiovascular System",
+     "ar": "الجهاز الدوري",
+     "pages": 5,
+     "file": "assets/summaries/physio-cardiovascular-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-cardiovascular-system-v1/",
+     "lec": 5,
+     "week": 5,
+     "src": "cvs.pptx"
+    },
+    {
+     "title": "The Nervous System",
+     "ar": "الجهاز العصبي",
+     "pages": 4,
+     "file": "assets/summaries/physio-nervous-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-nervous-system-v1/",
+     "lec": 6,
+     "week": 8,
+     "src": "nervous system.pptx"
+    },
+    {
+     "title": "The Endocrine System",
+     "ar": "الغدد",
+     "pages": 6,
+     "file": "assets/summaries/physio-endocrine-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-endocrine-system-v1/",
+     "lec": 7,
+     "week": 9,
+     "src": "endocrine1.pptx + endocrine2.pptx"
+    },
+    {
+     "lec": 8,
+     "title": "The Respiratory System",
+     "ar": "الجهاز التنفسي",
+     "pages": 5,
+     "file": "assets/summaries/physio-respiratory-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-respiratory-system-v1/",
+     "week": 10,
+     "src": "respiratory system.pptx"
+    },
+    {
+     "lec": 9,
+     "title": "The Digestive System",
+     "ar": "الجهاز الهضمي",
+     "pages": 5,
+     "file": "assets/summaries/physio-digestive-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-digestive-system-v1/",
+     "week": 11,
+     "src": "digestive system.pptx"
+    },
+    {
+     "lec": 10,
+     "title": "Kidney Physiology",
+     "ar": "فسيولوجية الكلى",
+     "pages": 5,
+     "file": "assets/summaries/physio-kidney-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-kidney-v1/",
+     "week": 12,
+     "src": "kidney.pptx"
+    }
+   ],
+   "final": {
+    "file": "assets/summaries/final-physiology.pdf",
+    "pages": 52,
+    "size_mb": 2.03,
+    "lectures": 10,
+    "missing": 0
+   }
+  },
+  {
+   "id": "ethics",
+   "name": "أخلاقيات المهنة والتشريعات",
+   "code": "NUR111",
+   "dp": "",
+   "items": [
+    {
+     "lec": 1,
+     "title": "Introduction to Ethics and Professional Practice",
+     "ar": "مقدمة في الأخلاقيات وأخلاقيات المهنة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-01-introduction.pdf",
+     "dir": "assets/summaries/ethics-lecture-01-introduction/",
+     "added": "2026-12-16",
+     "week": 1,
+     "src": "Nursing_Ethics Lecture_1.pptx"
+    },
+    {
+     "lec": 2,
+     "title": "Ethical Principles in Practice",
+     "ar": "المبادئ الأخلاقية في الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-02-principles.pdf",
+     "dir": "assets/summaries/ethics-lecture-02-principles/",
+     "added": "2026-12-16",
+     "week": 3,
+     "src": "Nursing_Ethics_Ethical_Principles.pptx"
+    },
+    {
+     "lec": 3,
+     "title": "The Nursing Code of Ethics",
+     "ar": "ميثاق أخلاقيات مهنة التمريض",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-03-code-of-ethics.pdf",
+     "dir": "assets/summaries/ethics-lecture-03-code-of-ethics/",
+     "added": "2026-12-16",
+     "week": 3,
+     "src": "Nursing_Ethics_Code_of_Ethics.pptx"
+    },
+    {
+     "lec": 4,
+     "title": "Standards of Practice",
+     "ar": "معايير الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-04-standards-of-practice.pdf",
+     "dir": "assets/summaries/ethics-lecture-04-standards-of-practice/",
+     "added": "2026-12-16",
+     "week": 5,
+     "src": "Nursing ethics lec 4.pdf"
+    },
+    {
+     "lec": 5,
+     "title": "Crimes and Torts",
+     "ar": "الجرائم والأخطاء المدنية",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-05-crimes-and-torts.pdf",
+     "dir": "assets/summaries/ethics-lecture-05-crimes-and-torts/",
+     "added": "2026-12-16",
+     "week": 6,
+     "src": "Crimes and torts.pdf"
+    },
+    {
+     "lec": 6,
+     "title": "Negligence and Malpractice",
+     "ar": "الإهمال وسوء الممارسة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-06-negligence-and-malpractice.pdf",
+     "dir": "assets/summaries/ethics-lecture-06-negligence-and-malpractice/",
+     "added": "2026-12-16",
+     "week": 7,
+     "src": "Negligence and malpractices.pdf"
+    },
+    {
+     "lec": 7,
+     "title": "The Nurse's Rights and Responsibilities",
+     "ar": "حقوق الممرض ومسؤولياته",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-07-nurse-rights.pdf",
+     "dir": "assets/summaries/ethics-lecture-07-nurse-rights/",
+     "added": "2026-12-16",
+     "week": 9,
+     "src": "Nursings rights and responsibilities 7TH.pptx"
+    },
+    {
+     "lec": 8,
+     "title": "Patient Rights and Responsibilities",
+     "ar": "حقوق المريض ومسؤولياته",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-08-patient-responsibilities.pdf",
+     "dir": "assets/summaries/ethics-lecture-08-patient-responsibilities/",
+     "added": "2026-12-16",
+     "week": 9,
+     "src": "Nursings rights and responsibilities 7TH.pptx"
+    },
+    {
+     "lec": 9,
+     "title": "The Ethical Dilemma",
+     "ar": "المعضلة الأخلاقية",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-09-ethical-dilemma.pdf",
+     "dir": "assets/summaries/ethics-lecture-09-ethical-dilemma/",
+     "added": "2026-12-16",
+     "week": 11,
+     "src": "Chapter (9) Ethical dilemma and decision making.pptx"
+    },
+    {
+     "lec": 10,
+     "title": "Ethical Decision Making",
+     "ar": "اتخاذ القرار الأخلاقي",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-10-ethical-decision-making.pdf",
+     "dir": "assets/summaries/ethics-lecture-10-ethical-decision-making/",
+     "added": "2026-12-16",
+     "week": 11,
+     "src": "Chapter (9) Ethical dilemma and decision making.pptx"
+    },
+    {
+     "lec": 11,
+     "title": "Informed Consent",
+     "ar": "الموافقة المستنيرة",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-11-informed-consent.pdf",
+     "dir": "assets/summaries/ethics-lecture-11-informed-consent/",
+     "added": "2026-12-16",
+     "week": 10,
+     "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
+    },
+    {
+     "lec": 12,
+     "title": "Ethical Issues in Nursing",
+     "ar": "القضايا الأخلاقية في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/ethics-lecture-12-ethical-issues.pdf",
+     "dir": "assets/summaries/ethics-lecture-12-ethical-issues/",
+     "added": "2026-12-16",
+     "week": 10,
+     "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
+    }
+   ],
+   "final": {
+    "file": "assets/summaries/final-ethics.pdf",
+    "pages": 62,
+    "size_mb": 1.99,
+    "lectures": 12,
+    "missing": 0
+   }
+  },
+  {
+   "id": "english",
+   "name": "لغة إنجليزية",
+   "code": "SUP131",
+   "items": [
+    {
+     "title": "Lecture 1 — Nurses and the Hospital Team",
+     "ar": "الممرض وفريق العمل في المستشفى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-01-ward-team.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-01-ward-team/",
+     "week": 2,
+     "src": "First chapter.pdf"
+    },
+    {
+     "title": "Lecture 2 — Medical Terminology: How Words Are Built",
+     "ar": "المصطلحات الطبية: إزاي الكلمة بتتبني",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-02-medical-terminology.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-02-medical-terminology/",
+     "week": 3,
+     "src": "nursing-medical-terminology-quiz-v2 (1) (1).pdf"
+    },
+    {
+     "title": "Lecture 3 — Hospital Operations and Patient Care",
+     "ar": "تشغيل المستشفى ورعاية المريض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-03-hospital-operations.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-03-hospital-operations/",
+     "week": 4,
+     "src": "Nursing_English_Chapter_and_Question_Bank.pdf"
+    },
+    {
+     "title": "Lecture 4 — Patient Admission",
+     "ar": "استقبال المريض ودخوله المستشفى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-04-patient-admission.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-04-patient-admission/",
+     "week": 5,
+     "src": "English for Nursing 101 – Chapter 4 Patient Admission.pdf"
+    },
+    {
+     "title": "Lecture 5 — Triage: Prioritising Patients",
+     "ar": "الفرز: ترتيب أولويات المرضى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-05-triage.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-05-triage/",
+     "week": 6,
+     "src": "English_for_Nursing_Freshmen_Chapter_5_Triage + question bank.pdf"
+    },
+    {
+     "title": "Lecture 6 — Describing Pain",
+     "ar": "وصف الألم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-06-pain.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-06-pain/",
+     "week": 7,
+     "src": "English for Nursing Freshmen Lecture 6 Study Chapter (Pain).pdf"
+    },
+    {
+     "title": "Lecture 7 — Describing Symptoms",
+     "ar": "وصف الأعراض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-07-describing-symptoms.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-07-describing-symptoms/",
+     "week": 8,
+     "src": "Chapter7_Describing_Symptoms_Study_Chapter (1).pdf"
+    },
+    {
+     "title": "Lecture 8 — Blood and Blood Tests",
+     "ar": "الدم وتحاليل الدم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-08-blood-and-blood-tests.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-08-blood-and-blood-tests/",
+     "week": 9,
+     "src": "Nursing101_Lecture8_Study_Chapter.pdf"
+    },
+    {
+     "title": "Lecture 9 — Monitoring Body Temperature",
+     "ar": "قياس درجة حرارة الجسم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-09-monitoring-body-temperature.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-09-monitoring-body-temperature/",
+     "week": 10,
+     "src": "Nursing101_Lecture9_Study_Chapter_with_Question_Bank.pdf"
+    },
+    {
+     "title": "Lecture 10 — The Recovery Room and AI in Nursing",
+     "ar": "غرفة الإفاقة والذكاء الاصطناعي في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-10-recovery-room-and-ai.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-10-recovery-room-and-ai/",
+     "week": 11,
+     "src": "Nursing101_Chapter_and_Question_Bank_Recovery_AI.pdf"
+    }
+   ],
+   "final": {
+    "file": "assets/summaries/final-english.pdf",
+    "pages": 52,
+    "size_mb": 1.72,
+    "lectures": 10,
+    "missing": 0
+   }
+  },
+  {
+   "id": "biochem",
+   "name": "بيوكيمستري",
+   "code": "MED123",
+   "items": [
+    {
+     "title": "Lecture 1 — Carbohydrates",
+     "ar": "الكاربوهيدرات",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-01-carbohydrates.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-01-carbohydrates/",
+     "week": 1,
+     "src": "Lecture 1_BIO .pdf"
+    },
+    {
+     "title": "Lecture 2 — Amino Acids and Proteins I",
+     "ar": "الأحماض الأمينية والبروتينات ١",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-02-amino-acids-1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-02-amino-acids-1/",
+     "week": 3,
+     "src": "Lecture 2 Amino acids and Proteins I.pdf"
+    },
+    {
+     "title": "Lecture 3 — Amino Acids and Proteins II",
+     "ar": "الأحماض الأمينية والبروتينات ٢",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-03-amino-acids-2.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-03-amino-acids-2/",
+     "week": 4,
+     "src": "Lecture 3 Amino acids and Proteins.pdf"
+    },
+    {
+     "title": "Lecture 4 — Lipid Chemistry",
+     "ar": "كيمياء الدهون",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-04-lipids.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-04-lipids/",
+     "week": 5,
+     "src": "lecture 4- Lipid Chemistry.pdf"
+    },
+    {
+     "title": "Lecture 5 — Nutrition Principles",
+     "ar": "مبادئ التغذية",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-05-nutrition-principles.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-05-nutrition-principles/",
+     "week": 6,
+     "src": "Lecture 5- Nutrition Principles.pdf"
+    },
+    {
+     "title": "Lecture 6 — Nutrition Assessment",
+     "ar": "تقييم التغذية",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-06-nutrition-assessment.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-06-nutrition-assessment/",
+     "week": 7,
+     "src": "L-6- Nutrition assessment.pdf"
+    },
+    {
+     "title": "Lecture 7 — Vitamins",
+     "ar": "الفيتامينات",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-07-vitamins.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-07-vitamins/",
+     "week": 8,
+     "src": "7- Vitamins.pdf"
+    },
+    {
+     "title": "Lecture 9 — Minerals",
+     "ar": "المعادن",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-08-minerals.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-08-minerals/",
+     "week": 9,
+     "src": "Minerals .pdf"
+    },
+    {
+     "title": "Lecture 10 — Nutrition in Obesity",
+     "ar": "التغذية في السمنة",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-09-obesity.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-09-obesity/",
+     "week": 10,
+     "src": "Lecture 10- Nutrition in obesity.pdf"
+    },
+    {
+     "title": "Lecture 11 — Nutrition in Diabetes",
+     "ar": "التغذية في مرض السكر",
+     "pages": 5,
+     "file": "assets/summaries/biochem-lecture-10-diabetes.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/biochem-lecture-10-diabetes/",
+     "week": 11,
+     "src": "Week-11 Nutrition in DM.pdf"
+    }
+   ],
+   "final": {
+    "file": "assets/summaries/final-biochem.pdf",
+    "pages": 52,
+    "size_mb": 1.8,
+    "lectures": 10,
+    "missing": 0
+   }
+  }
+ ]
 }

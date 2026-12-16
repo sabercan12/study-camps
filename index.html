@@ -625,6 +625,24 @@
         function renderSumRows(b, s) {
           setTitle(s.name);
           var items = s.items || [];
+          /* المراجعة النهائية: كل محاضرات المادة في ملف واحد، فوق المحاضرات. */
+          if (s.final && s.final.file) {
+            var frow = el('button', 'sz-sum-row is-final');
+            frow.type = 'button';
+            frow.appendChild(el('span', 'sz-sum-ic', '\u{1F4DA}'));
+            var ftxt = el('div', 'sz-sum-txt');
+            ftxt.appendChild(el('strong', 'sz-sum-name', 'مراجعة نهائية'));
+            var fb = ['كل المحاضرات في ملف واحد'];
+            fb.push(arNum(s.final.pages) + ' صفحة');
+            if (s.final.size_mb) fb.push(s.final.size_mb + ' ميجا');
+            ftxt.appendChild(el('span', 'sz-sum-sub', fb.join(' \u00b7 ')));
+            frow.appendChild(ftxt);
+            frow.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            frow.addEventListener('click', function () {
+              window.open(s.final.file, '_blank', 'noopener');
+            });
+            b.appendChild(frow);
+          }
           items.forEach(function (it) {
             var row = el('button', 'sz-sum-row');
             row.type = 'button';
