@@ -16,6 +16,13 @@
     var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
+    /* نفس قواعد النافذة في التطبيق: مفتوحة ٨ الصبح ١٧ ديسمبر، و٥٠ واحد بس */
+    var OPEN_AT = Date.parse('2026-12-17T08:00:00+02:00');
+    var CAP = 50;
+    var SLOT = 'reg-20261217';
+    var SZ_CLOSED = 'التسجيل مقفول دلوقتي — مفيش تسجيل جديد. لو إنت سجّلت قبل كده اكتب نفس الـ ID اللي سجلت بيه.';
+    var SZ_FULL = 'العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص. التسجيل اتقفل تاني.';
+    function abClaim(){ try { return fetch(ABACUS + SLOT, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ return Number(j && j.value) || 0; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
     function lss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
     function ssv(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
@@ -123,6 +130,7 @@
         if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
         var d = device();
+        function send(){
         geo(function(g){
           fetch('https://api.web3forms.com/submit', {
             method:'POST', mode:'cors', cache:'no-store',
@@ -139,6 +147,13 @@
           }).catch(function(){
             errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
           });
+        });
+        }
+        if (Date.now() < OPEN_AT) { showErr(SZ_CLOSED); return; }
+        abClaim().then(function(v){
+          if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
+          if (v > CAP) { showErr(SZ_FULL); return; }
+          send();
         });
       });
     }

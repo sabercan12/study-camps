@@ -1771,12 +1771,20 @@
   /* كارت الزائر: الاسم والـ ID مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
   (function(){
     var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
+    var ABACUS_GET = 'https://abacus.jasoncameron.dev/get/saber-camps/';
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
     /* قفل التسجيل: مسموح بس للـ ID اللي في شيت الزوار وقت القفل، محفوظين كـ hash مش كأرقام */
     var SZ_WL_SALT = 'sz-2026-wl';
     var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a'];
     var SZ_CLOSED = 'التسجيل مقفول دلوقتي — مفيش تسجيل جديد. لو إنت سجّلت قبل كده اكتب نفس الـ ID اللي سجلت بيه.';
+    /* نافذة تسجيل: بتفتح لوحدها ٨ الصبح ١٧ ديسمبر ٢٠٢٦ بتوقيت القاهرة، وبتقفل لما ٥٠ واحد جديد يسجلوا */
+    var OPEN_AT = Date.parse('2026-12-17T08:00:00+02:00');
+    var CAP = 50;
+    var SLOT = 'reg-20261217';
+    var SZ_FULL = 'العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص. التسجيل اتقفل تاني.';
+    var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
+    var SZ_OPEN_SUB = 'التسجيل مفتوح لحد ٥٠ واحد بس. اكتب اسمك والـ ID.';
     function szHex(buf){ var a = new Uint8Array(buf), s = '', k; for (k = 0; k < a.length; k++) { s += ('0' + a[k].toString(16)).slice(-2); } return s; }
     function szAllowed(id){
       try {
@@ -1808,6 +1816,9 @@
         .catch(function(){ if(!done){ done=true; clearTimeout(t); cb({cc:'',country:''}); } });
     }
     function count(k){ try { fetch(ABACUS + k, {cache:'no-store', keepalive:true}).catch(function(){}); } catch(e){} }
+    /* عدّاد الخمسين: قراءة العدد من غير زيادة، وحجز مكان بزيادة واحدة (السيرفر هو اللي بيرجع الرقم) */
+    function abGet(){ try { return fetch(ABACUS_GET + SLOT, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ return Number(j && j.value) || 0; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
+    function abClaim(){ try { return fetch(ABACUS + SLOT, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ return Number(j && j.value) || 0; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     function countVisit(){
       if (ssv(SEEN)) return;
       try { sessionStorage.setItem(SEEN,'1'); } catch(e){}
@@ -1855,6 +1866,7 @@
       return '';
     }
     function ui(){
+      var openNow = Date.now() >= OPEN_AT;
       var wrap = document.createElement('div');
       wrap.id = 'sz-visitor-modal';
       wrap.setAttribute('dir','rtl');
@@ -1863,19 +1875,20 @@
         + '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden">'
         +   '<div style="background:#0f5132;color:#fff;padding:16px 18px">'
         +     '<div style="font-size:16px;font-weight:800">أهلاً بيك في معسكرات المذاكرة</div>'
-        +     '<div style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.</div>'
+        +     '<div id="sz-v-sub" style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">' + (openNow ? SZ_OPEN_SUB : SZ_CLOSED_SUB) + '</div>'
         +   '</div>'
-        +   '<div style="padding:16px 18px 6px">'
+        +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID</label>'
         +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 22610050" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">لازم تكتب الاسم والـ ID عشان تكمل.</div>'
         +   '</div>'
-        +   '<div style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">اسمك والـ ID بيتحفظوا على جهازك، وبيوصلوا لصاحب التطبيق عشان يعرف مين بيستخدمه.</div>'
-        +   '<div style="display:flex;padding:10px 18px 16px">'
+        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">اسمك والـ ID بيتحفظوا على جهازك، وبيوصلوا لصاحب التطبيق عشان يعرف مين بيستخدمه.</div>'
+        +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
         +     '<button id="sz-v-save" type="button" style="flex:1;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-size:14px;font-weight:800;font-family:inherit">حفظ</button>'
         +   '</div>'
+        +   '<div id="sz-v-full" style="display:none;padding:2px 18px 18px;font-size:12.5px;line-height:1.9;color:#4a6572;text-align:center">العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص.<br>التسجيل اتقفل تاني.</div>'
         + '</div>';
       document.body.appendChild(wrap);
       try { document.documentElement.style.overflow = 'hidden'; } catch(e){}
@@ -1884,6 +1897,15 @@
       var errEl = wrap.querySelector('#sz-v-err');
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
+      function full(){
+        var f = wrap.querySelector('#sz-v-form'), nt = wrap.querySelector('#sz-v-note'), ac = wrap.querySelector('#sz-v-actions'), fu = wrap.querySelector('#sz-v-full'), sb = wrap.querySelector('#sz-v-sub');
+        if (f) f.style.display = 'none';
+        if (nt) nt.style.display = 'none';
+        if (ac) ac.style.display = 'none';
+        if (fu) fu.style.display = 'block';
+        if (sb) sb.textContent = 'التسجيل اتقفل تاني — العدد اكتمل.';
+      }
+      if (openNow) { abGet().then(function(n){ if (n >= CAP) full(); }); }
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
@@ -1894,25 +1916,33 @@
         if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
         var d = device();
-        szAllowed(i).then(function(ok){
-        if (!ok) { showErr(SZ_CLOSED); return; }
-        geo(function(g){
-          fetch('https://api.web3forms.com/submit', {
-            method:'POST', mode:'cors', cache:'no-store',
-            headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body: JSON.stringify({
-              access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
-              'الاسم': n, 'ID': i, 'الجهاز': d,
-              'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
-              'الوقت': new Date().toISOString()
-            })
-          }).then(function(r){ return r.json(); }).then(function(j){
-            if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); close(); }
-            else { errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block'; }
-          }).catch(function(){
-            errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
+        function send(){
+          geo(function(g){
+            fetch('https://api.web3forms.com/submit', {
+              method:'POST', mode:'cors', cache:'no-store',
+              headers:{'Content-Type':'application/json','Accept':'application/json'},
+              body: JSON.stringify({
+                access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
+                'الاسم': n, 'ID': i, 'الجهاز': d,
+                'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
+                'الوقت': new Date().toISOString()
+              })
+            }).then(function(r){ return r.json(); }).then(function(j){
+              if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); close(); }
+              else { errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block'; }
+            }).catch(function(){
+              errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
+            });
           });
-        });
+        }
+        szAllowed(i).then(function(ok){
+          if (ok) { send(); return; }
+          if (Date.now() < OPEN_AT) { showErr(SZ_CLOSED); return; }
+          abClaim().then(function(v){
+            if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
+            if (v > CAP) { full(); return; }
+            send();
+          });
         });
       });
     }
