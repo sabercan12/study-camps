@@ -1778,10 +1778,10 @@
     var SLOT_STORE = 'camps3.slot.v1';
     /* قفل التسجيل: مسموح بس للـ ID اللي في شيت الزوار وقت القفل، محفوظين كـ hash مش كأرقام */
     var SZ_WL_SALT = 'sz-2026-wl';
-    var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a','3c07b9b7e2cf3b8aa255f9b6d743bd454a582f9ca013e6b63b7bf39c9c401225','2671141bfa1e2674bc26bca0c02551a33eb0b2fc00e422a9066bb49f2e719928'];
+    var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a','3c07b9b7e2cf3b8aa255f9b6d743bd454a582f9ca013e6b63b7bf39c9c401225','2671141bfa1e2674bc26bca0c02551a33eb0b2fc00e422a9066bb49f2e719928','1a5614aba1bb27b3720e4053b34cf0c5f1549a531a08a3a4b6570eb2f19ff719','f9ccfd092ce79d4d4518a9112c529c9c16d30d9a0a083407a5b3b576c7262994','0044dea4af589f3263ff9aee0bfa38589e74c378bf8c791d256000d8e8579993','13a9157a1b7e24696e611b538da76087ca24a5ac1fcdd70e0fe87f5e63c400e9'];
     var SZ_CLOSED = 'التسجيل مقفول دلوقتي — مفيش تسجيل جديد. لو إنت سجّلت قبل كده اكتب نفس الـ ID اللي سجلت بيه.';
-    /* نافذة تسجيل: بتفتح لوحدها ٨ الصبح ١٧ ديسمبر ٢٠٢٦ بتوقيت القاهرة، وبتقفل لما ٥٠ واحد جديد يسجلوا */
-    var OPEN_AT = Date.parse('2026-12-17T08:00:00+02:00');
+    /* نافذة الخمسين: فتحت بدري ليلة ١٦ ديسمبر ٢٠٢٦ بتوقيت القاهرة بأمر صاحب المعسكر، وبتقفل لوحدها لما ٥٠ واحد جديد يسجلوا */
+    var OPEN_AT = Date.parse('2026-12-16T23:00:00+02:00');
     var CAP = 50;
     var SLOT = 'reg-20261217';
     /* نافذة صغيرة شغالة من دلوقتي: ١٠ تسجيلات على عدّاد لوحده، عشان الخمسين تفضل كاملة */
@@ -1789,7 +1789,7 @@
     var SLOT_NOW = 'reg-now-10b';
     var SZ_FULL = 'العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص. التسجيل اتقفل تاني.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
-    var SZ_OPEN_SUB = 'التسجيل مفتوح لحد ٥٠ واحد بس. اكتب اسمك والـ ID.';
+    var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لحد ٥٠ واحد بس، وبيقفل لوحده لما الخمسين يسجلوا. اكتب اسمك والـ ID وكلمة السر.';
     var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — ١٠ أماكن بس. اكتب اسمك والـ ID.';
     function szHex(buf){ var a = new Uint8Array(buf), s = '', k; for (k = 0; k < a.length; k++) { s += ('0' + a[k].toString(16)).slice(-2); } return s; }
     function szAllowed(id){
@@ -1799,6 +1799,26 @@
         return window.crypto.subtle.digest('SHA-256', bytes).then(function(b){
           return SZ_WL.indexOf(szHex(b)) >= 0;
         }).catch(function(){ return false; });
+      } catch (e) { return Promise.resolve(false); }
+    }
+    /* كلمة السر: كلمة واحدة مشهورة لصاحب المعسكر. محفوظة كهاش بالملح، مش مكتوبة في الصفحة.
+       بنسامح في طريقة الكتابة: مسافات زيادة، تطويل، تشكيل، وأشكال الحروف (أ إ آ ا / ى ي / ة ه) */
+    var SZ_PASS_HASH = 'ea168468dd6511c8d2573faad9bd5fb45a1b6b0d180098182a11eb7224643d4d';
+    function szPassNorm(raw){
+      return String(raw || '')
+        .replace(/\u0640/g, '')
+        .replace(/[\u064B-\u0652\u0670]/g, '')
+        .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+        .replace(/\u0649/g, '\u064A')
+        .replace(/\u0629/g, '\u0647')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function szPassOk(raw){
+      try {
+        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve(false);
+        var bytes = new TextEncoder().encode(SZ_WL_SALT + szPassNorm(raw));
+        return window.crypto.subtle.digest('SHA-256', bytes).then(function(b){ return szHex(b) === SZ_PASS_HASH; }).catch(function(){ return false; });
       } catch (e) { return Promise.resolve(false); }
     }
     function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -1904,7 +1924,9 @@
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID</label>'
-        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 22610050" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 22610050" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
+        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">كلمة السر</label>'
+        +     '<input id="sz-v-pass" type="password" autocomplete="off" placeholder="كلمة السر اللي معاك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">لازم تكتب الاسم والـ ID عشان تكمل.</div>'
         +   '</div>'
         +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">اسمك والـ ID بيتحفظوا على جهازك، وبيوصلوا لصاحب التطبيق عشان يعرف مين بيستخدمه.<br>الإرسال بيعدّي على خدمة نماذج خارجية اسمها Web3Forms، وهي اللي بتوصّل الاسم والـ ID على إيميله.</div>'
@@ -1917,6 +1939,7 @@
       try { document.documentElement.style.overflow = 'hidden'; } catch(e){}
       var nameEl = wrap.querySelector('#sz-v-name');
       var idEl = wrap.querySelector('#sz-v-id');
+      var passEl = wrap.querySelector('#sz-v-pass');
       var errEl = wrap.querySelector('#sz-v-err');
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
@@ -1962,8 +1985,7 @@
             });
           });
         }
-        szAllowed(i).then(function(ok){
-          if (ok) { send(); return; }
+        function claimAndSend(){
           var win = Date.now() >= OPEN_AT;
           var key = win ? SLOT : SLOT_NOW;
           var cap = win ? CAP : CAP_NOW;
@@ -1974,6 +1996,15 @@
             if (v > cap) { full(); return; }
             keepSlot(key, v);
             send();
+          });
+        }
+        /* اللي سجّل قبل كده أو في قايمة المسموح ليهم بيدخلوا من غير كلمة سر ومن غير ما ياخدوا مكان جديد */
+        szAllowed(i).then(function(ok){
+          if (ok) { send(); return; }
+          if (!szPassNorm(passEl.value)) { showErr('اكتب كلمة السر عشان تكمل.'); return; }
+          szPassOk(passEl.value).then(function(passOk){
+            if (!passOk) { showErr('كلمة السر مش مظبوطة، راجعها واكتبها تاني.'); return; }
+            claimAndSend();
           });
         });
       });
