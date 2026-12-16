@@ -1,9 +1,9 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v108';
+const CACHE = 'camps-v109';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
-  'assets/qbank/MED121-Physiology-Question-Bank.pdf', 'assets/qbank/MED121-Physiology-Answer-Model.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Question-Bank.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Answer-Model.pdf', 'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
+  'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
   'assets/index-CNyg3Q7q-v24.js', 'assets/index-tAYXuxsf-v2.css',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
   'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2',
@@ -18,6 +18,16 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png',
 
 /* ==== الملفات اللي لازم تبقى على الجهاز: كل الملخصات والمراجعات والبنك ==== */
 /* القائمة بتتقرا من summaries.json و qbank.json وقت التشغيل، فمش محتاجة تتكتب هنا */
+/* أي تحميل ليه سقف وقت، عشان ملف بطيء ميوقفش التنزيل كله */
+function grab(cache, u, mode) {
+  var ctrl = null, t = null;
+  try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+  var opts = { cache: mode || 'reload' };
+  if (ctrl) { opts.signal = ctrl.signal; t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 60000); }
+  return fetch(new Request(u, opts))
+    .then(function (r) { if (t) clearTimeout(t); if (r && r.ok) return cache.put(u, r); })
+    .catch(function () { if (t) clearTimeout(t); });
+}
 function readJSON(u) {
   return caches.match(u, { ignoreSearch: true })
     .then(hit => (hit ? hit.json() : fetch(u, { cache: 'no-store' }).then(r => r.json())))
@@ -41,9 +51,7 @@ function topUp() {
     return list.reduce((p, u) => p.then(() =>
       c.match(u, { ignoreSearch: true }).then(hit => {
         if (hit) return;
-        return fetch(new Request(u, { cache: 'reload' }))
-          .then(r => { if (r && r.ok) return c.put(u, r); })
-          .catch(() => {});
+        return grab(c, u);
       })
     ), Promise.resolve());
   })).catch(() => {});
@@ -52,7 +60,7 @@ function topUp() {
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => Promise.all(SHELL.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => r.ok && cache.put(u, r)).catch(() => {}))))
+      .then(cache => Promise.all(SHELL.map(u => grab(cache, u))))
       .then(() => self.skipWaiting())
   );
 });
