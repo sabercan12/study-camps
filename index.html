@@ -243,6 +243,7 @@
     </style>
   </head>
   <body>
+    <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
     <div id="root"></div>
     <script>
       if ('serviceWorker' in navigator) {
@@ -2457,6 +2458,246 @@
   place();
   [400, 1500, 4000].forEach(function (ms) { setTimeout(place, ms); });
   /* مؤقّت خفيف بدل مراقب التغييرات: المراقب كان بيعيد تركيب البار مع كل رسمة. */
+  setInterval(place, 1200);
+})();
+</script>
+
+<style id="sz-theme-css">
+  /* الوضع الليلي وحجم الخط */
+  html[data-sz-font="l"] body{zoom:1.1}
+  html[data-sz-font="xl"] body{zoom:1.22}
+  html[data-sz-theme="dark"]{color-scheme:dark}
+  html[data-sz-theme="dark"] body,
+  html[data-sz-theme="dark"] .sab-bg,
+  html[data-sz-theme="dark"] .file-card,
+  html[data-sz-theme="dark"] .sz-sum-pages,
+  html[data-sz-theme="dark"] .sz-find-body{background:#0b1712!important;color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .file-title,
+  html[data-sz-theme="dark"] h1,
+  html[data-sz-theme="dark"] h2,
+  html[data-sz-theme="dark"] h3,
+  html[data-sz-theme="dark"] h4{color:#8fe0b4!important;text-shadow:none!important}
+  html[data-sz-theme="dark"] .file-intro,
+  html[data-sz-theme="dark"] .cp-note,
+  html[data-sz-theme="dark"] .cp-meta,
+  html[data-sz-theme="dark"] .cp-hero-s,
+  html[data-sz-theme="dark"] .sz-sum-sub,
+  html[data-sz-theme="dark"] .sz-subj-sub,
+  html[data-sz-theme="dark"] .sz-subj-mix,
+  html[data-sz-theme="dark"] .sz-sum-file,
+  html[data-sz-theme="dark"] .sz-ex-hint,
+  html[data-sz-theme="dark"] .sz-find-h,
+  html[data-sz-theme="dark"] .sz-find-s,
+  html[data-sz-theme="dark"] .sz-find-more,
+  html[data-sz-theme="dark"] .sz-empty,
+  html[data-sz-theme="dark"] .sz-load,
+  html[data-sz-theme="dark"] .sz-ex-answhy{color:#9db6a9!important}
+  html[data-sz-theme="dark"] .cp-day,
+  html[data-sz-theme="dark"] .cp-card,
+  html[data-sz-theme="dark"] .cp-box,
+  html[data-sz-theme="dark"] .cp-grp,
+  html[data-sz-theme="dark"] .cp-chk,
+  html[data-sz-theme="dark"] .cp-tabs button,
+  html[data-sz-theme="dark"] #sz-find-bar,
+  html[data-sz-theme="dark"] .sz-adhkar,
+  html[data-sz-theme="dark"] .sz-sum-row,
+  html[data-sz-theme="dark"] .sz-subj,
+  html[data-sz-theme="dark"] .sz-quiz,
+  html[data-sz-theme="dark"] .sz-q,
+  html[data-sz-theme="dark"] .sz-mist,
+  html[data-sz-theme="dark"] .sz-panel,
+  html[data-sz-theme="dark"] .sz-panel-top,
+  html[data-sz-theme="dark"] .sz-ex-head,
+  html[data-sz-theme="dark"] .sz-ex-part,
+  html[data-sz-theme="dark"] .sz-ex-opt,
+  html[data-sz-theme="dark"] .sz-ex-anshdr,
+  html[data-sz-theme="dark"] .sz-find-item,
+  html[data-sz-theme="dark"] .sz-find-q,
+  html[data-sz-theme="dark"] .sz-sum-view-top,
+  html[data-sz-theme="dark"] .sz-bell-top,
+  html[data-sz-theme="dark"] .sz-bell-item,
+  html[data-sz-theme="dark"] #sz-bell-panel,
+  html[data-sz-theme="dark"] .sz-prefs{background:#13221c!important;border-color:#26453a!important;color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .cp-day.is-today{background:#16352a!important;border-color:#3fbf85!important;box-shadow:0 0 0 2px #3fbf8540!important}
+  html[data-sz-theme="dark"] .cp-daydate,
+  html[data-sz-theme="dark"] .cp-body strong,
+  html[data-sz-theme="dark"] .cp-dayhead,
+  html[data-sz-theme="dark"] .sz-sum-name,
+  html[data-sz-theme="dark"] .sz-subj-name,
+  html[data-sz-theme="dark"] .sz-ex-qt,
+  html[data-sz-theme="dark"] .sz-ex-head strong,
+  html[data-sz-theme="dark"] .sz-ex-part-h strong,
+  html[data-sz-theme="dark"] .sz-find-t,
+  html[data-sz-theme="dark"] .sz-adhkar-t,
+  html[data-sz-theme="dark"] .sz-sum-view-top strong{color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .sz-ex-opt,
+  html[data-sz-theme="dark"] .sz-find-in,
+  html[data-sz-theme="dark"] .cp-sel,
+  html[data-sz-theme="dark"] .cp-mv button,
+  html[data-sz-theme="dark"] .cp-tabs button{background:#182b23!important;color:#e4f1e9!important;border-color:#2c5245!important}
+  html[data-sz-theme="dark"] .cp-tabs button.is-on{background:#2fa36b!important;color:#04140d!important;border-color:#2fa36b!important}
+  html[data-sz-theme="dark"] .cp-chip{background:#1d3a2f!important;border-color:#3a6b56!important;color:#cfe9dc!important}
+  html[data-sz-theme="dark"] .sz-find-kind{background:#1d3a2f!important;color:#9fe6c0!important}
+  html[data-sz-theme="dark"] .sz-find-kind.is-q{background:#3a2f14!important;color:#f0c97a!important}
+  html[data-sz-theme="dark"] .sz-ex-anshdr{background:#1d3a2f!important;color:#9fe6c0!important}
+  html[data-sz-theme="dark"] .sz-find-opt{border-color:#26453a!important;color:#dceee5!important}
+  html[data-sz-theme="dark"] .sz-find-opt.is-right,
+  html[data-sz-theme="dark"] .sz-opt.is-right,
+  html[data-sz-theme="dark"] .sab-q-opt.is-right{background:#123a26!important;border-color:#3fbf85!important;color:#c8f2da!important}
+  html[data-sz-theme="dark"] .sz-opt.is-wrong,
+  html[data-sz-theme="dark"] .sab-q-opt.is-wrong{background:#3a1a1a!important;border-color:#e05a4f!important;color:#ffd7d2!important}
+  html[data-sz-theme="dark"] .sz-find-why{background:#123a26!important;color:#d6f5e5!important}
+  html[data-sz-theme="dark"] .sz-ex-ansline,
+  html[data-sz-theme="dark"] .sz-ex-key{border-color:#26453a!important;color:#dceee5!important}
+  html[data-sz-theme="dark"] .sz-ex-key{color:#8fe0b4!important}
+  html[data-sz-theme="dark"] .sz-sum-page{background:#fff!important}
+  html[data-sz-theme="dark"] .sz-credit{background:linear-gradient(135deg,#16352a,#1d4436 60%,#16352a)!important;
+    border-color:#3fbf8566!important;color:#a8ebc6!important;box-shadow:0 2px 6px #00000059,inset 0 0 0 1px #ffffff14!important}
+  html[data-sz-theme="dark"] .sz-adhkar{border-color:#26453a!important}
+  html[data-sz-theme="dark"] .sz-sec{background:linear-gradient(135deg,#0c3b28 0%,#17624a 100%)!important}
+  html[data-sz-theme="dark"] .cp-hero{background:linear-gradient(135deg,#0c3b28,#17624a)!important}
+  html[data-sz-theme="dark"] .sz-prayer{background:linear-gradient(135deg,#08281c,#0c3b28 55%,#0f4a32)!important}
+  html[data-sz-theme="dark"] .sz-sum-view,
+  html[data-sz-theme="dark"] .sz-find-panel{background:#0b1712!important}
+  html[data-sz-theme="dark"] .sz-find-top{background:#0c3b28!important}
+  html[data-sz-theme="dark"] .file-closing{color:#9db6a9!important}
+
+  html[data-sz-theme="dark"] .sz-mist,
+  html[data-sz-theme="dark"] .sz-mist.is-empty,
+  html[data-sz-theme="dark"] .sz-sec-empty,
+  html[data-sz-theme="dark"] .sz-empty-camp,
+  html[data-sz-theme="dark"] .sz-camp-del-confirm,
+  html[data-sz-theme="dark"] .sz-exam,
+  html[data-sz-theme="dark"] .sz-q,
+  html[data-sz-theme="dark"] .sz-q-ans,
+  html[data-sz-theme="dark"] .sz-q-why,
+  html[data-sz-theme="dark"] .sz-q-note,
+  html[data-sz-theme="dark"] .sz-q-na,
+  html[data-sz-theme="dark"] .sz-quiz-count,
+  html[data-sz-theme="dark"] .sz-quiz-all,
+  html[data-sz-theme="dark"] .sz-ex-t,
+  html[data-sz-theme="dark"] .sz-ex-btn,
+  html[data-sz-theme="dark"] .sz-panel-back,
+  html[data-sz-theme="dark"] .sz-qbar,
+  html[data-sz-theme="dark"] .sz-opt,
+  html[data-sz-theme="dark"] .sz-opt-l,
+  html[data-sz-theme="dark"] .sz-bell-back{background:#13221c!important;border-color:#26453a!important;color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .sz-q-why,
+  html[data-sz-theme="dark"] .sz-q-note,
+  html[data-sz-theme="dark"] .sz-q-ans,
+  html[data-sz-theme="dark"] .sz-q-na{color:#cfe9dc!important}
+  html[data-sz-theme="dark"] #sz-panel-title,
+  html[data-sz-theme="dark"] .sz-panel-top strong,
+  html[data-sz-theme="dark"] .sz-quiz-name,
+  html[data-sz-theme="dark"] .sz-quiz-count,
+  html[data-sz-theme="dark"] .sz-mist strong,
+  html[data-sz-theme="dark"] .sz-mist .sz-quiz-name{color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .sz-exam .sz-quiz-name{color:#8fe0b4!important}
+  html[data-sz-theme="dark"] .sz-subj-bar{background:#26453a!important}
+  html[data-sz-theme="dark"] .sz-sum-ic{background:#1d3a2f!important;color:#9fe6c0!important}
+  html[data-sz-theme="dark"] .sz-panel-back{color:#8fe0b4!important}
+  html[data-sz-theme="dark"] .sz-camp-del-no{background:#182b23!important;color:#dceee5!important;border-color:#2c5245!important}
+  html[data-sz-theme="dark"] .sz-q-done{background:#182b23!important;border-color:#2c5245!important;color:#dceee5!important}
+  html[data-sz-theme="dark"] .sz-q-done.is-on{background:#2fa36b!important;color:#04140d!important;border-color:#2fa36b!important}
+  html[data-sz-theme="dark"] .sz-q-t,
+  html[data-sz-theme="dark"] .sz-opt-t,
+  html[data-sz-theme="dark"] .sab-q-text,
+  html[data-sz-theme="dark"] .sz-q-n{color:#e4f1e9!important}
+  html[data-sz-theme="dark"] .sz-q-n{background:#1d3a2f!important;color:#9fe6c0!important}
+  html[data-sz-theme="dark"] .sz-q-na{background:#2a2410!important;border-color:#5a4a1e!important;color:#f0d79a!important}
+  html[data-sz-theme="dark"] .sz-q-na.is-none{background:#1b2723!important;border-color:#2c5245!important;color:#b9cfc4!important}
+  html[data-sz-theme="dark"] .file-card input,
+  html[data-sz-theme="dark"] .file-card select,
+  html[data-sz-theme="dark"] .file-card textarea{background:#182b23!important;color:#e4f1e9!important;border-color:#2c5245!important}
+  html[data-sz-theme="dark"] .cp-dows button,
+  html[data-sz-theme="dark"] .cp-seg button,
+  html[data-sz-theme="dark"] .cp-add{background:#182b23!important;color:#dceee5!important;border-color:#2c5245!important}
+  html[data-sz-theme="dark"] .cp-dows button.is-on,
+  html[data-sz-theme="dark"] .cp-seg button.is-on{background:#2fa36b!important;color:#04140d!important;border-color:#2fa36b!important}
+  html[data-sz-theme="dark"] .sz-q-ans strong,
+  html[data-sz-theme="dark"] .sz-opt.is-wrong,
+  html[data-sz-theme="dark"] .sab-q-opt.is-wrong{color:#ff9d94!important}
+  html[data-sz-theme="dark"] .sz-opt.is-right{color:#bff0d4!important}
+  html[data-sz-theme="dark"] .sz-sum-view-top,
+  html[data-sz-theme="dark"] .sz-bell-top{background:#0c3b28!important}
+  html[data-sz-theme="dark"] .sz-sum-view-top strong,
+  html[data-sz-theme="dark"] .sz-bell-top strong{color:#eafaf1!important}
+  /* كارت إعدادات العرض */
+  .sz-prefs{margin:8px 0;padding:14px;border-radius:16px;background:#fff;border:1px solid #cfe5da;display:grid;gap:12px}
+  .sz-prefs h4{margin:0;color:#0f5132;font-size:15px}
+  .sz-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+  .sz-pref-lbl{color:#15352c;font-size:14px;font-weight:700}
+  .sz-switch{position:relative;width:56px;height:32px;border-radius:999px;border:1px solid #b7dcc8;background:#e2ece6;cursor:pointer;padding:0}
+  .sz-switch span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0f513240;transition:left .18s ease}
+  .sz-switch[aria-checked="true"]{background:#1e7a50;border-color:#1e7a50}
+  .sz-switch[aria-checked="true"] span{left:27px}
+  .sz-seg-btns{display:flex;gap:6px}
+  .sz-seg-btns button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid #b7dcc8;background:#f4fbf7;color:#0f5132;font:inherit;font-size:13px;cursor:pointer}
+  .sz-seg-btns button.is-on{background:#1e7a50;border-color:#1e7a50;color:#fff}
+  html[data-sz-theme="dark"] .sz-pref-lbl{color:#dceee5!important}
+  html[data-sz-theme="dark"] .sz-prefs h4{color:#8fe0b4!important}
+  html[data-sz-theme="dark"] .sz-switch{background:#1d3a2f;border-color:#2c5245}
+  html[data-sz-theme="dark"] .sz-switch[aria-checked="true"]{background:#2fa36b;border-color:#2fa36b}
+  html[data-sz-theme="dark"] .sz-switch span{background:#dceee5}
+  html[data-sz-theme="dark"] .sz-seg-btns button{background:#182b23;border-color:#2c5245;color:#dceee5}
+  html[data-sz-theme="dark"] .sz-seg-btns button.is-on{background:#2fa36b;border-color:#2fa36b;color:#04140d}
+</style>
+<script>
+/* الوضع الليلي وحجم الخط: بيتحفظوا في المتصفح وبيتطبقوا على الصفحة كلها. */
+(function () {
+  var TK = 'sz.theme.v1', FK = 'sz.font.v1';
+  function g(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function theme() { return g(TK, 'light') === 'dark' ? 'dark' : 'light'; }
+  function font() { var f = g(FK, 'n'); return (f === 'l' || f === 'xl') ? f : 'n'; }
+  function apply() {
+    document.documentElement.setAttribute('data-sz-theme', theme());
+    document.documentElement.setAttribute('data-sz-font', font());
+  }
+  apply();
+  var box = null;
+  function build() {
+    if (box) return box;
+    box = document.createElement('section');
+    box.className = 'cp-box sz-prefs';
+    box.id = 'sz-prefs';
+    box.innerHTML = '<h4>العرض</h4>' +
+      '<div class="sz-pref-row"><span class="sz-pref-lbl">\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a</span>' +
+      '<button type="button" class="sz-switch" id="sz-sw-theme" role="switch" aria-checked="false"><span></span></button></div>' +
+      '<div class="sz-pref-row"><span class="sz-pref-lbl">\u062d\u062c\u0645 \u0627\u0644\u062e\u0637</span>' +
+      '<div class="sz-seg-btns" id="sz-seg-font">' +
+      '<button type="button" data-sz="n">\u0639\u0627\u062f\u064a</button>' +
+      '<button type="button" data-sz="l">\u0643\u0628\u064a\u0631</button>' +
+      '<button type="button" data-sz="xl">\u0623\u0643\u0628\u0631</button></div></div>';
+    var sw = box.querySelector('#sz-sw-theme');
+    sw.addEventListener('click', function () {
+      s(TK, theme() === 'dark' ? 'light' : 'dark');
+      apply(); sync();
+    });
+    box.querySelector('#sz-seg-font').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-sz]');
+      if (!b) return;
+      s(FK, b.getAttribute('data-sz'));
+      apply(); sync();
+    });
+    return box;
+  }
+  function sync() {
+    if (!box) return;
+    box.querySelector('#sz-sw-theme').setAttribute('aria-checked', theme() === 'dark' ? 'true' : 'false');
+    var f = font();
+    Array.prototype.forEach.call(box.querySelectorAll('#sz-seg-font button'), function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-sz') === f);
+    });
+  }
+  function place() {
+    var settings = document.querySelector('main.file-card > section.cp-box');
+    if (!settings) return;
+    var b = build();
+    sync();
+    if (settings.nextSibling !== b) settings.parentElement.insertBefore(b, settings.nextSibling);
+  }
+  place();
   setInterval(place, 1200);
 })();
 </script>
