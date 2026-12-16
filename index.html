@@ -470,50 +470,84 @@
             .catch(function () { sumState = 'error'; var f = sumPending; sumPending = null; cb(); if (f && f !== cb) f(); });
         }
 
+        var sumSi = 0;
+
+        function sumSubjects() {
+          return (sumData && sumData.subjects ? sumData.subjects : []).filter(function (s) {
+            return s && s.items && s.items.length;
+          });
+        }
+
         function renderNotes() {
           var b = clearBody();
           if (sumState === 'error') {
+            setTitle('ملخصاتي');
             b.classList.add('is-center');
             b.appendChild(emptyCard('\u{1F4DD}', 'مش قادر أحمّل الملخصات', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
             return;
           }
           if (!sumData) {
+            setTitle('ملخصاتي');
             b.classList.add('is-center');
             b.appendChild(el('p', 'sz-load', 'بنجهّز الملخصات…'));
             loadSums(function () { if (openKey === 'notes') renderNotes(); });
             return;
           }
-          var any = false;
-          (sumData.subjects || []).forEach(function (s) {
-            var items = s.items || [];
-            if (!items.length) return;
-            any = true;
-            var g = el('div', 'sz-sum-group');
-            var h = el('div', 'sz-sum-group-h');
-            h.appendChild(el('strong', null, s.name));
-            h.appendChild(el('span', null, s.code || ''));
-            g.appendChild(h);
-            items.forEach(function (it) {
-              var row = el('button', 'sz-sum-row');
-              row.type = 'button';
-              row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C4}'));
-              var txt = el('div', 'sz-sum-txt');
-              txt.appendChild(el('strong', 'sz-sum-name', it.title));
-              var bits = [];
-              if (it.ar) bits.push(it.ar);
-              bits.push(arNum(it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));
-              txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
-              row.appendChild(txt);
-              row.appendChild(el('span', 'sz-sum-go', '\u2039'));
-              row.addEventListener('click', function () { openSummary(it); });
-              g.appendChild(row);
-            });
-            b.appendChild(g);
-          });
-          if (!any) {
+          var subs = sumSubjects();
+          if (!subs.length) {
+            setTitle('ملخصاتي');
             b.classList.add('is-center');
             b.appendChild(emptyCard('\u{1F4DD}', 'لسه مفيش ملخصات', 'القسم لسه فاضي. أول ما يبقى عندك ملخصات هتلاقيها هنا.'));
+            return;
           }
+          if (level >= 1 && subs[sumSi]) { renderSumRows(b, subs[sumSi]); return; }
+          setTitle('ملخصاتي');
+          subs.forEach(function (s, i) {
+            var card = el('button', 'sz-subj');
+            card.type = 'button';
+            card.id = 'sz-sum-sub-' + i;
+            var top = el('div', 'sz-subj-top');
+            top.appendChild(el('span', 'sz-subj-ic', '\u{1F4C4}'));
+            var txt = el('div', 'sz-subj-txt');
+            txt.appendChild(el('strong', 'sz-subj-name', s.name));
+            var n = s.items.length;
+            txt.appendChild(el('span', 'sz-subj-sub',
+              (s.code ? s.code + ' \u00b7 ' : '') + arNum(n) + (n === 1 ? ' ملخص' : ' ملخصات')));
+            top.appendChild(txt);
+            top.appendChild(el('span', 'sz-subj-go', '\u2039'));
+            card.appendChild(top);
+            card.addEventListener('click', function () { openSumSubject(i); });
+            b.appendChild(card);
+          });
+        }
+
+        function openSumSubject(i) {
+          level = 1;
+          sumSi = i || 0;
+          var subs = sumSubjects();
+          setTitle(subs[sumSi] ? subs[sumSi].name : 'ملخصاتي');
+          try { history.pushState({ szSec: 'notes', level: 1, si: sumSi }, '', '#/notes/s' + sumSi); } catch (e) {}
+          render();
+        }
+
+        function renderSumRows(b, s) {
+          setTitle(s.name);
+          var items = s.items || [];
+          items.forEach(function (it) {
+            var row = el('button', 'sz-sum-row');
+            row.type = 'button';
+            row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C4}'));
+            var txt = el('div', 'sz-sum-txt');
+            txt.appendChild(el('strong', 'sz-sum-name', it.title));
+            var bits = [];
+            if (it.ar) bits.push(it.ar);
+            bits.push(arNum(it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));
+            txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
+            row.appendChild(txt);
+            row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            row.addEventListener('click', function () { openSummary(it); });
+            b.appendChild(row);
+          });
         }
 
         function sumView() {
