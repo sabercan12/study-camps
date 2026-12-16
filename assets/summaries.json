@@ -245,11 +245,13 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-micro.pdf",
-    "pages": 62,
-    "size_mb": 2.02,
+    "file": "assets/summaries/review-micro.pdf",
+    "pages": 16,
+    "size_mb": 0.31,
     "lectures": 12,
-    "missing": 0
+    "missing": 0,
+    "kind": "review",
+    "lang": "en-ar"
    }
   },
   {
