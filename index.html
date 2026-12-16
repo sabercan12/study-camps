@@ -1246,37 +1246,6 @@
       if (allPoetic) return bad;
       return '';
     }
-    var SZ_ACCESS = null, SZ_ACCESS_P = null;
-    function szHash(id){
-      try {
-        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
-        var buf = new TextEncoder().encode('sz-access-v1|' + id);
-        return window.crypto.subtle.digest('SHA-256', buf).then(function(d){
-          var a = new Uint8Array(d), h = '';
-          for (var q = 0; q < a.length; q++) { h += ('0' + a[q].toString(16)).slice(-2); }
-          return h.slice(0, 16);
-        }).catch(function(){ return ''; });
-      } catch (e) { return Promise.resolve(''); }
-    }
-    function szLoadAccess(){
-      if (SZ_ACCESS_P) return SZ_ACCESS_P;
-      var timeout = new Promise(function(res){ setTimeout(function(){ res(null); }, 4000); });
-      var get = fetch('./assets/access.json?t=' + Date.now(), {cache:'no-store'})
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .catch(function(){ return null; });
-      SZ_ACCESS_P = Promise.race([get, timeout]).then(function(j){
-        if (j && typeof j.taken === 'number' && typeof j.capacity === 'number') SZ_ACCESS = j;
-        return SZ_ACCESS;
-      });
-      return SZ_ACCESS_P;
-    }
-    function szAccessOk(id){
-      return szLoadAccess().then(function(a){
-        if (!a || a.taken < a.capacity) return true;
-        var allowed = a.allowed || [];
-        return szHash(id).then(function(h){ return !h ? true : allowed.indexOf(h) >= 0; });
-      });
-    }
     function ui(){
       var wrap = document.createElement('div');
       wrap.id = 'sz-visitor-modal';
@@ -1306,7 +1275,6 @@
       var idEl = wrap.querySelector('#sz-v-id');
       var errEl = wrap.querySelector('#sz-v-err');
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
-      szLoadAccess();
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
@@ -1317,8 +1285,6 @@
         if (ne) { showErr(ne); return; }
         if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
-        szAccessOk(i).then(function(ok){
-        if (!ok) { showErr('المعسكر كامل خلاص — السبعة أماكن اتاخدوا ومفيش مكان لحد جديد.'); return; }
         var d = device();
         geo(function(g){
           fetch('https://api.web3forms.com/submit', {
@@ -1336,7 +1302,6 @@
           }).catch(function(){
             errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
           });
-        });
         });
       });
     }

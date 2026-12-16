@@ -1,5 +1,5 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets */
-const CACHE = 'camps-v64';
+const CACHE = 'camps-v65';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/summaries.json', 'assets/exams.json',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
   'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2'];
@@ -22,7 +22,6 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
   if (/\/visitor-test\.html$/.test(url.pathname)) { return; }
   if (/\/assets\/notices\.json$/.test(url.pathname)) { return; }
-  if (/\/assets\/access\.json$/.test(url.pathname)) { return; }
   if (event.request.mode === 'navigate') {
     // صفحة الصلاة ليها شِل لوحدها، والباقي بيروح لشِل التطبيق.
     const isPrayer = /\/prayer\/(index\.html)?$/.test(url.pathname);
