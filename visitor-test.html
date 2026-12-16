@@ -3,72 +3,50 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>اختبار العدّاد والاسم — معسكرات المذاكرة</title>
+<title>اختبار كارت الزائر — معسكرات المذاكرة</title>
 <style>
-  :root{ --green:#0f5132; --teal:#17505f; --bg:#f3f7f4; --line:#d7e5dd; --muted:#5b7b6f; }
+  :root{ --green:#0f5132; --bg:#f3f7f4; }
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:#122a22; font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif; }
-  .wrap{ max-width:520px; margin:0 auto; padding:16px 14px 40px; }
-  .testbar{ background:#fff3cd; border:1px solid #ffe08a; color:#7a5b00; border-radius:12px; padding:10px 12px; font-size:12px; font-weight:700; line-height:1.6; }
-  header{ background:var(--green); color:#fff; border-radius:18px; padding:18px; margin-top:12px; box-shadow:0 10px 26px rgba(15,81,50,.18); }
-  header h1{ margin:0; font-size:18px; font-weight:800; }
-  header p{ margin:6px 0 0; font-size:12px; opacity:.86; line-height:1.7; }
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
-  .card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; }
-  .card .k{ font-size:11.5px; color:var(--muted); font-weight:700; }
-  .card .v{ font-size:24px; font-weight:800; color:var(--teal); margin-top:6px; line-height:1; }
-  h2{ font-size:14px; margin:18px 2px 8px; color:var(--green); }
-  label{ display:block; font-size:11.5px; font-weight:700; color:var(--green); margin:10px 0 5px; }
-  input{ width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:11px; font-size:14px; font-family:inherit; }
-  .row{ display:flex; gap:8px; margin-top:14px; }
+  body{ margin:0; background:var(--bg); font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif; }
+  .hint{ max-width:420px; margin:14px auto 0; padding:0 14px; font-size:11.5px; color:#5b7b6f; line-height:1.8; text-align:center; }
+  #sz-visitor-modal{ position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(8,40,32,.45); backdrop-filter:blur(2px); }
+  .card{ width:100%; max-width:380px; background:#fff; border-radius:18px; box-shadow:0 18px 50px rgba(0,0,0,.28); overflow:hidden; }
+  .hd{ background:var(--green); color:#fff; padding:16px 18px; }
+  .hd .t{ font-size:16px; font-weight:800; }
+  .hd .s{ font-size:11.5px; opacity:.85; margin-top:4px; line-height:1.7; }
+  .bd{ padding:16px 18px 6px; }
+  label{ display:block; font-size:11.5px; font-weight:700; color:var(--green); margin-bottom:5px; }
+  input{ width:100%; padding:11px 12px; border:1.5px solid #d7e5dd; border-radius:11px; font-size:14px; font-family:inherit; margin-bottom:12px; }
+  .err{ color:#b3261e; font-size:11.5px; font-weight:700; margin-top:8px; display:none; }
+  .ft{ display:flex; padding:10px 18px 16px; }
   button{ flex:1; padding:12px; border:0; border-radius:12px; background:var(--green); color:#fff; font-size:14px; font-weight:800; font-family:inherit; }
-  button.ghost{ flex:0 0 auto; padding:12px 16px; background:#fff; color:#31564a; border:1.5px solid #cfdcd6; font-size:13px; }
-  .msg{ margin-top:12px; font-size:12.5px; font-weight:700; }
-  .msg.ok{ color:#0f5132; }
-  .msg.err{ color:#b3261e; }
-  .note{ margin-top:16px; font-size:11.5px; color:var(--muted); line-height:1.8; }
-  table{ width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-  th,td{ padding:9px 11px; font-size:12px; text-align:right; border-bottom:1px solid #eef4f0; }
-  th{ background:#e8f1eb; color:var(--green); font-weight:800; }
+  .done{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(8,40,32,.55); z-index:99999; }
+  .done .box{ background:#fff; border-radius:16px; padding:18px 20px; font-size:13.5px; font-weight:800; color:var(--green); text-align:center; line-height:1.9; max-width:320px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="testbar">صفحة اختبار مؤقتة · visitor-test.html — مش جزء من التطبيق. بتستخدم نفس العدّاد ونفس كارت الاسم والـ ID، واللي هيتسجّل هنا بيروح لنفس المكان الحقيقي.</div>
+<p class="hint">صفحة اختبار مؤقتة (visitor-test.html). دي بالظبط اللي الزائر هيشوفها في التطبيق: كارت الترحيب والخانتين وبس — مفيش أرقام ولا عدّاد ولا دولة ولا جهاز.</p>
 
-  <header>
-    <h1>أهلاً بيك في معسكرات المذاكرة</h1>
-    <p>اكتب اسمك و ID مرة واحدة بس، ويفضلوا محفوظين على الجهاز ده.</p>
-  </header>
-
-  <div class="grid">
-    <div class="card"><div class="k">إجمالي الفتحات</div><div class="v" id="v-total">—</div></div>
-    <div class="card"><div class="k">جهازك</div><div class="v" id="v-dev" style="font-size:15px">—</div></div>
-    <div class="card"><div class="k">الدولة</div><div class="v" id="v-cc" style="font-size:15px">—</div></div>
-    <div class="card"><div class="k">حالتك</div><div class="v" id="v-state" style="font-size:15px">—</div></div>
-  </div>
-
-  <h2>كارت الاسم والـ ID (زي ما هيظهر للزائر)</h2>
+<div id="sz-visitor-modal">
   <div class="card">
-    <label for="n">الاسم</label>
-    <input id="n" type="text" autocomplete="name" placeholder="اسمك" />
-    <label for="i">الـ ID</label>
-    <input id="i" type="text" inputmode="numeric" placeholder="مثال: 202600123" />
-    <div class="row">
-      <button id="save" type="button">حفظ</button>
-      <button id="skip" class="ghost" type="button">تخطي</button>
+    <div class="hd">
+      <div class="t">أهلاً بيك في معسكرات المذاكرة</div>
+      <div class="s">اكتب اسمك و ID مرة واحدة بس، ويفضلوا محفوظين على الجهاز ده.</div>
     </div>
-    <div class="msg" id="msg"></div>
+    <div class="bd">
+      <label for="n">الاسم</label>
+      <input id="n" type="text" autocomplete="name" placeholder="اسمك" />
+      <label for="i">الـ ID</label>
+      <input id="i" type="text" inputmode="numeric" placeholder="مثال: 202600123" />
+      <div class="err" id="err">لازم تكتب الاسم والـ ID عشان تكمل.</div>
+    </div>
+    <div class="ft"><button id="save" type="button">حفظ</button></div>
   </div>
-
-  <h2>آخر اللي اتسجّل من الجهاز ده</h2>
-  <table><tbody id="mine"><tr><td>لسه مفيش</td></tr></tbody></table>
-
-  <p class="note">العدّاد بيزيد مع كل فتح للصفحة (مرة كل جلسة). الأسماء بتوصل لشيت «Study Camps Visitors» في فولدر Study Camps في الدرايف.</p>
 </div>
+<div class="done" id="done"><div class="box">اتحفظ، شكرًا!<br><span style="font-weight:700;font-size:11.5px;color:#5b7b6f">الكارت بيقفل بعد الحفظ زي ما بيحصل في التطبيق.</span></div></div>
 
 <iframe name="szsink" id="szsink" style="display:none" title="sink"></iframe>
-<form id="szform" action="https://formsubmit.co/sabercan179@gmail.com" method="POST" target="szsink" style="display:none">
+<form id="szform" action="https://formsubmit.co/9c4b823d1b79b2800121e2fd69351465" method="POST" target="szsink" style="display:none">
   <input type="hidden" name="_subject" value="معسكرات المذاكرة — زائر جديد" />
   <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_captcha" value="false" />
@@ -94,7 +72,7 @@
     return 'computer';
   }
   function geo(cb){
-    var c = null; try { c = JSON.parse(ls(GEO) || 'null'); } catch(e){}
+    var c=null; try { c = JSON.parse(ls(GEO) || 'null'); } catch(e){}
     if (c && c.cc && (Date.now() - c.ts) < 86400000) { cb(c); return; }
     var done=false, t=setTimeout(function(){ if(!done){ done=true; cb({cc:'',country:''}); } }, 5000);
     fetch('https://ipwho.is/?fields=country,country_code', {cache:'no-store'})
@@ -105,64 +83,32 @@
       .catch(function(){ if(!done){ done=true; clearTimeout(t); cb({cc:'',country:''}); } });
   }
   function count(k){ try { fetch(ABACUS + k, {cache:'no-store', keepalive:true}).catch(function(){}); } catch(e){} }
-  function get(k){
-    return fetch('https://abacus.jasoncameron.dev/get/saber-camps/' + k, {cache:'no-store'})
-      .then(function(r){ return r.ok ? r.json() : {value:0}; })
-      .then(function(j){ return (j && j.value) || 0; })
-      .catch(function(){ return 0; });
-  }
   var dev = device();
-  document.getElementById('v-dev').textContent = ({phone:'موبايل', tablet:'تابلت', computer:'كمبيوتر'})[dev];
-  if (!ssv(SEEN)) {
-    try { sessionStorage.setItem(SEEN,'1'); } catch(e){}
+  if (!ssv(SEEN)) { try { sessionStorage.setItem(SEEN,'1'); } catch(e){}
     count('visits'); count('device-' + dev);
-    geo(function(g){ if (g && g.cc) count('country-' + String(g.cc).toUpperCase());
-      document.getElementById('v-cc').textContent = (g && g.country) || 'غير معروف'; });
-  } else {
-    geo(function(g){ document.getElementById('v-cc').textContent = (g && g.country) || 'غير معروف'; });
+    geo(function(g){ if (g && g.cc) count('country-' + String(g.cc).toUpperCase()); });
   }
-  get('visits').then(function(v){ document.getElementById('v-total').textContent = v; });
-
-  var saved = null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
-  function paint(){
-    var st = document.getElementById('v-state');
-    var mine = document.getElementById('mine');
-    if (saved) {
-      st.textContent = 'متسجّل على الجهاز';
-      document.getElementById('n').value = saved.name || '';
-      document.getElementById('i').value = saved.id || '';
-      mine.innerHTML = '<tr><td>' + (saved.name||'') + '</td><td>' + (saved.id||'') + '</td><td>' + new Date(saved.ts).toLocaleString('ar-EG') + '</td></tr>';
-    } else {
-      st.textContent = 'لسه متسجلش';
-      mine.innerHTML = '<tr><td>لسه مفيش</td></tr>';
-    }
-  }
-  paint();
-
-  function send(name, id){
+  var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
+  if (saved) { document.getElementById('sz-visitor-modal').style.display='none'; }
+  document.getElementById('save').addEventListener('click', function(){
+    var n=(document.getElementById('n').value||'').trim();
+    var i=(document.getElementById('i').value||'').trim();
+    var err=document.getElementById('err');
+    if(!n || !i){ err.style.display='block'; return; }
+    err.style.display='none';
+    lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()}));
     geo(function(g){
-      document.getElementById('f-name').value = name;
-      document.getElementById('f-id').value = id;
-      document.getElementById('f-dev').value = dev;
-      document.getElementById('f-country').value = (g && g.country) || '';
-      document.getElementById('f-cc').value = (g && g.cc) || '';
-      document.getElementById('f-time').value = new Date().toISOString();
+      document.getElementById('f-name').value=n;
+      document.getElementById('f-id').value=i;
+      document.getElementById('f-dev').value=dev;
+      document.getElementById('f-country').value=(g&&g.country)||'';
+      document.getElementById('f-cc').value=(g&&g.cc)||'';
+      document.getElementById('f-time').value=new Date().toISOString();
       document.getElementById('szform').submit();
     });
-  }
-  document.getElementById('save').addEventListener('click', function(){
-    var n = (document.getElementById('n').value || '').trim();
-    var i = (document.getElementById('i').value || '').trim();
-    var m = document.getElementById('msg');
-    if (!n || !i) { m.className='msg err'; m.textContent = 'اكتب الاسم والـ ID، أو اختار «تخطي».'; return; }
-    saved = {name:n, id:i, ts:Date.now()}; lss(KEY, JSON.stringify(saved));
-    paint();
-    m.className = 'msg ok'; m.textContent = 'اتحفظ على الجهاز واترسل.';
-    send(n, i);
-  });
-  document.getElementById('skip').addEventListener('click', function(){
-    var m = document.getElementById('msg');
-    m.className = 'msg'; m.textContent = 'اتخطّى، وهيسألك تاني لما تفتح من جهاز تاني.';
+    document.getElementById('sz-visitor-modal').style.display='none';
+    var d=document.getElementById('done'); d.style.display='flex';
+    setTimeout(function(){ d.style.display='none'; }, 2200);
   });
 })();
 </script>
