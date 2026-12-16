@@ -204,6 +204,8 @@
       .sz-q-why{margin:0;padding:9px 11px;border-radius:11px;background:#f7fbf9;border:1px solid #e2ece6;color:#31423a;font-size:12.8px;line-height:1.95}
       .sz-q-na{margin:0;padding:8px 10px;border-radius:11px;background:#fdf6e6;border:1px dashed #e3c98a;color:#7a5a1e;font-size:13px;line-height:1.7;white-space:pre-line}
       .sz-q-na.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
+      .sz-qbank-pdfs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+      .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       body.sz-sec-open{overflow:hidden}
     </style>
   </head>
@@ -705,7 +707,7 @@
             card.type = 'button';
             card.id = 'sz-subj-' + i;
             var top = el('div', 'sz-subj-top');
-            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : '\u{1F9EA}'));
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : '\u{1F9EA}'));
             var txt = el('div', 'sz-subj-txt');
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
@@ -767,6 +769,21 @@
         function renderQuizList(b) {
           setTitle(subj().name);
           var qs = subj().quizzes || [];
+          var pdfs = subj().pdfs || [];
+          if (pdfs.length) {
+            var pl = el('div', 'sz-qbank-pdfs');
+            pl.setAttribute('dir', 'rtl');
+            pdfs.forEach(function (pf) {
+              var a = document.createElement('a');
+              a.className = 'sz-sum-pdf';
+              a.href = pf.f;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = pf.n;
+              pl.appendChild(a);
+            });
+            b.appendChild(pl);
+          }
           var list = el('div', 'sz-quizlist');
           qs.forEach(function (q, i) {
             var items = quizQuestions(i);
@@ -875,7 +892,7 @@
               line.appendChild(val);
               card.appendChild(line);
               if (q.why) {
-                var why = el('div', 'sz-q-why');
+                var why = el('div', 'sz-q-why' + (String(q.why).indexOf('مش موجود في الشرح') === 0 ? ' is-none' : ''));
                 why.setAttribute('dir', 'rtl');
                 why.textContent = q.why;
                 card.appendChild(why);
