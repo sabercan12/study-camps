@@ -1832,7 +1832,12 @@
     }
     function abGet(k){ try { return fetch(ABACUS_GET + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(abNum).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     function abClaim(k){ try { return fetch(ABACUS + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var v = abNum(j); return v < 0 ? -1 : v; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
+    /* لينك من غير عدّ: ?nc=1 بيفتح التطبيق من غير ما يزوّد أي عدّاد (بنستخدمه في الفحص والصور) */
+    function noCount(){
+      try { var u = new URL(location.href); return u.searchParams.has('nc') || u.searchParams.get('nocount') === '1'; } catch(e){ return false; }
+    }
     function countVisit(){
+      if (noCount()) return;
       if (ssv(SEEN)) return;
       try { sessionStorage.setItem(SEEN,'1'); } catch(e){}
       var d = device();
