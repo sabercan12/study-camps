@@ -173,12 +173,40 @@
    "code": "MED121",
    "items": [
     {
+     "lec": 1,
+     "title": "Lecture 1 — Introduction to Physiology",
+     "ar": "مقدمة في الفسيولوجي",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-1-introduction-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-1-introduction-v1/"
+    },
+    {
+     "lec": 2,
+     "title": "Lecture 2 — Blood and Plasma",
+     "ar": "الدم والبلازما",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-2-blood-and-plasma-v1/"
+    },
+    {
+     "lec": 3,
+     "title": "Blood 2 — Anemia",
+     "ar": "الأنيميا",
+     "pages": 5,
+     "file": "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-lecture-3-blood-2-anemia-v1/"
+    },
+    {
      "title": "Blood 3 — Blood Groups",
      "ar": "فصائل الدم",
      "pages": 5,
      "file": "assets/summaries/physio-blood-3-blood-groups-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-blood-3-blood-groups-v1/"
+     "dir": "assets/summaries/physio-blood-3-blood-groups-v1/",
+     "lec": 4
     },
     {
      "title": "The Cardiovascular System",
@@ -186,7 +214,8 @@
      "pages": 5,
      "file": "assets/summaries/physio-cardiovascular-system-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-cardiovascular-system-v1/"
+     "dir": "assets/summaries/physio-cardiovascular-system-v1/",
+     "lec": 5
     },
     {
      "title": "The Nervous System",
@@ -194,7 +223,8 @@
      "pages": 4,
      "file": "assets/summaries/physio-nervous-system-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-nervous-system-v1/"
+     "dir": "assets/summaries/physio-nervous-system-v1/",
+     "lec": 6
     },
     {
      "title": "The Endocrine System",
@@ -202,7 +232,26 @@
      "pages": 6,
      "file": "assets/summaries/physio-endocrine-system-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-endocrine-system-v1/"
+     "dir": "assets/summaries/physio-endocrine-system-v1/",
+     "lec": 7
+    },
+    {
+     "lec": 8,
+     "title": "The Respiratory System",
+     "ar": "الجهاز التنفسي",
+     "pages": 5,
+     "file": "assets/summaries/physio-respiratory-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-respiratory-system-v1/"
+    },
+    {
+     "lec": 9,
+     "title": "The Digestive System",
+     "ar": "الجهاز الهضمي",
+     "pages": 5,
+     "file": "assets/summaries/physio-digestive-system-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/physio-digestive-system-v1/"
     }
    ]
   }
