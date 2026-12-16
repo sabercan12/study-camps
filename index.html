@@ -2278,7 +2278,15 @@
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
         .then(function (j) {
           var arr = (j && j.notices) || [];
-          list = arr.filter(function (n) { return n && n.title; })
+          /* show_from: البند مابيظهرش خالص قبل ميعاده، وبعد كده بيظهر عادي */
+          list = arr.filter(function (n) {
+            if (!n || !n.title) return false;
+            if (n.show_from) {
+              var t = Date.parse(n.show_from);
+              if (!isNaN(t) && Date.now() < t) return false;
+            }
+            return true;
+          })
             .sort(function (a, b) { return tsOf(b) - tsOf(a); });
           if (!list.length) return;
           var sv = parseInt(ls(SEEN) || '0', 10);
