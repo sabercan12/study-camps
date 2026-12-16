@@ -3464,7 +3464,622 @@
        "answer": "Breathing is the lowest and most urgent need, so the nurse assesses and relieves the breathlessness and the pain before anything about hygiene. Once the lower needs are met she reassesses, and only then does she return to the bath, which sits at safety and comfort rather than survival."
       }
      ]
+    },
+  {
+   "n": 21,
+   "title": "امتحان ٠٩ — الألم: تقييمه وإدارته",
+   "mcq": [
+    {
+     "options": [
+      "A purely physical sensation produced by tissue damage",
+      "An unpleasant sensory and emotional experience associated with actual or potential tissue damage",
+      "An emotional reaction that follows an injury",
+      "A reflex response of the nervous system to a harmful stimulus"
+     ],
+     "answer": 1,
+     "q": "Pain is best defined as:",
+     "explain": "ليه صح: المحاضرة بتعرّف الألم إنه تجربة حسية وانفعالية غير سارة مرتبطة بتلف حقيقي أو محتمل في الأنسجة."
+    },
+    {
+     "options": [
+      "Temperature, pulse, respiration and blood pressure",
+      "Pulse, respiration, weight and urine output",
+      "Temperature, pulse, blood pressure and oxygen saturation",
+      "Respiration, blood pressure, blood sugar and pain score"
+     ],
+     "answer": 0,
+     "q": "Pain is called the fifth vital sign. Which four signs is it grouped with?",
+     "explain": "ليه صح: المحاضرة: الألم هو العلامة الحيوية الخامسة مع الحرارة والنبض والتنفس والضغط."
+    },
+    {
+     "options": [
+      "The nurse's observation of the patient's face",
+      "The patient's blood pressure and pulse",
+      "The patient's self-report",
+      "The family's description of the patient"
+     ],
+     "answer": 2,
+     "q": "Which is the most reliable indicator of pain whenever the patient can communicate?",
+     "explain": "ليه صح: كلام المريض نفسه هو أدق مؤشر للألم طالما يقدر يتواصل."
+    },
+    {
+     "options": [
+      "One of them is not telling the truth",
+      "Pain is a subjective experience that differs from one person to another",
+      "The pain scale was used wrongly by one of them",
+      "Postoperative pain is always severe"
+     ],
+     "answer": 1,
+     "q": "Two patients after the same operation report pain of 3/10 and 9/10. What does the lecture say this shows?",
+     "explain": "ليه صح: المحاضرة بتقول إن التجربة تختلف من شخص لآخر، فمريضان بعد نفس العملية ممكن يقولوا 3/10 و9/10."
+    },
+    {
+     "options": [
+      "Prevents the patient from moving",
+      "Raises the blood pressure to protect perfusion",
+      "Acts as a warning signal of injury",
+      "Stops bleeding at the site of injury"
+     ],
+     "answer": 2,
+     "q": "Pain is described in the lecture as a protective mechanism because it:",
+     "explain": "ليه صح: المحاضرة بتوصف الألم إنه وسيلة حماية وإشارة تحذير من الإصابة."
+    },
+    {
+     "options": [
+      "It impairs the postoperative patient's ability to sleep",
+      "It lowers the body temperature",
+      "It reduces the heart rate",
+      "It stops wound healing completely"
+     ],
+     "answer": 0,
+     "q": "Which is the lecture's example of a harmful effect of unrelieved pain?",
+     "explain": "ليه صح: مثال المحاضرة: الألم اللي مش بيرتاح بيمنع مريض العمليات إنه ينام."
+    },
+    {
+     "options": [
+      "Acute or chronic",
+      "Somatic or visceral",
+      "Nociceptive or neuropathic",
+      "Referred or phantom"
+     ],
+     "answer": 2,
+     "q": "By its source, pain is classified as:",
+     "explain": "ليه صح: حسب المصدر: استقبالي أو عصبي. الحاد والمزمن تصنيف حسب البداية والشدة والمدة."
+    },
+    {
+     "options": [
+      "Acute or chronic",
+      "Somatic or visceral",
+      "Superficial or deep",
+      "Localized or diffuse"
+     ],
+     "answer": 0,
+     "q": "By onset, intensity and duration, pain is classified as:",
+     "explain": "ليه صح: حسب البداية والشدة والمدة: حاد أو مزمن."
+    },
+    {
+     "options": [
+      "Cerebral cortex → thalamus → spinal cord → peripheral nerves",
+      "Cellular injury → peripheral sensory nerves → spinal cord → thalamus → cerebral cortex",
+      "Spinal cord → peripheral nerves → cerebral cortex → thalamus",
+      "Peripheral nerves → cerebral cortex → spinal cord → thalamus"
+     ],
+     "answer": 1,
+     "q": "Which sequence describes the pathway of nociceptive pain?",
+     "explain": "ليه صح: تلف خلوي ← أعصاب حسية طرفية ← الحبل الشوكي ← الثالاموس ← قشرة المخ."
+    },
+    {
+     "options": [
+      "Acute and chronic",
+      "Somatic and visceral",
+      "Referred and phantom",
+      "Superficial and neuropathic"
+     ],
+     "answer": 1,
+     "q": "Nociceptive pain is subdivided into:",
+     "explain": "ليه صح: الألم الاستقبالي بينقسم لجسدي وحشوي."
+    },
+    {
+     "options": [
+      "Diffuse and poorly localized with sweating and nausea",
+      "Sharp, throbbing, intense and localized",
+      "Burning in a limb that has been amputated",
+      "Deep pain felt in the shoulder with a heart problem"
+     ],
+     "answer": 1,
+     "q": "Which description fits somatic pain?",
+     "explain": "ليه صح: الألم الجسدي حاد وخافق وشديد ومكانه واضح."
+    },
+    {
+     "options": [
+      "Diseased or injured internal organs such as the heart, kidneys and intestine",
+      "The skin and connective tissue",
+      "Damage to peripheral sensory nerves",
+      "Compression of a peripheral nerve by a cast"
+     ],
+     "answer": 0,
+     "q": "Visceral pain arises from:",
+     "explain": "ليه صح: الألم الحشوي من أعضاء داخلية زي القلب والكلى والأمعاء لما تتأذى أو تمرض."
+    },
+    {
+     "options": [
+      "A fractured bone",
+      "An insect bite",
+      "Ischemia with reduced arterial blood flow to an organ",
+      "Damage to pain pathways in a peripheral nerve"
+     ],
+     "answer": 2,
+     "q": "Which of the following is a cause of visceral pain given in the lecture?",
+     "explain": "ليه صح: من أسباب الألم الحشوي: نقص تدفق الدم، ضغط ورم على العضو، انتفاخ الأمعاء بالغازات، وتقلص أو تشنج."
+    },
+    {
+     "options": [
+      "Sharp, intense and well localized",
+      "Diffuse, poorly localized, with autonomic symptoms such as nausea, vomiting, pallor, hypotension and sweating",
+      "Felt in an area far from the organ with no other symptoms",
+      "Present only after an amputation"
+     ],
+     "answer": 1,
+     "q": "Visceral pain is usually:",
+     "explain": "ليه صح: الألم الحشوي منتشر ومكانه مش واضح، ومعه أعراض للمجهاز العصبي الذاتي."
+    },
+    {
+     "options": [
+      "Pain felt in a general area of the body, not in the exact site where the organ is located",
+      "Pain that moves from one joint to another over weeks",
+      "Pain felt in a limb after it has been removed",
+      "Pain caused by damage to the pain pathways"
+     ],
+     "answer": 0,
+     "q": "Referred pain is:",
+     "explain": "ليه صح: الألم الرجيع إحساس بعدم راحة في منطقة عامة من الجسم مش في مكان العضو بالظبط."
+    },
+    {
+     "options": [
+      "A headache with high blood pressure",
+      "Shoulder or arm pain when the problem is in the heart",
+      "Back pain after lifting a heavy object",
+      "Knee pain after a fracture of the femur"
+     ],
+     "answer": 1,
+     "q": "Which example of referred pain does the lecture give?",
+     "explain": "ليه صح: مثال المحاضرة: وجع في الكتف أو الذراع والمشكلة في القلب."
+    },
+    {
+     "options": [
+      "Damage to pain pathways in peripheral nerves or to pain processing centers in the brain",
+      "Compression of an internal organ by a tumor",
+      "Ischemia of the skin and muscles",
+      "Inflammation of connective tissue after an insect bite"
+     ],
+     "answer": 0,
+     "q": "Neuropathic pain results from:",
+     "explain": "ليه صح: الألم العصبي نتيجة تلف في مسارات الألم في الأعصاب الطرفية أو مراكز معالجته في المخ."
+    },
+    {
+     "options": [
+      "Somatic pain",
+      "Visceral pain",
+      "Referred pain",
+      "Neuropathic pain"
+     ],
+     "answer": 3,
+     "q": "Phantom limb pain is classified as which type of pain?",
+     "explain": "ليه صح: الألم الوهمي مثال على الألم العصبي."
+    },
+    {
+     "options": [
+      "It lasts longer than 6 months and has a poorly defined onset",
+      "It comes on suddenly, has a specific cause, and goes away once the cause is treated",
+      "It responds poorly to drug therapy and needs increasing doses",
+      "It produces depression and irritability with no autonomic responses"
+     ],
+     "answer": 1,
+     "q": "Which statement describes acute pain?",
+     "explain": "ليه صح: الألم الحاد قصير المدى وبييجي فجأة وله سبب واضح ويروح لما السبب يتعالج."
+    },
+    {
+     "options": [
+      "2 weeks or longer",
+      "1 month or longer",
+      "6 months or longer",
+      "12 months or longer"
+     ],
+     "answer": 2,
+     "q": "Chronic nonmalignant pain is defined in the lecture as pain lasting:",
+     "explain": "ليه صح: الألم المزمن بيعّرف بأنه 6 شهور أو أكثر."
+    },
+    {
+     "options": [
+      "It responds favorably and needs gradually decreased therapy",
+      "It responds poorly and needs increasing drug therapy",
+      "It responds the same way as acute pain",
+      "It never needs drug therapy"
+     ],
+     "answer": 1,
+     "q": "How does chronic pain respond to drug therapy compared with acute pain?",
+     "explain": "ليه صح: الحاد بيستجيب كويس وبيحتاج تقليل تدريجي، والمزمن استجابته ضعيفة وبيحتاج زيادة الدواء."
+    },
+    {
+     "options": [
+      "Depression and irritability",
+      "Hypertension, tachycardia, restlessness and anxiety",
+      "Absence of autonomic nervous system responses",
+      "Tendency to deny pain with sleep disorders"
+     ],
+     "answer": 1,
+     "q": "Which set of body responses belongs to acute pain?",
+     "explain": "ليه صح: الحاد بيعمل أعراض سمبثاوية: ارتفاع ضغط وسرعة نبض وعدم راحة وقلق."
+    },
+    {
+     "options": [
+      "Transmission → transduction → modulation → perception",
+      "Transduction → transmission → perception → modulation",
+      "Perception → transduction → transmission → modulation",
+      "Modulation → perception → transmission → transduction"
+     ],
+     "answer": 1,
+     "q": "What is the correct order of the four steps in the physiology of pain?",
+     "explain": "ليه صح: تحويل ← انتقال ← إدراك ← تعديل."
+    },
+    {
+     "options": [
+      "Transduction",
+      "Transmission",
+      "Perception",
+      "Modulation"
+     ],
+     "answer": 0,
+     "q": "Conversion of a harmful stimulus into an electrical signal is called:",
+     "explain": "ليه صح: التحويل هو تحويل المنبه الضار إلى إشارة كهربية."
+    },
+    {
+     "options": [
+      "The quality of the pain",
+      "What precipitated, triggered or stimulated the pain",
+      "The region of the pain",
+      "The timing of the pain"
+     ],
+     "answer": 1,
+     "q": "In PQRST, the letter P asks about:",
+     "explain": "ليه صح: P = المحفز: إيه اللي جاب الألم أو حرّكه."
+    },
+    {
+     "options": [
+      "Numeric Rating Scale (NRS)",
+      "Visual Analog Scale (VAS)",
+      "Wong-Baker FACES Scale",
+      "FLACC Scale"
+     ],
+     "answer": 3,
+     "q": "Which pain assessment tool is used for infants and young children, or patients unable to self-report?",
+     "explain": "ليه صح: FLACC للرّضع والأطفال الصغار أو اللي مش قادرين يقولوا."
+    },
+    {
+     "options": [
+      "No pain",
+      "Mild pain",
+      "Moderate pain",
+      "Severe pain"
+     ],
+     "answer": 3,
+     "q": "On the Numeric Rating Scale, a score from 7 to 10 means:",
+     "explain": "ليه صح: من 0 مفيش ألم، 1-3 بسيط، 4-6 متوسط، 7-10 شديد."
+    },
+    {
+     "options": [
+      "Altering neurotransmission at the site of injury",
+      "Interfering with pain perception centrally, at the brain",
+      "Preventing the transduction of the stimulus in the skin",
+      "Increasing the blood flow to the internal organs"
+     ],
+     "answer": 1,
+     "q": "Opioid and opiate analgesics such as morphine act by:",
+     "explain": "ليه صح: الأفيونيات زي المورفين بتتدخل في إدراك الألم في المخ."
+    },
+    {
+     "options": [
+      "Applying heat and cold to the painful area",
+      "Delivering bursts of electricity to the skin and underlying nerves",
+      "Inserting thin needles at strategic points",
+      "Training the brain to focus on something other than the pain"
+     ],
+     "answer": 1,
+     "q": "Transcutaneous electrical nerve stimulation (TENS) works by:",
+     "explain": "ليه صح: TENS تحفيز كهربي للعصب من فوق الجلد."
+    },
+    {
+     "options": [
+      "The patient's vital signs alone",
+      "The patient's assessment of pain as reflected in the assessment tools",
+      "The dose of analgesic given",
+      "The nurse's own judgement of the patient's face"
+     ],
+     "answer": 1,
+     "q": "The nurse evaluates the effectiveness of a pain intervention mainly by:",
+     "explain": "ليه صح: التقييم على حسب كلام المريض وأدوات التقييم، ولو الوسيلة فاشلة بيفكر في غيرها."
     }
+   ],
+   "fill": [
+    {
+     "q": "Pain is considered the ____________ vital sign, together with temperature, pulse, respiration and blood pressure.",
+     "answer": "fifth",
+     "accept": [
+      "fifth",
+      "5th"
+     ]
+    },
+    {
+     "q": "Pain is an unpleasant sensory and ____________ experience associated with actual or potential tissue damage.",
+     "answer": "emotional",
+     "accept": [
+      "emotional"
+     ]
+    },
+    {
+     "q": "The patient's ____________ is the most reliable indicator of pain whenever the patient can communicate.",
+     "answer": "self-report",
+     "accept": [
+      "self-report",
+      "self report",
+      "selfreport",
+      "report"
+     ]
+    },
+    {
+     "q": "In nociceptive pain the harmful stimulus travels from the site of cellular injury to the spinal cord, the thalamus and finally the cerebral ____________.",
+     "answer": "cortex",
+     "accept": [
+      "cortex"
+     ]
+    },
+    {
+     "q": "Nociceptive pain is subdivided into somatic pain and ____________ pain.",
+     "answer": "visceral",
+     "accept": [
+      "visceral"
+     ]
+    },
+    {
+     "q": "Visceral pain is usually diffuse and poorly ____________.",
+     "answer": "localized",
+     "accept": [
+      "localized",
+      "localised"
+     ]
+    },
+    {
+     "q": "Discomfort felt in a general area of the body, not in the exact site of the organ, is called ____________ pain.",
+     "answer": "referred",
+     "accept": [
+      "referred"
+     ]
+    },
+    {
+     "q": "Neuropathic pain results from damage to pain ____________ in peripheral nerves or to pain processing centers in the brain.",
+     "answer": "pathways",
+     "accept": [
+      "pathways"
+     ]
+    },
+    {
+     "q": "After an amputation the patient may perceive the limb as still present and feel burning and deep pain in the removed tissue; this is ____________ limb pain.",
+     "answer": "phantom",
+     "accept": [
+      "phantom"
+     ]
+    },
+    {
+     "q": "Chronic nonmalignant pain is defined as pain lasting ____________ months or longer.",
+     "answer": "6",
+     "accept": [
+      "6",
+      "six"
+     ]
+    },
+    {
+     "q": "Acute pain comes on suddenly and has a ____________ cause, such as a broken bone or surgery.",
+     "answer": "specific",
+     "accept": [
+      "specific"
+     ]
+    },
+    {
+     "q": "The four steps of the physiology of pain are transduction, transmission, perception and ____________.",
+     "answer": "modulation",
+     "accept": [
+      "modulation"
+     ]
+    },
+    {
+     "q": "In PQRST, the letter P stands for ____________ factors, what brought the pain on or made it worse.",
+     "answer": "precipitating",
+     "accept": [
+      "precipitating",
+      "precipitated",
+      "precipitant"
+     ]
+    },
+    {
+     "q": "The ____________ Rating Scale asks the patient to rate pain from 0 (no pain) to 10 (worst possible pain).",
+     "answer": "Numeric",
+     "accept": [
+      "numeric",
+      "numerical",
+      "NRS"
+     ]
+    },
+    {
+     "q": "The ____________ scale is used for infants and young children, or for patients who are unable to self-report.",
+     "answer": "FLACC",
+     "accept": [
+      "FLACC",
+      "flacc"
+     ]
+    },
+    {
+     "q": "On the Numeric Rating Scale, a score from 7 to 10 means ____________ pain.",
+     "answer": "severe",
+     "accept": [
+      "severe"
+     ]
+    },
+    {
+     "q": "Opioid analgesics such as morphine interfere with pain perception ____________, at the brain.",
+     "answer": "centrally",
+     "accept": [
+      "centrally",
+      "central"
+     ]
+    },
+    {
+     "q": "____________ drug therapy is combined with opioid and nonopioid analgesics, for example antidepressants, corticosteroids or anticonvulsants.",
+     "answer": "Adjuvant",
+     "accept": [
+      "adjuvant"
+     ]
+    },
+    {
+     "q": "____________ therapy in pain management means the application of heat and cold.",
+     "answer": "Thermal",
+     "accept": [
+      "thermal"
+     ]
+    },
+    {
+     "q": "Pain management refers to the techniques used to prevent, reduce or ____________ pain.",
+     "answer": "relieve",
+     "accept": [
+      "relieve",
+      "relief"
+     ]
+    }
+   ],
+   "essay": [
+    {
+     "q": "Define pain, and explain why it is called the fifth vital sign.",
+     "answer": "Pain is an unpleasant sensory and emotional experience associated with actual or potential tissue damage, usually associated with disease or injury. It is called the fifth vital sign because it is assessed together with the four vital signs: temperature, pulse, respiration and blood pressure. Nurses meet patients in pain in acute care, outpatient and long-term care settings and in the home, so they must be able to assess pain, carry out pain relief strategies and evaluate their effectiveness."
+    },
+    {
+     "q": "Differentiate between acute and chronic pain (onset, duration, response to drug therapy, suffering and body responses).",
+     "answer": "Acute pain has a recent onset and lasts from a few seconds to less than 6 months; it has a specific cause, responds favorably to drug therapy and requires gradually decreased therapy; suffering decreases and the body shows sympathetic responses such as hypertension, tachycardia, restlessness and anxiety. Chronic pain has a remote onset and lasts longer than 6 months; it responds poorly to drug therapy and requires increasing therapy; suffering intensifies and there are no autonomic responses, but depression and irritability appear."
+    },
+    {
+     "q": "Differentiate between nociceptive and neuropathic pain (source, route and examples).",
+     "answer": "Nociceptive pain is a harmful stimulus transmitted from the point of cellular injury along peripheral sensory nerves to the spinal cord, thalamus and cerebral cortex; its types are somatic and visceral pain and its key word is tissue injury. Neuropathic pain is pain processed abnormally by the nervous system after damage to pain pathways in peripheral nerves or to pain processing centers in the brain; examples are phantom limb pain, spinal cord injuries, strokes and diabetes, and its key word is nerve damage."
+    },
+    {
+     "q": "Compare somatic and visceral pain (cause, character and localization).",
+     "answer": "Somatic pain comes from mechanical, chemical, thermal or electrical injuries or disorders affecting bones, joints, muscles, skin or connective tissue; it is sharp, throbbing, intense and localized (superficial pain is sharp or burning as from an insect bite, and deeper trauma such as a fracture gives localized sharp throbbing intense sensations). Visceral pain comes from diseased or injured internal organs such as the heart, kidneys and intestine, caused by ischemia, compression by a tumor, intestinal distention with gas, or contraction and spasm; it is usually diffuse and poorly localized with autonomic symptoms such as nausea, vomiting, pallor, hypotension and sweating."
+    },
+    {
+     "q": "Explain referred pain and give the example used in the lecture.",
+     "answer": "Referred pain is discomfort perceived in a general area of the body but not in the exact site where the organ is anatomically located. The lecture's example is pain felt in the shoulder or arm when the problem is in the heart."
+    },
+    {
+     "q": "Explain the four steps of the physiology of pain.",
+     "answer": "Transduction: conversion of a harmful stimulus into an electrical signal. Transmission: movement of the pain signal through the nervous system. Perception: conscious awareness of pain, in which brain structures discriminate its location and determine its intensity. Modulation: modification of pain signals by the nervous system."
+    },
+    {
+     "q": "List the six dimensions of pain and the question each one asks.",
+     "answer": "Location: where is the pain? Quality: how does it feel? Radiation: where does the pain go? Severity: how intense is the pain? Timing: when does the pain occur? Alleviating factors: what triggers it and what stops it?"
+    },
+    {
+     "q": "Explain PQRST and what each letter asks.",
+     "answer": "P: what precipitated, triggered or stimulated the pain. Q: the quality and quantity of the pain, whether it is sharp, stabbing, aching, burning, stinging, deep, crushing, vise-like or gnawing. R: the region, the location of the pain. S: the severity of the pain. T: the timing, when it begins, how long it lasts and how it relates to other events in the client's life."
+    },
+    {
+     "q": "Describe the pain assessment tools and the population each one suits.",
+     "answer": "Numeric Rating Scale (NRS): for adults and older children who understand numerical ratings, from 0 (no pain) to 10 (worst possible pain); 1 to 3 is mild, 4 to 6 moderate and 7 to 10 severe. Visual Analog Scale (VAS): for patients able to understand and use the visual scale. Wong-Baker FACES Scale: for children and patients who prefer a faces-based scale. FLACC Scale: for infants and young children, or patients unable to self-report."
+    },
+    {
+     "q": "Describe the nurse's management steps and the nursing care plan for a patient in pain.",
+     "answer": "The nurse's steps are: identifying goals, establishing the nurse-patient relationship and teaching, providing physical care, managing anxiety, evaluating strategies and writing the nursing care plan. Goals may be unrealistic; the aim is a decrease in the intensity, duration or frequency of pain and in its negative effects. Physical care means as comfortable a position as possible, a fresh gown and clean bed linens, brushing teeth and combing hair. Evaluation is based on the patient's assessment of pain as reflected in the assessment tools, and if the intervention was ineffective the nurse considers other measures. In the care plan the diagnosis is pain and the goal is relief of pain or a decrease in its intensity; the nurse reassures the patient that the pain is real and that he will be helped to deal with it, uses the pain scale and records location, quality, frequency and duration, gives balanced analgesics as prescribed, and teaches distraction, relaxation and cutaneous stimulation. Expected outcomes are lower intensity, less disruption, effective strategies, minimal side effects and more interaction with family and friends."
+    }
+   ],
+   "match": [
+    {
+     "left": "Nociceptive pain",
+     "right": "Harmful stimuli transmitted from the point of cellular injury along the pain pathway"
+    },
+    {
+     "left": "Neuropathic pain",
+     "right": "Pain processed abnormally after damage to pain pathways or processing centers"
+    },
+    {
+     "left": "Somatic pain",
+     "right": "Sharp, throbbing, intense and localized"
+    },
+    {
+     "left": "Visceral pain",
+     "right": "Diffuse and poorly localized, with nausea, pallor and sweating"
+    },
+    {
+     "left": "Referred pain",
+     "right": "Discomfort felt in a general area, not the organ's exact site"
+    },
+    {
+     "left": "Phantom limb pain",
+     "right": "Burning and deep pain in a limb that has been removed"
+    },
+    {
+     "left": "Acute pain",
+     "right": "Specific cause; goes away once the cause is treated"
+    },
+    {
+     "left": "Chronic pain",
+     "right": "Persists beyond the expected healing time, 6 months or longer"
+    },
+    {
+     "left": "Transduction",
+     "right": "Conversion of a harmful stimulus into an electrical signal"
+    },
+    {
+     "left": "Transmission",
+     "right": "Movement of the pain signal through the nervous system"
+    },
+    {
+     "left": "Perception",
+     "right": "Conscious awareness of pain, with its location and intensity"
+    },
+    {
+     "left": "Modulation",
+     "right": "Modification of pain signals by the nervous system"
+    },
+    {
+     "left": "Numeric Rating Scale",
+     "right": "Adults and older children who understand numerical ratings"
+    },
+    {
+     "left": "Visual Analog Scale",
+     "right": "Patients able to understand and use a visual line"
+    },
+    {
+     "left": "Wong-Baker FACES Scale",
+     "right": "Children and patients who prefer a faces-based scale"
+    },
+    {
+     "left": "FLACC Scale",
+     "right": "Infants and patients who are unable to self-report"
+    },
+    {
+     "left": "Nonopioid analgesics",
+     "right": "Alter neurotransmission at the peripheral level, at the site of injury"
+    },
+    {
+     "left": "Opioid analgesics",
+     "right": "Interfere with pain perception centrally, at the brain"
+    },
+    {
+     "left": "Adjuvant drugs",
+     "right": "Combined with analgesics; for example antidepressants"
+    },
+    {
+     "left": "TENS",
+     "right": "Delivers bursts of electricity to the skin and underlying nerves"
+    }
+   ]
+  }
    ]
   },
   {
