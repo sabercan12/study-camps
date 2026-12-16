@@ -1775,6 +1775,18 @@
       overflow:hidden;text-overflow:ellipsis;opacity:1;transition:opacity .45s ease;max-width:100%}
     @media (prefers-reduced-motion: reduce){ .sz-adhkar-t{transition:none} }
   </style>
+  <style id="sz-tight-css">
+    /* تقفيل المساحات بين بلوكات الصفحة الرئيسية عشان تبقى عامود واحد */
+    #root .file-card{gap:14px}
+    #root .cp-hero,#root .cp-tabs,#root .cp-list,#root .cp-note,
+    #root .sz-secs,#root .sz-prayer{margin-top:0;margin-bottom:0}
+    #root .cp-list{gap:8px}
+    #root .sz-secs{gap:8px}
+    @media (min-width: 601px){
+      #root .file-card{gap:26px}
+      #root .cp-list{gap:12px}
+    }
+  </style>
   <script>
   /* سطر الأذكار: بيتحط تحت الجملة الترحيبية وفوق كارت العد التنازلي */
   (function(){
