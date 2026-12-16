@@ -2332,12 +2332,14 @@
     return b;
   }
   function place() {
-    var secs = document.getElementById('sz-secs');
-    if (!secs || !secs.parentElement) return;
+    /* البار بيقعد قبل صف التابات التلاتة، عشان التابات تفضل ملزوقة في ليستة الأيام. */
+    var tabs = document.querySelector('.cp-tabs');
+    if (!tabs || !tabs.parentElement) return;
     var b = bar();
-    if (secs.previousSibling !== b) secs.parentElement.insertBefore(b, secs);
+    if (tabs.previousSibling !== b) tabs.parentElement.insertBefore(b, tabs);
   }
   place();
+  [400, 1500, 4000].forEach(function (ms) { setTimeout(place, ms); });
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
