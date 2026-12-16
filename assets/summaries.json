@@ -492,6 +492,113 @@
      "src": "Chapter (11) Informed consent and (12) Ethical issues.pdf"
     }
    ]
+  },
+  {
+   "id": "english",
+   "name": "لغة إنجليزية",
+   "code": "SUP131",
+   "items": [
+    {
+     "title": "Lecture 1 — Nurses and the Hospital Team",
+     "ar": "الممرض وفريق العمل في المستشفى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-01-ward-team.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-01-ward-team/",
+     "week": 2,
+     "src": "First chapter.pdf"
+    },
+    {
+     "title": "Lecture 2 — Medical Terminology: How Words Are Built",
+     "ar": "المصطلحات الطبية: إزاي الكلمة بتتبني",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-02-medical-terminology.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-02-medical-terminology/",
+     "week": 3,
+     "src": "nursing-medical-terminology-quiz-v2 (1) (1).pdf"
+    },
+    {
+     "title": "Lecture 3 — Hospital Operations and Patient Care",
+     "ar": "تشغيل المستشفى ورعاية المريض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-03-hospital-operations.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-03-hospital-operations/",
+     "week": 4,
+     "src": "Nursing_English_Chapter_and_Question_Bank.pdf"
+    },
+    {
+     "title": "Lecture 4 — Patient Admission",
+     "ar": "استقبال المريض ودخوله المستشفى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-04-patient-admission.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-04-patient-admission/",
+     "week": 5,
+     "src": "English for Nursing 101 – Chapter 4 Patient Admission.pdf"
+    },
+    {
+     "title": "Lecture 5 — Triage: Prioritising Patients",
+     "ar": "الفرز: ترتيب أولويات المرضى",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-05-triage.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-05-triage/",
+     "week": 6,
+     "src": "English_for_Nursing_Freshmen_Chapter_5_Triage + question bank.pdf"
+    },
+    {
+     "title": "Lecture 6 — Describing Pain",
+     "ar": "وصف الألم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-06-pain.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-06-pain/",
+     "week": 7,
+     "src": "English for Nursing Freshmen Lecture 6 Study Chapter (Pain).pdf"
+    },
+    {
+     "title": "Lecture 7 — Describing Symptoms",
+     "ar": "وصف الأعراض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-07-describing-symptoms.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-07-describing-symptoms/",
+     "week": 8,
+     "src": "Chapter7_Describing_Symptoms_Study_Chapter (1).pdf"
+    },
+    {
+     "title": "Lecture 8 — Blood and Blood Tests",
+     "ar": "الدم وتحاليل الدم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-08-blood-and-blood-tests.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-08-blood-and-blood-tests/",
+     "week": 9,
+     "src": "Nursing101_Lecture8_Study_Chapter.pdf"
+    },
+    {
+     "title": "Lecture 9 — Monitoring Body Temperature",
+     "ar": "قياس درجة حرارة الجسم",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-09-monitoring-body-temperature.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-09-monitoring-body-temperature/",
+     "week": 10,
+     "src": "Nursing101_Lecture9_Study_Chapter_with_Question_Bank.pdf"
+    },
+    {
+     "title": "Lecture 10 — The Recovery Room and AI in Nursing",
+     "ar": "غرفة الإفاقة والذكاء الاصطناعي في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/english-lecture-10-recovery-room-and-ai.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/english-lecture-10-recovery-room-and-ai/",
+     "week": 11,
+     "src": "Nursing101_Chapter_and_Question_Bank_Recovery_AI.pdf"
+    }
+   ]
   }
  ]
 }
