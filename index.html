@@ -174,6 +174,14 @@
       .sz-quiz-prog{display:flex;flex-direction:column;gap:5px}
       .sz-quiz-prog-t{font-size:11.5px;color:#4a6572}
       .sz-quiz-all{margin-top:4px;background:#f4fbf7;border-style:dashed}
+      .sz-mist{border:1px solid #e7c6c6;background:#fff8f8}
+      .sz-mist .sz-quiz-name{color:#8a1c1c}
+      .sz-mist .sz-quiz-count{background:#fbeaea;color:#8a1c1c}
+      .sz-mist-sub{font-size:11.5px;line-height:1.6;color:#8a4a4a}
+      .sz-mist.is-empty{border-style:dashed;border-color:#cfe5da;background:#f7fbf8}
+      .sz-mist.is-empty .sz-quiz-name{color:#0f5132}
+      .sz-mist.is-empty .sz-quiz-count{background:#eef7f2;color:#0f5132}
+      .sz-mist.is-empty .sz-mist-sub{color:#4a6572}
       .sz-qbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;
         margin:0 -14px 12px;padding:12px 14px;background:#fff;border-bottom:1px solid #d7e9df;box-shadow:0 4px 12px rgba(15,81,50,.07)}
       .sz-qbar-t{font-size:13px;color:#0f5132}
@@ -441,7 +449,7 @@
         function doneMap() { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { return {}; } }
         function setDone(k, on) {
           var m = doneMap();
-          if (on) m[k] = 1; else delete m[k];
+          if (on === 'w') m[k] = 'w'; else if (on) m[k] = 1; else delete m[k];
           try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {}
         }
         function subj() { return data.subjects[si]; }
@@ -453,6 +461,11 @@
           return n;
         }
         function subjectQuestions(s) { return s.q; }
+        function mistakesOf(s) {
+          var m = doneMap(), out = [];
+          (s.q || []).forEach(function (q) { if (m[s.dp + q.n] === 'w') out.push(q); });
+          return out;
+        }
 
         function panel() {
           var p = document.getElementById('sz-sec-panel');
@@ -747,6 +760,12 @@
           try { history.pushState({ szSec: 'bank', level: 1, quiz: -1, si: si }, '', '#/bank/s' + si); } catch (e) {}
           render();
         }
+        function openMistakes() {
+          level = 2;
+          quiz = -2;
+          try { history.pushState({ szSec: 'bank', level: 2, quiz: -2, si: si }, '', '#/bank/s' + si + '/m'); } catch (e) {}
+          render();
+        }
         function openQuiz(i) {
           level = 2;
           quiz = i;
@@ -755,12 +774,14 @@
         }
 
         function quizRange(i) {
+          if (i === -2) return { name: 'الأخطاء', i0: 0, i1: -1, all: true };
           var qs = subj().quizzes || [];
           if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة بالترتيب', i0: 0, i1: subj().q.length - 1, all: true };
           if (qs[i].r) return { name: qs[i].n, r: qs[i].r };
           return { name: qs[i].n, i0: qs[i].i0, i1: qs[i].i1 };
         }
         function quizQuestions(i) {
+          if (i === -2) return mistakesOf(subj());
           var r = quizRange(i);
           if (r.r) {
             var out = [];
@@ -774,6 +795,19 @@
           setTitle(subj().name);
           var qs = subj().quizzes || [];
           var pdfs = subj().pdfs || [];
+          var mis = mistakesOf(subj());
+          var mcard = el('button', 'sz-quiz sz-mist' + (mis.length ? '' : ' is-empty'));
+          mcard.type = 'button';
+          mcard.id = 'sz-mist';
+          var mh = el('div', 'sz-quiz-head');
+          mh.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء'));
+          mh.appendChild(el('span', 'sz-quiz-count', arNum(mis.length)));
+          mcard.appendChild(mh);
+          mcard.appendChild(el('span', 'sz-mist-sub', mis.length
+            ? 'الأسئلة اللي غلطت فيها — حلها تاني وهتتشال لوحدها'
+            : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا'));
+          mcard.addEventListener('click', function () { openMistakes(); });
+          b.appendChild(mcard);
           if (pdfs.length) {
             var pl = el('div', 'sz-qbank-pdfs');
             pl.setAttribute('dir', 'rtl');
@@ -829,6 +863,11 @@
         function updateBar() {
           var t = document.getElementById('sz-qbar-t');
           if (!t || !data) return;
+          if (quiz === -2) {
+            var w = mistakesOf(subj());
+            t.textContent = w.length ? ('فاضل ' + arNum(w.length) + ' سؤال غلط') : 'خلصت الأخطاء كلها';
+            return;
+          }
           var items = quizQuestions(quiz);
           t.textContent = 'خلصت ' + arNum(doneInList(items)) + ' من ' + arNum(items.length);
         }
@@ -904,6 +943,7 @@
               if (card.getAttribute('data-answered')) return;
               card.setAttribute('data-answered', '1');
               var right = i === q.a;
+              setDone(qKey(q), right ? 1 : 'w');
               btn.classList.add(right ? 'is-right' : 'is-wrong');
               if (!right) opts[q.a].classList.add('is-right');
               opts.forEach(function (o) { o.classList.add('is-locked'); });
@@ -919,6 +959,13 @@
                 why.textContent = q.why;
                 card.appendChild(why);
               }
+              if (right && quiz === -2) {
+                setTimeout(function () {
+                  if (card.parentNode) card.parentNode.removeChild(card);
+                  updateBar();
+                  if (!document.querySelector('.sz-q')) render();
+                }, 1600);
+              }
             });
             opts.push(btn);
             wrap.appendChild(btn);
@@ -931,8 +978,15 @@
           var r = quizRange(quiz);
           var qs = quizQuestions(quiz);
           setTitle(r.name);
+          if (quiz === -2 && !qs.length) {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u2705', 'مفيش أخطاء في المادة دي', 'أي سؤال تجاوبه غلط هييجي هنا، وأول ما تحله صح بيتشال لوحده.'));
+            return;
+          }
           var bar = el('div', 'sz-qbar');
-          var barT = el('span', 'sz-qbar-t', 'خلصت ' + arNum(doneInList(qs)) + ' من ' + arNum(qs.length));
+          var barT = el('span', 'sz-qbar-t', quiz === -2
+            ? 'فاضل ' + arNum(qs.length) + ' سؤال غلط'
+            : 'خلصت ' + arNum(doneInList(qs)) + ' من ' + arNum(qs.length));
           barT.id = 'sz-qbar-t';
           bar.appendChild(barT);
           bar.id = 'sz-qbar';
@@ -1192,10 +1246,10 @@
         function all() { rows(); }
         all();
         (function () {
-          var m = /^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?/.exec(location.hash || '');
+          var m = /^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?(?:\/(m))?/.exec(location.hash || '');
           if (!m) return;
           var key = m[1];
-          var hasS = !!m[2], hasE = !!m[3];
+          var hasS = !!m[2], hasE = !!m[3], hasM = m[4] === 'm';
           var i = hasS ? parseInt(m[2], 10) : 0;
           var j = hasE ? parseInt(m[3], 10) : -1;
           setTimeout(function () {
@@ -1204,7 +1258,7 @@
             var lvl = hasE ? 2 : (hasS ? 1 : 0);
             if (key === 'notes') { sumSi = si; level = hasS ? 1 : 0; }
             else if (key === 'exams') { exEi = j; level = lvl; }
-            else { quiz = j; level = lvl; }
+            else { quiz = hasM ? -2 : j; level = hasM ? 2 : lvl; }
             render();
           }, 80);
         })();

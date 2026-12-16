@@ -1,5 +1,5 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets */
-const CACHE = 'camps-v86';
+const CACHE = 'camps-v87';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/qbank/MED121-Physiology-Question-Bank.pdf', 'assets/qbank/MED121-Physiology-Answer-Model.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Question-Bank.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Answer-Model.pdf', 'assets/summaries.json', 'assets/exams.json',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
