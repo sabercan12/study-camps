@@ -12,6 +12,30 @@
      "file": "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/"
+    },
+    {
+     "title": "Documentation and Reporting",
+     "ar": "التوثيق والتقارير",
+     "pages": 5,
+     "file": "assets/summaries/nursing-documentation-and-reporting-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-documentation-and-reporting-v1/"
+    },
+    {
+     "title": "Pain Assessment and Management",
+     "ar": "تقييم الألم وإدارته",
+     "pages": 5,
+     "file": "assets/summaries/nursing-pain-assessment-and-management-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-pain-assessment-and-management-v1/"
+    },
+    {
+     "title": "Health and Wellness",
+     "ar": "الصحة والعافية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-health-and-wellness-v1/"
     }
    ]
   }
