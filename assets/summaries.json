@@ -78,6 +78,37 @@
      "dir": "assets/summaries/nursing-health-and-wellness-v1/"
     }
    ]
+  },
+  {
+   "id": "micro",
+   "name": "مايكروبيولوجي ومكافحة العدوى",
+   "code": "MED226",
+   "items": [
+    {
+     "title": "Lecture 1 — What Is Microbiology?",
+     "ar": "إيه هو علم الميكروبيولوجي",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-1-what-is-microbiology-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-1-what-is-microbiology-v1/"
+    },
+    {
+     "title": "Lecture 2 — Structure of the Bacterial Cell",
+     "ar": "تركيب الخلية البكتيرية",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1/"
+    },
+    {
+     "title": "Lecture 3 — Inside the Cell Wall",
+     "ar": "جوه جدار الخلية",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1/"
+    }
+   ]
   }
  ]
 }
