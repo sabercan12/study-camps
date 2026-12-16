@@ -987,56 +987,25 @@
           parent.appendChild(d);
           return d;
         }
-        function exGroupHead(title, hint) {
-          var h = el('div', 'sz-sum-group-h');
-          h.appendChild(el('strong', null, title));
-          if (hint) h.appendChild(el('span', null, hint));
-          return h;
-        }
-        function isFullExam(e) {
-          if (!e) return false;
-          if (e.kind === 'full') return true;
-          if (e.kind === 'lecture') return false;
-          return (e.n || 0) > 10;
-        }
-        function exRow(b, s, e, i) {
-          var row = el('button', 'sz-sum-row');
-          row.type = 'button';
-          row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C3}'));
-          var txt = el('div', 'sz-sum-txt');
-          txt.appendChild(el('strong', 'sz-sum-name', e.title));
-          var bits = [];
-          if (e.mcq && e.mcq.length) bits.push(arNum(e.mcq.length) + ' اختيار من متعدد');
-          if (e.match && e.match.length) bits.push(arNum(e.match.length) + ' توصيل');
-          if (e.fill && e.fill.length) bits.push(arNum(e.fill.length) + ' أكمل');
-          if (e.essay && e.essay.length) bits.push(arNum(e.essay.length) + ' مقالي');
-          txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
-          row.appendChild(txt);
-          row.appendChild(el('span', 'sz-sum-go', '\u2039'));
-          row.addEventListener('click', function () { openExam(i); });
-          b.appendChild(row);
-        }
         function renderExamList(b, s) {
           setTitle(s.name);
-          var all = s.exams || [];
-          var lec = [], full = [];
-          all.forEach(function (e, i) { (isFullExam(e) ? full : lec).push(i); });
-          if (lec.length) {
-            b.appendChild(exGroupHead('امتحانات المحاضرات', arNum(lec.length) + ' امتحانات'));
-            lec.forEach(function (i) { exRow(b, s, all[i], i); });
-          }
-          b.appendChild(exGroupHead('امتحانات شاملة', full.length ? arNum(full.length) + ' امتحانات' : 'بتتجهز'));
-          if (full.length) full.forEach(function (i) { exRow(b, s, all[i], i); });
-          else {
-            var ph = el('div', 'sz-sum-row');
-            ph.style.cursor = 'default';
-            ph.appendChild(el('span', 'sz-sum-ic', '\u23F3'));
-            var t2 = el('div', 'sz-sum-txt');
-            t2.appendChild(el('strong', 'sz-sum-name', 'الامتحانات الشاملة بتتجهز'));
-            t2.appendChild(el('span', 'sz-sum-sub', 'هتلاقيها هنا أول ما تنزل، عشرة امتحانات لكل مادة.'));
-            ph.appendChild(t2);
-            b.appendChild(ph);
-          }
+          (s.exams || []).forEach(function (e, i) {
+            var row = el('button', 'sz-sum-row');
+            row.type = 'button';
+            row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C3}'));
+            var txt = el('div', 'sz-sum-txt');
+            txt.appendChild(el('strong', 'sz-sum-name', e.title));
+            var bits = [];
+            if (e.mcq && e.mcq.length) bits.push(arNum(e.mcq.length) + ' اختيار من متعدد');
+            if (e.match && e.match.length) bits.push(arNum(e.match.length) + ' توصيل');
+            if (e.fill && e.fill.length) bits.push(arNum(e.fill.length) + ' أكمل');
+            if (e.essay && e.essay.length) bits.push(arNum(e.essay.length) + ' مقالي');
+            txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
+            row.appendChild(txt);
+            row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            row.addEventListener('click', function () { openExam(i); });
+            b.appendChild(row);
+          });
         }
         function renderExamPaper(b, s, e) {
           setTitle(e.title);
@@ -1110,15 +1079,6 @@
           }
           (e.mcq || []).forEach(function (q, i) {
             ansLine(i + 1, LETTERS[q.answer] + ' \u2014 ' + (q.options || [])[q.answer], 'ltr');
-            if (q.explain) {
-              var ex = el('div', 'sz-ex-ansline');
-              ex.style.borderTop = '0';
-              ex.style.paddingTop = '0';
-              ex.style.fontSize = '12.5px';
-              ex.style.color = '#4a6572';
-              ex.textContent = q.explain;
-              ans.appendChild(ex);
-            }
           });
           (e.match || []).forEach(function (m, i) {
             var k = (i - rot + e.match.length) % e.match.length;
