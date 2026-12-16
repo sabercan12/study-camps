@@ -109,6 +109,8 @@
       .sz-sum-name{font-size:14px;font-weight:700;line-height:1.45}
       .sz-sum-sub{font-size:12px;color:#4a6572;line-height:1.5}
       .sz-sum-go{flex:0 0 auto;color:#9bb3a7;font-size:18px;line-height:1}
+      .sz-sum-src{display:flex;flex-wrap:wrap;gap:4px;align-items:baseline;font-size:12px;color:#3d6b57;line-height:1.5}
+      .sz-sum-file{direction:ltr;unicode-bidi:isolate;font-size:11.5px;color:#4a6572;word-break:break-word}
       .sz-sum-row:active{transform:scale(.995)}
       .sz-sum-view{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:#fff}
       .sz-sum-view.is-open{display:flex}
@@ -539,6 +541,17 @@
             row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C4}'));
             var txt = el('div', 'sz-sum-txt');
             txt.appendChild(el('strong', 'sz-sum-name', it.title));
+            if (it.week || it.src) {
+              var src = el('span', 'sz-sum-src');
+              if (it.week) src.appendChild(el('span', null, 'الأسبوع ' + arNum(it.week)));
+              if (it.src) {
+                if (it.week) src.appendChild(el('span', null, '\u00b7'));
+                var fn = el('span', 'sz-sum-file', it.src);
+                fn.setAttribute('dir', 'ltr');
+                src.appendChild(fn);
+              }
+              txt.appendChild(src);
+            }
             var bits = [];
             if (it.ar) bits.push(it.ar);
             bits.push(arNum(it.pages || 0) + (it.pages === 1 ? ' صفحة' : ' صفحات'));

@@ -11,7 +11,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/"
+     "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/",
+     "week": 2,
+     "src": "introduction in nursing theory 1st.pdf"
     },
     {
      "title": "Asepsis and Infection Control",
@@ -19,7 +21,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-asepsis-and-infection-control-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-asepsis-and-infection-control-v1/"
+     "dir": "assets/summaries/nursing-asepsis-and-infection-control-v1/",
+     "week": 3,
+     "src": "INFECTION CONTROL Lec2 (1).pdf"
     },
     {
      "title": "Vital Signs",
@@ -27,7 +31,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-vital-signs-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-vital-signs-v1/"
+     "dir": "assets/summaries/nursing-vital-signs-v1/",
+     "week": 4,
+     "src": "Vital signs  3rd.pdf"
     },
     {
      "title": "Human Needs and Their Application in Nursing Practice",
@@ -35,7 +41,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-human-needs-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-human-needs-v1/"
+     "dir": "assets/summaries/nursing-human-needs-v1/",
+     "week": 6,
+     "src": "Basic Human Needs- L 5 - Students.pdf"
     },
     {
      "title": "The Nursing Process",
@@ -43,7 +51,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-the-nursing-process-v1/"
+     "dir": "assets/summaries/nursing-the-nursing-process-v1/",
+     "week": 7,
+     "src": "fund theory NURSING PROCESS.pdf.pdf"
     },
     {
      "title": "Communication in Nursing",
@@ -51,7 +61,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-communication-in-nursing-v1/"
+     "dir": "assets/summaries/nursing-communication-in-nursing-v1/",
+     "week": 8,
+     "src": "communication.pdf"
     },
     {
      "title": "Documentation and Reporting",
@@ -59,7 +71,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-documentation-and-reporting-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-documentation-and-reporting-v1/"
+     "dir": "assets/summaries/nursing-documentation-and-reporting-v1/",
+     "week": 9,
+     "src": "Documentation.pdf"
     },
     {
      "title": "Pain Assessment and Management",
@@ -67,7 +81,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-pain-assessment-and-management-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-pain-assessment-and-management-v1/"
+     "dir": "assets/summaries/nursing-pain-assessment-and-management-v1/",
+     "week": 10,
+     "src": "Pain.pdf"
     },
     {
      "title": "Health and Wellness",
@@ -75,7 +91,9 @@
      "pages": 5,
      "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-health-and-wellness-v1/"
+     "dir": "assets/summaries/nursing-health-and-wellness-v1/",
+     "week": 11,
+     "src": "health and wellness.pdf"
     }
    ]
   },
@@ -91,7 +109,9 @@
      "file": "assets/summaries/micro-lecture-1-what-is-microbiology-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-1-what-is-microbiology-v1/",
-     "lec": 1
+     "lec": 1,
+     "week": 1,
+     "src": "Lecture 1--Microbiology--Nursing.pdf"
     },
     {
      "title": "Lecture 2 — Structure of the Bacterial Cell",
@@ -100,7 +120,9 @@
      "file": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1/",
-     "lec": 2
+     "lec": 2,
+     "week": 2,
+     "src": "Lecture 2--Microbiology--Nursing.pdf"
     },
     {
      "title": "Lecture 3 — Inside the Cell Wall",
@@ -109,7 +131,9 @@
      "file": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1/",
-     "lec": 3
+     "lec": 3,
+     "week": 3,
+     "src": "Lecture 3--Microbiology--Nursing.pdf"
     },
     {
      "title": "Lecture 4 — Immunology 1",
@@ -118,7 +142,9 @@
      "file": "assets/summaries/micro-lecture-4-immunology-1-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-4-immunology-1-v1/",
-     "lec": 4
+     "lec": 4,
+     "week": 4,
+     "src": "Lecture 4---Nursing---Immunology-1.pdf"
     },
     {
      "title": "Lecture 5 — Immunology 2",
@@ -127,7 +153,9 @@
      "file": "assets/summaries/micro-lecture-5-immunology-2-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-5-immunology-2-v1/",
-     "lec": 5
+     "lec": 5,
+     "week": 5,
+     "src": "Lecture 5---Nursing---Immunology-2.pdf"
     },
     {
      "title": "Lecture 6 — Chain of Infection and Gram-Positive Bacteria",
@@ -136,7 +164,9 @@
      "file": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1/",
-     "lec": 6
+     "lec": 6,
+     "week": 6,
+     "src": "Lecture 6---Nursing---Chain of Infection + G+ve bacteria.pdf"
     },
     {
      "lec": 7,
@@ -145,7 +175,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-7-gram-negative-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-7-gram-negative-v1/"
+     "dir": "assets/summaries/micro-lecture-7-gram-negative-v1/",
+     "week": 7,
+     "src": "Lecture 7---Nursing---G-ve bacteria.pdf"
     },
     {
      "lec": 8,
@@ -154,7 +186,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-8-virology-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-8-virology-v1/"
+     "dir": "assets/summaries/micro-lecture-8-virology-v1/",
+     "week": 8,
+     "src": "Lecture 8---Nursing---Virology.pdf"
     },
     {
      "lec": 9,
@@ -163,7 +197,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1/"
+     "dir": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1/",
+     "week": 9,
+     "src": "Lecture 9---Nursing---Antibiotics, Resistance, Disinfectants, sterilization.pdf"
     },
     {
      "lec": 10,
@@ -172,7 +208,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-10-sterilization-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-10-sterilization-v1/"
+     "dir": "assets/summaries/micro-lecture-10-sterilization-v1/",
+     "week": 10,
+     "src": "Lecture 10---Nursing---sterilization.pdf"
     },
     {
      "lec": 11,
@@ -181,7 +219,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-11-hais-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-11-hais-v1/"
+     "dir": "assets/summaries/micro-lecture-11-hais-v1/",
+     "week": 11,
+     "src": "lecture 11 HAIs.pdf"
     },
     {
      "lec": 12,
@@ -190,7 +230,9 @@
      "pages": 5,
      "file": "assets/summaries/micro-lecture-12-sampling-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/micro-lecture-12-sampling-v1/"
+     "dir": "assets/summaries/micro-lecture-12-sampling-v1/",
+     "week": 12,
+     "src": "lecture 12 Sampling.pdf"
     }
    ]
   },
@@ -206,7 +248,9 @@
      "pages": 5,
      "file": "assets/summaries/physio-lecture-1-introduction-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-lecture-1-introduction-v1/"
+     "dir": "assets/summaries/physio-lecture-1-introduction-v1/",
+     "week": 1,
+     "src": "introduction.pptx"
     },
     {
      "lec": 2,
@@ -215,7 +259,9 @@
      "pages": 5,
      "file": "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-lecture-2-blood-and-plasma-v1/"
+     "dir": "assets/summaries/physio-lecture-2-blood-and-plasma-v1/",
+     "week": 2,
+     "src": "introduction 2.pptx"
     },
     {
      "lec": 3,
@@ -224,7 +270,9 @@
      "pages": 5,
      "file": "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-lecture-3-blood-2-anemia-v1/"
+     "dir": "assets/summaries/physio-lecture-3-blood-2-anemia-v1/",
+     "week": 3,
+     "src": "blood 2.pptx"
     },
     {
      "title": "Blood 3 — Blood Groups",
@@ -233,7 +281,9 @@
      "file": "assets/summaries/physio-blood-3-blood-groups-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/physio-blood-3-blood-groups-v1/",
-     "lec": 4
+     "lec": 4,
+     "week": 4,
+     "src": "blood 3.pptx"
     },
     {
      "title": "The Cardiovascular System",
@@ -242,7 +292,9 @@
      "file": "assets/summaries/physio-cardiovascular-system-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/physio-cardiovascular-system-v1/",
-     "lec": 5
+     "lec": 5,
+     "week": 5,
+     "src": "cvs.pptx"
     },
     {
      "title": "The Nervous System",
@@ -251,7 +303,9 @@
      "file": "assets/summaries/physio-nervous-system-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/physio-nervous-system-v1/",
-     "lec": 6
+     "lec": 6,
+     "week": 8,
+     "src": "nervous system.pptx"
     },
     {
      "title": "The Endocrine System",
@@ -260,7 +314,9 @@
      "file": "assets/summaries/physio-endocrine-system-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/physio-endocrine-system-v1/",
-     "lec": 7
+     "lec": 7,
+     "week": 9,
+     "src": "endocrine1.pptx + endocrine2.pptx"
     },
     {
      "lec": 8,
@@ -269,7 +325,9 @@
      "pages": 5,
      "file": "assets/summaries/physio-respiratory-system-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-respiratory-system-v1/"
+     "dir": "assets/summaries/physio-respiratory-system-v1/",
+     "week": 10,
+     "src": "respiratory system.pptx"
     },
     {
      "lec": 9,
@@ -278,7 +336,9 @@
      "pages": 5,
      "file": "assets/summaries/physio-digestive-system-v1.pdf",
      "added": "2026-12-16",
-     "dir": "assets/summaries/physio-digestive-system-v1/"
+     "dir": "assets/summaries/physio-digestive-system-v1/",
+     "week": 11,
+     "src": "digestive system.pptx"
     }
    ]
   }
