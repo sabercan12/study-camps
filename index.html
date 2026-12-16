@@ -2998,5 +2998,164 @@
 })();
 </script>
 
+<style id="sz-push-css">
+  /* الإشعارات: بند في التنبيهات، مابيطلبش إذن غير لما الطالب يدوس بنفسه */
+  .sz-push-note{font-size:12px;line-height:1.8;color:#4a6572;margin-top:6px;display:none}
+  .sz-push-note.is-err{color:#b3261e;display:block}
+  .sz-push-note.is-ok{color:#0f5132;display:block}
+  .sz-push-btn{margin-top:8px;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:9px 16px;cursor:pointer}
+  .sz-push-btn.is-off{background:#f2fbf6;color:#0f5132;border:1px solid #9ecdb6}
+  .sz-push-btn:disabled{opacity:.6}
+  html[data-sz-theme="dark"] .sz-push-note{color:#9fbdb0}
+</style>
+<script>
+/* الإشعارات: الاشتراك بيتم بمفتاح VAPID العام، والاشتراك نفسه بيتبعت على نفس خدمة
+   الفورم اللي التسجيل بيستخدمها، عشان يوصل لصاحب المعسكر ويتبعت منه بعد كده.
+   مفيش أي حساب ولا خدمة مدفوعة. */
+(function () {
+  var PUB = 'BDm3bVPNtCZauUO0GpHFtQwuOGGUoqD7Ad_vnoMhzrryTeqe5iWhlLqOOeZkvgP5vF9fX-v4sCgtuNJKPnQJSdg';
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
+  var VIS = 'camps3.visitor.v1', STATE = 'camps3.push.v1';
+  var NID = 'push';
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function device() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
+    return 'computer';
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function b64ToU8(s) {
+    var pad = '='.repeat((4 - s.length % 4) % 4);
+    var raw = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function supported() {
+    return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+  }
+  function isiOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent || ''); }
+
+  function paint(item, reg, sub) {
+    var note = item.querySelector('.sz-push-note');
+    var btn = item.querySelector('.sz-push-btn');
+    if (!supported()) {
+      note.className = 'sz-push-note is-err';
+      note.textContent = isiOS()
+        ? 'على الآيفون: ضيف التطبيق للشاشة الرئيسية الأول (مشاركة ← إضافة إلى الشاشة الرئيسية)، وبعدها افتحه من الأيقونة وفعّل الإشعارات.'
+        : 'المتصفح ده مش بيدعم الإشعارات. جرّب تفتح التطبيق من كروم.';
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    if (sub) {
+      btn.textContent = 'اقفل الإشعارات';
+      btn.className = 'sz-push-btn is-off';
+      note.className = 'sz-push-note is-ok';
+      note.textContent = 'الإشعارات مفعّلة على الجهاز ده.';
+      btn.disabled = false;
+      return;
+    }
+    btn.style.display = '';
+    btn.textContent = 'فعّل الإشعارات';
+    btn.className = 'sz-push-btn';
+    btn.disabled = false;
+    if (Notification.permission === 'denied') {
+      note.className = 'sz-push-note is-err';
+      note.textContent = 'الإشعارات مقفولة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، وبعدها جرّب تاني.';
+    } else {
+      note.className = 'sz-push-note';
+      note.textContent = '';
+    }
+  }
+
+  function wire(item) {
+    var v = visitor();
+    if (!v) return;
+    var note = el('div', 'sz-push-note');
+    var btn = el('button', 'sz-push-btn', 'فعّل الإشعارات');
+    btn.type = 'button';
+    item.appendChild(btn);
+    item.appendChild(note);
+
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (sub) { paint(item, reg, sub); }).catch(function () { paint(item, reg, null); });
+    }).catch(function () { paint(item, null, null); });
+
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (sub) {
+          if (sub) {
+            return sub.unsubscribe().then(function () {
+              lss(STATE, 'off');
+              paint(item, reg, null);
+              note.className = 'sz-push-note is-ok';
+              note.textContent = 'اتقفلت. مش هيوصلك إشعار غير لما تفتحها تاني.';
+            });
+          }
+          return Notification.requestPermission().then(function (perm) {
+            if (perm !== 'granted') {
+              paint(item, reg, null);
+              note.className = 'sz-push-note is-err';
+              note.textContent = 'من غير إذن الإشعارات مفيش حاجة هتوصلك. تقدر تسمح من إعدادات المتصفح في أي وقت.';
+              return;
+            }
+            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(PUB) }).then(function (s) {
+              var j = s.toJSON();
+              var body = {
+                access_key: KEY3,
+                subject: 'معسكرات المذاكرة — إشعارات',
+                from_name: 'معسكرات المذاكرة',
+                'الاسم': v.name,
+                'ID': v.id,
+                'الجهاز': device(),
+                'الرابط': j.endpoint,
+                'p256dh': (j.keys && j.keys.p256dh) || '',
+                'auth': (j.keys && j.keys.auth) || '',
+                'الوقت': new Date().toISOString()
+              };
+              return fetch(WEB3, {
+                method: 'POST', mode: 'cors', cache: 'no-store',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(body)
+              }).then(function (r) { return r.json(); }).then(function (res) {
+                if (res && res.success) {
+                  lss(STATE, 'on');
+                  paint(item, reg, s);
+                } else {
+                  paint(item, reg, s);
+                  note.className = 'sz-push-note is-err';
+                  note.textContent = 'الإشعارات اتفعّلت على الجهاز، بس مش عارفين نسجلها عند صاحب المعسكر. قول له.';
+                }
+              });
+            });
+          });
+        });
+      }).catch(function () {
+        btn.disabled = false;
+        note.className = 'sz-push-note is-err';
+        note.textContent = 'حصلت مشكلة. جرّب تاني بعد لحظة.';
+      });
+    });
+  }
+
+  function attach() {
+    var item = document.querySelector('#sz-bell-body [data-nid="' + NID + '"]');
+    if (!item || item.getAttribute('data-sz-push') === '1') return;
+    if (!visitor()) return;
+    item.setAttribute('data-sz-push', '1');
+    wire(item);
+  }
+  setInterval(attach, 700);
+  [400, 1200, 2500].forEach(function (ms) { setTimeout(attach, ms); });
+})();
+</script>
+
 </body>
 </html>

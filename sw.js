@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v127';
+const CACHE = 'camps-v128';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
@@ -136,4 +136,38 @@ self.addEventListener('notificationclick', event => {
     }
     if (self.clients.openWindow) return self.clients.openWindow('./');
   })());
+});
+
+/* ==== الإشعارات: الاستقبال هنا، والإرسال من بره بمفتاح VAPID ==== */
+self.addEventListener('push', function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; }
+  catch (e) { try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) { data = {}; } }
+  var title = data.title || 'معسكرات المذاكرة';
+  var body = data.body || '';
+  var opts = {
+    body: body,
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: data.tag || 'camps-msg',
+    renotify: true,
+    data: { url: data.url || './' }
+  };
+  event.waitUntil(self.registration.showNotification(title, opts));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var url = (event.notification.data && event.notification.data.url) || './';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url && c.url.indexOf('study-camps') >= 0) { try { return c.focus(); } catch (e) {} }
+      }
+      return self.clients.openWindow(url);
+    })
+  );
 });
