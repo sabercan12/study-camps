@@ -367,11 +367,12 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-physiology.pdf",
-    "pages": 52,
-    "size_mb": 2.03,
+    "file": "assets/summaries/review-physiology.pdf",
+    "pages": 8,
+    "size_mb": 0.21,
     "lectures": 10,
-    "missing": 0
+    "missing": 0,
+    "kind": "review"
    }
   },
   {
