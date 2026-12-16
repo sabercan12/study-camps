@@ -94,6 +94,7 @@
       .sz-subj-go{color:#8aa79a;font-size:20px;line-height:1}
       .sz-subj-prog{display:flex;flex-direction:column;gap:6px}
       .sz-subj-prog-t{font-size:12px;color:#4a6572}
+      .sz-subj-mix{font-size:12px;color:#4a6572;line-height:1.6}
       .sz-subj-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden}
       .sz-subj-bar-f{height:100%;border-radius:6px;background:#2fa36b;width:0}
       .sz-hint{margin:12px 4px 0;color:#4a6572;font-size:12px;line-height:1.8}
@@ -135,7 +136,7 @@
       .sz-q-ans-l.is-no{color:#a33b3b}
       .sz-q-ans-v{font-size:13px;color:#20302a;line-height:1.6}
       .sz-q-why{margin:0;padding:9px 11px;border-radius:11px;background:#f7fbf9;border:1px solid #e2ece6;color:#31423a;font-size:12.8px;line-height:1.95}
-      .sz-q-na{margin:0;padding:8px 10px;border-radius:11px;background:#fdf6e6;border:1px dashed #e3c98a;color:#7a5a1e;font-size:13px;line-height:1.7}
+      .sz-q-na{margin:0;padding:8px 10px;border-radius:11px;background:#fdf6e6;border:1px dashed #e3c98a;color:#7a5a1e;font-size:13px;line-height:1.7;white-space:pre-line}
       .sz-q-na.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       body.sz-sec-open{overflow:hidden}
     </style>
@@ -472,7 +473,7 @@
             card.type = 'button';
             card.id = 'sz-subj-' + i;
             var top = el('div', 'sz-subj-top');
-            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : '\u{1F9EA}'));
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : '\u{1F9EA}'));
             var txt = el('div', 'sz-subj-txt');
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
@@ -489,16 +490,14 @@
             bar.appendChild(fill);
             prog.appendChild(bar);
             card.appendChild(prog);
+            var mcq = 0, tf = 0, ess = 0;
+            s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+            var bits = [arNum(mcq) + ' اختيار من متعدد'];
+            if (tf) bits.push(arNum(tf) + ' صح / خطأ');
+            if (ess) bits.push(arNum(ess) + ' مقالي');
+            card.appendChild(el('span', 'sz-subj-mix', bits.join(' \u00b7 ')));
             card.addEventListener('click', function () { openQuizList(i); });
             b.appendChild(card);
-            if (i === data.subjects.length - 1) {
-              var mcq = 0, tf = 0, ess = 0;
-              s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
-              var bits = [arNum(mcq) + ' اختيار من متعدد'];
-              if (tf) bits.push(arNum(tf) + ' صح / خطأ');
-              if (ess) bits.push(arNum(ess) + ' مقالي');
-              b.appendChild(el('p', 'sz-hint', bits.join(' \u00b7 ')));
-            }
           });
         }
 
@@ -520,10 +519,16 @@
         function quizRange(i) {
           var qs = subj().quizzes || [];
           if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة بالترتيب', i0: 0, i1: subj().q.length - 1, all: true };
+          if (qs[i].r) return { name: qs[i].n, r: qs[i].r };
           return { name: qs[i].n, i0: qs[i].i0, i1: qs[i].i1 };
         }
         function quizQuestions(i) {
           var r = quizRange(i);
+          if (r.r) {
+            var out = [];
+            r.r.forEach(function (p) { out = out.concat(subj().q.slice(p[0], p[1] + 1)); });
+            return out;
+          }
           return subj().q.slice(r.i0, r.i1 + 1);
         }
 
@@ -532,7 +537,7 @@
           var qs = subj().quizzes || [];
           var list = el('div', 'sz-quizlist');
           qs.forEach(function (q, i) {
-            var items = subj().q.slice(q.i0, q.i1 + 1);
+            var items = quizQuestions(i);
             var count = items.length;
             var done = doneInList(items);
             var row = el('button', 'sz-quiz');
@@ -579,7 +584,7 @@
           card.id = 'sz-q-' + q.n;
           card.setAttribute('dir', 'ltr');
           var head = el('div', 'sz-q-head');
-          head.appendChild(el('span', 'sz-q-n', String(q.n)));
+          head.appendChild(el('span', 'sz-q-n', String(q.lab != null ? q.lab : q.n)));
           var on = isDone(q);
           var doneBtn = el('button', 'sz-q-done' + (on ? ' is-on' : ''), on ? '\u2713 خلصته' : 'خلصته');
           doneBtn.type = 'button';
@@ -601,8 +606,16 @@
           if (q.k === 'ess') {
             var note = el('div', 'sz-q-na');
             note.setAttribute('dir', 'rtl');
-            note.textContent = q.ans ? ('الإجابة النموذجية: ' + q.ans) : 'مالوش إجابة على المنصة';
-            if (!q.ans) note.classList.add('is-none');
+            if (q.ans) {
+              note.appendChild(el('div', null, 'الإجابة النموذجية:'));
+              var ansBody = el('div', null, q.ans);
+              ansBody.setAttribute('dir', 'ltr');
+              ansBody.style.textAlign = 'left';
+              note.appendChild(ansBody);
+            } else {
+              note.textContent = 'مالوش إجابة على المنصة';
+              note.classList.add('is-none');
+            }
             card.appendChild(note);
             return card;
           }
