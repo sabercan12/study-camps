@@ -744,7 +744,7 @@
           exCard.appendChild(el('span', 'sz-mist-sub', exSt && !exSt.fin
             ? 'فيه امتحان شغال — اضغط تكمل'
             : '٢٠ سؤال عشوائي من أي مادة · تختار الوقت بنفسك'));
-          exCard.addEventListener('click', function () { openExam(); });
+          exCard.addEventListener('click', function () { openMockExam(); });
           b.appendChild(exCard);
           data.subjects.forEach(function (s, i) {
             var total = s.q.length;
@@ -922,7 +922,7 @@
           (s.q || []).forEach(function (q) { if (q.n === n) hit = q; });
           return hit;
         }
-        function openExam() {
+        function openMockExam() {
           level = 3;
           quiz = -1;
           exPick = -1;
