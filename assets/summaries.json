@@ -14,6 +14,46 @@
      "dir": "assets/summaries/nursing-l1-introduction-to-nursing-v1/"
     },
     {
+     "title": "Asepsis and Infection Control",
+     "ar": "العقامة ومكافحة العدوى",
+     "pages": 5,
+     "file": "assets/summaries/nursing-asepsis-and-infection-control-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-asepsis-and-infection-control-v1/"
+    },
+    {
+     "title": "Vital Signs",
+     "ar": "العلامات الحيوية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-vital-signs-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-vital-signs-v1/"
+    },
+    {
+     "title": "Human Needs and Their Application in Nursing Practice",
+     "ar": "الاحتياجات الأساسية وتطبيقها",
+     "pages": 5,
+     "file": "assets/summaries/nursing-human-needs-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-human-needs-v1/"
+    },
+    {
+     "title": "The Nursing Process",
+     "ar": "العملية التمريضية",
+     "pages": 5,
+     "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-the-nursing-process-v1/"
+    },
+    {
+     "title": "Communication in Nursing",
+     "ar": "التواصل في التمريض",
+     "pages": 5,
+     "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/nursing-communication-in-nursing-v1/"
+    },
+    {
      "title": "Documentation and Reporting",
      "ar": "التوثيق والتقارير",
      "pages": 5,
@@ -36,22 +76,6 @@
      "file": "assets/summaries/nursing-health-and-wellness-v1.pdf",
      "added": "2026-12-16",
      "dir": "assets/summaries/nursing-health-and-wellness-v1/"
-    },
-    {
-     "title": "The Nursing Process",
-     "ar": "العملية التمريضية",
-     "pages": 5,
-     "file": "assets/summaries/nursing-the-nursing-process-v1.pdf",
-     "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-the-nursing-process-v1/"
-    },
-    {
-     "title": "Communication in Nursing",
-     "ar": "التواصل في التمريض",
-     "pages": 5,
-     "file": "assets/summaries/nursing-communication-in-nursing-v1.pdf",
-     "added": "2026-12-16",
-     "dir": "assets/summaries/nursing-communication-in-nursing-v1/"
     }
    ]
   }
