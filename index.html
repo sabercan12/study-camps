@@ -1261,7 +1261,7 @@
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID</label>'
-        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 202600123" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 22610050" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">لازم تكتب الاسم والـ ID عشان تكمل.</div>'
         +   '</div>'
         +   '<div style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">اسمك والـ ID بيتحفظوا على جهازك، وبيوصلوا لصاحب التطبيق عشان يعرف مين بيستخدمه.</div>'
@@ -1283,7 +1283,8 @@
         if (!n || !i) { showErr('لازم تكتب الاسم والـ ID عشان تكمل.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
-        if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
+        var idNum = /^[0-9]+$/.test(i) ? parseInt(i, 10) : NaN;
+        if (!(idNum >= 22610001 && idNum <= 22610167)) { showErr('الـ ID لازم يكون بين 22610001 و 22610167، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
         var d = device();
         geo(function(g){
