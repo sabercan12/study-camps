@@ -139,6 +139,33 @@
      "lec": 6
     },
     {
+     "lec": 7,
+     "title": "Lecture 7 — Gram-Negative Bacteria",
+     "ar": "البكتيريا سالبة الجرام",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-7-gram-negative-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-7-gram-negative-v1/"
+    },
+    {
+     "lec": 8,
+     "title": "Lecture 8 — Virology",
+     "ar": "الفيروسات",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-8-virology-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-8-virology-v1/"
+    },
+    {
+     "lec": 9,
+     "title": "Lecture 9 — Antibiotics, Resistance and Sterilization",
+     "ar": "المضادات الحيوية والمقاومة والتعقيم",
+     "pages": 5,
+     "file": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1.pdf",
+     "added": "2026-12-16",
+     "dir": "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1/"
+    },
+    {
      "lec": 10,
      "title": "Lecture 10 — Sterilization",
      "ar": "التعقيم",
