@@ -1212,6 +1212,71 @@
       count('visits'); count('device-' + d);
       geo(function(g){ if (g && g.cc) count('country-' + String(g.cc).toUpperCase()); });
     }
+    /* ==== قواعد الاسم والعدد: نفس الكود في التطبيق وفي صفحة الاختبار ==== */
+    var SZ_ROOT_HARD = ['قلب','قمر','روح','حب','حياه','حياة','شبح','اسطوره','اسطورة','جوكر','برنس','امبراطور','امبراطوره'];
+    var SZ_ROOT_SOFT = ['ملك','نور','ملاك','امير','اميره','سلطان','اسد','فارس','حبيب','نجم','بطل','ورد','قلوب','عاشق','حزين','وحيد'];
+    var SZ_HARD_EN = ['boss','king','queen','prince','princess','angel','legend','hero','joker','dark','moon','rose','heart','soul','light','baby','star','master','best'];
+    function szNorm(s){
+      return String(s||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+        .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+        .replace(/[\u2019\u2018`\u00B4]/g,"'").replace(/\s+/g,' ').trim();
+    }
+    function szNameError(raw){
+      var bad = 'اكتب اسمك الحقيقي، الاسم الأول واسم العيلة.';
+      var s = szNorm(raw);
+      if (!s) return bad;
+      if (/[^\u0621-\u064A\u0660-\u0669\s'\-A-Za-z]/.test(s)) return bad;
+      var w = s.split(' ').filter(function(x){ return x.length > 0; });
+      if (w.length < 2) return bad;
+      var k, j;
+      for (k = 0; k < w.length; k++) { if (w[k].replace(/['\-]/g,'').length < 2) return bad; }
+      var same = true;
+      for (j = 1; j < w.length; j++) { if (w[j] !== w[0]) { same = false; break; } }
+      if (same) return bad;
+      var allPoetic = true;
+      for (k = 0; k < w.length; k++) {
+        var lw = w[k].toLowerCase();
+        var hasAl = /^\u0627\u0644/.test(lw) && lw.length > 3;
+        var bare = hasAl ? lw.replace(/^\u0627\u0644/,'') : lw;
+        if (SZ_HARD_EN.indexOf(lw) >= 0) return bad;
+        if (hasAl && (SZ_ROOT_HARD.indexOf(bare) >= 0 || SZ_ROOT_SOFT.indexOf(bare) >= 0)) return bad;
+        if (SZ_ROOT_HARD.indexOf(lw) >= 0) return bad;
+        if (!(hasAl || SZ_ROOT_HARD.indexOf(lw) >= 0 || SZ_ROOT_SOFT.indexOf(lw) >= 0)) allPoetic = false;
+      }
+      if (allPoetic) return bad;
+      return '';
+    }
+    var SZ_ACCESS = null, SZ_ACCESS_P = null;
+    function szHash(id){
+      try {
+        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
+        var buf = new TextEncoder().encode('sz-access-v1|' + id);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function(d){
+          var a = new Uint8Array(d), h = '';
+          for (var q = 0; q < a.length; q++) { h += ('0' + a[q].toString(16)).slice(-2); }
+          return h.slice(0, 16);
+        }).catch(function(){ return ''; });
+      } catch (e) { return Promise.resolve(''); }
+    }
+    function szLoadAccess(){
+      if (SZ_ACCESS_P) return SZ_ACCESS_P;
+      var timeout = new Promise(function(res){ setTimeout(function(){ res(null); }, 4000); });
+      var get = fetch('./assets/access.json?t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .catch(function(){ return null; });
+      SZ_ACCESS_P = Promise.race([get, timeout]).then(function(j){
+        if (j && typeof j.taken === 'number' && typeof j.capacity === 'number') SZ_ACCESS = j;
+        return SZ_ACCESS;
+      });
+      return SZ_ACCESS_P;
+    }
+    function szAccessOk(id){
+      return szLoadAccess().then(function(a){
+        if (!a || a.taken < a.capacity) return true;
+        var allowed = a.allowed || [];
+        return szHash(id).then(function(h){ return !h ? true : allowed.indexOf(h) >= 0; });
+      });
+    }
     function ui(){
       var wrap = document.createElement('div');
       wrap.id = 'sz-visitor-modal';
@@ -1241,13 +1306,19 @@
       var idEl = wrap.querySelector('#sz-v-id');
       var errEl = wrap.querySelector('#sz-v-err');
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
+      szLoadAccess();
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
-        if (!n || !i) { errEl.textContent = 'لازم تكتب الاسم والـ ID عشان تكمل.'; errEl.style.display = 'block'; return; }
-        if (!/^22610[0-9]{3,}$/.test(i)) { errEl.textContent = 'الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'; errEl.style.display = 'block'; return; }
+        function showErr(msg){ errEl.textContent = msg; errEl.style.display = 'block'; }
+        if (!n || !i) { showErr('لازم تكتب الاسم والـ ID عشان تكمل.'); return; }
+        var ne = szNameError(n);
+        if (ne) { showErr(ne); return; }
+        if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
         errEl.style.display = 'none';
+        szAccessOk(i).then(function(ok){
+        if (!ok) { showErr('المعسكر كامل خلاص — السبعة أماكن اتاخدوا ومفيش مكان لحد جديد.'); return; }
         var d = device();
         geo(function(g){
           fetch('https://api.web3forms.com/submit', {
@@ -1265,6 +1336,7 @@
           }).catch(function(){
             errEl.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; errEl.style.display = 'block';
           });
+        });
         });
       });
     }
