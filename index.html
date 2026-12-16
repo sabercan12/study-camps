@@ -1228,8 +1228,9 @@
     try { k = new URL(location.href).searchParams.get('k') || ''; } catch (e) {}
     if (k) {
       sha(k).then(function(h){
-        if (h && h === HASH) { lsSet(STORE, h); window.__SZ_LOCKED = false; strip(); }
-        else { lock(); }
+        if (h && h === HASH) { lsSet(STORE, h); window.__SZ_LOCKED = false; strip(); return; }
+        if (lsGet(STORE) === HASH) { window.__SZ_LOCKED = false; strip(); return; }
+        lock();
       });
       return;
     }
