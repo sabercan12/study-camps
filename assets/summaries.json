@@ -752,11 +752,13 @@
     }
    ],
    "final": {
-    "file": "assets/summaries/final-biochem.pdf",
-    "pages": 52,
-    "size_mb": 1.8,
+    "file": "assets/summaries/review-biochem.pdf",
+    "pages": 17,
+    "size_mb": 0.3,
     "lectures": 10,
-    "missing": 0
+    "missing": 0,
+    "kind": "review",
+    "lang": "en-ar"
    }
   }
  ]
