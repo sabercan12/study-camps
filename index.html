@@ -1319,6 +1319,93 @@
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
   })();
   </script>
+  <style id="sz-adhkar-css">
+    .sz-adhkar{margin:8px 0 0;height:32px;width:100%;max-width:100%;box-sizing:border-box;display:flex;
+      align-items:center;justify-content:center;padding:0 12px;border-radius:11px;background:#f4fbf7;
+      border:1px solid #dfeae3;overflow:hidden}
+    .sz-adhkar-t{font-size:12.5px;font-weight:700;color:#0f5132;line-height:1.2;white-space:nowrap;
+      overflow:hidden;text-overflow:ellipsis;opacity:1;transition:opacity .45s ease;max-width:100%}
+    @media (prefers-reduced-motion: reduce){ .sz-adhkar-t{transition:none} }
+  </style>
+  <script>
+  /* سطر الأذكار: بيتحط تحت الجملة الترحيبية وفوق كارت العد التنازلي */
+  (function(){
+    var ITEMS = [
+      'سبحان الله وبحمده، سبحان الله العظيم',
+      'لا حول ولا قوة إلا بالله',
+      'اللهم صلِّ وسلِّم على نبينا محمد',
+      'ربِّ زدني علماً',
+      'اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً',
+      'أستغفر الله وأتوب إليه'
+    ];
+    var EVERY = 6000;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+    var txt = null, stripEl = null, i = 0, timer = null;
+
+    function build(){
+      var host = document.querySelector('.file-intro');
+      if (!host || !host.parentNode) return false;
+      if (document.getElementById('sz-adhkar')) return true;
+      var strip = document.createElement('div');
+      strip.id = 'sz-adhkar';
+      strip.className = 'sz-adhkar';
+      strip.setAttribute('dir','rtl');
+      strip.setAttribute('role','note');
+      txt = document.createElement('span');
+      txt.className = 'sz-adhkar-t';
+      txt.textContent = ITEMS[0];
+      strip.appendChild(txt);
+      stripEl = strip;
+      host.parentNode.insertBefore(strip, host.nextSibling);
+      setTimeout(fit, 60);
+      return true;
+    }
+
+    /* مقاس الخط حسب طول الذكر: الأذكار الطويلة بتصغر شوية عشان تفضل سطر واحد */
+    function sizeFor(t){
+      var n = t ? t.length : 0;
+      if (n <= 38) return 12.5;
+      if (n <= 50) return 11;
+      return 10;
+    }
+    function fit(){
+      if (!txt) return;
+      txt.style.fontSize = sizeFor(txt.textContent) === 12.5 ? '' : sizeFor(txt.textContent) + 'px';
+    }
+
+    function next(){
+      if (!txt) return;
+      var go = function(){
+        i = (i + 1) % ITEMS.length;
+        txt.textContent = ITEMS[i];
+        setTimeout(fit, 40);
+        txt.style.opacity = '1';
+      };
+      if (reduce) { go(); return; }
+      txt.style.opacity = '0';
+      setTimeout(go, 460);
+    }
+
+    function start(){
+      if (timer) return;
+      timer = setInterval(next, EVERY);
+      window.addEventListener('resize', function(){ setTimeout(fit, 60); });
+      setTimeout(fit, 1200);
+      setTimeout(fit, 2500);
+      try {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(fit, 60); });
+      } catch (e) {}
+    }
+
+    var tries = 0;
+    (function boot(){
+      if (build()) { start(); return; }
+      if (tries++ < 80) { setTimeout(boot, 250); return; }
+    })();
+    setInterval(function(){ if (!document.getElementById('sz-adhkar')) { if (build()) { i = 0; } } }, 4000);
+  })();
+  </script>
   <script>
   /* جرس التنبيهات: بيقرا assets/notices.json، ولو فاضي أو حصل خطأ مابيظهرش خالص */
   (function () {
