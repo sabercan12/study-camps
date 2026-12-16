@@ -3128,6 +3128,18 @@
                 if (res && res.success) {
                   lss(STATE, 'on');
                   paint(item, reg, s);
+                  /* إشعار حقيقي من الـ service worker على نفس الجهاز، أول ما التفعيل ينجح */
+                  try {
+                    reg.showNotification('الإشعارات اتفعّلت', {
+                      body: 'من دلوقتي أي جديد ينزل على التطبيق هيوصلك هنا على الموبايل، حتى لو التطبيق مقفول. دي تجربة عشان تشوف شكلها.',
+                      icon: 'icons/icon-192.png',
+                      badge: 'icons/icon-192.png',
+                      dir: 'rtl',
+                      lang: 'ar',
+                      tag: 'camps-welcome',
+                      renotify: true
+                    });
+                  } catch (e) {}
                 } else {
                   paint(item, reg, s);
                   note.className = 'sz-push-note is-err';
