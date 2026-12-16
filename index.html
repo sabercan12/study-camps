@@ -1050,6 +1050,7 @@
           b.appendChild(bar);
 
           var card = el('div', 'sz-q');
+          card.setAttribute('dir', 'ltr');
           var head = el('div', 'sz-q-head');
           head.appendChild(el('span', 'sz-q-n', String(i + 1)));
           card.appendChild(head);
@@ -1540,6 +1541,7 @@
             wrap.appendChild(btn);
           });
           if (anchor.nextSibling !== wrap) anchor.parentElement.insertBefore(wrap, anchor.nextSibling);
+          if (tabs && wrap.nextSibling !== tabs) wrap.parentElement.insertBefore(tabs, wrap.nextSibling);
         }
 
         function all() { rows(); }
