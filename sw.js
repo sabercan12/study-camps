@@ -1,9 +1,10 @@
-/* Study Camps PWA - network-first for the page, cache-first for hashed assets */
-const CACHE = 'camps-v107';
+/* Study Camps PWA - network-first for the page, cache-first for hashed assets,
+   plus a files cache for the PDFs that survives deploys so the app works with no signal */
+const CACHE = 'camps-v108';
+const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/qbank/MED121-Physiology-Question-Bank.pdf', 'assets/qbank/MED121-Physiology-Answer-Model.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Question-Bank.pdf', 'assets/qbank/AHN1111-Fundamentals-Theory-Answer-Model.pdf', 'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
-  'assets/summaries/final-nursing.pdf', 'assets/summaries/final-micro.pdf', 'assets/summaries/review-physiology.pdf',
-  'assets/summaries/final-ethics.pdf', 'assets/summaries/final-english.pdf', 'assets/summaries/final-biochem.pdf',
+  'assets/index-CNyg3Q7q-v24.js', 'assets/index-tAYXuxsf-v2.css',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
   'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2',
   'assets/fonts/tajawal-400-arabic.woff2',
@@ -14,6 +15,40 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png',
   'assets/fonts/tajawal-700-latin.woff2',
   'assets/fonts/tajawal-800-arabic.woff2',
   'assets/fonts/tajawal-800-latin.woff2'];
+
+/* ==== الملفات اللي لازم تبقى على الجهاز: كل الملخصات والمراجعات والبنك ==== */
+/* القائمة بتتقرا من summaries.json و qbank.json وقت التشغيل، فمش محتاجة تتكتب هنا */
+function readJSON(u) {
+  return caches.match(u, { ignoreSearch: true })
+    .then(hit => (hit ? hit.json() : fetch(u, { cache: 'no-store' }).then(r => r.json())))
+    .catch(() => null);
+}
+function collect(o, out) {
+  if (Array.isArray(o)) { o.forEach(v => collect(v, out)); return; }
+  if (o && typeof o === 'object') { Object.keys(o).forEach(k => collect(o[k], out)); return; }
+  if (typeof o !== 'string' || !/\.pdf$/i.test(o)) return;
+  out.add(o.indexOf('/') >= 0 ? o : 'assets/summaries/' + o);
+}
+function fileList() {
+  return Promise.all([readJSON('assets/summaries.json'), readJSON('assets/qbank.json')]).then(([s, q]) => {
+    const out = new Set();
+    collect(s, out); collect(q, out);
+    return Array.from(out);
+  });
+}
+function topUp() {
+  return caches.open(FILES).then(c => fileList().then(list => {
+    return list.reduce((p, u) => p.then(() =>
+      c.match(u, { ignoreSearch: true }).then(hit => {
+        if (hit) return;
+        return fetch(new Request(u, { cache: 'reload' }))
+          .then(r => { if (r && r.ok) return c.put(u, r); })
+          .catch(() => {});
+      })
+    ), Promise.resolve());
+  })).catch(() => {});
+}
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -24,9 +59,13 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FILES && /^camps-/.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => topUp())
   );
+});
+self.addEventListener('message', event => {
+  if (event.data === 'sz-topup') event.waitUntil(topUp());
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
@@ -34,23 +73,45 @@ self.addEventListener('fetch', event => {
   if (/\/visitor-test\.html$/.test(url.pathname)) { return; }
   if (/\/visitor-stats-[a-z0-9]+\.html$/.test(url.pathname)) { return; }
   if (/\/assets\/notices\.json$/.test(url.pathname)) { return; }
+  const isPrayer = /\/prayer\/(index\.html)?$/.test(url.pathname);
+  const isApp = !isPrayer && (/\/$/.test(url.pathname) || /\/index\.html$/.test(url.pathname));
   if (event.request.mode === 'navigate') {
-    // صفحة الصلاة ليها شِل لوحدها، والباقي بيروح لشِل التطبيق.
-    const isPrayer = /\/prayer\/(index\.html)?$/.test(url.pathname);
-    const shell = isPrayer ? 'prayer/index.html' : 'index.html';
+    if (isApp || isPrayer) {
+      // صفحة الصلاة ليها شِل لوحدها، والباقي بيروح لشِل التطبيق.
+      const shell = isPrayer ? 'prayer/index.html' : 'index.html';
+      event.respondWith(
+        fetch(new Request(event.request.url, { cache: 'no-cache' })).then(response => {
+          if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put(shell, copy)); }
+          return response;
+        }).catch(() => caches.match(shell, { ignoreSearch: true }))
+      );
+      return;
+    }
+    // أي حاجة تانية بتتفتح (PDF أو صفحة لوحدها): بتتحفظ بنفس اللينك، وأوفلاين بترجع من الكاش
     event.respondWith(
       fetch(new Request(event.request.url, { cache: 'no-cache' })).then(response => {
-        if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put(shell, copy)); }
+        if (response.ok) { const copy = response.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); }
         return response;
-      }).catch(() => caches.match(shell, { ignoreSearch: true }))
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html', { ignoreSearch: true })))
     );
     return;
   }
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(hit => hit || fetch(event.request).then(response => {
-      if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put(event.request, copy)); }
-      return response;
-    }))
+    caches.match(event.request, { ignoreSearch: true }).then(hit => {
+      if (hit) {
+        // الملفات بتتحدث في الخلفية لما يكون فيه نت، والقديم بيفضل شغال أوفلاين
+        if (/\.pdf$/i.test(url.pathname)) {
+          fetch(new Request(event.request.url, { cache: 'reload' })).then(r => {
+            if (r && r.ok) caches.open(FILES).then(c => c.put(event.request, r.clone()));
+          }).catch(() => {});
+        }
+        return hit;
+      }
+      return fetch(event.request).then(response => {
+        if (response.ok) { const copy = response.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); }
+        return response;
+      });
+    })
   );
 });
 
