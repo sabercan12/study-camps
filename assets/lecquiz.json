@@ -1,2665 +1,5 @@
 {
  "lectures": {
-  "assets/summaries/physio-lecture-1-introduction-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ١: Introduction to Human Physiology",
-   "source": "W01 introduction.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "Human physiology is the study of:",
-     "o": [
-      "Normal functions of the living body",
-      "Diseases of the human body",
-      "The structure of the human body",
-      "Chemical reactions outside the body"
-     ],
-     "a": 0,
-     "why": "المحاضرة بتعرّف physiology إنها دراسة الوظايف الطبيعية في الكائنات الحية، والـ human physiology بالتحديد عن جسم الإنسان."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "Approximately how many cells make up the human body?",
-     "o": [
-      "75–100 billion",
-      "7.5–10 trillion",
-      "75–100 trillion",
-      "750–1000 billion"
-     ],
-     "a": 2,
-     "why": "المحاضرة بتقول إن جسم الإنسان مكوّن من 75 لـ 100 تريليون خلية."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "A group of cells with similar properties forms:",
-     "o": [
-      "An organ",
-      "A system",
-      "An organism",
-      "A tissue"
-     ],
-     "a": 3,
-     "why": "خلايا متشابهة في الخصائص بتتجمع وتكوّن tissue، والأنسجة المختلفة بتكوّن organ."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Total body water (TBW) in a normal adult male is about:",
-     "o": [
-      "40% of body weight",
-      "60% of body weight",
-      "50% of body weight",
-      "75% of body weight"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الـ TBW بيمثل 60% من وزن الجسم في الذكر البالغ الطبيعي."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "TBW reaches about 75% of body weight in:",
-     "o": [
-      "Infants",
-      "Adult males",
-      "Obese adults",
-      "Elderly people"
-     ],
-     "a": 0,
-     "why": "عند الأطفال الرضّع نسبة المية حوالي 75%، وبتقل عن 60% في الأنثى البالغة والسمنة."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "TBW percentage is lower in obese people because:",
-     "o": [
-      "They lose more water through sweat",
-      "Their cells are larger",
-      "Fat tissue contains little water",
-      "They drink less water"
-     ],
-     "a": 2,
-     "why": "المحاضرة بتوضح إن العلاقة عكسية بين نسبة الدهون والمية: الدهون فيها مية قليلة، فكل ما الدهون تزيد نسبة المية تقل."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The internal environment of the body is:",
-     "o": [
-      "The intracellular fluid",
-      "The blood plasma",
-      "The cerebrospinal fluid",
-      "The interstitial fluid"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الـ internal environment هو الـ interstitial fluid اللي الخلايا عايشة فيه."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "Homeostasis means:",
-     "o": [
-      "Keeping body temperature at 37 °C only",
-      "Keeping the conditions of the internal environment constant",
-      "Keeping blood pressure constant only",
-      "Removing all waste products from the body"
-     ],
-     "a": 1,
-     "why": "الـ homeostasis هو الحفاظ على ثبات ظروف البيئة الداخلية، مش حاجة واحدة بس زي الحرارة أو الضغط."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Homeostasis keeps all of the following within narrow limits EXCEPT:",
-     "o": [
-      "Body height",
-      "Blood glucose",
-      "Arterial blood pressure",
-      "Plasma pH"
-     ],
-     "a": 0,
-     "why": "اللي بيتحفظ في حدود ضيقة: الأكسجين وثاني أكسيد الكربون والجلوكوز والأيونات والأحماض الأمينية والدهنية والحرارة والـ pH وضغط الدم. الطول مش منهم."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "The average red blood cell count in an adult male is:",
-     "o": [
-      "4.8 million/mm³",
-      "4.5 million/mm³",
-      "5.4 million/mm³",
-      "3.9 million/mm³"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الذكر البالغ 5.4 مليون/مم³، والأنثى البالغة 4.8 مليون/مم³."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Compared with adults, the red blood cell count is:",
-     "o": [
-      "Lower in infants and higher in children",
-      "Equal in infants and children",
-      "Higher in old age",
-      "Higher in infants and lower in children"
-     ],
-     "a": 3,
-     "why": "الرضّع عدد كراتهم أعلى من البالغين، والأطفال أقل، وفي الكبر العدد بيقل."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "The biconcave shape of the red blood cell is useful because it:",
-     "o": [
-      "Increases the haemoglobin inside the cell",
-      "Provides a large surface area for oxygen diffusion",
-      "Prevents the cell from passing through capillaries",
-      "Allows the cell to divide"
-     ],
-     "a": 1,
-     "why": "الشكل المقعر من الناحيتين بيدي مساحة سطح كبيرة لانتشار الأكسجين، ورقة الخلية بتخلي الانتشار سريع من البرا للجوه."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Haemoglobin content in a healthy adult male is about:",
-     "o": [
-      "15–16 g/dL",
-      "19 g/dL",
-      "13–14 g/dL",
-      "10–11 g/dL"
-     ],
-     "a": 0,
-     "why": "المحاضرة: 15–16 جم/دل في الذكر البالغ، و13–14 في الأنثى البالغة."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Haemoglobin in a newborn baby is high (about 19 g/100 mL) because of:",
-     "o": [
-      "High vitamin B12",
-      "Increased iron stores",
-      "Hypoxia",
-      "Increased blood volume"
-     ],
-     "a": 2,
-     "why": "المحاضرة بتنسب الرقم العالي في المولود للـ hypoxia اللي بيحفّز تكوين الدم."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "The average life span of a red blood cell is:",
-     "o": [
-      "60 days",
-      "180 days",
-      "20 days",
-      "120 days"
-     ],
-     "a": 3,
-     "why": "كرات الدم الحمراء بتعيش حوالي 120 يوم، وبتتكسر في الطحال."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Red blood cells are responsible for about what percentage of total blood viscosity?",
-     "o": [
-      "20%",
-      "60%",
-      "40%",
-      "80%"
-     ],
-     "a": 1,
-     "why": "المحاضرة: كرات الدم الحمراء مسؤولة عن 60% من لزوجة الدم."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Erythropoiesis is affected by all of the following EXCEPT:",
-     "o": [
-      "Blood group",
-      "Oxygen supply to tissues",
-      "Healthy bone marrow",
-      "Healthy liver"
-     ],
-     "a": 0,
-     "why": "العوامل: أكسجين الأنسجة، نخاع عظم سليم، كبد سليم (فيه 15% من الإريثروبويتين والحديد وB12)، هرمونات، وأكل متوازن. فصيلة الدم مش من العوامل دي."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Vitamin B12 deficiency anaemia is usually caused by:",
-     "o": [
-      "Low dietary intake",
-      "Excess iron",
-      "Failure of absorption",
-      "Increased erythropoietin"
-     ],
-     "a": 2,
-     "why": "المحاضرة: النقص عادةً بسبب فشل الامتصاص مش قلة الأكل، وده اللي بيسمّوه pernicious anemia. الفيتامين متخزن في الكبد بكمية كبيرة (5 مجم)."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Iron is absorbed in the ferrous (Fe²⁺) state after being reduced by:",
-     "o": [
-      "Cobalt and protein",
-      "Vitamin B12 and folic acid",
-      "Bile salts and pancreatic juice",
-      "Hydrochloric acid and vitamin C"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الحديد بيتاخد في صورة Fe³⁺ (حوالي 20 مجم يومياً)، وحمض الهيدروكلوريك وفيتامين C بيحوّلوه لـ Fe²⁺ عشان يمتص."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "In an adult male, anaemia is diagnosed when haemoglobin falls below:",
-     "o": [
-      "12 g/dL",
-      "13 g/dL",
-      "10 g/dL",
-      "15 g/dL"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الأنيميا في الذكر لما الهيموجلوبين يقل عن 13 جم/دل (والأنثى 12)، وعدد الكرات يقل عن 4.5 مليون (الأنثى 3.9)."
-    }
-   ]
-  },
-  "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٢: Blood and Plasma",
-   "source": "W02 introduction 2.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "Blood constitutes about what percentage of body weight?",
-     "o": [
-      "8%",
-      "15%",
-      "5%",
-      "20%"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الدم بيشكّل 8% من وزن الجسم، يعني حوالي 5.6 لتر في راجل بالغ متوسط وزنه 70 كجم."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The average blood volume in a 70 kg adult male is about:",
-     "o": [
-      "3.5 L",
-      "7 L",
-      "5.6 L",
-      "4.5 L"
-     ],
-     "a": 2,
-     "why": "المحاضرة بتحسبها: 8% من وزن 70 كجم = حوالي 5.6 لتر."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "Which of the following is NOT a function of blood?",
-     "o": [
-      "Transport of hormones",
-      "Defense against microorganisms",
-      "Stoppage of bleeding",
-      "Production of energy"
-     ],
-     "a": 3,
-     "why": "وظايف الدم: نقل (جلوكوز وأكسجين وهرمونات)، دفاع بالكريات البيضاء، وقف النزيف، وثبات البيئة الداخلية. إنتاج الطاقة مش من وظايف الدم."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Plasma represents about what percentage of total blood volume?",
-     "o": [
-      "45%",
-      "55%",
-      "35%",
-      "70%"
-     ],
-     "a": 1,
-     "why": "المحاضرة: البلازما حوالي 55% من حجم الدم، والخلايا 45% الباقية."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The normal plasma volume is about:",
-     "o": [
-      "3–3.5 L",
-      "1.5–2 L",
-      "4.5–5 L",
-      "2–2.5 L"
-     ],
-     "a": 0,
-     "why": "المحاضرة: حجم البلازما الطبيعي 3000–3500 مل، يعني حوالي 5% من وزن الجسم."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "Serum differs from plasma in that serum:",
-     "o": [
-      "Contains more fibrinogen",
-      "Contains no water",
-      "Is plasma minus the elements consumed in the clot",
-      "Contains more red cells"
-     ],
-     "a": 2,
-     "why": "المحاضرة: لما الدم يتجلط في أنبوبة، السائل الباقي هو الـ serum، وهو البلازما ناقص المكونات اللي استهلكها التجلط."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The chief inorganic cation of plasma is:",
-     "o": [
-      "Potassium",
-      "Calcium",
-      "Magnesium",
-      "Sodium"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الكاتيون الرئيسي في البلازما هو الصوديوم، والأنيونات الرئيسية الكلوريد والبيكربونات."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "Water forms about what percentage of plasma?",
-     "o": [
-      "70%",
-      "90%",
-      "80%",
-      "99%"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الماء 90% من البلازما، والمواد غير العضوية 0.9%، والعضوية 9.1%."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "The normal concentration of plasma proteins is:",
-     "o": [
-      "7.2–7.4 g/dL",
-      "3.2–4.7 g/dL",
-      "10–12 g/dL",
-      "1.2–1.6 g/dL"
-     ],
-     "a": 0,
-     "why": "المحاضرة: تركيز بروتينات البلازما 7.2–7.4 جم/دل، وبتتكوّن من ألبيومين وجلوبيولين وفبرينوجين وبروثرومبين."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "Gamma globulins are formed in:",
-     "o": [
-      "The liver",
-      "The bone marrow",
-      "The plasma cells of lymphoid tissue",
-      "The kidneys"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الكبد بيعمل الألبيومين والفبرينوجين والبروثرومبين و50% من الجلوبيولين، أما جاما جلوبيولين فبتتكوّن في خلايا البلازما في النسيج اللمفاوي."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Which plasma protein is mainly responsible for the colloidal osmotic pressure?",
-     "o": [
-      "Fibrinogen",
-      "Gamma globulin",
-      "Prothrombin",
-      "Albumin"
-     ],
-     "a": 3,
-     "why": "الألبيومين هو المسؤول عن الضغط الأسموزي الغروي لأنه أعلى تركيز وأصغر وزن جزيئي وأكبر عدد جزيئات، وقيمته حوالي 28 مم زئبق."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "Plasma proteins are responsible for about what percentage of the buffering power of blood?",
-     "o": [
-      "50%",
-      "15%",
-      "85%",
-      "5%"
-     ],
-     "a": 1,
-     "why": "المحاضرة: بروتينات البلازما مسؤولة عن 15% من قوة التنظيم (buffering) في الدم."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Blood is how many times as viscous as water?",
-     "o": [
-      "3 times",
-      "2 times",
-      "1.5 times",
-      "5 times"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الدم ألزق من الماء 3 مرات، والبلازما 1.5 مرة."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Which plasma protein contributes most to blood viscosity?",
-     "o": [
-      "Albumin",
-      "Gamma globulin",
-      "Fibrinogen",
-      "Prothrombin"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الفبرينوجين بيساهم أكتر من غيره في اللزوجة بسبب كبر حجم جزيئه وشكله المستطيل."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "The defensive function of plasma proteins is carried out by:",
-     "o": [
-      "Albumin",
-      "Fibrinogen",
-      "Prothrombin",
-      "Gamma globulins"
-     ],
-     "a": 3,
-     "why": "جاما جلوبيولين هي المسؤولة عن الدفاع ضد الميكروبات وسمومها، وده اللي بيسمى humoral immunity."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Which two plasma proteins are essential for blood clotting?",
-     "o": [
-      "Albumin and globulin",
-      "Fibrinogen and prothrombin",
-      "Albumin and prothrombin",
-      "Globulin and fibrinogen"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الفبرينوجين والبروثرومبين أساسيين لتجلط الدم."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Plasma proteins cannot cross the capillary wall mainly because of their:",
-     "o": [
-      "High molecular weight",
-      "Small size",
-      "Positive charge",
-      "Low concentration"
-     ],
-     "a": 0,
-     "why": "المحاضرة: البروتينات ما بتعديش جدار الشعيرة بسبب وزنها الجزيئي الكبير، وده اللي بيخليها تحفظ السائل داخل الوعاء."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Binding of hormones to plasma proteins is useful because it:",
-     "o": [
-      "Destroys the hormone",
-      "Increases their filtration in the kidney",
-      "Prevents their rapid loss in urine and provides a reservoir",
-      "Converts them to active form"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الارتباط ببروتينات البلازما بيمنع الفقد السريع للهرمونات في البول وبيوفّر مخزون جاهز عند الحاجة."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "In a patient with liver disease, plasma albumin falls, which leads to:",
-     "o": [
-      "Increased colloidal osmotic pressure",
-      "Increased plasma volume",
-      "Increased blood viscosity",
-      "Fluid exit from capillaries and edema"
-     ],
-     "a": 3,
-     "why": "لما الألبيومين يقل، الضغط الأسموزي الغروي يقل، فالسائل يخرج من الشعيرات للأنسجة ويحصل edema. ده نفس السؤال اللي في المحاضرة عن مريض الكبد."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Which plasma protein fraction is subdivided into alpha, beta and gamma?",
-     "o": [
-      "Albumin",
-      "Globulins",
-      "Fibrinogen",
-      "Prothrombin"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الجلوبيولين بيتقسم لـ alpha و beta و gamma."
-    }
-   ]
-  },
-  "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٣: Blood 2 — Anemia",
-   "source": "W03 blood 2.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "Red blood cells are described as 'not true cells' because they:",
-     "o": [
-      "Have no nucleus",
-      "Have no haemoglobin",
-      "Have no membrane",
-      "Are larger than other cells"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الكرات الحمراء مش خلايا حقيقية لأنها ملهاش نواة."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The diameter of a red blood cell is about:",
-     "o": [
-      "2 µm",
-      "15 µm",
-      "8 µm",
-      "20 µm"
-     ],
-     "a": 2,
-     "why": "المحاضرة: القرص المقعر قطره 8 ميكرومتر، سمكه 2 ميكرومتر عند الحواف و1 ميكرومتر في النص."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "One function of the red cell membrane is to:",
-     "o": [
-      "Produce haemoglobin",
-      "Produce antibodies",
-      "Form platelets",
-      "Keep haemoglobin inside the cell to prevent its loss in urine"
-     ],
-     "a": 3,
-     "why": "المحاضرة: من وظايف غشاء الكرة الحمراء إنه يحفظ الهيموجلوبين جوّه الخلية عشان ما يخرجش في البول ولا يزوّد لزوجة الدم."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Blood group antigens (agglutinogens) are carried on:",
-     "o": [
-      "Plasma proteins",
-      "The red cell membrane",
-      "Platelets",
-      "White cells"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الغشاء بيحمل الـ agglutinogens اللي بتحدد فصيلة الدم."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The average life span of a red blood cell is:",
-     "o": [
-      "120 days",
-      "90 days",
-      "60 days",
-      "180 days"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الكرات الحمراء بتعيش حوالي 120 يوم، وغشاؤها بيبقى هش مع التقدم في العمر وبتتكسر في الطحال."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "Old red blood cells are mainly destroyed in the:",
-     "o": [
-      "Liver",
-      "Bone marrow",
-      "Spleen",
-      "Kidney"
-     ],
-     "a": 2,
-     "why": "المحاضرة: التكسير بيحصل في الطحال بصفة أساسية."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "In the fetus, erythrocytes are formed in the:",
-     "o": [
-      "Bone marrow only",
-      "Lymph nodes",
-      "Kidneys",
-      "Liver and spleen"
-     ],
-     "a": 3,
-     "why": "المحاضرة: في الجنين التكوين بيحصل في الكبد والطحال، وبعد الولادة بيتقصر على نخاع العظم الأحمر."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "After the age of 20, erythrocytes are produced only in the marrow of:",
-     "o": [
-      "Long bones",
-      "Membranous bones such as vertebrae, skull, ribs and pelvis",
-      "The liver",
-      "The spleen"
-     ],
-     "a": 1,
-     "why": "المحاضرة: بعد سن 20 نخاع العظام الطويلة بيبقى دهني وغير نشط، والتكوين بيتقصر على العظام الغشائية زي الفقرات والجمجمة والضلوع والحوض."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Erythropoietin in adult life is formed mainly in the:",
-     "o": [
-      "Kidneys (85%)",
-      "Liver (85%)",
-      "Spleen (85%)",
-      "Bone marrow (85%)"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الإريثروبويتين في البالغ بيتكوّن في الكلى 85% والكبد 15%."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "The main stimulus for erythropoietin secretion is:",
-     "o": [
-      "Hyperoxia",
-      "Hyperglycemia",
-      "Hypoxia",
-      "Alkalosis only"
-     ],
-     "a": 2,
-     "why": "المحاضرة: نقص الأكسجين (hypoxia) هو المنبه الأساسي لإفراز الإريثروبويتين من الكلى."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Which of the following increases red cell production?",
-     "o": [
-      "Iron deficiency",
-      "Chronic kidney disease",
-      "Aplastic anemia",
-      "Living at high altitudes"
-     ],
-     "a": 3,
-     "why": "المحاضرة: العيش على ارتفاعات عالية بيسبب hypoxia فبيزود تكوين الكرات الحمراء، وكذلك فقد الدم وزيادة الطلب زي الرياضيين والرضّع."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "Destruction of bone marrow by X-rays or chloramphenicol causes:",
-     "o": [
-      "Polycythemia",
-      "Aplastic anemia",
-      "Iron deficiency anemia",
-      "Megaloblastic anemia"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الأشعة والمواد السامة زي الكلورامفينيكول بتدمر النخاع فتحصل أنيميا لا تنسجية (aplastic)."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Average daily iron loss in men is about:",
-     "o": [
-      "0.6 mg",
-      "2 mg",
-      "5 mg",
-      "20 mg"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الرجل بيفقد حوالي 0.6 مجم حديد يومياً، والست ضعف الرقم ده بسبب الحيض."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Vitamin C is important for erythropoiesis because it:",
-     "o": [
-      "Builds globin",
-      "Forms intrinsic factor",
-      "Is needed for iron absorption",
-      "Stimulates erythropoietin"
-     ],
-     "a": 2,
-     "why": "المحاضرة: فيتامين C مهم لامتصاص الحديد، أما البروتين فلبناء الجلوبين."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "Vitamin B12 and folic acid are essential for:",
-     "o": [
-      "Haem synthesis",
-      "Clot formation",
-      "Iron absorption",
-      "DNA synthesis"
-     ],
-     "a": 3,
-     "why": "المحاضرة: B12 والفوليك أساسيين لتخليق DNA، ونقصهم بيسبب فشل نضوج النواة وانقسام الخلايا في النخاع."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Intrinsic factor needed for vitamin B12 absorption is secreted by:",
-     "o": [
-      "The liver",
-      "Gastric parietal cells",
-      "The pancreas",
-      "The ileum"
-     ],
-     "a": 1,
-     "why": "المحاضرة: العامل الداخلي بتفرزه الخلايا الجدارية في المعدة، وبيتحد مع B12 ويمتص في نهاية اللفائفي."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Vitamin B12 deficiency usually results from:",
-     "o": [
-      "Failure of absorption",
-      "Low intake in diet",
-      "Excess excretion in urine",
-      "Increased demand only"
-     ],
-     "a": 0,
-     "why": "المحاضرة: النقص عادةً بسبب فشل الامتصاص مش قلة الأكل، وده اللي بيسمّوه pernicious anemia."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Hematocrit (packed cell volume) is:",
-     "o": [
-      "The number of RBCs per mm³",
-      "The haemoglobin content of blood",
-      "The percentage ratio of RBC volume to total blood volume",
-      "The plasma volume"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الهيماتوكريت هو نسبة حجم الكرات الحمراء لحجم الدم الكلي، وبيقل في الأنيميا."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Anemia in an adult male is considered when haemoglobin is below:",
-     "o": [
-      "11.5 g/dL",
-      "12 g/dL",
-      "15 g/dL",
-      "13.5 g/dL"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الأنيميا لما الهيموجلوبين يقل عن 13.5 جم/دل في الرجال أو 11.5 في الستات، والكرات تقل عن 4.5 أو 3.9 مليون."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Polycythemia Vera is:",
-     "o": [
-      "A secondary increase in RBCs due to hypoxia",
-      "A primary condition of the RBC-forming organs",
-      "A type of anemia",
-      "A platelet disorder"
-     ],
-     "a": 1,
-     "why": "المحاضرة: كثرة الحمر الأولية سببها حالة في أعضاء تكوين الكرات نفسها، وبتصحبها زيادة في الكرات البيضاء والصفيحات، أما الثانوية فبسبب hypoxia زي أمراض الرئة المزمنة والارتفاعات."
-    }
-   ]
-  },
-  "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
-   "source": "W04 blood 3.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "Blood group antigens are:",
-     "o": [
-      "Genetically determined antigens on the red cell membrane",
-      "Proteins in plasma",
-      "Enzymes in platelets",
-      "Hormones in serum"
-     ],
-     "a": 0,
-     "why": "المحاضرة: فصائل الدم antigens وراثية على غشاء الكرات الحمراء، وأهمها ABO و Rh."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The percentage of people with blood group A is about:",
-     "o": [
-      "10%",
-      "5%",
-      "40%",
-      "45%"
-     ],
-     "a": 2,
-     "why": "المحاضرة: A عند 40% من الناس، B عند 10%، AB عند 5%، و O عند 45%."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "The percentage of people with no A or B antigen (group O) is about:",
-     "o": [
-      "5%",
-      "40%",
-      "10%",
-      "45%"
-     ],
-     "a": 3,
-     "why": "المحاضرة: 45% من الناس ماعندهمش لا A ولا B، ودول فصيلة O."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "ABO blood grouping is used medico-legally to:",
-     "o": [
-      "Prove paternity",
-      "Exclude that a person is the father",
-      "Diagnose anemia",
-      "Determine Rh type"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الفصيلة تنفي الأبوة لكن ما تثبتهاش، لأن ناس كتير بيشاركوا نفس الفصيلة."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The Rh antigen (D factor) is present in about what percentage of the population?",
-     "o": [
-      "85%",
-      "50%",
-      "15%",
-      "95%"
-     ],
-     "a": 0,
-     "why": "المحاضرة: 85% عندهم عامل D وبالتالي Rh positive، و15% Rh negative."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "A person with Rh-negative blood normally has:",
-     "o": [
-      "Anti-D antibodies in plasma",
-      "Both A and B antigens",
-      "No anti-D antibodies in plasma",
-      "No ABO antigens"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الشخص Rh سالب ما عندوش أجسام مضادة للـ D بشكل طبيعي، وبيتكوّن عنده لو اتلقّح بدم Rh موجب."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The universal blood donor is:",
-     "o": [
-      "Group AB",
-      "Group B",
-      "Group A",
-      "Group O"
-     ],
-     "a": 3,
-     "why": "المحاضرة: O مانح عام، و AB مستقبل عام."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The universal recipient blood group is:",
-     "o": [
-      "O",
-      "AB",
-      "B",
-      "A"
-     ],
-     "a": 1,
-     "why": "المحاضرة: AB مستقبل عام لأنه ماعندوش أجسام مضادة ضد A ولا B."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Erythroblastosis fetalis occurs when:",
-     "o": [
-      "An Rh-negative sensitized mother carries an Rh-positive fetus",
-      "An Rh-positive mother carries an Rh-negative fetus",
-      "Both parents are Rh negative",
-      "The mother is group O"
-     ],
-     "a": 0,
-     "why": "المحاضرة: لما الأم Rh سالب تكون متحسسة، والأجسام المضادة IgG بتعدي المشيمة للجنين Rh الموجب فبتكسّر كراته."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "In erythroblastosis fetalis, the first baby usually:",
-     "o": [
-      "Is severely affected",
-      "Is born dead",
-      "Escapes the damage",
-      "Has kernicterus"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الطفل الأول عادةً بينجو، واللي بعده بيتأثروا، إلا لو الأم كانت متحسسة قبل كده من نقل دم."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Kernicterus is caused by:",
-     "o": [
-      "Iron deposition in the brain",
-      "Excess platelets",
-      "High blood glucose",
-      "Bilirubin reaching the brain of the fetus"
-     ],
-     "a": 3,
-     "why": "المحاضرة: البيليروبين بيوصل للمخ لأن حاجز المخ عند الجنين لسه مش مكتمل، فبيحصل تلف اسمه kernicterus."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "To prevent sensitization, an Rh-negative mother who delivers an Rh-positive baby is given:",
-     "o": [
-      "Rh-positive blood",
-      "Anti-D antibodies immediately after delivery",
-      "Iron supplements",
-      "Vitamin B12"
-     ],
-     "a": 1,
-     "why": "المحاضرة: بيتدي لها أجسام مضادة anti-D بعد الولادة فوراً عشان تعادل كرات الجنين الموجبة اللي دخلت دمها وتمنع التحسس."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Transfused blood should not be stored for more than:",
-     "o": [
-      "21 days at 4 °C",
-      "7 days at 4 °C",
-      "30 days at room temperature",
-      "60 days at 4 °C"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الدم المنقول لازم يكون طازج، ومش متخزن أكتر من 21 يوم على 4 درجات."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "The first effect of an incompatible transfusion is:",
-     "o": [
-      "Increased platelet count",
-      "Immediate polycythemia",
-      "Agglutination of donor red cells then hemolysis",
-      "Leucopenia"
-     ],
-     "a": 2,
-     "why": "المحاضرة: أول حاجة تحصل هي تلازن كرات الدم المنقولة بواسطة أجسام المستقبل، وبعدها انحلالها."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "Hyperkalemia after incompatible transfusion is dangerous because it causes:",
-     "o": [
-      "Jaundice",
-      "Hypertension",
-      "Anemia",
-      "Cardiac arrhythmia"
-     ],
-     "a": 3,
-     "why": "المحاضرة: البوتاسيوم بيتحرر من الكرات المتحللة، وده ممكن يعمل اضطراب في نظم القلب."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Blockage of renal tubules after hemolysis is caused by:",
-     "o": [
-      "Bilirubin crystals",
-      "Acid hematin formed from filtered haemoglobin",
-      "Platelet aggregates",
-      "Calcium salts"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الهيموجلوبين بيتفلتر في الكبيبات ويكوّن acid hematin اللي بيسد الأنابيب الكلوية وممكن يؤدي لفشل كلوي."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "The normal platelet count is about:",
-     "o": [
-      "300,000/mm³",
-      "150,000/mm³",
-      "50,000/mm³",
-      "600,000/mm³"
-     ],
-     "a": 0,
-     "why": "المحاضرة: العدد الطبيعي للصفائح حوالي 300,000 في المم³، وحجمها 2–4 ميكرون."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Platelets are formed in the bone marrow from:",
-     "o": [
-      "Plasma cells",
-      "Reticulocytes",
-      "Megakaryocytes",
-      "Lymphocytes"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الصفائح بتتكوّن من خلايا عملاقة اسمها megakaryocytes، وعمرها حوالي 8 أيام."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Which of the following is the correct order of hemostasis?",
-     "o": [
-      "Clot formation → vasoconstriction → platelet plug → clot dissolution",
-      "Clot dissolution → vasoconstriction → platelet plug → clot formation",
-      "Platelet plug → vasoconstriction → clot dissolution → clot formation",
-      "Vasoconstriction → platelet plug → clot formation → clot dissolution"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الخطوات: انقباض الوعاء، ثم السدادة الصفيحية المؤقتة، ثم تحويلها لجلطة نهائية بخيوط الفبرين، وأخيراً إذابة الجلطة بالبلازمين."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "The normal white blood cell count in an adult is:",
-     "o": [
-      "1,000–3,000/mm³",
-      "4,000–11,000/mm³",
-      "20,000–30,000/mm³",
-      "100,000–300,000/mm³"
-     ],
-     "a": 1,
-     "why": "المحاضرة: العدد الطبيعي 4000–11000 كرية بيضاء في المم³، وبتتكوّن في نخاع العظم. والـ leucocytosis بيوصل 20,000، والـ leukemia تكاثر خبيث غير منضبط."
-    }
-   ]
-  },
-  "assets/summaries/physio-cardiovascular-system-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٥: Cardiovascular System",
-   "source": "W05 cvs.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "Which of the following is one of the three basic components of the circulatory system?",
-     "o": [
-      "The lungs",
-      "The heart",
-      "The kidneys",
-      "The liver"
-     ],
-     "a": 1,
-     "why": "المحاضرة: مكونات الدورة الدموية التلاتة هي القلب (المضخة) والأوعية الدموية (الممر) والدم (وسط النقل)."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The base of the heart lies:",
-     "o": [
-      "To the left of the sternum",
-      "Below the diaphragm",
-      "Behind the vertebrae",
-      "To the right of the sternum"
-     ],
-     "a": 3,
-     "why": "المحاضرة: قاعدة القلب على يمين القص، والقمة على شماله، والقلب في التجويف الصدري بين القص والفقرات."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "The left heart acts as:",
-     "o": [
-      "A pressure pump against high resistance",
-      "A volume pump against low resistance",
-      "A reservoir only",
-      "A suction pump"
-     ],
-     "a": 0,
-     "why": "المحاضرة: القلب الأيمن مضخة حجم ضد مقاومة قليلة (للرئتين)، والأيسر مضخة ضغط ضد مقاومة عالية (للأعضاء الطرفية)."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "The main function of the atrium is:",
-     "o": [
-      "To pump blood to the tissues",
-      "To close the semilunar valves",
-      "To act as a blood reservoir",
-      "To generate the action potential"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الأذين خزان للدم، والبطين هو القوة الرئيسية اللي بتدفع الدم."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "Atrioventricular valves prevent backflow of blood during:",
-     "o": [
-      "Diastole",
-      "Both phases",
-      "Systole",
-      "Filling only"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الصمامات الأذينية البطينية (ثلاثي الشرف والميترالي) بتمنع الرجوع أثناء الانقباض، والهلالية (الأورطي والرئوي) أثناء الانبساط."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "About what percentage of cardiac muscle cells are contractile?",
-     "o": [
-      "99%",
-      "75%",
-      "50%",
-      "100%"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الخلايا القابضة 99% وبتعمل الشغل الميكانيكي للضخ، و1% خلايا منظِّمة بتولد النبضة."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "Which of the following is NOT one of the four physiological properties of the heart?",
-     "o": [
-      "Autorhythmicity",
-      "Conductivity",
-      "Excitability",
-      "Elasticity"
-     ],
-     "a": 3,
-     "why": "الخصائص الأربعة: الاستثارة، التوصيل، التنظيم الذاتي للنبض، والانقباضية. المطاطية مش منهم."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The normal pacemaker of the heart is the:",
-     "o": [
-      "AV node",
-      "SA node",
-      "Bundle of His",
-      "Purkinje fibres"
-     ],
-     "a": 1,
-     "why": "المحاضرة: العقدة الجيبية الأذينية هي منظم النبض الطبيعي لأنها أسرع معدل تفريغ."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "The SA node is located:",
-     "o": [
-      "At the base of the right atrium near the septum",
-      "In the right atrium at the opening of the superior vena cava",
-      "In the interventricular septum",
-      "In the left atrium"
-     ],
-     "a": 1,
-     "why": "المحاضرة: العقدة الجيبية في الأذين الأيمن عند فتحة الوريد الأجوف العلوي، ومعدلها 90–110 نبضة/دقيقة."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "The only conducting pathway between atria and ventricles is the:",
-     "o": [
-      "AV node",
-      "SA node",
-      "Purkinje system",
-      "Bundle of His"
-     ],
-     "a": 0,
-     "why": "المحاضرة: العقدة الأذينية البطينية هي المسار الوحيد للتوصيل بين الأذينين والبطينين، ومعدلها 40–60."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "The inherent rate of the AV bundle (Bundle of His) is about:",
-     "o": [
-      "90–110/min",
-      "40–60/min",
-      "20–40/min",
-      "10–20/min"
-     ],
-     "a": 2,
-     "why": "المحاضرة: معدل حزمة هيس 20–40 نبضة/دقيقة، والعقدة الأذينية البطينية 40–60، والجيبية 90–110."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "The P wave of the ECG represents:",
-     "o": [
-      "Ventricular depolarization",
-      "Atrial repolarization",
-      "Ventricular repolarization",
-      "Atrial depolarization"
-     ],
-     "a": 3,
-     "why": "المحاضرة: P = إزالة استقطاب الأذينين، QRS = إزالة استقطاب البطينين، T = إعادة استقطاب البطينين."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "About what percentage of ventricular filling occurs passively before atrial systole?",
-     "o": [
-      "20%",
-      "50%",
-      "100%",
-      "80%"
-     ],
-     "a": 3,
-     "why": "المحاضرة: قبل انقباض الأذين بيكون حوالي 80% من امتلاء البطين حصل بشكل سلبي عبر الصمام المفتوح."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Parasympathetic stimulation has which effect on contractility?",
-     "o": [
-      "Positive inotropic on both atria and ventricles",
-      "No effect anywhere",
-      "Negative inotropic on atrial muscle only",
-      "Negative inotropic on ventricular muscle"
-     ],
-     "a": 2,
-     "why": "المحاضرة: نظير الودي بيقلل انقباضية عضلة الأذين، ومالوش تأثير على عضلة البطين، والودي والأدرينالين بيزودوا الانقباضية."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "At a heart rate of 75 beats/min, the duration of one cardiac cycle is:",
-     "o": [
-      "0.8 s",
-      "0.5 s",
-      "1.0 s",
-      "0.3 s"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الدورة 0.8 ثانية: انقباض 0.3 وانبساط 0.5."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "The first heart sound is caused by:",
-     "o": [
-      "Closure of the aortic and pulmonary valves",
-      "Closure of the mitral and tricuspid valves at the start of ventricular systole",
-      "Opening of the AV valves",
-      "Atrial contraction"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الصوت الأول من غلق الصمامين الميترالي والثلاثي الشرف في بداية انقباض البطين، والثاني من غلق الأورطي والرئوي بعد نهاية الانقباض."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Cardiac output equals:",
-     "o": [
-      "Stroke volume ÷ heart rate",
-      "End diastolic volume × heart rate",
-      "Stroke volume × heart rate",
-      "Pulse pressure × heart rate"
-     ],
-     "a": 2,
-     "why": "المحاضرة: النتاج القلبي = حجم الضربة × معدل القلب، وحجم الضربة = حجم نهاية الانبساط − حجم نهاية الانقباض."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "The average resting cardiac output in a supine adult is about:",
-     "o": [
-      "2 L/min",
-      "5 L/min",
-      "10 L/min",
-      "20 L/min"
-     ],
-     "a": 1,
-     "why": "المحاضرة: في الراحة حوالي 5 لتر/دقيقة (70 مل × 72 نبضة)، وبيوصل 20–25 في المجهود و40 عند الرياضيين المدربين."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "An increase in heart rate raises arterial blood pressure by increasing mainly:",
-     "o": [
-      "Systolic pressure",
-      "Central venous pressure",
-      "Pulse pressure",
-      "Diastolic pressure"
-     ],
-     "a": 3,
-     "why": "المحاضرة: زيادة المعدل بترفع الانبساطي أكتر من الانقباضي لأن وقت هبوط الضغط بيقل، فالـ pulse pressure بيقل. وزيادة حجم الضربة بترفع الانقباضي أكتر."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Baroreceptors are located in:",
-     "o": [
-      "The carotid sinuses and aortic arch",
-      "The right atrium",
-      "The pulmonary artery",
-      "The renal artery"
-     ],
-     "a": 0,
-     "why": "المحاضرة: المستقبلات الضاغطة في الجيب السباتي وقوس الأورطي، وهي حساسة للشد، وبتعدّل المقاومة الطرفية ومعدل القلب وحجم الضربة."
-    }
-   ]
-  },
-  "assets/summaries/physio-nervous-system-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٦: Nervous System",
-   "source": "W08 nervous system.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "The nervous system controls body functions through:",
-     "o": [
-      "Hormones released into the blood",
-      "Sensory signals to the CNS and motor signals from it",
-      "Only voluntary movements",
-      "Only reflexes"
-     ],
-     "a": 1,
-     "why": "المحاضرة: التحكم بيتم بنقل إشارات حسية من الأعضاء للجهاز العصبي المركزي عبر الأعصاب الواردة، وإشارات حركية من المركزي للأعضاء عبر الصادرة."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "Afferent nerves carry impulses:",
-     "o": [
-      "From the CNS to organs",
-      "Only within the brain",
-      "Between two muscles",
-      "From organs to the CNS"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الواردة (afferent) من العضو للمركز، والصادرة (efferent) من المركز للعضو."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "The central nervous system consists of:",
-     "o": [
-      "Brain and spinal cord",
-      "Brain and spinal nerves",
-      "Spinal cord and ganglia",
-      "Cranial nerves only"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الجهاز العصبي المركزي = المخ والحبل الشوكي."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Which of the following is part of the brain?",
-     "o": [
-      "Spinal cord",
-      "Ganglion",
-      "Cerebellum",
-      "Peripheral nerve"
-     ],
-     "a": 2,
-     "why": "المحاضرة: المخ بيتكوّن من نصفي الكرة، وجذع المخ، والمخيخ (cerebellum)."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The number of cervical segments of the spinal cord is:",
-     "o": [
-      "5",
-      "12",
-      "8",
-      "7"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الحبل الشوكي: 8 عنقية، 12 صدرية، 5 قطنية، 5 عجزية."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "The number of thoracic segments of the spinal cord is:",
-     "o": [
-      "12",
-      "8",
-      "5",
-      "10"
-     ],
-     "a": 0,
-     "why": "المحاضرة: 12 قطعة صدرية."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The somatic motor nervous system controls:",
-     "o": [
-      "Cardiac muscle",
-      "Smooth muscle",
-      "Glands only",
-      "Skeletal muscle"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الجهاز الجسدي (الإرادي) بيتحكم في العضلات الهيكلية، وبيشتغل على أساس قوس الانعكاس."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "Which of the following is NOT a component of the reflex arc?",
-     "o": [
-      "Sensory organ",
-      "Hormone gland",
-      "Efferent nerve",
-      "Afferent nerve"
-     ],
-     "a": 1,
-     "why": "المحاضرة: قوس الانعكاس: عضو حسي، عصب وارد، الحبل الشوكي أو المخ، عصب صادر، والعضلة المستهدفة."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "The reflex arc is the pathway of:",
-     "o": [
-      "Voluntary movement",
-      "Reflex action",
-      "Hormone secretion",
-      "Sensory adaptation"
-     ],
-     "a": 1,
-     "why": "المحاضرة: مسار الفعل الانعكاسي هو الـ reflex arc، والغرض منه استجابة سريعة تحافظ على الـ homeostasis."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "The autonomic nervous system controls:",
-     "o": [
-      "Cardiac and smooth muscle and glands",
-      "Skeletal muscle only",
-      "Only the brain",
-      "Only sensory organs"
-     ],
-     "a": 0,
-     "why": "المحاضرة: اللاإرادي بيتحكم في عضلة القلب والعضلات الملساء والغدد (صماء وقنوية)."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "The autonomic nervous system is divided into:",
-     "o": [
-      "Somatic and visceral",
-      "Central and peripheral",
-      "Sympathetic and parasympathetic",
-      "Afferent and efferent"
-     ],
-     "a": 2,
-     "why": "المحاضرة: اللاإرادي بينقسم لودي (sympathetic) ونظير ودي (parasympathetic)."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "Excitability is defined as:",
-     "o": [
-      "The ability of a cell to contract",
-      "The ability to secrete hormones",
-      "The ability to conduct impulses",
-      "The ability of living cells to respond to stimuli"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الاستثارة هي قدرة الخلايا الحية على الاستجابة للمؤثرات، وأكثر الأنسجة استثارةً العصب والعضلة."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "The most excitable tissues in the body are:",
-     "o": [
-      "Epithelium and connective tissue",
-      "Blood and lymph",
-      "Bone and cartilage",
-      "Nerve and muscle"
-     ],
-     "a": 3,
-     "why": "المحاضرة: أكثر الأنسجة استثارةً هي العصب والعضلة."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "An action potential is:",
-     "o": [
-      "A slow change in hormone level",
-      "A permanent depolarization",
-      "A series of rapid changes in membrane potential after an adequate stimulus",
-      "A muscle contraction"
-     ],
-     "a": 2,
-     "why": "المحاضرة: جهد الفعل رسالة كهربية، وهو سلسلة تغييرات سريعة في جهد الغشاء بعد تنبيه كافٍ."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "The resting membrane potential depends mainly on the distribution of:",
-     "o": [
-      "Ions across the cell membrane",
-      "Glucose and fat",
-      "Proteins in the blood",
-      "Hormones in plasma"
-     ],
-     "a": 0,
-     "why": "المحاضرة: جهد الغشاء بيعتمد على توزيع الأيونات: البوتاسيوم والبروتين والفوسفات جوّه، والصوديوم والكلوريد والبيكربونات برّا."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Which ion is mainly concentrated inside the cell?",
-     "o": [
-      "Sodium",
-      "Potassium",
-      "Chloride",
-      "Bicarbonate"
-     ],
-     "a": 1,
-     "why": "المحاضرة: البوتاسيوم والبروتين والفوسفات داخل الخلية، والصوديوم والكلوريد والبيكربونات خارجها."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Voluntary functions of the body are controlled by the:",
-     "o": [
-      "Autonomic nervous system",
-      "Sympathetic system only",
-      "Somatic motor nervous system",
-      "Parasympathetic system only"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الجهاز الجسدي هو المسؤول عن الوظايف الإرادية زي تحكم العضلات الهيكلية."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "The reflex arc keeps the body in:",
-     "o": [
-      "A state of stress",
-      "Homeostasis",
-      "Constant contraction",
-      "Constant relaxation"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الفعل الانعكاسي استجابة لمؤثر داخلي أو خارجي للحفاظ على الـ homeostasis."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "The efferent nerve of a reflex arc carries impulses:",
-     "o": [
-      "From the sensory organ to the CNS",
-      "Within the spinal cord only",
-      "From muscle to muscle",
-      "From the CNS to the target muscle"
-     ],
-     "a": 3,
-     "why": "المحاضرة: العصب الصادر بيوصل الإشارة من الحبل الشوكي أو المخ للعضلة المستهدفة."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Which of the following belongs to the involuntary nervous system?",
-     "o": [
-      "Sympathetic nerves",
-      "Somatic motor nerves",
-      "Cranial sensory nerves",
-      "Motor nerves to skeletal muscle"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الودي جزء من الجهاز اللاإرادي اللي بيتحكم في القلب والعضلات الملساء والغدد."
-    }
-   ]
-  },
-  "assets/summaries/physio-endocrine-system-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٧: Endocrine System",
-   "source": "W09 endocrine1.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "The endocrine system regulates body functions by:",
-     "o": [
-      "Nerve impulses only",
-      "Mechanical pressure",
-      "Releasing hormones into the circulation",
-      "Direct cell contact only"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الجهاز الصمّاوي نظام تنسيق واتصال، بينظّم أنشطة الجسم بإفراز مواد كيميائية (هرمونات) بتنتقل بالدورة الدموية."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "Cells that can recognise and respond to a hormone are called:",
-     "o": [
-      "Target cells",
-      "Donor cells",
-      "Stem cells",
-      "Chief cells"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الخلايا اللي عندها مستقبلات خاصة للهرمون وبتستجيب له اسمها target cells."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "The most common mechanism regulating hormone secretion is:",
-     "o": [
-      "Positive feedback",
-      "Osmotic shock",
-      "Neural reflex",
-      "Negative feedback"
-     ],
-     "a": 3,
-     "why": "المحاضرة: التغذية الراجعة السلبية هي الأكثر شيوعاً، وبتكون self-limiting."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Insulin secretion in response to high blood glucose is an example of:",
-     "o": [
-      "Positive feedback",
-      "Negative feedback",
-      "Neurogenic control",
-      "Hormonal antagonism"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الأنسولين بيفرزه البنكرياس لما الجلوكوز يعلى، فبيقلل الجلوكوز، وده بيوقف إفرازه تاني — تغذية راجعة سلبية."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The LH surge just before ovulation is an example of:",
-     "o": [
-      "Negative feedback",
-      "Positive feedback",
-      "Neural control",
-      "Renal control"
-     ],
-     "a": 1,
-     "why": "المحاضرة: طفرة LH قبل التبويض مثال على التغذية الراجعة الإيجابية، وهي نادرة ومتفجرة."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "The pituitary gland secretes how many major hormones?",
-     "o": [
-      "Three",
-      "Six",
-      "Twelve",
-      "Nine"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الغدة النخامية بتفرز تسعة هرمونات رئيسية بتنظّم وظايف كتير ونشاط غدد صماء تانية."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The posterior pituitary is:",
-     "o": [
-      "An extension of the hypothalamus",
-      "An independent gland that makes its own hormones",
-      "Part of the thyroid",
-      "A separate lobe of the adrenal"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الفص الخلفي امتداد للهيبوثالاموس، وما بيفرزش هرموناته بنفسه لكن بيخزن ويفرز اللي بيوصله منه."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The hypothalamus and anterior pituitary are connected by:",
-     "o": [
-      "The hypothalamohypophysial tract",
-      "The spinal cord",
-      "The hypothalamohypophysial portal system",
-      "The vagus nerve"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الفص الأمامي متصل بالهيبوثالاموس عن طريق الجهاز البوابي (portal system) اللي بيوصّل الهرمونات المنظمة."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Which hypothalamic hormone increases thyroid gland activity through the anterior pituitary?",
-     "o": [
-      "CRH",
-      "GnRH",
-      "PRH",
-      "TRH"
-     ],
-     "a": 3,
-     "why": "المحاضرة: TRH بيأثر على الفص الأمامي اللي بيأثر بدوره على نشاط الغدة الدرقية."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "Growth hormone stimulates:",
-     "o": [
-      "Only bone growth",
-      "Only fat storage",
-      "Uptake of amino acids and protein synthesis, fat breakdown and glucose synthesis",
-      "Only glucose uptake by cells"
-     ],
-     "a": 2,
-     "why": "المحاضرة: هرمون النمو بيزود دخول الأحماض الأمينية وتحويلها لبروتين، وبيزود تكسير الدهون وتكوين الجلوكوز، وبيحفّز إنتاج السوماتوميدين."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "TSH stimulates the thyroid gland to:",
-     "o": [
-      "Secrete calcitonin only",
-      "Synthesise and secrete T3 and T4",
-      "Store iodine",
-      "Secrete PTH"
-     ],
-     "a": 1,
-     "why": "المحاضرة: TSH (thyrotropin) بيحفّز الغدة الدرقية على تصنيع وإفراز T3 و T4، وبيزود نشاط الفوسفوليبيز وفتح قنوات الكالسيوم."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "ACTH stimulates the adrenal cortex to synthesise:",
-     "o": [
-      "Cortisol and androgen",
-      "Aldosterone only",
-      "Adrenaline",
-      "Insulin"
-     ],
-     "a": 0,
-     "why": "المحاضرة: ACTH بيحفّز تكوين الكورتيزول والأندروجين من قشرة الكظرية، وبيتحكم فيه CRH من الهيبوثالاموس."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Prolactin secretion is controlled by:",
-     "o": [
-      "PRH and PIH from the hypothalamus",
-      "TRH only",
-      "TSH",
-      "ADH"
-     ],
-     "a": 0,
-     "why": "المحاضرة: البرولاكتين بيتحكم فيه هرمونان من الهيبوثالاموس: PRH المحفّز و PIH المثبّط، ووظيفته إنتاج اللبن في الثدي."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Which hormone is stored in the posterior pituitary?",
-     "o": [
-      "Growth hormone",
-      "Prolactin",
-      "TSH",
-      "Oxytocin"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الفص الخلفي بيخزن ويفرز هرمونين: ADH والأوكسيتوسين."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "ADH is also called vasopressin because it:",
-     "o": [
-      "Increases urine output",
-      "Increases sweating",
-      "Constricts blood vessels and raises blood pressure",
-      "Dilates the bronchi"
-     ],
-     "a": 2,
-     "why": "المحاضرة: ADH (vasopressin) بيضيّق الأوعية ويرفع الضغط لما يفرز بكميات كبيرة، ووظيفته الأساسية حفظ الماء في أنابيب الكلى."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "The primary target of ADH is:",
-     "o": [
-      "The liver",
-      "The kidney tubules",
-      "The bone",
-      "The thyroid"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الهدف الأساسي هو أنابيب الكلى، حيث بيزود إعادة امتصاص الماء ويقلل حجم البول."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Oxytocin causes:",
-     "o": [
-      "Relaxation of the uterus",
-      "Contraction of uterine smooth muscle during delivery and milk ejection",
-      "Water retention",
-      "Calcium deposition in bone"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الأوكسيتوسين بيحفّز انقباض العضلات الملساء للرحم في الولادة، وبيطرد بطانة الرحم وقليل من الدم في الحيض، ومسؤول عن دفع اللبن."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Calcitonin is secreted by:",
-     "o": [
-      "Chief cells of the parathyroid",
-      "The anterior pituitary",
-      "Parafollicular cells of the thyroid",
-      "The adrenal cortex"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الكالسيتونين بتفرزه الخلايا الجريبية المحيطة (parafollicular) في الغدة الدرقية، وبيزيد إفرازه لما الكالسيوم في الدم يعلى."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "The main action of calcitonin is to:",
-     "o": [
-      "Decrease blood calcium and phosphate by inhibiting osteoclasts",
-      "Increase blood calcium",
-      "Increase intestinal absorption of calcium",
-      "Increase renal calcium reabsorption"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الكالسيتونين بيقلل نشاط ناقضات العظم وبيطوّل عمر بانياته، فالنتيجة نقص الكالسيوم والفوسفات في الدم، والهدفه الأساسي العظم."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Parathyroid hormone acts on bone to:",
-     "o": [
-      "Inhibit osteoclasts",
-      "Reduce vitamin D activation",
-      "Deposit calcium in bone",
-      "Stimulate osteoclasts and release calcium into blood"
-     ],
-     "a": 3,
-     "why": "المحاضرة: PTH من الخلايا الرئيسية للجار درقية، وبيحفّز ناقضات العظم في العظم فيرتفع الكالسيوم، وبيزود إعادة امتصاصه في الكلى وتكوين فيتامين D النشط اللي بيزود امتصاصه من الأمعاء. المعدل الطبيعي للكالسيوم 8–10 مجم/دل."
-    }
-   ]
-  },
-  "assets/summaries/physio-respiratory-system-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٨: Respiratory System",
-   "source": "W10 respiratory system.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "The main function of the lung is:",
-     "o": [
-      "Regulation of blood pressure",
-      "Production of red cells",
-      "Gas exchange",
-      "Secretion of hormones"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الوظيفة الأساسية للرئة تبادل الغازات: الأكسجين يدخل من الهواء للدم الوريدي في الشعيرات الرئوية وثاني أكسيد الكربون يخرج."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "Which of the following is a non-respiratory function of the lung?",
-     "o": [
-      "Regulation of acid-base balance",
-      "Gas exchange",
-      "Diffusion of oxygen",
-      "Elimination of CO2"
-     ],
-     "a": 0,
-     "why": "المحاضرة: من الوظايف غير التنفسية: تنظيم الاتزان الحمضي القاعدي، الدفاع ضد الميكروبات، فقد الماء والحرارة، مساعدة عودة الدم الوريدي، وإخراج الصوت."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "Inspiration is:",
-     "o": [
-      "A passive process",
-      "Caused by abdominal muscles",
-      "Caused by the internal intercostals",
-      "An active process due to contraction of the diaphragm and external intercostals"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الشهيق عملية إيجابية بتبدأ بانقباض الحجاب الحاجز والعضلات الوربية الخارجية."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "Contraction of the diaphragm increases which diameter of the thorax?",
-     "o": [
-      "Antero-posterior",
-      "Vertical",
-      "Transverse",
-      "All diameters equally"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الحجاب بيزود القطر الرأسي، والوربية الخارجية بتزود القطر الأمامي الخلفي والمستعرض."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "During quiet breathing, expiration is:",
-     "o": [
-      "Active",
-      "Passive",
-      "Absent",
-      "Prolonged by muscle contraction"
-     ],
-     "a": 1,
-     "why": "المحاضرة: في التنفس الهادئ الزفير عملية سلبية، الحجاب والعضلات الوربية الخارجية بترتخي والصدر بيرجع لحجمه الأصلي."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "Forced expiration is produced by contraction of:",
-     "o": [
-      "Diaphragm and external intercostals",
-      "The sternocleidomastoid",
-      "Only the diaphragm",
-      "Internal intercostals and abdominal muscles"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الزفير القسري عملية إيجابية بعضلات الزفير: الوربية الداخلية وعضلات البطن."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "Lung surfactant is secreted by:",
-     "o": [
-      "Type II alveolar cells",
-      "Type I alveolar cells",
-      "Macrophages",
-      "The bronchial glands"
-     ],
-     "a": 0,
-     "why": "المحاضرة: السيرفاكتانت بيتفرز من خلايا الحويصلة من النوع الثاني."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The main action of surfactant is to:",
-     "o": [
-      "Increase surface tension",
-      "Increase blood flow to the alveoli",
-      "Reduce surface tension of the alveolar fluid",
-      "Produce mucus"
-     ],
-     "a": 2,
-     "why": "المحاضرة: السيرفاكتانت مادة خافضة للتوتر السطحي، بتقلل التوتر بتحطيم القوى بين جزيئات السائل داخل الحويصلة."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Surfactant is a mixture of:",
-     "o": [
-      "Proteins only",
-      "Cholesterol only",
-      "Water and salts",
-      "Phospholipids, apoproteins and calcium ions"
-     ],
-     "a": 3,
-     "why": "المحاضرة: طبيعته خليط من فوسفوليبيدات وبروتينات (apoproteins) وأيونات كالسيوم، والبروتينات والكالسيوم بيزودوا سرعة انتشار الفوسفوليبيد وفعاليته."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "Which of the following is a function of surfactant?",
-     "o": [
-      "Increasing the work of breathing",
-      "Causing pulmonary oedema",
-      "Preventing alveolar collapse during expiration",
-      "Increasing surface tension"
-     ],
-     "a": 2,
-     "why": "المحاضرة: وظايفه: منع انهيار الحويصلات، تسهيل تمدد الرئة، تقليل شغل التهوية، ومنع الوذمة الرئوية."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Respiratory distress syndrome is common in:",
-     "o": [
-      "Athletes",
-      "Premature babies",
-      "Elderly men",
-      "Diabetic adults"
-     ],
-     "a": 1,
-     "why": "المحاضرة: RDS بيحصل في الأطفال المبتسرين وفي حالات طويلة من جراحة القلب بسبب نقص إفراز السيرفاكتانت."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "Which factor decreases lung surfactant?",
-     "o": [
-      "Cigarette smoking",
-      "Glucocorticoids",
-      "Thyroid hormones",
-      "Adequate nutrition"
-     ],
-     "a": 0,
-     "why": "المحاضرة: التدخين بيقلل السيرفاكتانت، أما هرمونات الغدة الدرقية فبتحفّز تصنيعه والجلوكوكورتيكويدات بتسرّع نضوجه."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Hyperinsulinism in a newborn may cause respiratory distress because insulin:",
-     "o": [
-      "Inhibits surfactant secretion",
-      "Increases surfactant secretion",
-      "Destroys type I cells",
-      "Increases lung compliance"
-     ],
-     "a": 0,
-     "why": "المحاضرة: زيادة الأنسولين بتثبّط إفراز السيرفاكتانت، وده بيفسر زيادة RDS في أطفال الأمهات المصابات بالسكري."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Normal resting breathing is called:",
-     "o": [
-      "Tachypnea",
-      "Apnea",
-      "Hyperpnea",
-      "Eupnea"
-     ],
-     "a": 3,
-     "why": "المحاضرة: eupnea هو التنفس الطبيعي وقت الراحة، وtachypnea التنفس السريع، وhyperpnea التنفس العميق، وapnea توقف التنفس."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "Difficult breathing on lying down is called:",
-     "o": [
-      "Hyperventilation",
-      "Apneusis",
-      "Orthopnea",
-      "Cyanosis"
-     ],
-     "a": 2,
-     "why": "المحاضرة: orthopnea هو صعوبة التنفس عند الاستلقاء، وبيخف بالجلوس، وده مميز للـ cardiac dyspnea."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Dyspnea described as 'air hunger' may be caused by:",
-     "o": [
-      "Only cardiac disease",
-      "Respiratory, cardiac or neurogenic causes",
-      "Only anaemia",
-      "Only muscle weakness"
-     ],
-     "a": 1,
-     "why": "المحاضرة: ضيق النفس له أسباب تنفسية (انسدادية أو تقييدية) وقلبية وعصبية."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Which of the following is an obstructive cause of dyspnea?",
-     "o": [
-      "Lung fibrosis",
-      "Bronchial asthma",
-      "Lung collapse",
-      "Pneumonia"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الأمراض الانسدادية: الربو الشعبي والانتفاخ وانسداد مجرى الهواء بجسم غريب أو ورم. أما التليف والانهيار والالتهاب الرئوي فأمراض تقييدية."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Asphyxia means:",
-     "o": [
-      "Rapid breathing",
-      "Deep breathing",
-      "Prevention of ventilation in the alveoli",
-      "Cessation of breathing during sleep"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الاختناق (asphyxia) هو منع التهوية في الحويصلات، وأسبابه انسداد مجرى الهواء والغرق وشلل عضلات التنفس."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Cyanosis appears when reduced haemoglobin exceeds:",
-     "o": [
-      "5 g%",
-      "2 g%",
-      "10 g%",
-      "15 g%"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الزرقة بتبان لما الهيموجلوبين المختزل يزيد عن 5 جم% في الدم الشعري، وبتظهر في الشفايف والأغشية المخاطية وأسرة الأظافر وشحمة الأذن."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Apnea may be all of the following types EXCEPT:",
-     "o": [
-      "Voluntary apnea",
-      "Swallowing apnea",
-      "Sleep apnea",
-      "Orthostatic apnea"
-     ],
-     "a": 3,
-     "why": "المحاضرة: أنواع انقطاع النفس: إرادي، عند البلع، أثناء النوم، وأدرينالي. مفيش نوع اسمه orthostatic apnea."
-    }
-   ]
-  },
-  "assets/summaries/physio-digestive-system-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ٩: Digestive System",
-   "source": "W11 digestive system.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "The correct order of digestive processes is:",
-     "o": [
-      "Ingestion → absorption → digestion → excretion",
-      "Absorption → digestion → ingestion → excretion",
-      "Digestion → ingestion → excretion → absorption",
-      "Ingestion → digestion → absorption → excretion"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الهضم بيمشي: بلع (ingestion)، هضم كيميائي وميكانيكي، امتصاص، ثم إخراج."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The organs of the digestive system are divided into:",
-     "o": [
-      "Only glands",
-      "The alimentary tract and accessory organs and glands",
-      "The liver and the pancreas only",
-      "The mouth and the stomach only"
-     ],
-     "a": 1,
-     "why": "المحاضرة: أعضاء الجهاز الهضمي نوعين: القناة الهضمية، والأعضاء والغدد الملحقة."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "Mastication is important because it:",
-     "o": [
-      "Breaks food into smaller pieces as the first step of digestion",
-      "Absorbs nutrients",
-      "Secretes bile",
-      "Produces intrinsic factor"
-     ],
-     "a": 0,
-     "why": "المحاضرة: المضغ بيكسر الأكل لقطع صغيرة، وده أول خطوة في الهضم، وبيسهّل البلع وخلط اللعاب والتذوق."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "The parotid glands secrete:",
-     "o": [
-      "Mucus",
-      "Mixed secretion",
-      "Serous secretion rich in enzymes",
-      "No secretion"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الغدد النكفية (parotid) إفرازها مَصلي فيه إنزيمات، وتحت اللسان مخاطي، وتحت الفك مختلط، والغدد الشدقية مخاطية."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "Saliva is composed of about:",
-     "o": [
-      "90% water",
-      "95% water",
-      "99.5% water",
-      "80% water"
-     ],
-     "a": 2,
-     "why": "المحاضرة: اللعاب 99.5% ماء و0.5% أملاح وبروتينات (إنزيمات)."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "The secondary secretion of saliva in the ducts is:",
-     "o": [
-      "Isotonic",
-      "Hypertonic",
-      "Protein-free only",
-      "Hypotonic"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الإفراز الأولي في العنبات isotonic، والثانوي في القنوات hypotonic."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "The stages of swallowing (deglutition) are:",
-     "o": [
-      "Oral and gastric only",
-      "Oral, pharyngeal, esophageal",
-      "Pharyngeal and gastric",
-      "Esophageal and intestinal"
-     ],
-     "a": 1,
-     "why": "المحاضرة: البلع تلات مراحل: فموية إرادية، بلعومية لا إرادية، ومريئية لا إرادية."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The swallowing center is located in the:",
-     "o": [
-      "Medulla oblongata",
-      "Cerebral cortex",
-      "Cerebellum",
-      "Hypothalamus"
-     ],
-     "a": 0,
-     "why": "المحاضرة: مركز البلع في النخاع المستطيل (medulla oblongata)، والمرحلة البلعومية لا إرادية."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Which of the following is a function of the stomach?",
-     "o": [
-      "Storage of food and formation of chyme",
-      "Absorption of most nutrients",
-      "Secretion of bile",
-      "Production of insulin"
-     ],
-     "a": 0,
-     "why": "المحاضرة: وظايف المعدة: تخزين، هضم البروتينات بالحمض والإنزيمات، خلط، وتكوين الكيموس السائل."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "Intrinsic factor secreted by the stomach is essential for absorption of:",
-     "o": [
-      "Iron",
-      "Calcium",
-      "Vitamin B12",
-      "Vitamin C"
-     ],
-     "a": 2,
-     "why": "المحاضرة: العامل الداخلي ضروري لامتصاص فيتامين B12، ونقصه بيسبب أنيميا."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Hydrochloric acid in the stomach does all of the following EXCEPT:",
-     "o": [
-      "Activating pepsinogen",
-      "Killing microorganisms",
-      "Helping calcium and iron absorption",
-      "Digesting carbohydrates"
-     ],
-     "a": 3,
-     "why": "المحاضرة: وظايف الحمض: تنشيط البيبسينوجين، قتل الميكروبات، مساعدة امتصاص الكالسيوم والحديد، تعطيل الأميليز، وإذابة الأكل. هضم الكربوهيدرات مش منه."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "Soluble mucus in the stomach is secreted by:",
-     "o": [
-      "Surface epithelium",
-      "Neck cells and lubricates chyme",
-      "Chief cells",
-      "Parietal cells"
-     ],
-     "a": 1,
-     "why": "المحاضرة: المخاط الذائب من خلايا العنق وبيزيّت الكيموس وبيتحكم فيه العصب المبهم، وغير الذائب من الظهارة السطحية لحماية المخاطية."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "During vomiting, the stomach is:",
-     "o": [
-      "Strongly contracted",
-      "Relaxed and squeezed to evacuate food",
-      "Unaffected",
-      "Empty and closed"
-     ],
-     "a": 1,
-     "why": "المحاضرة: في القيء عضلات التنفس (الحجاب وعضلات البطن) بتنقبض، والمعدة بتكون مرتخية وبتتضغط لتفريغ الأكل."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "Which of the following is a cause of vomiting?",
-     "o": [
-      "Cold weather",
-      "Low blood glucose only",
-      "Iron deficiency",
-      "Increased intracranial pressure"
-     ],
-     "a": 3,
-     "why": "المحاضرة: أسباب القيء: تمدد أو تهيج ميكانيكي، مواد كيميائية وأدوية، ارتفاع ضغط المخ، وأسباب نفسية. ومن آثاره الجفاف."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "Diarrhea is defined as:",
-     "o": [
-      "Delayed defecation",
-      "Absence of stool",
-      "Passage of increased fluid fecal matter with increased frequency",
-      "Blood in stool only"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الإسهال هو خروج براز سائل بكمية أكبر وعدد مرات أكثر، وأسبابه تهيج، عدوى، osmotic، وسموم."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Constipation may be caused by all of the following EXCEPT:",
-     "o": [
-      "Increased dietary fibre",
-      "Decreased colon motility",
-      "A low bulk diet",
-      "Ignoring the urge to defecate"
-     ],
-     "a": 0,
-     "why": "المحاضرة: أسباب الإمساك: تجاهل الحاجة، قلة حركة القولون (كبر السن، انفعال، أكل قليل الألياف)، انسداد بورم أو تشنج، وضعف منعكس التبرز. الألياف الزيادة مش سبب."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Bile is formed in amounts of about:",
-     "o": [
-      "0.5–1 L/day",
-      "0.1–0.2 L/day",
-      "2–3 L/day",
-      "5 L/day"
-     ],
-     "a": 0,
-     "why": "المحاضرة: تكوين الصفراء 0.5–1 لتر يومياً، وبتحتوي أملاح صفراوية وكوليسترول وليسيثين وبيليروبين."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Jaundice appears when total bilirubin exceeds:",
-     "o": [
-      "1 mg%",
-      "5 mg%",
-      "2 mg%",
-      "10 mg%"
-     ],
-     "a": 2,
-     "why": "المحاضرة: البيليروبين الكلي الطبيعي أقل من 1 مجم%، واليرقان بيبدأ يبان لما يعدي 2 مجم%."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Bilirubin that has not been conjugated in the liver is called:",
-     "o": [
-      "Direct bilirubin",
-      "Urobilinogen",
-      "Bile salt",
-      "Indirect (unconjugated) bilirubin"
-     ],
-     "a": 3,
-     "why": "المحاضرة: البيليروبين نوعين: غير مقترن (غير مباشر) ومقترن (مباشر)."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "Which enzyme is found in saliva?",
-     "o": [
-      "Pepsin",
-      "Amylase",
-      "Trypsin",
-      "Lipase"
-     ],
-     "a": 1,
-     "why": "المحاضرة: اللعاب فيه الأميليز لهضم الكربوهيدرات، والبيبسين من المعدة والتريبسين من البنكرياس."
-    }
-   ]
-  },
-  "assets/summaries/physio-kidney-v1.pdf": {
-   "title": "فسيولوجي — المحاضرة ١٠: Kidney",
-   "source": "kidney.pptx",
-   "q": [
-    {
-     "n": 1,
-     "k": "mcq",
-     "t": "The kidneys lie:",
-     "o": [
-      "Inside the peritoneal cavity",
-      "Behind the liver",
-      "In the pelvis",
-      "On the posterior abdominal wall outside the peritoneal cavity"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الكليتين على الحائط الخلفي للبطن خارج التجويف البريتوني."
-    },
-    {
-     "n": 2,
-     "k": "mcq",
-     "t": "The weight of one adult kidney is about:",
-     "o": [
-      "50 g",
-      "150 g",
-      "100 g",
-      "300 g"
-     ],
-     "a": 1,
-     "why": "المحاضرة: وزن الكلية في البالغ حوالي 150 جرام وحجمها قد كف اليد المقفولة."
-    },
-    {
-     "n": 3,
-     "k": "mcq",
-     "t": "The structures entering the kidney at the hilum are:",
-     "o": [
-      "Five",
-      "Three",
-      "Four",
-      "Two"
-     ],
-     "a": 0,
-     "why": "المحاضرة: اللي بيدخل من الهيلس خمسة: شريان ووريد ولمف وأعصاب وحالب."
-    },
-    {
-     "n": 4,
-     "k": "mcq",
-     "t": "The functional unit of the kidney is the:",
-     "o": [
-      "Collecting duct",
-      "Glomerulus",
-      "Nephron",
-      "Renal pyramid"
-     ],
-     "a": 2,
-     "why": "المحاضرة: النيفرون هو الوحدة الوظيفية، وكل نيفرون لوحده قادر يكوّن بول."
-    },
-    {
-     "n": 5,
-     "k": "mcq",
-     "t": "The correct order of nephron parts is:",
-     "o": [
-      "Bowman's capsule → glomerulus → loop of Henle → proximal tubule",
-      "Collecting ducts → distal tubule → loop of Henle → proximal tubule",
-      "Glomerulus → Bowman's capsule → proximal tubule → loop of Henle → distal tubule → collecting ducts",
-      "Proximal tubule → glomerulus → Bowman's capsule"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الترتيب: الكبيبة، كبسولة بومان، الأنبوبة الملتوية الدانية، عروة هنلي، الأنبوبة الملتوية القاصية، القنوات الجامعة."
-    },
-    {
-     "n": 6,
-     "k": "mcq",
-     "t": "Which part of the nephron reabsorbs the largest amount?",
-     "o": [
-      "The glomerulus",
-      "Bowman's capsule",
-      "The collecting duct",
-      "The proximal convoluted tubule"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الأنبوبة الدانية بتعيد امتصاص أكتر حاجة، والكبيبة بتفلتر، والقناة الجامعة آخر محطة قبل الحوض."
-    },
-    {
-     "n": 7,
-     "k": "mcq",
-     "t": "Which of the following is NOT a function of the kidney?",
-     "o": [
-      "Regulation of arterial pressure",
-      "Production of bile",
-      "Regulation of acid-base balance",
-      "Regulation of erythrocyte production"
-     ],
-     "a": 1,
-     "why": "المحاضرة: وظايف الكلى الخمسة: اتزان الماء والأملاح، إخراج الفضلات، تنظيم ضغط الدم، الاتزان الحمضي القاعدي، وتنظيم إنتاج كرات الدم الحمراء بالإريثروبويتين. الصفراء من الكبد."
-    },
-    {
-     "n": 8,
-     "k": "mcq",
-     "t": "The kidney regulates erythrocyte production through:",
-     "o": [
-      "Erythropoietin",
-      "Renin",
-      "Aldosterone",
-      "Vitamin D"
-     ],
-     "a": 0,
-     "why": "المحاضرة: الكلية بتنظّم إنتاج الكرات الحمراء عن طريق الإريثروبويتين."
-    },
-    {
-     "n": 9,
-     "k": "mcq",
-     "t": "Glomerular filtration produces a filtrate that is:",
-     "o": [
-      "Nearly free of proteins and without blood cells",
-      "Rich in proteins",
-      "Rich in blood cells",
-      "Identical to plasma"
-     ],
-     "a": 0,
-     "why": "المحاضرة: السائل المترشح شبه خالي من البروتين وكرات الدم مش بتترشح، فوجود بروتين أو دم في البول معناه إن الفلتر اتأذى."
-    },
-    {
-     "n": 10,
-     "k": "mcq",
-     "t": "The three processes of urine formation in order are:",
-     "o": [
-      "Secretion → filtration → reabsorption",
-      "Reabsorption → secretion → filtration",
-      "Filtration → reabsorption → secretion",
-      "Filtration → secretion → reabsorption"
-     ],
-     "a": 2,
-     "why": "المحاضرة: ترشيح في الكبيبة، ثم إعادة امتصاص من الأنبوبة للدم، ثم إفراز من الدم للتجويف الأنبوبي."
-    },
-    {
-     "n": 11,
-     "k": "mcq",
-     "t": "Tubular secretion means:",
-     "o": [
-      "Movement of solutes from the filtrate to the blood",
-      "What finally leaves in urine",
-      "Filtration at the glomerulus",
-      "Movement of solutes from the peritubular capillaries into the tubular lumen"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الإفراز نقل من الدم للتجويف الأنبوبي، أما الإخراج فهو اللي بيطلع في البول فعلاً."
-    },
-    {
-     "n": 12,
-     "k": "mcq",
-     "t": "The hydrostatic pressure of the peritubular capillary bed is about:",
-     "o": [
-      "5 mmHg",
-      "13 mmHg",
-      "25 mmHg",
-      "60 mmHg"
-     ],
-     "a": 1,
-     "why": "المحاضرة: ضغطه حوالي 13 مم زئبق، وده ضغط واطي بيسمح للسائل يرجع من النسيج للدم."
-    },
-    {
-     "n": 13,
-     "k": "mcq",
-     "t": "Which force drives glomerular filtration?",
-     "o": [
-      "Osmotic pressure of plasma proteins",
-      "Hydrostatic pressure in the glomerular capillary",
-      "Oncotic pressure in Bowman's capsule",
-      "Venous pressure"
-     ],
-     "a": 1,
-     "why": "المحاضرة: الضغط الهيدروستاتيك هو اللي بيدفع السائل للكبسولة، والضغط الأسموزي للبروتينات بيسحبه لجوه، وصافي الترشيح = الفرق بينهم."
-    },
-    {
-     "n": 14,
-     "k": "mcq",
-     "t": "The excretion equation is:",
-     "o": [
-      "Excretion = filtration + reabsorption − secretion",
-      "Excretion = filtration + reabsorption + secretion",
-      "Excretion = reabsorption + secretion",
-      "Excretion = filtration − reabsorption + secretion"
-     ],
-     "a": 3,
-     "why": "المحاضرة: معدل الإخراج = معدل الترشيح − معدل إعادة الامتصاص + معدل الإفراز."
-    },
-    {
-     "n": 15,
-     "k": "mcq",
-     "t": "The more accurate index of renal function is:",
-     "o": [
-      "Blood urea",
-      "Urine specific gravity",
-      "Plasma creatinine",
-      "Blood pH"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الكرياتينين أدق مؤشر لأن اليوريا بتتأثر بالبروتين في الأكل واستقلاب الكبد والتروية."
-    },
-    {
-     "n": 16,
-     "k": "mcq",
-     "t": "Polyuria may be caused by all of the following EXCEPT:",
-     "o": [
-      "Acute renal failure",
-      "Diabetes insipidus",
-      "Chronic nephritis",
-      "Diabetes mellitus"
-     ],
-     "a": 0,
-     "why": "المحاضرة: زيادة البول في السكر والبول السكري (نقص ADH) والالتهاب الكلوي المزمن. أما الفشل الكلوي الحاد فبيسبب قلة البول أو انقطاعه."
-    },
-    {
-     "n": 17,
-     "k": "mcq",
-     "t": "Anuria means:",
-     "o": [
-      "Complete absence of urine",
-      "Decreased urine volume",
-      "Increased urine volume",
-      "Painful urination"
-     ],
-     "a": 0,
-     "why": "المحاضرة: قلة البول oliguria، وانقطاعه التام anuria زي ما بيحصل في الفشل الكلوي الحاد."
-    },
-    {
-     "n": 18,
-     "k": "mcq",
-     "t": "Acute renal failure is:",
-     "o": [
-      "Irreversible",
-      "Develops over years",
-      "Usually reversible and develops over days to weeks",
-      "Always due to obstruction"
-     ],
-     "a": 2,
-     "why": "المحاضرة: الفشل الحاد فقدان مفاجئ لوظيفة الكلية وبيتطور في أيام أو أسابيع، وعادةً قابل للرجوع، أما المزمن فغير قابل للرجوع وبيتطور على مدى سنين."
-    },
-    {
-     "n": 19,
-     "k": "mcq",
-     "t": "Anaemia in chronic renal failure is due to:",
-     "o": [
-      "Iron deficiency",
-      "Blood loss",
-      "Increased haemolysis",
-      "Decreased erythropoietin secretion"
-     ],
-     "a": 3,
-     "why": "المحاضرة: الأنيميا في الفشل المزمن بسبب قلة الإريثروبويتين، ولين العظام بسبب قلة فيتامين D3 النشط."
-    },
-    {
-     "n": 20,
-     "k": "mcq",
-     "t": "The first-choice imaging in this lecture is:",
-     "o": [
-      "Plain X-ray",
-      "Intravenous pyelography (IVP)",
-      "CT scan",
-      "MRI"
-     ],
-     "a": 1,
-     "why": "المحاضرة: التصوير: أشعة عادية للحصوات، والـ IVP هو التصوير الوريدي أول اختيار."
-    }
-   ]
-  },
   "assets/summaries/biochem-lecture-01-carbohydrates.pdf": {
    "title": "بيوكيمستري — المحاضرة ١: Carbohydrates",
    "source": "W01 Lecture 1_BIO.pdf",
@@ -4253,6 +1593,2932 @@
      ],
      "a": 0,
      "why": "المحاضرة: الطريقة الكمية بتحسب الطاقة والعناصر في كل أكل باستخدام برامج تحليل غذائي أو جداول تركيب الأغذية وتقارنها بالـ RDI، وهي مكلفة ومستهلكة للوقت إلا لو فيه وسائل حساب."
+    }
+   ]
+  },
+  "assets/summaries/biochem-lecture-07-vitamins.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٧: Vitamins",
+   "source": "W08 7- Vitamins.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Vitamins are organic compounds that the body needs in:",
+     "o": [
+      "Large amounts",
+      "Very small amounts",
+      "Amounts equal to carbohydrates",
+      "No specific amount"
+     ],
+     "a": 1,
+     "why": "المحاضرة بتقول إن الفيتامينات مركبات عضوية الجسم محتاجها بكميات صغيرة جدًا، وبتفرق عن الكارب والدهون إنها مش بتدّي طاقة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is a fat-soluble vitamin?",
+     "o": [
+      "Vitamin C",
+      "Vitamin B1",
+      "Vitamin D",
+      "Folic acid"
+     ],
+     "a": 2,
+     "why": "الفيتامينات اللي بتدوب في الدهون أربعة بس: A و D و E و K، أما C و B complex فبتدوب في الماء."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A feature that distinguishes fat-soluble vitamins from water-soluble vitamins is that they:",
+     "o": [
+      "Are rapidly excreted in urine",
+      "Need bile salts for absorption",
+      "Are not stored in the body",
+      "Rarely cause toxicity"
+     ],
+     "a": 1,
+     "why": "الجدول في المحاضرة بيقول إن الفيتامينات الدهنية محتاجة أملاح عصارة (bile salts) للامتصاص، وبتتخزن في دهن الجسم، وبتعمل تسمم لو زادت."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Water-soluble vitamins are characterized by being:",
+     "o": [
+      "Stored in body fat",
+      "Toxic when taken in excess",
+      "Dependent on bile salts for absorption",
+      "Not stored, and rapidly excreted in urine"
+     ],
+     "a": 3,
+     "why": "الفيتامينات الذائبة في الماء مش بتتخزن، وبتتطرد بسرعة في البول، وعشان كده التسمم منها نادر."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Vitamin C is chemically known as:",
+     "o": [
+      "Retinol",
+      "L-ascorbic acid",
+      "Thiamine",
+      "Tocopherol"
+     ],
+     "a": 1,
+     "why": "اسم فيتامين C الكيميائي هو L-ascorbic acid. Retinol ده فيتامين A، وThiamine هو B1، وTocopherol هو فيتامين E."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A major function of vitamin C is:",
+     "o": [
+      "Formation of blood clotting factors",
+      "Formation of myelin sheath",
+      "Formation of collagen protein",
+      "Regulation of serum calcium"
+     ],
+     "a": 2,
+     "why": "فيتامين C أساسي في تكوين الكولاجين، وكمان بيشتغل كمضاد أكسدة وبيساعد على امتصاص الحديد."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Deficiency of vitamin C causes:",
+     "o": [
+      "Scurvy",
+      "Beriberi",
+      "Pellagra",
+      "Rickets"
+     ],
+     "a": 0,
+     "why": "نقص فيتامين C بيعمل مرض الأسقربوط (Scurvy): نزيف اللثة، خلل في تكوين العضم والأسنان، وضعف التئام الجروح، وأنيميا بسبب قلة امتصاص الحديد."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Vitamin B1 (thiamine) acts as a co-enzyme in carbohydrate metabolism in the form of:",
+     "o": [
+      "NAD",
+      "NADP",
+      "Pyridoxal phosphate",
+      "Thiamine pyrophosphate (TPP)"
+     ],
+     "a": 3,
+     "why": "فيتامين B1 بيتحول لـ thiamine pyrophosphate (TPP) وهو اللي بيشتغل كوإنزيم في تفاعلات التمثيل الغذائي للكاربوهيدرات."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Deficiency of vitamin B1 causes:",
+     "o": [
+      "Beriberi",
+      "Scurvy",
+      "Pellagra",
+      "Osteomalacia"
+     ],
+     "a": 0,
+     "why": "نقص B1 بيعمل Beriberi: ضعف في تمثيل الكارب، وطاقة أقل، وخلل في وظايف الخلايا العصبية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Pellagra is characterized by the 4 Ds, which are:",
+     "o": [
+      "Diarrhea, Dehydration, Dementia, Death",
+      "Dermatitis, Deafness, Dementia, Death",
+      "Diarrhea, Dermatitis, Dementia, Death",
+      "Diarrhea, Dermatitis, Dystrophy, Death"
+     ],
+     "a": 2,
+     "why": "نقص النياسين (B3) بيعمل Pellagra بأربع D: إسهال، التهاب جلد، خرف (dementia)، والموت لو ماعالجش. بيصيب الجلد والجهاز الهضمي والجهاز العصبي المركزي."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "People who depend on corn as a major source of protein develop pellagra because corn is deficient in:",
+     "o": [
+      "Niacin and tryptophan",
+      "Riboflavin and methionine",
+      "Thiamine and lysine",
+      "Folate and vitamin B12"
+     ],
+     "a": 0,
+     "why": "الذرة ناقصة في النياسين والتريبتوفان مع بعض، فاللي بيعتمد عليها كبروتين أساسي بيجيله Pellagra."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Convulsions in vitamin B6 deficiency occur because vitamin B6 is needed for the formation of:",
+     "o": [
+      "Dopamine",
+      "Acetylcholine",
+      "GABA",
+      "Serotonin"
+     ],
+     "a": 2,
+     "why": "B6 مطلوب لتكوين GABA اللي هو الناقل العصبي المثبّط في المخ، فنقصه بيعمل تشنجات."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Folic acid (vitamin B9) functions mainly as:",
+     "o": [
+      "Carrier of one-carbon atoms in the synthesis of DNA and RNA",
+      "Co-enzyme in carbohydrate metabolism",
+      "Antioxidant in cell membranes",
+      "Activator of blood clotting factors"
+     ],
+     "a": 0,
+     "why": "الفوليك أسيد بيشتغل كناقل لذرة كربون واحدة في تكوين DNA و RNA، وعشان كده نقصه بيأثر على تكوين الخلايا ومنها خلايا الدم."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The most common neural tube defect caused by folate deficiency is:",
+     "o": [
+      "Anencephaly",
+      "Cleft palate",
+      "Spina bifida",
+      "Hydrocephalus"
+     ],
+     "a": 2,
+     "why": "أشهر عيب في الأنبوبة العصبية هو spina bifida، وهو عدم اكتمال إغلاق الفقرات والأغشية حول النخاع الشوكي."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "For vitamin B12 to be absorbed, it must combine in the GIT with:",
+     "o": [
+      "Bile salts",
+      "Intrinsic factor",
+      "Gastric acid",
+      "Pepsin"
+     ],
+     "a": 1,
+     "why": "B12 لازم يتحد مع الـ intrinsic factor في الجهاز الهضمي عشان يتمتص، وضمور الغشاء المخاطي للمعدة بيقلل الـ intrinsic factor وبالتالي يقل الامتصاص."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The nervous manifestations of vitamin B12 deficiency are due to lack of myelin sheath formation, because B12 is required for synthesis of:",
+     "o": [
+      "GABA",
+      "Collagen",
+      "Osteocalcin",
+      "Methionine"
+     ],
+     "a": 3,
+     "why": "B12 مطلوب لتكوين حمض الأمينو ميثيونين اللي بيدخل في تكوين غلاف الميالين، ونقصه بيعمل التهاب أعصاب طرفية. وكمان نقصه بيعمل أنيميا ضخمة الخلايا (pernicious anemia)."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Vitamin A deficiency affects the eye and causes:",
+     "o": [
+      "Night blindness and xerophthalmia",
+      "Cataract and glaucoma",
+      "Keratoconus",
+      "Diabetic retinopathy"
+     ],
+     "a": 0,
+     "why": "نقص فيتامين A بيعمل العشا الليلي (night blindness) بسبب خلل في التكيّف مع الظلام، وجفاف وخشونة في القرنية (xerophthalmia)."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Vitamin D deficiency in children leads to:",
+     "o": [
+      "Scurvy",
+      "Osteomalacia",
+      "Rickets",
+      "Beriberi"
+     ],
+     "a": 2,
+     "why": "نقص فيتامين D عند الأطفال بيعمل كساح (Rickets) بتشوهات في العضم، وعند الكبار بيعمل لين العظام (osteomalacia)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Vitamin E deficiency in premature infants leads to:",
+     "o": [
+      "Bleeding tendency",
+      "Night blindness",
+      "Rickets",
+      "Hemolytic anemia"
+     ],
+     "a": 3,
+     "why": "فيتامين E مضاد أكسدة بيحمي كرات الدم من الأكسدة، فنقصه بيعمل تكسّر في كرات الدم (hemolytic anemia) خصوصًا في الأطفال المبتسرين، وكمان ممكن يعمل عقم."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Vitamin K deficiency is common in newborn infants because:",
+     "o": [
+      "Their liver cannot synthesize clotting factors",
+      "Their intestine is sterile, so bacterial synthesis of vitamin K is absent",
+      "They lack bile salts",
+      "Their diet lacks green leafy vegetables"
+     ],
+     "a": 1,
+     "why": "أمعاء المولود جديدة ومعقّمة، والبكتيريا في الأمعاء هي المصدر الأساسي لفيتامين K، فبالتالي بيبقى معرّض للنزيف. ونفس الحكاية بتحصل مع الاستخدام الطويل للمضادات الحيوية."
+    }
+   ]
+  },
+  "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
+   "source": "W04 blood 3.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Blood group antigens are:",
+     "o": [
+      "Genetically determined antigens on the red cell membrane",
+      "Proteins in plasma",
+      "Enzymes in platelets",
+      "Hormones in serum"
+     ],
+     "a": 0,
+     "why": "المحاضرة: فصائل الدم antigens وراثية على غشاء الكرات الحمراء، وأهمها ABO و Rh."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The percentage of people with blood group A is about:",
+     "o": [
+      "10%",
+      "5%",
+      "40%",
+      "45%"
+     ],
+     "a": 2,
+     "why": "المحاضرة: A عند 40% من الناس، B عند 10%، AB عند 5%، و O عند 45%."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The percentage of people with no A or B antigen (group O) is about:",
+     "o": [
+      "5%",
+      "40%",
+      "10%",
+      "45%"
+     ],
+     "a": 3,
+     "why": "المحاضرة: 45% من الناس ماعندهمش لا A ولا B، ودول فصيلة O."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "ABO blood grouping is used medico-legally to:",
+     "o": [
+      "Prove paternity",
+      "Exclude that a person is the father",
+      "Diagnose anemia",
+      "Determine Rh type"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الفصيلة تنفي الأبوة لكن ما تثبتهاش، لأن ناس كتير بيشاركوا نفس الفصيلة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The Rh antigen (D factor) is present in about what percentage of the population?",
+     "o": [
+      "85%",
+      "50%",
+      "15%",
+      "95%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: 85% عندهم عامل D وبالتالي Rh positive، و15% Rh negative."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A person with Rh-negative blood normally has:",
+     "o": [
+      "Anti-D antibodies in plasma",
+      "Both A and B antigens",
+      "No anti-D antibodies in plasma",
+      "No ABO antigens"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الشخص Rh سالب ما عندوش أجسام مضادة للـ D بشكل طبيعي، وبيتكوّن عنده لو اتلقّح بدم Rh موجب."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The universal blood donor is:",
+     "o": [
+      "Group AB",
+      "Group B",
+      "Group A",
+      "Group O"
+     ],
+     "a": 3,
+     "why": "المحاضرة: O مانح عام، و AB مستقبل عام."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The universal recipient blood group is:",
+     "o": [
+      "O",
+      "AB",
+      "B",
+      "A"
+     ],
+     "a": 1,
+     "why": "المحاضرة: AB مستقبل عام لأنه ماعندوش أجسام مضادة ضد A ولا B."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Erythroblastosis fetalis occurs when:",
+     "o": [
+      "An Rh-negative sensitized mother carries an Rh-positive fetus",
+      "An Rh-positive mother carries an Rh-negative fetus",
+      "Both parents are Rh negative",
+      "The mother is group O"
+     ],
+     "a": 0,
+     "why": "المحاضرة: لما الأم Rh سالب تكون متحسسة، والأجسام المضادة IgG بتعدي المشيمة للجنين Rh الموجب فبتكسّر كراته."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "In erythroblastosis fetalis, the first baby usually:",
+     "o": [
+      "Is severely affected",
+      "Is born dead",
+      "Escapes the damage",
+      "Has kernicterus"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الطفل الأول عادةً بينجو، واللي بعده بيتأثروا، إلا لو الأم كانت متحسسة قبل كده من نقل دم."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Kernicterus is caused by:",
+     "o": [
+      "Iron deposition in the brain",
+      "Excess platelets",
+      "High blood glucose",
+      "Bilirubin reaching the brain of the fetus"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البيليروبين بيوصل للمخ لأن حاجز المخ عند الجنين لسه مش مكتمل، فبيحصل تلف اسمه kernicterus."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "To prevent sensitization, an Rh-negative mother who delivers an Rh-positive baby is given:",
+     "o": [
+      "Rh-positive blood",
+      "Anti-D antibodies immediately after delivery",
+      "Iron supplements",
+      "Vitamin B12"
+     ],
+     "a": 1,
+     "why": "المحاضرة: بيتدي لها أجسام مضادة anti-D بعد الولادة فوراً عشان تعادل كرات الجنين الموجبة اللي دخلت دمها وتمنع التحسس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Transfused blood should not be stored for more than:",
+     "o": [
+      "21 days at 4 °C",
+      "7 days at 4 °C",
+      "30 days at room temperature",
+      "60 days at 4 °C"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الدم المنقول لازم يكون طازج، ومش متخزن أكتر من 21 يوم على 4 درجات."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The first effect of an incompatible transfusion is:",
+     "o": [
+      "Increased platelet count",
+      "Immediate polycythemia",
+      "Agglutination of donor red cells then hemolysis",
+      "Leucopenia"
+     ],
+     "a": 2,
+     "why": "المحاضرة: أول حاجة تحصل هي تلازن كرات الدم المنقولة بواسطة أجسام المستقبل، وبعدها انحلالها."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Hyperkalemia after incompatible transfusion is dangerous because it causes:",
+     "o": [
+      "Jaundice",
+      "Hypertension",
+      "Anemia",
+      "Cardiac arrhythmia"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البوتاسيوم بيتحرر من الكرات المتحللة، وده ممكن يعمل اضطراب في نظم القلب."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Blockage of renal tubules after hemolysis is caused by:",
+     "o": [
+      "Bilirubin crystals",
+      "Acid hematin formed from filtered haemoglobin",
+      "Platelet aggregates",
+      "Calcium salts"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الهيموجلوبين بيتفلتر في الكبيبات ويكوّن acid hematin اللي بيسد الأنابيب الكلوية وممكن يؤدي لفشل كلوي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The normal platelet count is about:",
+     "o": [
+      "300,000/mm³",
+      "150,000/mm³",
+      "50,000/mm³",
+      "600,000/mm³"
+     ],
+     "a": 0,
+     "why": "المحاضرة: العدد الطبيعي للصفائح حوالي 300,000 في المم³، وحجمها 2–4 ميكرون."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Platelets are formed in the bone marrow from:",
+     "o": [
+      "Plasma cells",
+      "Reticulocytes",
+      "Megakaryocytes",
+      "Lymphocytes"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الصفائح بتتكوّن من خلايا عملاقة اسمها megakaryocytes، وعمرها حوالي 8 أيام."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which of the following is the correct order of hemostasis?",
+     "o": [
+      "Clot formation → vasoconstriction → platelet plug → clot dissolution",
+      "Clot dissolution → vasoconstriction → platelet plug → clot formation",
+      "Platelet plug → vasoconstriction → clot dissolution → clot formation",
+      "Vasoconstriction → platelet plug → clot formation → clot dissolution"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الخطوات: انقباض الوعاء، ثم السدادة الصفيحية المؤقتة، ثم تحويلها لجلطة نهائية بخيوط الفبرين، وأخيراً إذابة الجلطة بالبلازمين."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The normal white blood cell count in an adult is:",
+     "o": [
+      "1,000–3,000/mm³",
+      "4,000–11,000/mm³",
+      "20,000–30,000/mm³",
+      "100,000–300,000/mm³"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العدد الطبيعي 4000–11000 كرية بيضاء في المم³، وبتتكوّن في نخاع العظم. والـ leucocytosis بيوصل 20,000، والـ leukemia تكاثر خبيث غير منضبط."
+    }
+   ]
+  },
+  "assets/summaries/physio-cardiovascular-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٥: Cardiovascular System",
+   "source": "W05 cvs.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which of the following is one of the three basic components of the circulatory system?",
+     "o": [
+      "The lungs",
+      "The heart",
+      "The kidneys",
+      "The liver"
+     ],
+     "a": 1,
+     "why": "المحاضرة: مكونات الدورة الدموية التلاتة هي القلب (المضخة) والأوعية الدموية (الممر) والدم (وسط النقل)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The base of the heart lies:",
+     "o": [
+      "To the left of the sternum",
+      "Below the diaphragm",
+      "Behind the vertebrae",
+      "To the right of the sternum"
+     ],
+     "a": 3,
+     "why": "المحاضرة: قاعدة القلب على يمين القص، والقمة على شماله، والقلب في التجويف الصدري بين القص والفقرات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The left heart acts as:",
+     "o": [
+      "A pressure pump against high resistance",
+      "A volume pump against low resistance",
+      "A reservoir only",
+      "A suction pump"
+     ],
+     "a": 0,
+     "why": "المحاضرة: القلب الأيمن مضخة حجم ضد مقاومة قليلة (للرئتين)، والأيسر مضخة ضغط ضد مقاومة عالية (للأعضاء الطرفية)."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The main function of the atrium is:",
+     "o": [
+      "To pump blood to the tissues",
+      "To close the semilunar valves",
+      "To act as a blood reservoir",
+      "To generate the action potential"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأذين خزان للدم، والبطين هو القوة الرئيسية اللي بتدفع الدم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Atrioventricular valves prevent backflow of blood during:",
+     "o": [
+      "Diastole",
+      "Both phases",
+      "Systole",
+      "Filling only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الصمامات الأذينية البطينية (ثلاثي الشرف والميترالي) بتمنع الرجوع أثناء الانقباض، والهلالية (الأورطي والرئوي) أثناء الانبساط."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "About what percentage of cardiac muscle cells are contractile?",
+     "o": [
+      "99%",
+      "75%",
+      "50%",
+      "100%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الخلايا القابضة 99% وبتعمل الشغل الميكانيكي للضخ، و1% خلايا منظِّمة بتولد النبضة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which of the following is NOT one of the four physiological properties of the heart?",
+     "o": [
+      "Autorhythmicity",
+      "Conductivity",
+      "Excitability",
+      "Elasticity"
+     ],
+     "a": 3,
+     "why": "الخصائص الأربعة: الاستثارة، التوصيل، التنظيم الذاتي للنبض، والانقباضية. المطاطية مش منهم."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The normal pacemaker of the heart is the:",
+     "o": [
+      "AV node",
+      "SA node",
+      "Bundle of His",
+      "Purkinje fibres"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العقدة الجيبية الأذينية هي منظم النبض الطبيعي لأنها أسرع معدل تفريغ."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The SA node is located:",
+     "o": [
+      "At the base of the right atrium near the septum",
+      "In the right atrium at the opening of the superior vena cava",
+      "In the interventricular septum",
+      "In the left atrium"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العقدة الجيبية في الأذين الأيمن عند فتحة الوريد الأجوف العلوي، ومعدلها 90–110 نبضة/دقيقة."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The only conducting pathway between atria and ventricles is the:",
+     "o": [
+      "AV node",
+      "SA node",
+      "Purkinje system",
+      "Bundle of His"
+     ],
+     "a": 0,
+     "why": "المحاضرة: العقدة الأذينية البطينية هي المسار الوحيد للتوصيل بين الأذينين والبطينين، ومعدلها 40–60."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The inherent rate of the AV bundle (Bundle of His) is about:",
+     "o": [
+      "90–110/min",
+      "40–60/min",
+      "20–40/min",
+      "10–20/min"
+     ],
+     "a": 2,
+     "why": "المحاضرة: معدل حزمة هيس 20–40 نبضة/دقيقة، والعقدة الأذينية البطينية 40–60، والجيبية 90–110."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The P wave of the ECG represents:",
+     "o": [
+      "Ventricular depolarization",
+      "Atrial repolarization",
+      "Ventricular repolarization",
+      "Atrial depolarization"
+     ],
+     "a": 3,
+     "why": "المحاضرة: P = إزالة استقطاب الأذينين، QRS = إزالة استقطاب البطينين، T = إعادة استقطاب البطينين."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "About what percentage of ventricular filling occurs passively before atrial systole?",
+     "o": [
+      "20%",
+      "50%",
+      "100%",
+      "80%"
+     ],
+     "a": 3,
+     "why": "المحاضرة: قبل انقباض الأذين بيكون حوالي 80% من امتلاء البطين حصل بشكل سلبي عبر الصمام المفتوح."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Parasympathetic stimulation has which effect on contractility?",
+     "o": [
+      "Positive inotropic on both atria and ventricles",
+      "No effect anywhere",
+      "Negative inotropic on atrial muscle only",
+      "Negative inotropic on ventricular muscle"
+     ],
+     "a": 2,
+     "why": "المحاضرة: نظير الودي بيقلل انقباضية عضلة الأذين، ومالوش تأثير على عضلة البطين، والودي والأدرينالين بيزودوا الانقباضية."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "At a heart rate of 75 beats/min, the duration of one cardiac cycle is:",
+     "o": [
+      "0.8 s",
+      "0.5 s",
+      "1.0 s",
+      "0.3 s"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الدورة 0.8 ثانية: انقباض 0.3 وانبساط 0.5."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The first heart sound is caused by:",
+     "o": [
+      "Closure of the aortic and pulmonary valves",
+      "Closure of the mitral and tricuspid valves at the start of ventricular systole",
+      "Opening of the AV valves",
+      "Atrial contraction"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الصوت الأول من غلق الصمامين الميترالي والثلاثي الشرف في بداية انقباض البطين، والثاني من غلق الأورطي والرئوي بعد نهاية الانقباض."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Cardiac output equals:",
+     "o": [
+      "Stroke volume ÷ heart rate",
+      "End diastolic volume × heart rate",
+      "Stroke volume × heart rate",
+      "Pulse pressure × heart rate"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النتاج القلبي = حجم الضربة × معدل القلب، وحجم الضربة = حجم نهاية الانبساط − حجم نهاية الانقباض."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The average resting cardiac output in a supine adult is about:",
+     "o": [
+      "2 L/min",
+      "5 L/min",
+      "10 L/min",
+      "20 L/min"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في الراحة حوالي 5 لتر/دقيقة (70 مل × 72 نبضة)، وبيوصل 20–25 في المجهود و40 عند الرياضيين المدربين."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "An increase in heart rate raises arterial blood pressure by increasing mainly:",
+     "o": [
+      "Systolic pressure",
+      "Central venous pressure",
+      "Pulse pressure",
+      "Diastolic pressure"
+     ],
+     "a": 3,
+     "why": "المحاضرة: زيادة المعدل بترفع الانبساطي أكتر من الانقباضي لأن وقت هبوط الضغط بيقل، فالـ pulse pressure بيقل. وزيادة حجم الضربة بترفع الانقباضي أكتر."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Baroreceptors are located in:",
+     "o": [
+      "The carotid sinuses and aortic arch",
+      "The right atrium",
+      "The pulmonary artery",
+      "The renal artery"
+     ],
+     "a": 0,
+     "why": "المحاضرة: المستقبلات الضاغطة في الجيب السباتي وقوس الأورطي، وهي حساسة للشد، وبتعدّل المقاومة الطرفية ومعدل القلب وحجم الضربة."
+    }
+   ]
+  },
+  "assets/summaries/physio-digestive-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٩: Digestive System",
+   "source": "W11 digestive system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The correct order of digestive processes is:",
+     "o": [
+      "Ingestion → absorption → digestion → excretion",
+      "Absorption → digestion → ingestion → excretion",
+      "Digestion → ingestion → excretion → absorption",
+      "Ingestion → digestion → absorption → excretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الهضم بيمشي: بلع (ingestion)، هضم كيميائي وميكانيكي، امتصاص، ثم إخراج."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The organs of the digestive system are divided into:",
+     "o": [
+      "Only glands",
+      "The alimentary tract and accessory organs and glands",
+      "The liver and the pancreas only",
+      "The mouth and the stomach only"
+     ],
+     "a": 1,
+     "why": "المحاضرة: أعضاء الجهاز الهضمي نوعين: القناة الهضمية، والأعضاء والغدد الملحقة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Mastication is important because it:",
+     "o": [
+      "Breaks food into smaller pieces as the first step of digestion",
+      "Absorbs nutrients",
+      "Secretes bile",
+      "Produces intrinsic factor"
+     ],
+     "a": 0,
+     "why": "المحاضرة: المضغ بيكسر الأكل لقطع صغيرة، وده أول خطوة في الهضم، وبيسهّل البلع وخلط اللعاب والتذوق."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The parotid glands secrete:",
+     "o": [
+      "Mucus",
+      "Mixed secretion",
+      "Serous secretion rich in enzymes",
+      "No secretion"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الغدد النكفية (parotid) إفرازها مَصلي فيه إنزيمات، وتحت اللسان مخاطي، وتحت الفك مختلط، والغدد الشدقية مخاطية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Saliva is composed of about:",
+     "o": [
+      "90% water",
+      "95% water",
+      "99.5% water",
+      "80% water"
+     ],
+     "a": 2,
+     "why": "المحاضرة: اللعاب 99.5% ماء و0.5% أملاح وبروتينات (إنزيمات)."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The secondary secretion of saliva in the ducts is:",
+     "o": [
+      "Isotonic",
+      "Hypertonic",
+      "Protein-free only",
+      "Hypotonic"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الإفراز الأولي في العنبات isotonic، والثانوي في القنوات hypotonic."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The stages of swallowing (deglutition) are:",
+     "o": [
+      "Oral and gastric only",
+      "Oral, pharyngeal, esophageal",
+      "Pharyngeal and gastric",
+      "Esophageal and intestinal"
+     ],
+     "a": 1,
+     "why": "المحاضرة: البلع تلات مراحل: فموية إرادية، بلعومية لا إرادية، ومريئية لا إرادية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The swallowing center is located in the:",
+     "o": [
+      "Medulla oblongata",
+      "Cerebral cortex",
+      "Cerebellum",
+      "Hypothalamus"
+     ],
+     "a": 0,
+     "why": "المحاضرة: مركز البلع في النخاع المستطيل (medulla oblongata)، والمرحلة البلعومية لا إرادية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following is a function of the stomach?",
+     "o": [
+      "Storage of food and formation of chyme",
+      "Absorption of most nutrients",
+      "Secretion of bile",
+      "Production of insulin"
+     ],
+     "a": 0,
+     "why": "المحاضرة: وظايف المعدة: تخزين، هضم البروتينات بالحمض والإنزيمات، خلط، وتكوين الكيموس السائل."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Intrinsic factor secreted by the stomach is essential for absorption of:",
+     "o": [
+      "Iron",
+      "Calcium",
+      "Vitamin B12",
+      "Vitamin C"
+     ],
+     "a": 2,
+     "why": "المحاضرة: العامل الداخلي ضروري لامتصاص فيتامين B12، ونقصه بيسبب أنيميا."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Hydrochloric acid in the stomach does all of the following EXCEPT:",
+     "o": [
+      "Activating pepsinogen",
+      "Killing microorganisms",
+      "Helping calcium and iron absorption",
+      "Digesting carbohydrates"
+     ],
+     "a": 3,
+     "why": "المحاضرة: وظايف الحمض: تنشيط البيبسينوجين، قتل الميكروبات، مساعدة امتصاص الكالسيوم والحديد، تعطيل الأميليز، وإذابة الأكل. هضم الكربوهيدرات مش منه."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Soluble mucus in the stomach is secreted by:",
+     "o": [
+      "Surface epithelium",
+      "Neck cells and lubricates chyme",
+      "Chief cells",
+      "Parietal cells"
+     ],
+     "a": 1,
+     "why": "المحاضرة: المخاط الذائب من خلايا العنق وبيزيّت الكيموس وبيتحكم فيه العصب المبهم، وغير الذائب من الظهارة السطحية لحماية المخاطية."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "During vomiting, the stomach is:",
+     "o": [
+      "Strongly contracted",
+      "Relaxed and squeezed to evacuate food",
+      "Unaffected",
+      "Empty and closed"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في القيء عضلات التنفس (الحجاب وعضلات البطن) بتنقبض، والمعدة بتكون مرتخية وبتتضغط لتفريغ الأكل."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which of the following is a cause of vomiting?",
+     "o": [
+      "Cold weather",
+      "Low blood glucose only",
+      "Iron deficiency",
+      "Increased intracranial pressure"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أسباب القيء: تمدد أو تهيج ميكانيكي، مواد كيميائية وأدوية، ارتفاع ضغط المخ، وأسباب نفسية. ومن آثاره الجفاف."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Diarrhea is defined as:",
+     "o": [
+      "Delayed defecation",
+      "Absence of stool",
+      "Passage of increased fluid fecal matter with increased frequency",
+      "Blood in stool only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الإسهال هو خروج براز سائل بكمية أكبر وعدد مرات أكثر، وأسبابه تهيج، عدوى، osmotic، وسموم."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Constipation may be caused by all of the following EXCEPT:",
+     "o": [
+      "Increased dietary fibre",
+      "Decreased colon motility",
+      "A low bulk diet",
+      "Ignoring the urge to defecate"
+     ],
+     "a": 0,
+     "why": "المحاضرة: أسباب الإمساك: تجاهل الحاجة، قلة حركة القولون (كبر السن، انفعال، أكل قليل الألياف)، انسداد بورم أو تشنج، وضعف منعكس التبرز. الألياف الزيادة مش سبب."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Bile is formed in amounts of about:",
+     "o": [
+      "0.5–1 L/day",
+      "0.1–0.2 L/day",
+      "2–3 L/day",
+      "5 L/day"
+     ],
+     "a": 0,
+     "why": "المحاضرة: تكوين الصفراء 0.5–1 لتر يومياً، وبتحتوي أملاح صفراوية وكوليسترول وليسيثين وبيليروبين."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Jaundice appears when total bilirubin exceeds:",
+     "o": [
+      "1 mg%",
+      "5 mg%",
+      "2 mg%",
+      "10 mg%"
+     ],
+     "a": 2,
+     "why": "المحاضرة: البيليروبين الكلي الطبيعي أقل من 1 مجم%، واليرقان بيبدأ يبان لما يعدي 2 مجم%."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Bilirubin that has not been conjugated in the liver is called:",
+     "o": [
+      "Direct bilirubin",
+      "Urobilinogen",
+      "Bile salt",
+      "Indirect (unconjugated) bilirubin"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البيليروبين نوعين: غير مقترن (غير مباشر) ومقترن (مباشر)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which enzyme is found in saliva?",
+     "o": [
+      "Pepsin",
+      "Amylase",
+      "Trypsin",
+      "Lipase"
+     ],
+     "a": 1,
+     "why": "المحاضرة: اللعاب فيه الأميليز لهضم الكربوهيدرات، والبيبسين من المعدة والتريبسين من البنكرياس."
+    }
+   ]
+  },
+  "assets/summaries/physio-endocrine-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٧: Endocrine System",
+   "source": "W09 endocrine1.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The endocrine system regulates body functions by:",
+     "o": [
+      "Nerve impulses only",
+      "Mechanical pressure",
+      "Releasing hormones into the circulation",
+      "Direct cell contact only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الجهاز الصمّاوي نظام تنسيق واتصال، بينظّم أنشطة الجسم بإفراز مواد كيميائية (هرمونات) بتنتقل بالدورة الدموية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Cells that can recognise and respond to a hormone are called:",
+     "o": [
+      "Target cells",
+      "Donor cells",
+      "Stem cells",
+      "Chief cells"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الخلايا اللي عندها مستقبلات خاصة للهرمون وبتستجيب له اسمها target cells."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The most common mechanism regulating hormone secretion is:",
+     "o": [
+      "Positive feedback",
+      "Osmotic shock",
+      "Neural reflex",
+      "Negative feedback"
+     ],
+     "a": 3,
+     "why": "المحاضرة: التغذية الراجعة السلبية هي الأكثر شيوعاً، وبتكون self-limiting."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Insulin secretion in response to high blood glucose is an example of:",
+     "o": [
+      "Positive feedback",
+      "Negative feedback",
+      "Neurogenic control",
+      "Hormonal antagonism"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأنسولين بيفرزه البنكرياس لما الجلوكوز يعلى، فبيقلل الجلوكوز، وده بيوقف إفرازه تاني — تغذية راجعة سلبية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The LH surge just before ovulation is an example of:",
+     "o": [
+      "Negative feedback",
+      "Positive feedback",
+      "Neural control",
+      "Renal control"
+     ],
+     "a": 1,
+     "why": "المحاضرة: طفرة LH قبل التبويض مثال على التغذية الراجعة الإيجابية، وهي نادرة ومتفجرة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The pituitary gland secretes how many major hormones?",
+     "o": [
+      "Three",
+      "Six",
+      "Twelve",
+      "Nine"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الغدة النخامية بتفرز تسعة هرمونات رئيسية بتنظّم وظايف كتير ونشاط غدد صماء تانية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The posterior pituitary is:",
+     "o": [
+      "An extension of the hypothalamus",
+      "An independent gland that makes its own hormones",
+      "Part of the thyroid",
+      "A separate lobe of the adrenal"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الفص الخلفي امتداد للهيبوثالاموس، وما بيفرزش هرموناته بنفسه لكن بيخزن ويفرز اللي بيوصله منه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The hypothalamus and anterior pituitary are connected by:",
+     "o": [
+      "The hypothalamohypophysial tract",
+      "The spinal cord",
+      "The hypothalamohypophysial portal system",
+      "The vagus nerve"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفص الأمامي متصل بالهيبوثالاموس عن طريق الجهاز البوابي (portal system) اللي بيوصّل الهرمونات المنظمة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which hypothalamic hormone increases thyroid gland activity through the anterior pituitary?",
+     "o": [
+      "CRH",
+      "GnRH",
+      "PRH",
+      "TRH"
+     ],
+     "a": 3,
+     "why": "المحاضرة: TRH بيأثر على الفص الأمامي اللي بيأثر بدوره على نشاط الغدة الدرقية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Growth hormone stimulates:",
+     "o": [
+      "Only bone growth",
+      "Only fat storage",
+      "Uptake of amino acids and protein synthesis, fat breakdown and glucose synthesis",
+      "Only glucose uptake by cells"
+     ],
+     "a": 2,
+     "why": "المحاضرة: هرمون النمو بيزود دخول الأحماض الأمينية وتحويلها لبروتين، وبيزود تكسير الدهون وتكوين الجلوكوز، وبيحفّز إنتاج السوماتوميدين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "TSH stimulates the thyroid gland to:",
+     "o": [
+      "Secrete calcitonin only",
+      "Synthesise and secrete T3 and T4",
+      "Store iodine",
+      "Secrete PTH"
+     ],
+     "a": 1,
+     "why": "المحاضرة: TSH (thyrotropin) بيحفّز الغدة الدرقية على تصنيع وإفراز T3 و T4، وبيزود نشاط الفوسفوليبيز وفتح قنوات الكالسيوم."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "ACTH stimulates the adrenal cortex to synthesise:",
+     "o": [
+      "Cortisol and androgen",
+      "Aldosterone only",
+      "Adrenaline",
+      "Insulin"
+     ],
+     "a": 0,
+     "why": "المحاضرة: ACTH بيحفّز تكوين الكورتيزول والأندروجين من قشرة الكظرية، وبيتحكم فيه CRH من الهيبوثالاموس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Prolactin secretion is controlled by:",
+     "o": [
+      "PRH and PIH from the hypothalamus",
+      "TRH only",
+      "TSH",
+      "ADH"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البرولاكتين بيتحكم فيه هرمونان من الهيبوثالاموس: PRH المحفّز و PIH المثبّط، ووظيفته إنتاج اللبن في الثدي."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which hormone is stored in the posterior pituitary?",
+     "o": [
+      "Growth hormone",
+      "Prolactin",
+      "TSH",
+      "Oxytocin"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الفص الخلفي بيخزن ويفرز هرمونين: ADH والأوكسيتوسين."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "ADH is also called vasopressin because it:",
+     "o": [
+      "Increases urine output",
+      "Increases sweating",
+      "Constricts blood vessels and raises blood pressure",
+      "Dilates the bronchi"
+     ],
+     "a": 2,
+     "why": "المحاضرة: ADH (vasopressin) بيضيّق الأوعية ويرفع الضغط لما يفرز بكميات كبيرة، ووظيفته الأساسية حفظ الماء في أنابيب الكلى."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The primary target of ADH is:",
+     "o": [
+      "The liver",
+      "The kidney tubules",
+      "The bone",
+      "The thyroid"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الهدف الأساسي هو أنابيب الكلى، حيث بيزود إعادة امتصاص الماء ويقلل حجم البول."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Oxytocin causes:",
+     "o": [
+      "Relaxation of the uterus",
+      "Contraction of uterine smooth muscle during delivery and milk ejection",
+      "Water retention",
+      "Calcium deposition in bone"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأوكسيتوسين بيحفّز انقباض العضلات الملساء للرحم في الولادة، وبيطرد بطانة الرحم وقليل من الدم في الحيض، ومسؤول عن دفع اللبن."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Calcitonin is secreted by:",
+     "o": [
+      "Chief cells of the parathyroid",
+      "The anterior pituitary",
+      "Parafollicular cells of the thyroid",
+      "The adrenal cortex"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكالسيتونين بتفرزه الخلايا الجريبية المحيطة (parafollicular) في الغدة الدرقية، وبيزيد إفرازه لما الكالسيوم في الدم يعلى."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The main action of calcitonin is to:",
+     "o": [
+      "Decrease blood calcium and phosphate by inhibiting osteoclasts",
+      "Increase blood calcium",
+      "Increase intestinal absorption of calcium",
+      "Increase renal calcium reabsorption"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكالسيتونين بيقلل نشاط ناقضات العظم وبيطوّل عمر بانياته، فالنتيجة نقص الكالسيوم والفوسفات في الدم، والهدفه الأساسي العظم."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Parathyroid hormone acts on bone to:",
+     "o": [
+      "Inhibit osteoclasts",
+      "Reduce vitamin D activation",
+      "Deposit calcium in bone",
+      "Stimulate osteoclasts and release calcium into blood"
+     ],
+     "a": 3,
+     "why": "المحاضرة: PTH من الخلايا الرئيسية للجار درقية، وبيحفّز ناقضات العظم في العظم فيرتفع الكالسيوم، وبيزود إعادة امتصاصه في الكلى وتكوين فيتامين D النشط اللي بيزود امتصاصه من الأمعاء. المعدل الطبيعي للكالسيوم 8–10 مجم/دل."
+    }
+   ]
+  },
+  "assets/summaries/physio-kidney-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ١٠: Kidney",
+   "source": "kidney.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The kidneys lie:",
+     "o": [
+      "Inside the peritoneal cavity",
+      "Behind the liver",
+      "In the pelvis",
+      "On the posterior abdominal wall outside the peritoneal cavity"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الكليتين على الحائط الخلفي للبطن خارج التجويف البريتوني."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The weight of one adult kidney is about:",
+     "o": [
+      "50 g",
+      "150 g",
+      "100 g",
+      "300 g"
+     ],
+     "a": 1,
+     "why": "المحاضرة: وزن الكلية في البالغ حوالي 150 جرام وحجمها قد كف اليد المقفولة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The structures entering the kidney at the hilum are:",
+     "o": [
+      "Five",
+      "Three",
+      "Four",
+      "Two"
+     ],
+     "a": 0,
+     "why": "المحاضرة: اللي بيدخل من الهيلس خمسة: شريان ووريد ولمف وأعصاب وحالب."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The functional unit of the kidney is the:",
+     "o": [
+      "Collecting duct",
+      "Glomerulus",
+      "Nephron",
+      "Renal pyramid"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النيفرون هو الوحدة الوظيفية، وكل نيفرون لوحده قادر يكوّن بول."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The correct order of nephron parts is:",
+     "o": [
+      "Bowman's capsule → glomerulus → loop of Henle → proximal tubule",
+      "Collecting ducts → distal tubule → loop of Henle → proximal tubule",
+      "Glomerulus → Bowman's capsule → proximal tubule → loop of Henle → distal tubule → collecting ducts",
+      "Proximal tubule → glomerulus → Bowman's capsule"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الترتيب: الكبيبة، كبسولة بومان، الأنبوبة الملتوية الدانية، عروة هنلي، الأنبوبة الملتوية القاصية، القنوات الجامعة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which part of the nephron reabsorbs the largest amount?",
+     "o": [
+      "The glomerulus",
+      "Bowman's capsule",
+      "The collecting duct",
+      "The proximal convoluted tubule"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنبوبة الدانية بتعيد امتصاص أكتر حاجة، والكبيبة بتفلتر، والقناة الجامعة آخر محطة قبل الحوض."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which of the following is NOT a function of the kidney?",
+     "o": [
+      "Regulation of arterial pressure",
+      "Production of bile",
+      "Regulation of acid-base balance",
+      "Regulation of erythrocyte production"
+     ],
+     "a": 1,
+     "why": "المحاضرة: وظايف الكلى الخمسة: اتزان الماء والأملاح، إخراج الفضلات، تنظيم ضغط الدم، الاتزان الحمضي القاعدي، وتنظيم إنتاج كرات الدم الحمراء بالإريثروبويتين. الصفراء من الكبد."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The kidney regulates erythrocyte production through:",
+     "o": [
+      "Erythropoietin",
+      "Renin",
+      "Aldosterone",
+      "Vitamin D"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكلية بتنظّم إنتاج الكرات الحمراء عن طريق الإريثروبويتين."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Glomerular filtration produces a filtrate that is:",
+     "o": [
+      "Nearly free of proteins and without blood cells",
+      "Rich in proteins",
+      "Rich in blood cells",
+      "Identical to plasma"
+     ],
+     "a": 0,
+     "why": "المحاضرة: السائل المترشح شبه خالي من البروتين وكرات الدم مش بتترشح، فوجود بروتين أو دم في البول معناه إن الفلتر اتأذى."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The three processes of urine formation in order are:",
+     "o": [
+      "Secretion → filtration → reabsorption",
+      "Reabsorption → secretion → filtration",
+      "Filtration → reabsorption → secretion",
+      "Filtration → secretion → reabsorption"
+     ],
+     "a": 2,
+     "why": "المحاضرة: ترشيح في الكبيبة، ثم إعادة امتصاص من الأنبوبة للدم، ثم إفراز من الدم للتجويف الأنبوبي."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Tubular secretion means:",
+     "o": [
+      "Movement of solutes from the filtrate to the blood",
+      "What finally leaves in urine",
+      "Filtration at the glomerulus",
+      "Movement of solutes from the peritubular capillaries into the tubular lumen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الإفراز نقل من الدم للتجويف الأنبوبي، أما الإخراج فهو اللي بيطلع في البول فعلاً."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The hydrostatic pressure of the peritubular capillary bed is about:",
+     "o": [
+      "5 mmHg",
+      "13 mmHg",
+      "25 mmHg",
+      "60 mmHg"
+     ],
+     "a": 1,
+     "why": "المحاضرة: ضغطه حوالي 13 مم زئبق، وده ضغط واطي بيسمح للسائل يرجع من النسيج للدم."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which force drives glomerular filtration?",
+     "o": [
+      "Osmotic pressure of plasma proteins",
+      "Hydrostatic pressure in the glomerular capillary",
+      "Oncotic pressure in Bowman's capsule",
+      "Venous pressure"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الضغط الهيدروستاتيك هو اللي بيدفع السائل للكبسولة، والضغط الأسموزي للبروتينات بيسحبه لجوه، وصافي الترشيح = الفرق بينهم."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The excretion equation is:",
+     "o": [
+      "Excretion = filtration + reabsorption − secretion",
+      "Excretion = filtration + reabsorption + secretion",
+      "Excretion = reabsorption + secretion",
+      "Excretion = filtration − reabsorption + secretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: معدل الإخراج = معدل الترشيح − معدل إعادة الامتصاص + معدل الإفراز."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The more accurate index of renal function is:",
+     "o": [
+      "Blood urea",
+      "Urine specific gravity",
+      "Plasma creatinine",
+      "Blood pH"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكرياتينين أدق مؤشر لأن اليوريا بتتأثر بالبروتين في الأكل واستقلاب الكبد والتروية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Polyuria may be caused by all of the following EXCEPT:",
+     "o": [
+      "Acute renal failure",
+      "Diabetes insipidus",
+      "Chronic nephritis",
+      "Diabetes mellitus"
+     ],
+     "a": 0,
+     "why": "المحاضرة: زيادة البول في السكر والبول السكري (نقص ADH) والالتهاب الكلوي المزمن. أما الفشل الكلوي الحاد فبيسبب قلة البول أو انقطاعه."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Anuria means:",
+     "o": [
+      "Complete absence of urine",
+      "Decreased urine volume",
+      "Increased urine volume",
+      "Painful urination"
+     ],
+     "a": 0,
+     "why": "المحاضرة: قلة البول oliguria، وانقطاعه التام anuria زي ما بيحصل في الفشل الكلوي الحاد."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Acute renal failure is:",
+     "o": [
+      "Irreversible",
+      "Develops over years",
+      "Usually reversible and develops over days to weeks",
+      "Always due to obstruction"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفشل الحاد فقدان مفاجئ لوظيفة الكلية وبيتطور في أيام أو أسابيع، وعادةً قابل للرجوع، أما المزمن فغير قابل للرجوع وبيتطور على مدى سنين."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Anaemia in chronic renal failure is due to:",
+     "o": [
+      "Iron deficiency",
+      "Blood loss",
+      "Increased haemolysis",
+      "Decreased erythropoietin secretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنيميا في الفشل المزمن بسبب قلة الإريثروبويتين، ولين العظام بسبب قلة فيتامين D3 النشط."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The first-choice imaging in this lecture is:",
+     "o": [
+      "Plain X-ray",
+      "Intravenous pyelography (IVP)",
+      "CT scan",
+      "MRI"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التصوير: أشعة عادية للحصوات، والـ IVP هو التصوير الوريدي أول اختيار."
+    }
+   ]
+  },
+  "assets/summaries/physio-lecture-1-introduction-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ١: Introduction to Human Physiology",
+   "source": "W01 introduction.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Human physiology is the study of:",
+     "o": [
+      "Normal functions of the living body",
+      "Diseases of the human body",
+      "The structure of the human body",
+      "Chemical reactions outside the body"
+     ],
+     "a": 0,
+     "why": "المحاضرة بتعرّف physiology إنها دراسة الوظايف الطبيعية في الكائنات الحية، والـ human physiology بالتحديد عن جسم الإنسان."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Approximately how many cells make up the human body?",
+     "o": [
+      "75–100 billion",
+      "7.5–10 trillion",
+      "75–100 trillion",
+      "750–1000 billion"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتقول إن جسم الإنسان مكوّن من 75 لـ 100 تريليون خلية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A group of cells with similar properties forms:",
+     "o": [
+      "An organ",
+      "A system",
+      "An organism",
+      "A tissue"
+     ],
+     "a": 3,
+     "why": "خلايا متشابهة في الخصائص بتتجمع وتكوّن tissue، والأنسجة المختلفة بتكوّن organ."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Total body water (TBW) in a normal adult male is about:",
+     "o": [
+      "40% of body weight",
+      "60% of body weight",
+      "50% of body weight",
+      "75% of body weight"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الـ TBW بيمثل 60% من وزن الجسم في الذكر البالغ الطبيعي."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "TBW reaches about 75% of body weight in:",
+     "o": [
+      "Infants",
+      "Adult males",
+      "Obese adults",
+      "Elderly people"
+     ],
+     "a": 0,
+     "why": "عند الأطفال الرضّع نسبة المية حوالي 75%، وبتقل عن 60% في الأنثى البالغة والسمنة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "TBW percentage is lower in obese people because:",
+     "o": [
+      "They lose more water through sweat",
+      "Their cells are larger",
+      "Fat tissue contains little water",
+      "They drink less water"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتوضح إن العلاقة عكسية بين نسبة الدهون والمية: الدهون فيها مية قليلة، فكل ما الدهون تزيد نسبة المية تقل."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The internal environment of the body is:",
+     "o": [
+      "The intracellular fluid",
+      "The blood plasma",
+      "The cerebrospinal fluid",
+      "The interstitial fluid"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الـ internal environment هو الـ interstitial fluid اللي الخلايا عايشة فيه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Homeostasis means:",
+     "o": [
+      "Keeping body temperature at 37 °C only",
+      "Keeping the conditions of the internal environment constant",
+      "Keeping blood pressure constant only",
+      "Removing all waste products from the body"
+     ],
+     "a": 1,
+     "why": "الـ homeostasis هو الحفاظ على ثبات ظروف البيئة الداخلية، مش حاجة واحدة بس زي الحرارة أو الضغط."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Homeostasis keeps all of the following within narrow limits EXCEPT:",
+     "o": [
+      "Body height",
+      "Blood glucose",
+      "Arterial blood pressure",
+      "Plasma pH"
+     ],
+     "a": 0,
+     "why": "اللي بيتحفظ في حدود ضيقة: الأكسجين وثاني أكسيد الكربون والجلوكوز والأيونات والأحماض الأمينية والدهنية والحرارة والـ pH وضغط الدم. الطول مش منهم."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The average red blood cell count in an adult male is:",
+     "o": [
+      "4.8 million/mm³",
+      "4.5 million/mm³",
+      "5.4 million/mm³",
+      "3.9 million/mm³"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الذكر البالغ 5.4 مليون/مم³، والأنثى البالغة 4.8 مليون/مم³."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Compared with adults, the red blood cell count is:",
+     "o": [
+      "Lower in infants and higher in children",
+      "Equal in infants and children",
+      "Higher in old age",
+      "Higher in infants and lower in children"
+     ],
+     "a": 3,
+     "why": "الرضّع عدد كراتهم أعلى من البالغين، والأطفال أقل، وفي الكبر العدد بيقل."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The biconcave shape of the red blood cell is useful because it:",
+     "o": [
+      "Increases the haemoglobin inside the cell",
+      "Provides a large surface area for oxygen diffusion",
+      "Prevents the cell from passing through capillaries",
+      "Allows the cell to divide"
+     ],
+     "a": 1,
+     "why": "الشكل المقعر من الناحيتين بيدي مساحة سطح كبيرة لانتشار الأكسجين، ورقة الخلية بتخلي الانتشار سريع من البرا للجوه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Haemoglobin content in a healthy adult male is about:",
+     "o": [
+      "15–16 g/dL",
+      "19 g/dL",
+      "13–14 g/dL",
+      "10–11 g/dL"
+     ],
+     "a": 0,
+     "why": "المحاضرة: 15–16 جم/دل في الذكر البالغ، و13–14 في الأنثى البالغة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Haemoglobin in a newborn baby is high (about 19 g/100 mL) because of:",
+     "o": [
+      "High vitamin B12",
+      "Increased iron stores",
+      "Hypoxia",
+      "Increased blood volume"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتنسب الرقم العالي في المولود للـ hypoxia اللي بيحفّز تكوين الدم."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The average life span of a red blood cell is:",
+     "o": [
+      "60 days",
+      "180 days",
+      "20 days",
+      "120 days"
+     ],
+     "a": 3,
+     "why": "كرات الدم الحمراء بتعيش حوالي 120 يوم، وبتتكسر في الطحال."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Red blood cells are responsible for about what percentage of total blood viscosity?",
+     "o": [
+      "20%",
+      "60%",
+      "40%",
+      "80%"
+     ],
+     "a": 1,
+     "why": "المحاضرة: كرات الدم الحمراء مسؤولة عن 60% من لزوجة الدم."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Erythropoiesis is affected by all of the following EXCEPT:",
+     "o": [
+      "Blood group",
+      "Oxygen supply to tissues",
+      "Healthy bone marrow",
+      "Healthy liver"
+     ],
+     "a": 0,
+     "why": "العوامل: أكسجين الأنسجة، نخاع عظم سليم، كبد سليم (فيه 15% من الإريثروبويتين والحديد وB12)، هرمونات، وأكل متوازن. فصيلة الدم مش من العوامل دي."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Vitamin B12 deficiency anaemia is usually caused by:",
+     "o": [
+      "Low dietary intake",
+      "Excess iron",
+      "Failure of absorption",
+      "Increased erythropoietin"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النقص عادةً بسبب فشل الامتصاص مش قلة الأكل، وده اللي بيسمّوه pernicious anemia. الفيتامين متخزن في الكبد بكمية كبيرة (5 مجم)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Iron is absorbed in the ferrous (Fe²⁺) state after being reduced by:",
+     "o": [
+      "Cobalt and protein",
+      "Vitamin B12 and folic acid",
+      "Bile salts and pancreatic juice",
+      "Hydrochloric acid and vitamin C"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الحديد بيتاخد في صورة Fe³⁺ (حوالي 20 مجم يومياً)، وحمض الهيدروكلوريك وفيتامين C بيحوّلوه لـ Fe²⁺ عشان يمتص."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "In an adult male, anaemia is diagnosed when haemoglobin falls below:",
+     "o": [
+      "12 g/dL",
+      "13 g/dL",
+      "10 g/dL",
+      "15 g/dL"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأنيميا في الذكر لما الهيموجلوبين يقل عن 13 جم/دل (والأنثى 12)، وعدد الكرات يقل عن 4.5 مليون (الأنثى 3.9)."
+    }
+   ]
+  },
+  "assets/summaries/physio-lecture-2-blood-and-plasma-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٢: Blood and Plasma",
+   "source": "W02 introduction 2.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Blood constitutes about what percentage of body weight?",
+     "o": [
+      "8%",
+      "15%",
+      "5%",
+      "20%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الدم بيشكّل 8% من وزن الجسم، يعني حوالي 5.6 لتر في راجل بالغ متوسط وزنه 70 كجم."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The average blood volume in a 70 kg adult male is about:",
+     "o": [
+      "3.5 L",
+      "7 L",
+      "5.6 L",
+      "4.5 L"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتحسبها: 8% من وزن 70 كجم = حوالي 5.6 لتر."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of the following is NOT a function of blood?",
+     "o": [
+      "Transport of hormones",
+      "Defense against microorganisms",
+      "Stoppage of bleeding",
+      "Production of energy"
+     ],
+     "a": 3,
+     "why": "وظايف الدم: نقل (جلوكوز وأكسجين وهرمونات)، دفاع بالكريات البيضاء، وقف النزيف، وثبات البيئة الداخلية. إنتاج الطاقة مش من وظايف الدم."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Plasma represents about what percentage of total blood volume?",
+     "o": [
+      "45%",
+      "55%",
+      "35%",
+      "70%"
+     ],
+     "a": 1,
+     "why": "المحاضرة: البلازما حوالي 55% من حجم الدم، والخلايا 45% الباقية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The normal plasma volume is about:",
+     "o": [
+      "3–3.5 L",
+      "1.5–2 L",
+      "4.5–5 L",
+      "2–2.5 L"
+     ],
+     "a": 0,
+     "why": "المحاضرة: حجم البلازما الطبيعي 3000–3500 مل، يعني حوالي 5% من وزن الجسم."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Serum differs from plasma in that serum:",
+     "o": [
+      "Contains more fibrinogen",
+      "Contains no water",
+      "Is plasma minus the elements consumed in the clot",
+      "Contains more red cells"
+     ],
+     "a": 2,
+     "why": "المحاضرة: لما الدم يتجلط في أنبوبة، السائل الباقي هو الـ serum، وهو البلازما ناقص المكونات اللي استهلكها التجلط."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The chief inorganic cation of plasma is:",
+     "o": [
+      "Potassium",
+      "Calcium",
+      "Magnesium",
+      "Sodium"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الكاتيون الرئيسي في البلازما هو الصوديوم، والأنيونات الرئيسية الكلوريد والبيكربونات."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Water forms about what percentage of plasma?",
+     "o": [
+      "70%",
+      "90%",
+      "80%",
+      "99%"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الماء 90% من البلازما، والمواد غير العضوية 0.9%، والعضوية 9.1%."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The normal concentration of plasma proteins is:",
+     "o": [
+      "7.2–7.4 g/dL",
+      "3.2–4.7 g/dL",
+      "10–12 g/dL",
+      "1.2–1.6 g/dL"
+     ],
+     "a": 0,
+     "why": "المحاضرة: تركيز بروتينات البلازما 7.2–7.4 جم/دل، وبتتكوّن من ألبيومين وجلوبيولين وفبرينوجين وبروثرومبين."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Gamma globulins are formed in:",
+     "o": [
+      "The liver",
+      "The bone marrow",
+      "The plasma cells of lymphoid tissue",
+      "The kidneys"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكبد بيعمل الألبيومين والفبرينوجين والبروثرومبين و50% من الجلوبيولين، أما جاما جلوبيولين فبتتكوّن في خلايا البلازما في النسيج اللمفاوي."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which plasma protein is mainly responsible for the colloidal osmotic pressure?",
+     "o": [
+      "Fibrinogen",
+      "Gamma globulin",
+      "Prothrombin",
+      "Albumin"
+     ],
+     "a": 3,
+     "why": "الألبيومين هو المسؤول عن الضغط الأسموزي الغروي لأنه أعلى تركيز وأصغر وزن جزيئي وأكبر عدد جزيئات، وقيمته حوالي 28 مم زئبق."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Plasma proteins are responsible for about what percentage of the buffering power of blood?",
+     "o": [
+      "50%",
+      "15%",
+      "85%",
+      "5%"
+     ],
+     "a": 1,
+     "why": "المحاضرة: بروتينات البلازما مسؤولة عن 15% من قوة التنظيم (buffering) في الدم."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Blood is how many times as viscous as water?",
+     "o": [
+      "3 times",
+      "2 times",
+      "1.5 times",
+      "5 times"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الدم ألزق من الماء 3 مرات، والبلازما 1.5 مرة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which plasma protein contributes most to blood viscosity?",
+     "o": [
+      "Albumin",
+      "Gamma globulin",
+      "Fibrinogen",
+      "Prothrombin"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفبرينوجين بيساهم أكتر من غيره في اللزوجة بسبب كبر حجم جزيئه وشكله المستطيل."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The defensive function of plasma proteins is carried out by:",
+     "o": [
+      "Albumin",
+      "Fibrinogen",
+      "Prothrombin",
+      "Gamma globulins"
+     ],
+     "a": 3,
+     "why": "جاما جلوبيولين هي المسؤولة عن الدفاع ضد الميكروبات وسمومها، وده اللي بيسمى humoral immunity."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which two plasma proteins are essential for blood clotting?",
+     "o": [
+      "Albumin and globulin",
+      "Fibrinogen and prothrombin",
+      "Albumin and prothrombin",
+      "Globulin and fibrinogen"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الفبرينوجين والبروثرومبين أساسيين لتجلط الدم."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Plasma proteins cannot cross the capillary wall mainly because of their:",
+     "o": [
+      "High molecular weight",
+      "Small size",
+      "Positive charge",
+      "Low concentration"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البروتينات ما بتعديش جدار الشعيرة بسبب وزنها الجزيئي الكبير، وده اللي بيخليها تحفظ السائل داخل الوعاء."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Binding of hormones to plasma proteins is useful because it:",
+     "o": [
+      "Destroys the hormone",
+      "Increases their filtration in the kidney",
+      "Prevents their rapid loss in urine and provides a reservoir",
+      "Converts them to active form"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الارتباط ببروتينات البلازما بيمنع الفقد السريع للهرمونات في البول وبيوفّر مخزون جاهز عند الحاجة."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "In a patient with liver disease, plasma albumin falls, which leads to:",
+     "o": [
+      "Increased colloidal osmotic pressure",
+      "Increased plasma volume",
+      "Increased blood viscosity",
+      "Fluid exit from capillaries and edema"
+     ],
+     "a": 3,
+     "why": "لما الألبيومين يقل، الضغط الأسموزي الغروي يقل، فالسائل يخرج من الشعيرات للأنسجة ويحصل edema. ده نفس السؤال اللي في المحاضرة عن مريض الكبد."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which plasma protein fraction is subdivided into alpha, beta and gamma?",
+     "o": [
+      "Albumin",
+      "Globulins",
+      "Fibrinogen",
+      "Prothrombin"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الجلوبيولين بيتقسم لـ alpha و beta و gamma."
+    }
+   ]
+  },
+  "assets/summaries/physio-lecture-3-blood-2-anemia-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٣: Blood 2 — Anemia",
+   "source": "W03 blood 2.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Red blood cells are described as 'not true cells' because they:",
+     "o": [
+      "Have no nucleus",
+      "Have no haemoglobin",
+      "Have no membrane",
+      "Are larger than other cells"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكرات الحمراء مش خلايا حقيقية لأنها ملهاش نواة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The diameter of a red blood cell is about:",
+     "o": [
+      "2 µm",
+      "15 µm",
+      "8 µm",
+      "20 µm"
+     ],
+     "a": 2,
+     "why": "المحاضرة: القرص المقعر قطره 8 ميكرومتر، سمكه 2 ميكرومتر عند الحواف و1 ميكرومتر في النص."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "One function of the red cell membrane is to:",
+     "o": [
+      "Produce haemoglobin",
+      "Produce antibodies",
+      "Form platelets",
+      "Keep haemoglobin inside the cell to prevent its loss in urine"
+     ],
+     "a": 3,
+     "why": "المحاضرة: من وظايف غشاء الكرة الحمراء إنه يحفظ الهيموجلوبين جوّه الخلية عشان ما يخرجش في البول ولا يزوّد لزوجة الدم."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Blood group antigens (agglutinogens) are carried on:",
+     "o": [
+      "Plasma proteins",
+      "The red cell membrane",
+      "Platelets",
+      "White cells"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الغشاء بيحمل الـ agglutinogens اللي بتحدد فصيلة الدم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The average life span of a red blood cell is:",
+     "o": [
+      "120 days",
+      "90 days",
+      "60 days",
+      "180 days"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكرات الحمراء بتعيش حوالي 120 يوم، وغشاؤها بيبقى هش مع التقدم في العمر وبتتكسر في الطحال."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Old red blood cells are mainly destroyed in the:",
+     "o": [
+      "Liver",
+      "Bone marrow",
+      "Spleen",
+      "Kidney"
+     ],
+     "a": 2,
+     "why": "المحاضرة: التكسير بيحصل في الطحال بصفة أساسية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "In the fetus, erythrocytes are formed in the:",
+     "o": [
+      "Bone marrow only",
+      "Lymph nodes",
+      "Kidneys",
+      "Liver and spleen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: في الجنين التكوين بيحصل في الكبد والطحال، وبعد الولادة بيتقصر على نخاع العظم الأحمر."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "After the age of 20, erythrocytes are produced only in the marrow of:",
+     "o": [
+      "Long bones",
+      "Membranous bones such as vertebrae, skull, ribs and pelvis",
+      "The liver",
+      "The spleen"
+     ],
+     "a": 1,
+     "why": "المحاضرة: بعد سن 20 نخاع العظام الطويلة بيبقى دهني وغير نشط، والتكوين بيتقصر على العظام الغشائية زي الفقرات والجمجمة والضلوع والحوض."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Erythropoietin in adult life is formed mainly in the:",
+     "o": [
+      "Kidneys (85%)",
+      "Liver (85%)",
+      "Spleen (85%)",
+      "Bone marrow (85%)"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الإريثروبويتين في البالغ بيتكوّن في الكلى 85% والكبد 15%."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The main stimulus for erythropoietin secretion is:",
+     "o": [
+      "Hyperoxia",
+      "Hyperglycemia",
+      "Hypoxia",
+      "Alkalosis only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: نقص الأكسجين (hypoxia) هو المنبه الأساسي لإفراز الإريثروبويتين من الكلى."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which of the following increases red cell production?",
+     "o": [
+      "Iron deficiency",
+      "Chronic kidney disease",
+      "Aplastic anemia",
+      "Living at high altitudes"
+     ],
+     "a": 3,
+     "why": "المحاضرة: العيش على ارتفاعات عالية بيسبب hypoxia فبيزود تكوين الكرات الحمراء، وكذلك فقد الدم وزيادة الطلب زي الرياضيين والرضّع."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Destruction of bone marrow by X-rays or chloramphenicol causes:",
+     "o": [
+      "Polycythemia",
+      "Aplastic anemia",
+      "Iron deficiency anemia",
+      "Megaloblastic anemia"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأشعة والمواد السامة زي الكلورامفينيكول بتدمر النخاع فتحصل أنيميا لا تنسجية (aplastic)."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Average daily iron loss in men is about:",
+     "o": [
+      "0.6 mg",
+      "2 mg",
+      "5 mg",
+      "20 mg"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الرجل بيفقد حوالي 0.6 مجم حديد يومياً، والست ضعف الرقم ده بسبب الحيض."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Vitamin C is important for erythropoiesis because it:",
+     "o": [
+      "Builds globin",
+      "Forms intrinsic factor",
+      "Is needed for iron absorption",
+      "Stimulates erythropoietin"
+     ],
+     "a": 2,
+     "why": "المحاضرة: فيتامين C مهم لامتصاص الحديد، أما البروتين فلبناء الجلوبين."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Vitamin B12 and folic acid are essential for:",
+     "o": [
+      "Haem synthesis",
+      "Clot formation",
+      "Iron absorption",
+      "DNA synthesis"
+     ],
+     "a": 3,
+     "why": "المحاضرة: B12 والفوليك أساسيين لتخليق DNA، ونقصهم بيسبب فشل نضوج النواة وانقسام الخلايا في النخاع."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Intrinsic factor needed for vitamin B12 absorption is secreted by:",
+     "o": [
+      "The liver",
+      "Gastric parietal cells",
+      "The pancreas",
+      "The ileum"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العامل الداخلي بتفرزه الخلايا الجدارية في المعدة، وبيتحد مع B12 ويمتص في نهاية اللفائفي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Vitamin B12 deficiency usually results from:",
+     "o": [
+      "Failure of absorption",
+      "Low intake in diet",
+      "Excess excretion in urine",
+      "Increased demand only"
+     ],
+     "a": 0,
+     "why": "المحاضرة: النقص عادةً بسبب فشل الامتصاص مش قلة الأكل، وده اللي بيسمّوه pernicious anemia."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Hematocrit (packed cell volume) is:",
+     "o": [
+      "The number of RBCs per mm³",
+      "The haemoglobin content of blood",
+      "The percentage ratio of RBC volume to total blood volume",
+      "The plasma volume"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الهيماتوكريت هو نسبة حجم الكرات الحمراء لحجم الدم الكلي، وبيقل في الأنيميا."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Anemia in an adult male is considered when haemoglobin is below:",
+     "o": [
+      "11.5 g/dL",
+      "12 g/dL",
+      "15 g/dL",
+      "13.5 g/dL"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنيميا لما الهيموجلوبين يقل عن 13.5 جم/دل في الرجال أو 11.5 في الستات، والكرات تقل عن 4.5 أو 3.9 مليون."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Polycythemia Vera is:",
+     "o": [
+      "A secondary increase in RBCs due to hypoxia",
+      "A primary condition of the RBC-forming organs",
+      "A type of anemia",
+      "A platelet disorder"
+     ],
+     "a": 1,
+     "why": "المحاضرة: كثرة الحمر الأولية سببها حالة في أعضاء تكوين الكرات نفسها، وبتصحبها زيادة في الكرات البيضاء والصفيحات، أما الثانوية فبسبب hypoxia زي أمراض الرئة المزمنة والارتفاعات."
+    }
+   ]
+  },
+  "assets/summaries/physio-nervous-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٦: Nervous System",
+   "source": "W08 nervous system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The nervous system controls body functions through:",
+     "o": [
+      "Hormones released into the blood",
+      "Sensory signals to the CNS and motor signals from it",
+      "Only voluntary movements",
+      "Only reflexes"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التحكم بيتم بنقل إشارات حسية من الأعضاء للجهاز العصبي المركزي عبر الأعصاب الواردة، وإشارات حركية من المركزي للأعضاء عبر الصادرة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Afferent nerves carry impulses:",
+     "o": [
+      "From the CNS to organs",
+      "Only within the brain",
+      "Between two muscles",
+      "From organs to the CNS"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الواردة (afferent) من العضو للمركز، والصادرة (efferent) من المركز للعضو."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The central nervous system consists of:",
+     "o": [
+      "Brain and spinal cord",
+      "Brain and spinal nerves",
+      "Spinal cord and ganglia",
+      "Cranial nerves only"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الجهاز العصبي المركزي = المخ والحبل الشوكي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is part of the brain?",
+     "o": [
+      "Spinal cord",
+      "Ganglion",
+      "Cerebellum",
+      "Peripheral nerve"
+     ],
+     "a": 2,
+     "why": "المحاضرة: المخ بيتكوّن من نصفي الكرة، وجذع المخ، والمخيخ (cerebellum)."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The number of cervical segments of the spinal cord is:",
+     "o": [
+      "5",
+      "12",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الحبل الشوكي: 8 عنقية، 12 صدرية، 5 قطنية، 5 عجزية."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The number of thoracic segments of the spinal cord is:",
+     "o": [
+      "12",
+      "8",
+      "5",
+      "10"
+     ],
+     "a": 0,
+     "why": "المحاضرة: 12 قطعة صدرية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The somatic motor nervous system controls:",
+     "o": [
+      "Cardiac muscle",
+      "Smooth muscle",
+      "Glands only",
+      "Skeletal muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الجهاز الجسدي (الإرادي) بيتحكم في العضلات الهيكلية، وبيشتغل على أساس قوس الانعكاس."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is NOT a component of the reflex arc?",
+     "o": [
+      "Sensory organ",
+      "Hormone gland",
+      "Efferent nerve",
+      "Afferent nerve"
+     ],
+     "a": 1,
+     "why": "المحاضرة: قوس الانعكاس: عضو حسي، عصب وارد، الحبل الشوكي أو المخ، عصب صادر، والعضلة المستهدفة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The reflex arc is the pathway of:",
+     "o": [
+      "Voluntary movement",
+      "Reflex action",
+      "Hormone secretion",
+      "Sensory adaptation"
+     ],
+     "a": 1,
+     "why": "المحاضرة: مسار الفعل الانعكاسي هو الـ reflex arc، والغرض منه استجابة سريعة تحافظ على الـ homeostasis."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The autonomic nervous system controls:",
+     "o": [
+      "Cardiac and smooth muscle and glands",
+      "Skeletal muscle only",
+      "Only the brain",
+      "Only sensory organs"
+     ],
+     "a": 0,
+     "why": "المحاضرة: اللاإرادي بيتحكم في عضلة القلب والعضلات الملساء والغدد (صماء وقنوية)."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The autonomic nervous system is divided into:",
+     "o": [
+      "Somatic and visceral",
+      "Central and peripheral",
+      "Sympathetic and parasympathetic",
+      "Afferent and efferent"
+     ],
+     "a": 2,
+     "why": "المحاضرة: اللاإرادي بينقسم لودي (sympathetic) ونظير ودي (parasympathetic)."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Excitability is defined as:",
+     "o": [
+      "The ability of a cell to contract",
+      "The ability to secrete hormones",
+      "The ability to conduct impulses",
+      "The ability of living cells to respond to stimuli"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الاستثارة هي قدرة الخلايا الحية على الاستجابة للمؤثرات، وأكثر الأنسجة استثارةً العصب والعضلة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "The most excitable tissues in the body are:",
+     "o": [
+      "Epithelium and connective tissue",
+      "Blood and lymph",
+      "Bone and cartilage",
+      "Nerve and muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أكثر الأنسجة استثارةً هي العصب والعضلة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "An action potential is:",
+     "o": [
+      "A slow change in hormone level",
+      "A permanent depolarization",
+      "A series of rapid changes in membrane potential after an adequate stimulus",
+      "A muscle contraction"
+     ],
+     "a": 2,
+     "why": "المحاضرة: جهد الفعل رسالة كهربية، وهو سلسلة تغييرات سريعة في جهد الغشاء بعد تنبيه كافٍ."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The resting membrane potential depends mainly on the distribution of:",
+     "o": [
+      "Ions across the cell membrane",
+      "Glucose and fat",
+      "Proteins in the blood",
+      "Hormones in plasma"
+     ],
+     "a": 0,
+     "why": "المحاضرة: جهد الغشاء بيعتمد على توزيع الأيونات: البوتاسيوم والبروتين والفوسفات جوّه، والصوديوم والكلوريد والبيكربونات برّا."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which ion is mainly concentrated inside the cell?",
+     "o": [
+      "Sodium",
+      "Potassium",
+      "Chloride",
+      "Bicarbonate"
+     ],
+     "a": 1,
+     "why": "المحاضرة: البوتاسيوم والبروتين والفوسفات داخل الخلية، والصوديوم والكلوريد والبيكربونات خارجها."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Voluntary functions of the body are controlled by the:",
+     "o": [
+      "Autonomic nervous system",
+      "Sympathetic system only",
+      "Somatic motor nervous system",
+      "Parasympathetic system only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الجهاز الجسدي هو المسؤول عن الوظايف الإرادية زي تحكم العضلات الهيكلية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The reflex arc keeps the body in:",
+     "o": [
+      "A state of stress",
+      "Homeostasis",
+      "Constant contraction",
+      "Constant relaxation"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الفعل الانعكاسي استجابة لمؤثر داخلي أو خارجي للحفاظ على الـ homeostasis."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The efferent nerve of a reflex arc carries impulses:",
+     "o": [
+      "From the sensory organ to the CNS",
+      "Within the spinal cord only",
+      "From muscle to muscle",
+      "From the CNS to the target muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: العصب الصادر بيوصل الإشارة من الحبل الشوكي أو المخ للعضلة المستهدفة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of the following belongs to the involuntary nervous system?",
+     "o": [
+      "Sympathetic nerves",
+      "Somatic motor nerves",
+      "Cranial sensory nerves",
+      "Motor nerves to skeletal muscle"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الودي جزء من الجهاز اللاإرادي اللي بيتحكم في القلب والعضلات الملساء والغدد."
+    }
+   ]
+  },
+  "assets/summaries/physio-respiratory-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٨: Respiratory System",
+   "source": "W10 respiratory system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The main function of the lung is:",
+     "o": [
+      "Regulation of blood pressure",
+      "Production of red cells",
+      "Gas exchange",
+      "Secretion of hormones"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الوظيفة الأساسية للرئة تبادل الغازات: الأكسجين يدخل من الهواء للدم الوريدي في الشعيرات الرئوية وثاني أكسيد الكربون يخرج."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is a non-respiratory function of the lung?",
+     "o": [
+      "Regulation of acid-base balance",
+      "Gas exchange",
+      "Diffusion of oxygen",
+      "Elimination of CO2"
+     ],
+     "a": 0,
+     "why": "المحاضرة: من الوظايف غير التنفسية: تنظيم الاتزان الحمضي القاعدي، الدفاع ضد الميكروبات، فقد الماء والحرارة، مساعدة عودة الدم الوريدي، وإخراج الصوت."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Inspiration is:",
+     "o": [
+      "A passive process",
+      "Caused by abdominal muscles",
+      "Caused by the internal intercostals",
+      "An active process due to contraction of the diaphragm and external intercostals"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الشهيق عملية إيجابية بتبدأ بانقباض الحجاب الحاجز والعضلات الوربية الخارجية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Contraction of the diaphragm increases which diameter of the thorax?",
+     "o": [
+      "Antero-posterior",
+      "Vertical",
+      "Transverse",
+      "All diameters equally"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الحجاب بيزود القطر الرأسي، والوربية الخارجية بتزود القطر الأمامي الخلفي والمستعرض."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "During quiet breathing, expiration is:",
+     "o": [
+      "Active",
+      "Passive",
+      "Absent",
+      "Prolonged by muscle contraction"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في التنفس الهادئ الزفير عملية سلبية، الحجاب والعضلات الوربية الخارجية بترتخي والصدر بيرجع لحجمه الأصلي."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Forced expiration is produced by contraction of:",
+     "o": [
+      "Diaphragm and external intercostals",
+      "The sternocleidomastoid",
+      "Only the diaphragm",
+      "Internal intercostals and abdominal muscles"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الزفير القسري عملية إيجابية بعضلات الزفير: الوربية الداخلية وعضلات البطن."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Lung surfactant is secreted by:",
+     "o": [
+      "Type II alveolar cells",
+      "Type I alveolar cells",
+      "Macrophages",
+      "The bronchial glands"
+     ],
+     "a": 0,
+     "why": "المحاضرة: السيرفاكتانت بيتفرز من خلايا الحويصلة من النوع الثاني."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The main action of surfactant is to:",
+     "o": [
+      "Increase surface tension",
+      "Increase blood flow to the alveoli",
+      "Reduce surface tension of the alveolar fluid",
+      "Produce mucus"
+     ],
+     "a": 2,
+     "why": "المحاضرة: السيرفاكتانت مادة خافضة للتوتر السطحي، بتقلل التوتر بتحطيم القوى بين جزيئات السائل داخل الحويصلة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Surfactant is a mixture of:",
+     "o": [
+      "Proteins only",
+      "Cholesterol only",
+      "Water and salts",
+      "Phospholipids, apoproteins and calcium ions"
+     ],
+     "a": 3,
+     "why": "المحاضرة: طبيعته خليط من فوسفوليبيدات وبروتينات (apoproteins) وأيونات كالسيوم، والبروتينات والكالسيوم بيزودوا سرعة انتشار الفوسفوليبيد وفعاليته."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which of the following is a function of surfactant?",
+     "o": [
+      "Increasing the work of breathing",
+      "Causing pulmonary oedema",
+      "Preventing alveolar collapse during expiration",
+      "Increasing surface tension"
+     ],
+     "a": 2,
+     "why": "المحاضرة: وظايفه: منع انهيار الحويصلات، تسهيل تمدد الرئة، تقليل شغل التهوية، ومنع الوذمة الرئوية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Respiratory distress syndrome is common in:",
+     "o": [
+      "Athletes",
+      "Premature babies",
+      "Elderly men",
+      "Diabetic adults"
+     ],
+     "a": 1,
+     "why": "المحاضرة: RDS بيحصل في الأطفال المبتسرين وفي حالات طويلة من جراحة القلب بسبب نقص إفراز السيرفاكتانت."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which factor decreases lung surfactant?",
+     "o": [
+      "Cigarette smoking",
+      "Glucocorticoids",
+      "Thyroid hormones",
+      "Adequate nutrition"
+     ],
+     "a": 0,
+     "why": "المحاضرة: التدخين بيقلل السيرفاكتانت، أما هرمونات الغدة الدرقية فبتحفّز تصنيعه والجلوكوكورتيكويدات بتسرّع نضوجه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Hyperinsulinism in a newborn may cause respiratory distress because insulin:",
+     "o": [
+      "Inhibits surfactant secretion",
+      "Increases surfactant secretion",
+      "Destroys type I cells",
+      "Increases lung compliance"
+     ],
+     "a": 0,
+     "why": "المحاضرة: زيادة الأنسولين بتثبّط إفراز السيرفاكتانت، وده بيفسر زيادة RDS في أطفال الأمهات المصابات بالسكري."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Normal resting breathing is called:",
+     "o": [
+      "Tachypnea",
+      "Apnea",
+      "Hyperpnea",
+      "Eupnea"
+     ],
+     "a": 3,
+     "why": "المحاضرة: eupnea هو التنفس الطبيعي وقت الراحة، وtachypnea التنفس السريع، وhyperpnea التنفس العميق، وapnea توقف التنفس."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Difficult breathing on lying down is called:",
+     "o": [
+      "Hyperventilation",
+      "Apneusis",
+      "Orthopnea",
+      "Cyanosis"
+     ],
+     "a": 2,
+     "why": "المحاضرة: orthopnea هو صعوبة التنفس عند الاستلقاء، وبيخف بالجلوس، وده مميز للـ cardiac dyspnea."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Dyspnea described as 'air hunger' may be caused by:",
+     "o": [
+      "Only cardiac disease",
+      "Respiratory, cardiac or neurogenic causes",
+      "Only anaemia",
+      "Only muscle weakness"
+     ],
+     "a": 1,
+     "why": "المحاضرة: ضيق النفس له أسباب تنفسية (انسدادية أو تقييدية) وقلبية وعصبية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is an obstructive cause of dyspnea?",
+     "o": [
+      "Lung fibrosis",
+      "Bronchial asthma",
+      "Lung collapse",
+      "Pneumonia"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأمراض الانسدادية: الربو الشعبي والانتفاخ وانسداد مجرى الهواء بجسم غريب أو ورم. أما التليف والانهيار والالتهاب الرئوي فأمراض تقييدية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Asphyxia means:",
+     "o": [
+      "Rapid breathing",
+      "Deep breathing",
+      "Prevention of ventilation in the alveoli",
+      "Cessation of breathing during sleep"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الاختناق (asphyxia) هو منع التهوية في الحويصلات، وأسبابه انسداد مجرى الهواء والغرق وشلل عضلات التنفس."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Cyanosis appears when reduced haemoglobin exceeds:",
+     "o": [
+      "5 g%",
+      "2 g%",
+      "10 g%",
+      "15 g%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الزرقة بتبان لما الهيموجلوبين المختزل يزيد عن 5 جم% في الدم الشعري، وبتظهر في الشفايف والأغشية المخاطية وأسرة الأظافر وشحمة الأذن."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Apnea may be all of the following types EXCEPT:",
+     "o": [
+      "Voluntary apnea",
+      "Swallowing apnea",
+      "Sleep apnea",
+      "Orthostatic apnea"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أنواع انقطاع النفس: إرادي، عند البلع، أثناء النوم، وأدرينالي. مفيش نوع اسمه orthostatic apnea."
     }
    ]
   }
