@@ -6617,7 +6617,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <style id="sz-sug-css">
   /* الاقتراحات: زرار في الهيدر بيفتح شيت جوه التطبيق، والاقتراح بيوصل على بريد صاحب المعسكر
-     من غير ما يظهر أي إيميل في الصفحة ولا في الملفات المنشورة. */
+     من غير ما يظهر أي إيميل في الصفحة ولا في الملفات المنشورة. للمسجلين بس. */
   #sz-sug-panel{position:fixed;inset:0;z-index:99994;display:none;background:rgba(8,24,18,.55);align-items:flex-end}
   #sz-sug-panel.is-open{display:flex}
   .sz-sug-card{box-sizing:border-box;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:20px 20px 0 0;border-top:3px solid #d4a72c;padding:14px 14px 20px;direction:rtl;text-align:right;font-family:inherit}
@@ -6634,6 +6634,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-sug-msg{font-size:12.5px;line-height:1.85;margin-top:9px;color:#b3261e;display:none}
   .sz-sug-msg.is-ok{color:#0f5132;display:block}
   .sz-sug-msg.is-err{display:block}
+  .sz-sug-gate{background:#f2fbf6;border:1px solid #cfe5da;border-radius:14px;padding:14px 14px 12px;text-align:center}
+  .sz-sug-gate .g-ic{font-size:24px;line-height:1}
+  .sz-sug-gate .g-t{font-size:14.5px;font-weight:800;color:#0f5132;margin:8px 0 6px}
+  .sz-sug-gate .g-b{font-size:12.5px;line-height:1.9;color:#4a6572}
+  .sz-sug-gate .g-btn{margin-top:12px;width:100%;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer}
   html[data-sz-theme="dark"] .sz-sug-card{background:#0f1d18;border-top-color:#8a6a12}
   html[data-sz-theme="dark"] .sz-sug-top strong{color:#a8e6c8}
   html[data-sz-theme="dark"] .sz-sug-x{background:#12281f;border-color:#2b5443;color:#a8e6c8}
@@ -6642,10 +6647,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .sz-sug-who{color:#9fbdb0}
   html[data-sz-theme="dark"] .sz-sug-msg{color:#ff9d94}
   html[data-sz-theme="dark"] .sz-sug-msg.is-ok{color:#8fe0b4}
+  html[data-sz-theme="dark"] .sz-sug-gate{background:#12281f;border-color:#2b5443}
+  html[data-sz-theme="dark"] .sz-sug-gate .g-t{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-sug-gate .g-b{color:#9fbdb0}
 </style>
 <script>
 /* الاقتراحات: الشيت بيبعت على نفس خدمة الفورم اللي التسجيل والملاحظات بيستخدموها،
-   فالاقتراح بيوصل على نفس البريد اللي بيوصله كل حاجة تانية من التطبيق. */
+   فالاقتراح بيوصل على نفس البريد اللي بيوصله كل حاجة تانية من التطبيق.
+   الإرسال للمسجلين بس: من غير كود محفوظ على الجهاز مفيش إرسال، وبيظهرله كلام يوضحله يعمل إيه. */
 (function () {
   var WEB3 = 'https://api.web3forms.com/submit';
   var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
@@ -6660,6 +6669,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!v || !v.name) return null;
       return v;
     } catch (e) { return null; }
+  }
+  function myCode() {
+    var v = visitor();
+    return (v && v.code) ? String(v.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
   }
   function country() { try { var g = JSON.parse(ls(GEO) || 'null'); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
   function device() {
@@ -6687,32 +6700,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     x.setAttribute('aria-label', 'اقفل');
     top.appendChild(x);
     card.appendChild(top);
-    card.appendChild(el('div', 'sz-sug-sub', 'اكتب اللي نفسك يتضاف أو يتصلّح في التطبيق. رسالتك بتروح لصاحب المعسكر على بريده، ومحدش تاني بيشوفها.'));
-
-    var v = visitor();
-    var nameIn = null;
-    if (!v) {
-      nameIn = document.createElement('input');
-      nameIn.className = 'sz-sug-name';
-      nameIn.setAttribute('type', 'text');
-      nameIn.setAttribute('maxlength', '60');
-      nameIn.setAttribute('placeholder', 'اسمك (اختياري)');
-      card.appendChild(nameIn);
-    }
-
-    var ta = document.createElement('textarea');
-    ta.className = 'sz-sug-ta';
-    ta.setAttribute('maxlength', '2000');
-    ta.setAttribute('placeholder', 'اكتب اقتراحك هنا…');
-    card.appendChild(ta);
-
-    var row = el('div', 'sz-sug-row');
-    row.appendChild(el('span', 'sz-sug-who', v ? ('هيتبعت باسم: ' + v.name) : 'مش لازم تكتب اسمك.'));
-    var send = el('button', 'sz-sug-send', 'ابعت');
-    send.type = 'button';
-    row.appendChild(send);
-    card.appendChild(row);
-
+    var body = el('div', '');
+    card.appendChild(body);
     var msg = el('div', 'sz-sug-msg');
     card.appendChild(msg);
     panel.appendChild(card);
@@ -6721,66 +6710,103 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       panel.classList.remove('is-open');
       try { document.documentElement.style.overflow = ''; } catch (e) {}
     }
+
+    /* الحالة المسجلة: نصّاية وزرار إرسال */
+    function registered(v) {
+      body.innerHTML = '';
+      body.appendChild(el('div', 'sz-sug-sub', 'اكتب اللي نفسك يتضاف أو يتصلّح في التطبيق. رسالتك بتروح لصاحب المعسكر على بريده، ومحدش تاني بيشوفها.'));
+      var ta = document.createElement('textarea');
+      ta.className = 'sz-sug-ta';
+      ta.setAttribute('maxlength', '2000');
+      ta.setAttribute('placeholder', 'اكتب اقتراحك هنا…');
+      body.appendChild(ta);
+      var row = el('div', 'sz-sug-row');
+      row.appendChild(el('span', 'sz-sug-who', 'هيتبعت باسم: ' + v.name));
+      var send = el('button', 'sz-sug-send', 'ابعت');
+      send.type = 'button';
+      row.appendChild(send);
+      body.appendChild(row);
+
+      send.addEventListener('click', function () {
+        if (busy) return;
+        var code = myCode();
+        if (!code) { gate(); return; }
+        var text = (ta.value || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 3) {
+          msg.className = 'sz-sug-msg is-err';
+          msg.textContent = 'اكتب اقتراحك الأول، ولو كلمتين.';
+          return;
+        }
+        busy = true;
+        send.disabled = true;
+        msg.className = 'sz-sug-msg';
+        msg.textContent = '';
+        fetch(WEB3, {
+          method: 'POST', mode: 'cors', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: KEY3,
+            subject: 'معسكرات المذاكرة — اقتراح',
+            from_name: 'معسكرات المذاكرة',
+            'الاسم': v.name,
+            'الكود': code,
+            'الاقتراح': text,
+            'الجهاز': device(),
+            'كود الدولة': country(),
+            'الوقت': new Date().toISOString()
+          })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          busy = false;
+          send.disabled = false;
+          if (j && j.success) {
+            msg.className = 'sz-sug-msg is-ok';
+            msg.textContent = 'وصل اقتراحك، شكرًا.';
+            ta.value = '';
+          } else {
+            msg.className = 'sz-sug-msg is-err';
+            msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.';
+          }
+        }).catch(function () {
+          busy = false;
+          send.disabled = false;
+          msg.className = 'sz-sug-msg is-err';
+          msg.textContent = 'مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.';
+        });
+      });
+      setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
+    }
+
+    /* مش مسجل: مفيش فورم، وكلام بيقول له يعمل إيه */
+    function gate() {
+      body.innerHTML = '';
+      msg.className = 'sz-sug-msg';
+      msg.textContent = '';
+      var g = el('div', 'sz-sug-gate');
+      g.appendChild(el('div', 'g-ic', '\uD83D\uDD12'));
+      g.appendChild(el('div', 'g-t', 'الاقتراحات للطلبة المسجلين'));
+      g.appendChild(el('div', 'g-b', 'اكتب كودك في التطبيق الأول — من زرار «ادخل بكود تاني» في الرئيسية — وبعد كده ارجع هنا وابعت اقتراحك عادي.'));
+      var ok = el('button', 'g-btn', 'تمام، هكتب كودي');
+      ok.type = 'button';
+      ok.addEventListener('click', close);
+      g.appendChild(ok);
+      body.appendChild(g);
+    }
+
     function open() {
       document.body.appendChild(panel);
       panel.classList.add('is-open');
       try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
       msg.className = 'sz-sug-msg';
       msg.textContent = '';
-      setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
+      var v = visitor();
+      if (v && myCode()) registered(v); else gate();
     }
     x.addEventListener('click', close);
     panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
 
-    send.addEventListener('click', function () {
-      if (busy) return;
-      var text = (ta.value || '').replace(/\s+/g, ' ').trim();
-      if (text.length < 3) {
-        msg.className = 'sz-sug-msg is-err';
-        msg.textContent = 'اكتب اقتراحك الأول، ولو كلمتين.';
-        return;
-      }
-      var who = v ? v.name : ((nameIn && nameIn.value) ? nameIn.value.replace(/\s+/g, ' ').trim() : 'زائر');
-      busy = true;
-      send.disabled = true;
-      msg.className = 'sz-sug-msg';
-      msg.textContent = '';
-      fetch(WEB3, {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: KEY3,
-          subject: 'معسكرات المذاكرة — اقتراح',
-          from_name: 'معسكرات المذاكرة',
-          'الاسم': who,
-          'الكود': (v && v.code) ? v.code : '',
-          'الاقتراح': text,
-          'الجهاز': device(),
-          'كود الدولة': country(),
-          'الوقت': new Date().toISOString()
-        })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        busy = false;
-        send.disabled = false;
-        if (j && j.success) {
-          msg.className = 'sz-sug-msg is-ok';
-          msg.textContent = 'وصل اقتراحك، شكرًا.';
-          ta.value = '';
-          if (nameIn) nameIn.value = '';
-        } else {
-          msg.className = 'sz-sug-msg is-err';
-          msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.';
-        }
-      }).catch(function () {
-        busy = false;
-        send.disabled = false;
-        msg.className = 'sz-sug-msg is-err';
-        msg.textContent = 'مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.';
-      });
-    });
-
     window.__szSugOpen = open;
+    window.__szSugGate = gate;
     return panel;
   }
 
@@ -6809,6 +6835,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   setInterval(place, 2000);
 })();
 </script>
+
 
 </body>
 </html>
