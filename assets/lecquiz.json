@@ -7979,6 +7979,272 @@
      "why": "البديل الكاسب هو اللي بيحفظ الحياة والاستقلالية في نفس الإجابة، والبدائل التلاتة هي شكل الإجابة النموذجية."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-11-informed-consent.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ١١: Informed Consent",
+   "source": "Chapter (11) Informed consent and (12) Ethical issues.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Consent is defined as:",
+     "o": [
+      "Permission, approval or assent",
+      "A signature on any form",
+      "The doctor's decision",
+      "The family's agreement"
+     ],
+     "a": 0,
+     "why": "الموافقة معناها إذن أو موافقة أو قبول، وكل مريض عنده حق إنه ياخد معلومات ويسأل قبل الإجراءات."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Touching a person without consent and putting a person in fear of being touched without consent are, respectively:",
+     "o": [
+      "Assault and battery",
+      "Battery and assault",
+      "Negligence and malpractice",
+      "Fraud and invasion of privacy"
+     ],
+     "a": 1,
+     "why": "لمس شخص من غير موافقة = ضرب (battery)، وتخويفه من لمس من غير موافقته = اعتداء (assault)."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Informed consent is:",
+     "o": [
+      "A signature collected before the operation",
+      "Consent given by the family",
+      "Consent given by the patient based on knowledge of the procedure, its risks and benefits, and the alternatives",
+      "Consent implied by admission to hospital"
+     ],
+     "a": 2,
+     "why": "الموافقة المستنيرة: موافقة المريض على أساس معرفته بالإجراء ومخاطره وفوائده والبدائل للعلاج المقترح."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The AMA definition of informed consent describes it as:",
+     "o": [
+      "A legal form",
+      "A process of communication between patient and providers that results in the patient's authorisation of a specific intervention",
+      "A hospital policy",
+      "A nursing task"
+     ],
+     "a": 3,
+     "why": "تعريف الجمعية الطبية الأمريكية: عملية تواصل بين المريض ومقدمي الرعاية بتنتج عنها موافقة المريض على تدخل طبي معين — والتوقيع مجرد تسجيل للعملية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of the following is one of the basic requirements of informed consent?",
+     "o": [
+      "Risks and benefits of not receiving the treatment",
+      "The hospital's price list",
+      "The nurse's shift schedule",
+      "The patient's insurance"
+     ],
+     "a": 0,
+     "why": "الشروط الأساسية: التشخيص وطبيعته وهدفه، ومخاطر الإجراء وفوائده، والبدائل ومخاطرها وفوائدها، ومخاطر وفوائد عدم تلقي العلاج."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Expressed consent is:",
+     "o": [
+      "Passive cooperation without discussion",
+      "Oral or written consent by the patient to undergo a specific procedure or treatment",
+      "Consent given by a guardian",
+      "Consent assumed in emergencies"
+     ],
+     "a": 1,
+     "why": "الموافقة الصريحة: شفهية أو مكتوبة على إجراء أو علاج معين."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Verbal consent (without signing a form) is adequate for:",
+     "o": [
+      "Surgery",
+      "Blood transfusion",
+      "Routine treatment, diagnostic procedures and prophylaxis",
+      "Anaesthesia"
+     ],
+     "a": 2,
+     "why": "الموافقة الشفهية كافية للعلاج الروتيني والإجراءات التشخيصية والوقاية، لكن الجراحة ونقل الدم والتخدير عايزين موافقة مكتوبة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Implied consent is:",
+     "o": [
+      "A written form signed in advance",
+      "Consent given by a legal guardian",
+      "Consent stated verbally",
+      "The patient passively cooperating in a process without discussion or formal consent, and it need not be documented"
+     ],
+     "a": 3,
+     "why": "الموافقة الضمنية: المريض بيتعاون بشكل سلبي من غير مناقشة أو موافقة رسمية، ومش لازم تتوثّق — زي مريض فاقد الوعي دخل للجراحة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Informed consent is required for:",
+     "o": [
+      "Blood transfusions and anaesthesia",
+      "Measuring temperature",
+      "Daily hygiene care",
+      "Turning the patient in bed"
+     ],
+     "a": 0,
+     "why": "الموافقة المستنيرة مطلوبة للعلاج، ونشر معلومات المريض، والإجراءات المحددة والجراحة، ونقل الدم والتخدير."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Among the seven steps of proper consent is:",
+     "o": [
+      "Signing before reading",
+      "Having the forms in advance, a medical representative present, and copies taken",
+      "Relying on a verbal promise",
+      "Letting the family explain the procedure"
+     ],
+     "a": 1,
+     "why": "من خطوات الموافقة الصحيحة: اعرف إيه اللي هيحصل، وأنهي جزء من جسمك هيتأثر، والمخاطر والبدائل، ومين هيشارك، وخد النماذج بدري مع ممثل طبي ونسخ."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "When the patient is impaired by injury or medication, consent may be given by:",
+     "o": [
+      "Any nurse on duty",
+      "The hospital manager",
+      "A healthcare power of attorney or legal guardian",
+      "The treating surgeon"
+     ],
+     "a": 2,
+     "why": "لو المريض متأثر بإصابة أو دواء، الموافقة بتكون من توكيل صحي أو وصي قانوني، وفي غياب ممثل مفوّض قانونًا يجوز للبديل القانوني."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The priority order of statutory surrogates starts with:",
+     "o": [
+      "A close friend",
+      "The parent",
+      "A brother or sister",
+      "The spouse, unless legally separated"
+     ],
+     "a": 3,
+     "why": "ترتيب البديل القانوني: الزوج/الزوجة (إلا لو منفصلين قانونًا)، ثم الابن البالغ، ثم الأب/الأم، ثم الشريك لو غير متزوج، ثم الأخ/الأخت، ثم صديق قريب عارف آراء المريض."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "If the client is deaf or speaks another language, the nurse must:",
+     "o": [
+      "Arrange an interpreter",
+      "Ask a relative to sign instead",
+      "Proceed with the procedure",
+      "Rely on written instructions only"
+     ],
+     "a": 0,
+     "why": "من العوامل اللي لازم تتحقق: توفير مترجم لو المريض أصم أو بيتكلم لغة تانية — والشرح بلغة مايفهمهاش من غير مترجم بيلغي الموافقة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Consent is NOT informed when the client is:",
+     "o": [
+      "Anxious but oriented",
+      "Confused, unconscious, mentally incompetent or under the influence of sedatives",
+      "Young but an adult",
+      "Asking many questions"
+     ],
+     "a": 1,
+     "why": "الموافقة مش مستنيرة لو المريض مشوّش أو فاقد الوعي أو غير كامل الأهلية أو تحت تأثير مهدئات."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "All consent must be signed:",
+     "o": [
+      "After the preoperative medication",
+      "During the operation",
+      "Before the nurse administers preoperative medications",
+      "At discharge"
+     ],
+     "a": 2,
+     "why": "الموافقة لازم تتوقّع قبل ما الممرض يدّي أدوية ما قبل الجراحة، لأن المهدئات ممكن تأثر على أهلية المريض."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "In a true emergency when the client cannot sign and the family are unavailable:",
+     "o": [
+      "The nurse signs for the patient",
+      "The operation is postponed",
+      "The manager signs",
+      "The surgeon is legally permitted to perform surgery without consent"
+     ],
+     "a": 3,
+     "why": "في الطوارئ، لو المريض مش قادر يوقّع والأهل مش موجودين، القانون بيسمح للجراح إنه يعمل الجراحة من غير موافقة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The nurse's role in informed consent is to:",
+     "o": [
+      "Witness the client's signature and ensure informed consent has been appropriately obtained",
+      "Explain the surgical risks instead of the doctor",
+      "Decide who signs",
+      "Obtain consent from the family when the patient is competent"
+     ],
+     "a": 0,
+     "why": "دور الممرض: يشهد التوقيع ويتأكد إن الموافقة اتاخدت بالشكل الصح، ويوفر مترجم عند الحاجة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of the following errors voids consent?",
+     "o": [
+      "Explaining both risks and benefits",
+      "Using a family member's signature while the patient is competent",
+      "Arranging an interpreter",
+      "Documenting the consent"
+     ],
+     "a": 1,
+     "why": "من الأخطاء الخمسة اللي بتلغي الموافقة: توقيع فرد من الأهل والمريض كامل الأهلية، والتوقيع بعد مهدئ، والشرح بلغة مايفهمهاش، وعرض المخاطر بس أو الفوائد بس، والشهادة على نموذج مااتشرحش."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Presenting only the risks, or only the benefits, instead of both plus the alternatives:",
+     "o": [
+      "Is acceptable if the patient is in a hurry",
+      "Is enough for routine procedures",
+      "Voids the consent",
+      "Is the surgeon's responsibility only"
+     ],
+     "a": 2,
+     "why": "عرض المخاطر بس أو الفوائد بس بدل الاتنين مع البدائل من الأخطاء اللي بتلغي الموافقة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "State laws on informed consent:",
+     "o": [
+      "Are the same in every country",
+      "Apply only to surgery",
+      "Are set by the hospital",
+      "Regulate who can give consent and vary on age limits and emergencies, and the nurse must know the law of the place of practice"
+     ],
+     "a": 3,
+     "why": "قوانين الدولة بتحدد مين يقدر يوافق وبتختلف في سن البلوغ والطوارئ، والممرض مسؤول يعرف قانون مكان ممارسته."
+    }
+   ]
   }
  }
 }
