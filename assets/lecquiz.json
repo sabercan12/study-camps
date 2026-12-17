@@ -9309,6 +9309,272 @@
      "why": "اللاهوائي الإجباري (obligate anaerobe) مابينموش في وجود الأكسجين وبيحتاج غيابه التام، زي الكلوستريديا. والهوائي الإجباري زي السودوموناس بينمو في وجوده بس، والاختياري زي الإيكولاي والاستاف بينمو أحسن بوجوده."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-4-immunology-1-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٤: Immunology 1",
+   "source": "MED226 Lecture 4 — Immunology 1",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The word immunity comes from the Latin word immunis, which means:",
+     "o": [
+      "Infection",
+      "Inflammation",
+      "Exemption",
+      "Protection by antibodies"
+     ],
+     "a": 2,
+     "why": "كلمة immunity جاية من الكلمة اللاتينية immunis ومعناها الإعفاء (exemption)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of these is a general character of innate immunity?",
+     "o": [
+      "It is a non-specific defense mechanism that acts immediately as the first line of defense",
+      "It is specific to one microorganism",
+      "It depends on previous contact with the microorganism",
+      "It only works after the adaptive response"
+     ],
+     "a": 0,
+     "why": "المناعة الطبيعية بتشتغل فوراً كأول خط دفاع، وهي غير نوعية (non-specific)، ومش محتاجة تعرض سابق للميكروب، وفعّالة ضد مدى واسع من الميكروبات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Tears protect the eye surface because they contain:",
+     "o": [
+      "Hydrochloric acid",
+      "Lysozyme",
+      "Bile salts",
+      "C-reactive protein"
+     ],
+     "a": 1,
+     "why": "من إفرازات السطح: حمض الهيدروكلوريك، والعرق فيه أحماض دهنية، والغدد الدهنية، والدموع فيها لايزوزيم."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of these has bactericidal activity in tissue and body fluids?",
+     "o": [
+      "Histamine",
+      "Heparin",
+      "Glycogen",
+      "C-reactive protein (CRP)"
+     ],
+     "a": 3,
+     "why": "السوائل والأنسجة فيها نشاط قاتل للبكتيريا: لايزوزيم، ومكونات الكومبليمنت، والببتيدات القاعدية، والبروتين المتفاعل C (CRP)."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The correct order of the steps of phagocytosis is:",
+     "o": [
+      "Binding → chemotaxis → killing → engulfing → presentation",
+      "Recognition → engulfing → chemotaxis → binding → killing",
+      "Chemotaxis → recognition → binding → engulfing by pseudopodia → intracellular killing → presentation of antigens",
+      "Engulfing → recognition → chemotaxis → presentation → killing"
+     ],
+     "a": 2,
+     "why": "خطوات البلعمة بالترتيب: الانجذاب الكيميائي، ثم التعرف، ثم الارتباط، ثم الإحاطة بالأرجل الكاذبة، ثم القتل داخل الخلية، ثم عرض الأنتيجينات على سطح الخلية البلعمية."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which step of phagocytosis links innate immunity to acquired immunity?",
+     "o": [
+      "Presentation of antigens on the macrophage surface",
+      "Chemotaxis",
+      "Engulfing by pseudopodia",
+      "Intracellular killing"
+     ],
+     "a": 0,
+     "why": "الخطوة السادسة — عرض الأنتيجينات على سطح الماكروفاج — هي حلقة الوصل بين المناعة الطبيعية والمكتسبة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which of these is one of the activation sites of lymphocytes listed in the lecture?",
+     "o": [
+      "The liver",
+      "The spleen only",
+      "The bone marrow only",
+      "Peyer's patches (mucosa-associated lymphoid tissue)"
+     ],
+     "a": 3,
+     "why": "أماكن التنشيط اللي في السلايد: الرقبة (اللوز)، والإبط، والأنسجة اللمفاوية المرتبطة بالغشاء المخاطي زي بقع باير، والأربية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which progenitor produces lymphocytes?",
+     "o": [
+      "The common myeloid progenitor",
+      "The common lymphoid progenitor",
+      "The common erythroid progenitor",
+      "The megakaryocyte"
+     ],
+     "a": 1,
+     "why": "الخلايا الجذعية المكونة للدم بتدي ثلاث فروع: myeloid بيدي البلعميات وباقي كرات الدم البيضاء، وlymphoid بيدي اللمفاويات، وerythroid بيدي كرات الدم الحمراء."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Basophils (mast cells in connective tissue) are the mediator of:",
+     "o": [
+      "Phagocytosis of bacteria",
+      "Killing of tumor cells",
+      "Hypersensitivity, because they release histamine and other vaso-active amines",
+      "Antibody production"
+     ],
+     "a": 2,
+     "why": "القعدات (basophils) وبتسمى mast cells في النسيج الضام، بتفرز وسائط التهاب زي الهيستامين والأمينات الوعائية، وعشان كده هي وسيط فرط الحساسية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Eosinophils (acidophils) are mainly involved in:",
+     "o": [
+      "Presenting antigens to T cells",
+      "Producing antibodies",
+      "Killing tumor cells directly",
+      "Fighting helminths and viral infections, and producing mediators such as prostaglandin and interleukins"
+     ],
+     "a": 3,
+     "why": "الحمضات (eosinophils) بتنتج وسائط التهاب ومناعية زي البروستاجلاندين والإنترلوكينات، وبتحارب الديدان (helminths) والعدوى الفيروسية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Natural killer (NK) cells:",
+     "o": [
+      "Kill tumor cells and virus-infected cells",
+      "Produce antibodies",
+      "Present antigens on MHC II",
+      "Differentiate into plasma cells"
+     ],
+     "a": 0,
+     "why": "خلايا القتل الطبيعية (NK) ليمفاوية وبتقتل الخلايا السرطانية والخلايا المصابة بالفيروسات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which statement is true of both B-lymphocytes and T-lymphocytes?",
+     "o": [
+      "Both are named after the bursa fabricius",
+      "Both produce memory cells",
+      "Both make up 70% of the lymphocytes",
+      "Both are phagocytic"
+     ],
+     "a": 1,
+     "why": "الـ B والـ T الاتنين بيعملوا خلايا ذاكرة. أما bursa fabricius فاسم الـ B جاي منها، والـ T بيتكون في الغدة الزعترية، و70% من اللمفاويات T و30% B."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "B-lymphocytes are named after:",
+     "o": [
+      "The thymus gland",
+      "The bone marrow only",
+      "The bursa fabricius in the chicken",
+      "The spleen"
+     ],
+     "a": 2,
+     "why": "الـ B اسمها جاي من bursa fabricius في الفرخ، وفي الإنسان المكافئ لده بيشمل نخاع العظم وبقع باير وغيرها. والـ T اسمها من الغدة الزعترية (thymus) اللي نضجها بيعتمد عليها."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "MHC class I molecules are found on:",
+     "o": [
+      "The surface of all nucleated cells",
+      "Antigen presenting cells only",
+      "Red blood cells only",
+      "B-lymphocytes only"
+     ],
+     "a": 0,
+     "why": "جزيئات MHC من النوع الأول موجودة على سطح كل الخلايا اللي عندها نواة، والنوع التاني على الخلايا العارضة للأنتيجين (APC)."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "MHC class II molecules are found on:",
+     "o": [
+      "All nucleated cells",
+      "Red blood cells",
+      "All cells of the body without exception",
+      "Antigen presenting cells (APC)"
+     ],
+     "a": 3,
+     "why": "الـ MHC class II موجود على الخلايا العارضة للأنتيجين زي الماكروفاجات وخلايا B."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Antibodies are classified into five main types according to:",
+     "o": [
+      "The type of their light chain",
+      "The type of their heavy chain",
+      "The number of light chains",
+      "Their molecular weight only"
+     ],
+     "a": 1,
+     "why": "فيه خمس أنواع أساسية من الأجسام المضادة (IgG وIgM وIgA وIgE وIgD) وبتتقسم حسب نوع السلسلة الثقيلة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which antibody crosses the placenta and carries anti-Rh?",
+     "o": [
+      "IgG",
+      "IgA",
+      "IgM",
+      "IgE"
+     ],
+     "a": 0,
+     "why": "الـ IgG بس هو اللي بيعدي المشيمة وبيحمل anti-Rh، وهو كمان اللي بيعمل opsonization وبيعادل السموم وبيثبت الكومبليمنت، وأعلى تركيز في الدم (1100 مجم/دل) وأطول عمر نصفي (23 يوم)."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The main antibody of the primary immune response, and the one carrying anti A and anti B, is:",
+     "o": [
+      "IgG",
+      "IgA",
+      "IgM",
+      "IgD"
+     ],
+     "a": 2,
+     "why": "الـ IgM هو الجسم المضاد الأساسي في الاستجابة الأولى، وبيحمل anti A و anti B، وبيرتبط بالكومبليمنت، وبيكون مستقبل على خلايا B. وهو خماسي (pentamer) وبيشيل 10 أنتيجينات."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "IgA is best described as:",
+     "o": [
+      "A pentamer that fixes complement",
+      "A monomer that crosses the placenta",
+      "A monomer that binds to mast cells",
+      "A dimer with a J chain and a secretory component, present in secretions and tetravalent"
+     ],
+     "a": 3,
+     "why": "الـ IgA سلسلته الثقيلة ألفا، وثنائي (dimer) فيه J chain ومكون إفرازي، وموجود في الإفرازات، ورباعي التكافؤ (بيشيل 4 أنتيجينات)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "IgE is the antibody that:",
+     "o": [
+      "Crosses the placenta",
+      "Binds to mast cells and protects against helminths, with the lowest concentration in serum",
+      "Is the main antibody of the primary response",
+      "Carries anti A and anti B"
+     ],
+     "a": 1,
+     "why": "الـ IgE بيرتبط بالخلايا البدينة (mast cells) وبيحمي من الديدان، وتركيزه أقل واحد في الدم (0.1 مجم/دل)."
+    }
+   ]
   }
  }
 }
