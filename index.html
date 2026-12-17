@@ -4761,24 +4761,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 
 <style id="sz-camps-css">
-  /* أكثر من معسكر في نفس الوقت: شريط فوق الهيرو بيفتح شيت المعسكرات. */
-  #sz-camps{display:flex;margin:0 0 10px;max-width:100%;box-sizing:border-box}
-  #sz-camps-btn{flex:1;display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;border-radius:14px;
-    border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-family:SabKufi,SabNaskh,sans-serif;
-    font-weight:700;cursor:pointer;text-align:right;box-shadow:0 2px 8px rgba(15,81,50,.06);min-width:0;max-width:100%;box-sizing:border-box}
+  /* الرئيسية فيها كلمة «المعسكرات» بس. القسم كله (المعسكرات، الإعدادات، الأيام، المواد)
+     بيفتح تحتها لما يدوس عليها، ويقفل تاني لما يدوس عليها كمان مرة. */
+  body:not(.szc-open) main.file-card > .cp-hero,
+  body:not(.szc-open) main.file-card > .cp-tabs,
+  body:not(.szc-open) main.file-card > .cp-box,
+  body:not(.szc-open) main.file-card > .cp-list,
+  body:not(.szc-open) main.file-card > .cp-note,
+  body:not(.szc-open) main.file-card > #sz-camp-empty{display:none!important}
+  #sz-camps{display:flex;margin:0 0 12px}
+  #sz-camps-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 16px;
+    border-radius:14px;border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;
+    font-family:SabKufi,SabNaskh,sans-serif;font-weight:700;font-size:16px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(15,81,50,.06);box-sizing:border-box;max-width:100%}
   #sz-camps-btn:active{transform:scale(.995)}
-  #sz-camps-btn .szc-ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff;font-size:18px;flex:0 0 auto}
-  #sz-camps-btn .szc-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-  #sz-camps-btn .szc-nm{font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #sz-camps-btn .szc-meta{font-size:12px;font-weight:400;color:#4a6572;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #sz-camps-btn .szc-sw{flex:0 0 auto;font-size:13px;font-weight:700;padding:7px 9px;border-radius:9px;background:#eef7f2;color:#0f5132;min-width:30px;text-align:center}
+  body.szc-open #sz-camps-btn{background:#eef7f2;border-color:#b7dcc8}
   html[data-sz-theme="dark"] #sz-camps-btn{background:#16302a;border-color:#28564a;color:#e9f5ee}
-  html[data-sz-theme="dark"] #sz-camps-btn .szc-meta{color:#a9c4b8}
-  #sz-camps-panel{z-index:96}
-  #sz-camps-panel .szc-list{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;width:100%;max-width:100%}
-  #szc-body{overflow-x:hidden}
-  .szc-rowwrap{position:relative;width:100%;max-width:100%;box-sizing:border-box}
+  body.szc-open main.file-card > .cp-top{order:0}
+  body.szc-open main.file-card > #sz-camps{order:1}
+  body.szc-open main.file-card > #szc-inline{order:2}
+  body.szc-open main.file-card > .cp-hero{order:3}
+  body.szc-open main.file-card > #sz-camp-empty{order:3}
+  body.szc-open main.file-card > .cp-tabs{order:4}
+  body.szc-open main.file-card > .cp-box{order:5}
+  body.szc-open main.file-card > .cp-list{order:6}
+  body.szc-open main.file-card > .cp-note{order:7}
+  body.szc-open main.file-card > #sz-prayer{order:8}
+  body.szc-open main.file-card > #sz-secs{order:9}
+  body.szc-open main.file-card > .file-closing{order:10}
+  #szc-inline{display:none;margin:0 0 12px;width:100%;max-width:100%;box-sizing:border-box}
+  body.szc-open #szc-inline{display:block}
+  #szc-inline .szc-list{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;width:100%;max-width:100%;box-sizing:border-box}
+  .szc-row{display:flex;flex-direction:column;gap:8px;width:100%;max-width:100%;box-sizing:border-box;
+    padding:12px 14px;border-radius:16px;border:1px solid #cfe5da;background:#fff;color:#0f5132;
+    text-align:right;font:inherit;font-family:SabNaskh,SabKufi,system-ui,sans-serif;cursor:pointer;
+    box-shadow:0 2px 8px rgba(15,81,50,.05)}
+  .szc-row-h{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box}
+  .szc-ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);color:#fff;font-size:18px}
+  .szc-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+  .szc-nm{font-size:15px;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .szc-mt{font-size:12px;color:#4a6572;line-height:1.6}
+  .szc-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden;width:100%}
+  .szc-bar-f{display:block;height:100%;border-radius:6px;background:#2fa36b;width:0}
+  html[data-sz-theme="dark"] .szc-row{background:#16302a;border-color:#28564a;color:#e9f5ee}
+  html[data-sz-theme="dark"] .szc-mt{color:#a9c4b8}
+  .szc-rowwrap{position:relative;width:100%;box-sizing:border-box}
   .szc-rowwrap .sz-subj{padding-left:52px}
   .szc-del{position:absolute;top:8px;left:8px;width:36px;height:36px;min-height:36px;border-radius:10px;border:1px solid #e7c6c6;
     background:#fff8f8;color:#8a1c1c;font:inherit;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -4787,21 +4815,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .szc-confirm span{flex:1;min-width:0}
   .szc-confirm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #d9b3b3;background:#fff;color:#8a1c1c;font:inherit;font-weight:700;cursor:pointer}
   .szc-confirm button.szc-yes{background:#8a1c1c;color:#fff;border-color:#8a1c1c}
-  .szc-new{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+  .szc-new{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
   .szc-new input{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #cfe5da;background:#fff;color:#173b2c;font:inherit;font-size:15px}
   .szc-new button{min-height:48px;padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);
     color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(15,81,50,.18)}
+  .szc-hint{margin:0 0 14px;color:#4a6572;font-size:12px;line-height:1.8}
   body.szc-multi .sz-camp-del{display:none!important}
 </style>
 <script>
 /* أكتر من معسكر في نفس الوقت.
    التطبيق نفسه فضل زي ما هو: بيقرا camps3.plan.v1 كمعسكر واحد. الطبقة دي بتحفظ كل معسكر بخطته
    في camps3.camps.v1، وبتخلي المفتاح القديم يشاور على المعسكر الشغال، وأي تعديل التطبيق بيكتبه
-   بيرجع يتخزن في المعسكر الشغال. علامات المحاضرات (camps2.done.v1) واحدة لكل المعسكرات. */
+   بيرجع يتخزن في المعسكر الشغال. علامات المحاضرات (camps2.done.v1) واحدة لكل المعسكرات.
+   الرئيسية مابتوريش غير كلمة «المعسكرات»؛ الضغط عليها بيفتح القسم كله تحتها. */
 (function () {
-  var CAMPS = 'camps3.camps.v1', PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1', EMPTY = 'sz.camp.empty.v1', NEWF = 'camps3.camps.new.v1';
+  var CAMPS = 'camps3.camps.v1', PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1', EMPTY = 'sz.camp.empty.v1',
+      NEWF = 'camps3.camps.new.v1', OPENF = 'camps3.camps.open.v1';
   var DAYS = [6, 0, 1, 2, 3, 4, 5], SUMS = './assets/summaries.json';
-  var names = null, barSig = '', sheetOpen = false;
+  var names = null, opened = false;
 
   function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function js(k, d) { try { var v = JSON.parse(raw(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -4816,6 +4847,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')); } catch (e) { return iso; }
   }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function arToInt(s) {
+    var m = { '\u0660': 0, '\u0661': 1, '\u0662': 2, '\u0663': 3, '\u0664': 4, '\u0665': 5, '\u0666': 6, '\u0667': 7, '\u0668': 8, '\u0669': 9 };
+    var out = '';
+    for (var i = 0; i < s.length; i++) { var ch = s.charAt(i); out += (m[ch] != null ? String(m[ch]) : ch); }
+    return parseInt(out, 10);
+  }
 
   function defaultPlan() {
     var t = todayISO();
@@ -4837,29 +4874,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function byId(st, id) { for (var i = 0; i < st.list.length; i++) if (st.list[i].id === id) return st.list[i]; return null; }
   function activeCamp(st) { return byId(st, st.active) || st.list[0]; }
 
-  /* التطبيق بيكتب المفتاح القديم؛ بناخد نسخة للمعسكر الشغال كل ثانية لو اتغير */
   function syncFromApp() {
     var st = js(CAMPS, null);
     if (!st || !st.list || !st.list.length) return;
     var live = raw(PLAN), cur = activeCamp(st);
     if (live == null) return;
-    var mine = JSON.stringify(cur.plan || null);
-    if (live !== mine) {
+    if (live !== JSON.stringify(cur.plan || null)) {
       try { cur.plan = JSON.parse(live); } catch (e) { return; }
       saveState(st);
-      if (sheetOpen) renderSheet();
-      paintBar(true);
+      if (opened) render();
     }
   }
 
-  /* الأرقام دي من التطبيق نفسه (سطر «خلصت X من Y محاضرة» في الهيرو) وبتتخزن لكل معسكر
-     وقت ما يبقى شغال، عشان الشيت يعرض تقدّم كل معسكر من غير ما نعيد حساب مواد التطبيق. */
-  function arToInt(s) {
-    var m = { '\u0660': 0, '\u0661': 1, '\u0662': 2, '\u0663': 3, '\u0664': 4, '\u0665': 5, '\u0666': 6, '\u0667': 7, '\u0668': 8, '\u0669': 9 };
-    var out = '';
-    for (var i = 0; i < s.length; i++) { var ch = s.charAt(i); out += (m[ch] != null ? String(m[ch]) : ch); }
-    return parseInt(out, 10);
-  }
   function stats(camp) {
     if (camp.st && camp.st.t) return { total: camp.st.t, done: camp.st.d || 0 };
     var done = js(DONE, {}) || {}, p = (camp.plan && camp.plan.plan) || {}, ids = Object.keys(p), d = 0;
@@ -4867,117 +4893,96 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return { total: 0, done: d };
   }
   function subjNames() { return names || {}; }
-  function subjLabel(subs) {
-    var nm = subjNames();
-    if (subs.length && nm && subs.every(function (x) { return nm[x]; })) {
-      var arr = subs.map(function (x) { return String(nm[x]).split(' ')[0]; });
-      return arr.slice(0, 3).join('، ') + (arr.length > 3 ? ' +' + arNum(arr.length - 3) : '');
-    }
-    if (subs.length === 1) return 'مادة واحدة';
-    if (subs.length === 2) return 'مادتين';
-    if (subs.length) return arNum(subs.length) + ' مواد';
-    return 'لسه مفيش مواد';
-  }
-  function metaOf(camp, full) {
-    var p = camp.plan || {}, subs = p.subjects || [], st = stats(camp), bits = [];
-    bits.push(full ? subjLabel(subs) : subjShort(subs));
-    if (p.start && p.end && full) bits.push(arDate(p.start) + ' → ' + arDate(p.end));
-    if (st.total) bits.push('خلصت ' + arNum(st.done) + ' من ' + arNum(st.total));
-    return bits.join(' · ');
-  }
   function subjShort(subs) {
     if (subs.length === 1) return 'مادة واحدة';
     if (subs.length === 2) return 'مادتين';
     if (subs.length) return arNum(subs.length) + ' مواد';
     return 'لسه مفيش مواد';
   }
-
-  /* ---------- الشريط ---------- */
-  function paintBar(force) {
-    var st = readState(), camp = activeCamp(st);
-    var sig = st.list.length + '|' + camp.id + '|' + camp.name + '|' + metaOf(camp);
-    var bar = document.getElementById('sz-camps');
-    if (!bar) return;
-    if (!force && sig === barSig) return;
-    barSig = sig;
-    var btn = document.getElementById('sz-camps-btn');
-    if (!btn) {
-      btn = el('button'); btn.type = 'button'; btn.id = 'sz-camps-btn';
-      btn.addEventListener('click', openSheet);
-      bar.appendChild(btn);
+  function subjLabel(subs) {
+    var nm = subjNames();
+    if (subs.length && nm && subs.every(function (x) { return nm[x]; })) {
+      var arr = subs.map(function (x) { return String(nm[x]).split(' ')[0]; });
+      return arr.slice(0, 3).join('، ') + (arr.length > 3 ? ' +' + arNum(arr.length - 3) : '');
     }
-    btn.innerHTML = '';
-    btn.appendChild(el('span', 'szc-ic', '🏕'));
-    var tx = el('span', 'szc-tx');
-    tx.appendChild(el('span', 'szc-nm', camp.name));
-    tx.appendChild(el('span', 'szc-meta', metaOf(camp)));
-    btn.appendChild(tx);
-    var sw = el('span', 'szc-sw', st.list.length > 1 ? '\u25BE ' + arNum(st.list.length) : '\u25BE');
-    sw.setAttribute('aria-label', 'المعسكرات'); btn.appendChild(sw);
+    return subjShort(subs);
+  }
+  function metaOf(camp, full) {
+    var p = camp.plan || {}, subs = p.subjects || [], st = stats(camp), bits = [];
+    bits.push(full ? subjLabel(subs) : subjShort(subs));
+    if (p.start && p.end && full) bits.push('لحد ' + arDate(p.end));
+    if (st.total) bits.push('خلصت ' + arNum(st.done) + ' من ' + arNum(st.total));
+    return bits.join(' · ');
   }
 
+  /* ---------- الشريط + الفتح والقفل ---------- */
   function mountBar() {
-    var hero = document.querySelector('.cp-hero');
-    if (!hero || !hero.parentNode) return;
+    var main = document.querySelector('main.file-card');
+    if (!main) return;
     var bar = document.getElementById('sz-camps');
-    if (!bar) { bar = el('div'); bar.id = 'sz-camps'; }
-    if (hero.previousElementSibling !== bar) hero.parentNode.insertBefore(bar, hero);
-    paintBar();
+    if (!bar) {
+      bar = el('div'); bar.id = 'sz-camps';
+      var btn = el('button'); btn.type = 'button'; btn.id = 'sz-camps-btn';
+      btn.textContent = 'المعسكرات';
+      btn.addEventListener('click', toggle);
+      bar.appendChild(btn);
+      var hero = main.querySelector('.cp-hero');
+      var anchor = hero || document.getElementById('sz-secs') || main.querySelector('.file-closing');
+      main.insertBefore(bar, anchor || null);
+      var inline = el('div'); inline.id = 'szc-inline';
+      inline.innerHTML = '<div id="szc-list" class="szc-list"></div><div id="szc-form"></div>';
+      main.insertBefore(inline, bar.nextSibling);
+    }
     var st = readState();
     document.body.classList.toggle('szc-multi', st.list.length > 1);
     /* تقدّم المعسكر الشغال من سطر الهيرو نفسه */
-    var hs = hero.querySelector('.cp-hero-s');
+    var hs = main.querySelector('.cp-hero-s');
     if (hs) {
       var nums = (hs.textContent || '').match(/[\u0660-\u0669\d]+/g);
       if (nums && nums.length >= 2) {
         var d0 = arToInt(nums[0]), t0 = arToInt(nums[1]), camp0 = activeCamp(st);
-        if (t0 > 0 && (!camp0.st || camp0.st.t !== t0 || camp0.st.d !== d0)) {
-          camp0.st = { d: d0, t: t0 }; saveState(st); paintBar(true);
-          if (sheetOpen) renderSheet();
-        }
+        if (t0 > 0 && (!camp0.st || camp0.st.t !== t0 || camp0.st.d !== d0)) { camp0.st = { d: d0, t: t0 }; saveState(st); }
       }
     }
-    var first = hero.querySelector('.cp-hero-l');
+    var first = main.querySelector('.cp-hero-l');
     if (first && first.firstChild && first.firstChild.nodeType === 3) {
-      var camp = activeCamp(st), t = first.firstChild.nodeValue || '';
-      var idx = t.indexOf('معسكر المذاكرة');
-      if (idx === 0 && camp.name !== 'معسكر المذاكرة') first.firstChild.nodeValue = camp.name + t.slice(idx + 'معسكر المذاكرة'.length);
-      else if (idx === 0) first.firstChild.nodeValue = t;
+      var camp = activeCamp(st), t = first.firstChild.nodeValue || '', idx = t.indexOf('معسكر المذاكرة');
+      if (idx === 0) first.firstChild.nodeValue = camp.name + t.slice(idx + 'معسكر المذاكرة'.length);
     }
+    if (opened) render();
   }
 
-  /* ---------- الشيت ---------- */
-  function buildSheet() {
-    if (document.getElementById('sz-camps-panel')) return;
-    var p = el('div', 'sz-panel'); p.id = 'sz-camps-panel';
-    p.innerHTML = '<div class="sz-panel-top"><button type="button" class="sz-panel-back" id="szc-back">\u2192 رجوع</button>' +
-      '<strong class="sz-panel-title">المعسكرات</strong></div><div class="sz-panel-body" id="szc-body"></div>';
-    document.body.appendChild(p);
-    p.querySelector('#szc-back').addEventListener('click', closeSheet);
+  function toggle() {
+    opened = !opened;
+    document.body.classList.toggle('szc-open', opened);
+    setRaw(OPENF, opened ? '1' : '0');
+    if (opened) render();
   }
-  function openSheet() { buildSheet(); sheetOpen = true; document.getElementById('sz-camps-panel').classList.add('is-open'); renderSheet(); }
-  function closeSheet() { sheetOpen = false; var p = document.getElementById('sz-camps-panel'); if (p) p.classList.remove('is-open'); paintBar(true); }
+  function openIfRemembered() {
+    opened = raw(OPENF) === '1';
+    document.body.classList.toggle('szc-open', opened);
+    if (opened) render();
+  }
 
-  function renderSheet() {
-    var body = document.getElementById('szc-body');
-    if (!body) return;
-    var st = readState(), list = el('div', 'szc-list');
+  /* ---------- القائمة ---------- */
+  function render() {
+    var host = document.getElementById('szc-list');
+    if (!host) return;
+    var st = readState(), list = el('div');
     st.list.forEach(function (camp) {
       var wrap = el('div', 'szc-rowwrap');
-      wrap.setAttribute('data-id', camp.id);
-      var row = el('button', 'sz-subj szc-row'); row.type = 'button';
-      var top = el('div', 'sz-subj-top');
-      top.appendChild(el('span', 'sz-subj-ic', '🏕'));
-      var txt = el('span', 'sz-subj-txt');
-      txt.appendChild(el('span', 'sz-subj-name', camp.name));
-      txt.appendChild(el('span', 'sz-subj-sub', metaOf(camp, true)));
+      var row = el('button', 'szc-row'); row.type = 'button';
+      var top = el('div', 'szc-row-h');
+      top.appendChild(el('span', 'szc-ic', '🏕'));
+      var txt = el('span', 'szc-tx');
+      txt.appendChild(el('span', 'szc-nm', camp.name));
+      txt.appendChild(el('span', 'szc-mt', metaOf(camp, true)));
       top.appendChild(txt);
-      top.appendChild(el('span', camp.id === st.active ? 'szc-on' : 'sz-subj-go', camp.id === st.active ? 'شغال' : '\u2039'));
+      if (camp.id === st.active) top.appendChild(el('span', 'szc-on', 'شغال'));
       row.appendChild(top);
       var s = stats(camp), pc = s.total ? Math.round(s.done / s.total * 100) : 0;
-      var prog = el('div', 'sz-subj-prog');
-      var bar = el('div', 'sz-subj-bar'); var f = el('span', 'sz-subj-bar-f'); f.style.width = pc + '%'; bar.appendChild(f);
-      prog.appendChild(bar); row.appendChild(prog);
+      var bar = el('div', 'szc-bar'); var f = el('span', 'szc-bar-f'); f.style.width = pc + '%'; bar.appendChild(f);
+      row.appendChild(bar);
       row.addEventListener('click', function () { if (camp.id !== st.active) switchTo(camp.id); });
       wrap.appendChild(row);
       if (st.list.length > 1) {
@@ -4987,17 +4992,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       list.appendChild(wrap);
     });
-    body.innerHTML = '';
-    body.appendChild(list);
+    host.innerHTML = '';
+    host.appendChild(list);
 
+    var fh = document.getElementById('szc-form');
+    if (!fh) return;
+    fh.innerHTML = '';
     var nf = el('div', 'szc-new');
     var inp = el('input'); inp.type = 'text'; inp.id = 'szc-name'; inp.maxLength = 30;
     inp.placeholder = 'اسم المعسكر الجديد (اختياري)';
     var add = el('button', null, '\uFF0B معسكر جديد'); add.type = 'button'; add.id = 'szc-add';
     add.addEventListener('click', function () { createCamp(inp.value); });
     nf.appendChild(inp); nf.appendChild(add);
-    body.appendChild(nf);
-    body.appendChild(el('p', 'sz-hint', 'كل معسكر له أيامه وخطته وخريطته وامتحاناته. أما المحاضرة اللي بتعلّم عليها خلصت فبتتحسب في كل المعسكرات، عشان مايتحسبش نفس الشغل مرتين.'));
+    fh.appendChild(nf);
+    fh.appendChild(el('p', 'szc-hint', 'كل معسكر له أيامه وخطته وخريطته وامتحاناته. أما المحاضرة اللي بتعلّم عليها خلصت فبتتحسب في كل المعسكرات، عشان مايتحسبش نفس الشغل مرتين.'));
   }
 
   function confirmDelete(wrap, camp) {
@@ -5006,7 +5014,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var yes = el('button', 'szc-yes', 'امسح'); yes.type = 'button';
     var no = el('button', null, 'لأ'); no.type = 'button';
     yes.addEventListener('click', function () { deleteCamp(camp.id); });
-    no.addEventListener('click', function () { renderSheet(); });
+    no.addEventListener('click', function () { render(); });
     box.appendChild(yes); box.appendChild(no);
     wrap.innerHTML = ''; wrap.appendChild(box);
   }
@@ -5026,11 +5034,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     rm(EMPTY);
     w(PLAN, byId(st, id).plan);
     setRaw(NEWF, '1');
+    setRaw(OPENF, '1');
     location.reload();
   }
   function deleteCamp(id) {
-    var st = readState();
-    var wasActive = st.active === id;
+    var st = readState(), wasActive = st.active === id;
     st.list = st.list.filter(function (c) { return c.id !== id; });
     if (!st.list.length) {
       rm(CAMPS); rm(PLAN); rm(DONE); setRaw(EMPTY, '1');
@@ -5042,7 +5050,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     location.reload();
   }
 
-  /* بعد ما ينشئ معسكر جديد: نفتح له الإعدادات على طول عشان يختار المواد والتواريخ */
   function openSettingsOnce() {
     if (raw(NEWF) !== '1') return;
     var tabs = document.querySelectorAll('.cp-tabs button');
@@ -5057,16 +5064,61 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       fetch(SUMS, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
         var m = {};
         (j.subjects || []).forEach(function (s) { if (s && s.id) m[s.id] = s.ar || s.title || s.id; });
-        names = m; if (sheetOpen) renderSheet();
+        names = m; if (opened) render();
       }).catch(function () {});
     } catch (e) {}
   }
 
   readState();
+  openIfRemembered();
   setInterval(function () { mountBar(); syncFromApp(); openSettingsOnce(); }, 900);
   window.addEventListener('load', function () { setTimeout(function () { mountBar(); loadNames(); }, 400); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) syncFromApp(); });
   window.addEventListener('pagehide', syncFromApp);
+})();
+</script>
+
+<style id="sz-final-badge-css">
+  #sz-final-badge{display:inline-flex;align-items:center;justify-content:center;margin:6px auto 0;
+    padding:4px 10px;border-radius:999px;border:1px solid #cfe5da;background:#f6fbf8;color:#0f5132;
+    font-family:SabNaskh,SabKufi,system-ui,sans-serif;font-size:11.5px;font-weight:700;line-height:1.6;
+    white-space:nowrap;max-width:100%}
+  #sz-final-badge.is-today{background:#0f5132;color:#fff;border-color:#0f5132}
+  html[data-sz-theme="dark"] #sz-final-badge{background:#16302a;border-color:#28564a;color:#e9f5ee}
+  html[data-sz-theme="dark"] #sz-final-badge.is-today{background:#1e7a50;border-color:#1e7a50;color:#fff}
+  .cp-top #sz-final-badge{display:flex;width:max-content;max-width:100%}
+</style>
+<script>
+/* بادج صغير تحت اللوجو: فاضل كام يوم على الفاينل (٢٦ ديسمبر ٢٠٢٦).
+   يوم الفاينل نفسه بيكتب «الفاينل النهاردة»، وبعد اليوم ده بيختفي. */
+(function () {
+  var FINAL = '2026-12-26';
+  function todayISO() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  function daysBetween(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+  function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+  function text(n) {
+    if (n === 0) return 'الفاينل النهاردة';
+    if (n === 1) return 'فاضل يوم واحد على الفاينل';
+    if (n === 2) return 'فاضل يومين على الفاينل';
+    if (n <= 10) return 'فاضل ' + arNum(n) + ' أيام على الفاينل';
+    return 'فاضل ' + arNum(n) + ' يوم على الفاينل';
+  }
+  function paint() {
+    var top = document.querySelector('.cp-top');
+    if (!top) return;
+    var n = daysBetween(todayISO(), FINAL);
+    var el = document.getElementById('sz-final-badge');
+    if (n < 0) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('span'); el.id = 'sz-final-badge'; }
+    var label = text(n);
+    if (el.textContent !== label) el.textContent = label;
+    el.classList.toggle('is-today', n === 0);
+    var logo = top.querySelector('.cp-logo');
+    var want = logo ? logo.nextSibling : null;
+    if (el.parentNode !== top || el.nextSibling !== want) top.insertBefore(el, want);
+  }
+  setInterval(paint, 1000);
+  window.addEventListener('load', function () { setTimeout(paint, 300); });
 })();
 </script>
 
