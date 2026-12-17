@@ -1780,16 +1780,16 @@
     var SZ_WL_SALT = 'sz-2026-wl';
     var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a','2671141bfa1e2674bc26bca0c02551a33eb0b2fc00e422a9066bb49f2e719928','3c07b9b7e2cf3b8aa255f9b6d743bd454a582f9ca013e6b63b7bf39c9c401225','1a5614aba1bb27b3720e4053b34cf0c5f1549a531a08a3a4b6570eb2f19ff719','f9ccfd092ce79d4d4518a9112c529c9c16d30d9a0a083407a5b3b576c7262994','0044dea4af589f3263ff9aee0bfa38589e74c378bf8c791d256000d8e8579993','13a9157a1b7e24696e611b538da76087ca24a5ac1fcdd70e0fe87f5e63c400e9','60ee4d6e9d8e01fc6effb16570c1d475f53759cab41117d4733effe7c1aab008','50ab7bdf694e0b69cfc1c7cc73975414bdb355628a844edb0b8a2480bbfd6b24','8984cb8a9dc0857ea1edd53c6dc1c88e966b2de3818e7cfc1398a2e6b3445710','a8d1a89dc60f898bc716c0db9aa4668c279e4a6cadd772edcbaddc74775c81f5','64e58c7fa4890426a7b83d360adea898895f3948d5e6804c71aa9588ace77a87','7f57bb72acd6969ac2acfe37c26a9dc73a84f6d39f11ec49909625b163d2dea9','b2254b254b170f221f10072e50deb7fba42e34b2a953d231577a210c76652476','0c5a0d65f1a74ecdc162a574cf5f5bc3259303ae53aa4027eaf1ad5d1cc2a501','0e44f1c8fefd4fada798ed02f1e774bc8e177dd3ae9349a77d0a9259fae5cadf','92f726bb8ab79b138eb2737d1b4f57125b9b82a7572f66f14a8cabf3a9c32d50','376d90290b0201fd99d37b6c49adffbb37dfd0f7e5453444494b361a70065923','9a1c253a3493bc9ab8b75bf997d67baea893c69cf599ca9a15daa3a8d94af142','f7875b45f93d0f8f6833d29e9e1ceeda1262440660d78606c95dfd0353b2d900','aa440e5c3708f95cbf7d32bedf62ef9b807c3d31404ef056965ddcd9ecce2f49','02fe02ebbfcd4f5d548a8abaa22eb34ab61b123f5c62055e0f80f813fff4e279','e8ff8301ac142abd6306476cd31145a7596d76afd0412587b41bcd536b1a43e0','884dcf7e0cf9e353beca94e85d2c034b8713de77e951f732baf2b0360831b4b2'];
     var SZ_CLOSED = 'التسجيل مقفول دلوقتي — مفيش تسجيل جديد. لو إنت سجّلت قبل كده اكتب نفس الـ ID اللي سجلت بيه.';
-    /* نافذة الخمسين: فتحت بدري ليلة ١٦ ديسمبر ٢٠٢٦ بتوقيت القاهرة بأمر صاحب المعسكر، وبتقفل لوحدها لما ٥٠ واحد جديد يسجلوا */
+    /* النافذة: فتحت بدري ليلة ١٦ ديسمبر ٢٠٢٦ بتوقيت القاهرة بأمر صاحب المعسكر، واتزودت ١٠٠ مكان كمان الصبح، وبتقفل لوحدها لما العدّاد يوصل السقف */
     var OPEN_AT = Date.parse('2026-12-16T23:00:00+02:00');
-    var CAP = 50;
+    var CAP = 126;
     var SLOT = 'reg-20261217';
     /* نافذة صغيرة شغالة من دلوقتي: ١٠ تسجيلات على عدّاد لوحده، عشان الخمسين تفضل كاملة */
     var CAP_NOW = 10;
     var SLOT_NOW = 'reg-now-10b';
-    var SZ_FULL = 'العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص. التسجيل اتقفل تاني.';
+    var SZ_FULL = 'العدد اكتمل — الأماكن اللي كانت متاحة خلصت. التسجيل اتقفل تاني.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
-    var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لحد ٥٠ واحد بس، وبيقفل لوحده لما الخمسين يسجلوا. اكتب اسمك والـ ID.';
+    var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لـ ١٠٠ واحد كمان، وبيقفل لوحده لما الـ ١٠٠ يكملوا. اكتب اسمك والـ ID.';
     var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — ١٠ أماكن بس. اكتب اسمك والـ ID.';
     function szHex(buf){ var a = new Uint8Array(buf), s = '', k; for (k = 0; k < a.length; k++) { s += ('0' + a[k].toString(16)).slice(-2); } return s; }
     function szAllowed(id){
@@ -1911,7 +1911,7 @@
         +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
         +     '<button id="sz-v-save" type="button" style="flex:1;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-size:14px;font-weight:800;font-family:inherit">حفظ</button>'
         +   '</div>'
-        +   '<div id="sz-v-full" style="display:none;padding:2px 18px 18px;font-size:12.5px;line-height:1.9;color:#4a6572;text-align:center">العدد اكتمل — الخمسين واحد اللي كانوا متاحين سجّلوا خلاص.<br>التسجيل اتقفل تاني.</div>'
+        +   '<div id="sz-v-full" style="display:none;padding:2px 18px 18px;font-size:12.5px;line-height:1.9;color:#4a6572;text-align:center">العدد اكتمل — الأماكن اللي كانت متاحة خلصت.<br>التسجيل اتقفل تاني.</div>'
         + '</div>';
       document.body.appendChild(wrap);
       try { document.documentElement.style.overflow = 'hidden'; } catch(e){}
