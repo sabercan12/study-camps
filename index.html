@@ -2302,7 +2302,7 @@
               deviceGate(up, function(ok, why){
                 if (!ok) { showErr(why); return; }
                 saveNum(n, up);
-                lss(KEY, JSON.stringify({ name: n, code: up, ts: Date.now() }));
+                lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
                 /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
                 devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
                 logEntry(n, up);
@@ -2340,7 +2340,7 @@
               })
             }).then(function(r){ return r.json(); }).then(function(j){
               if (j && j.success) {
-                lss(KEY, JSON.stringify({name:n, code:code, ts:Date.now()}));
+                lss(KEY, JSON.stringify({name:n, code:code, id:code, ts:Date.now()}));
                 saveNum(n, code);
                 devWrite(JSON.stringify({ name: n, code: code, ts: Date.now() }));
                 dropSlot(); close(); showNumCard(code, n);
@@ -3387,7 +3387,13 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function visitor() {
-    try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; }
+    try {
+      var v = JSON.parse(ls(VIS) || 'null');
+      if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null');
+      if (!v || !v.name) return null;
+      if (!v.id) v.id = v.code || '';
+      return v;
+    } catch (e) { return null; }
   }
   function country() { try { var g = JSON.parse(ls(GEO) || 'null'); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
   function device() {
@@ -3411,7 +3417,7 @@
     ta.setAttribute('placeholder', 'اكتب اللي في دماغك… ناقص إيه، أو عايز إيه، أو إيه اللي مش شغال.');
     wrap.appendChild(ta);
     var row = el('div', 'sz-fb-row');
-    row.appendChild(el('span', 'sz-fb-who', 'هتتبعت باسم: ' + v.name + ' \u00b7 ' + v.id));
+    row.appendChild(el('span', 'sz-fb-who', 'هتتبعت باسم: ' + v.name + (v.id ? ' \u00b7 ' + v.id : '')));
     var send = el('button', 'sz-fb-send', 'ابعت');
     send.type = 'button';
     row.appendChild(send);
@@ -3519,7 +3525,7 @@
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
   function device() {
     var ua = navigator.userAgent || '';
     if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
@@ -3756,7 +3762,7 @@
 (function () {
   var ID = 'sz-push-top';
   var skip = false, wasOpen = false;
-  function visitor() { try { var v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function visitor() { try { var v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); if (!v || !v.name) v = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
   function panelOpen() { var p = document.getElementById('sz-bell-panel'); return !!(p && p.classList.contains('is-open')); }
   function body() { return document.getElementById('sz-bell-body'); }
   function gone() { var c = document.getElementById(ID); if (c && c.parentNode) c.parentNode.removeChild(c); }
@@ -3908,7 +3914,7 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
 
   /* تاريخ القاهرة، مش تاريخ الجهاز */
   function dayKey() {
@@ -4206,9 +4212,8 @@
   }
 
   function card() {
-    var secs = document.getElementById('sz-secs');
-    if (!secs) return;
     if (!visitor()) return;
+    var secs = document.getElementById('sz-secs');
     var c = document.getElementById('sz-daily-card');
     if (!c) {
       c = document.createElement('button');
@@ -4473,7 +4478,7 @@
   var built = false, data = null;
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
   /* صفّي في الترتيب بيتعرف ببصمة كودي (نفس طريقة بناء الملف)، وبعدها بالـ ID القديم لو مفيش كود */
@@ -4698,7 +4703,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function js(k, d) { try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function visitor() { var v = js(VIS, null); return (v && v.name && v.id) ? v : null; }
+  function visitor() { var v = js(VIS, null); if (!v || !v.name) v = js('camps3.member.v1', null); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; }
   function todayKey() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
     catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -4969,8 +4974,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function card() {
+    if (!visitor()) return;
     var secs = document.getElementById('sz-secs');
-    if (!secs || !visitor()) return;
     var c = document.getElementById('sz-plan-card');
     var d = data();
     var left = d.late.length + d.tod.length + d.nxt.length + d.later.length;
@@ -5050,7 +5055,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function js(k, d) { try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
-  function visitor() { var v = js(VIS, null); return (v && v.name && v.id) ? v : null; }
+  function visitor() { var v = js(VIS, null); if (!v || !v.name) v = js('camps3.member.v1', null); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; }
   function doneMap() { var m = js(DONE, {}); return (m && typeof m === 'object') ? m : {}; }
   function clean(n) { return String(n || '').replace(/\.(pdf|pptx|docx|ppt)$/i, '').trim(); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -5177,8 +5182,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function card() {
+    if (!visitor()) return;
     var secs = document.getElementById('sz-secs');
-    if (!secs || !visitor() || !window.__szLec) return;
     var c = document.getElementById('szm-card');
     var T = totals();
     var place = function () { var hb3 = window.__szHomeBox ? window.__szHomeBox() : null; var host3 = hb3 || secs; if (host3 && c.parentNode !== host3) host3.appendChild(c); };
@@ -6271,17 +6276,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* كروت الرئيسية التلاتة (امتحان الترتيب، خطة النهاردة، خريطة المعسكر) بتتجمع في صندوق واحد
    تحت سطر الأذكار على طول، عشان تبان من غير سكرول وتفضل بنفس الترتيب مهما اتأخر تحميلها. */
 (function () {
-  window.__szHomeBox = function () {
-    var b = document.getElementById('sz-home-cards');
-    if (b) return b;
-    var host = document.getElementById('sz-adhkar') || document.querySelector('.file-intro');
-    if (!host || !host.parentNode) return null;
-    b = document.createElement('div');
+  function anchor() {
+    var sels = ['#sz-adhkar', '.file-intro', '#sz-prayer', '#sz-secs', '.file-card', '.file-header'];
+    for (var i = 0; i < sels.length; i++) {
+      var e = document.querySelector(sels[i]);
+      if (e && e.parentNode && document.contains(e)) return e;
+    }
+    return null;
+  }
+  function make(host) {
+    var b = document.createElement('div');
     b.id = 'sz-home-cards';
     b.setAttribute('dir', 'rtl');
     b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 0';
-    host.parentNode.insertBefore(b, host.nextSibling);
+    if (host && host.parentNode) host.parentNode.insertBefore(b, host.nextSibling);
+    else document.body.appendChild(b);
     return b;
+  }
+  window.__szHomeBox = function () {
+    var b = document.getElementById('sz-home-cards');
+    if (b) return b;
+    return make(anchor());
   };
   var IDS = ['sz-daily-card', 'sz-plan-card', 'szm-card'];
   function place() {
@@ -6289,15 +6304,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     IDS.forEach(function (id) { var e = document.getElementById(id); if (e) els.push(e); });
     if (!els.length) return;
     var b = document.getElementById('sz-home-cards');
-    if (!b) {
-      var host = document.getElementById('sz-adhkar') || document.querySelector('.file-intro');
-      if (!host || !host.parentNode) return;
-      b = document.createElement('div');
-      b.id = 'sz-home-cards';
-      b.setAttribute('dir', 'rtl');
-      b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 0';
-      host.parentNode.insertBefore(b, host.nextSibling);
-    }
+    if (!b) b = make(anchor());
     els.forEach(function (e, i) { e.style.order = String(i + 1); if (e.parentNode !== b) b.appendChild(e); });
   }
   [700, 1400, 2600, 4200, 7000].forEach(function (ms) { setTimeout(place, ms); });
