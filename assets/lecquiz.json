@@ -10373,6 +10373,272 @@
      "why": "من جدول التطعيمات: عديد السكاريد الكبسولي للمكور السحائي والهيموفيلس، وTAB مقتول بالحرارة، وكول المقتول للكوليرا، وDPT مقتول للسعال الديكي، وBCG هو الوحيد الحي المستضعف (ضد السل)."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-8-virology-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٨: Virology (علم الفيروسات)",
+   "source": "MED226 Lecture 8 — Virology",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which virus in this lecture is transmitted by the zoonotic route (animal contact)?",
+     "o": [
+      "Rotavirus",
+      "Hepatitis B",
+      "Herpes simplex virus",
+      "Rabies"
+     ],
+     "a": 3,
+     "why": "الطرق الخمسة في المحاضرة: تنفسي (إنفلونزا ونكاف وحصبة وحصبة ألماني وكوفيد)، فموي-برازي (روتا وشلل أطفال وكبدي A)، حيواني (السعار)، لمس (هيربس)، ودم (كبدي B وC وHIV وCMV)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Rotavirus, poliovirus and hepatitis A are grouped in this lecture as:",
+     "o": [
+      "Respiratory viruses",
+      "Enteric (fecal-oral) viruses",
+      "Bloodborne and parenteral viruses",
+      "Contact viruses"
+     ],
+     "a": 1,
+     "why": "التلاتة المعوية: روتا وشلل أطفال وكبدي A — كلهم فموي-برازي، وكلهم غير مغلفين فبيتحملوا حمض المعدة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The influenza vaccine is:",
+     "o": [
+      "Inactivated, given every year to anyone over 6 months of age",
+      "Live attenuated, two doses at 15 months",
+      "Recombinant DNA, three doses at 0, 1 and 6 months",
+      "Not available — there is no influenza vaccine"
+     ],
+     "a": 0,
+     "why": "تطعيم الإنفلونزا مقتول وبيتاخد كل سنة لأي حد فوق ٦ شهور، لأن الفيروس بغير شكله كل سنة."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "MMR is given as:",
+     "o": [
+      "An inactivated vaccine every year starting at 6 months",
+      "Two oral doses in the first 6 months of life",
+      "A live attenuated vaccine at 15 months, with a second dose at 4–6 years",
+      "Three IM doses at 0, 1 and 6 months"
+     ],
+     "a": 2,
+     "why": "MMR (نكاف وحصبة وحصبة ألماني) حي مستضعف: جرعة عند ١٥ شهر وتانية عند ٤–٦ سنين."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Congenital rubella is most dangerous:",
+     "o": [
+      "In the last month of pregnancy only",
+      "In the first trimester of pregnancy, where it causes congenital defects",
+      "After the child is 6 months old",
+      "Only if the mother was already vaccinated"
+     ],
+     "a": 1,
+     "why": "نفس الفيروس في الطفل بسيط وبيخلص لوحده، لكن في الحمل — أول تلات شهور — خطير جدًا وبيعمل تشوهات للجنين؛ الفرق في التوقيت مش في الفيروس."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which statement about the influenza virus is correct?",
+     "o": [
+      "It is a DNA virus without an envelope",
+      "It has one type only, with no A, B or C",
+      "It is treated with sofosbuvir",
+      "It is an enveloped RNA virus, and a secondary bacterial pneumonia by H. influenzae may follow it"
+     ],
+     "a": 3,
+     "why": "الإنفلونزا فيروس RNA مغلف، تلات أنواع A وB وC وأشهرهم انتشارًا A، وبعدها ممكن تحصل عدوى بكتيرية ثانوية بـ H. influenzae — والنتيجة التهاب رئوي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "COVID-19 is caused by:",
+     "o": [
+      "A DNA virus discovered in 2003",
+      "The same virus that causes influenza",
+      "SARS-CoV-2, an enveloped RNA coronavirus first identified in Wuhan in December 2019",
+      "A bacterium called H. influenzae"
+     ],
+     "a": 2,
+     "why": "اسم الفيروس SARS-CoV-2 واسم المرض COVID-19 — الفيروس RNA مغلف، اتعرِف أول مرة في ووهان بالصين في ديسمبر ٢٠١٩، واسمه من النتوءات التاجية على سطحه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which COVID-19 test is the more sensitive, and can detect the virus even in asymptomatic people?",
+     "o": [
+      "Real time-PCR, which detects the RNA of the virus",
+      "Serology, which detects antibodies against the virus",
+      "Culture on MacConkey's medium",
+      "The Widal test"
+     ],
+     "a": 0,
+     "why": "الـ PCR بيكشف RNA الفيروس وحساس ودقيق وبيشوفه حتى لو المريض من غير أعراض؛ السيرولوجي بيكشف الأجسام المضادة وأقل حساسية فبيدل على عدوى سابقة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "CoronaVac (Sinovac) and Sinopharm are:",
+     "o": [
+      "RNA vaccines, like Pfizer and Moderna",
+      "Viral vector vaccines, like AstraZeneca and Sputnik V",
+      "Subunit vaccines, like Novavax",
+      "Inactivated COVID-19 vaccines — the whole virus killed with heat or chemicals"
+     ],
+     "a": 3,
+     "why": "أنواع تطعيمات كوفيد في المحاضرة: DNA/RNA (فايزر ومودرنا)، حي مستضعف، مقتول (كورونافاك وسينوفارم)، وحدة بروتينية (نوفافاكس)، وفيكتور فيروسي (أسترازينيكا وسبوتنيك وجونسون)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Varicella and zoster are:",
+     "o": [
+      "Two different viruses, each with its own vaccine for children",
+      "Two diseases caused by the same virus — chickenpox is the primary generalized eruption, and shingles is a localized reactivation",
+      "Two bacterial infections treated with antibiotics",
+      "Chickenpox is the reactivation and shingles is the primary disease"
+     ],
+     "a": 1,
+     "why": "نفس الفيروس بيعمل مرضين: الجديري المائي (المرض الأول، طفح معمم ونادرًا ما يسيب آثار) والحزام الناري (إعادة تنشيط، طفح محدود في مكان واحد). التطعيم فاريفاكس للأطفال وزوستافاكس لفوق ٦٠ سنة، والاتنين حي مستضعف."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Rotavirus prophylaxis is:",
+     "o": [
+      "An inactivated vaccine given IM every year",
+      "Two doses 6 months apart at 12 or 18 months",
+      "Rotarix — a live attenuated vaccine given as 2 oral doses in the first 6 months of life",
+      "Not available — there is no rotavirus vaccine"
+     ],
+     "a": 2,
+     "why": "الروتا أهم سبب عالمي لإسهال فيروسي في الأطفال الصغيرين (لحد ٥٠٪ من الحالات)، والتطعيم روتاريكس حي مستضعف جرعتين بالفم في أول ٦ شهور."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Paralytic poliomyelitis develops in:",
+     "o": [
+      "Less than 1% of cases, as flaccid paralysis due to destruction of motor neurons in the spinal cord",
+      "About 85% of cases",
+      "About 10% of cases, as chronic carriers",
+      "Every case, within 1–2 weeks"
+     ],
+     "a": 0,
+     "why": "أغلب حالات شلل الأطفال من غير أعراض أو اضطراب هضمي بسيط، وممكن توصل لالتهاب سحايا، وأقل من ١٪ بيوصل للشلل الرخو."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which Sabin / Salk comparison is correct?",
+     "o": [
+      "Salk is live and oral, and it is the one used in Egypt",
+      "Sabin is live and oral, gives local intestinal immunity and herd immunity, and is the one used in Egypt",
+      "Sabin is killed and given IM, and it can be given to pregnant women",
+      "Salk gives longer immunity and herd immunity, and it needs refrigeration"
+     ],
+     "a": 1,
+     "why": "قاعدة الساليد: سابين حي وفموي ومناعته أطول وبيعمل مناعة قطيع ومستخدم في مصر وبيحتاج تثليج وممنوع للحامل ومنقوص المناعة؛ سالك مقتول وعضل ومناعته أقصر ومش بيعمل مناعة قطيع."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Havrix is:",
+     "o": [
+      "A live vaccine given orally in the first 6 months",
+      "A recombinant DNA vaccine at 0, 1 and 6 months",
+      "The treatment of hepatitis C",
+      "An inactivated hepatitis A vaccine, 2 doses 6 months apart, at 12 or 18 months of age"
+     ],
+     "a": 3,
+     "why": "كبدي A سيروتايب واحد بس، فموي-برازي، وبيشفى بدون مضاعفات — مفيش التهاب مزمن ولا حامل مزمن؛ والتطعيم هافريكس مقتول جرعتين بينهم ٦ شهور عند ١٢ أو ١٨ شهر."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "A person not previously vaccinated is bitten by a suspected rabid animal. The postexposure prophylaxis is:",
+     "o": [
+      "Immediate wound washing, human rabies immune globulin plus vaccine on the day of exposure, then 4 IM doses on days 0, 3, 7 and 14",
+      "Nothing — rabies has no prophylaxis once the bite happens",
+      "A single oral dose of Sabin vaccine",
+      "3 IM doses of recombinant vaccine at 0, 1 and 6 months"
+     ],
+     "a": 0,
+     "why": "السعار عدوى حيوانية بالعض أو الخربشة، ولو ظهرت الأعراض مفيش علاج وبيموت في أسبوع أو اتنين؛ الوقاية بعد التعرض: غسل الجرح فورًا بصابون أو بيتادين، وجلوبيولين مناعي بشري + تطعيم في نفس اليوم، وبعدها ٤ جرعات عضل أيام ٠ و٣ و٧ و١٤ في الذراع."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which statement about the herpes simplex viruses is correct?",
+     "o": [
+      "Both are transmitted by the fecal-oral route",
+      "HSV-1 causes genital herpes and HSV-2 causes cold sores",
+      "HSV-1 spreads by infected saliva and causes herpes labialis, keratoconjunctivitis and encephalitis; HSV-2 spreads sexually or at birth and causes genital and neonatal herpes",
+      "Both are prevented by a live attenuated vaccine"
+     ],
+     "a": 2,
+     "why": "عيلة الهيربس بتعمل عدوى كامنة تفضل للأبد وبتعيد التنشيط؛ HSV-1 من اللعاب (شفايف وقرنية وملتحمة والتهاب دماغ) وHSV-2 جنسي أو وقت الولادة (تناسلي ووليدي)، ومفيش تطعيم."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "About hepatitis B:",
+     "o": [
+      "There is no vaccine, and 85% become chronic",
+      "It is transmitted by the fecal-oral route only",
+      "It is treated with sofosbuvir",
+      "About 10% become chronic carriers, which can lead to hepatocellular carcinoma, and the vaccine is recombinant DNA in 3 doses at 0, 1 and 6 months"
+     ],
+     "a": 3,
+     "why": "كبدي B بينتقل بكل سوائل الجسم (إبرة ملوثة، تاتو، خرم، جنسي، من الأم للطفل)، وحوالي ١٠٪ بيبقوا حاملين مزمنين ويوصلوا لسرطان خلايا الكبد، والتطعيم DNA مأشوب ٣ جرعات عند ٠ و١ و٦ شهور."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Hepatitis C is best described as:",
+     "o": [
+      "Prevented by the recombinant DNA vaccine given at 0, 1 and 6 months",
+      "The most prevalent blood-borne pathogen: about 85% progress to chronic disease and liver cancer, there is no vaccine, and sofosbuvir was approved in 2013",
+      "Transmitted mainly by the fecal-oral route, with only 10% becoming chronic",
+      "Treated only with interferon, with no other drug approved"
+     ],
+     "a": 1,
+     "why": "كبدي C أكتر مسببات المرض المنقولة بالدم انتشارًا، انتقاله حقني زي B (والجنسي ومن الأم أقل)، ٨٥٪ بيبقوا مزمنين ويوصلوا لسرطان الكبد، مفيش تطعيم، والعلاج سوفوسبوفير (سوفالدي) أول دواء في ٢٠١٣ من غير إنترفيرون."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The stages of HIV infection in this lecture are:",
+     "o": [
+      "Stage I acute (lymphadenopathy, fever, sore throat, rash), Stage II latent for up to 10 years without symptoms, Stage III AIDS with opportunistic infections and cancer",
+      "Stage I AIDS, Stage II acute, Stage III latent",
+      "Three stages that all appear within the first month",
+      "Stage I rash only, Stage II jaundice, Stage III liver cancer"
+     ],
+     "a": 0,
+     "why": "HIV بينتقل جنسيًا وبالدم (نقل دم) ومن الأم للجنين عبر المشيمة أو الولادة أو الرضاعة؛ المرحلة الأولى حادة بأعراض، والتانية كامنة ممكن تفضل ١٠ سنين من غير أعراض، والتالتة إيدز بعدوى انتهازية وسرطانات، ومفيش تطعيم."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Congenital CMV in an infected pregnant woman can cause:",
+     "o": [
+      "Flaccid paralysis in the newborn",
+      "A generalized rash that leaves scars",
+      "Hearing loss and developmental disabilities, including microcephaly and mental retardation",
+      "Chronic hepatitis with a chronic carrier state"
+     ],
+     "a": 2,
+     "why": "CMV بينتقل بكل الطرق، وأغلب الإصابات صامتة في الأصحاء لكنه خطير على ناقصي المناعة ومزروعي الأعضاء (وممكن يزوّد رفض العضو)، والخلقي بيعمل فقدان سمع وتأخر نمو وصغر رأس وتخلف ذهني، ومفيش تطعيم."
+    }
+   ]
   }
  }
 }
