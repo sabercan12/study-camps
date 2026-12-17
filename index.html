@@ -2128,6 +2128,8 @@
               if (!codeKnown(m, h)) { showErr('الكود ده مش موجود عندنا. راجعه، ولو مش فاكره اطلبه من صابر في جروب الواتساب.'); return; }
               saveNum(n, up);
               lss(KEY, JSON.stringify({ name: n, code: up, ts: Date.now() }));
+              /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
+              devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
               dropSlot(); close(); showNumCard(up, n);
             }).catch(function(){ showErr('مش قادرين نتحقق من الكود دلوقتي. جرّب تاني بعد لحظة.'); });
           });
@@ -2198,12 +2200,10 @@
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) { setTimeout(ui, 900); return; }
-      /* جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة، عشان مسح البيانات المحلية ميفتحش تسجيل تاني */
-      if (saved.code) {
-        devRead(function(raw){
-          if (!raw) devWrite(JSON.stringify({ name: saved.name || '', code: saved.code, ts: Date.now() }));
-        });
-      }
+      /* أي جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة — حتى لو التسجيل قديم من غير كود */
+      devRead(function(raw){
+        if (!raw) devWrite(JSON.stringify({ name: saved.name || '', code: saved.code || '', ts: Date.now() }));
+      });
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
