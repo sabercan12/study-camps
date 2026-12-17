@@ -1797,15 +1797,37 @@
     var NUM_KEY = 'camps3.member.v1', NUM_SEEN = 'camps3.numseen.v1', MEMBERS_URL = './assets/members.json';
     var MEMBERS = null;
     function pad4(n){ n = String(n); while (n.length < 4) n = '0' + n; return n; }
-    function myNum(){ try { var v = JSON.parse(ls(NUM_KEY) || 'null'); return (v && v.num) ? v : null; } catch(e){ return null; } }
-    function saveNum(name, num){ lss(NUM_KEY, JSON.stringify({ name: name || '', num: num, ts: Date.now() })); }
+    /* كود العضو: أول حرفين من الاسم + ٤ أرقام بتتولد من رقم التسلسل، وبتتقرأ عكسي عشان نتحقق منها */
+    var AMAP = {'ا':'A','أ':'A','إ':'A','آ':'A','ب':'B','ت':'T','ث':'T','ج':'J','ح':'H','خ':'K','د':'D','ذ':'Z','ر':'R','ز':'Z','س':'S','ش':'S','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'A','غ':'G','ف':'F','ق':'Q','ك':'K','ل':'L','م':'M','ن':'N','ه':'H','و':'W','ي':'Y','ى':'Y','ة':'H','ء':'A'};
+    function codeInitials(name){
+      var words = String(name || '').replace(/-/g, ' ').split(/\s+/).filter(Boolean), out = '';
+      for (var i = 0; i < words.length && out.length < 2; i++) {
+        var w = words[i], ch = w.charAt(0);
+        if (/[A-Za-z]/.test(ch)) out += ch.toUpperCase();
+        else if (AMAP[ch]) out += AMAP[ch];
+        else { for (var j = 0; j < w.length; j++) { if (AMAP[w.charAt(j)]) { out += AMAP[w.charAt(j)]; break; } } }
+      }
+      while (out.length < 2) out += 'X';
+      return out.slice(0, 2);
+    }
+    function codeDigits(seq){ return 1000 + ((seq * 7919) % 9000); }
+    function makeCode(name, seq){ return codeInitials(name) + '-' + codeDigits(seq); }
+    function seqFromCode(code){
+      var m = String(code || '').toUpperCase().match(/^[A-Z]{2}-(\d{4})$/);
+      if (!m) return 0;
+      var d = parseInt(m[1], 10);
+      if (d < 1000 || d > 9999) return 0;
+      return ((((d - 1000) * 4679) % 9000) + 9000) % 9000 || 9000;
+    }
+    function myNum(){ try { var v = JSON.parse(ls(NUM_KEY) || 'null'); return (v && v.code) ? v : null; } catch(e){ return null; } }
+    function saveNum(name, code, seq){ lss(NUM_KEY, JSON.stringify({ name: name || '', code: code, seq: seq || 0, ts: Date.now() })); }
     function loadMembers(cb){
       if (MEMBERS) { cb(MEMBERS); return; }
       try {
         fetch(MEMBERS_URL, { cache: 'no-cache' }).then(function(r){ return r.json(); }).then(function(j){ MEMBERS = j; cb(j); }).catch(function(){ cb(null); });
       } catch(e){ cb(null); }
     }
-    function showNumCard(num, name){
+    function showNumCard(code, name){
       var old = document.getElementById('sz-num-card');
       if (old) old.remove();
       var w = document.createElement('div');
@@ -1814,15 +1836,15 @@
       w.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,40,32,.5);font-family:inherit';
       w.innerHTML = '<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
         + '<div style="font-size:12.5px;font-weight:700;color:#4a6572">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
-        + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده رقمك في المعسكر</div>'
-        + '<div style="font-size:36px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:5px;margin:10px 0 4px">' + pad4(num) + '</div>'
+        + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده كودك في المعسكر</div>'
+        + '<div style="font-size:32px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:3px;margin:10px 0 4px">' + String(code) + '</div>'
         + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — هتدخل بيه من هنا ورايح، ومش هتحتاج الـ ID بتاع الجامعة تاني.</div>'
         + '<div style="display:flex;gap:8px;margin-top:14px">'
-        +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الرقم</button>'
+        +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الكود</button>'
         +   '<button id="sz-num-ok" type="button" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
         + '</div></div>';
       document.body.appendChild(w);
-      var txt = pad4(num);
+      var txt = String(code);
       w.querySelector('#sz-num-copy').addEventListener('click', function(){
         var b = this;
         function done(){ b.textContent = 'اتنسخ ✓'; }
@@ -1960,11 +1982,11 @@
         +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
-        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID القديم أو رقمك (اختياري)</label>'
-        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="22610050 أو 0042" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID القديم أو كودك (اختياري)</label>'
+        +     '<input id="sz-v-id" type="text" placeholder="22610050 أو MA-2308" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">اكتب اسمك الأول.</div>'
         +   '</div>'
-        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">مش محتاج الـ ID بتاع الجامعة. أول ما تسجل هنطلعلك رقم عضو، وهو اللي هتدخل بيه من هنا ورايح.<br>لو سجلت قبل كده، اكتب الـ ID القديم أو رقمك في الخانة اللي فوق وهنجيبهولك.</div>'
+        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">مش محتاج الـ ID بتاع الجامعة. أول ما تسجل هنطلعلك كود عضو، وهو اللي هتدخل بيه من هنا ورايح.<br>لو سجلت قبل كده، اكتب الـ ID القديم أو كودك في الخانة اللي فوق وهنجيبهولك.</div>'
         +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
         +     '<button id="sz-v-save" type="button" style="flex:1;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-size:14px;font-weight:800;font-family:inherit">حفظ</button>'
         +   '</div>'
@@ -1995,24 +2017,25 @@
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
-        var num = 0;
+        var code = '';
         function showErr(msg){ busy = false; errEl.textContent = msg; errEl.style.display = 'block'; }
         if (!n) { showErr('اكتب اسمك الأول.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
-        if (i && /^[0-9]{3,4}$/.test(i)) {
-          /* دخل برقم عضويته: لازم الرقم يكون متسجل فعلاً */
+        if (i && /^[A-Za-z]{2}\s*-\s*[0-9]{4}$/.test(i)) {
+          /* دخل بكوده: لازم الكود يكون متسجل فعلاً */
+          var up = i.toUpperCase().replace(/\s/g, '');
           loadMembers(function(m){
-            var hit = m && m.by_num ? m.by_num[String(parseInt(i, 10))] : null;
-            if (!hit) { showErr('الرقم ده مش موجود. راجع الرقم، أو سيب الخانة فاضية لو أول مرة تسجل.'); return; }
-            num = parseInt(i, 10);
-            saveNum(n || hit.name, num);
-            lss(KEY, JSON.stringify({ name: n || hit.name, num: num, ts: Date.now() }));
-            dropSlot(); close(); showNumCard(num, n || hit.name);
+            var hit = m && m.by_code ? m.by_code[up] : null;
+            if (!hit) { showErr('الكود ده مش موجود. راجعه، أو سيب الخانة فاضية لو أول مرة تسجل.'); return; }
+            code = up;
+            saveNum(n || hit.name, code, hit.seq || seqFromCode(code));
+            lss(KEY, JSON.stringify({ name: n || hit.name, code: code, ts: Date.now() }));
+            dropSlot(); close(); showNumCard(code, n || hit.name);
           });
           return;
         }
-        if (i && !/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، أو اكتب رقم العضو بتاعك (٤ أرقام).'); return; }
+        if (i && !/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، أو اكتب كودك زي MA-2308.'); return; }
         if (busy) return;
         busy = true;
         errEl.style.display = 'none';
@@ -2024,12 +2047,12 @@
               headers:{'Content-Type':'application/json','Accept':'application/json'},
               body: JSON.stringify({
                 access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
-                'الاسم': n, 'الرقم': pad4(num), 'ID': i, 'الجهاز': d,
+                'الاسم': n, 'الكود': code, 'ID': i, 'الجهاز': d,
                 'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
                 'الوقت': new Date().toISOString()
               })
             }).then(function(r){ return r.json(); }).then(function(j){
-              if (j && j.success) { lss(KEY, JSON.stringify({name:n, num:num, id:i, ts:Date.now()})); saveNum(n, num); dropSlot(); close(); showNumCard(num, n); }
+              if (j && j.success) { lss(KEY, JSON.stringify({name:n, code:code, id:i, ts:Date.now()})); saveNum(n, code); dropSlot(); close(); showNumCard(code, n); }
               else { showErr('حصلت مشكلة في الإرسال، جرّب تاني.'); }
             }).catch(function(){
               showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
@@ -2049,7 +2072,8 @@
             /* رقم العضو من عدّاد لوحده بيبدأ من عدد الأعضاء الحاليين، عشان مايتعارضش مع الأرقام اللي اتوزعت */
             abClaim('member-2026').then(function(v2){
               var base = (MEMBERS && MEMBERS.count) ? MEMBERS.count : 0;
-              num = (v2 > 0) ? (base + v2) : (base + 1);
+              var seq = (v2 > 0) ? (base + v2) : (base + 1);
+              code = makeCode(n, seq);
               send();
             });
           });
@@ -2058,10 +2082,10 @@
         loadMembers(function(m){
           var known = (m && i && m.by_id) ? m.by_id[i] : null;
           if (known) {
-            num = known;
-            saveNum(n, num);
-            lss(KEY, JSON.stringify({ name: n, num: num, id: i, ts: Date.now() }));
-            dropSlot(); close(); showNumCard(num, n);
+            code = known;
+            saveNum(n, code, (m.by_code && m.by_code[code]) ? m.by_code[code].seq : 0);
+            lss(KEY, JSON.stringify({ name: n, code: code, id: i, ts: Date.now() }));
+            dropSlot(); close(); showNumCard(code, n);
             return;
           }
           szAllowed(i).then(function(ok){
@@ -2081,7 +2105,7 @@
         loadMembers(function(m){
           var known = (m && saved.id && m.by_id) ? m.by_id[saved.id] : null;
           if (!known) return;
-          saveNum(saved.name, known);
+          saveNum(saved.name, known, (m.by_code && m.by_code[known]) ? m.by_code[known].seq : 0);
           try { if (ls(NUM_SEEN) === '1') return; lss(NUM_SEEN, '1'); } catch(e){}
           setTimeout(function(){ showNumCard(known, saved.name); }, 1400);
         });
