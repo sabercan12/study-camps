@@ -2165,7 +2165,7 @@
       }
       var b = document.createElement('span');
       b.className = 'sz-bell-n';
-      b.textContent = n > 9 ? '٩+' : arNum(n);
+      b.textContent = n > 9 ? '9+' : String(n);
       btn.appendChild(b);
     }
 
@@ -3874,18 +3874,20 @@
   function place() {
     if (built) return true;
     if (!visitor()) return false;
-    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:first-child') || document.querySelector('#sz-hdr-links');
     if (!host) return false;
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sz-hdr-btn sz-rank-btn';
     btn.setAttribute('aria-label', 'ترتيب');
-    btn.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:1px;width:44px;min-height:44px;background:none;border:0;padding:0;margin:0;font:inherit;color:#0f5132;cursor:pointer';
+    var wide = window.innerWidth > 430;
+    var side = wide ? 40 : 32;
+    btn.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:1px;width:' + side + 'px;min-width:' + side + 'px;background:none;border:0;padding:0;margin:0;font:inherit;color:#0f5132;cursor:pointer';
     var ic = el('span', 'sz-rank-ic');
-    ic.style.cssText = 'width:40px;height:40px;border-radius:50%;background:#0f5132;display:inline-flex;align-items:center;justify-content:center';
-    ic.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7.5 20v-6M12 20V5M16.5 20v-9"/></svg>';
+    ic.style.cssText = 'width:' + side + 'px;height:' + side + 'px;border-radius:50%;background:#0f5132;display:inline-flex;align-items:center;justify-content:center';
+    ic.innerHTML = '<svg viewBox="0 0 24 24" width="' + (wide ? 22 : 17) + '" height="' + (wide ? 22 : 17) + '" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7.5 20v-6M12 20V5M16.5 20v-9"/></svg>';
     var lb = el('span', 'sz-hdr-lb', 'ترتيب');
-    lb.style.cssText = 'font-size:11.5px;line-height:1.2;margin-top:2px';
+    lb.style.cssText = 'font-size:' + (wide ? 9 : 7) + 'px;line-height:1.15;margin-top:1px;max-width:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     btn.appendChild(ic); btn.appendChild(lb);
     btn.addEventListener('click', open);
     host.appendChild(btn);
@@ -3913,6 +3915,15 @@ try { localStorage.removeItem('camps3.study.v1'); } catch (e) {}
   #sz-daily-card .d-t{font-size:12.5px;line-height:1.35}
   #sz-daily-card .d-s{font-size:10.5px;line-height:1.35;margin-top:1px}
   #sz-daily-card .d-go{font-size:14px;line-height:1}
+  /* على الموبايل الصف فيه 6 أيقونات حوالين اللوجو، فبنضيّقهم كلهم شوية
+     بدل ما اللوجو يغطي على اللي جنبه */
+  @media (max-width: 430px){
+    .cp-top .cp-logo{max-width:46px}
+    .sz-hdr-side{gap:3px}
+    .sz-hdr-btn{width:32px;min-width:32px}
+    .sz-hdr-ic{width:32px;height:32px;font-size:14px}
+    .sz-hdr-lb{font-size:7px;max-width:34px;overflow:hidden;text-overflow:ellipsis}
+  }
   #sz-hdr-links .sz-rank-btn{width:auto;min-width:44px;min-height:44px;padding:0}
   #sz-hdr-links .sz-rank-ic{width:40px;height:40px;border-radius:50%;background:#0f5132;display:inline-flex;align-items:center;justify-content:center}
   #sz-hdr-links .sz-rank-btn .sz-hdr-lb{font-size:11.5px;line-height:1.2;margin-top:2px}
