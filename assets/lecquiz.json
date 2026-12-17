@@ -15959,6 +15959,272 @@
      "why": "الصح: she feels dizzy، أو she has dizziness."
     }
    ]
+  },
+  "assets/summaries/english-lecture-09-monitoring-body-temperature.pdf": {
+   "title": "إنجليزي — المحاضرة ٩: Monitoring Body Temperature",
+   "source": "SUP131 English Language (1) — Monitoring body temperature (week 10)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which thermometer reads the eardrum with an infrared probe?",
+     "o": [
+      "Digital",
+      "Tympanic",
+      "Temporal",
+      "Mercury"
+     ],
+     "a": 1,
+     "why": "الأذني: مسبار أشعة تحت حمرا في الودن بيقرا طبلة الودن."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which thermometer scans the forehead?",
+     "o": [
+      "Digital",
+      "Tympanic",
+      "Mercury",
+      "Temporal"
+     ],
+     "a": 3,
+     "why": "الجبيني: ماسح على الجبهة بيقرا الجلد."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Why is the mercury thermometer no longer used?",
+     "o": [
+      "It is too slow",
+      "It is too expensive",
+      "It is hard to clean",
+      "Because of the risk of mercury"
+     ],
+     "a": 3,
+     "why": "الزئبقي مابقاش يستخدم لخطورة الزئبق."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which site is the safest and most common in wards?",
+     "o": [
+      "Oral",
+      "Rectal",
+      "Axillary",
+      "Tympanic"
+     ],
+     "a": 2,
+     "why": "تحت الإبط: الأأمن والأشيع في الأقسام."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "How long before an oral reading must the patient avoid hot or cold drinks?",
+     "o": [
+      "Five minutes",
+      "Ten minutes",
+      "Thirty minutes",
+      "Fifteen minutes"
+     ],
+     "a": 3,
+     "why": "مفيش سخن أو بارد قبل قياس الفم بـ 15 دقيقة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which site is the most accurate in infants?",
+     "o": [
+      "Rectal",
+      "Axillary",
+      "Oral",
+      "Temporal"
+     ],
+     "a": 0,
+     "why": "الشرجي أدق مكان في الأطفال، وبيستخدم عند اللزوم بس."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "A tympanic reading is affected by:",
+     "o": [
+      "Room light",
+      "The patient's hair",
+      "Earwax",
+      "Blood pressure"
+     ],
+     "a": 2,
+     "why": "قياس الودن سريع لكن بيتأثر بالشمع."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which range is a normal temperature?",
+     "o": [
+      "35.0 to 35.9 C",
+      "36.1 to 37.2 C",
+      "37.5 to 37.9 C",
+      "38.0 to 38.5 C"
+     ],
+     "a": 1,
+     "why": "الطبيعي من 36.1 لـ 37.2."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "37.5 to 37.9 C is called:",
+     "o": [
+      "Normal",
+      "High fever",
+      "Low-grade fever",
+      "Hypothermia"
+     ],
+     "a": 2,
+     "why": "من 37.5 لـ 37.9 حرارة بسيطة."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "A temperature below 36 C is:",
+     "o": [
+      "Fever",
+      "Hypothermia",
+      "Low-grade fever",
+      "Normal"
+     ],
+     "a": 1,
+     "why": "أقل من 36 = انخفاض حرارة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which reading must be reported at once?",
+     "o": [
+      "37.2 C",
+      "37.6 C",
+      "38 C and above, or below 36 C",
+      "36.5 C"
+     ],
+     "a": 2,
+     "why": "أي قراية 38 أو أكتر، أو أقل من 36، تتبلغ فورًا."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which three facts go in the record for every reading?",
+     "o": [
+      "Value, site and time",
+      "Name, age and weight",
+      "Pulse, breathing and pressure",
+      "Doctor, nurse and ward"
+     ],
+     "a": 0,
+     "why": "القراية والمكان والوقت."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which instruction is safe for an oral reading?",
+     "o": [
+      "Bite it so it stays still",
+      "Talk while it is in place",
+      "Take it out when you feel it warm",
+      "Keep it under your tongue and close your lips"
+     ],
+     "a": 3,
+     "why": "التعليم الآمن: خليه تحت لسانك واقفل شفايفك، وماتعضش وماتتكلمش."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "What is an antipyretic?",
+     "o": [
+      "A cooling blanket",
+      "A type of thermometer",
+      "A medicine that lowers fever",
+      "A blood test"
+     ],
+     "a": 2,
+     "why": "خافض حرارة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "A tepid sponge means:",
+     "o": [
+      "Wiping the skin with ice water",
+      "Wiping the skin with lukewarm water to cool it",
+      "Covering the patient with a heavy blanket",
+      "Giving the patient a hot drink"
+     ],
+     "a": 1,
+     "why": "كمادات فاترة: مسح الجلد بمية فاترة لتبريد المريض."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which sentence compares two readings correctly?",
+     "o": [
+      "This evening's reading is higher than this morning's.",
+      "This evening's reading is high.",
+      "The reading is 38 degrees hot.",
+      "The reading went up."
+     ],
+     "a": 0,
+     "why": "المقارنة محتاجة أساس: أعلى من قراية الصبح."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "'The axillary reading is not as accurate as the oral one' is an example of:",
+     "o": [
+      "A superlative",
+      "A phrasal verb",
+      "An instruction",
+      "as ... as comparison"
+     ],
+     "a": 3,
+     "why": "as ... as: مش أدق زي الفم."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "'Rectal is the most accurate site in infants' is an example of:",
+     "o": [
+      "A comparative",
+      "A superlative",
+      "A phrasal verb",
+      "A negative instruction"
+     ],
+     "a": 1,
+     "why": "أدق مكان = superlative."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which is one of the common mistakes in this lecture?",
+     "o": [
+      "Recording the site as 'arm' instead of axillary",
+      "Taking the reading with a digital thermometer",
+      "Writing the time next to the value",
+      "Reporting 38 C to the nurse in charge"
+     ],
+     "a": 0,
+     "why": "من الأخطاء: تسجيل المكان «دراع» بدل axillary."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Correct this: 'the temperature is 38 degrees hot'.",
+     "o": [
+      "The temperature is 38 degrees Celsius",
+      "The temperature is 38 hot degrees",
+      "The temperature is hot 38",
+      "The temperature is 38 degrees warm"
+     ],
+     "a": 0,
+     "why": "الصح: 38 درجة مئوية أو 38 C، مش «درجة سخنة»."
+    }
+   ]
   }
  }
 }
