@@ -5722,12 +5722,61 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       + '<button type="button" id="sz-adm-x" style="min-width:44px;min-height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:700">رجوع</button>'
       + '<strong style="font-size:15px">لوحة الإدارة</strong></div>'
       + '<div style="padding:10px 12px 0"><input id="sz-adm-q" placeholder="دوّر باسم أو كود (اختياري)" style="width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:15px;background:#fff"></div>'
+      + '<div style="padding:8px 12px 0;display:flex;gap:8px"><button type="button" id="sz-adm-bc" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">ابعت رسالة للكل</button></div>'
+      + '<div id="sz-adm-bcbox" style="padding:0 12px"></div>'
       + '<div id="sz-adm-body" style="flex:1;overflow:auto;padding:10px 12px 30px"></div>';
     document.body.appendChild(panel);
     panel.querySelector('#sz-adm-x').addEventListener('click', close);
+    panel.querySelector('#sz-adm-bc').addEventListener('click', broadcast);
     var q = panel.querySelector('#sz-adm-q');
     q.addEventListener('input', function () { search(q.value); });
     search('');
+  }
+  /* رسالة للكل: بتوري عدد الطلبة الأول، وبتتقفل أول ما تتبعت عشان ما تتبعتش مرتين */
+  var bcBusy = false, bcDone = false;
+  function broadcast() {
+    if (bcBusy || bcDone) return;
+    bcBusy = true;
+    var btn = panel.querySelector('#sz-adm-bc');
+    var box = panel.querySelector('#sz-adm-bcbox');
+    btn.textContent = 'اقفل';
+    btn.addEventListener('click', function () { if (!bcDone) { box.innerHTML = ''; btn.textContent = 'ابعت رسالة للكل'; bcBusy = false; } }, { once: true });
+    box.innerHTML = '';
+    var card = el('div');
+    card.style.cssText = 'margin-top:8px;background:#fff;border:1px solid #cfe5da;border-radius:14px;padding:12px';
+    var info = el('div', null, 'بجهّز العدد…');
+    info.style.cssText = 'font-size:12.5px;color:#4a6572;line-height:1.8';
+    var ta = el('textarea');
+    ta.placeholder = 'الرسالة اللي هتظهر لكل الطلبة في جرس التنبيهات';
+    ta.style.cssText = 'width:100%;box-sizing:border-box;min-height:90px;margin-top:8px;padding:10px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px';
+    var send = el('button', null, 'ابعت للكل');
+    send.type = 'button';
+    send.style.cssText = 'width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#8c1d18;color:#fff;font:inherit;font-weight:800;font-size:13px';
+    var note = el('div');
+    note.style.cssText = 'font-size:12px;color:#4a6572;margin-top:8px;line-height:1.8';
+    card.appendChild(info); card.appendChild(ta); card.appendChild(send); card.appendChild(note);
+    box.appendChild(card);
+    loadNames().then(function (m) {
+      var n = Object.keys(m || {}).length;
+      info.textContent = 'الرسالة دي هتوصل لـ ' + n + ' طالب — كل واحد مسجل بكود. مش هتتقدر تتبعت مرتين.';
+    }).catch(function () { info.textContent = 'مش قادر أعدّ الطلبة دلوقتي.'; });
+    var sending = false;
+    send.addEventListener('click', function () {
+      if (sending || bcDone) return;
+      var txt = String(ta.value || '').trim();
+      if (!txt) { note.textContent = 'اكتب الرسالة الأول.'; return; }
+      sending = true; send.disabled = true; send.textContent = 'بيبعت…';
+      post('معسكرات المذاكرة — إدارة: للكل', { 'النص': txt, 'جهاز': 'admin' })
+        .then(function () {
+          bcDone = true;
+          send.textContent = 'اتبعتت ✓';
+          note.textContent = 'اتبعتت. هتظهر لكل الطلبة في جرس التنبيهات خلال دقايق. القفل اتقفل، مفيش إرسال تاني من الشاشة دي.';
+          btn.textContent = 'اتبعتت ✓';
+          btn.style.background = '#4a6572';
+          ta.disabled = true;
+        })
+        .catch(function () { sending = false; send.disabled = false; send.textContent = 'ابعت للكل'; note.textContent = 'النت فصل. جرّب تاني.'; });
+    });
   }
   function search(term) {
     var body = panel.querySelector('#sz-adm-body');
