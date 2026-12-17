@@ -3490,7 +3490,7 @@
     b.innerHTML = '';
     var card = el('div', 'sz-d-card');
     card.appendChild(el('div', 'sz-d-h', 'نتيجة امتحان الترتيب'));
-    card.appendChild(el('div', 'sz-d-score', String(rec.s) + ' / ' + String(rec.t)));
+    card.appendChild(el('div', 'sz-d-score', rec.s + ' من ' + rec.t));
     card.appendChild(el('p', 'sz-d-p', 'النتيجة اتحفظت. شوف مركزك في أيقونة 🏆 ترتيب فوق — الترتيب بيتحدّث كل شوية.'));
     b.appendChild(card);
 
@@ -4028,7 +4028,7 @@
           row.type = 'button';
           row.className = 'sz-st-row';
           row.appendChild(el('span', 'sz-st-n', name));
-          row.appendChild(el('span', 'sz-st-p', st && st.done ? 'خلصت ' + st.s + '/' + st.t : (answered ? answered + '/' + pool.length : pool.length + ' سؤال')));
+          row.appendChild(el('span', 'sz-st-p', st && st.done ? 'خلصت ' + st.s + ' من ' + st.t : (answered ? answered + ' من ' + pool.length : pool.length + ' سؤال')));
           row.appendChild(el('span', 'sz-st-c', st && st.done ? 'النتيجة ' + st.s + ' من ' + st.t : (answered ? 'كمّل من سؤال ' + (answered + 1) : 'ابدأ')));
           var bar = el('span', 'sz-st-bar');
           var fill = el('span');
@@ -4120,7 +4120,7 @@
 
     var card = el('div', 'sz-d-card');
     card.appendChild(el('div', 'sz-d-h', 'نتيجتك في ' + cur.name));
-    card.appendChild(el('div', 'sz-d-score', String(score) + ' / ' + String(items.length)));
+    card.appendChild(el('div', 'sz-d-score', score + ' من ' + items.length));
     card.appendChild(el('p', 'sz-d-p', 'ده مش امتحان الترتيب، فمفيش نتيجة بتتبعت. تقدر تعيده وقت ما تحب.'));
     var again = el('button', 'sz-d-btn', 'رجوع للمواد');
     again.type = 'button';
