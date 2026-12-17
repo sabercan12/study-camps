@@ -7206,5 +7206,259 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 
+<style id="sz-camp2-css">
+  /* معسكرات قابلة للانضمام: المدير بيعمل معسكر (مادة + اسم + مدة)، والطلبة بينضموا،
+     والعدد بييجي من الملف اللي بيتحدّث مع المزامنة — فالرقم دايماً مؤكد مش تخمين. */
+  #sz-camp2-card{box-sizing:border-box;background:#fff;border:1px solid #cfe5da;border-radius:16px;padding:12px 14px;margin:0;direction:rtl;text-align:right;font-family:inherit}
+  #sz-camp2-card .c2-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  #sz-camp2-card .c2-h strong{font-size:13.5px;font-weight:800;color:#0f5132}
+  #sz-camp2-card .c2-h .c2-n{margin-inline-start:auto;font-size:11px;color:#4a6572}
+  .c2-row{border-top:1px solid #e6efea;padding:10px 0 8px}
+  .c2-row:first-of-type{border-top:0;padding-top:0}
+  .c2-t{display:flex;align-items:center;gap:8px}
+  .c2-name{font-size:13px;font-weight:800;color:#15352c;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .c2-sub{font-size:11px;color:#4a6572;margin-top:3px;line-height:1.6}
+  .c2-meta{font-size:11px;color:#4a6572;margin-top:4px;line-height:1.6}
+  .c2-cnt{display:inline-block;background:#f2fbf6;border:1px solid #cfe5da;color:#0f5132;font-weight:800;font-size:11px;border-radius:99px;padding:2px 9px;margin-inline-start:6px}
+  .c2-btn{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:11px;padding:9px 16px;min-height:38px;cursor:pointer}
+  .c2-btn:disabled{opacity:.55}
+  .c2-ended{display:inline-block;background:#f4f1ea;border:1px solid #ddd2bd;color:#7a6a45;font-weight:800;font-size:11px;border-radius:99px;padding:4px 10px}
+  .c2-ok{font-size:11.5px;color:#0f5132;margin-top:6px;line-height:1.7}
+  .c2-err{font-size:11.5px;color:#b3261e;margin-top:6px;line-height:1.7}
+  html[data-sz-theme="dark"] #sz-camp2-card{background:#0f1d18;border-color:#26453a}
+  html[data-sz-theme="dark"] #sz-camp2-card .c2-h strong,html[data-sz-theme="dark"] .c2-name{color:#a8e6c8}
+  html[data-sz-theme="dark"] .c2-sub,html[data-sz-theme="dark"] .c2-meta,html[data-sz-theme="dark"] #sz-camp2-card .c2-h .c2-n{color:#9fbdb0}
+  html[data-sz-theme="dark"] .c2-row{border-top-color:#1e3a30}
+  html[data-sz-theme="dark"] .c2-cnt{background:#12281f;border-color:#2b5443;color:#a8e6c8}
+  html[data-sz-theme="dark"] .c2-ended{background:#1a2318;border-color:#3a4a2e;color:#c9d8a8}
+  html[data-sz-theme="dark"] .c2-ok{color:#8fe0b4}
+  html[data-sz-theme="dark"] .c2-err{color:#ff9d94}
+</style>
+<script>
+(function () {
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
+  var VIS = 'camps3.visitor.v1', MEM = 'camps3.member.v1', JOINED = 'camps3.joined.v1';
+  var SUBJ = ['بيوكيمستري وتغذية', 'فسيولوجي', 'أناتومي (نظري)', 'مايكروبيولوجي ومكافحة العدوى', 'أساسيات التمريض (نظري)', 'أخلاقيات المهنة والتشريعات', 'لغة إنجليزية'];
+  var data = null;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function js(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function me() { var v = js(VIS); if (!v || !v.name) v = js(MEM); return (v && v.name) ? v : null; }
+  function myCode() { var v = me(); return (v && v.code) ? String(v.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : ''; }
+  function device() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
+    return 'computer';
+  }
+  function todayISO() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function addDays(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function arDate(iso) {
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    catch (e) { return iso; }
+  }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
+  function ended(c) { return !!c.end && todayISO() > c.end; }
+
+  function paint() {
+    var host = document.getElementById('sz-home-cards');
+    var old = document.getElementById('sz-camp2-card');
+    var camps = (data && data.camps) || [];
+    if (!host) return;
+    if (!camps.length) { if (old) old.remove(); return; }
+    var card = old || el('div');
+    card.id = 'sz-camp2-card';
+    card.style.order = '0';
+    card.innerHTML = '';
+    var h = el('div', 'c2-h');
+    h.appendChild(el('strong', '', '\uD83C\uDFD5\uFE0F معسكرات مفتوحة'));
+    h.appendChild(el('span', 'c2-n', 'العدد بيتأكد بعد المزامنة'));
+    card.appendChild(h);
+
+    camps.forEach(function (c) {
+      var isEnd = ended(c);
+      var joined = (js(JOINED) || {})[c.id] || 0;
+      var count = (c.joins || []).length;
+      var row = el('div', 'c2-row');
+      var t = el('div', 'c2-t');
+      var tx = el('div');
+      tx.style.cssText = 'flex:1;min-width:0';
+      tx.appendChild(el('div', 'c2-name', c.name || 'معسكر'));
+      tx.appendChild(el('div', 'c2-sub', (c.subject || '') + (c.days ? ' \u00b7 ' + arNum(c.days) + ' أيام' : '')));
+      var meta = el('div', 'c2-meta');
+      meta.appendChild(document.createTextNode('من ' + arDate(c.start) + ' لـ ' + arDate(c.end) + ' \u00b7 '));
+      var cnt = el('span', 'c2-cnt', 'انضم ' + arNum(count));
+      meta.appendChild(cnt);
+      tx.appendChild(meta);
+      t.appendChild(tx);
+      if (isEnd) {
+        t.appendChild(el('span', 'c2-ended', 'انتهى'));
+      } else if (joined) {
+        var b = el('button', 'c2-btn', 'انضممت \u2713');
+        b.type = 'button'; b.disabled = true;
+        t.appendChild(b);
+      } else {
+        var jb = el('button', 'c2-btn', 'انضم');
+        jb.type = 'button';
+        jb.addEventListener('click', function () { join(c, jb, row); });
+        t.appendChild(jb);
+      }
+      row.appendChild(t);
+      card.appendChild(row);
+    });
+
+    if (!old) {
+      var meCard = document.getElementById('sz-me-card');
+      if (meCard && meCard.parentNode === host) host.insertBefore(card, meCard.nextSibling);
+      else host.appendChild(card);
+    }
+  }
+
+  function join(c, btn, row) {
+    var code = myCode();
+    if (!code) {
+      var e1 = el('div', 'c2-err', 'لازم تكتب كودك الأول عشان تنضم — من زرار «ادخل بكود تاني» في الرئيسية.');
+      if (!row.querySelector('.c2-err')) row.appendChild(e1);
+      return;
+    }
+    btn.disabled = true;
+    var v = me();
+    fetch(WEB3, {
+      method: 'POST', mode: 'cors', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY3, subject: 'معسكرات المذاكرة — انضم لمعسكر', from_name: 'معسكرات المذاكرة',
+        'المعسكر': c.id, 'اسم المعسكر': c.name || '', 'الاسم': v.name, 'الكود': code,
+        'الجهاز': device(), 'الوقت': new Date().toISOString()
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) {
+        var m = js(JOINED) || {};
+        m[c.id] = Date.now();
+        lss(JOINED, JSON.stringify(m));
+        btn.textContent = 'انضممت \u2713';
+        var ok = el('div', 'c2-ok', 'طلبك وصل. العدد الرسمي بيتحدّث بعد المزامنة (دقايق).');
+        if (!row.querySelector('.c2-ok')) row.appendChild(ok);
+      } else {
+        btn.disabled = false;
+        if (!row.querySelector('.c2-err')) row.appendChild(el('div', 'c2-err', 'حصلت مشكلة في الإرسال، جرّب تاني.'));
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      if (!row.querySelector('.c2-err')) row.appendChild(el('div', 'c2-err', 'مفيش نت دلوقتي، جرّب لما يرجع.'));
+    });
+  }
+
+  function load() {
+    fetch('./assets/camps.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (j) { data = j || {}; paint(); })
+      .catch(function () {});
+  }
+
+  /* ---- لوحة الإدارة: فورم معسكر جديد ---- */
+  function adminForm() {
+    var panel = document.getElementById('sz-adm');
+    if (!panel) return;
+    var bar = panel.querySelector('#sz-adm-bc');
+    if (!bar || panel.querySelector('#sz-adm-newcamp')) return;
+    var nb = el('button', '', 'معسكر جديد');
+    nb.type = 'button';
+    nb.id = 'sz-adm-newcamp';
+    nb.style.cssText = 'flex:1;padding:11px;border:1px solid #0f5132;border-radius:12px;background:#fff;color:#0f5132;font:inherit;font-weight:800;font-size:13px';
+    bar.parentNode.appendChild(nb);
+    var box = el('div');
+    box.id = 'sz-adm-campbox';
+    box.style.cssText = 'padding:0 12px';
+    bar.parentNode.parentNode.insertBefore(box, bar.parentNode.nextSibling);
+    var open = false;
+    nb.addEventListener('click', function () {
+      open = !open;
+      if (!open) { box.innerHTML = ''; return; }
+      box.innerHTML = '';
+      var wrap = el('div');
+      wrap.style.cssText = 'margin-top:8px;background:#fff;border:1px solid #b7dcc8;border-radius:14px;padding:12px';
+      var sel = document.createElement('select');
+      sel.style.cssText = 'width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px;background:#fff;margin-bottom:8px';
+      SUBJ.forEach(function (s, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = s; sel.appendChild(o); });
+      wrap.appendChild(sel);
+      var nm = document.createElement('input');
+      nm.placeholder = 'اسم المعسكر (مثال: معسكر الفسيولوجي)';
+      nm.style.cssText = 'width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px;margin-bottom:8px';
+      wrap.appendChild(nm);
+      var row = el('div');
+      row.style.cssText = 'display:flex;gap:8px;margin-bottom:8px';
+      var days = document.createElement('input');
+      days.type = 'number'; days.min = '1'; days.max = '60'; days.value = '3';
+      days.style.cssText = 'flex:1;min-height:44px;padding:8px 12px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px';
+      var st = document.createElement('input');
+      st.type = 'date'; st.value = todayISO();
+      st.style.cssText = 'flex:1;min-height:44px;padding:8px 12px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px';
+      row.appendChild(days); row.appendChild(st);
+      wrap.appendChild(row);
+      var hint = el('div', '', '');
+      hint.style.cssText = 'font-size:11.5px;color:#4a6572;line-height:1.7;margin-bottom:8px';
+      function upd() {
+        var d = Math.max(1, parseInt(days.value || '3', 10));
+        var s = st.value || todayISO();
+        hint.textContent = 'من ' + s + ' لـ ' + addDays(s, d - 1) + ' \u00b7 ' + d + ' أيام';
+      }
+      days.addEventListener('input', upd); st.addEventListener('change', upd); upd();
+      wrap.appendChild(hint);
+      var send = el('button', '', 'اعمل المعسكر');
+      send.type = 'button';
+      send.style.cssText = 'width:100%;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13.5px';
+      wrap.appendChild(send);
+      var msg = el('div', '');
+      msg.style.cssText = 'font-size:11.5px;color:#0f5132;line-height:1.7;margin-top:8px';
+      wrap.appendChild(msg);
+      box.appendChild(wrap);
+      send.addEventListener('click', function () {
+        var name = String(nm.value || '').replace(/\s+/g, ' ').trim();
+        var d = Math.max(1, Math.min(60, parseInt(days.value || '3', 10)));
+        var s = st.value || todayISO();
+        if (name.length < 3) { msg.style.color = '#b3261e'; msg.textContent = 'اكتب اسم للمعسكر.'; return; }
+        send.disabled = true;
+        fetch(WEB3, {
+          method: 'POST', mode: 'cors', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: KEY3, subject: 'معسكرات المذاكرة — إدارة: معسكر', from_name: 'معسكرات المذاكرة',
+            'الموضوع': SUBJ[parseInt(sel.value || '0', 10)] || '', 'اسم المعسكر': name,
+            'الأيام': String(d), 'البداية': s, 'النهاية': addDays(s, d - 1), 'جهاز': 'admin',
+            'الوقت': new Date().toISOString()
+          })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.success) {
+            msg.style.color = '#0f5132';
+            msg.textContent = 'المعسكر اتبعت. هينزل للطلبة بعد المزامنة (دقايق).';
+            send.textContent = 'اتبعت \u2713';
+          } else {
+            send.disabled = false;
+            msg.style.color = '#b3261e'; msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.';
+          }
+        }).catch(function () {
+          send.disabled = false;
+          msg.style.color = '#b3261e'; msg.textContent = 'مفيش نت دلوقتي، جرّب لما يرجع.';
+        });
+      });
+    });
+  }
+
+  function tick() {
+    try { paint(); adminForm(); } catch (e) {}
+  }
+  load();
+  [800, 1600, 3000, 6000].forEach(function (ms) { setTimeout(tick, ms); });
+  setInterval(tick, 3000);
+  setInterval(load, 60000);
+})();
+</script>
+
 </body>
 </html>
