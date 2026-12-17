@@ -276,6 +276,26 @@
         });
         document.addEventListener('click', function () { if (szPend) setTimeout(szReload, 700); }, true);
         setInterval(szReload, 4000);
+        /* فحص النسخة من السيرفر نفسه: لو رقم البناء اللي على السيرفر غير اللي التطبيق فتح بيه،
+           بنعمل ريفريش مرة واحدة ونشيل العلم — فمهما كانت نسخة الكاش قديمة، أول فتحة بتحطّه على الجديد. */
+        var BKEY = 'camps3.build.v1';
+        function szVersion() {
+          fetch('version.json?nc=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            var s2 = d && d.build ? String(d.build) : '';
+            if (!s2) return;
+            var b = '';
+            try { b = localStorage.getItem(BKEY) || ''; } catch (e) {}
+            if (!b) { try { localStorage.setItem(BKEY, s2); } catch (e) {} return; }
+            if (b === s2) return;
+            try { localStorage.setItem(BKEY, s2); } catch (e) {}
+            if (szDone) return;
+            szPend = 1; szReload();
+          }).catch(function () {});
+        }
+        window.__szVersionCheck = szVersion;
+        window.addEventListener('load', function () { setTimeout(szVersion, 1200); });
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(szVersion, 600); });
+        setInterval(function () { if (document.visibilityState === 'visible') setTimeout(szVersion, 0); }, 300000);
         var szReg = null;
         function szCheck() { if (szReg) { try { szReg.update(); } catch (e) {} } }
         window.addEventListener('load', function () {
