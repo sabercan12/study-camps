@@ -1885,6 +1885,58 @@
       } catch (e) { return Promise.reject(e); }
     }
     function codeKnown(m, hex){ return !!(m && m.by_hash && hex && m.by_hash[hex]); }
+    /* بصمة الجهاز: علامة التسجيل بتتكتب في أربع أماكن مختلفة، فمسح واحدة مش بيفتح التسجيل تاني */
+    var DEV_LS = 'camps3.dev.v1', DEV_CK = 'szdev', DEV_DB = 'szdevdb', DEV_ST = 'marks', DEV_CACHE = 'szdev-v1', DEV_KEY = '/__szdev';
+    function devWrite(val){
+      try { lss(DEV_LS, val); } catch(e){}
+      try { document.cookie = DEV_CK + '=' + encodeURIComponent(val) + ';max-age=31536000;path=/;SameSite=Lax'; } catch(e){}
+      try {
+        if (window.indexedDB) {
+          var rq = indexedDB.open(DEV_DB, 1);
+          rq.onupgradeneeded = function(){ try { rq.result.createObjectStore(DEV_ST); } catch(e){} };
+          rq.onsuccess = function(){ try { rq.result.transaction(DEV_ST, 'readwrite').objectStore(DEV_ST).put(val, 'm'); } catch(e){} };
+        }
+      } catch(e){}
+      try {
+        if (window.caches) caches.open(DEV_CACHE).then(function(c){ return c.put(new Request(DEV_KEY), new Response(val)); }).catch(function(){});
+      } catch(e){}
+    }
+    function devRead(cb){
+      var found = '';
+      try { found = ls(DEV_LS) || ''; } catch(e){}
+      if (!found) {
+        try {
+          var mm = document.cookie.match(new RegExp('(?:^|; )' + DEV_CK + '=([^;]*)'));
+          if (mm) found = decodeURIComponent(mm[1]);
+        } catch(e){}
+      }
+      if (found) { cb(found); return; }
+      var pending = 2, out = '';
+      function done(){ if (--pending <= 0) cb(out); }
+      try {
+        if (window.indexedDB) {
+          var rq = indexedDB.open(DEV_DB, 1);
+          rq.onupgradeneeded = function(){ try { rq.result.createObjectStore(DEV_ST); } catch(e){} };
+          rq.onsuccess = function(){
+            try {
+              var g = rq.result.transaction(DEV_ST, 'readonly').objectStore(DEV_ST).get('m');
+              g.onsuccess = function(){ if (!out && g.result) out = g.result; done(); };
+              g.onerror = done;
+            } catch(e){ done(); }
+          };
+          rq.onerror = done;
+        } else { done(); }
+      } catch(e){ done(); }
+      try {
+        if (window.caches) {
+          caches.open(DEV_CACHE).then(function(c){ return c.match(new Request(DEV_KEY)); })
+            .then(function(r){ return r ? r.text() : ''; })
+            .then(function(t){ if (!out && t) out = t; done(); })
+            .catch(done);
+        } else { done(); }
+      } catch(e){ done(); }
+    }
+    function devParsed(v){ try { return JSON.parse(v || 'null'); } catch(e){ return null; } }
     function freshCode(m, name, cb){
       var tries = 0;
       function step(){
@@ -2098,7 +2150,12 @@
                 'الوقت': new Date().toISOString()
               })
             }).then(function(r){ return r.json(); }).then(function(j){
-              if (j && j.success) { lss(KEY, JSON.stringify({name:n, code:code, ts:Date.now()})); saveNum(n, code); dropSlot(); close(); showNumCard(code, n); }
+              if (j && j.success) {
+                lss(KEY, JSON.stringify({name:n, code:code, ts:Date.now()}));
+                saveNum(n, code);
+                devWrite(JSON.stringify({ name: n, code: code, ts: Date.now() }));
+                dropSlot(); close(); showNumCard(code, n);
+              }
               else { showErr('حصلت مشكلة في الإرسال، جرّب تاني.'); }
             }).catch(function(){
               showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
@@ -2122,7 +2179,17 @@
             issue();
           });
         }
-        loadMembers(function(m){ if (m) MEMBERS = m; claimAndSend(); });
+        /* جهاز واحد = تسجيل واحد: بنتأكد من بصمة الجهاز قبل أي حجز مكان */
+        devRead(function(raw){
+          var mark = devParsed(raw);
+          if (mark) {
+            busy = false;
+            var extra = mark.code ? (' كودك: ' + mark.code + ' — ادخل بيه من «عندي كود».') : '';
+            showErr('انت مسجل بالفعل من الجهاز ده. ادخل بكودك.' + extra);
+            return;
+          }
+          loadMembers(function(m){ if (m) MEMBERS = m; claimAndSend(); });
+        });
       });
     }
     function boot(){
@@ -2130,6 +2197,12 @@
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) { setTimeout(ui, 900); return; }
+      /* جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة، عشان مسح البيانات المحلية ميفتحش تسجيل تاني */
+      if (saved.code) {
+        devRead(function(raw){
+          if (!raw) devWrite(JSON.stringify({ name: saved.name || '', code: saved.code, ts: Date.now() }));
+        });
+      }
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
