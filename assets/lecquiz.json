@@ -16225,6 +16225,272 @@
      "why": "الصح: 38 درجة مئوية أو 38 C، مش «درجة سخنة»."
     }
    ]
+  },
+  "assets/summaries/english-lecture-08-blood-and-blood-tests.pdf": {
+   "title": "إنجليزي — المحاضرة ٨: Blood and Blood Tests",
+   "source": "SUP131 English Language (1) — Blood and blood tests (week 9)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which component of blood carries oxygen around the body?",
+     "o": [
+      "Plasma",
+      "Red blood cells",
+      "White blood cells",
+      "Platelets"
+     ],
+     "a": 1,
+     "why": "كريات الدم الحمرا بتحمل الأكسجين."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "White blood cells:",
+     "o": [
+      "Carry oxygen",
+      "Help the blood clot",
+      "Carry substances in the liquid part",
+      "Defend the body against infection"
+     ],
+     "a": 3,
+     "why": "البيضا بتدافع عن الجسم ضد العدوى."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Platelets:",
+     "o": [
+      "Help the blood to clot",
+      "Carry oxygen",
+      "Defend against infection",
+      "Carry food substances"
+     ],
+     "a": 0,
+     "why": "الصفائح بتساعد الدم يتجلط."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Plasma is:",
+     "o": [
+      "The cells that fight infection",
+      "The part that clots",
+      "A type of white cell",
+      "The liquid part that carries cells and substances"
+     ],
+     "a": 3,
+     "why": "البلازما الجزء السائل اللي بيحمل الخلايا والمواد."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "CBC stands for:",
+     "o": [
+      "Complete Blood Count",
+      "Central Blood Culture",
+      "Clinical Blood Check",
+      "Counted Blood Cells"
+     ],
+     "a": 0,
+     "why": "CBC = صورة دم كاملة، تحليل بيعد خلايا الدم."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A blood group is:",
+     "o": [
+      "A, B, AB or O, positive or negative",
+      "Only positive",
+      "Only negative",
+      "The same as the platelet count"
+     ],
+     "a": 0,
+     "why": "فصيلة الدم: A أو B أو AB أو O، موجب أو سالب."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which items are the sampling equipment?",
+     "o": [
+      "Stethoscope, cuff and watch",
+      "Gloves, gown and mask",
+      "Syringe, catheter and bag",
+      "Tourniquet, vacutainer, needle and swab"
+     ],
+     "a": 3,
+     "why": "أدوات السحب: الرباط الضاغط وأنبوبة السحب والإبرة والقطنة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "What must be done before inserting the needle?",
+     "o": [
+      "Apply the tourniquet after the needle",
+      "Label the sample after you leave",
+      "Ask the patient to stand up",
+      "Clean the site with a swab and let it dry"
+     ],
+     "a": 3,
+     "why": "تطهير المكان بالقطنة وسيبانه ينشف قبل دخول الإبرة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "When is the sample labelled?",
+     "o": [
+      "After it reaches the laboratory",
+      "At the end of the shift",
+      "At the bedside, before it leaves the patient",
+      "When the result comes"
+     ],
+     "a": 2,
+     "why": "بيانات العينة بتتكتب جنب السرير قبل ما تتحرك من المريض."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which is the correct verb?",
+     "o": [
+      "Make a blood test",
+      "Do a blood make",
+      "Take a test blood",
+      "Do a blood test or take a blood sample"
+     ],
+     "a": 3,
+     "why": "الصح: do a blood test أو take a blood sample."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "'Blood type' and 'blood group':",
+     "o": [
+      "Are two different tests",
+      "Are the same thing",
+      "Mean positive and negative only",
+      "Are both names for platelets"
+     ],
+     "a": 1,
+     "why": "هما نفس الحاجة — من الأخطاء الشائعة استخدامهم كأنهم مختلفين."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which sentence is a zero conditional for a nursing rule?",
+     "o": [
+      "If the tourniquet stays on too long, the sample can clot.",
+      "If the patient feels dizzy, I will lie him down.",
+      "If you have any questions, I will answer them now.",
+      "If you do not press the site, it will bruise."
+     ],
+     "a": 0,
+     "why": "الشرط الصفري لقاعدة دايمًا صح: لو الرباط فضل كتير، العينة ممكن تتجلط."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which sentence is a first conditional for a plan?",
+     "o": [
+      "If the tourniquet stays on too long, the sample can clot.",
+      "Water boils at 100 degrees.",
+      "If the patient feels dizzy, I will lie him down.",
+      "Samples clot when the tourniquet stays."
+     ],
+     "a": 2,
+     "why": "الشرط الأول لاحتمال حقيقي في المستقبل: لو حس بدوخة هسنده."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "'If you do not press the site, it will bruise' is:",
+     "o": [
+      "A zero conditional",
+      "A negative first conditional",
+      "A zero conditional with a negative",
+      "A polite offer"
+     ],
+     "a": 1,
+     "why": "شرط أول منفي."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which idiom means family ties are strongest?",
+     "o": [
+      "In cold blood",
+      "Get blood out of a stone",
+      "Blood is thicker than water",
+      "Under the weather"
+     ],
+     "a": 2,
+     "why": "«الدم أتقل من المية» — وعمرها ما تتقال لمريض."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "'Get blood out of a stone' means:",
+     "o": [
+      "An impossible task",
+      "A quick test",
+      "A painful injection",
+      "A family problem"
+     ],
+     "a": 0,
+     "why": "معناها مهمة مستحيلة، ومكانهاش في السجل."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which words belong in the record?",
+     "o": [
+      "Idioms about blood",
+      "Sample, result, blood group",
+      "Cold blood, stone, water",
+      "Slang for blood"
+     ],
+     "a": 1,
+     "why": "السجل بياخد مصطلحات بسيطة: عينة، نتيجة، فصيلة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "In the CBC role-play, the order is:",
+     "o": [
+      "Explain, greet, act, close",
+      "Greet, explain, act, close",
+      "Act, greet, close, explain",
+      "Close, act, explain, greet"
+     ],
+     "a": 1,
+     "why": "سّلم، اشرح، اعمل، اقفل."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "'Clot formation' and 'blood clot' belong to which word family?",
+     "o": [
+      "Sample",
+      "Test",
+      "Clot",
+      "Transfuse"
+     ],
+     "a": 2,
+     "why": "عيلة clot: تجلط، تكوّن جلطة، جلطة دموية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Why should you not use blood idioms with a patient?",
+     "o": [
+      "They are too formal",
+      "They are hard to pronounce",
+      "They are informal and can confuse or frighten; clinical language stays plain",
+      "They are only for doctors"
+     ],
+     "a": 2,
+     "why": "الأمثال غير رسمية وممكن تلخبط أو تخوّف، واللغة الإكلينيكية بتبقى بسيطة."
+    }
+   ]
   }
  }
 }
