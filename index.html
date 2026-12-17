@@ -3471,5 +3471,198 @@
 })();
 </script>
 
+<style>
+  /* المتأخر: محاضرات أيام فاتت لسه مأشرتهاش */
+  li.sab-carry{list-style:none;border-radius:16px;border:1px solid #f0cdb0;background:#fff8f1;padding:12px;display:grid;gap:9px}
+  .sc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sc-h strong{font-size:15px;color:#8a3b0b}
+  .sc-n{background:#c62828;color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
+  .sc-p{margin:0;font-size:12.5px;line-height:1.85;color:#6b4a33;text-align:start}
+  .sc-f{margin:0;font-size:11.5px;line-height:1.8;color:#8a6a52;text-align:start}
+  .sc-g{border:1px solid #f1dcc9;border-radius:12px;background:#fff;overflow:hidden}
+  .sc-g>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:13px;font-weight:700;color:#8a3b0b;background:#fdf1e6;min-height:44px}
+  .sc-g>summary::-webkit-details-marker{display:none}
+  .sc-g>summary::after{content:'\25BE';font-size:12px;color:#b57a4a;margin-inline-start:auto}
+  .sc-g[open]>summary::after{content:'\25B4'}
+  .sc-gd{font-weight:700}
+  .sc-gn{font-size:12px;font-weight:700;color:#a4703f;background:#fff;border:1px solid #f1dcc9;border-radius:999px;padding:1px 9px;margin-inline-start:auto;white-space:nowrap}
+  .sc-rows{display:grid;gap:2px;padding:6px 6px 8px}
+  .sc-row{display:grid;grid-template-columns:22px 1fr;column-gap:9px;row-gap:1px;align-items:start;padding:7px 5px;border-radius:10px;cursor:pointer}
+  .sc-row:active{background:#fdf1e6}
+  .sc-row input{width:20px;height:20px;margin-top:2px;accent-color:#1d8a6b}
+  .sc-t{font-size:13.5px;font-weight:700;color:#12312a;line-height:1.55;word-break:break-word;text-align:start}
+  .sc-s{grid-column:2;font-size:11.5px;color:#6b8b7d;text-align:start}
+  html[data-sz-theme="dark"] li.sab-carry{background:#221912;border-color:#4a3524}
+  html[data-sz-theme="dark"] .sc-h strong,html[data-sz-theme="dark"] .sc-gd{color:#ffcf9e}
+  html[data-sz-theme="dark"] .sc-p{color:#d9bfa8}
+  html[data-sz-theme="dark"] .sc-f{color:#b79a80}
+  html[data-sz-theme="dark"] .sc-g{background:#171f1b;border-color:#3c2f22}
+  html[data-sz-theme="dark"] .sc-g>summary{background:#2a1f16;color:#ffcf9e}
+  html[data-sz-theme="dark"] .sc-gn{background:#171f1b;border-color:#3c2f22;color:#d9bfa8}
+  html[data-sz-theme="dark"] .sc-t{color:#e4f1e9}
+  html[data-sz-theme="dark"] .sc-s{color:#8fb3a4}
+</style>
+<script>
+/* المتأخر: المحاضرات اللي فات يومها ولسه مأشرتهاش بتظهر فوق قائمة النهاردة،
+   مجموعة يوم بيوم (أقدم الأول)، والتأشير من هنا بيعلّم على المحاضرة الأصلية نفسها.
+   بيقرا نفس مفاتيح التطبيق: الجدول camps3.plan.v1 والمعلّم camps2.done.v1،
+   ومش بيلمس العدّادات ولا البوابة ولا الكاش. */
+(function () {
+  var PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1';
+  var OPEN_DAYS = 2;
+  var SUBJ = ['بيوكيمستري وتغذية', 'فسيولوجي', 'أناتومي (نظري)', 'مايكروبيولوجي ومكافحة العدوى', 'أساسيات التمريض (نظري)', 'أخلاقيات المهنة والتشريعات', 'لغة إنجليزية'];
+  var LEC = {"1CvStWEEhOiVALksJrrBM-iU2uFDus8ef":[0,1,"Lecture 1_BIO"],"16P8XzIzWyDfJdDOVFLi0ZWgCge9o5pok":[0,3,"Lecture 2 Amino acids and Proteins I"],"1s4Ii3aUEGHO_hCPFLOj_nsShkAl9tKZH":[0,4,"Lecture 3 Amino acids and Proteins"],"1GM2QSQiEXeSwgXKCs3HS82WBiDpl9__0":[0,5,"lecture 4-  Lipid Chemistry"],"18vBQmTr043qs7bLSIvx-7HHc26ogTZ71":[0,6,"Lecture 5- Nutrition Principles"],"1KNg1y8ClaGW9pFYEgljx0BYUSpXCZzUz":[0,7,"L-6- Nutrition assessment"],"1iq55Thps9FGtWpBzla07LwBEI6Oxmn4V":[0,8,"7- Vitamins"],"1z7RbLezKCHF0OCMkyIOdg3ktJPtZjTh4":[0,9,"Minerals"],"1wX0tzQgVS3eLUkA8eYnIuxar80NI2AOq":[0,10,"Lecture 10- Nutrition in obesity"],"1QTJjqMUKkTDQNnFaOQCXF-dZCi4rd5Q6":[0,11,"Week-11 Nutrition in DM"],"11n0eA3g2HQkZGCeUVkk9TQ3iu6U_muHT":[1,1,"introduction.pptx"],"11qfvNqAizzm6nqoml_1Jha_IIrAorf9v":[1,2,"book 1.docx"],"1PI8QWuiccB7noFaTxaOmvEEhVsveEvs_":[1,2,"introduction 2.pptx"],"1boEFeXuV2cp4x3I5dJwgZnRpCq3jmTcE":[1,3,"blood 2.pptx"],"1Bb9zIIoZ7IcPvLB3B_RysqY_ApZXIpXc":[1,3,"book 1"],"1yDsIbzeIxHd56gTjKF5OcO2MQ-r6p47w":[1,3,"book 2"],"1ylXB45tnzkmbZI6xdZJGalJmXR-gE_-h":[1,4,"blood 3.pptx"],"1zhwG09LZwWpPTlEcHpK_I9Fz1ioj33Xs":[1,5,"CVS BOOK 3"],"1jlOVUwA_0Ewx5Ox8Zi2oLB_plVXMum2c":[1,5,"cvs.pptx"],"1AJVV44A12QXvpTOV7kuj6EUs_Rh5zmyj":[1,8,"nervous system.pptx"],"19nAOVoiglY2RwtvYnUyECN8lK3FYhbeP":[1,9,"endocrine1.pptx"],"1wz65StEeIv8_Z-F8xDfepovD6o3GzbcG":[1,9,"endocrine2.pptx"],"1faa5N3UfSzowb-CnQm3B5tuHdQaQWqiH":[1,10,"book5"],"1hAZ062Pz8l5QtYhwvzUDUaMjnGsXVwuK":[1,10,"respiratory system.pptx"],"1W1KoASihVXNjOiJ65xH7_UoLa8OhmYt6":[1,11,"digestive system.pptx"],"1sLAolrBRuj-tkb9ZBBNleax0TryxTXYQ":[2,3,"Musculoskeletal system"],"1DUTpqI322PWSwCqgZLrXPeEh4hZUSoej":[2,3,"Digestive system"],"1P1Y5izJuAoaDL61OKmwOLy6gYTtaxqz3":[2,7,"Cardiovascular system"],"1B7ARSH6G6bAGBUkNInnn7aTJ-a3VpRKV":[2,7,"Respiratory system"],"13h41jkRvetpcynzzmHVvuXMoC40ms4ki":[2,8,"Urinary system"],"1sGHEaQSLdl_2BlIRL5OnRwdIA-yecE8N":[2,8,"Genital system"],"1s_M2xcc3g3Vdy1cEMh8gVpv5t1EefHt-":[2,9,"Endocrine system"],"1wAxL6WgOKOMJPmd1hdYzE8YAW_GNgKDA":[2,10,"Nervous system"],"1R9VeqCT7FSEpYdfe7yiRRnN9ryfli9BI":[3,1,"Lecture 1--Microbiology--Nursing"],"1kom936yDr9YNmi4iNYkpzAz4FEmOPu5E":[3,1,"Question bank lecture-1"],"1ufGeO7tcTQPPnh1GEchf5Df1snJoEQ5T":[3,2,"Lecture 2--Microbiology--Nursing"],"1iNs2WkZyJcYpdPza2AyPnM9xSh_2HqVw":[3,2,"Question bank lecture 2"],"1OU73bBZx20j_M3kRDmlu8eF91AyMQBxx":[3,3,"Lecture 3--Microbiology--Nursing"],"1ngBi6SL71XmbMkVIoxsRq-ZpoiQlmZSD":[3,4,"Lecture 4---Nursing---Immunology-1"],"1uMXpcxKcTKurZ3i6O9XcMg-srDGiyO2w":[3,4,"Question bank lectures 4+5 ---consized"],"1HmZI-9BPS9ghzUxlSL8NtfWk2XtS-S4i":[3,5,"Lecture 5---Nursing---Immunology-2"],"1Jt-OIZbYuWg8JtWfOt7PKkHOQojHUaQI":[3,6,"Lecture 6---Nursing---Chain of Infection + G+ve bacteria"],"1_PQaEVcIDrqCTPqDBWpdcr5Vl60BhsPx":[3,7,"Lecture 7---Nursing---G-ve bacteria"],"1aUsQNdE98weBBjfhLQkgPLuemyt0TcY0":[3,8,"Lecture 8---Nursing---Virology"],"1VouZcVL2eAx8of7hMbzGw0QVnafZXL3z":[3,9,"Lecture 9---Nursing---Antibiotics, Resistance, Disinfectants, sterilization"],"1-ne61-f0Dh7Cq85WIJWPJRu_N87aRCgb":[3,10,"Lecture 10---Nursing---sterilization"],"1sp450AAFl61m6jqM-pRZuVdS_yKxmRUf":[3,11,"lecture 11 HAIs"],"16Je3XqWtBavyf31lOqHqHRpW5ZSVyBnp":[3,12,"lecture 12 Sampling"],"1_o4y0Erq5Ub0Ayuw7tav__oL15HxiIB7":[4,1,"oreintation day -19"],"18s4qAxmX5v_OwFOjh_vepybUYNdjpRB7":[4,2,"introduction in nursing theory 1st"],"1tK66dW64vLH5lhFOG0xW9annALhxqocP":[4,3,"INFECTION CONTROL Lec2 (1)"],"1OEh-JrJ7LgjVkr6WdA-3CLKUzeuZ9qdO":[4,4,"Vital signs  3rd"],"1R44597cKPuKXFCNGB2bjKz4eviwzSTTm":[4,5,"Vital signs  3rd"],"1uZvWSLf3sRYIvIw6CdVp_FeriM_6qhFM":[4,6,"Basic Human Needs- L 5 - Students"],"1fgI_ckZIs_NI9ZB-sIRF-IqMUwTTtjpU":[4,7,"fund theory NURSING PROCESS.pdf"],"1vAHLnxd420pJFlXgO2W1X4jH83L2La1w":[4,8,"communication"],"1OQ0uJJDOnfI7OjNcJmMD9ql0V-OSUrhG":[4,9,"Documentation"],"12W0dYlC0hxD9mgcqm2uJ3cJAmLvSSKth":[4,10,"Pain"],"1CfHh3AbeMu8f2dXlSedx7qxRzOz_XiFv":[4,11,"health and wellness"],"1H4SYQhxMND7pf99hU5ikKhoS-bq_xrb2":[5,1,"Nursing_Ethics Lecture_1.pptx"],"1jFQ1htqFkLz6ljdfP2S9Ra1urq8dPHck":[5,2,"Nursing_Ethics_Lectures_1_and_2-v4.pptx"],"1m2MsZ5u9rShoOpqx838LluPh0bXI8EnR":[5,3,"Nursing_Ethics_Code_of_Ethics.pptx"],"1MEz0gAValqTHpLyGqYQ75xhxzF6vdjb3":[5,3,"Nursing_Ethics_Ethical_Principles.pptx"],"17mLthqHUjjUK5KZAhQKB8KbfMUhVPYe7":[5,4,"Nursing_Code_of_Ethics_Lecture.pptx"],"1h5Lyw7i2jnuGp4kJQm0i1scC3zvt7IgC":[5,5,"Nursing ethics lec 4"],"1B895mOp-lddFFbwrwozsnfJe-suY-2tF":[5,6,"Crimes and torts"],"1o3nXgJYswqYldc1omTLVE4WGFrUUs9U4":[5,7,"Negligence and malpractices"],"1wKVe-KbqrSO2aL0XAXaKoDl90faBQfeQ":[5,8,"Negligence and malpractices"],"1uGLQn-fdDdJGuTShMKTrMJ1bKhDqhMdk":[5,9,"Nursings rights and responsibilities 7TH.pptx"],"1AfGgomN-DMxVmfTZAsr8g_QwOw9o0qd8":[5,10,"Chapter (11) Informed consent and (12) Ethical issues"],"1VVRaLKGp1S08o5P72-BgejCBYDJziMV5":[5,11,"Chapter (9) Ethical dilemma and decision making.pptx"],"1n_dGkeSKVZjlXyu02F3B31Rv1F_iAN9Q":[6,1,"Copy of English Nursing 101 2nd grooup"],"1-R9VCQ_XdhRdHjnxFMaKHXahYN4WHgZH":[6,2,"First chapter"],"1PqFOd7uvXE4IHEYp85qM6ZGdeRj3RUNH":[6,3,"nursing-medical-terminology-quiz-v2 (1) (1)"],"1gGMZRCULdyH4iZod-05xkjNndJjwsF3E":[6,4,"Nursing_English_Chapter_and_Question_Bank"],"1cr0Uqs9Z0O9ZvX5qfoA2v3i9S6nBdOvv":[6,5,"English for Nursing 101 – Chapter 4 Patient Admission"],"1ZFfoaBMWT3myb8JgMdu-oisFAb7kAj1j":[6,6,"English_for_Nursing_Freshmen_Chapter_5_Triage + question bank"],"1EuD3BrZB21LGdWtxX9eFvwrJFNWV3lX7":[6,7,"English for Nursing Freshmen Lecture 6 Study Chapter (Pain)"],"1qR1CmQD4VFKF_X7MxSY7w0hvVJFlQxfx":[6,8,"Chapter7_Describing_Symptoms_Study_Chapter (1)"],"1ZEO7Sw4EL87etoEkUXrw5tViEi1ySWsQ":[6,9,"Nursing101_Lecture8_Study_Chapter"],"1WX04jDmEOEmrwb3CFKzHMv6EFR0oKiMT":[6,10,"Nursing101_Lecture9_Study_Chapter_with_Question_Bank"],"1HRJ5oUASg0KHTevsT65iUW0aqnEImXHU":[6,11,"Nursing101_Chapter_and_Question_Bank_Recovery_AI"]};
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function js(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+  function todayKey() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function dayNum(iso) { return Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000); }
+  function arDate(iso) {
+    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    catch (e) { return iso; }
+  }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG').format(n); } catch (e) { return String(n); } }
+  function words(n) { return n === 1 ? 'محاضرة واحدة' : (n === 2 ? 'محاضرتين' : n + ' محاضرات'); }
+  function normName(x) { return String(x || '').replace(/\.pdf\s*$/i, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function compute() {
+    var plan = (js(PLAN) || {}).plan || {};
+    var done = js(DONE) || {};
+    var today = todayKey();
+    var byDate = {}, all = {};
+    for (var id in plan) {
+      var d = plan[id];
+      if (typeof d !== 'string' || !d) continue;
+      all[d] = 1;
+      if (d >= today) continue;
+      if (done[id]) continue;
+      (byDate[d] = byDate[d] || []).push(id);
+    }
+    var dates = Object.keys(byDate).sort();
+    var cardDates = Object.keys(all).filter(function (x) { return x < today; }).sort();
+    var sig = dates.map(function (d) { return d + ':' + byDate[d].join(','); }).join('|');
+    return { dates: dates, byDate: byDate, cardDates: cardDates, today: today, sig: sig };
+  }
+
+  function rowOf(id, d) {
+    var info = LEC[id] || null;
+    var lab = el('label', 'sc-row');
+    var inp = document.createElement('input');
+    inp.type = 'checkbox';
+    inp.setAttribute('data-sc-id', id);
+    inp.setAttribute('data-sc-date', d);
+    var name = info ? info[2] : 'محاضرة من يوم ' + arDate(d);
+    var tx = el('span', 'sc-t', name);
+    tx.setAttribute('dir', 'auto');
+    var sx = el('span', 'sc-s', info ? (SUBJ[info[0]] + ' · الأسبوع ' + arNum(info[1])) : '');
+    lab.appendChild(inp); lab.appendChild(tx); lab.appendChild(sx);
+    return lab;
+  }
+
+  function build(data) {
+    var total = 0;
+    data.dates.forEach(function (d) { total += data.byDate[d].length; });
+    var li = el('li', 'sab-carry');
+    li.setAttribute('dir', 'rtl');
+    li.setAttribute('data-sig', data.sig);
+
+    var h = el('div', 'sc-h');
+    h.appendChild(el('strong', null, 'متأخر من أيام فاتت'));
+    h.appendChild(el('span', 'sc-n', words(total)));
+    li.appendChild(h);
+    li.appendChild(el('p', 'sc-p', 'محاضرات فات يومها ولسه مأشرتهاش. علّم عليها من هنا وهيعلّمها في يومها الأصلي كمان.'));
+
+    data.dates.forEach(function (d) {
+      var ids = data.byDate[d].slice().sort(function (a, b) {
+        var A = LEC[a] || [9, 0, ''], B = LEC[b] || [9, 0, ''];
+        return (A[0] - B[0]) || (A[1] - B[1]) || String(A[2]).localeCompare(String(B[2]));
+      });
+      var det = document.createElement('details');
+      det.className = 'sc-g';
+      det.setAttribute('data-sc-day', d);
+      if (dayNum(data.today) - dayNum(d) <= OPEN_DAYS) det.open = true;
+      var sum = document.createElement('summary');
+      sum.appendChild(el('span', 'sc-gd', 'من ' + arDate(d)));
+      sum.appendChild(el('span', 'sc-gn', String(ids.length)));
+      det.appendChild(sum);
+      var rows = el('div', 'sc-rows');
+      ids.forEach(function (id) { rows.appendChild(rowOf(id, d)); });
+      det.appendChild(rows);
+      li.appendChild(det);
+    });
+
+    li.appendChild(el('p', 'sc-f', 'مهما عدّت الأيام المحاضرة بتفضل هنا لحد ما تعلّم عليها، ومش بتتكرر ولا بتتمسح. لو الأيام كترت، الأقدم بيتطوى تحت يومه (أقدم الأول) وتفتحه من العنوان.'));
+    return li;
+  }
+
+  function paint() {
+    var list = document.querySelector('ol.cp-list');
+    var old = document.querySelector('li.sab-carry');
+    var todayLi = list ? list.querySelector('li.cp-day.is-today') : null;
+    if (!list || !todayLi) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    var data = compute();
+    if (!data.dates.length) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (old && old.getAttribute('data-sig') === data.sig && old.parentNode === list && list.firstElementChild === old) return;
+    var node = build(data);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    list.insertBefore(node, list.firstElementChild);
+  }
+
+  function markOriginal(id, d) {
+    var list = document.querySelector('ol.cp-list');
+    if (!list) { paint(); return; }
+    var todayLi = list.querySelector('li.cp-day.is-today');
+    var cards = [].slice.call(list.querySelectorAll('li.cp-day')).filter(function (c) { return !c.classList.contains('is-today'); });
+    var idx = compute().cardDates.indexOf(d);
+    var card = idx >= 0 ? cards[idx] : null;
+    if (!card) { paint(); return; }
+    var wasOpen = !!card.querySelector('.cp-daybody');
+    var hadToday = !!(todayLi && todayLi.querySelector('.cp-daybody'));
+    var head = card.querySelector('.cp-dayhead');
+    if (!wasOpen && head) head.click();
+    setTimeout(function () {
+      var body = card.querySelector('.cp-daybody');
+      var hit = null;
+      if (body) {
+        var info = LEC[id] || null;
+        var name = info ? info[2] : '';
+        var lis = body.querySelectorAll('li');
+        for (var i = 0; i < lis.length; i++) {
+          var sp = lis[i].querySelector('.sab-camp-check span');
+          var wk = lis[i].querySelector('.sab-lec-week');
+          if (!sp) continue;
+          if (name && normName(sp.textContent) !== normName(name)) continue;
+          if (info && wk && wk.textContent.indexOf('الأسبوع ' + arNum(info[1])) < 0) continue;
+          hit = lis[i]; break;
+        }
+      }
+      if (hit && !hit.classList.contains('is-done')) {
+        var cb = hit.querySelector('input');
+        if (cb) cb.click();
+      }
+      if (!wasOpen) setTimeout(function () {
+        var back = hadToday ? (todayLi && todayLi.querySelector('.cp-dayhead')) : card.querySelector('.cp-dayhead');
+        if (back) back.click();
+      }, 170);
+      setTimeout(paint, 260);
+      setTimeout(paint, 900);
+    }, 190);
+  }
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || t.tagName !== 'INPUT' || !t.getAttribute || !t.getAttribute('data-sc-id')) return;
+    markOriginal(t.getAttribute('data-sc-id'), t.getAttribute('data-sc-date'));
+  });
+
+  [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(paint, ms); });
+  setInterval(paint, 1200);
+})();
+</script>
+
 </body>
 </html>
