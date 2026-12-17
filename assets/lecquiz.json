@@ -11437,6 +11437,272 @@
      "why": "MMR-1 عند ١٢ شهر: تحت الجلد (SC) في الذراع اليمين، ومعاها OPV-5 نقط بالفم؛ والـIPV (سالك) مقتول بالعضل، والـOPV (سابين) حي بالنقط."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-12-sampling-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ١٢: Sampling (سحب العينات)",
+   "source": "MED226 Lecture 12 — Sampling",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "According to the golden rules, the patient is identified using:",
+     "o": [
+      "The bed number and the diagnosis",
+      "The patient's file colour",
+      "The requesting doctor's name",
+      "Two identifiers: full name and date of birth"
+     ],
+     "a": 3,
+     "why": "القواعد الذهبية الأربع: المريض الصح (هوية مؤكدة باسم كامل وتاريخ ميلاد)، المكان الصح، التوقيت الصح، والحاوية المعقمة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Why should a specimen be collected before antimicrobial therapy when possible?",
+     "o": [
+      "To reduce the pain of collection",
+      "To prevent false-negative cultures",
+      "To make the sample easier to transport",
+      "Because antibiotics make the sample leak"
+     ],
+     "a": 1,
+     "why": "التوقيت الصح: السحب قبل المضاد الحيوي لما يكون ممكن، لأن المضاد بيقتل الميكروب أو بيمنعه من النمو فالنتيجة تطلع سلبية كاذبة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The correct container for a specimen is:",
+     "o": [
+      "A sterile container or transport media",
+      "Any clean cup available on the ward",
+      "A container rinsed with tap water",
+      "A container reused after washing"
+     ],
+     "a": 0,
+     "why": "القاعدة الرابعة: حاوية معقمة أو وسط نقل — والحاوية جزء من التشخيص مش تفصيلة."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The purpose of aseptic technique during collection is to:",
+     "o": [
+      "Make the procedure faster",
+      "Reduce the cost of the test",
+      "Isolate the true pathogen and eliminate contamination with normal flora",
+      "Replace the need for hand hygiene"
+     ],
+     "a": 2,
+     "why": "الأسلوب العقيم بيحفظ حقل معقم صارم عشان نعزل الميكروب الحقيقي ونمنع فلورا المريض الطبيعية من تلويث العينة — وإلا المعمل هيطلع ميكروب مش هو السبب."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The most common cause of specimen rejection related to labelling is:",
+     "o": [
+      "Writing the label in Arabic",
+      "A label written away from the patient, not at the bedside",
+      "Using a printed label",
+      "Writing the label with a black pen"
+     ],
+     "a": 1,
+     "why": "التسمية بتتعمل عند السرير فورًا وتتراجع كل خانة قبل ما العينة تسيب المريض؛ الملصق اللي بيتكتب بعيد عن المريض هو أشهر سبب لرفض العينة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The requisition form must carry:",
+     "o": [
+      "Only the patient's name",
+      "Only the test requested",
+      "The patient's phone number and address",
+      "Two patient identifiers, specimen type and site, exact date and time, and relevant clinical information"
+     ],
+     "a": 3,
+     "why": "الفورم بيشيل: هوية مزدوجة، ونوع العينة ومكانها، والتاريخ والوقت بالظبط، ومعلومة إكلينيكية (التشخيص، المضاد الحالي، والميكروب المشتبه فيه)."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The six steps of specimen handling begin and end with:",
+     "o": [
+      "Collect first … then identify the patient",
+      "Label first … then collect",
+      "Prepare and identify the patient … then deliver promptly",
+      "Deliver first … then complete the form"
+     ],
+     "a": 2,
+     "why": "الترتيب: تحضير وتعريف ← سحب عقيم ← تسمية عند السرير ← استكمال الفورم ← تغليف آمن ← تسليم سريع."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of these is one of the four reasons laboratories reject specimens?",
+     "o": [
+      "Leaking or unsterile containers, unsealed transport bags",
+      "The specimen was collected by a nurse",
+      "The patient was fasting",
+      "The specimen was labelled at the bedside"
+     ],
+     "a": 0,
+     "why": "أسباب الرفض الأربعة: تسريب أو حاوية غير معقمة، ملصق ناقص أو غلط، كمية قليلة أو جودة ضعيفة (QNS)، ونقل أو تخزين غلط."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "A blood culture set is collected as:",
+     "o": [
+      "5 mL into one bottle only",
+      "20 mL into a single bottle",
+      "1 mL into each of four bottles",
+      "10 mL into the aerobic and 10 mL into the anaerobic bottle, 2–3 sets from separate venipuncture sites"
+     ],
+     "a": 3,
+     "why": "المجموعة: ١٠ مل هوائي + ١٠ مل لاهوائي، ومجموعتين لثلاث من أماكن سحب مختلفة، وبعد تطهير الجلد بالكلورهيدين أو الكحول ٧٠٪ وسيبه يجف تمامًا."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Storage of a blood culture specimen is:",
+     "o": [
+      "Refrigerated for 24 hours",
+      "Never refrigerated — kept at room temperature and transported immediately",
+      "Frozen until it reaches the lab",
+      "Kept at 37°C in an incubator"
+     ],
+     "a": 1,
+     "why": "الدم والـCSF عمرهم ما يتحطوا في التلاجة: تبريد مزرعة الدم بيقتل أو بيمنع نمو الميكروب اللي بندور عليه، فبتتنقل فورًا في حرارة الغرفة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Before venipuncture for a blood culture, the skin is disinfected with chlorhexidine or 70% alcohol and then:",
+     "o": [
+      "Wiped off immediately with a dry swab",
+      "Covered with a dressing",
+      "Left to dry completely before puncture",
+      "Rinsed with saline"
+     ],
+     "a": 2,
+     "why": "التطهير لازم يجف تمامًا قبل الحقن — التبليل بيقلل فعالية المطهر وبيزود خطر التلوث."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "For a midstream urine specimen the patient should:",
+     "o": [
+      "Discard the initial flow and collect the midstream portion (at least 3 mL) into a sterile container without touching its inside",
+      "Collect the first flow because it is the richest",
+      "Collect the last drops of the stream",
+      "Collect urine from the drainage bag"
+     ],
+     "a": 0,
+     "why": "أول البول بيغسل القناة فبنرميه، والوسط هو الأنضف: ٣ مل على الأقل في حاوية معقمة، وممنوع لمس الجزء الداخلي."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Urine is refrigerated only when:",
+     "o": [
+      "Always, immediately after collection",
+      "Transport will take more than 1–2 hours",
+      "Never, under any circumstances",
+      "Only if the patient is febrile"
+     ],
+     "a": 1,
+     "why": "البول بيتبريد لو النقل هيتأخر أكتر من ساعة–ساعتين عشان نمنع تكاثر البكتيريا؛ والبول اللي قعد في حرارة الغرفة أكتر من ساعتين بيترفض."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Sputum is collected as:",
+     "o": [
+      "Watery saliva collected quietly",
+      "A throat swab taken without coughing",
+      "5 mL of saliva mixed with water",
+      "1–5 mL produced by a deep cough, after rinsing the mouth with plain water"
+     ],
+     "a": 3,
+     "why": "البلغم مش اللعاب: شطف الفم بماية عادية الأول لتقليل فلورا الفم، وبعدها كحة عميقة تجيب ١–٥ مل في حاوية معقمة — واللعاب المائي ممنوع."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Sputum should be refrigerated when:",
+     "o": [
+      "Delivery to the laboratory takes more than 1 hour",
+      "It is collected in the morning",
+      "It is collected from a ventilated patient",
+      "Never — sputum is always kept at room temperature"
+     ],
+     "a": 0,
+     "why": "البلغم بيتبريد لو التسليم هياخد أكتر من ساعة، عشان نثبط فلورا الجهاز التنفسي العلوي."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A wound specimen is best taken:",
+     "o": [
+      "From the surface debris over the wound",
+      "From the dried edges of the wound",
+      "From the deep wound bed or by aspirating fresh exudate — not from pus or slough",
+      "From the dressing covering the wound"
+     ],
+     "a": 2,
+     "why": "تنضيف الجلد حوالين الجرح والسطح بمحلول ملحي معقم لإزالة الأوساخ، وبعدها العينة من قاع الجرح النشط أو الإفرازات المسحوبة — والوسخ السطحي فيه فلورا مش سبب العدوى."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "CSF is collected:",
+     "o": [
+      "Into one tube only",
+      "Into a blood culture bottle",
+      "Into a urine container",
+      "Into numbered sterile tubes 1 to 4, with microbiology culture given priority when the volume is low"
+     ],
+     "a": 3,
+     "why": "الـCSF بيتوزع على أنابيب مرقمة ١–٤، ولو الكمية قليلة الميكروبيولوجي بياخد الأولوية قبل أي تحليل تاني (وإلا النتيجة تبقى QNS)."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "CSF must be:",
+     "o": [
+      "Refrigerated for 2 hours before transport",
+      "Transported immediately and never refrigerated, because fastidious organisms such as N. meningitidis die in cold storage",
+      "Frozen for transport",
+      "Kept at room temperature for 24 hours"
+     ],
+     "a": 1,
+     "why": "النخاع الشوكي أخطر عينة: نقل فوري بدون تبريد، لأن الميكروبات الصعبة النمو زي المكور السحائي بتموت في التخزين البارد."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Routine specimens should reach the microbiology laboratory within:",
+     "o": [
+      "2 hours, packed in a leak-proof primary container inside an approved biohazard-labelled secondary bag",
+      "12 hours, in any clean bag",
+      "24 hours, refrigerated",
+      "6 hours, wrapped in paper"
+     ],
+     "a": 0,
+     "why": "نافذة التسليم ساعة–ساعتين (٢ ساعة حد أقصى للروتيني) عشان الميكروب يفضل حي، والتغليف المزدوج: حاوية أولية محكمة ضد التسريب جوه كيس ثانوي معتمد بعلامة biohazard."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which statement about sharps safety is correct?",
+     "o": [
+      "Recap the needle carefully with one hand before transport",
+      "Transport the syringe with the needle attached if it is in a bag",
+      "Never recap the needle, discard it immediately in a puncture-resistant container, and never transport a syringe with the needle attached",
+      "Break the needle off and keep it for counting"
+     ],
+     "a": 2,
+     "why": "قواعد السلامة: ممنوع إعادة تغطية الإبرة، والتخلص منها فورًا في حاوية مقاومة للثقب، وممنوع نهائيًا نقل سرنجة وإبرتها متصلة."
+    }
+   ]
   }
  }
 }
