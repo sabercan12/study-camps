@@ -6837,5 +6837,113 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 
 
+<style id="sz-av-css">
+  /* الأفاتار الرمزي: دايرة لونها من كود الطالب وجواها أول حرفين من اسمه. مفيش صور ولا رفع. */
+  .sz-av{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    background:var(--av,#0f5132);color:#fff;font-weight:800;font-size:15px;line-height:1;letter-spacing:0;
+    box-shadow:0 1px 4px rgba(15,81,50,.22);font-family:inherit;user-select:none;overflow:hidden}
+  .sz-av-sm{width:26px;height:26px;font-size:11px;box-shadow:none;margin-inline-end:6px}
+  .sz-av-lg{width:52px;height:52px;font-size:19px}
+  html[data-sz-theme="dark"] .sz-av{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+  #sz-me-card{box-sizing:border-box;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfe5da;
+    border-radius:16px;padding:10px 12px;margin:0 0 10px;direction:rtl;text-align:right;font-family:inherit;min-height:44px}
+  #sz-me-card .me-tx{flex:1;min-width:0}
+  #sz-me-card .me-n{display:block;font-size:13.5px;font-weight:800;color:#0f5132;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sz-me-card .me-c{display:block;font-size:11px;color:#4a6572;line-height:1.5;margin-top:2px}
+  #sz-me-card .me-c b{direction:ltr;unicode-bidi:isolate;letter-spacing:1px;color:#0f5132}
+  html[data-sz-theme="dark"] #sz-me-card{background:#0f1d18;border-color:#26453a}
+  html[data-sz-theme="dark"] #sz-me-card .me-n{color:#a8e6c8}
+  html[data-sz-theme="dark"] #sz-me-card .me-c{color:#9fbdb0}
+  html[data-sz-theme="dark"] #sz-me-card .me-c b{color:#a8e6c8}
+</style>
+<script>
+/* أفاتار رمزي لكل طالب: اللون بيتحسب من الكود (أو من الاسم لو مفيش كود)، والحروف من الاسم.
+   نفس الكود = نفس اللون على أي جهاز وبعد مسح الكاش، لأن الحساب من النص نفسه. */
+(function () {
+  var PAL = ['#0f5132', '#1d4e89', '#7b341e', '#5b2a86', '#155e63', '#8a6a12', '#8c2f39', '#2f4858'];
+  var VIS = 'camps3.visitor.v1';
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function me() {
+    try {
+      var v = JSON.parse(ls(VIS) || 'null');
+      if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null');
+      if (!v || !v.name) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+  function clean(s) {
+    return String(s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function initials(name) {
+    var s = clean(name);
+    if (!s) return '\u061F';
+    var parts = s.split(' ');
+    if (parts.length > 1 && parts[1]) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    return s.slice(0, 2).toUpperCase();
+  }
+  function color(seed) {
+    var s = String(seed || ''), h = 0, i;
+    for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return PAL[h % PAL.length];
+  }
+  function avatar(name, seed, cls) {
+    var a = document.createElement('span');
+    a.className = 'sz-av' + (cls ? ' ' + cls : '');
+    a.style.setProperty('--av', color(seed || name));
+    a.textContent = initials(name);
+    a.setAttribute('aria-hidden', 'true');
+    return a;
+  }
+  window.__szAvatar = avatar;
+
+  /* كارت حسابي في الرئيسية: أفاتار + الاسم + الكود */
+  function card() {
+    var host = window.__szHomeBox ? window.__szHomeBox() : null;
+    if (!host) return false;
+    var v = me();
+    var old = document.getElementById('sz-me-card');
+    if (!v) { if (old) old.remove(); return true; }
+    if (old && old.getAttribute('data-for') === (v.name + '|' + (v.code || ''))) return true;
+    if (old) old.remove();
+    var c = document.createElement('div');
+    c.id = 'sz-me-card';
+    c.setAttribute('data-for', v.name + '|' + (v.code || ''));
+    c.appendChild(avatar(v.name, v.code || v.name, 'sz-av-lg'));
+    var tx = document.createElement('div');
+    tx.className = 'me-tx';
+    var n = document.createElement('strong');
+    n.className = 'me-n';
+    n.textContent = v.name;
+    var s = document.createElement('span');
+    s.className = 'me-c';
+    if (v.code) { s.innerHTML = 'كودك: <b>' + String(v.code).replace(/[<>&]/g, '') + '</b>'; }
+    else { s.textContent = 'لسه من غير كود — اكتب كودك عشان حسابك يبقى واحد على كل الأجهزة.'; }
+    tx.appendChild(n); tx.appendChild(s);
+    c.appendChild(tx);
+    host.insertBefore(c, host.firstChild);
+    return true;
+  }
+
+  /* نفس الأفاتار في الترتيب، عشان يبقى نفس الهوية في كل مكان */
+  function rankRows() {
+    var list = document.querySelectorAll('#sz-rank-panel .sz-r-nm');
+    for (var i = 0; i < list.length; i++) {
+      var nm = list[i];
+      if (nm.getAttribute('data-av') === '1') continue;
+      var txt = (nm.textContent || '').trim();
+      if (!txt) continue;
+      nm.setAttribute('data-av', '1');
+      nm.insertBefore(avatar(txt, txt, 'sz-av-sm'), nm.firstChild);
+    }
+  }
+
+  function tick() { card(); rankRows(); }
+  [600, 1400, 2600, 5000, 9000].forEach(function (ms) { setTimeout(tick, ms); });
+  setInterval(tick, 2500);
+  new MutationObserver(function () { card(); rankRows(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
