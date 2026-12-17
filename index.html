@@ -6842,6 +6842,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-av{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:50%;
     background:var(--av,#0f5132);color:#fff;font-weight:800;font-size:15px;line-height:1;letter-spacing:0;
     box-shadow:0 1px 4px rgba(15,81,50,.22);font-family:inherit;user-select:none;overflow:hidden}
+  .sz-av .av-ic{display:block;width:64%;height:64%;background:#fff;
+    -webkit-mask:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAB30lEQVR42u1bWxLDIAhkuf+d7U/smFdjFBArznTaTJsIy/JQLEhxpJQIwO66ZuR78u/LZ0gPaCtfKJ3eylYCoQUCNBTPVts+p14ZSyClgWAtygspvz3qBKo/BhwES9ouK8UEUQZsQmkpT0SUXLrARcBTzyxSc2ES6qu5AktYw4D6p6ldBMGOHO+GBd0xQLNKswiImMz3xVnAk1pfTAamxUcA0OP/gvV+MGAqAHLg2d4RDAgAFgXAYvWnLUMzAIc4MLQIGroWGMkCiblFFkMYQIM8Z+/UsSHiwQ8bjS8yJwv7Iwy0F22UsJRQRpUhpIMuK1kGCj4PDXdbvjVm1RxNrYqXz1JNJ5ogVKRMXMUUi/a4SbWWX3ffjawuYQ3GL0tLFTduYsBdutS8dwgAtQK/PSJjAYpIY6RS4NQj29McrWCgVfGb6G66GLrLMG/AwERKvwajBgjUKH8Rrb32AnDMLk8goMbikzZAUFNQocLiU3d+nkpqCNfv7oE4gsCLKL+peD5gxYsofwsCnJz0GJItiIh40Cmv4Uz47i4tQPufTOCpNxv600IwINrjAUAAEAAEAAFAABAArAtAlML+NzpVl8R8tUZew/jYu8A/HHyutPpub/CrsOb/c734e6lrvv4AWcw3mcAqVOgAAAAASUVORK5CYII=") center/contain no-repeat;
+    mask:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAB30lEQVR42u1bWxLDIAhkuf+d7U/smFdjFBArznTaTJsIy/JQLEhxpJQIwO66ZuR78u/LZ0gPaCtfKJ3eylYCoQUCNBTPVts+p14ZSyClgWAtygspvz3qBKo/BhwES9ouK8UEUQZsQmkpT0SUXLrARcBTzyxSc2ES6qu5AktYw4D6p6ldBMGOHO+GBd0xQLNKswiImMz3xVnAk1pfTAamxUcA0OP/gvV+MGAqAHLg2d4RDAgAFgXAYvWnLUMzAIc4MLQIGroWGMkCiblFFkMYQIM8Z+/UsSHiwQ8bjS8yJwv7Iwy0F22UsJRQRpUhpIMuK1kGCj4PDXdbvjVm1RxNrYqXz1JNJ5ogVKRMXMUUi/a4SbWWX3ffjawuYQ3GL0tLFTduYsBdutS8dwgAtQK/PSJjAYpIY6RS4NQj29McrWCgVfGb6G66GLrLMG/AwERKvwajBgjUKH8Rrb32AnDMLk8goMbikzZAUFNQocLiU3d+nkpqCNfv7oE4gsCLKL+peD5gxYsofwsCnJz0GJItiIh40Cmv4Uz47i4tQPufTOCpNxv600IwINrjAUAAEAAEAAFAABAArAtAlML+NzpVl8R8tUZew/jYu8A/HHyutPpub/CrsOb/c734e6lrvv4AWcw3mcAqVOgAAAAASUVORK5CYII=") center/contain no-repeat}
   .sz-av-sm{width:26px;height:26px;font-size:11px;box-shadow:none;margin-inline-end:6px}
   .sz-av-lg{width:52px;height:52px;font-size:19px}
   html[data-sz-theme="dark"] .sz-av{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
@@ -6891,7 +6894,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var a = document.createElement('span');
     a.className = 'sz-av' + (cls ? ' ' + cls : '');
     a.style.setProperty('--av', color(seed || name));
-    a.textContent = initials(name);
+    var ic = document.createElement('span');
+    ic.className = 'av-ic';
+    a.appendChild(ic);
     a.setAttribute('aria-hidden', 'true');
     return a;
   }
