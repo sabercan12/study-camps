@@ -2394,6 +2394,272 @@
     }
    ]
   },
+  "assets/summaries/biochem-lecture-10-diabetes.pdf": {
+   "title": "بيوكيمستري — المحاضرة ١١: Nutrition in Diabetes",
+   "source": "W11 Week-11 Nutrition in DM.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A patient is defined as diabetic when the fasting blood glucose level is equal to or greater than:",
+     "o": [
+      "90 mg/dl",
+      "110 mg/dl",
+      "150 mg/dl",
+      "200 mg/dl"
+     ],
+     "a": 1,
+     "why": "المحاضرة بتعرّف المريض بالسكري لو سكر الصيام ١١٠ مجم/دل أو أكتر، أو سكر بعد الأكل أكتر من ١٨٠ مجم/دل."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "A postprandial glucose level that defines diabetes is greater than:",
+     "o": [
+      "110 mg/dl",
+      "140 mg/dl",
+      "160 mg/dl",
+      "180 mg/dl"
+     ],
+     "a": 3,
+     "why": "سكر الدم بعد الأكل (post prandial) اللي يعرّف السكري هو أكتر من ١٨٠ مجم/دل."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A regular exercise program in diabetes improves insulin sensitivity, which can:",
+     "o": [
+      "Increase insulin requirements",
+      "Reduce insulin requirements",
+      "Have no effect on insulin",
+      "Always cause hypoglycemia"
+     ],
+     "a": 1,
+     "why": "الرياضة المنتظمة بتحسّن حساسية الأنسولين، وده بيقلل احتياج المريض للأنسولين، وكمان بتحسّن الدهون والضغط والوزن ووظايف القلب."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Type 1 diabetes mellitus is also known as:",
+     "o": [
+      "Insulin-dependent diabetes mellitus (juvenile diabetes)",
+      "Non-insulin-dependent diabetes",
+      "Adult-onset diabetes",
+      "Gestational diabetes"
+     ],
+     "a": 0,
+     "why": "النوع الأول ناتج عن فشل البنكرياس في إنتاج أنسولين كفاية، وبيتسمى insulin-dependent أو juvenile diabetes."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Type 2 diabetes mellitus typically begins with:",
+     "o": [
+      "Complete loss of beta cells at birth",
+      "Pregnancy hormones only",
+      "Insulin resistance",
+      "Low blood sugar"
+     ],
+     "a": 2,
+     "why": "النوع التاني بيبدأ بمقاومة أنسولين (الخلايا مابتردش عليه كويس)، ومع تقدم المرض ممكن يحصل نقص في الأنسولين كمان."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of the following increases the risk of type 2 diabetes?",
+     "o": [
+      "Abdominal obesity",
+      "Aging",
+      "Physical inactivity",
+      "All of the above"
+     ],
+     "a": 3,
+     "why": "الخطر بيزيد بالسمنة (خصوصًا سمنة البطن) والتقدم في السن وقلة الحركة، والسمنة نفسها ممكن تعمل درجة من مقاومة الأنسولين."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "About what percentage of non-diabetic women develop gestational diabetes?",
+     "o": [
+      "1%",
+      "7%",
+      "20%",
+      "50%"
+     ],
+     "a": 1,
+     "why": "حوالي ٧٪ من الستات غير المصابات بالسكري بيعملوا سكري حمل ومحتاجين علاج خلال الحمل."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Regarding the future risk of a woman with gestational diabetes:",
+     "o": [
+      "She has no future risk at all",
+      "Only the child is at risk",
+      "Both the mother (type 2 later) and the child (obesity and type 2 in adulthood) are at increased risk",
+      "The risk disappears completely after delivery"
+     ],
+     "a": 2,
+     "why": "الست اللي عندها سكري حمل معرّضة أكتر للإصابة بالنوع التاني بعدين، وأطفالها معرّضين أكتر للسمنة والسكري النوع التاني لما يكبروا."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "In the Diabetes Food Pyramid, food groups are based on:",
+     "o": [
+      "Their food classification type",
+      "Carbohydrate and protein content",
+      "Fat content only",
+      "Glycemic load only"
+     ],
+     "a": 1,
+     "why": "هرم الغذاء للسكري بيقسّم الأكل حسب محتواه من الكارب والبروتين مش حسب نوعه، والمفروض ياكل أكتر من اللي تحت (حبوب وبقول وخضار) وأقل من اللي فوق (دهون وحلويات)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "In type 2 diabetes, obesity acts as:",
+     "o": [
+      "A protective factor",
+      "A cause of type 1 diabetes",
+      "Having no role at all",
+      "A diabetogenic environmental factor through its effect on insulin resistance"
+     ],
+     "a": 3,
+     "why": "السمنة بتتعايش كتير مع النوع التاني وبتشتغل كعامل بيئي مسبّب للسكري عند اللي عندهم استعداد وراثي، عن طريق مقاومة الأنسولين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Even moderate weight loss of 10 to 20 pounds can improve:",
+     "o": [
+      "Body weight only",
+      "Blood pressure only",
+      "Glycemic control, blood lipid levels and blood pressure",
+      "Nothing measurable"
+     ],
+     "a": 2,
+     "why": "حتى الخسارة المعتدلة (١٠–٢٠ رطل) بتحسّن التحكم في السكر ودهون الدم والضغط، عشان كده إدارة الوزن هدف علاجي مهم لمرضى السكري ومقدمات السكري."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The combination of diabetes mellitus, hypertension and obesity is called:",
+     "o": [
+      "Metabolic syndrome",
+      "Gestational syndrome",
+      "Hypoglycemic syndrome",
+      "Nephrotic syndrome"
+     ],
+     "a": 0,
+     "why": "المتلازمة الأيضية (metabolic syndrome) هي اجتماع السكري والضغط والسمنة، وده بيرفع خطر أمراض القلب التاجية والجلطات."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "What percentage of total dietary energy for a diabetic patient should come from carbohydrates?",
+     "o": [
+      "10–20%",
+      "30–40%",
+      "55–60%",
+      "75–80%"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتوصي إن ٥٥–٦٠٪ من طاقة الأكل اليومي تكون كاربوهيدرات."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The glycemic index (GI) is:",
+     "o": [
+      "The amount of fiber in a food",
+      "A ranking of carbohydrate foods based on their average glycemic effect",
+      "The total calories in a portion",
+      "The insulin content of a food"
+     ],
+     "a": 1,
+     "why": "الـ GI ترتيب للأكل الكاربوهيدراتي حسب تأثيره المتوسط على سكر الدم."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which type of carbohydrate food has a low glycemic index and a moderate effect on blood glucose?",
+     "o": [
+      "High-fiber, complex, minimally processed foods",
+      "Pure table sugar (sucrose)",
+      "Concentrated glucose drinks",
+      "Highly processed sweets"
+     ],
+     "a": 0,
+     "why": "الأكل الكاربوهيدراتي المعقّد الغني بالألياف والقليل التصنيع تأثيره معتدل (GI منخفض)، أما المصنّع والنشوي فـ GI عالي بيرفع السكر بسرعة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Why are very low-carbohydrate diets (less than 130 g/day) generally not recommended?",
+     "o": [
+      "They are too expensive",
+      "They cause severe hypoglycemia in everyone",
+      "They increase carbohydrate absorption",
+      "They eliminate sources of fiber, vitamins and minerals, and the increased fat intake may promote vascular disease"
+     ],
+     "a": 3,
+     "why": "النظام قليل الكارب جدًا بيشيل أكل مهم للألياف والفيتامينات والمعادن والطعم، وكمان بيزوّد استهلاك الدهن اللي ممكن يساعد في ظهور أمراض الأوعية الدموية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "What percentage of total energy should be provided from fats in a diabetic diet?",
+     "o": [
+      "40–50%",
+      "20–25%",
+      "10%",
+      "60%"
+     ],
+     "a": 1,
+     "why": "مرضى السكري معرّضين لأمراض القلب والأوعية، فالمفروض ٢٠–٢٥٪ بس من الطاقة تكون دهون، و٣٠–٥٠٪ من الدهن دي تكون متعددة عدم التشبع."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Saturated fat intake in a diabetic diet should not exceed what percentage of total energy?",
+     "o": [
+      "30%",
+      "25%",
+      "15%",
+      "7%"
+     ],
+     "a": 3,
+     "why": "الدهون المشبعة المفروض ماتعديش ٧٪ من الطاقة الكلية، وكمان ينصح بخدمتين سمك أو أكتر في الأسبوع لأوميغا ٣."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which of the following is an artificial sweetener that contains no digestible carbohydrate?",
+     "o": [
+      "Sorbitol",
+      "Honey",
+      "Sucralose",
+      "Table sugar"
+     ],
+     "a": 2,
+     "why": "المحليات الصناعية زي الأسبارتام والسكارين والسكرالوز مافيهاش كارب مهضوم وبتستخدم بأمان، أما السوربيتول والزيليتول فمحليات قليلة السعرات (polyols)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The IDDM patient who receives more than one injection of insulin a day will require:",
+     "o": [
+      "Three main meals and three snacks",
+      "Three main meals and a bedtime snack only",
+      "Three main meals only",
+      "One meal a day"
+     ],
+     "a": 0,
+     "why": "اللي بياخد أكتر من حقنة أنسولين في اليوم محتاج ٣ وجبات رئيسية و٣ وجبات خفيفة، أما اللي بياخد حقنة واحدة فممكن يحتاج سناك قبل النوم، والمريض التاني المستقر على أقراص ومحتاج يخس وزن فبيكفيه ٣ وجبات."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
