@@ -8511,6 +8511,272 @@
      "why": "المهنية: المظهر (زي نظيف مرتب، بادج، أظافر قصيرة، أدوات كاملة)، والسلوك (واثق مش متعجرف، مهذب، هادي تحت الضغط، صادق، بيسمع باهتمام، بيرد بالتليفون بالاسم والوظيفة، ومبيعكسش مشاكله الشخصية في الشغل)."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-1-what-is-microbiology-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ١: What Is Microbiology?",
+   "source": "MED226 Lecture 1 — What Is Microbiology?",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Microbiology is the science that studies:",
+     "o": [
+      "Only the bacteria that cause human disease",
+      "The chemical reactions inside human cells",
+      "Living organisms that are minute, microscopic or submicroscopic, too small to be seen with the naked eye",
+      "The classification of plants and animals"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتعرّف الميكروبيولوجي إنه العلم اللي بيدرس الكائنات الحية الدقيقة والميكروسكوبية وتحت الميكروسكوبية، يعني أصغر من إنها تتشاف بالعين المجردة، وأمثلتها البكتيريا والفطريات والفيروسات والأوليات."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Who first saw microorganisms, and in which year?",
+     "o": [
+      "Antony van Leeuwenhoek, in 1674",
+      "Robert Koch, in 1882",
+      "Louis Pasteur, in 1861",
+      "Ernst Abbe, in 1880"
+     ],
+     "a": 0,
+     "why": "أول مرة حد يشوف ميكروبات كانت سنة 1674، على إيد أنتوني فان ليفينهوك وبميكروسكوباته هو."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Who claimed the theory of spontaneous generation?",
+     "o": [
+      "Lazzaro Spallanzani",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Aristotle"
+     ],
+     "a": 3,
+     "why": "أرسطو (384–322 ق.م) هو اللي قال نظرية التولد الذاتي، وبعدها جون نيدهام أيدها سنة 1745، وسبالانزاني عارضها سنة 1776، وباستور دمّرها بعد كده."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Ernst Abbe is known in this lecture for developing:",
+     "o": [
+      "The petri dish",
+      "The oil immersion lens of the microscope",
+      "The Gram stain",
+      "The process of pasteurization"
+     ],
+     "a": 1,
+     "why": "إرنست آبي عمل عدسة الزيت (oil immersion) في الميكروسكوب في أوائل التمانينات من القرن التسعتاشر."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of these is one of Pasteur's achievements as the lecture states it?",
+     "o": [
+      "Discovering pasteurization to prevent spoilage of wine",
+      "Discovering the tubercle bacilli",
+      "Introducing methylene blue staining",
+      "Inventing the petri dish"
+     ],
+     "a": 0,
+     "why": "باستور دمّر نظرية التولد الذاتي، واكتشف البسترة لمنع فساد النبيت، وعرف العدوى بفصل دود القز السليم عن المريض."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Robert Koch discovered:",
+     "o": [
+      "The cause of malaria",
+      "Penicillin",
+      "The process of pasteurization",
+      "The tubercle bacilli that cause tuberculosis"
+     ],
+     "a": 3,
+     "why": "كوخ اكتشف عصيات الدرن اللي بتسبب السل، ودرس الكوليرا، ونشر فروض كوخ اللي بتثبت إن ميكروب معين بيسبب مرض معين."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Koch's postulates are:",
+     "o": [
+      "Four rules for naming a microbe",
+      "Four steps of the Gram stain",
+      "Four criteria that establish a relationship between a microbe and a specific disease",
+      "Four types of culture media"
+     ],
+     "a": 2,
+     "why": "فروض كوخ أربع معايير بتثبت العلاقة بين ميكروب ومرض معين، يعني إن الميكروب X هو اللي بيسبب المرض Y."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Who invented the petri dish?",
+     "o": [
+      "Koch himself",
+      "Petri, a student of Koch",
+      "Paul Ehrlich",
+      "Joseph Lister"
+     ],
+     "a": 1,
+     "why": "طبق بتري اخترعه بيتري، وهو طالب عند كوخ."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Staining of bacteria with methylene blue was introduced by:",
+     "o": [
+      "Hans Christian Gram",
+      "Robert Koch",
+      "Alexander Fleming",
+      "Paul Ehrlich"
+     ],
+     "a": 3,
+     "why": "بول إرليخ هو اللي أدخل صبغ البكتيريا بأزرق الميثيلين."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The differential staining technique that still carries his name was introduced by:",
+     "o": [
+      "Hans Christian Gram",
+      "Paul Ehrlich",
+      "Joseph Lister",
+      "Louis Pasteur"
+     ],
+     "a": 0,
+     "why": "هانز كريستيان جرام أدخل الصبغة التفريقية اللي اسمها على اسمه، صبغة جرام."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Who is called the father of antiseptic surgery?",
+     "o": [
+      "Alexander Fleming",
+      "Robert Koch",
+      "Joseph Lister",
+      "Ernst Abbe"
+     ],
+     "a": 2,
+     "why": "جوزيف ليستر أبو الجراحة المطهرة، وأول واحد غطى الجروح بضماد مشبع بالفينول واستخدم المطهرات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Fleming published the discovery of penicillin in 1929, but large-scale production began:",
+     "o": [
+      "Immediately in 1929",
+      "Under the pressure of World War II",
+      "During World War I",
+      "In the early 1880s"
+     ],
+     "a": 1,
+     "why": "فليمنج نشر اكتشاف البنسلين سنة 1929، لكن الإنتاج الكبير بدأ تحت ضغط الحرب العالمية التانية."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which statement about the two-name rule is correct?",
+     "o": [
+      "The species starts with a capital letter and the genus with a small one",
+      "The genus starts with a capital letter, the rest is lower case, and the whole name is underlined or italicized",
+      "The whole name is written in capital letters",
+      "The name is made of three parts: genus, species and strain"
+     ],
+     "a": 1,
+     "why": "كل ميكروب ليه اسمين: الجنس (genus) والنوع (species). أول حرف من الجنس كابيتال والباقي سمول، والاسم كله بيتحط تحته خط أو يتكتب مايل، زي Escherichia coli = E. coli."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The fungal cell wall is made of:",
+     "o": [
+      "Peptidoglycan",
+      "Cellulose",
+      "Nothing — fungi have no wall",
+      "Chitin"
+     ],
+     "a": 3,
+     "why": "جدار الفطريات كيتين، وده اللي بيخلي المضاد البكتيري ما يأثرش على الفطر."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The ribosome of a prokaryotic cell is:",
+     "o": [
+      "70S, smaller and less dense than the eukaryotic ribosome",
+      "80S, larger than the eukaryotic ribosome",
+      "60S, the same as the eukaryotic one",
+      "90S, denser than the eukaryotic ribosome"
+     ],
+     "a": 0,
+     "why": "الرايبوسوم في البروكاريوت 70S وفي اليوكاريوت 80S، والبروكاريوتي أصغر وأقل كثافة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The S in 70S stands for:",
+     "o": [
+      "Size in nanometres",
+      "Soluble fraction",
+      "Svedberg, the rate of sedimentation in ultra-high-speed centrifugation, not the weight",
+      "Species number"
+     ],
+     "a": 2,
+     "why": "الـ S هي وحدة سفيدبرج: سرعة ترسيب الرايبوسوم في الطرد المركزي فائق السرعة، مش وزنه."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which group is prokaryotic but is not a bacterium?",
+     "o": [
+      "Archaea",
+      "Fungi",
+      "Protozoa",
+      "Algae"
+     ],
+     "a": 0,
+     "why": "العتائق (archaea) بروكاريوت زي البكتيريا في الشكل، لكن جدارها مافيهوش ببتيدوغليكان، والجدار هو الحاجة الوحيدة اللي بتفرّقها عن البكتيريا."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of the eight groups has no cell wall at all?",
+     "o": [
+      "Archaea",
+      "Fungi",
+      "Protozoa",
+      "Algae"
+     ],
+     "a": 2,
+     "why": "الأوليات (protozoa) يوكاريوت وحيدة الخلية ومفيش عندها جدار خلية خالص، على عكس باقي البروتستات."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Thermally dimorphic fungi grow as:",
+     "o": [
+      "Mold-like at 37 °C and yeast-like at 25 °C",
+      "Yeast-like at 37 °C and mold-like at 25 °C",
+      "Yeast-like at both temperatures",
+      "Mold-like at both temperatures"
+     ],
+     "a": 1,
+     "why": "الفطريات ثنائية الشكل بتغيّر شكلها مع الحرارة: 37 درجة yeast-like، و25 درجة mold-like."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Prions are made of:",
+     "o": [
+      "Naked RNA",
+      "DNA plus a protein coat",
+      "DNA only",
+      "Protein only"
+     ],
+     "a": 3,
+     "why": "البريونات أصغر عامل معدي، ومكوّنة من بروتين بس، لا DNA ولا RNA. بتسبب القعاص في الغنم والجنون البقري في البقر، وكورو ومرض كروتزفيلد-ياكوب في الإنسان."
+    }
+   ]
   }
  }
 }
