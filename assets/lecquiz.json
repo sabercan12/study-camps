@@ -14097,6 +14097,272 @@
      "why": "الضغط المتوسط 120/80 مع هامش 20/15، والهايبرتنشن أكتر من 140/90، والهايبوتنشن أقل من 100 انقباضي، والهبوط الوضعي 25/10 مع تغيير الوضع."
     }
    ]
+  },
+  "assets/summaries/english-lecture-01-ward-team.pdf": {
+   "title": "إنجليزي — المحاضرة ١: Nurses and the Hospital Team",
+   "source": "SUP131 English Language (1) — Nurses and the Hospital Team (Chapter 1)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Who is the leader of the ward team?",
+     "o": [
+      "The Ward Sister or Charge Nurse",
+      "The consultant",
+      "The student nurse",
+      "The healthcare assistant"
+     ],
+     "a": 0,
+     "why": "رئيسة القسم أو مسؤولة الوردية هي قائدة الفريق. الاستشاري في قمة الهرم ومسؤول عن المريض، والممرض جنب السرير، وطالب التمريض بيتعلم."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "What does a Charge Nurse do during a shift?",
+     "o": [
+      "Gives direct bedside care to a group of patients only",
+      "Performs the operations in theatre",
+      "Manages one department: organises the team, gives out jobs, makes schedules, manages admissions and discharges, and orders medicine and supplies",
+      "Learns nursing care under supervision"
+     ],
+     "a": 2,
+     "why": "مسؤول الوردية بيدير القسم وينظّم الفريق ويوزّع الشغل ويعمل الجداول ويتابع الدخول والخروج ويطلب الأدوية والمستلزمات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "What is the main role of the Ward Sister?",
+     "o": [
+      "Cleans the ward and makes the beds",
+      "Orders all the medicine for the hospital",
+      "Writes the discharge summary for every patient",
+      "Works with nurses daily, acts as a role model and teacher, checks how staff work and does yearly reviews"
+     ],
+     "a": 3,
+     "why": "رئيسة القسم: بتشتغل مع الممرضين يومياً، قدوة ومعلّمة، بتساعدهم يتعلموا مهارات جديدة، بتتابع الأداء وتحدد الاحتياجات التدريبية والتقييم السنوي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Who checks temperature, pulse, breathing and weight, under the direction of nurses?",
+     "o": [
+      "The consultant",
+      "The Healthcare Assistant (HCA)",
+      "The general practitioner",
+      "The student nurse"
+     ],
+     "a": 1,
+     "why": "مساعد الرعاية الصحية (HCA) بيساعد في الاحتياجات اليومية (الأكل والحركة ودخول الحمام وترتيب السرير) وبيقيس الحرارة والنبض والتنفس والوزن — وتحت إشراف الممرضين."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "A student nurse in the ward:",
+     "o": [
+      "Works independently with a full patient load",
+      "Learns nursing care in a real hospital, follows hospital rules, and has limited jobs that need supervision and approval",
+      "Is responsible for ordering medicine",
+      "Does the yearly performance review for the staff"
+     ],
+     "a": 1,
+     "why": "طالب التمريض بيتعلم في مستشفى حقيقي، بيتبع قواعد المستشفى، وشغله محدود ومحتاج إشراف وموافقة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of these is one of the six ways nurses are important?",
+     "o": [
+      "Deciding the patient's diagnosis alone",
+      "Ordering operations without the doctor",
+      "Keeping patients away from their families",
+      "Speaking for patients (advocacy) and explaining medical words in simple language"
+     ],
+     "a": 3,
+     "why": "الست طرق: حماية المريض وصحته، قضاء وقت معه، مراقبته بدقة، الكلام بدل عنه (الدفاع)، رعاية شاملة، وشرح المصطلحات بلغة بسيطة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "What does the term 'administer' mean?",
+     "o": [
+      "To give medicine or treatment",
+      "To watch or check something carefully",
+      "To speak or act for someone",
+      "To understand basic health information"
+     ],
+     "a": 0,
+     "why": "administer = يعطي دواء أو علاج. monitor = يراقب بحذر، advocate = يدافع أو يتكلم بدل حد، health literacy = فهم المعلومات الصحية الأساسية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "What does 'health literacy' mean?",
+     "o": [
+      "The ability to read medical books in English",
+      "Writing the patient's record correctly",
+      "Understanding basic health information",
+      "Knowing the names of all the hospital staff"
+     ],
+     "a": 2,
+     "why": "health literacy = فهم المعلومات الصحية الأساسية — وده اللي بيخلي المريض يقدر يشارك في قراره."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The word 'theatre' in a hospital means:",
+     "o": [
+      "The place where patients watch television",
+      "The waiting area for families",
+      "The place where doctors operate",
+      "The room where medicine is stored"
+     ],
+     "a": 2,
+     "why": "theatre = غرفة العمليات. ولو المريض سأل «Am I in the theatre?» الأفضل تقول له «الأوضة اللي بتتعمل فيها العملية»."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "A 'shift' in nursing is:",
+     "o": [
+      "A change of the patient's bed linen",
+      "A period of work, usually 8 or 12 hours",
+      "A move from one ward to another",
+      "A meeting at the start of the week"
+     ],
+     "a": 1,
+     "why": "shift = وردية عمل، عادة 8 أو 12 ساعة. وgeneral practitioner (GP) = طبيب الأسرة في المجتمع، وimmunization = التطعيم."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which set of words all mean a health problem?",
+     "o": [
+      "Promptly, immediately, quickly",
+      "Stages, phases, steps",
+      "Assist, help, feed",
+      "Illness, condition, disorder"
+     ],
+     "a": 3,
+     "why": "illness / condition / disorder كلهم بمعنى مشكلة صحية. والتانية بمعنى بسرعة، والتالتة بمعنى مراحل، والرابعة بمعنى يساعد/يغذي."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "'Infant' and 'baby' are synonyms, and 'stages' and 'phases' are synonyms. Which pair means 'to help'?",
+     "o": [
+      "Assist and help",
+      "Feed and give nutrition",
+      "Promptly and immediately",
+      "Illness and disorder"
+     ],
+     "a": 0,
+     "why": "assist = help (يساعد)، وfeed = give nutrition (يغذّي). والمرادفات في المحاضرة بتتجمع في أزواج ثابتة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Before giving care or medicine, the nurse must first check:",
+     "o": [
+      "The patient's insurance and payment method",
+      "The patient's room number only",
+      "The patient's meal preferences",
+      "The patient's full name and date of birth, and explain why the wristband and papers are checked"
+     ],
+     "a": 3,
+     "why": "الهوية الأول: الاسم الكامل وتاريخ الميلاد، وتشرح إن ده لسلامة المريض. مريضان ممكن يشتركوا في الاسم والسرير والتشخيص، لكن مش في رقم المستشفى."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The AIDET method stands for:",
+     "o": [
+      "Acknowledge, Introduce, Duration, Explanation, Thank you",
+      "Ask, Identify, Diagnose, Explain, Treat",
+      "Acknowledge, Inform, Discuss, Evaluate, Thank",
+      "Assess, Introduce, Document, Explain, Transfer"
+     ],
+     "a": 0,
+     "why": "AIDET خمس خطوات بالترتيب: الترحيب بالاسم، التعريف بالنفس والوظيفة، المدة، الشرح، والشكر. الخطوة اللي المرضى بيشتكوا من نسيانها أكتر هي المدة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "In AIDET, the 'D' step means the nurse should:",
+     "o": [
+      "Diagnose the patient's condition",
+      "Document the care in the file",
+      "Say how long the procedure or care will take",
+      "Decide which doctor to call"
+     ],
+     "a": 2,
+     "why": "D = Duration: تقول هتاخد وقت قد إيه — «قياس الضغط هاخد حوالي 3 دقايق»."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which title is used for a woman of any marital status?",
+     "o": [
+      "Mrs.",
+      "Ms.",
+      "Miss",
+      "Mr."
+     ],
+     "a": 1,
+     "why": "Mr. للرجل، Mrs. للمتزوجة، Ms. لأي سيدة، Miss لغير المتزوجة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of these is a calming phrase used with a worried patient?",
+     "o": [
+      "\"You should have come earlier\"",
+      "\"You're in good hands\"",
+      "\"I don't know what is happening\"",
+      "\"This will hurt a lot\""
+     ],
+     "a": 1,
+     "why": "كلمات التهدئة: «It's OK, I'm here» · «Please try to relax» · «You're in good hands» · «The doctor is coming in a few minutes» · «We're taking care of you»."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Why does a calm voice matter physiologically?",
+     "o": [
+      "It makes the patient sleep immediately",
+      "It replaces the need for pain medication",
+      "Worry raises the heart rate and blood pressure, while a calm voice lowers stress and helps the patient feel safe",
+      "It lowers the patient's temperature"
+     ],
+     "a": 2,
+     "why": "لما المريض يقلق جداً قلبه بيسرّع والضغط بيعلى، والصوت الهادي بيقلل التوتر وبيخلي المريض حاسس بالأمان — والقواعد السليمة في الكلام مهمة كمان."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "At the bedside, the order of talking to a patient is:",
+     "o": [
+      "Identity, then introduction, then explanation — and that order never changes",
+      "Explanation, then identity, then introduction",
+      "Introduction, then explanation, then identity",
+      "Identity, then explanation, then introduction"
+     ],
+     "a": 0,
+     "why": "الترتيب الثابت جنب السرير: سلّم واتأكد من الهوية ← عرّف نفسك ← اشرح ← اعمل ← اقفل بالشكر وزر النداء."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "When the patient says \"I have a problem with my limbs\", the nurse should say:",
+     "o": [
+      "\"Your limbs are fine\"",
+      "\"That is a medical term, ask the doctor\"",
+      "\"I cannot explain that to you\"",
+      "\"Your arms and legs\""
+     ],
+     "a": 3,
+     "why": "الكلام البسيط أفضل مع المريض: limbs = arms and legs. والمصطلح الطبي مكانه في تسجيل الفريق، مش في الكلام مع المريض."
+    }
+   ]
   }
  }
 }
