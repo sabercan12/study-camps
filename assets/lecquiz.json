@@ -1,0 +1,270 @@
+{
+ "lectures": {
+  "assets/summaries/physio-lecture-1-introduction-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ١: Introduction to Human Physiology",
+   "source": "W01 introduction.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Human physiology is the study of:",
+     "o": [
+      "Normal functions of the living body",
+      "Diseases of the human body",
+      "The structure of the human body",
+      "Chemical reactions outside the body"
+     ],
+     "a": 0,
+     "why": "المحاضرة بتعرّف physiology إنها دراسة الوظايف الطبيعية في الكائنات الحية، والـ human physiology بالتحديد عن جسم الإنسان."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Approximately how many cells make up the human body?",
+     "o": [
+      "75–100 billion",
+      "75–100 trillion",
+      "7.5–10 trillion",
+      "750–1000 billion"
+     ],
+     "a": 1,
+     "why": "المحاضرة بتقول إن جسم الإنسان مكوّن من 75 لـ 100 تريليون خلية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A group of cells with similar properties forms:",
+     "o": [
+      "An organ",
+      "A system",
+      "A tissue",
+      "An organism"
+     ],
+     "a": 2,
+     "why": "خلايا متشابهة في الخصائص بتتجمع وتكوّن tissue، والأنسجة المختلفة بتكوّن organ."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Total body water (TBW) in a normal adult male is about:",
+     "o": [
+      "40% of body weight",
+      "75% of body weight",
+      "50% of body weight",
+      "60% of body weight"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الـ TBW بيمثل 60% من وزن الجسم في الذكر البالغ الطبيعي."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "TBW reaches about 75% of body weight in:",
+     "o": [
+      "Infants",
+      "Adult males",
+      "Obese adults",
+      "Elderly people"
+     ],
+     "a": 0,
+     "why": "عند الأطفال الرضّع نسبة المية حوالي 75%، وبتقل عن 60% في الأنثى البالغة والسمنة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "TBW percentage is lower in obese people because:",
+     "o": [
+      "They lose more water through sweat",
+      "Fat tissue contains little water",
+      "Their cells are larger",
+      "They drink less water"
+     ],
+     "a": 1,
+     "why": "المحاضرة بتوضح إن العلاقة عكسية بين نسبة الدهون والمية: الدهون فيها مية قليلة، فكل ما الدهون تزيد نسبة المية تقل."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The internal environment of the body is:",
+     "o": [
+      "The intracellular fluid",
+      "The blood plasma",
+      "The interstitial fluid",
+      "The cerebrospinal fluid"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الـ internal environment هو الـ interstitial fluid اللي الخلايا عايشة فيه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Homeostasis means:",
+     "o": [
+      "Keeping body temperature at 37 °C only",
+      "Removing all waste products from the body",
+      "Keeping blood pressure constant only",
+      "Keeping the conditions of the internal environment constant"
+     ],
+     "a": 3,
+     "why": "الـ homeostasis هو الحفاظ على ثبات ظروف البيئة الداخلية، مش حاجة واحدة بس زي الحرارة أو الضغط."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Homeostasis keeps all of the following within narrow limits EXCEPT:",
+     "o": [
+      "Body height",
+      "Blood glucose",
+      "Arterial blood pressure",
+      "Plasma pH"
+     ],
+     "a": 0,
+     "why": "اللي بيتحفظ في حدود ضيقة: الأكسجين وثاني أكسيد الكربون والجلوكوز والأيونات والأحماض الأمينية والدهنية والحرارة والـ pH وضغط الدم. الطول مش منهم."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The average red blood cell count in an adult male is:",
+     "o": [
+      "4.8 million/mm³",
+      "5.4 million/mm³",
+      "4.5 million/mm³",
+      "3.9 million/mm³"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الذكر البالغ 5.4 مليون/مم³، والأنثى البالغة 4.8 مليون/مم³."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Compared with adults, the red blood cell count is:",
+     "o": [
+      "Lower in infants and higher in children",
+      "Equal in infants and children",
+      "Higher in infants and lower in children",
+      "Higher in old age"
+     ],
+     "a": 2,
+     "why": "الرضّع عدد كراتهم أعلى من البالغين، والأطفال أقل، وفي الكبر العدد بيقل."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The biconcave shape of the red blood cell is useful because it:",
+     "o": [
+      "Increases the haemoglobin inside the cell",
+      "Provides a large surface area for oxygen diffusion",
+      "Prevents the cell from passing through capillaries",
+      "Allows the cell to divide"
+     ],
+     "a": 1,
+     "why": "الشكل المقعر من الناحيتين بيدي مساحة سطح كبيرة لانتشار الأكسجين، ورقة الخلية بتخلي الانتشار سريع من البرا للجوه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Haemoglobin content in a healthy adult male is about:",
+     "o": [
+      "10–11 g/dL",
+      "19 g/dL",
+      "13–14 g/dL",
+      "15–16 g/dL"
+     ],
+     "a": 3,
+     "why": "المحاضرة: 15–16 جم/دل في الذكر البالغ، و13–14 في الأنثى البالغة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Haemoglobin in a newborn baby is high (about 19 g/100 mL) because of:",
+     "o": [
+      "Hypoxia",
+      "Increased iron stores",
+      "High vitamin B12",
+      "Increased blood volume"
+     ],
+     "a": 0,
+     "why": "المحاضرة بتنسب الرقم العالي في المولود للـ hypoxia اللي بيحفّز تكوين الدم."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The average life span of a red blood cell is:",
+     "o": [
+      "60 days",
+      "120 days",
+      "20 days",
+      "180 days"
+     ],
+     "a": 1,
+     "why": "كرات الدم الحمراء بتعيش حوالي 120 يوم، وبتتكسر في الطحال."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Red blood cells are responsible for about what percentage of total blood viscosity?",
+     "o": [
+      "20%",
+      "40%",
+      "60%",
+      "80%"
+     ],
+     "a": 2,
+     "why": "المحاضرة: كرات الدم الحمراء مسؤولة عن 60% من لزوجة الدم."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Erythropoiesis is affected by all of the following EXCEPT:",
+     "o": [
+      "Oxygen supply to tissues",
+      "Blood group",
+      "Healthy bone marrow",
+      "Healthy liver"
+     ],
+     "a": 1,
+     "why": "العوامل: أكسجين الأنسجة، نخاع عظم سليم، كبد سليم (فيه 15% من الإريثروبويتين والحديد وB12)، هرمونات، وأكل متوازن. فصيلة الدم مش من العوامل دي."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Vitamin B12 deficiency anaemia is usually caused by:",
+     "o": [
+      "Low dietary intake",
+      "Excess iron",
+      "Failure of absorption",
+      "Increased erythropoietin"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النقص عادةً بسبب فشل الامتصاص مش قلة الأكل، وده اللي بيسمّوه pernicious anemia. الفيتامين متخزن في الكبد بكمية كبيرة (5 مجم)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Iron is absorbed in the ferrous (Fe²⁺) state after being reduced by:",
+     "o": [
+      "Hydrochloric acid and vitamin C",
+      "Vitamin B12 and folic acid",
+      "Bile salts and pancreatic juice",
+      "Cobalt and protein"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الحديد بيتاخد في صورة Fe³⁺ (حوالي 20 مجم يومياً)، وحمض الهيدروكلوريك وفيتامين C بيحوّلوه لـ Fe²⁺ عشان يمتص."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "In an adult male, anaemia is diagnosed when haemoglobin falls below:",
+     "o": [
+      "12 g/dL",
+      "15 g/dL",
+      "10 g/dL",
+      "13 g/dL"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنيميا في الذكر لما الهيموجلوبين يقل عن 13 جم/دل (والأنثى 12)، وعدد الكرات يقل عن 4.5 مليون (الأنثى 3.9)."
+    }
+   ]
+  }
+ }
+}
