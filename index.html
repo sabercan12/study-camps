@@ -1793,6 +1793,46 @@
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
     var SLOT_STORE = 'camps3.slot.v1';
+    /* رقم العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده بدل الـ ID الجامعي */
+    var NUM_KEY = 'camps3.member.v1', NUM_SEEN = 'camps3.numseen.v1', MEMBERS_URL = './assets/members.json';
+    var MEMBERS = null;
+    function pad4(n){ n = String(n); while (n.length < 4) n = '0' + n; return n; }
+    function myNum(){ try { var v = JSON.parse(ls(NUM_KEY) || 'null'); return (v && v.num) ? v : null; } catch(e){ return null; } }
+    function saveNum(name, num){ lss(NUM_KEY, JSON.stringify({ name: name || '', num: num, ts: Date.now() })); }
+    function loadMembers(cb){
+      if (MEMBERS) { cb(MEMBERS); return; }
+      try {
+        fetch(MEMBERS_URL, { cache: 'no-cache' }).then(function(r){ return r.json(); }).then(function(j){ MEMBERS = j; cb(j); }).catch(function(){ cb(null); });
+      } catch(e){ cb(null); }
+    }
+    function showNumCard(num, name){
+      var old = document.getElementById('sz-num-card');
+      if (old) old.remove();
+      var w = document.createElement('div');
+      w.id = 'sz-num-card';
+      w.setAttribute('dir','rtl');
+      w.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,40,32,.5);font-family:inherit';
+      w.innerHTML = '<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
+        + '<div style="font-size:12.5px;font-weight:700;color:#4a6572">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
+        + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده رقمك في المعسكر</div>'
+        + '<div style="font-size:36px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:5px;margin:10px 0 4px">' + pad4(num) + '</div>'
+        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — هتدخل بيه من هنا ورايح، ومش هتحتاج الـ ID بتاع الجامعة تاني.</div>'
+        + '<div style="display:flex;gap:8px;margin-top:14px">'
+        +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الرقم</button>'
+        +   '<button id="sz-num-ok" type="button" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
+        + '</div></div>';
+      document.body.appendChild(w);
+      var txt = pad4(num);
+      w.querySelector('#sz-num-copy').addEventListener('click', function(){
+        var b = this;
+        function done(){ b.textContent = 'اتنسخ ✓'; }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(done); return; }
+        } catch(e){}
+        try { var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch(e){}
+      });
+      w.querySelector('#sz-num-ok').addEventListener('click', function(){ w.remove(); });
+    }
     /* قفل التسجيل: مسموح بس للـ ID اللي في شيت الزوار وقت القفل، محفوظين كـ hash مش كأرقام */
     var SZ_WL_SALT = 'sz-2026-wl';
     var SZ_WL = ['de3ca1055664751c1479ff64779179d7978545b704c62502a4c6b5369ac719c7','9003c1fdfda83d4ba7096dda5b510c31f96cfa850b28a75acb08eb89e15d4b1d','d428bec4d1352d4edd0017fd6a346eaa5aa8d7cf3a98407c0eecfd51306671e1','e7b7c24e3c939f6b6c3456a0a32f7d9bc8bbb88a63a14e17d4899b39f4090095','3e77dcf029b86398efffc4bcb8b91b7af70fa62c138b8dff43eb66483ed81b27','6a275155d13359eed91589f61a80ee338c8dc2581e9a4c8f5d6cd6c8845b9844','8d39287b5282d50f759cb9c04f1d10595bbbb78aacf252ba22b1a04824846252','7d220ad28a7a7928a1ea4d1eea016220cd99be7207deba6e6aabe6f03c945310','8d512ca064e91f2e45bbaa80cf0214872516a0f409373522fc3ba3b75f9d973a','2671141bfa1e2674bc26bca0c02551a33eb0b2fc00e422a9066bb49f2e719928','3c07b9b7e2cf3b8aa255f9b6d743bd454a582f9ca013e6b63b7bf39c9c401225','1a5614aba1bb27b3720e4053b34cf0c5f1549a531a08a3a4b6570eb2f19ff719','f9ccfd092ce79d4d4518a9112c529c9c16d30d9a0a083407a5b3b576c7262994','0044dea4af589f3263ff9aee0bfa38589e74c378bf8c791d256000d8e8579993','13a9157a1b7e24696e611b538da76087ca24a5ac1fcdd70e0fe87f5e63c400e9','60ee4d6e9d8e01fc6effb16570c1d475f53759cab41117d4733effe7c1aab008','50ab7bdf694e0b69cfc1c7cc73975414bdb355628a844edb0b8a2480bbfd6b24','8984cb8a9dc0857ea1edd53c6dc1c88e966b2de3818e7cfc1398a2e6b3445710','a8d1a89dc60f898bc716c0db9aa4668c279e4a6cadd772edcbaddc74775c81f5','64e58c7fa4890426a7b83d360adea898895f3948d5e6804c71aa9588ace77a87','7f57bb72acd6969ac2acfe37c26a9dc73a84f6d39f11ec49909625b163d2dea9','b2254b254b170f221f10072e50deb7fba42e34b2a953d231577a210c76652476','0c5a0d65f1a74ecdc162a574cf5f5bc3259303ae53aa4027eaf1ad5d1cc2a501','0e44f1c8fefd4fada798ed02f1e774bc8e177dd3ae9349a77d0a9259fae5cadf','92f726bb8ab79b138eb2737d1b4f57125b9b82a7572f66f14a8cabf3a9c32d50','376d90290b0201fd99d37b6c49adffbb37dfd0f7e5453444494b361a70065923','9a1c253a3493bc9ab8b75bf997d67baea893c69cf599ca9a15daa3a8d94af142','f7875b45f93d0f8f6833d29e9e1ceeda1262440660d78606c95dfd0353b2d900','aa440e5c3708f95cbf7d32bedf62ef9b807c3d31404ef056965ddcd9ecce2f49','02fe02ebbfcd4f5d548a8abaa22eb34ab61b123f5c62055e0f80f813fff4e279','e8ff8301ac142abd6306476cd31145a7596d76afd0412587b41bcd536b1a43e0','884dcf7e0cf9e353beca94e85d2c034b8713de77e951f732baf2b0360831b4b2'];
@@ -1920,11 +1960,11 @@
         +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
-        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID</label>'
-        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="مثال: 22610050" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
-        +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">لازم تكتب الاسم والـ ID عشان تكمل.</div>'
+        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID القديم أو رقمك (اختياري)</label>'
+        +     '<input id="sz-v-id" type="text" inputmode="numeric" placeholder="22610050 أو 0042" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">اكتب اسمك الأول.</div>'
         +   '</div>'
-        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">اسمك والـ ID بيتحفظوا على جهازك، وبيوصلوا لصاحب التطبيق عشان يعرف مين بيستخدمه.<br>الإرسال بيعدّي على خدمة نماذج خارجية اسمها Web3Forms، وهي اللي بتوصّل الاسم والـ ID على إيميله.</div>'
+        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">مش محتاج الـ ID بتاع الجامعة. أول ما تسجل هنطلعلك رقم عضو، وهو اللي هتدخل بيه من هنا ورايح.<br>لو سجلت قبل كده، اكتب الـ ID القديم أو رقمك في الخانة اللي فوق وهنجيبهولك.</div>'
         +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
         +     '<button id="sz-v-save" type="button" style="flex:1;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-size:14px;font-weight:800;font-family:inherit">حفظ</button>'
         +   '</div>'
@@ -1955,11 +1995,24 @@
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
         var n = (nameEl.value || '').trim();
         var i = (idEl.value || '').trim();
+        var num = 0;
         function showErr(msg){ busy = false; errEl.textContent = msg; errEl.style.display = 'block'; }
-        if (!n || !i) { showErr('لازم تكتب الاسم والـ ID عشان تكمل.'); return; }
+        if (!n) { showErr('اكتب اسمك الأول.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
-        if (!/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، راجع الرقم واكتبه تاني.'); return; }
+        if (i && /^[0-9]{3,4}$/.test(i)) {
+          /* دخل برقم عضويته: لازم الرقم يكون متسجل فعلاً */
+          loadMembers(function(m){
+            var hit = m && m.by_num ? m.by_num[String(parseInt(i, 10))] : null;
+            if (!hit) { showErr('الرقم ده مش موجود. راجع الرقم، أو سيب الخانة فاضية لو أول مرة تسجل.'); return; }
+            num = parseInt(i, 10);
+            saveNum(n || hit.name, num);
+            lss(KEY, JSON.stringify({ name: n || hit.name, num: num, ts: Date.now() }));
+            dropSlot(); close(); showNumCard(num, n || hit.name);
+          });
+          return;
+        }
+        if (i && !/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، أو اكتب رقم العضو بتاعك (٤ أرقام).'); return; }
         if (busy) return;
         busy = true;
         errEl.style.display = 'none';
@@ -1971,12 +2024,12 @@
               headers:{'Content-Type':'application/json','Accept':'application/json'},
               body: JSON.stringify({
                 access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
-                'الاسم': n, 'ID': i, 'الجهاز': d,
+                'الاسم': n, 'الرقم': pad4(num), 'ID': i, 'الجهاز': d,
                 'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
                 'الوقت': new Date().toISOString()
               })
             }).then(function(r){ return r.json(); }).then(function(j){
-              if (j && j.success) { lss(KEY, JSON.stringify({name:n, id:i, ts:Date.now()})); dropSlot(); close(); }
+              if (j && j.success) { lss(KEY, JSON.stringify({name:n, num:num, id:i, ts:Date.now()})); saveNum(n, num); dropSlot(); close(); showNumCard(num, n); }
               else { showErr('حصلت مشكلة في الإرسال، جرّب تاني.'); }
             }).catch(function(){
               showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
@@ -1993,13 +2046,28 @@
             if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             if (v > cap) { busy = false; full(); return; }
             keepSlot(key, v);
-            send();
+            /* رقم العضو من عدّاد لوحده بيبدأ من عدد الأعضاء الحاليين، عشان مايتعارضش مع الأرقام اللي اتوزعت */
+            abClaim('member-2026').then(function(v2){
+              var base = (MEMBERS && MEMBERS.count) ? MEMBERS.count : 0;
+              num = (v2 > 0) ? (base + v2) : (base + 1);
+              send();
+            });
           });
         }
-        /* اللي سجّل قبل كده أو في قايمة المسموح ليهم بيدخلوا من غير ما ياخدوا مكان جديد */
-        szAllowed(i).then(function(ok){
-          if (ok) { send(); return; }
-          claimAndSend();
+        /* لو الـ ID القديم ليه رقم في ملف الأعضاء، بنوريه رقمه على طول من غير ما ياخد مكان جديد */
+        loadMembers(function(m){
+          var known = (m && i && m.by_id) ? m.by_id[i] : null;
+          if (known) {
+            num = known;
+            saveNum(n, num);
+            lss(KEY, JSON.stringify({ name: n, num: num, id: i, ts: Date.now() }));
+            dropSlot(); close(); showNumCard(num, n);
+            return;
+          }
+          szAllowed(i).then(function(ok){
+            if (ok) { claimAndSend(); return; }
+            claimAndSend();
+          });
         });
       });
     }
@@ -2007,7 +2075,17 @@
       if (window.__SZ_LOCKED) return;
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
-      if (!saved) setTimeout(ui, 900);
+      if (!saved) { setTimeout(ui, 900); return; }
+      /* اللي سجل قبل التحديث: بنجيب رقمه من ملف الأعضاء ونوريهوله مرة واحدة */
+      if (!myNum()) {
+        loadMembers(function(m){
+          var known = (m && saved.id && m.by_id) ? m.by_id[saved.id] : null;
+          if (!known) return;
+          saveNum(saved.name, known);
+          try { if (ls(NUM_SEEN) === '1') return; lss(NUM_SEEN, '1'); } catch(e){}
+          setTimeout(function(){ showNumCard(known, saved.name); }, 1400);
+        });
+      }
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
