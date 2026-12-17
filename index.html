@@ -7269,6 +7269,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function paint() {
     var host = document.getElementById('sz-home-cards');
     var old = document.getElementById('sz-camp2-card');
+    /* لحد ما صاحب المعسكر يجرّبها: القسم ظاهر لكوده هو بس */
+    var TEST_CODE = 'SA7371';
+    if (myCode() !== TEST_CODE) { if (old) old.remove(); return; }
     var camps = (data && data.camps) || [];
     if (!host) return;
     if (!camps.length) { if (old) old.remove(); return; }
