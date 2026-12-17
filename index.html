@@ -5726,6 +5726,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       + '<div id="sz-adm-bcbox" style="padding:0 12px"></div>'
       + '<div id="sz-adm-body" style="flex:1;overflow:auto;padding:10px 12px 30px"></div>';
     document.body.appendChild(panel);
+    bcOpen = false; bcBusy = false; bcDone = false;
     panel.querySelector('#sz-adm-x').addEventListener('click', close);
     panel.querySelector('#sz-adm-bc').addEventListener('click', broadcast);
     var q = panel.querySelector('#sz-adm-q');
@@ -5733,14 +5734,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     search('');
   }
   /* رسالة للكل: بتوري عدد الطلبة الأول، وبتتقفل أول ما تتبعت عشان ما تتبعتش مرتين */
-  var bcBusy = false, bcDone = false;
+  var bcBusy = false, bcDone = false, bcOpen = false;
   function broadcast() {
-    if (bcBusy || bcDone) return;
-    bcBusy = true;
     var btn = panel.querySelector('#sz-adm-bc');
     var box = panel.querySelector('#sz-adm-bcbox');
+    if (!btn || !box) return;
+    /* قفل/فتح: نفس الزرار يفتح المربع ويقفله، والعلامة بتترجع مع كل فتحة للوحة */
+    if (bcOpen) {
+      if (bcDone) return;                 /* اتبعتت في الفتحة دي: مفيش إرسال تاني */
+      box.innerHTML = '';
+      btn.textContent = 'ابعت رسالة للكل';
+      bcOpen = false; bcBusy = false;
+      return;
+    }
+    if (bcBusy || bcDone) return;
+    bcOpen = true; bcBusy = true;
     btn.textContent = 'اقفل';
-    btn.addEventListener('click', function () { if (!bcDone) { box.innerHTML = ''; btn.textContent = 'ابعت رسالة للكل'; bcBusy = false; } }, { once: true });
     box.innerHTML = '';
     var card = el('div');
     card.style.cssText = 'margin-top:8px;background:#fff;border:1px solid #cfe5da;border-radius:14px;padding:12px';
