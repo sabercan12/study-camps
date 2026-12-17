@@ -2659,6 +2659,272 @@
      "why": "المحاضرة: التصوير: أشعة عادية للحصوات، والـ IVP هو التصوير الوريدي أول اختيار."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-01-carbohydrates.pdf": {
+   "title": "بيوكيمستري — المحاضرة ١: Carbohydrates",
+   "source": "W01 Lecture 1_BIO.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Carbohydrates constitute about what percentage of a normal human diet?",
+     "o": [
+      "20%",
+      "60%",
+      "40%",
+      "90%"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الكربوهيدرات بتمثل حوالي 60% من الأكل اليومي."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Carbohydrates are produced in plants by:",
+     "o": [
+      "Respiration",
+      "Fermentation",
+      "Glycolysis",
+      "Photosynthesis"
+     ],
+     "a": 3,
+     "why": "المحاضرة: النبات بيعملها بالبناء الضوئي من ثاني أكسيد الكربون في الهوا والمية من التربة، والمعادلة Cn(H2O)n = CnH2nOn."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The general chemical formula of carbohydrates is:",
+     "o": [
+      "CnH2nOn",
+      "CnHnOn",
+      "CnH2nO2n",
+      "C2nHnOn"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الصيغة العامة Cn(H2O)n يعني CnH2nOn."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is NOT a function of carbohydrates?",
+     "o": [
+      "Providing energy",
+      "Forming structural elements in plants",
+      "Carrying oxygen in blood",
+      "Entering the structure of DNA"
+     ],
+     "a": 2,
+     "why": "المحاضرة: وظايفها: طاقة وتخزين جليكوجين، عناصر تركيبية، الدخول في RNA و DNA، وتكوين الجليكوليبيد والجليكوبروتين. نقل الأكسجين مش منها."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Carbohydrates are stored in the liver in the form of:",
+     "o": [
+      "Starch",
+      "Cellulose",
+      "Glycogen",
+      "Sucrose"
+     ],
+     "a": 2,
+     "why": "المحاضرة: بتتخزن في الكبد في صورة جليكوجين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The sugar found in the structure of RNA is:",
+     "o": [
+      "Ribose",
+      "Deoxyribose",
+      "Glucose",
+      "Galactose"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الريبوز (خماسي) في RNA و ATP و GTP و NAD و NADP، والديوكسي ريبوز في DNA."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Sugars made of only one sugar molecule are called:",
+     "o": [
+      "Disaccharides",
+      "Oligosaccharides",
+      "Polysaccharides",
+      "Monosaccharides"
+     ],
+     "a": 3,
+     "why": "المحاضرة: حسب عدد الوحدات: أحادية (1)، ثنائية (2)، قليلة التعدد (3–10)، عديدة التعدد (10 أو أكثر)."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Polysaccharides are composed of how many sugar units?",
+     "o": [
+      "3–5",
+      "10 or more",
+      "5–10",
+      "Exactly 12"
+     ],
+     "a": 1,
+     "why": "المحاضرة: عديدة التعدد بتتكوّن من 10 وحدات سكر أو أكثر."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which sugar is synthesised in the mammary gland to make lactose?",
+     "o": [
+      "Galactose",
+      "Fructose",
+      "Mannose",
+      "Glucose"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الجالاكتوز بيتصنّع في الغدة اللبنية لعمل اللاكتوز (سكر اللبن)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which sugar is abundant in fruits and honey and is the main sugar in semen?",
+     "o": [
+      "Glucose",
+      "Galactose",
+      "Fructose",
+      "Mannose"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفركتوز في الفواكه والعسل وهو السكر الرئيسي في المني."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Mannose is a constituent of many glycoproteins in:",
+     "o": [
+      "The nucleus",
+      "The cell wall",
+      "Mitochondria",
+      "Plasma"
+     ],
+     "a": 1,
+     "why": "المحاضرة: المانوز بيدخل في تكوين جليكوبروتينات جدار الخلية."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Glucose is best described as:",
+     "o": [
+      "A disaccharide",
+      "A storage polysaccharide",
+      "A structural polysaccharide",
+      "The main blood sugar and major source of energy"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الجلوكوز هو سكر الدم الرئيسي وأهم مصدر للطاقة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Two monosaccharides are joined by a:",
+     "o": [
+      "Peptide bond",
+      "Ester bond",
+      "Hydrogen bond",
+      "Glycosidic bond"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الثنائيات بتتكوّن من اتحاد جزيئين أحاديين برابطة جليكوسيدية، وصيغتها Cn(H2O)n-1."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Maltose is formed during the digestion of starch by:",
+     "o": [
+      "Lactase",
+      "Amylase",
+      "Maltase",
+      "Sucrase"
+     ],
+     "a": 1,
+     "why": "المحاضرة: المالتوز بيتكوّن أثناء هضم النشا بإنزيم الأميليز."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Lactose intolerance is caused by deficiency of:",
+     "o": [
+      "Amylase",
+      "Maltase",
+      "Lactase",
+      "Sucrase"
+     ],
+     "a": 2,
+     "why": "المحاضرة: نقص اللاكتيز بيمنع هضم اللاكتوز فيتراكم في الأمعاء، والتخمر بالبكتيريا بيعمل غازات وانتفاخ وإسهال."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Polysaccharides containing repeated DIFFERENT sugar units are called:",
+     "o": [
+      "Heteropolysaccharides",
+      "Homopolysaccharides",
+      "Oligosaccharides",
+      "Disaccharides"
+     ],
+     "a": 0,
+     "why": "المحاضرة: المتجانسة فيها نفس الوحدة متكررة، وغير المتجانسة فيها وحدات مختلفة، والاتنين ممكن يكونوا متفرعين أو غير متفرعين."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Starch is formed of:",
+     "o": [
+      "Amylose in the inner layer and amylopectin in the outer layer",
+      "Amylopectin inside and amylose outside",
+      "Glucose only without layers",
+      "Cellulose and glycogen"
+     ],
+     "a": 0,
+     "why": "المحاضرة: النشا طبقة داخلية أميلوز وطبقة خارجية أميلوبكتين، وهو أكتر الكربوهيدرات شيوعاً (60% من الأكل) في الحبوب والبطاطس والبقوليات."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Liver glycogen is depleted after fasting for:",
+     "o": [
+      "4–6 hours",
+      "2 days",
+      "24–36 hours",
+      "12–18 hours"
+     ],
+     "a": 3,
+     "why": "المحاضرة: جليكوجين الكبد بيحافظ على سكر الدم في بداية الصيام، وبيخلص بعد 12–18 ساعة صيام، أما جليكوجين العضلة فمصدر طاقة للانقباض."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Humans cannot digest cellulose because:",
+     "o": [
+      "It is not a carbohydrate",
+      "They lack the enzyme that attacks the β-linkage",
+      "It is too large",
+      "It is not present in food"
+     ],
+     "a": 1,
+     "why": "المحاضرة: السليلوز سلسلة غير متفرعة من بيتا جلوكوز بروابط 1-4، والإنسان ماعندوش الإنزيم اللي بيكسر الرابطة دي، فبيشتغل كألياف غذائية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of the following is a heteropolysaccharide?",
+     "o": [
+      "Starch",
+      "Glycogen",
+      "Hyaluronic acid",
+      "Cellulose"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الجليكوزأمينوجليكان (مثل الهيبارين والهيالورونيك) عديدة تعدد غير متجانسة. الهيبارين مضاد للتجلط في الدم، والهيالورونيك في سائل المفاصل والغضاريف والالتئام."
+    }
+   ]
   }
  }
 }
