@@ -3589,7 +3589,7 @@
   }
   function dayNum(iso) { return Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000); }
   function arDate(iso) {
-    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
     catch (e) { return iso; }
   }
   function arNum(n) { try { return new Intl.NumberFormat('ar-EG').format(n); } catch (e) { return String(n); } }
@@ -3987,18 +3987,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function shift(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function arDate(iso) {
-    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
     catch (e) { return iso; }
   }
   function arShort(iso) {
-    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
     catch (e) { return iso; }
   }
   function cnt(n) { return n === 0 ? 'مفيش محاضرات' : (n === 1 ? 'محاضرة واحدة' : (n === 2 ? 'محاضرتين' : n + ' محاضرات')); }
   function dur(min) {
     if (min < 60) return min + ' دقيقة';
     var h = Math.floor(min / 60), m = min % 60;
-    return m ? (h + ' ساعة و' + m + ' دقيقة') : (h + ' ساعة');
+    return m ? (h + ' ساعة، ' + m + ' دقيقة') : (h + ' ساعة');
   }
 
   function streak() {
