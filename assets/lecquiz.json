@@ -2127,6 +2127,538 @@
      "why": "المحاضرة: أنواع انقطاع النفس: إرادي، عند البلع، أثناء النوم، وأدرينالي. مفيش نوع اسمه orthostatic apnea."
     }
    ]
+  },
+  "assets/summaries/physio-digestive-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٩: Digestive System",
+   "source": "W11 digestive system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The correct order of digestive processes is:",
+     "o": [
+      "Ingestion → absorption → digestion → excretion",
+      "Absorption → digestion → ingestion → excretion",
+      "Digestion → ingestion → excretion → absorption",
+      "Ingestion → digestion → absorption → excretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الهضم بيمشي: بلع (ingestion)، هضم كيميائي وميكانيكي، امتصاص، ثم إخراج."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The organs of the digestive system are divided into:",
+     "o": [
+      "Only glands",
+      "The alimentary tract and accessory organs and glands",
+      "The liver and the pancreas only",
+      "The mouth and the stomach only"
+     ],
+     "a": 1,
+     "why": "المحاضرة: أعضاء الجهاز الهضمي نوعين: القناة الهضمية، والأعضاء والغدد الملحقة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Mastication is important because it:",
+     "o": [
+      "Breaks food into smaller pieces as the first step of digestion",
+      "Absorbs nutrients",
+      "Secretes bile",
+      "Produces intrinsic factor"
+     ],
+     "a": 0,
+     "why": "المحاضرة: المضغ بيكسر الأكل لقطع صغيرة، وده أول خطوة في الهضم، وبيسهّل البلع وخلط اللعاب والتذوق."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The parotid glands secrete:",
+     "o": [
+      "Mucus",
+      "Mixed secretion",
+      "Serous secretion rich in enzymes",
+      "No secretion"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الغدد النكفية (parotid) إفرازها مَصلي فيه إنزيمات، وتحت اللسان مخاطي، وتحت الفك مختلط، والغدد الشدقية مخاطية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Saliva is composed of about:",
+     "o": [
+      "90% water",
+      "95% water",
+      "99.5% water",
+      "80% water"
+     ],
+     "a": 2,
+     "why": "المحاضرة: اللعاب 99.5% ماء و0.5% أملاح وبروتينات (إنزيمات)."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The secondary secretion of saliva in the ducts is:",
+     "o": [
+      "Isotonic",
+      "Hypertonic",
+      "Protein-free only",
+      "Hypotonic"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الإفراز الأولي في العنبات isotonic، والثانوي في القنوات hypotonic."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The stages of swallowing (deglutition) are:",
+     "o": [
+      "Oral and gastric only",
+      "Oral, pharyngeal, esophageal",
+      "Pharyngeal and gastric",
+      "Esophageal and intestinal"
+     ],
+     "a": 1,
+     "why": "المحاضرة: البلع تلات مراحل: فموية إرادية، بلعومية لا إرادية، ومريئية لا إرادية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The swallowing center is located in the:",
+     "o": [
+      "Medulla oblongata",
+      "Cerebral cortex",
+      "Cerebellum",
+      "Hypothalamus"
+     ],
+     "a": 0,
+     "why": "المحاضرة: مركز البلع في النخاع المستطيل (medulla oblongata)، والمرحلة البلعومية لا إرادية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following is a function of the stomach?",
+     "o": [
+      "Storage of food and formation of chyme",
+      "Absorption of most nutrients",
+      "Secretion of bile",
+      "Production of insulin"
+     ],
+     "a": 0,
+     "why": "المحاضرة: وظايف المعدة: تخزين، هضم البروتينات بالحمض والإنزيمات، خلط، وتكوين الكيموس السائل."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Intrinsic factor secreted by the stomach is essential for absorption of:",
+     "o": [
+      "Iron",
+      "Calcium",
+      "Vitamin B12",
+      "Vitamin C"
+     ],
+     "a": 2,
+     "why": "المحاضرة: العامل الداخلي ضروري لامتصاص فيتامين B12، ونقصه بيسبب أنيميا."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Hydrochloric acid in the stomach does all of the following EXCEPT:",
+     "o": [
+      "Activating pepsinogen",
+      "Killing microorganisms",
+      "Helping calcium and iron absorption",
+      "Digesting carbohydrates"
+     ],
+     "a": 3,
+     "why": "المحاضرة: وظايف الحمض: تنشيط البيبسينوجين، قتل الميكروبات، مساعدة امتصاص الكالسيوم والحديد، تعطيل الأميليز، وإذابة الأكل. هضم الكربوهيدرات مش منه."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Soluble mucus in the stomach is secreted by:",
+     "o": [
+      "Surface epithelium",
+      "Neck cells and lubricates chyme",
+      "Chief cells",
+      "Parietal cells"
+     ],
+     "a": 1,
+     "why": "المحاضرة: المخاط الذائب من خلايا العنق وبيزيّت الكيموس وبيتحكم فيه العصب المبهم، وغير الذائب من الظهارة السطحية لحماية المخاطية."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "During vomiting, the stomach is:",
+     "o": [
+      "Strongly contracted",
+      "Relaxed and squeezed to evacuate food",
+      "Unaffected",
+      "Empty and closed"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في القيء عضلات التنفس (الحجاب وعضلات البطن) بتنقبض، والمعدة بتكون مرتخية وبتتضغط لتفريغ الأكل."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which of the following is a cause of vomiting?",
+     "o": [
+      "Cold weather",
+      "Low blood glucose only",
+      "Iron deficiency",
+      "Increased intracranial pressure"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أسباب القيء: تمدد أو تهيج ميكانيكي، مواد كيميائية وأدوية، ارتفاع ضغط المخ، وأسباب نفسية. ومن آثاره الجفاف."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Diarrhea is defined as:",
+     "o": [
+      "Delayed defecation",
+      "Absence of stool",
+      "Passage of increased fluid fecal matter with increased frequency",
+      "Blood in stool only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الإسهال هو خروج براز سائل بكمية أكبر وعدد مرات أكثر، وأسبابه تهيج، عدوى، osmotic، وسموم."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Constipation may be caused by all of the following EXCEPT:",
+     "o": [
+      "Increased dietary fibre",
+      "Decreased colon motility",
+      "A low bulk diet",
+      "Ignoring the urge to defecate"
+     ],
+     "a": 0,
+     "why": "المحاضرة: أسباب الإمساك: تجاهل الحاجة، قلة حركة القولون (كبر السن، انفعال، أكل قليل الألياف)، انسداد بورم أو تشنج، وضعف منعكس التبرز. الألياف الزيادة مش سبب."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Bile is formed in amounts of about:",
+     "o": [
+      "0.5–1 L/day",
+      "0.1–0.2 L/day",
+      "2–3 L/day",
+      "5 L/day"
+     ],
+     "a": 0,
+     "why": "المحاضرة: تكوين الصفراء 0.5–1 لتر يومياً، وبتحتوي أملاح صفراوية وكوليسترول وليسيثين وبيليروبين."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Jaundice appears when total bilirubin exceeds:",
+     "o": [
+      "1 mg%",
+      "5 mg%",
+      "2 mg%",
+      "10 mg%"
+     ],
+     "a": 2,
+     "why": "المحاضرة: البيليروبين الكلي الطبيعي أقل من 1 مجم%، واليرقان بيبدأ يبان لما يعدي 2 مجم%."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Bilirubin that has not been conjugated in the liver is called:",
+     "o": [
+      "Direct bilirubin",
+      "Urobilinogen",
+      "Bile salt",
+      "Indirect (unconjugated) bilirubin"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البيليروبين نوعين: غير مقترن (غير مباشر) ومقترن (مباشر)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which enzyme is found in saliva?",
+     "o": [
+      "Pepsin",
+      "Amylase",
+      "Trypsin",
+      "Lipase"
+     ],
+     "a": 1,
+     "why": "المحاضرة: اللعاب فيه الأميليز لهضم الكربوهيدرات، والبيبسين من المعدة والتريبسين من البنكرياس."
+    }
+   ]
+  },
+  "assets/summaries/physio-kidney-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ١٠: Kidney",
+   "source": "kidney.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The kidneys lie:",
+     "o": [
+      "Inside the peritoneal cavity",
+      "Behind the liver",
+      "In the pelvis",
+      "On the posterior abdominal wall outside the peritoneal cavity"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الكليتين على الحائط الخلفي للبطن خارج التجويف البريتوني."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The weight of one adult kidney is about:",
+     "o": [
+      "50 g",
+      "150 g",
+      "100 g",
+      "300 g"
+     ],
+     "a": 1,
+     "why": "المحاضرة: وزن الكلية في البالغ حوالي 150 جرام وحجمها قد كف اليد المقفولة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The structures entering the kidney at the hilum are:",
+     "o": [
+      "Five",
+      "Three",
+      "Four",
+      "Two"
+     ],
+     "a": 0,
+     "why": "المحاضرة: اللي بيدخل من الهيلس خمسة: شريان ووريد ولمف وأعصاب وحالب."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The functional unit of the kidney is the:",
+     "o": [
+      "Collecting duct",
+      "Glomerulus",
+      "Nephron",
+      "Renal pyramid"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النيفرون هو الوحدة الوظيفية، وكل نيفرون لوحده قادر يكوّن بول."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The correct order of nephron parts is:",
+     "o": [
+      "Bowman's capsule → glomerulus → loop of Henle → proximal tubule",
+      "Collecting ducts → distal tubule → loop of Henle → proximal tubule",
+      "Glomerulus → Bowman's capsule → proximal tubule → loop of Henle → distal tubule → collecting ducts",
+      "Proximal tubule → glomerulus → Bowman's capsule"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الترتيب: الكبيبة، كبسولة بومان، الأنبوبة الملتوية الدانية، عروة هنلي، الأنبوبة الملتوية القاصية، القنوات الجامعة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which part of the nephron reabsorbs the largest amount?",
+     "o": [
+      "The glomerulus",
+      "Bowman's capsule",
+      "The collecting duct",
+      "The proximal convoluted tubule"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنبوبة الدانية بتعيد امتصاص أكتر حاجة، والكبيبة بتفلتر، والقناة الجامعة آخر محطة قبل الحوض."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which of the following is NOT a function of the kidney?",
+     "o": [
+      "Regulation of arterial pressure",
+      "Production of bile",
+      "Regulation of acid-base balance",
+      "Regulation of erythrocyte production"
+     ],
+     "a": 1,
+     "why": "المحاضرة: وظايف الكلى الخمسة: اتزان الماء والأملاح، إخراج الفضلات، تنظيم ضغط الدم، الاتزان الحمضي القاعدي، وتنظيم إنتاج كرات الدم الحمراء بالإريثروبويتين. الصفراء من الكبد."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The kidney regulates erythrocyte production through:",
+     "o": [
+      "Erythropoietin",
+      "Renin",
+      "Aldosterone",
+      "Vitamin D"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكلية بتنظّم إنتاج الكرات الحمراء عن طريق الإريثروبويتين."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Glomerular filtration produces a filtrate that is:",
+     "o": [
+      "Nearly free of proteins and without blood cells",
+      "Rich in proteins",
+      "Rich in blood cells",
+      "Identical to plasma"
+     ],
+     "a": 0,
+     "why": "المحاضرة: السائل المترشح شبه خالي من البروتين وكرات الدم مش بتترشح، فوجود بروتين أو دم في البول معناه إن الفلتر اتأذى."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The three processes of urine formation in order are:",
+     "o": [
+      "Secretion → filtration → reabsorption",
+      "Reabsorption → secretion → filtration",
+      "Filtration → reabsorption → secretion",
+      "Filtration → secretion → reabsorption"
+     ],
+     "a": 2,
+     "why": "المحاضرة: ترشيح في الكبيبة، ثم إعادة امتصاص من الأنبوبة للدم، ثم إفراز من الدم للتجويف الأنبوبي."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Tubular secretion means:",
+     "o": [
+      "Movement of solutes from the filtrate to the blood",
+      "What finally leaves in urine",
+      "Filtration at the glomerulus",
+      "Movement of solutes from the peritubular capillaries into the tubular lumen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الإفراز نقل من الدم للتجويف الأنبوبي، أما الإخراج فهو اللي بيطلع في البول فعلاً."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The hydrostatic pressure of the peritubular capillary bed is about:",
+     "o": [
+      "5 mmHg",
+      "13 mmHg",
+      "25 mmHg",
+      "60 mmHg"
+     ],
+     "a": 1,
+     "why": "المحاضرة: ضغطه حوالي 13 مم زئبق، وده ضغط واطي بيسمح للسائل يرجع من النسيج للدم."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which force drives glomerular filtration?",
+     "o": [
+      "Osmotic pressure of plasma proteins",
+      "Hydrostatic pressure in the glomerular capillary",
+      "Oncotic pressure in Bowman's capsule",
+      "Venous pressure"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الضغط الهيدروستاتيك هو اللي بيدفع السائل للكبسولة، والضغط الأسموزي للبروتينات بيسحبه لجوه، وصافي الترشيح = الفرق بينهم."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The excretion equation is:",
+     "o": [
+      "Excretion = filtration + reabsorption − secretion",
+      "Excretion = filtration + reabsorption + secretion",
+      "Excretion = reabsorption + secretion",
+      "Excretion = filtration − reabsorption + secretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: معدل الإخراج = معدل الترشيح − معدل إعادة الامتصاص + معدل الإفراز."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The more accurate index of renal function is:",
+     "o": [
+      "Blood urea",
+      "Urine specific gravity",
+      "Plasma creatinine",
+      "Blood pH"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكرياتينين أدق مؤشر لأن اليوريا بتتأثر بالبروتين في الأكل واستقلاب الكبد والتروية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Polyuria may be caused by all of the following EXCEPT:",
+     "o": [
+      "Acute renal failure",
+      "Diabetes insipidus",
+      "Chronic nephritis",
+      "Diabetes mellitus"
+     ],
+     "a": 0,
+     "why": "المحاضرة: زيادة البول في السكر والبول السكري (نقص ADH) والالتهاب الكلوي المزمن. أما الفشل الكلوي الحاد فبيسبب قلة البول أو انقطاعه."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Anuria means:",
+     "o": [
+      "Complete absence of urine",
+      "Decreased urine volume",
+      "Increased urine volume",
+      "Painful urination"
+     ],
+     "a": 0,
+     "why": "المحاضرة: قلة البول oliguria، وانقطاعه التام anuria زي ما بيحصل في الفشل الكلوي الحاد."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Acute renal failure is:",
+     "o": [
+      "Irreversible",
+      "Develops over years",
+      "Usually reversible and develops over days to weeks",
+      "Always due to obstruction"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفشل الحاد فقدان مفاجئ لوظيفة الكلية وبيتطور في أيام أو أسابيع، وعادةً قابل للرجوع، أما المزمن فغير قابل للرجوع وبيتطور على مدى سنين."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Anaemia in chronic renal failure is due to:",
+     "o": [
+      "Iron deficiency",
+      "Blood loss",
+      "Increased haemolysis",
+      "Decreased erythropoietin secretion"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأنيميا في الفشل المزمن بسبب قلة الإريثروبويتين، ولين العظام بسبب قلة فيتامين D3 النشط."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The first-choice imaging in this lecture is:",
+     "o": [
+      "Plain X-ray",
+      "Intravenous pyelography (IVP)",
+      "CT scan",
+      "MRI"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التصوير: أشعة عادية للحصوات، والـ IVP هو التصوير الوريدي أول اختيار."
+    }
+   ]
   }
  }
 }
