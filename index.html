@@ -3195,6 +3195,7 @@
 (function () {
   var DAY_KEY = 'camps3.daily.v1';
   var RANK = 'camps3.rank.v1';
+  var STREAK = 'camps3.streak.v1';
   var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var WEB3 = 'https://api.web3forms.com/submit';
   var VIS = 'camps3.visitor.v1';
@@ -3361,6 +3362,24 @@
     return n ? { n: n, at: p.at || 0 } : null;
   }
 
+  /* الستريك: أي يوم بيجاوب فيه سؤال بيتحسب. الأيام محفوظة على الجهاز بس. */
+  function shiftDay(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function loadDays() { try { var a = JSON.parse(ls(STREAK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function touchDay() {
+    var d = dayKey(), a = loadDays();
+    if (a.indexOf(d) < 0) { a.push(d); if (a.length > 400) a = a.slice(-400); lss(STREAK, JSON.stringify(a)); }
+  }
+  function streakCount() {
+    var set = {}, a = loadDays();
+    for (var i = 0; i < a.length; i++) set[a[i]] = 1;
+    var d = dayKey();
+    if (!set[d]) d = shiftDay(d, -1);
+    var n = 0;
+    while (set[d]) { n++; d = shiftDay(d, -1); }
+    return n;
+  }
+  function streakText(n) { return n === 1 ? 'يوم واحد' : n + ' أيام'; }
+
   function savePart(answers) {
     var out = {};
     for (var i = 0; i < answers.length; i++) { if (answers[i] !== null && answers[i] !== undefined) out[i] = answers[i]; }
@@ -3374,6 +3393,8 @@
     card.appendChild(el('p', 'sz-d-p', '50 سؤال اختيار من متعدد من البنك كله، نفس الـ 50 لكل الناس وبنفس الترتيب. تقدر تكمّل في أي وقت: إجاباتك بتتحفظ سؤال بسؤال، والنتيجة بتتحسب لما تخلّص الـ 50.'));
     card.appendChild(el('p', 'sz-d-p', 'مرة واحدة على كل جهاز، والنتيجة هي اللي بتظهر في الترتيب.'));
     if (part) card.appendChild(el('p', 'sz-d-p', 'جاوبت ' + part.n + ' من 50 لحد دلوقتي.'));
+    var sk = streakCount();
+    if (sk) card.appendChild(el('p', 'sz-d-p', '\u{1F525} ستريكك: ' + streakText(sk) + ' ورا بعض.'));
     var go = el('button', 'sz-d-btn', part ? 'كمّل من سؤال ' + (part.n + 1) : 'ابدأ');
     go.type = 'button';
     go.addEventListener('click', function () { start(b, day, subj, go); });
@@ -3418,6 +3439,7 @@
         for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
         btn.classList.add('is-pick');
         answers[idx] = k;
+        touchDay();
         savePart(answers);
         setTimeout(function () {
           if (idx + 1 < items.length) { ask(b, day, subj, items, idx + 1, answers); }
@@ -3456,6 +3478,7 @@
           'ID': v.id,
           'النتيجة': String(rec.s),
           'من': String(rec.t),
+          'أيام': String(streakCount()),
           'الوقت': new Date().toISOString()
         })
       }).catch(function () {});
@@ -3502,6 +3525,11 @@
       c.addEventListener('click', open);
     }
     if (c.parentNode !== secs) secs.appendChild(c);
+    var sub = c.querySelector('.d-s');
+    if (sub) {
+      var n = streakCount();
+      sub.textContent = '50 سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 \u{1F525} ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
+    }
   }
 
   function tick() { card(); }
@@ -3723,6 +3751,8 @@
   .sz-r-pos{font-weight:800;color:#0f5132;font-size:15px}
   .sz-r-nm{font-weight:700;color:#12312a}
   .sz-r-sc{font-weight:700;color:#1d8a6b}
+  .sz-r-st{font-size:11.5px;font-weight:700;color:#b26a00;margin-inline-start:6px;background:#fff3e0;border-radius:999px;padding:1px 7px}
+  html[data-sz-theme="dark"] .sz-r-st{background:#3a2a12;color:#ffc06a}
   .sz-r-empty{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:16px;color:#3d5b52;font-size:13.5px;line-height:1.9}
   .sz-r-note{font-size:11.5px;color:#6b8b7d;margin:10px 2px 0;line-height:1.8}
   html[data-sz-theme="dark"] #sz-rank-panel{background:#0b1512}
@@ -3793,6 +3823,7 @@
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
       mine.appendChild(el('div', 's', 'نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')));
+      if (rows[myIdx].st) mine.appendChild(el('div', 's', '\u{1F525} ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
     } else {
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', 'لسه مفيش'));
@@ -3804,7 +3835,9 @@
     rows.forEach(function (row, idx) {
       var r = el('div', 'sz-r-row' + (idx === myIdx ? ' is-me' : ''));
       r.appendChild(el('span', 'sz-r-pos', '#' + (idx + 1)));
-      r.appendChild(el('span', 'sz-r-nm', label(row)));
+      var nm = el('span', 'sz-r-nm', label(row));
+      if (row.st && row.st > 0) nm.appendChild(el('span', 'sz-r-st', ' \u{1F525}' + row.st));
+      r.appendChild(nm);
       r.appendChild(el('span', 'sz-r-sc', String(row.s) + (row.t ? '/' + row.t : '')));
       list.appendChild(r);
     });
