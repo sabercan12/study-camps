@@ -6349,6 +6349,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-ex-tbl tr.is-next td.d{color:#8a6a12}
   .sz-ex-tbl tr.is-past td{opacity:.5}
   .sz-ex-badge{display:inline-block;margin-top:3px;background:#d4a72c;color:#2b1f00;font-size:9.5px;font-weight:800;border-radius:99px;padding:1px 7px;line-height:1.6}
+  .sz-ex-tbl td.d span.sz-ex-badge{color:#2b1f00;font-weight:800;font-size:10px;direction:rtl;margin-top:4px;padding:2px 8px;letter-spacing:0}
+  html[data-sz-theme="dark"] .sz-ex-tbl td.d span.sz-ex-badge{color:#2b1f00}
   .sz-ex-note{font-size:11.5px;color:#4a6572;line-height:1.7;margin:10px 2px 0;text-align:center}
   html[data-sz-theme="dark"] #sz-exam-panel{background:#0b1512}
   html[data-sz-theme="dark"] .sz-ex-hero{background:#0f1d18;border-color:#8a6a12}
@@ -6366,6 +6368,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .sz-ex-tbl tr.is-next td{background:#22301f !important;box-shadow:inset 0 0 0 1px #d4a72c}
   html[data-sz-theme="dark"] .sz-ex-tbl tr.is-next td.d{color:#f3d27a}
   html[data-sz-theme="dark"] .sz-ex-note{color:#9fbdb0}
+  /* زرار قفل واضح فوق شمال + زرار "تم" تحت في متناول الإيد */
+  .sz-ex-x{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-inline-start:auto}
+  .sz-ex-x:active{background:rgba(255,255,255,.34)}
+  .sz-ex-foot{display:flex;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#eef4f0;border-top:1px solid #cfe5da}
+  html[data-sz-theme="dark"] .sz-ex-foot{background:#0b1512;border-top-color:#26453a}
+  .sz-ex-done{flex:1;min-height:48px;border:0;border-radius:13px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  html[data-sz-theme="dark"] .sz-ex-done{background:#1e7a50;color:#fff}
+  .sz-ex-once{font-size:11px;color:#4a6572;line-height:1.75;margin:10px 2px 0;text-align:center}
+  html[data-sz-theme="dark"] .sz-ex-once{color:#9fbdb0}
 </style>
 <script>
 /* جدول امتحانات الترم الأول — من بوستر الكلية، نفس السبعة سطور بالظبط.
@@ -6411,12 +6422,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     p = document.createElement('div');
     p.id = 'sz-exam-panel';
     p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="sz-ex-top"><button type="button" class="sz-ex-back" id="sz-ex-close">\u2192 رجوع</button><strong>جدول الامتحانات</strong></div><div class="sz-ex-body" id="sz-ex-body"></div>';
+    p.innerHTML = '<div class="sz-ex-top"><strong>جدول الامتحانات</strong><button type="button" class="sz-ex-x" id="sz-ex-close" aria-label="\u0642\u0641\u0644" title="\u0642\u0641\u0644">\u2715</button></div><div class="sz-ex-body" id="sz-ex-body"></div><div class="sz-ex-foot"><button type="button" class="sz-ex-done" id="sz-ex-done">\u062a\u0645 \u2014 \u0631\u062c\u0651\u0639\u0646\u064a \u0644\u0644\u0631\u0626\u064a\u0633\u064a\u0629</button></div>';
     document.body.appendChild(p);
-    p.querySelector('#sz-ex-close').addEventListener('click', function () {
-      p.classList.remove('is-open');
-      try { document.documentElement.style.overflow = ''; } catch (e) {}
-    });
+    p.querySelector('#sz-ex-close').addEventListener('click', close);
+    p.querySelector('#sz-ex-done').addEventListener('click', close);
     return p;
   }
 
@@ -6466,9 +6475,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tb.appendChild(tr);
     });
     t.appendChild(tb); wrap.appendChild(t); b.appendChild(wrap);
+    b.appendChild(el('div', 'sz-ex-once', 'دي آخر مرة اللوحة دي تفتح لوحدها — الجدول هيفضل دايماً في الرئيسية تحت الأذكار.'));
     b.appendChild(el('div', 'sz-ex-note', 'كلية التمريض — جامعة وادي النيل · الترم الأول 2026 – 2027 · من 26/12/2026 إلى 12/01/2027'));
   }
 
+  /* علم الجهاز: بيتحط أول ما يقفل اللوحة، وبعدها مابتفتحش لوحدها تاني خالص */
+  var ONCE = 'camps3.examseen.v1';
+  function seen() { try { return localStorage.getItem(ONCE) === '1'; } catch (e) { return true; } }
+  function markSeen() { try { localStorage.setItem(ONCE, '1'); } catch (e) {} }
+  function close() {
+    markSeen();
+    var p = document.getElementById('sz-exam-panel');
+    if (p) p.classList.remove('is-open');
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+  }
   function open() {
     var p = panel();
     p.classList.add('is-open');
@@ -6476,6 +6496,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     render();
   }
   window.__szExamOpen = open;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) close();
+  });
 
   function paintCard() {
     var c = document.getElementById('sz-exam-card');
@@ -6503,6 +6526,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else host.appendChild(c);
     paintCard();
   }
+
+  /* بتفتح لوحدها مرة واحدة بس على الجهاز للطالب اللي داخل — ومابيظهرش على شاشة القفل ولا بوابة التسجيل */
+  function studentIn() {
+    try {
+      var v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null');
+      if (!v || !v.name) v = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null');
+      return !!(v && v.name);
+    } catch (e) { return false; }
+  }
+  function autoTry() {
+    if (nextIdx() < 0) return 'stop';
+    if (window.__SZ_LOCKED || document.getElementById('sz-lock')) return 'wait';
+    if (document.getElementById('sz-visitor-modal')) return 'stop';
+    if (!studentIn()) return 'stop';
+    var p = document.getElementById('sz-exam-panel');
+    if (p && p.classList.contains('is-open')) return 'stop';
+    if (seen()) return 'stop';
+    open();
+    return 'stop';
+  }
+  var aTries = 0;
+  function autoStart() {
+    var r = autoTry();
+    if (r === 'wait' && aTries++ < 14) setTimeout(autoStart, 700);
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(autoStart, 1500);
+  else document.addEventListener('DOMContentLoaded', function () { setTimeout(autoStart, 1500); });
 
   [500, 1200, 2500, 5000].forEach(function (ms) { setTimeout(placeCard, ms); });
   setInterval(placeCard, 3000);
