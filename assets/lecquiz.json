@@ -13033,6 +13033,272 @@
      "why": "الأخلاق المهنية بتطلب التقرير لحماية المريض مش لمعاقبة الممرض؛ والتقرير بيبلغ الإدارة وrisk management عشان يمنعوا تكراره."
     }
    ]
+  },
+  "assets/summaries/nursing-health-and-wellness-v1.pdf": {
+   "title": "تمريض — الصحة والعافية (Health and Wellness)",
+   "source": "AHN1111 Fundamentals of Nursing I — Health and Wellness (week 11)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Health was traditionally defined in terms of:",
+     "o": [
+      "Complete physical, mental and social well-being",
+      "Using every power the person possesses to the fullest extent",
+      "The ability to work and earn",
+      "The presence or absence of disease"
+     ],
+     "a": 3,
+     "why": "التعريف التقليدي: وجود المرض أو عدمه. التعريف الكامل ده بتاع WHO، واستخدام كل القوى ده تعريف Nightingale."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "How did Florence Nightingale define health?",
+     "o": [
+      "The absence of disease or disability",
+      "A state of being well and using every power the individual possesses to the fullest extent",
+      "Complete physical, mental and social well-being",
+      "A dynamic process that is ever changing"
+     ],
+     "a": 1,
+     "why": "نيتنجيل: حالة إن الإنسان بخير وبيستخدم كل قواه لأقصى حد — كلمة every power هي مفتاح السؤال."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The WHO definition of health is:",
+     "o": [
+      "A state of complete physical, mental and social well-being, and not merely the absence of disease or disability",
+      "The absence of any diagnosed disease",
+      "The ability to carry out daily tasks without fatigue",
+      "A personal state in which functioning is diminished"
+     ],
+     "a": 0,
+     "why": "WHO: رفاهية جسمية ونفسية واجتماعية كاملة، مش مجرد غياب المرض أو العجز — كلمة complete هي المفتاح."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Wellness is described in the lecture as:",
+     "o": [
+      "A fixed state reached after recovery",
+      "The same thing as the absence of disease",
+      "A dynamic process that is ever changing",
+      "A stage that ends when illness begins"
+     ],
+     "a": 2,
+     "why": "العافية عملية ديناميكية متغيرة: السليم عنده درجة مرض، والمريض عنده درجة عافية — مش إما أبيض إما أسود."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The seven dimensions of wellness are:",
+     "o": [
+      "Physical, mental, social, sexual, financial, spiritual and legal",
+      "Biological, psychological, cognitive, social, cultural, economic and spiritual",
+      "Physical, social, emotional, intellectual, spiritual, occupational and environmental",
+      "Physical, emotional, social, academic, religious, work and home"
+     ],
+     "a": 2,
+     "why": "السبعة: جسمي، اجتماعي، انفعالي، عقلي، روحي، مهني، بيئي — بالترتيب ده."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which dimension of wellness is about the balance between work and leisure time?",
+     "o": [
+      "Occupational",
+      "Intellectual",
+      "Environmental",
+      "Social"
+     ],
+     "a": 0,
+     "why": "المهني = التوازن بين الشغل والوقت الحر، والمعتقدات عن التعليم والعمل والبيت."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which dimension of wellness gives meaning and purpose to life?",
+     "o": [
+      "Emotional",
+      "Spiritual",
+      "Social",
+      "Physical"
+     ],
+     "a": 1,
+     "why": "الروحي: الإيمان بقوة (الطبيعة أو الدين أو قوة أعلى) بتوحّد البشر وتدي معنى للحياة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which dimension is described as the ability to manage stress and express emotions appropriately?",
+     "o": [
+      "Intellectual",
+      "Occupational",
+      "Physical",
+      "Emotional"
+     ],
+     "a": 3,
+     "why": "الانفعالي = إدارة الضغط والتعبير عن المشاعر بشكل مناسب، وبيشمل الإحساس بالمشاعر وقبولها والتعبير عنها."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which dimension covers learning and using information for personal, family and career development?",
+     "o": [
+      "Spiritual",
+      "Intellectual",
+      "Social",
+      "Environmental"
+     ],
+     "a": 1,
+     "why": "العقلي = القدرة على التعلم واستخدام المعلومات للنمو الشخصي والأسري والمهني."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which of these is one of the internal factors influencing health?",
+     "o": [
+      "Socioeconomic factors",
+      "Family practices",
+      "Cultural background",
+      "The biologic dimension — sex, age and developmental level"
+     ],
+     "a": 3,
+     "why": "الداخلية: البعد البيولوجي (النوع والسن والنمو)، والعوامل النفسية، والبعد المعرفي (نمط الحياة والمعتقدات). الاقتصادي والأسرة والثقافة كلهم خارجيين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which of these is an EXTERNAL factor influencing health?",
+     "o": [
+      "Age and developmental level",
+      "Self-concept and mind-body interaction",
+      "Cultural background and values",
+      "Sex and genetic makeup"
+     ],
+     "a": 2,
+     "why": "الخارجية جاية من المجتمع والأسرة والثقافة حوالين المريض: العوامل الاجتماعية والاقتصادية، ممارسات الأسرة، والخلفية الثقافية."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Illness is best defined as:",
+     "o": [
+      "A personal state in which physical, emotional, intellectual, social, developmental or spiritual functioning is thought to be diminished",
+      "The objective presence of a diagnosed pathological condition",
+      "A condition that always requires hospitalization",
+      "A permanent and irreversible change in anatomy"
+     ],
+     "a": 0,
+     "why": "المرض (illness) إحساس شخصي بنقص الوظائف. العلة (disease) حالة موضوعية — وممكن واحد عنده disease ومش حاسس، أو حاسس إنه عيان ومفيش عنده disease."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which statement about illness and disease is correct?",
+     "o": [
+      "Illness is associated with disease but may occur independently of it",
+      "Illness and disease are exactly the same thing",
+      "Disease cannot exist without illness",
+      "Illness always begins with a confirmed diagnosis"
+     ],
+     "a": 0,
+     "why": "المرض مرتبط بالعلة لكن ممكن يحصل من غيرها — ده الفرق اللي بيتسأل عليه."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "A chronic illness is one that:",
+     "o": [
+      "Appears abruptly and subsides quickly",
+      "Always ends with full recovery",
+      "Lasts an extended period, usually 6 months or longer, and often for the person's life",
+      "Lasts less than 6 weeks"
+     ],
+     "a": 2,
+     "why": "المزمن: 6 شهور أو أكتر وغالباً طول الحياة، بدايته ممكن تكون غير واضحة، وبيعمل تغييرات دائمة غير قابلة للرجوع، وبيحتاج تأهيل ورعاية طويلة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which statement describes an acute illness?",
+     "o": [
+      "It produces permanent, irreversible changes in anatomy",
+      "It always requires long-term rehabilitation",
+      "It has a poorly defined onset and lasts for life",
+      "Symptoms appear abruptly and subside quickly, and most people return to a normal level of wellness"
+     ],
+     "a": 3,
+     "why": "الحاد: مدة قصيرة، بداية فجائية، وأغلب الناس بترجع لمستوى العافية الطبيعي — وممكن يحتاج تدخل أو لا."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Suchman's five stages of illness, in order, are:",
+     "o": [
+      "Symptoms experience → medical care contact → assumption of the sick role → recovery → dependent client role",
+      "Symptoms experience → assumption of the sick role → medical care contact → dependent client role → recovery or rehabilitation",
+      "Assumption of the sick role → symptoms experience → dependent client role → medical care contact → recovery",
+      "Symptoms experience → dependent client role → medical care contact → sick role → rehabilitation"
+     ],
+     "a": 1,
+     "why": "الترتيب: الإحساس بالأعراض ← قبول دور المريض ← اللجوء للطبيب ← دور المريض المعتمد ← الشفاء أو التأهيل."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "In stage 4 of Suchman's stages, the dependent client role, the person:",
+     "o": [
+      "Believes something is wrong but tells no one",
+      "Becomes dependent on the professional for help",
+      "Seeks confirmation of being ill from family",
+      "Relinquishes the sick role and resumes responsibilities"
+     ],
+     "a": 1,
+     "why": "المرحلة الرابعة: بيعتمد على المختص في المساعدة. المرحلة الخامسة هي اللي بيسيب فيها دور الاعتماد ويرجع لدوره ومسؤولياته."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of these is an impact of illness on the FAMILY?",
+     "o": [
+      "Loss of autonomy and body image change",
+      "Anxiety about outcomes and financial problems",
+      "Role changes, task reassignments and increased demands",
+      "Behavioral and emotional changes in the client"
+     ],
+     "a": 2,
+     "why": "أثر المرض على الأسرة: تغير الأدوار، إعادة توزيع المهام، زيادة المتطلبات، وتغير في العادات الاجتماعية. الباقي أثر على المريض نفسه."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which level of preventive care includes immunization and health education for healthy people?",
+     "o": [
+      "Primary prevention",
+      "Secondary prevention",
+      "Tertiary prevention",
+      "Rehabilitation"
+     ],
+     "a": 0,
+     "why": "الأولية وقاية حقيقية قبل المرض أو الخلل، وبتتطبق على ناس سليمة جسمياً ونفسياً: تعليم صحي، تطعيمات، أنشطة لياقة وتغذية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Tertiary prevention applies when:",
+     "o": [
+      "The person is healthy and has no risk factors",
+      "The person has a health problem and is at risk of complications",
+      "The person has just been exposed to an infectious disease",
+      "A defect or disability is permanent and irreversible, so the activities are directed at rehabilitation"
+     ],
+     "a": 3,
+     "why": "الثالثة بعد العجز الدائم وغير القابل للرجوع، وبتكون تأهيل مش تشخيص وعلاج. الثانوية هي التشخيص والتدخل السريع مع المرض والمضاعفات."
+    }
+   ]
   }
  }
 }
