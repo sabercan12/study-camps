@@ -1810,8 +1810,19 @@
       while (out.length < 2) out += 'X';
       return out.slice(0, 2);
     }
-    function codeDigits(seq){ return 1000 + ((seq * 7919) % 9000); }
-    function makeCode(name, seq){ return codeInitials(name) + '-' + codeDigits(seq); }
+    function usedDigits(m){
+      var out = {};
+      if (m && m.by_code) { for (var k in m.by_code) { if (m.by_code.hasOwnProperty(k)) out[k.split('-')[1]] = 1; } }
+      return out;
+    }
+    function makeCode(name, m){
+      var used = usedDigits(m), dg = 0, tries = 0;
+      do {
+        dg = 1000 + Math.floor(Math.random() * 9000);
+        tries++;
+      } while (used[String(dg)] && tries < 200);
+      return codeInitials(name) + '-' + dg;
+    }
     function seqFromCode(code){
       var m = String(code || '').toUpperCase().match(/^[A-Z]{2}-(\d{4})$/);
       if (!m) return 0;
@@ -1984,6 +1995,7 @@
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID القديم أو كودك (اختياري)</label>'
         +     '<input id="sz-v-id" type="text" placeholder="22610050 أو MA-2308" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '<button id="sz-v-new" type="button" style="margin-top:10px;background:none;border:0;padding:0;color:#1e7a50;font:inherit;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer">أول مرة أسجل — ملكش كود؟</button>'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">اكتب اسمك الأول.</div>'
         +   '</div>'
         +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">مش محتاج الـ ID بتاع الجامعة. أول ما تسجل هنطلعلك كود عضو، وهو اللي هتدخل بيه من هنا ورايح.<br>لو سجلت قبل كده، اكتب الـ ID القديم أو كودك في الخانة اللي فوق وهنجيبهولك.</div>'
@@ -1997,6 +2009,17 @@
       var nameEl = wrap.querySelector('#sz-v-name');
       var idEl = wrap.querySelector('#sz-v-id');
       var errEl = wrap.querySelector('#sz-v-err');
+      var firstTime = false;
+      var newBtn = wrap.querySelector('#sz-v-new');
+      if (newBtn) newBtn.addEventListener('click', function(){
+        firstTime = !firstTime;
+        newBtn.textContent = firstTime ? 'لا، معايا كود — رجّع الخانة' : 'أول مرة أسجل — ملكش كود؟';
+        idEl.disabled = firstTime;
+        idEl.style.opacity = firstTime ? '.55' : '1';
+        idEl.value = '';
+        errEl.style.display = 'none';
+        if (firstTime) { errEl.textContent = ''; }
+      });
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
       function full(){
@@ -2020,6 +2043,7 @@
         var code = '';
         function showErr(msg){ busy = false; errEl.textContent = msg; errEl.style.display = 'block'; }
         if (!n) { showErr('اكتب اسمك الأول.'); return; }
+        if (!i && !firstTime) { showErr('اكتب كودك أو الـ ID القديم. لو أول مرة تسجل دوس «أول مرة أسجل» تحت.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
         if (i && /^[A-Za-z]{2}\s*-\s*[0-9]{4}$/.test(i)) {
@@ -2070,12 +2094,8 @@
             if (v > cap) { busy = false; full(); return; }
             keepSlot(key, v);
             /* رقم العضو من عدّاد لوحده بيبدأ من عدد الأعضاء الحاليين، عشان مايتعارضش مع الأرقام اللي اتوزعت */
-            abClaim('member-2026').then(function(v2){
-              var base = (MEMBERS && MEMBERS.count) ? MEMBERS.count : 0;
-              var seq = (v2 > 0) ? (base + v2) : (base + 1);
-              code = makeCode(n, seq);
-              send();
-            });
+            code = makeCode(n, MEMBERS);
+            send();
           });
         }
         /* لو الـ ID القديم ليه رقم في ملف الأعضاء، بنوريه رقمه على طول من غير ما ياخد مكان جديد */
@@ -2101,15 +2121,15 @@
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) { setTimeout(ui, 900); return; }
       /* اللي سجل قبل التحديث: بنجيب رقمه من ملف الأعضاء ونوريهوله مرة واحدة */
-      if (!myNum()) {
-        loadMembers(function(m){
-          var known = (m && saved.id && m.by_id) ? m.by_id[saved.id] : null;
-          if (!known) return;
-          saveNum(saved.name, known, (m.by_code && m.by_code[known]) ? m.by_code[known].seq : 0);
-          try { if (ls(NUM_SEEN) === '1') return; lss(NUM_SEEN, '1'); } catch(e){}
-          setTimeout(function(){ showNumCard(known, saved.name); }, 1400);
-        });
-      }
+      loadMembers(function(m){
+        var known = (m && saved.id && m.by_id) ? m.by_id[saved.id] : null;
+        if (!known) return;
+        var mine = myNum();
+        if (mine && mine.code === known) return;
+        saveNum(saved.name, known);
+        try { if (ls(NUM_SEEN) === '1' && mine) return; lss(NUM_SEEN, '1'); } catch(e){}
+        setTimeout(function(){ showNumCard(known, saved.name); }, 1400);
+      });
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
