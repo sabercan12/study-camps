@@ -1063,6 +1063,538 @@
      "why": "المحاضرة: العدد الطبيعي 4000–11000 كرية بيضاء في المم³، وبتتكوّن في نخاع العظم. والـ leucocytosis بيوصل 20,000، والـ leukemia تكاثر خبيث غير منضبط."
     }
    ]
+  },
+  "assets/summaries/physio-cardiovascular-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٥: Cardiovascular System",
+   "source": "W05 cvs.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which of the following is one of the three basic components of the circulatory system?",
+     "o": [
+      "The lungs",
+      "The heart",
+      "The kidneys",
+      "The liver"
+     ],
+     "a": 1,
+     "why": "المحاضرة: مكونات الدورة الدموية التلاتة هي القلب (المضخة) والأوعية الدموية (الممر) والدم (وسط النقل)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The base of the heart lies:",
+     "o": [
+      "To the left of the sternum",
+      "Below the diaphragm",
+      "Behind the vertebrae",
+      "To the right of the sternum"
+     ],
+     "a": 3,
+     "why": "المحاضرة: قاعدة القلب على يمين القص، والقمة على شماله، والقلب في التجويف الصدري بين القص والفقرات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The left heart acts as:",
+     "o": [
+      "A pressure pump against high resistance",
+      "A volume pump against low resistance",
+      "A reservoir only",
+      "A suction pump"
+     ],
+     "a": 0,
+     "why": "المحاضرة: القلب الأيمن مضخة حجم ضد مقاومة قليلة (للرئتين)، والأيسر مضخة ضغط ضد مقاومة عالية (للأعضاء الطرفية)."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The main function of the atrium is:",
+     "o": [
+      "To pump blood to the tissues",
+      "To close the semilunar valves",
+      "To act as a blood reservoir",
+      "To generate the action potential"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأذين خزان للدم، والبطين هو القوة الرئيسية اللي بتدفع الدم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Atrioventricular valves prevent backflow of blood during:",
+     "o": [
+      "Diastole",
+      "Both phases",
+      "Systole",
+      "Filling only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الصمامات الأذينية البطينية (ثلاثي الشرف والميترالي) بتمنع الرجوع أثناء الانقباض، والهلالية (الأورطي والرئوي) أثناء الانبساط."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "About what percentage of cardiac muscle cells are contractile?",
+     "o": [
+      "99%",
+      "75%",
+      "50%",
+      "100%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الخلايا القابضة 99% وبتعمل الشغل الميكانيكي للضخ، و1% خلايا منظِّمة بتولد النبضة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which of the following is NOT one of the four physiological properties of the heart?",
+     "o": [
+      "Autorhythmicity",
+      "Conductivity",
+      "Excitability",
+      "Elasticity"
+     ],
+     "a": 3,
+     "why": "الخصائص الأربعة: الاستثارة، التوصيل، التنظيم الذاتي للنبض، والانقباضية. المطاطية مش منهم."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The normal pacemaker of the heart is the:",
+     "o": [
+      "AV node",
+      "SA node",
+      "Bundle of His",
+      "Purkinje fibres"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العقدة الجيبية الأذينية هي منظم النبض الطبيعي لأنها أسرع معدل تفريغ."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The SA node is located:",
+     "o": [
+      "At the base of the right atrium near the septum",
+      "In the right atrium at the opening of the superior vena cava",
+      "In the interventricular septum",
+      "In the left atrium"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العقدة الجيبية في الأذين الأيمن عند فتحة الوريد الأجوف العلوي، ومعدلها 90–110 نبضة/دقيقة."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The only conducting pathway between atria and ventricles is the:",
+     "o": [
+      "AV node",
+      "SA node",
+      "Purkinje system",
+      "Bundle of His"
+     ],
+     "a": 0,
+     "why": "المحاضرة: العقدة الأذينية البطينية هي المسار الوحيد للتوصيل بين الأذينين والبطينين، ومعدلها 40–60."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The inherent rate of the AV bundle (Bundle of His) is about:",
+     "o": [
+      "90–110/min",
+      "40–60/min",
+      "20–40/min",
+      "10–20/min"
+     ],
+     "a": 2,
+     "why": "المحاضرة: معدل حزمة هيس 20–40 نبضة/دقيقة، والعقدة الأذينية البطينية 40–60، والجيبية 90–110."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The P wave of the ECG represents:",
+     "o": [
+      "Ventricular depolarization",
+      "Atrial repolarization",
+      "Ventricular repolarization",
+      "Atrial depolarization"
+     ],
+     "a": 3,
+     "why": "المحاضرة: P = إزالة استقطاب الأذينين، QRS = إزالة استقطاب البطينين، T = إعادة استقطاب البطينين."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "About what percentage of ventricular filling occurs passively before atrial systole?",
+     "o": [
+      "20%",
+      "50%",
+      "100%",
+      "80%"
+     ],
+     "a": 3,
+     "why": "المحاضرة: قبل انقباض الأذين بيكون حوالي 80% من امتلاء البطين حصل بشكل سلبي عبر الصمام المفتوح."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Parasympathetic stimulation has which effect on contractility?",
+     "o": [
+      "Positive inotropic on both atria and ventricles",
+      "No effect anywhere",
+      "Negative inotropic on atrial muscle only",
+      "Negative inotropic on ventricular muscle"
+     ],
+     "a": 2,
+     "why": "المحاضرة: نظير الودي بيقلل انقباضية عضلة الأذين، ومالوش تأثير على عضلة البطين، والودي والأدرينالين بيزودوا الانقباضية."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "At a heart rate of 75 beats/min, the duration of one cardiac cycle is:",
+     "o": [
+      "0.8 s",
+      "0.5 s",
+      "1.0 s",
+      "0.3 s"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الدورة 0.8 ثانية: انقباض 0.3 وانبساط 0.5."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The first heart sound is caused by:",
+     "o": [
+      "Closure of the aortic and pulmonary valves",
+      "Closure of the mitral and tricuspid valves at the start of ventricular systole",
+      "Opening of the AV valves",
+      "Atrial contraction"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الصوت الأول من غلق الصمامين الميترالي والثلاثي الشرف في بداية انقباض البطين، والثاني من غلق الأورطي والرئوي بعد نهاية الانقباض."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Cardiac output equals:",
+     "o": [
+      "Stroke volume ÷ heart rate",
+      "End diastolic volume × heart rate",
+      "Stroke volume × heart rate",
+      "Pulse pressure × heart rate"
+     ],
+     "a": 2,
+     "why": "المحاضرة: النتاج القلبي = حجم الضربة × معدل القلب، وحجم الضربة = حجم نهاية الانبساط − حجم نهاية الانقباض."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The average resting cardiac output in a supine adult is about:",
+     "o": [
+      "2 L/min",
+      "5 L/min",
+      "10 L/min",
+      "20 L/min"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في الراحة حوالي 5 لتر/دقيقة (70 مل × 72 نبضة)، وبيوصل 20–25 في المجهود و40 عند الرياضيين المدربين."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "An increase in heart rate raises arterial blood pressure by increasing mainly:",
+     "o": [
+      "Systolic pressure",
+      "Central venous pressure",
+      "Pulse pressure",
+      "Diastolic pressure"
+     ],
+     "a": 3,
+     "why": "المحاضرة: زيادة المعدل بترفع الانبساطي أكتر من الانقباضي لأن وقت هبوط الضغط بيقل، فالـ pulse pressure بيقل. وزيادة حجم الضربة بترفع الانقباضي أكتر."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Baroreceptors are located in:",
+     "o": [
+      "The carotid sinuses and aortic arch",
+      "The right atrium",
+      "The pulmonary artery",
+      "The renal artery"
+     ],
+     "a": 0,
+     "why": "المحاضرة: المستقبلات الضاغطة في الجيب السباتي وقوس الأورطي، وهي حساسة للشد، وبتعدّل المقاومة الطرفية ومعدل القلب وحجم الضربة."
+    }
+   ]
+  },
+  "assets/summaries/physio-nervous-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٦: Nervous System",
+   "source": "W08 nervous system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The nervous system controls body functions through:",
+     "o": [
+      "Hormones released into the blood",
+      "Sensory signals to the CNS and motor signals from it",
+      "Only voluntary movements",
+      "Only reflexes"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التحكم بيتم بنقل إشارات حسية من الأعضاء للجهاز العصبي المركزي عبر الأعصاب الواردة، وإشارات حركية من المركزي للأعضاء عبر الصادرة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Afferent nerves carry impulses:",
+     "o": [
+      "From the CNS to organs",
+      "Only within the brain",
+      "Between two muscles",
+      "From organs to the CNS"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الواردة (afferent) من العضو للمركز، والصادرة (efferent) من المركز للعضو."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The central nervous system consists of:",
+     "o": [
+      "Brain and spinal cord",
+      "Brain and spinal nerves",
+      "Spinal cord and ganglia",
+      "Cranial nerves only"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الجهاز العصبي المركزي = المخ والحبل الشوكي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is part of the brain?",
+     "o": [
+      "Spinal cord",
+      "Ganglion",
+      "Cerebellum",
+      "Peripheral nerve"
+     ],
+     "a": 2,
+     "why": "المحاضرة: المخ بيتكوّن من نصفي الكرة، وجذع المخ، والمخيخ (cerebellum)."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The number of cervical segments of the spinal cord is:",
+     "o": [
+      "5",
+      "12",
+      "8",
+      "7"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الحبل الشوكي: 8 عنقية، 12 صدرية، 5 قطنية، 5 عجزية."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The number of thoracic segments of the spinal cord is:",
+     "o": [
+      "12",
+      "8",
+      "5",
+      "10"
+     ],
+     "a": 0,
+     "why": "المحاضرة: 12 قطعة صدرية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The somatic motor nervous system controls:",
+     "o": [
+      "Cardiac muscle",
+      "Smooth muscle",
+      "Glands only",
+      "Skeletal muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الجهاز الجسدي (الإرادي) بيتحكم في العضلات الهيكلية، وبيشتغل على أساس قوس الانعكاس."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is NOT a component of the reflex arc?",
+     "o": [
+      "Sensory organ",
+      "Hormone gland",
+      "Efferent nerve",
+      "Afferent nerve"
+     ],
+     "a": 1,
+     "why": "المحاضرة: قوس الانعكاس: عضو حسي، عصب وارد، الحبل الشوكي أو المخ، عصب صادر، والعضلة المستهدفة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The reflex arc is the pathway of:",
+     "o": [
+      "Voluntary movement",
+      "Reflex action",
+      "Hormone secretion",
+      "Sensory adaptation"
+     ],
+     "a": 1,
+     "why": "المحاضرة: مسار الفعل الانعكاسي هو الـ reflex arc، والغرض منه استجابة سريعة تحافظ على الـ homeostasis."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The autonomic nervous system controls:",
+     "o": [
+      "Cardiac and smooth muscle and glands",
+      "Skeletal muscle only",
+      "Only the brain",
+      "Only sensory organs"
+     ],
+     "a": 0,
+     "why": "المحاضرة: اللاإرادي بيتحكم في عضلة القلب والعضلات الملساء والغدد (صماء وقنوية)."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The autonomic nervous system is divided into:",
+     "o": [
+      "Somatic and visceral",
+      "Central and peripheral",
+      "Sympathetic and parasympathetic",
+      "Afferent and efferent"
+     ],
+     "a": 2,
+     "why": "المحاضرة: اللاإرادي بينقسم لودي (sympathetic) ونظير ودي (parasympathetic)."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Excitability is defined as:",
+     "o": [
+      "The ability of a cell to contract",
+      "The ability to secrete hormones",
+      "The ability to conduct impulses",
+      "The ability of living cells to respond to stimuli"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الاستثارة هي قدرة الخلايا الحية على الاستجابة للمؤثرات، وأكثر الأنسجة استثارةً العصب والعضلة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "The most excitable tissues in the body are:",
+     "o": [
+      "Epithelium and connective tissue",
+      "Blood and lymph",
+      "Bone and cartilage",
+      "Nerve and muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أكثر الأنسجة استثارةً هي العصب والعضلة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "An action potential is:",
+     "o": [
+      "A slow change in hormone level",
+      "A permanent depolarization",
+      "A series of rapid changes in membrane potential after an adequate stimulus",
+      "A muscle contraction"
+     ],
+     "a": 2,
+     "why": "المحاضرة: جهد الفعل رسالة كهربية، وهو سلسلة تغييرات سريعة في جهد الغشاء بعد تنبيه كافٍ."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The resting membrane potential depends mainly on the distribution of:",
+     "o": [
+      "Ions across the cell membrane",
+      "Glucose and fat",
+      "Proteins in the blood",
+      "Hormones in plasma"
+     ],
+     "a": 0,
+     "why": "المحاضرة: جهد الغشاء بيعتمد على توزيع الأيونات: البوتاسيوم والبروتين والفوسفات جوّه، والصوديوم والكلوريد والبيكربونات برّا."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which ion is mainly concentrated inside the cell?",
+     "o": [
+      "Sodium",
+      "Potassium",
+      "Chloride",
+      "Bicarbonate"
+     ],
+     "a": 1,
+     "why": "المحاضرة: البوتاسيوم والبروتين والفوسفات داخل الخلية، والصوديوم والكلوريد والبيكربونات خارجها."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Voluntary functions of the body are controlled by the:",
+     "o": [
+      "Autonomic nervous system",
+      "Sympathetic system only",
+      "Somatic motor nervous system",
+      "Parasympathetic system only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الجهاز الجسدي هو المسؤول عن الوظايف الإرادية زي تحكم العضلات الهيكلية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The reflex arc keeps the body in:",
+     "o": [
+      "A state of stress",
+      "Homeostasis",
+      "Constant contraction",
+      "Constant relaxation"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الفعل الانعكاسي استجابة لمؤثر داخلي أو خارجي للحفاظ على الـ homeostasis."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The efferent nerve of a reflex arc carries impulses:",
+     "o": [
+      "From the sensory organ to the CNS",
+      "Within the spinal cord only",
+      "From muscle to muscle",
+      "From the CNS to the target muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: العصب الصادر بيوصل الإشارة من الحبل الشوكي أو المخ للعضلة المستهدفة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of the following belongs to the involuntary nervous system?",
+     "o": [
+      "Sympathetic nerves",
+      "Somatic motor nerves",
+      "Cranial sensory nerves",
+      "Motor nerves to skeletal muscle"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الودي جزء من الجهاز اللاإرادي اللي بيتحكم في القلب والعضلات الملساء والغدد."
+    }
+   ]
   }
  }
 }
