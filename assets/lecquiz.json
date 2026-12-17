@@ -3458,6 +3458,272 @@
     }
    ]
   },
+  "assets/summaries/ethics-lecture-04-standards-of-practice.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٤: Standards of Practice",
+   "source": "W05 Nursing ethics lec 4.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A standard is best defined as:",
+     "o": [
+      "A punishment for mistakes",
+      "An expected and achievable level of performance against which actual performance can be compared",
+      "A personal opinion about care",
+      "A type of hospital license"
+     ],
+     "a": 1,
+     "why": "المعيار هو مستوى أداء متوقع ويمكن الوصول له، وبنقارن بيه الأداء الفعلي."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "A standard can also be described as:",
+     "o": [
+      "A suggestion that can be ignored",
+      "A description of the patient's disease",
+      "A list of staff names",
+      "Mandatory activities, actions, rules or regulations that give policies a support structure and specific direction"
+     ],
+     "a": 3,
+     "why": "المعايير كمان بتتعرّف كأنشطة وأفعال وقواعد ولوائح إلزامية، بتدي السياسات هيكل داعم واتجاه محدد."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Professional standards are:",
+     "o": [
+      "Statements about levels of performance that nurses are required to achieve in their practice",
+      "Optional targets for senior nurses only",
+      "Rules made by patients",
+      "Ideas that change every week"
+     ],
+     "a": 0,
+     "why": "المعايير المهنية هي بيانات عن مستويات الأداء المطلوب من الممرضة تحققها في ممارستها."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is one of the principles of standards?",
+     "o": [
+      "They should be kept secret from the public",
+      "They should change every month",
+      "They should be based on clear definitions of professional scope and accountability",
+      "They should only cover documentation"
+     ],
+     "a": 2,
+     "why": "من مبادئ المعايير إنها تتحقق من هدف واضح، وتتبني على تعريفات واضحة لنطاق المهنة والمساءلة، وتكون واسعة ومرنة بما يسمح بالابتكار والنمو والتغيير."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Standards should be sufficiently broad and flexible to:",
+     "o": [
+      "Prevent any change in practice",
+      "Permit freedom for innovation, creativity, growth and change",
+      "Limit the nurse's role",
+      "Avoid patient involvement"
+     ],
+     "a": 1,
+     "why": "المرونة في المعايير بتسمح بالابتكار والإبداع والنمو والتغيير مع الحفاظ على الهدف."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "For the nurse practitioner, standards are a source of:",
+     "o": [
+      "Extra income",
+      "Competition with colleagues",
+      "Patient complaints",
+      "Legal protection"
+     ],
+     "a": 3,
+     "why": "المعايير مصدر حماية قانونية للممرضة الممارسة، وبتدي المريض مقياسًا لجودة الرعاية اللي بياخدها."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Standards provide the patient with:",
+     "o": [
+      "A means of measuring the quality of care they receive",
+      "The right to change hospital policy",
+      "A guarantee of full recovery",
+      "Free treatment"
+     ],
+     "a": 0,
+     "why": "المعايير بتدي المريض وسيلة يقيس بيها جودة الرعاية اللي بياخدها."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "If a nurse deviates from the protocol, this should be:",
+     "o": [
+      "Kept between the nurse and a colleague",
+      "Reported only verbally at the end of the shift",
+      "Documented in the patient's chart with clear, concise statements of the decisions, actions and reasons",
+      "Ignored if the patient is fine"
+     ],
+     "a": 2,
+     "why": "أي انحراف عن البروتوكول لازم يتوثق في ملف المريض ببيانات واضحة ومختصرة عن قرارات الممرضة وأفعالها وأسباب الانحراف."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following is a source of nursing care standards?",
+     "o": [
+      "Patient relatives",
+      "Professional organizations",
+      "Social media pages",
+      "Insurance advertisements"
+     ],
+     "a": 1,
+     "why": "مصادر معايير الرعاية التمريضية: المنظمات المهنية، وجهات الترخيص والتشريع، والمؤسسات الصحية، والأقسام، والوحدات الحكومية، والخبرة الشخصية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Licensing bodies and statutory bodies are:",
+     "o": [
+      "Not related to standards at all",
+      "Only responsible for salaries",
+      "The only source of standards",
+      "A source of nursing care standards"
+     ],
+     "a": 3,
+     "why": "جهات الترخيص والجهات التشريعية من مصادر معايير الرعاية، زي ما إن في مصر نقابة/كلية المسجلين مسؤولة عن وضع ومتابعة وتطبيق معايير الممارسة وأخلاقيات المهنة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Personal experience is:",
+     "o": [
+      "A source of standards at the individual level",
+      "Not a source of standards",
+      "The only valid source of standards",
+      "A reason to ignore standards"
+     ],
+     "a": 0,
+     "why": "الخبرة الشخصية من مصادر المعايير على مستوى الفرد، بجانب المنظمات والمؤسسات والجهات الحكومية."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which of the following is a characteristic of a standard?",
+     "o": [
+      "Written in complicated language",
+      "Changed every week",
+      "Broad enough to apply to a wide variety of settings",
+      "Known only to managers"
+     ],
+     "a": 2,
+     "why": "من خصائص المعيار إنه واسع بما يكفي لتطبيقه في أماكن مختلفة، وواقعي ومقبول وقابل للتحقيق، ومفهوم وواضح، ومبني على المعرفة الحالية، وبيتراجع دوريًا."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Standards must be:",
+     "o": [
+      "Impossible to reach so nurses try harder",
+      "Realistic, acceptable and attainable",
+      "Secret and unpublished",
+      "Different for every shift"
+     ],
+     "a": 1,
+     "why": "المعيار لازم يكون واقعي ومقبول وقابل للتحقيق، وإلا مش هيتطبق."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Nursing care standards must be developed by:",
+     "o": [
+      "Members of the nursing profession",
+      "Hospital accountants",
+      "Patients' families",
+      "Insurance companies"
+     ],
+     "a": 0,
+     "why": "معايير الرعاية التمريضية لازم يضعها أعضاء مهنة التمريض نفسها، وتكون مفهومة وبصياغة غير قابلة للتفسير الغلط."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Standards must be revised:",
+     "o": [
+      "Never",
+      "Only when a mistake happens",
+      "Once every ten years",
+      "Periodically"
+     ],
+     "a": 3,
+     "why": "المعايير لازم تتراجع بشكل دوري، وتتبني على المعرفة الحالية والممارسات العلمية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Standards should be based on:",
+     "o": [
+      "Personal opinions",
+      "Old traditions only",
+      "Current knowledge and scientific practices",
+      "What is cheapest for the hospital"
+     ],
+     "a": 2,
+     "why": "المعيار لازم يكون مبنيًا على المعرفة الحالية والممارسة العلمية، مش على العادات أو الرأي الشخصي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Standard 1 (Responsibility and Accountability) states that the registered nurse is:",
+     "o": [
+      "Responsible only for tasks she delegates",
+      "Responsible for practicing safely, competently, compassionately and ethically, and accountable to the client, public, employer and profession",
+      "Accountable only to the doctor",
+      "Responsible only for documentation"
+     ],
+     "a": 1,
+     "why": "المعيار الأول: الممرضة مسؤولة إنها تمارس بأمان وكفاءة ورحمة وأخلاق، ومسؤولة قدام المريض والجمهور وصاحب العمل والمهنة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Standard 2 (Knowledge Based Practice) means the nurse practices using:",
+     "o": [
+      "Evidence-informed knowledge, skill and judgment",
+      "Instructions from other patients",
+      "Personal guesses",
+      "Hospital rumors"
+     ],
+     "a": 0,
+     "why": "المعيار التاني: الممارسة بتعتمد على معرفة مستندة للأدلة، ومهارة، وحُكم مهني."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Standard 3 (Client Centered Practice) means the nurse:",
+     "o": [
+      "Focuses on paperwork",
+      "Works only with the family",
+      "Contributes to and promotes measures that optimize client health outcomes at the individual, employer and system level",
+      "Treats all clients the same way regardless of need"
+     ],
+     "a": 2,
+     "why": "المعيار التالت: المساهمة في تدابير بتحسّن نتايج صحة المريض على مستوى الفرد وصاحب العمل والنظام."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Standard 5 (Collaboration, Consultation and Referral) requires the nurse practitioner to:",
+     "o": [
+      "Work alone to avoid disagreement",
+      "Refer every patient to the doctor immediately",
+      "Avoid consulting other specialties",
+      "Collaborate and consult with the client and inter-professional team members to optimize outcomes"
+     ],
+     "a": 3,
+     "why": "المعيار الخامس: التعاون والتشاور مع المريض وأعضاء الفريق بين التخصصات لتحسين النتايج."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
