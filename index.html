@@ -7463,6 +7463,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
   function ended(c) { return !!c.end && todayISO() > c.end; }
   var WANT = (function () { try { return new URLSearchParams(location.search).get('camp') || ''; } catch (e) { return ''; } })();
+  var TEST_CODE = 'SA7371';
   function shareLink(id) {
     var key = '';
     try { key = localStorage.getItem('camps3.key.v1') || ''; } catch (e) {}
@@ -7569,13 +7570,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var host = document.getElementById('sz-home-cards');
     var old = document.getElementById('sz-camp2-card');
     /* لحد ما صاحب المعسكر يجرّبها: القسم ظاهر لكوده هو بس */
-    var TEST_CODE = 'SA7371';
-    /* لينك معسكر (؟camp=) بيفتح المعسكر ده لأي حد، عشان اللينك يتشارك ويجيب ناس.
-       غير كده القسم لسه مقفول على كوده هو بس. */
+    /* المعسكرات مفتوحة للكل. ولينك معسكر (؟camp=) بيفتح المعسكر ده لوحده. */
     var allCamps = (data && data.camps) || [];
     var wanted = null;
     if (WANT) { for (var wi = 0; wi < allCamps.length; wi++) { if (allCamps[wi].id === WANT) { wanted = allCamps[wi]; break; } } }
-    if (myCode() !== TEST_CODE && !wanted) { if (old) old.remove(); return; }
     var camps = wanted ? [wanted] : allCamps;
     if (!host) return;
     if (!camps.length) { if (old) old.remove(); return; }
