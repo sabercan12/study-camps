@@ -3521,7 +3521,7 @@
       c = document.createElement('button');
       c.type = 'button';
       c.id = 'sz-daily-card';
-      c.innerHTML = '<span class="d-ic">\u{1F4C5}</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">50 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
+      c.innerHTML = '<span class="d-ic">امتحان</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">50 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
       c.addEventListener('click', open);
     }
     if (c.parentNode !== secs) secs.appendChild(c);
@@ -3781,12 +3781,12 @@
   function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
-  function initials(name) {
+  /* الاسم الأول بس — مفيش اسم كامل ومفيش أي حاجة تانية */
+  function firstName(name) {
     var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-    var s = parts.map(function (p) { return p.charAt(0); }).join('');
-    return s.slice(0, 2) || '؟';
+    return parts[0] || '؟';
   }
-  function label(row) { return SHOW_NAMES ? (row.n || initials(row.n)) : (row.i || initials(row.n)); }
+  function label(row) { return (SHOW_NAMES && row.n) ? row.n : (row.i || firstName(row.n)); }
 
   function panel() {
     var p = document.getElementById('sz-rank-panel');
@@ -3828,7 +3828,8 @@
     if (myIdx >= 0) {
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
-      mine.appendChild(el('div', 's', rows[myIdx].s == null ? ('من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')) : ('نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين'))));
+      var who = rows.length === 1 ? 'لوحدك لسه' : ('من ' + rows.length + ' لاعبين');
+      mine.appendChild(el('div', 's', rows[myIdx].s == null ? who : ('نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 ' + who)));
       if (rows[myIdx].st) mine.appendChild(el('div', 's', 'ستريكك ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
     } else {
       mine.appendChild(el('div', 'l', 'مركزك'));
@@ -3849,7 +3850,7 @@
       list.appendChild(r);
     });
     b.appendChild(list);
-    b.appendChild(el('p', 'sz-r-note', SHOW_NAMES ? '' : 'الاسم هنا أول حرفين بس، ومفيش أي بيانات تانية عن حد.'));
+    b.appendChild(el('p', 'sz-r-note', SHOW_NAMES ? '' : 'الاسم الأول بس، ومفيش أي بيانات تانية عن حد.'));
   }
 
   function open() {
@@ -3878,7 +3879,7 @@
     btn.type = 'button';
     btn.className = 'sz-hdr-btn sz-rank-btn';
     btn.setAttribute('aria-label', 'ترتيب');
-    var ic = el('span', 'sz-hdr-ic', '\u{1F3C6}');
+    var ic = el('span', 'sz-hdr-ic', '');
     var lb = el('span', 'sz-hdr-lb', 'ترتيب');
     btn.appendChild(ic); btn.appendChild(lb);
     btn.addEventListener('click', open);
