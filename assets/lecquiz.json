@@ -3192,6 +3192,272 @@
     }
    ]
   },
+  "assets/summaries/ethics-lecture-03-code-of-ethics.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٣: The Nursing Code of Ethics",
+   "source": "W03 Nursing_Ethics_Code_of_Ethics.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A nursing code of ethics is:",
+     "o": [
+      "A list of hospital rules made by the manager",
+      "A formal written statement of a profession's values and ethical standards",
+      "A personal diary of the nurse",
+      "A law passed by the government"
+     ],
+     "a": 1,
+     "why": "مدونة الأخلاقيات هي بيان رسمي مكتوب لقيم المهنة ومعاييرها الأخلاقية، وبتعتبر معيار أخلاقي غير قابل للتفاوض في ممارسة التمريض."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is a primary function of the code of ethics?",
+     "o": [
+      "Informing the public about the minimum standards of nursing conduct",
+      "Increasing the nurse's salary",
+      "Replacing clinical training",
+      "Limiting the number of patients per nurse"
+     ],
+     "a": 0,
+     "why": "من وظايف المدونة: إنها تعرّف الجمهور بالحد الأدنى لمعايير سلوك التمريض، وبتوفر إطار للمساءلة المهنية والتنظيم الذاتي، وبتوجه الممرضة في حل المعضلات الأخلاقية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of the following is one of the four primary elements of the ICN code of ethics?",
+     "o": [
+      "Nurses and hospital administration",
+      "Nurses and insurance",
+      "Nurses and People",
+      "Nurses and technology"
+     ],
+     "a": 2,
+     "why": "عناصر كود ICN الأربعة: Nurses and People وNurses and Practice وNurses and the Profession وNurses and Co-workers."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Under the element \"Nurses and People\", the nurse's primary responsibility is to:",
+     "o": [
+      "The physician",
+      "People requiring nursing care",
+      "The hospital budget",
+      "The insurance company"
+     ],
+     "a": 1,
+     "why": "المسؤولية الأساسية للممرضة ناحية الناس اللي محتاجين رعاية تمريضية، في بيئة بتحترم حقوق الإنسان والعادات والمعتقدات الروحية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The element \"Nurses and Practice\" requires the nurse to:",
+     "o": [
+      "Delegate all care to assistants",
+      "Follow orders without question",
+      "Avoid continuing education",
+      "Maintain personal responsibility for nursing practice and competence"
+     ],
+     "a": 3,
+     "why": "الممرضة مسؤولة شخصيًا عن ممارستها وكفاءتها، ولازم تتأكد إن الرعاية مطابقة للمعايير الأخلاقية وقواعد السلامة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The element \"Nurses and the Profession\" includes:",
+     "o": [
+      "Playing a major role in establishing standards of clinical practice and research",
+      "Collecting payments from patients",
+      "Managing the hospital cafeteria",
+      "Supervising the cleaning staff"
+     ],
+     "a": 0,
+     "why": "الممرضة بتشارك في وضع معايير الممارسة والبحث، وفي تطوير جسم معرفي مهني قائم على الأدلة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Under \"Nurses and Co-workers\", the nurse should:",
+     "o": [
+      "Compete with colleagues for shifts",
+      "Avoid communicating with the team",
+      "Maintain collaborative and respectful relationships, and act to safeguard individuals when care is endangered",
+      "Report colleagues only to the manager"
+     ],
+     "a": 2,
+     "why": "التعاون والاحترام مع زملاء العمل، مع اتخاذ الإجراء المناسب لحماية الأفراد لما تكون الرعاية في خطر."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Provision 1 of the code states that the nurse practices with:",
+     "o": [
+      "Strict obedience to hospital policy",
+      "Compassion and respect for the inherent dignity, worth and uniqueness of every individual, free from prejudice",
+      "Priority to patients who pay more",
+      "Distance from the patient's family"
+     ],
+     "a": 1,
+     "why": "البند الأول: الممرضة بتمارس عملها برحمة واحترام للكرامة والقيمة والتفرد لكل إنسان، من غير تحيّز حسب الحالة الاجتماعية أو الاقتصادية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "According to Provision 2, the nurse's primary commitment is to:",
+     "o": [
+      "The attending physician",
+      "Hospital administration",
+      "Insurance companies",
+      "The patient, whether an individual, family, group, community or population"
+     ],
+     "a": 3,
+     "why": "البند التاني: الالتزام الأساسي للممرضة ناحية المريض، فرد أو أسرة أو مجموعة أو مجتمع أو شعب."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Provision 3 (patient advocacy) means the nurse:",
+     "o": [
+      "Promotes, advocates for and protects patient rights, health and safety, including privacy and confidentiality",
+      "Decides instead of the patient",
+      "Keeps information to speed up care",
+      "Avoids involving the family"
+     ],
+     "a": 0,
+     "why": "البند التالت: الممرضة بتعزز وتدافع وتحمي حقوق المريض وصحته وسلامته، وبتحافظ على خصوصيته وسريته في كل الأماكن."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Provision 4 states that the nurse has:",
+     "o": [
+      "No responsibility for her actions",
+      "Responsibility only when supervised",
+      "Authority, accountability and responsibility for nursing practice",
+      "Responsibility only for documentation"
+     ],
+     "a": 2,
+     "why": "البند الرابع: للممرضة سلطة ومساءلة ومسؤولية عن ممارسة التمريض، وبتاخد قرارات وتتصرف بما يتوافق مع التزامها بتقديم رعاية مثلى."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Provision 5 states that the nurse owes the same duties to self as to others, including:",
+     "o": [
+      "Working without breaks",
+      "Promoting health, preserving integrity and maintaining competence",
+      "Taking extra shifts",
+      "Avoiding personal development"
+     ],
+     "a": 1,
+     "why": "البند الخامس: نفس الواجبات اللي للممرضة على غيرها عليها على نفسها، ومنها تعزيز صحتها والحفاظ على نزاهتها والحفاظ على كفاءتها."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Provision 6 states that the nurse should:",
+     "o": [
+      "Establish, maintain and improve the ethical environment of the work setting",
+      "Avoid changing anything at work",
+      "Focus on paperwork only",
+      "Leave ethical issues to managers"
+     ],
+     "a": 0,
+     "why": "البند السادس: الممرضة بتبني وتحافظ وتحسّن البيئة الأخلاقية في مكان العمل، عشان تتوفر رعاية صحية آمنة وعالية الجودة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Provision 7 (advancement of the profession) includes:",
+     "o": [
+      "Only clinical work",
+      "Only administrative duties",
+      "Research, scholarly inquiry, professional standards development and policy generation",
+      "Only teaching students"
+     ],
+     "a": 2,
+     "why": "البند السابع: الممرضة بتطوّر المهنة عن طريق البحث والاستقصاء العلمي وتطوير المعايير المهنية وصناعة السياسات."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Reporting substandard care when the nurse identifies unsafe practice is an example of:",
+     "o": [
+      "Moral distress",
+      "Advocacy for patient safety",
+      "Accountability to the manager",
+      "Confidentiality"
+     ],
+     "a": 1,
+     "why": "الإبلاغ عن رعاية دون المستوى هو مناداة بحقوق المريض وحمايته، وده جوهر الـ advocacy في الممارسة الإكلينيكية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Moral distress is:",
+     "o": [
+      "Being tired after a night shift",
+      "Disagreeing with a colleague",
+      "Forgetting a procedure",
+      "An emotional state when the nurse knows the ethical action but feels unable to perform it because of constraints"
+     ],
+     "a": 3,
+     "why": "الضيق الأخلاقي حالة انفعالية بتحصل لما الممرضة تعرف الصح أخلاقيًا لكن حاسة إنها مش قادرة تعمله بسبب قيود، وبيتعامل معاه بالتأمل الأخلاقي والدعم المهني."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Compared with ethical principles, the code of ethics is:",
+     "o": [
+      "A profession-specific set of written guidelines, while principles are universal concepts",
+      "Exactly the same thing",
+      "Only about punishment",
+      "A law for patients"
+     ],
+     "a": 0,
+     "why": "المبادئ الأخلاقية مفاهيم فلسفية عالمية (استقلالية، عدالة، إحسان)، أما المدونة فإرشادات خاصة بالمهنة زي كود ANA وICN، وهدفها المساءلة المهنية وثقة الجمهور."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The primary goal of the professional code of ethics is to:",
+     "o": [
+      "Increase hospital profits",
+      "Replace the law",
+      "Establish professional accountability and public trust",
+      "Reduce the number of nurses"
+     ],
+     "a": 2,
+     "why": "هدف المدونة الأساسي إنها تثبت المساءلة المهنية وثقة الجمهور، وبتستخدم لتنظيم الممارسة والسلوك المهني."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Regarding accountability for delegated tasks, the code teaches that:",
+     "o": [
+      "The nurse is never accountable for assistants",
+      "The nurse retains accountability for actions delegated to nursing assistants",
+      "The assistant is fully accountable and the nurse is free",
+      "Accountability belongs to the hospital only"
+     ],
+     "a": 1,
+     "why": "الممرضة بتفضل مسؤولة عن المهام اللي بتفوضها للعاملين معاها، فالمسؤولية مش بتتقل لغيرها بالتفويض."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The code of ethics applies:",
+     "o": [
+      "Only in the emergency room",
+      "Only during surgery",
+      "Only in teaching hospitals",
+      "Continuously across all practice settings"
+     ],
+     "a": 3,
+     "why": "المدونة سارية بشكل مستمر في كل أماكن الممارسة، مش بس في الطوارئ أو العمليات."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
