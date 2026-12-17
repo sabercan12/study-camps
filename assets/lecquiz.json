@@ -11969,6 +11969,272 @@
      "why": "الأدوار: Caregiver (مساعدة المريض يرجع صحته)، Advocate (حماية الحقوق الإنسانية والقانونية ومساعدته يطالب بيها مع مراعاة دينه وثقافته)، Educator (شرح المفاهيم وعرض عملي للعناية الذاتية)، Communicator، ومعاهم الاستقلالية والمسؤولية المهنية والقانونية."
     }
    ]
+  },
+  "assets/summaries/nursing-human-needs-v1.pdf": {
+   "title": "تمريض — المحاضرة ٥: Human Needs",
+   "source": "AHN1111 Fundamentals of Nursing I — Human Needs",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Human needs are best defined as:",
+     "o": [
+      "Wishes that improve comfort but are not necessary",
+      "Only the physical requirements for survival",
+      "The demands a patient makes on the nursing staff",
+      "Conditions or requirements individuals seek to fulfil to maintain life, health, safety, psychological well-being, social relationships and personal development"
+     ],
+     "a": 3,
+     "why": "الاحتياجات شروط أو متطلبات — مش رغبات: الاحتياج لو مااتحققش بيضر، والرغبة لو مااتحقتش بتبقى خسارة بس."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of these is one of the characteristics of human needs?",
+     "o": [
+      "They are identical in every person and never change",
+      "They are universal, interrelated, individualized, dynamic and influenced by multiple factors",
+      "They are always consciously recognized by the patient",
+      "They only appear during illness"
+     ],
+     "a": 1,
+     "why": "الخصائص: عامة (كل الناس بس طرق تحقيقها مختلفة)، مترابطة، فردية، ديناميكية (بتتغير بالسن والمرض)، بتتأثر بعوامل كتير، ومش دايًما واعية — المريض ممكن مايعرفش يعبر عنها."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The five categories of human needs are:",
+     "o": [
+      "Physiological, safety and security, love and belonging, esteem, and self-actualization",
+      "Physical, mental, social, spiritual and financial",
+      "Acute, chronic, terminal, preventive and rehabilitative",
+      "Primary, secondary, tertiary, basic and complex"
+     ],
+     "a": 0,
+     "why": "الفئات الخمسة هي نفس مستويات ماسلو بس باسم «فئات»: فسيولوجية، سالمة وأمان، حب وانتماء، تقدير، وتحقيق ذات."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Maslow introduced his theory of human motivation in:",
+     "o": [
+      "1860",
+      "1907",
+      "1943",
+      "1965"
+     ],
+     "a": 2,
+     "why": "أبراهام ماسلو قدم النظرية سنة ١٩٤٣، وبتفسر دافع الإنسان وتدرج الاحتياجات من الفسيولوجية البسيطة للمعقدة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "According to Maslow, when an essential need is met:",
+     "o": [
+      "The need disappears completely and never returns",
+      "The person experiences a need on a higher level",
+      "The person returns to the lowest level",
+      "All other needs are met at the same time"
+     ],
+     "a": 1,
+     "why": "الجملة بتتسأل بالنص: لما الاحتياج الأساسي يتحقق بيظهر احتياج على مستوى أعلى — مش «بيختفي»."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The correct order of Maslow's hierarchy from the base upward is:",
+     "o": [
+      "Safety → physiological → esteem → love → self-actualization",
+      "Love and belonging → safety → physiological → esteem → self-actualization",
+      "Self-actualization → esteem → love → safety → physiological",
+      "Physiological → safety and security → love and belonging → esteem → self-actualization"
+     ],
+     "a": 3,
+     "why": "الترتيب هو إجابة كل سؤال أولوية: اللي مش بيتنفس مش جاهز لأي حاجة، والوجعان مش جاهز يتعلم."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The lecture's example of a hungry person shows that:",
+     "o": [
+      "Hunger improves the ability to learn",
+      "Cleanliness is more important than food",
+      "People are not concerned with cleanliness or learning until they are fed",
+      "People always eat before going to hospital"
+     ],
+     "a": 2,
+     "why": "مثالين المحاضرة (الجوع والوجع) بينتهوا بنفس الكلمة: «لحد ما» — لحد ما ياكل، لحد ما الوجع يخف، والقاعدة إننا نعالج اللي تحت الأول."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The five levels are grouped into three:",
+     "o": [
+      "Basic needs (physiological + safety) → psychological needs (love and belonging + esteem) → self-fulfilment needs (self-actualization)",
+      "Basic (esteem + love) → psychological (safety) → self-fulfilment (physiological)",
+      "Basic (love) → psychological (safety + esteem) → self-fulfilment (physiological)",
+      "Basic (safety) → psychological (physiological) → self-fulfilment (esteem)"
+     ],
+     "a": 0,
+     "why": "التلات مجموعات: أساسية (فسيولوجية + سالمة)، نفسية (حب وانتماء + تقدير)، وتحقيق الذات — ودي بتساعدك تجاوب «إيه اللي في نفس المستوى؟»."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "An important clarification about the categories is that they:",
+     "o": [
+      "Must always be followed in exactly the same order in every case",
+      "Apply only to patients who are physically ill",
+      "Replace the nursing process",
+      "Are useful for understanding the patient but are not a rigid checklist — dignity or social support can become urgent at any level"
+     ],
+     "a": 3,
+     "why": "الهرم مش قانون: أثناء إجراء جارح الكرامة ممكن تبقى عاجلة، والدعم الاجتماعي ممكن يبقى أساسي للشفاء — الترتيب هو الافتراضي والتوضيح هو الاستثناء، والاتنين صح مع بعض."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Primary needs differ from secondary needs in that primary needs:",
+     "o": [
+      "Are only needed by children",
+      "Must be met to sustain life, while secondary needs give quality to life",
+      "Give quality of life while secondary ones sustain life",
+      "Can always be postponed safely"
+     ],
+     "a": 1,
+     "why": "الأولية (هوا ومية وأكل وإخراج وحرارة) لو ناقصة الإنسان يموت؛ والثانوية (نوم وراحة ونشاط وتمرين وإشباع جنسي) لو ناقصة حياته تبقى أقل جودة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which statement about the need for air is correct?",
+     "o": [
+      "It is less urgent than the need for food",
+      "It can be postponed until after teaching the patient",
+      "Oxygen is the most essential survival need, and without it circulating in the blood the person dies within minutes",
+      "It is only assessed when the patient complains"
+     ],
+     "a": 2,
+     "why": "الأكسجين أهم احتياج وبيتقاس بالدقايق، والممرض بيقيّم حالة الأكسجين باستمرار مش بيستنى شكوى؛ والتهديدات: الربو، الشلل، الإفرازات، وضعف الدورة."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Nursing activities that help meet the need for water and fluids include:",
+     "o": [
+      "Measuring intake and output, weighing the client daily, and observing intravenous infusion",
+      "Giving an enema and catheterizing the patient",
+      "Providing a warm bath and a back rub",
+      "Teaching the client to walk with crutches"
+     ],
+     "a": 0,
+     "why": "الداخل والخارج، والوزن اليومي (بيكشف السوائل اللي مش باينة)، ومراقبة المحلول الوريدي — والحالات المحتاجة مساعدة: فقدان الوعي، عدم القدرة على البلع، المرض النفسي الشديد، فشل الكلى، والجفاف."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which two opposite threats to the need for food are listed together?",
+     "o": [
+      "Food allergy and tube feeding",
+      "Refusal to eat and overeating",
+      "Nausea and calorie counting",
+      "Chewing difficulty and weight gain"
+     ],
+     "a": 1,
+     "why": "رفض الأكل والأكل الزيادة على نفس القايمة — احتياج واحد وتهديدين متعاكسين، ومعاهم العادات السيئة وعدم المضغ أو البلع والغثيان والقيء والحساسية."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "According to the lecture, which organ eliminates what?",
+     "o": [
+      "The kidneys eliminate carbon dioxide and the lungs eliminate electrolytes",
+      "The skin eliminates solid wastes and the intestines eliminate sodium",
+      "The lungs eliminate solid wastes and the kidneys eliminate water only",
+      "The lungs eliminate carbon dioxide and water, the skin water and sodium, the kidneys fluids and electrolytes, and the intestines solid wastes and fluids"
+     ],
+     "a": 3,
+     "why": "الأربعة دول بيتسألوا كسؤال «إيه اللي بيطرده كل عضو؟»: رئتين CO₂ ومية، جلد مية وصوديوم، كلى سوائل وأملاح، وأمعاء فضلات صلبة وسوائل."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which statement about sleep and rest is correct?",
+     "o": [
+      "The absence of sleep is not immediately life threatening, but sleep deficit exaggerates some forms of mental illness",
+      "Sleep loss kills within minutes like oxygen loss",
+      "Sleep needs are identical for everyone at every age",
+      "Sleep is a primary need without which the person dies"
+     ],
+     "a": 0,
+     "why": "النوم مهم للصحة بس قلته مش خطر فوري زي الأكسجين؛ الكمية بتختلف بالحمل والسن والصحة، ونقص النوم بيضاعف بعض الأمراض النفسية — والتدخلات: بيئة آمنة هادية، مساج للظهر، حمام دافي، لبن دافي، وأدوية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Turning an immobilized patient frequently is important because it prevents:",
+     "o": [
+      "Only pressure ulcers",
+      "Only chest infection",
+      "Lung problems, skin breakdown, circulatory problems, bowel obstruction and pressure ulcers",
+      "Only muscle weakness"
+     ],
+     "a": 2,
+     "why": "التقليب بيمنع خمس مشاكل مرة واحدة: رئة وجلد ودورة وأمعاء وقرح ضغط — والحركة مش شرط للبقاء، لكن التمرين لازم للصحة المثلى."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The need for sexual satisfaction differs from the other physiologic needs because it is:",
+     "o": [
+      "Not a human need at all",
+      "Vital to the survival of the individual",
+      "Only relevant after self-actualization",
+      "Not vital to the survival of the individual, but vital to the survival of the species"
+     ],
+     "a": 3,
+     "why": "الجنس مش ضروري لبقاء الفرد لكنه ضروري لبقاء النوع، والممرض لازم يكون واعي بقضايا الجنسية وقت الرعاية لأن المريض ممكن يناقش مشاكل جنسية في التقييم."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Threats to temperature regulation include:",
+     "o": [
+      "Only exposure to cold weather",
+      "Excessive external heat or cold, severe burns, and high internal fever in response to infection",
+      "Only a high fever",
+      "Only burns"
+     ],
+     "a": 1,
+     "why": "تهديدات تنظيم الحرارة: حر أو برد شديد من بره، حروق شديدة، وحمى داخلية من عدوى — والتدخلات متابعة الحرارة وعلاج آثار الضرر الحراري."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Nursing is described in this lecture as:",
+     "o": [
+      "A helping relationship concerned with the client's physical, spiritual and psychological needs, addressed by priority",
+      "A set of technical procedures only",
+      "A medical specialty that diagnoses disease",
+      "A service limited to physical care"
+     ],
+     "a": 0,
+     "why": "التمريض عالقة مساعدة، وكتير منه مساعدة في الاحتياجات الأساسية اللي المريض مايقدرش يحققها لوحده، وبتترتب بالأولوية — وهنا الهرم بيبقى أداة إكلينيكية مش نظرية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Why does the nurse study human needs? The lecture's chain is:",
+     "o": [
+      "Needs are part of the exam only",
+      "Needs help the nurse write the medical diagnosis",
+      "The need becomes a problem → the problem becomes a priority → the priority becomes an intervention, then outcomes are evaluated",
+      "Needs replace the care plan"
+     ],
+     "a": 2,
+     "why": "السلسلة: تحديد المشاكل ← ترتيب الأولويات ← تخطيط التدخلات ← تقييم النتائج — الفئات هي المفردات، والهرم هو الترتيب، والعملية التمريضية هي مكان الاستخدام."
+    }
+   ]
   }
  }
 }
