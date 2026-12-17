@@ -3150,5 +3150,326 @@
 })();
 </script>
 
+<style id="sz-daily-css">
+  /* امتحان اليوم: كارت في الرئيسية، ولوحة كاملة للأسئلة */
+  #sz-daily-card{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfe5da;border-radius:14px;padding:11px 13px;margin:0 0 10px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer}
+  #sz-daily-card .d-ic{font-size:20px;line-height:1}
+  #sz-daily-card .d-tx{flex:1}
+  #sz-daily-card .d-t{display:block;font-size:13.5px;font-weight:800;color:#0f5132}
+  #sz-daily-card .d-s{display:block;font-size:11.5px;color:#4a6572;margin-top:2px}
+  #sz-daily-card .d-go{color:#7d9a8f;font-size:16px}
+  #sz-daily-panel{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;background:#eef4f0}
+  #sz-daily-panel.is-open{display:flex}
+  .sz-d-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #d7e9df}
+  .sz-d-top strong{font-size:18px;font-weight:700;color:#0f5132;flex:1}
+  .sz-d-back{border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 12px;cursor:pointer}
+  .sz-d-body{flex:1;overflow:auto;padding:14px 14px 40px}
+  .sz-d-card{background:#fff;border:1px solid #dfeae3;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+  .sz-d-h{font-size:15px;font-weight:800;color:#0f5132;margin:0 0 6px}
+  .sz-d-p{font-size:13px;line-height:1.9;color:#3d5b52;margin:0 0 10px}
+  .sz-d-btn{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:11px 20px;cursor:pointer}
+  .sz-d-btn.is-ghost{background:#f2fbf6;color:#0f5132;border:1px solid #9ecdb6}
+  .sz-d-q{font-size:14.5px;line-height:1.8;color:#12312a;margin:0 0 10px;direction:ltr;text-align:left}
+  .sz-d-opt{display:block;width:100%;box-sizing:border-box;text-align:left;direction:ltr;background:#f8fcf9;border:1.5px solid #d7e5dd;border-radius:11px;padding:10px 12px;margin:0 0 8px;font-family:inherit;font-size:13.5px;line-height:1.6;color:#12312a;cursor:pointer}
+  .sz-d-opt.is-pick{border-color:#0f5132;background:#eaf7ef}
+  .sz-d-opt.is-right{border-color:#1a7f45;background:#e8f7ee}
+  .sz-d-opt.is-wrong{border-color:#b3261e;background:#fdecea}
+  .sz-d-opt:disabled{cursor:default}
+  .sz-d-prog{font-size:11.5px;color:#4a6572;margin:0 0 8px}
+  .sz-d-score{font-size:34px;font-weight:800;color:#0f5132;line-height:1.1;margin:2px 0 6px}
+  .sz-d-rank{font-size:13px;line-height:1.9;color:#3d5b52}
+  .sz-d-exp{direction:rtl;text-align:right;font-size:12px;line-height:1.85;color:#4a6572;background:#f6fafb;border-radius:9px;padding:8px 10px;margin:2px 0 0}
+  .sz-d-rev{margin:0 0 14px;page-break-inside:avoid}
+  .sz-d-rev .q{direction:ltr;text-align:left;font-weight:700;font-size:13px;color:#12312a;margin:0 0 4px}
+  .sz-d-rev .a{font-size:12.5px;color:#0f5132}
+  .sz-d-rev .a.bad{color:#b3261e}
+  html[data-sz-theme="dark"] #sz-daily-card{background:#0f1d18;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-d-card{background:#0f1d18;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-d-opt{background:#12281f;border-color:#24463a;color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-d-q{color:#e4f1e9}
+</style>
+<script>
+/* امتحان اليوم: ١٠ أسئلة من بنك صاحب التطبيق نفسه، نفس الأسئلة للكل في نفس اليوم،
+   مرة واحدة في اليوم على كل جهاز. الترتيب بيتحسب من عدّادات عامة (خدمة العدّ اللي
+   مستخدمة أصلاً) من غير أي اسم ولا بيانات، فكل واحد بيشوف مكانه هو بس. */
+(function () {
+  var DAY_KEY = 'camps3.daily.v1';
+  var VIS = 'camps3.visitor.v1';
+  var QUIZ = './assets/exams.json', BANK = './assets/qbank.json';
+  var ABACUS = 'https://abacus.jasoncameron.dev';
+  var SUBJECTS = [
+    { id: 'fanda', bank: 'fund', name: 'أساسيات التمريض' },
+    { id: 'micro', bank: 'micro', name: 'مايكروبيولوجي ومكافحة العدوى' },
+    { id: 'ethics', bank: 'ethics', name: 'أخلاقيات المهنة' },
+    { id: 'physio', bank: 'physio', name: 'فسيولوجي' },
+    { id: 'english', bank: 'english', name: 'لغة إنجليزية' }
+  ];
+  var N = 10;
+  var cache = { day: null, items: null, state: 'idle' };
+  var played = null;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+
+  /* تاريخ القاهرة، مش تاريخ الجهاز */
+  function dayKey() {
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' });
+      return f.format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+  }
+  function msToNextDay() {
+    var now = new Date();
+    var next = new Date(now);
+    next.setHours(24, 0, 0, 0);
+    return next.getTime() - now.getTime();
+  }
+  function untilText() {
+    var ms = msToNextDay();
+    var h = Math.floor(ms / 3600000), m = Math.round((ms % 3600000) / 60000);
+    if (h <= 0) return m + ' دقيقة';
+    return h + ' ساعة و' + m + ' دقيقة';
+  }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG').format(n); } catch (e) { return String(n); } }
+
+  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  function pickSubject(day) { return SUBJECTS[hashStr(day) % SUBJECTS.length]; }
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+  function poolFor(day, subj) {
+    var want = { exams: null, bank: null };
+    return Promise.all([
+      fetch(QUIZ, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(BANK, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      var out = [], seen = {};
+      function add(q, options, answer, explain) {
+        if (!q || !options || options.length < 4 || typeof answer !== 'number' || answer < 0 || answer >= options.length) return;
+        var k = norm(q).slice(0, 90);
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push({ q: q, o: options.slice(0, 4), a: answer, why: explain || '' });
+      }
+      var ex = res[0], bank = res[1];
+      if (ex && ex.subjects) {
+        for (var i = 0; i < ex.subjects.length; i++) {
+          var s = ex.subjects[i];
+          if (s.subject !== subj.id) continue;
+          (s.exams || []).forEach(function (e) {
+            (e.mcq || []).forEach(function (m) { add(m.q, m.options, m.answer, m.explain); });
+          });
+        }
+      }
+      if (bank && bank.subjects) {
+        for (var j = 0; j < bank.subjects.length; j++) {
+          var b = bank.subjects[j];
+          if (b.id !== subj.bank) continue;
+          (b.q || []).forEach(function (q) {
+            if (q.k !== 'mcq' || !q.o || q.o.length < 4) return;
+            if (typeof q.a !== 'number' || q.na) return;
+            add(q.t, q.o, q.a, q.why);
+          });
+        }
+      }
+      return out;
+    });
+  }
+
+  function build(day, subj, pool) {
+    var r = rng(hashStr('sz-daily-' + day));
+    var arr = pool.slice();
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    var picked = arr.slice(0, Math.min(N, arr.length));
+    /* ترتيب الاختيارات ثابت للكل في نفس اليوم، ومحدش بيتغيّر عشوائي لكل واحد */
+    picked.forEach(function (q, idx) {
+      var rr = rng(hashStr(day + '|' + idx));
+      var order = q.o.map(function (t, k) { return k; });
+      for (var i2 = order.length - 1; i2 > 0; i2--) { var j2 = Math.floor(rr() * (i2 + 1)); var t2 = order[i2]; order[i2] = order[j2]; order[j2] = t2; }
+      q.o = order.map(function (k) { return q.o[k]; });
+      q.a = order.indexOf(q.a);
+    });
+    return picked;
+  }
+
+  function bucket(day, score) { return 'saber-daily/' + day + '-s' + score; }
+  function bucketUrl(day, score) { return ABACUS + '/get/' + bucket(day, score); }
+
+  function readBoard(day) {
+    var jobs = [];
+    for (var s = 0; s <= N; s++) {
+      jobs.push(fetch(bucketUrl(day, s), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (j) { return (j && j.value) || 0; }).catch(function () { return 0; }));
+    }
+    return Promise.all(jobs);
+  }
+  function hitBucket(day, score) {
+    return fetch(ABACUS + '/hit/' + bucket(day, score), { cache: 'no-store' }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  /* ------- الواجهة ------- */
+  function panel() {
+    var p = document.getElementById('sz-daily-panel');
+    if (p) return p;
+    p = document.createElement('div');
+    p.id = 'sz-daily-panel';
+    p.setAttribute('dir', 'rtl');
+    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-d-close">\u2192 رجوع</button><strong>امتحان اليوم</strong></div><div class="sz-d-body" id="sz-d-body"></div>';
+    document.body.appendChild(p);
+    p.querySelector('#sz-d-close').addEventListener('click', function () {
+      p.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
+    return p;
+  }
+  function open() {
+    var p = panel();
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    render();
+  }
+
+  function body() { return panel().querySelector('#sz-d-body'); }
+
+  function render() {
+    var b = body();
+    b.innerHTML = '';
+    var day = dayKey();
+    var subj = pickSubject(day);
+    played = null;
+    try { played = JSON.parse(ls(DAY_KEY) || 'null'); } catch (e) {}
+    if (played && played.d === day) { renderResult(b, day, subj, played); return; }
+    renderIntro(b, day, subj);
+  }
+
+  function renderIntro(b, day, subj) {
+    var card = el('div', 'sz-d-card');
+    card.appendChild(el('div', 'sz-d-h', 'امتحان النهاردة: ' + subj.name));
+    card.appendChild(el('p', 'sz-d-p', '١٠ أسئلة اختيار من متعدد من أسئلة المحاضرات والامتحانات، بتاخد دقيقتين تقريبًا. نفس الأسئلة لكل الناس النهاردة، ومرة واحدة في اليوم.'));
+    var go = el('button', 'sz-d-btn', 'ابدأ');
+    go.type = 'button';
+    go.addEventListener('click', function () { start(b, day, subj, go); });
+    card.appendChild(go);
+    b.appendChild(card);
+  }
+
+  function start(b, day, subj, btn) {
+    btn.disabled = true;
+    btn.textContent = 'بنجهّز الأسئلة…';
+    poolFor(day, subj).then(function (pool) {
+      if (!pool || pool.length < N) {
+        b.innerHTML = '';
+        var c = el('div', 'sz-d-card');
+        c.appendChild(el('div', 'sz-d-h', 'مش قادرين نجهّز الأسئلة'));
+        c.appendChild(el('p', 'sz-d-p', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
+        b.appendChild(c);
+        return;
+      }
+      var items = build(day, subj, pool);
+      ask(b, day, subj, items, 0, []);
+    });
+  }
+
+  function ask(b, day, subj, items, idx, answers) {
+    b.innerHTML = '';
+    var card = el('div', 'sz-d-card');
+    card.appendChild(el('div', 'sz-d-prog', 'سؤال ' + arNum(idx + 1) + ' من ' + arNum(items.length) + ' \u00b7 ' + subj.name));
+    card.appendChild(el('div', 'sz-d-q', items[idx].q));
+    items[idx].o.forEach(function (opt, k) {
+      var btn = el('button', 'sz-d-opt', String.fromCharCode(65 + k) + ') ' + opt);
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        var all = card.querySelectorAll('.sz-d-opt');
+        for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
+        btn.classList.add('is-pick');
+        answers.push(k);
+        setTimeout(function () {
+          if (idx + 1 < items.length) { ask(b, day, subj, items, idx + 1, answers); }
+          else { finish(b, day, subj, items, answers); }
+        }, 160);
+      });
+      card.appendChild(btn);
+    });
+    b.appendChild(card);
+  }
+
+  function finish(b, day, subj, items, answers) {
+    var score = 0;
+    items.forEach(function (q, i) { if (answers[i] === q.a) score++; });
+    var rec = { d: day, s: score, t: items.length, subj: subj.name, at: Date.now(), ans: answers, qs: items };
+    lss(DAY_KEY, JSON.stringify(rec));
+    renderResult(b, day, subj, rec, true);
+    hitBucket(day, score).then(function (ok) { if (ok) { renderResult(b, day, subj, rec, false); } });
+  }
+
+  function renderResult(b, day, subj, rec, justFinished) {
+    b.innerHTML = '';
+    var card = el('div', 'sz-d-card');
+    card.appendChild(el('div', 'sz-d-h', 'نتيجتك النهاردة'));
+    card.appendChild(el('div', 'sz-d-score', arNum(rec.s) + ' / ' + arNum(rec.t)));
+    card.appendChild(el('p', 'sz-d-p', 'امتحان النهاردة كان في ' + (rec.subj || subj.name) + '. الامتحان الجاي بيفتح بعد ' + untilText() + '.'));
+    var rank = el('div', 'sz-d-rank', 'بنجيب ترتيبك…');
+    card.appendChild(rank);
+    b.appendChild(card);
+
+    readBoard(day).then(function (counts) {
+      var total = counts.reduce(function (a, c) { return a + c; }, 0);
+      var above = 0;
+      for (var s = rec.s + 1; s < counts.length; s++) above += counts[s];
+      if (!total) { rank.textContent = 'مفيش نتايج تانية النهاردة لسه.'; return; }
+      if (total < 2) { rank.textContent = 'إنت أول واحد يلعب النهاردة. الترتيب بيبان لما يلعب غيرك.'; return; }
+      var place = Math.min(above + 1, total);
+      var txt = 'مكانك ' + arNum(place) + ' من ' + arNum(total) + ' لاعب النهاردة.';
+      if (place === 1) txt = 'إنت الأول النهاردة من ' + arNum(total) + ' لاعب.';
+      else if (place <= 3) txt = 'إنت من أول ' + arNum(place) + ' من ' + arNum(total) + ' لاعب النهاردة.';
+      else if (place > total * 0.7) txt += ' مش مشكلة خالص، النتيجة بتتحسن بالتكرار.';
+      rank.textContent = txt;
+    });
+
+    if (rec.qs && rec.ans) {
+      var rev = el('div');
+      rec.qs.forEach(function (q, i) {
+        var row = el('div', 'sz-d-rev');
+        var qt = el('div', 'q', (i + 1) + '. ' + q.q);
+        row.appendChild(qt);
+        var ok = rec.ans[i] === q.a;
+        var a = el('div', 'a' + (ok ? '' : ' bad'), (ok ? '\u2713 ' : '\u2717 ') + q.o[q.a]);
+        row.appendChild(a);
+        if (q.why) { var w = el('div', 'sz-d-exp', q.why); row.appendChild(w); }
+        rev.appendChild(row);
+      });
+      var wrap = el('div', 'sz-d-card');
+      wrap.appendChild(el('div', 'sz-d-h', 'راجع إجاباتك'));
+      wrap.appendChild(rev);
+      b.appendChild(wrap);
+    }
+  }
+
+  function card() {
+    var secs = document.getElementById('sz-secs');
+    if (!secs) return;
+    if (!visitor()) return;
+    var c = document.getElementById('sz-daily-card');
+    if (!c) {
+      c = document.createElement('button');
+      c.type = 'button';
+      c.id = 'sz-daily-card';
+      c.innerHTML = '<span class="d-ic">\u{1F4C5}</span><span class="d-tx"><span class="d-t">امتحان اليوم</span><span class="d-s">١٠ أسئلة، دقيقتين، مرة في اليوم</span></span><span class="d-go">\u2039</span>';
+      c.addEventListener('click', open);
+    }
+    if (c.parentNode !== secs) secs.appendChild(c);
+  }
+
+  function tick() { card(); }
+  [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(tick, ms); });
+  setInterval(tick, 1500);
+})();
+</script>
+
 </body>
 </html>
