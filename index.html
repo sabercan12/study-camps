@@ -7706,7 +7706,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.style.cssText = 'border:1px solid #b3261e;background:#fff;color:#b3261e;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;font-weight:800';
       var armed = false;
       b.addEventListener('click', function () {
-        if (!armed) { armed = true; b.textContent = '\u0645\u062a\u0623\u0643\u062f\u061f'; setTimeout(function () { if (armed) { armed = false; b.textContent = '\u0627\u062d\u0630\u0641'; } }, 4000); return; }
+        if (!armed) { armed = true; b.textContent = '\u0645\u062a\u0623\u0643\u062f\u061f \u062f\u0648\u0633 \u062a\u0627\u0646\u064a'; b.style.background = '#b3261e'; b.style.color = '#fff'; setTimeout(function () { if (armed) { armed = false; b.textContent = '\u0627\u062d\u0630\u0641'; b.style.background = '#fff'; b.style.color = '#b3261e'; } }, 5000); return; }
         b.disabled = true; b.textContent = '...';
         fetch(WEB3, {
           method: 'POST', mode: 'cors', cache: 'no-store',
