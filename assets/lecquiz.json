@@ -2925,6 +2925,272 @@
      "why": "المحاضرة: الجليكوزأمينوجليكان (مثل الهيبارين والهيالورونيك) عديدة تعدد غير متجانسة. الهيبارين مضاد للتجلط في الدم، والهيالورونيك في سائل المفاصل والغضاريف والالتئام."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-02-amino-acids-1.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٢: Amino Acids and Proteins I",
+   "source": "W03 Lecture 2 Amino acids and Proteins I.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Proteins on complete hydrolysis yield:",
+     "o": [
+      "Amino acids",
+      "Fatty acids",
+      "Glucose",
+      "Nucleotides"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البروتينات عند التحلل الكامل بتدي أحماض أمينية، يعني البروتين بوليمر من الأحماض الأمينية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "All proteins are built from how many standard amino acids?",
+     "o": [
+      "10",
+      "15",
+      "25",
+      "20"
+     ],
+     "a": 3,
+     "why": "المحاضرة: كل البروتينات مبنية من نفس العشرين حمض أميني القياسي، وبترتيبهم المختلف بتطلع بروتينات مختلفة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Each amino acid contains all of the following EXCEPT:",
+     "o": [
+      "A carboxyl group",
+      "A phosphate group",
+      "A distinctive side chain (R-group)",
+      "A primary amino group"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الحمض الأميني فيه كربوكسيل ومجموعة أمينية أولية وسلسلة جانبية R مرتبطة بذرة الكربون ألفا. مجموعة الفوسفات مش جزء أساسي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The bond joining amino acids in a protein is called:",
+     "o": [
+      "Glycosidic bond",
+      "Ester bond",
+      "Peptide (amide) bond",
+      "Hydrogen bond"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأحماض الأمينية بتتحد برابطة أميد اسمها رابطة الببتيد."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "How many amino acids are nutritionally essential?",
+     "o": [
+      "5",
+      "8",
+      "10",
+      "12"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأساسية 10: أيزوليوسين، ليوسين، هستيدين، تريبتوفان، ميثيونين، فالين، ثريونين، ليسين، فينيل ألانين، أرجينين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of the following is an essential amino acid?",
+     "o": [
+      "Leucine",
+      "Glycine",
+      "Alanine",
+      "Serine"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الليوسين من العشرة الأساسية اللي لازم تتاخد من الأكل، أما ألانين وجلايسين وسيرين فأساسية غير ضرورية (بيتصنعوا في الجسم)."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Semi-essential amino acids are:",
+     "o": [
+      "Glycine and alanine",
+      "Serine and tyrosine",
+      "Leucine and valine",
+      "Arginine and histidine"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأرجينين والهستيدين شبه أساسية: بتتصنع بكمية كافية للبالغين لكن مش كافية للأطفال فلازم تتاخد من الأكل عندهم."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which classification divides amino acids into ketogenic, glucogenic and mixed?",
+     "o": [
+      "Chemical",
+      "Biological (metabolic)",
+      "Nutritional",
+      "Structural"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التقسيم البيولوجي (الأيضي) بيقسمهم لكيتونية وجلوكوزية ومختلطة، أما الكيميائي فبيعتمد على السلسلة الجانبية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Aromatic amino acids are classified chemically by:",
+     "o": [
+      "Their charge",
+      "The nature of their side chain",
+      "Their molecular weight",
+      "Their solubility in water"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التقسيم الكيميائي بيعتمد على السلسلة الجانبية: أليفاتية غير قطبية، أليفاتية قطبية، عطرية، كبريتية، وحامضية/قاعدية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "4-hydroxyproline and 5-hydroxylysine are found in:",
+     "o": [
+      "Hemoglobin",
+      "Myosin",
+      "Keratin",
+      "Collagen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الكولاجين (أكثر بروتين وفرة في الثدييات) فيه 4-هيدروكسي برولين و5-هيدروكسي ليسين كمشتقات بعد الترجمة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "γ-Carboxyglutamic acid is found in plasma proteins involved in:",
+     "o": [
+      "Blood clotting",
+      "Oxygen transport",
+      "Muscle contraction",
+      "Hormone action"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الحمض الأميني γ-كاربوكسي جلوتاميك موجود في بروتينات البلازما اللي بتشارك في تجلط الدم."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Cystine is formed by combination of:",
+     "o": [
+      "Two methionines",
+      "Cysteine and glycine",
+      "Two cysteines",
+      "Two serines"
+     ],
+     "a": 2,
+     "why": "المحاضرة: السيستين بيتكوّن من اتحاد حمضين سيستين، وبيعتبَر حمض أميني مشتق."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "A peptide bond is formed by:",
+     "o": [
+      "Addition of water",
+      "Oxidation of the R-group",
+      "Removal of the elements of water from a carboxyl and an amino group",
+      "Transfer of a phosphate"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الرابطة بتتكوّن بنزع عناصر الماء (dehydration) من كربوكسيل حمض ومجموعة أمينية لحمض تاني."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "A polypeptide is generally defined as having a molecular weight below:",
+     "o": [
+      "1,000",
+      "10,000",
+      "5,000",
+      "50,000"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الببتيد المتعدد وزنه الجزيئي أقل من 10,000، والبروتين لما يعدي 50 حمض أميني ووزنه أكبر من 10,000."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The term protein is generally used for a polypeptide containing more than:",
+     "o": [
+      "50 amino acids",
+      "20 amino acids",
+      "100 amino acids",
+      "200 amino acids"
+     ],
+     "a": 0,
+     "why": "المحاضرة: بنسميه بروتين لما يكون فيه أكثر من 50 حمض أميني."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Collagen, elastin and keratin are examples of:",
+     "o": [
+      "Dynamic proteins",
+      "Enzymes",
+      "Transport proteins",
+      "Static (structural) proteins"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الوظايف الساكنة (التركيبية) زي الكولاجين والإيلاستين في العظام والأوعية والكيراتين في البشرة، والديناميكية زي الإنزيمات والهرمونات والأجسام المضادة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Hemoglobin is an example of:",
+     "o": [
+      "A single polypeptide chain",
+      "A conjugated enzyme",
+      "A tripeptide",
+      "A multi-subunit protein with two α and two β chains"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الهيموجلوبين أربع سلاسل: ألفا متطابقتين وبيتا متطابقتين، متجمعة بروابط غير تكافؤية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The primary structure of a protein is:",
+     "o": [
+      "The sequence of amino acids",
+      "Its local folding pattern",
+      "The 3D shape of the whole chain",
+      "The arrangement of subunits"
+     ],
+     "a": 0,
+     "why": "المحاضرة: التركيب الأولي هو تسلسل الأحماض الأمينية، وبيتحدد بالجينات في DNA."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The peptide bond has a partial double bond character which makes the peptide:",
+     "o": [
+      "Flexible and random",
+      "Rigid and planar",
+      "Charged",
+      "Water soluble only"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الرابطة الببتيدية فيها صفة رابطة مزدوجة جزئية، فبتخلي الببتيد كله صلب ومستوي."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The most prominent types of secondary structure are:",
+     "o": [
+      "Only random coils",
+      "Only α-helix",
+      "α-helix, β-pleated sheets and β-turns",
+      "Only β-sheets"
+     ],
+     "a": 2,
+     "why": "المحاضرة: التركيب الثانوي هو الالتفاف المنتظم المحلي للسلسلة، وأشهر أنواعه حلزون ألفا وصفائح بيتا المطوية والانعطافات بيتا، وحلزون ألفا بيثبّته الترابط الهيدروجيني بين كربونيل الرابطة الببتيدية وهيدروجين الأميد."
+    }
+   ]
   }
  }
 }
