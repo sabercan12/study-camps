@@ -7213,28 +7213,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         nm.className = 'sz-pr-msg is-ok';
         nm.textContent = 'اتغيّر اسمك.';
         paint();
-        fetch(WEB3, {
-          method: 'POST', mode: 'cors', cache: 'no-store',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: KEY3, subject: 'معسكرات المذاكرة — تغيير اسم', from_name: 'معسكرات المذاكرة',
-            'الاسم الجديد': nn, 'الاسم القديم': old, 'الكود': myCode(), 'الجهاز': device(),
-            'كود الدولة': country(), 'الوقت': new Date().toISOString()
-          })
-        }).catch(function () {});
-        /* لو عنده نتيجة امتحان ترتيب، بنبعتها تاني بالاسم الجديد عشان الترتيب يظهر بيه */
-        var rec = js(RANK);
-        if (rec && rec.done) {
-          fetch(WEB3, {
+        function post(subject, extra) {
+          var body = Object.assign({ access_key: KEY3, subject: subject, from_name: 'معسكرات المذاكرة' }, extra);
+          return fetch(WEB3, {
             method: 'POST', mode: 'cors', cache: 'no-store',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              access_key: KEY3, subject: 'معسكرات المذاكرة — نتيجة ترتيب', from_name: 'معسكرات المذاكرة',
+            body: JSON.stringify(body)
+          }).then(function (r) { return r.json(); }).catch(function () { return null; });
+        }
+        /* الأول: تحديث صف الترتيب بالاسم الجديد، وبعده إشعار تغيير الاسم */
+        var rec = js(RANK);
+        var chain = Promise.resolve();
+        if (rec && rec.done) {
+          chain = chain.then(function () {
+            return post('معسكرات المذاكرة — نتيجة ترتيب', {
               'الاسم': nn, 'الكود': myCode(), 'النتيجة': String(rec.s), 'من': String(rec.t),
               'أيام': String(streak()), 'الوقت': new Date().toISOString()
-            })
-          }).catch(function () {});
+            });
+          });
         }
+        chain.then(function () {
+          return post('معسكرات المذاكرة — تغيير اسم', {
+            'الاسم الجديد': nn, 'الاسم القديم': old, 'الكود': myCode(), 'الجهاز': device(),
+            'كود الدولة': country(), 'الوقت': new Date().toISOString()
+          });
+        });
       }).catch(function () {
         nb.disabled = false;
         nm.className = 'sz-pr-msg is-err'; nm.textContent = 'حصلت مشكلة، جرّب تاني.';
