@@ -2926,6 +2926,272 @@
     }
    ]
   },
+  "assets/summaries/ethics-lecture-02-principles.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٢: Ethical Principles in Practice",
+   "source": "W03 Nursing_Ethics_Ethical_Principles.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Ethical principles are best defined as:",
+     "o": [
+      "A list of hospital punishments",
+      "The personal opinion of each nurse",
+      "Codes that direct or manage actions and provide fundamental standards for acceptable moral behavior",
+      "A law passed by the government"
+     ],
+     "a": 2,
+     "why": "المبادئ الأخلاقية هي أكواد بتوجّه الأفعال، وبتوفر معايير أساسية للسلوك الأخلاقي المقبول في الرعاية الصحية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is one of the importances of ethical principles in nursing?",
+     "o": [
+      "They make ethical theories easily understood and practically applicable",
+      "They replace the need for clinical knowledge",
+      "They guarantee the patient will recover",
+      "They remove the need for documentation"
+     ],
+     "a": 0,
+     "why": "من أهميتها إنها بتخلي النظريات الأخلاقية سهلة الفهم وقابلة للتطبيق، وبتدي اتجاه واضح للتفكير في المعضلات الإكلينيكية، وبتحمي استقلالية المريض وحقوقه، وبتوحّد مستوى الرعاية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Autonomy means:",
+     "o": [
+      "Doing what the nurse thinks is best",
+      "The individual's right to choose and the ability to act on that choice",
+      "Giving the patient whatever he asks for",
+      "Following the family's decisions"
+     ],
+     "a": 1,
+     "why": "الاستقلالية هي حق الفرد إنه يختار، وقدرته إنه ينفذ اختياره، بما في ذلك حقه يرفض الإجراءات أو العلاج."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is an element of an autonomous person?",
+     "o": [
+      "Obeying the doctor without discussion",
+      "Avoiding any information about the disease",
+      "Letting the family decide everything",
+      "Choosing from various options with understanding of possible outcomes"
+     ],
+     "a": 3,
+     "why": "عناصر الشخص المستقل: يحدد أهدافه، ويقرر خطة أفعاله، ويختار من بدائل مختلفة وهو فاهم النتائج المحتملة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The nurse helps the patient understand the diagnosis, treatment and consequences so the patient can make his own healthcare decisions. This illustrates:",
+     "o": [
+      "Autonomy",
+      "Paternalism",
+      "Fidelity",
+      "Justice"
+     ],
+     "a": 0,
+     "why": "ده تطبيق مباشر للاستقلالية: الممرضة بتشرح للمريض عشان يقرر بنفسه، وممكن يرفض الإجراءات أو العلاج."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Justice in nursing ethics means:",
+     "o": [
+      "Giving more resources to wealthy patients",
+      "Following hospital policies only",
+      "Fair treatment of individuals and fair allocation of resources in healthcare",
+      "Equal pay for nurses and doctors"
+     ],
+     "a": 2,
+     "why": "العدالة هي المعاملة العادلة للأفراد والتوزيع العادل للموارد في الرعاية الصحية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Treating all patients fairly regardless of race, religion, educational background, income or the nature of their diagnosis is an example of:",
+     "o": [
+      "Veracity",
+      "Justice",
+      "Fidelity",
+      "Privacy"
+     ],
+     "a": 1,
+     "why": "ده تطبيق العدالة: الممرضة بتعامل كل المرضى بعدل بغض النظر عن العرق أو الدين أو الدخل أو نوع التشخيص."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Veracity means:",
+     "o": [
+      "Keeping promises to the patient",
+      "Protecting the patient's personal space",
+      "Allocating resources fairly",
+      "Telling the truth, neither lying nor deceiving others"
+     ],
+     "a": 3,
+     "why": "الصدق (veracity) هو قول الحقيقة بدون كذب أو خداع، والمريض لازم ياخد الحقيقة الكاملة عن حالته."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "One clinical significance of veracity is that it:",
+     "o": [
+      "Builds trust between the patient and the nursing staff and enables true informed consent",
+      "Reduces the need for patient education",
+      "Allows the nurse to hide bad news",
+      "Replaces the need for consent forms"
+     ],
+     "a": 0,
+     "why": "الصدق بيبني الثقة بين المريض وفريق التمريض، وبيخلي الموافقة المستنيرة حقيقية، وبيسمح بمشاركة المريض في القرار."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Fidelity is:",
+     "o": [
+      "Telling the truth at all times",
+      "Protecting health information",
+      "The obligation to carry out promises to patients in a faithful manner",
+      "Treating patients equally"
+     ],
+     "a": 2,
+     "why": "الأمانة (fidelity) هي الالتزام بتنفيذ الوعود للمرضى بأمانة، وبتشمل الولاء والإنصاف والصدق والمناداة بحقوق المريض والالتزام."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "A dying patient asks the nurse not to tell her emotional family, and the nurse honors that promise. This is an example of:",
+     "o": [
+      "Justice",
+      "Fidelity",
+      "Beneficence",
+      "Veracity"
+     ],
+     "a": 1,
+     "why": "الممرضة حافظت على وعدها للمريضة، وده جوهر الأمانة (fidelity)، مع الحفاظ على السرية ودعم المريضة وأهلها."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Beneficence means:",
+     "o": [
+      "Avoiding any risk of harm",
+      "Protecting patient privacy",
+      "Telling the truth",
+      "Acting in ways that benefit the patient (do good)"
+     ],
+     "a": 3,
+     "why": "الإحسان (beneficence) هو العمل بما ينفع المريض، سواء بمنع الضرر أو إزالته أو تحسين حالته."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which of the following is an example of beneficence?",
+     "o": [
+      "Providing vaccinations for the population to prevent a disease outbreak",
+      "Checking the patient's ID before transfusion",
+      "Closing the curtain during dressing",
+      "Keeping a promise to the patient"
+     ],
+     "a": 0,
+     "why": "التطعيم للوقاية من الأوبئة، وتشجيع الكحة والتنفس العميق بعد الجراحة لمنع الالتهاب الرئوي، من أمثلة الإحسان. أما فحص الهوية فهو عدم إيذاء، والستارة فهي خصوصية."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Non-maleficence means:",
+     "o": [
+      "Doing good to others",
+      "The duty to do no harm to others",
+      "Telling the truth",
+      "Fair distribution of resources"
+     ],
+     "a": 1,
+     "why": "عدم الإيذاء (non-maleficence) هو واجب عدم إلحاق الضرر بالآخرين، سواء ضرر جسدي أو نفسي أو اجتماعي."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Checking the bedside rails to prevent falls, and checking the patient ID before blood transfusion, are examples of:",
+     "o": [
+      "Autonomy",
+      "Veracity",
+      "Non-maleficence",
+      "Fidelity"
+     ],
+     "a": 2,
+     "why": "الاتنين أمثلة على عدم الإيذاء: منع ضرر محتمل، والموازنة بين الضرر والمنفعة المتوقعة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Confidentiality is:",
+     "o": [
+      "The moral obligation to protect entrusted information belonging to another",
+      "The right to protect bodily integrity",
+      "Telling the patient the full truth",
+      "Keeping all promises"
+     ],
+     "a": 0,
+     "why": "السرية هي الالتزام الأخلاقي بحماية المعلومات المؤتمنة على الممرضة، ومشاركتها فقط لما يكون ده لازم للرعاية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Hospitals using encrypted electronic documentation to secure patient health data is an example of:",
+     "o": [
+      "Privacy",
+      "Fidelity",
+      "Veracity",
+      "Confidentiality"
+     ],
+     "a": 3,
+     "why": "تشفير السجلات الإلكترونية لحماية بيانات المريض من الوصول غير المصرح به هو تطبيق للسرية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Privacy is:",
+     "o": [
+      "Keeping patient information secret",
+      "The individual's right to protect what belongs to him, such as bodily integrity and personal space",
+      "Fair allocation of resources",
+      "Telling the truth"
+     ],
+     "a": 1,
+     "why": "الخصوصية هي حق الفرد في حماية اللي بيخصه، زي سلامة جسده ومساحته الشخصية، وهي مختلفة عن السرية اللي عن المعلومات."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Closing curtains and doors during wound dressing or physical examination is an example of:",
+     "o": [
+      "Justice",
+      "Fidelity",
+      "Privacy",
+      "Beneficence"
+     ],
+     "a": 2,
+     "why": "إغلاق الستائر والأبواب وقت التضميد أو الفحص بيحمي كرامة المريض وخصوصيته."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which principle requires weighing harm against the expected benefit?",
+     "o": [
+      "Non-maleficence",
+      "Autonomy",
+      "Veracity",
+      "Justice"
+     ],
+     "a": 0,
+     "why": "عدم الإيذاء بيطلب الموازنة بين الضرر والمنفعة المتوقعة، زي وصف دواء آثاره الجانبية ممكن السيطرة عليها."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
