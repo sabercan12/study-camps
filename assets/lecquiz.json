@@ -14629,6 +14629,272 @@
      "why": "D = Duration: تقول هتاخد وقت قد إيه. والحرف اللي بيسهّل النطق في الكلمة الطبية إجابته حرف الوصل."
     }
    ]
+  },
+  "assets/summaries/english-lecture-03-hospital-operations.pdf": {
+   "title": "إنجليزي — المحاضرة ٣: Hospital Operations and Patient Care",
+   "source": "SUP131 English Language (1) — Hospital Operations and Patient Care (week 4)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which department receives ambulances and treats severe trauma and emergencies?",
+     "o": [
+      "Accident and Emergency (A&E)",
+      "Outpatients",
+      "Geriatrics",
+      "Pathology"
+     ],
+     "a": 0,
+     "why": "الطوارئ (A&E) بتستقبل الإسعاف وبتعالج الإصابات الشديدة والحالات الطارئة. العيادات الخارجية مواعيد من غير مبيت، والمسنين رعاية كبار السن."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which department treats diseases of the skin?",
+     "o": [
+      "Haematology",
+      "Neurology",
+      "Dermatology",
+      "Orthopaedics"
+     ],
+     "a": 2,
+     "why": "الجلدية = dermatology. الهيماتولوجي أمراض الدم، والأعصاب الجهاز العصبي، والعظام العظام والحركة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which department treats blood disorders and blood samples?",
+     "o": [
+      "Cardiology",
+      "Haematology",
+      "Neonatal",
+      "Renal Unit"
+     ],
+     "a": 1,
+     "why": "الهيماتولوجي = أمراض الدم وتحليل عينات الدم. القلب للقلب، والحضانات للمبتسرين والمواليد، ووحدة الكلى لأمراض الكلى."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The ICU or High Dependency unit is for:",
+     "o": [
+      "Patients who come for a clinic appointment",
+      "Elderly patients who need help at home",
+      "Patients having a routine blood test",
+      "Patients too ill for the general ward who need constant monitoring"
+     ],
+     "a": 3,
+     "why": "الرعاية المركزة لمرضى أخطر من القسم العام ومحتاجين مراقبة مستمرة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which department covers pregnancy, birth, newborn care and female reproductive health?",
+     "o": [
+      "Neonatal",
+      "Geriatrics",
+      "Physiotherapy",
+      "Maternity / Obs & Gyn"
+     ],
+     "a": 3,
+     "why": "النساء والتوليد = الحمل والولادة ورعاية المولود وصحة المرأة الإنجابية. الحضانات للأطفال المبتسرين والمولودين بس."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Neurology treats:",
+     "o": [
+      "Nervous system disorders, memory loss, fits and paralysis",
+      "Bones and mobility",
+      "Kidney disease",
+      "Skin diseases"
+     ],
+     "a": 0,
+     "why": "الأعصاب = اضطرابات الجهاز العصبي وفقدان الذاكرة والتشنجات والشلل. العظام للعظام والحركة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Outpatients are patients who:",
+     "o": [
+      "Stay overnight for constant monitoring",
+      "Are admitted through the emergency department only",
+      "Attend appointments and clinics without an overnight stay",
+      "Are treated only in the operating theatre"
+     ],
+     "a": 2,
+     "why": "العيادات الخارجية: مواعيد وعيادات من غير مبيت — وده الفرق بينهم وبين المرضى المقيمين."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "What is PACU?",
+     "o": [
+      "The pathology laboratory that analyses samples",
+      "The Post Anaesthesia Care Unit — the recovery area where patients wake up after surgery",
+      "The unit that treats kidney disease",
+      "The department that images fractures"
+     ],
+     "a": 1,
+     "why": "PACU أو Recovery: المريض بيصحى ويتعافى فيها بعد العملية مباشرة، ومعاها مراقبة مستمرة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Physiotherapy is the department that:",
+     "o": [
+      "Dispenses medications",
+      "Designs special physical exercises for rehabilitation",
+      "Images fractures and internal structures",
+      "Analyses tissue and fluid samples"
+     ],
+     "a": 1,
+     "why": "العلاج الطبيعي بيعمل تمارين مخصوصة لإعادة التأهيل. الصيدلية بتصرف الأدوية، والأشعة بتصوّر الكسور، والباثولوجي بيحلل الأنسجة والسوائل."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Who is the head doctor responsible for an entire department?",
+     "o": [
+      "The surgeon",
+      "The ward sister",
+      "The Chief Consultant",
+      "The auxiliary nurse"
+     ],
+     "a": 2,
+     "why": "الاستشاري الأول = رئيس الأطباء المسؤول عن القسم كله. الجراح بيعمل العمليات، ورئيسة القسم ممرضة أولى بتدير قسم معين، والممرض المساعد بيساعد في النظافة والأكل والحمام."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "What does an auxiliary (ancillary) nurse do?",
+     "o": [
+      "Performs operations in theatre",
+      "Manages the whole ward and its staff",
+      "Analyses blood samples in the laboratory",
+      "Supports nurses and patients with washing, eating, toileting and the bedpan"
+     ],
+     "a": 3,
+     "why": "الممرض المساعد بيساعد الممرضين والمرضى في النظافة والأكل والحمام والوعاء — مش بيعمل عمليات ولا بيدير القسم."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "An ECG machine monitors:",
+     "o": [
+      "Cardiac electrical activity",
+      "Blood glucose levels",
+      "Oxygen saturation in the blood",
+      "Body temperature"
+     ],
+     "a": 0,
+     "why": "جهاز ECG بيراقب النشاط الكهربي للقلب. وجهاز السكر بيوري السكر، وجهاز التشبع بيوري الأكسجين — كل جهاز بيرد على سؤال مختلف."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "A centrifuge is used to:",
+     "o": [
+      "Examine tissues under magnification",
+      "Listen to internal body sounds",
+      "Separate substances by spinning samples at high speed",
+      "Test nerve sensation"
+     ],
+     "a": 2,
+     "why": "الطرد المركزي بيفصل المواد بلّف العينة بسرعة. الميكروسكوب بيفحص الأنسجة، والسماعة بتسمع الأصوات الداخلية، والبينوية بتختبر الإحساس العصبي."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which equipment cleans the blood when the kidneys are failing?",
+     "o": [
+      "The dialysis machine",
+      "The drip stand",
+      "The IV cannula",
+      "The oxygen mask"
+     ],
+     "a": 0,
+     "why": "جهاز الغسيل الكلوي بينظّف الدم لما الكلى تفشل — ومعاه وحدة الكلى. الدريب ستاند بيشيل كيس المحلول، والكانيولا بتتحط في الوريد، وماسك الأكسجين للمساعدة في التنفس."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "What is a sharps bin used for?",
+     "o": [
+      "Holding the IV bag during infusion",
+      "Safe disposal of used needles",
+      "Measuring the patient's temperature",
+      "Storing sterile dressings"
+     ],
+     "a": 1,
+     "why": "حاوية الأدوات الحادة للتخلص الآمن من الإبر المستعملة — وهي حاوية آمنة مخصصة لكده."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A drip stand is used to:",
+     "o": [
+      "Measure blood pressure",
+      "Test nerve sensation",
+      "Stabilise a broken bone",
+      "Hold an IV bag for fluids and medication"
+     ],
+     "a": 3,
+     "why": "الدريب ستاند بيشيل كيس المحلول لتوصيل السوائل والدواء. اللي بيثبت الكسر هو bone plate."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which item stabilises and fixes broken bones?",
+     "o": [
+      "A scalpel",
+      "A dermabrader",
+      "A neurological pinwheel",
+      "A bone plate"
+     ],
+     "a": 3,
+     "why": "لوح تثبيت العظام (bone plate) بيثبت الكسر. المشرط بيعمل الشق، وجهاز تجليخ الجلد بيشيل الأنسجة الجلدية التالفة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "When transferring a patient, the best sentence is:",
+     "o": [
+      "\"Move the patient upstairs now\"",
+      "\"Transfer to Cardiology for chest pain\" — the department and the reason together",
+      "\"The patient is not well, do something\"",
+      "\"Send him to the ward, no reason needed\""
+     ],
+     "a": 1,
+     "why": "التحويل بيتقال فيه القسم والسبب مع بعض، وبعده المراقبة المطلوبة، واللي المريض مش قادر يعمله، ويقفل بتحديد مين هيستلم المريض عشان التسليم يبقى له مسؤول."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "A patient cannot breathe well after surgery. The correct action is:",
+     "o": [
+      "Send him to radiology for an X-ray",
+      "Start the dialysis machine",
+      "Give an oxygen mask and tell the doctor",
+      "Transfer him to orthopaedics"
+     ],
+     "a": 2,
+     "why": "مواقف القسم: مريض مش قادر يتنفس بعد الجراحة = ماسك أكسجين وإبلاغ الطبيب. كلى فاشلة = غسيل ووحدة كلى. اشتباه كسر = أشعة وبعدين عظام. صاحي من التخدير = PACU ومراقبة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "A patient with a suspected fracture is sent first to:",
+     "o": [
+      "Radiology for an X-ray, then orthopaedics",
+      "The dialysis unit, then the ICU",
+      "Physiotherapy, then the pharmacy",
+      "The PACU, then the ward"
+     ],
+     "a": 0,
+     "why": "الاشتباه في كسر: أشعة في الراديولوجي، وبعدها قسم العظام. Radiology بتصوّر الكسور والأعضاء الداخلية."
+    }
+   ]
   }
  }
 }
