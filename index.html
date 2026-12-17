@@ -3394,7 +3394,7 @@
     card.appendChild(el('p', 'sz-d-p', 'مرة واحدة على كل جهاز، والنتيجة هي اللي بتظهر في الترتيب.'));
     if (part) card.appendChild(el('p', 'sz-d-p', 'جاوبت ' + part.n + ' من 50 لحد دلوقتي.'));
     var sk = streakCount();
-    if (sk) card.appendChild(el('p', 'sz-d-p', '\u{1F525} ستريكك: ' + streakText(sk) + ' ورا بعض.'));
+    if (sk) card.appendChild(el('p', 'sz-d-p', 'ستريكك: ' + streakText(sk) + ' ورا بعض.'));
     var go = el('button', 'sz-d-btn', part ? 'كمّل من سؤال ' + (part.n + 1) : 'ابدأ');
     go.type = 'button';
     go.addEventListener('click', function () { start(b, day, subj, go); });
@@ -3528,7 +3528,7 @@
     var sub = c.querySelector('.d-s');
     if (sub) {
       var n = streakCount();
-      sub.textContent = '50 سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 \u{1F525} ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
+      sub.textContent = '50 سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 ستريكك ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
     }
   }
 
@@ -3823,7 +3823,7 @@
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
       mine.appendChild(el('div', 's', 'نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')));
-      if (rows[myIdx].st) mine.appendChild(el('div', 's', '\u{1F525} ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
+      if (rows[myIdx].st) mine.appendChild(el('div', 's', 'ستريكك ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
     } else {
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', 'لسه مفيش'));
@@ -3836,7 +3836,7 @@
       var r = el('div', 'sz-r-row' + (idx === myIdx ? ' is-me' : ''));
       r.appendChild(el('span', 'sz-r-pos', '#' + (idx + 1)));
       var nm = el('span', 'sz-r-nm', label(row));
-      if (row.st && row.st > 0) nm.appendChild(el('span', 'sz-r-st', ' \u{1F525}' + row.st));
+      if (row.st && row.st > 0) nm.appendChild(el('span', 'sz-r-st', row.st + (row.st === 1 ? ' يوم' : ' أيام')));
       r.appendChild(nm);
       r.appendChild(el('span', 'sz-r-sc', String(row.s) + (row.t ? '/' + row.t : '')));
       list.appendChild(r);
