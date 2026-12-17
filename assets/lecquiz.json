@@ -10639,6 +10639,272 @@
      "why": "CMV بينتقل بكل الطرق، وأغلب الإصابات صامتة في الأصحاء لكنه خطير على ناقصي المناعة ومزروعي الأعضاء (وممكن يزوّد رفض العضو)، والخلقي بيعمل فقدان سمع وتأخر نمو وصغر رأس وتخلف ذهني، ومفيش تطعيم."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-9-antibiotics-resistance-sterilization-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٩: Antibiotics, Resistance and Sterilization",
+   "source": "MED226 Lecture 9 — Antibiotics, Resistance and Sterilization",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A disinfectant differs from an antiseptic in that a disinfectant:",
+     "o": [
+      "Is used on skin and mucous membranes",
+      "Only reduces contamination to normal hygienic levels",
+      "Is added inside a product to extend its shelf life",
+      "Kills microorganisms on non-living surfaces, not on the body"
+     ],
+     "a": 3,
+     "why": "المطهر (disinfectant) بيقتل الميكروبات على الأسطح والأدوات غير الحية زي البلاعات والأدوات، والمطهر للجسم (antiseptic) بيثبّط أو يقتل على الجلد والأغشية، والمنظف الصحي بيقلل التلوث لمستوى صحي، والمادة الحافظة بتتضاف جوه المستحضر نفسه."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Antimicrobial resistance (AMR) is defined as:",
+     "o": [
+      "The ability of the human body to resist infection",
+      "The ability of bacteria and other microorganisms, not humans or animals, to resist an antibiotic to which they were once sensitive",
+      "A fixed natural property of bacteria that never changes",
+      "The resistance of an antibiotic to heat and sterilization"
+     ],
+     "a": 1,
+     "why": "المقاومة هي قدرة البكتيريا والميكروبات (مش الإنسان ولا الحيوان) على مقاومة مضاد كانت حساسة له زمان — يعني مقاومة مكتسبة، ونتيجتها أدوية أغلى وأكثر سمية وعدوى أطول وإقامة أطول في المستشفى."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Alcohols are effective disinfectants at a concentration of:",
+     "o": [
+      "60% to 90% alcohol with 10% to 40% purified water",
+      "Absolute alcohol (100%)",
+      "Below 50% alcohol",
+      "Methanol solutions only"
+     ],
+     "a": 0,
+     "why": "الكحول الفعّال من ٦٠٪ لـ٩٠٪ كحول مع ١٠٪–٤٠٪ مية نقية، وبيدي فعالية ضد البكتيريا والفطريات والفيروسات (مش السبورات)، وتحت ٥٠٪ الفعالية تقل بحدة."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Why is absolute alcohol not stronger than 70% alcohol?",
+     "o": [
+      "Absolute alcohol evaporates before it touches the microbe",
+      "Absolute alcohol is inactivated by organic matter only",
+      "Water is needed as a catalyst that plays a key role in denaturing the proteins of the cell membrane",
+      "Absolute alcohol kills spores, which the diluted form does not"
+     ],
+     "a": 2,
+     "why": "المية عامل حفاز وبتفكك بروتينات غشاء الخلية، فالكحول المطلق مش أقوى بل أقل، والكحول مش بيقتل السبورات في الحالتين."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Drinking as little as 10 mL of pure methanol can cause:",
+     "o": [
+      "Immediate death from kidney failure",
+      "Permanent blindness by destruction of the optic nerve, because it is metabolized into formic acid",
+      "Only temporary nausea and vomiting",
+      "Deafness from damage to the auditory nerve"
+     ],
+     "a": 1,
+     "why": "١٠ مللي ميثانول صافي بتتحول في الجسم لحمض الفورميك اللي بيدمّر العصب البصري — عمى دائم، والميثانول سام باللمس أو البلع أو الاستنشاق، والإيثانول والإيزوبروبانول أأمن وأفعل منه."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which compound is used for sterilization of certain types of medical equipment?",
+     "o": [
+      "Hexylresorcinol",
+      "Chlorhexidine",
+      "Cetrimide",
+      "Glutaraldehyde"
+     ],
+     "a": 3,
+     "why": "الجلوتارالدهيد بيستخدم لتعقيم أنواع معينة من الأدوات الطبية، والفورمالدهيد مطهر سائل وغازي وقوي جدًا فبيستخدم كمعقم وبيدخل في تصنيع تطعيمات فيروسية زي شلل الأطفال المقتول، والهيكسيل ريزورسينول لأقراص الحلق والكلورهيكسيدين مطهر موضعي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The hot air oven, as recommended by the British Pharmacopoeia, is used at:",
+     "o": [
+      "121°C for 20 minutes, for oils and powders",
+      "56°C for one hour, for vaccines",
+      "160°C for 60 minutes, for glass and metals",
+      "40°C for 60 minutes, for plastics and fibers"
+     ],
+     "a": 2,
+     "why": "فرن الهوا السخن: ١٦٠° لمدة ٦٠ دقيقة للزجاج والمعادن، والحاجات تتحط مش ملزوقة في بعض عشان الهوا يلف، ومينفعش للمواد اللي فيها مية ولا الحساسة للحرارة ولا الألياف ولا البلاستيك."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Why must the hot air oven be left to cool to about 40°C before opening?",
+     "o": [
+      "To avoid cold shock and cracking of the glass",
+      "To let the steam escape slowly",
+      "To keep the articles sterile until they are used",
+      "Because the thermostat cannot read above 40°C"
+     ],
+     "a": 0,
+     "why": "لازم الفرن يبرد لحوالي ٤٠° قبل فتح الباب عشان الزجاج مايتشققش من الصدمة الحرارية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The standard autoclave cycle in this lecture is:",
+     "o": [
+      "160°C for 60 minutes at 1 atmosphere",
+      "56°C for one hour at 2 atmospheres",
+      "100°C for 20 minutes at 1 atmosphere",
+      "121°C for 20 minutes at 1 atmosphere"
+     ],
+     "a": 3,
+     "why": "الأوتوكالف بيشتغل بالبخار من ١١٥° لـ١٣٤°، والعملي ١٢١° لمدة ٢٠ دقيقة عند ضغط جوي واحد، ولازم الضغط ينزل قبل فتح الباب."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which items are NOT suitable for the autoclave?",
+     "o": [
+      "Surgical dressing and microbiological media",
+      "Oils, powders, and empty glass",
+      "Sealed ampoules of aqueous injections",
+      "Thermostable aqueous injections in vials"
+     ],
+     "a": 1,
+     "why": "الأوتوكالف مناسب للحقن المائية الثابتة بالحرارة في أمبوالت مقفولة والشاش وبيئات الميكروبيولوجي، ومش مناسب للزيوت والمساحيق ولا للزجاج الفاضي لأن التكرار بيبوظه."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Sterilization of thermolabile liquids and of air is done by:",
+     "o": [
+      "The hot air oven at 160°C",
+      "Boiling at 100°C",
+      "Filtration — membrane filters for liquids, and HEPA filters in a laminar flow cabinet for air",
+      "Absolute alcohol"
+     ],
+     "a": 2,
+     "why": "الفلترة لتعقيم السوائل اللي مش بتتحمل الحرارة والهوا والغازات: فالتر عميقة (سيراميك وزجاج وألياف) وفالتر غشائية، وهوا الغرف بيتفلتر بـHEPA في كابينة اللامينار عشان الهوا يمشي في خطوط متوازية بدون دوامات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "A high-level disinfectant is one that:",
+     "o": [
+      "Is bactericide, fungicide, virucide, T.B. cidal and sporicidal",
+      "Kills everything except spores",
+      "Acts only on vegetative cells and viruses",
+      "Has no effect on T.B. or spores"
+     ],
+     "a": 0,
+     "why": "سلم القوة: العالي بيقتل السبورات كمان، والمتوسط بيقتل كل حاجة ما عدا السبورات في التركيز والوقت العملي، والمنخفض على الخلايا الخضرية والفيروسات بس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "An intermediate-level disinfectant:",
+     "o": [
+      "Kills spores but not T.B.",
+      "Kills bacteria, fungi, viruses and T.B. but is not sporicidal at practical concentration and time",
+      "Acts only on vegetative cells",
+      "Has no effect on T.B."
+     ],
+     "a": 1,
+     "why": "المتوسط = كل حاجة إلا السبورات؛ والمنخفض مفيش تأثير على السل ولا السبورات؛ والعالي بس هو اللي بيقتل السبورات."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Chlorhexidine at low concentration is:",
+     "o": [
+      "Bactericidal, and soaps increase its effect",
+      "Sporicidal at any concentration",
+      "Effective against T.B. and spores",
+      "Bacteriostatic, and it is antagonized by soaps and anionic surface active agents"
+     ],
+     "a": 3,
+     "why": "الكلورهيكسيدين قاتل في التركيز العالي وموقف في القليل، وفي جدول القوة مستواه منخفض وتأثير المواد العضوية عليه عالي (++++) والصابون والمواد الأنبونية بتعطّل مفعوله؛ بيستخدم في سافلون وغسول مهبلي وغسول فم أوروفيكس."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "According to the hospital disinfection policy, critical objects such as surgical instruments and catheters require:",
+     "o": [
+      "Sterility, using glutaraldehyde or ethylene oxide",
+      "At least disinfection, using QACs and chlorhexidine",
+      "Only hygienic conditions, using phenolics",
+      "Washing with water and soap"
+     ],
+     "a": 0,
+     "why": "الحرجة (أدوات جراحية وخيوط وقسطرة) لازم تكون معقمة بالجلوتارالدهيد أو أكسيد الإيثيلين؛ نصف الحرجة (مناظير وميزان حرارة) تكفيها التطهير بـQACs أو كلورهيكسيدين مع كحول؛ والباقي شروط صحية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which items need only washing with water and soap under the hospital policy?",
+     "o": [
+      "Cystoscopes and endoscopes",
+      "Surgical instruments",
+      "Food articles such as forks, spoons and dishes",
+      "Bed pans and urinals"
+     ],
+     "a": 2,
+     "why": "أدوات الأكل كفاية عليها مية وصابون، وأدوات التماس غير المباشر زي القصرية بتتنضف بالفينولات أو الهيبوكلوريت أو الفورمالين."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "An antibiotic is defined as:",
+     "o": [
+      "Any chemical substance that treats a disease",
+      "A synthetic compound that acts on viruses only",
+      "A substance produced by the human body to fight bacteria",
+      "A chemical substance produced by one microorganism which, at low concentration, is able to inhibit the growth of another microorganism"
+     ],
+     "a": 3,
+     "why": "المضاد الحيوي مادة كيميائية بينتجها ميكروب، وبتركيز قليل بتوقف نمو ميكروب تاني؛ أما أي مادة كيميائية بتعالج مرض فتسمى كيماوي، والسموم الخلوية بتعالج الأورام."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "A bactericidal drug:",
+     "o": [
+      "Only slows the growth of the microorganism without killing it",
+      "Is directly lethal to microorganisms at clinically achievable concentrations",
+      "Works on Gram-positive bacteria only",
+      "Must always be a broad-spectrum drug"
+     ],
+     "a": 1,
+     "why": "القاتل (cidal) بيموت الميكروب بتركيزات ممكن نوصلها في الجسم، والموقف (static) بيبطّي النمو بس والميكروب بيفضل موجود — والسياسة بتقول لازم قاتل مش موقف لو المناعة ضعيفة أو العدوى ساحقة زي تسمم الدم."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Streptomycin and tetracycline are obtained from:",
+     "o": [
+      "Streptomyces sp.",
+      "Penicillium sp.",
+      "E. coli",
+      "Candida albicans"
+     ],
+     "a": 0,
+     "why": "ستربتوميسين وتتراسيكلين من الستربتوميسيس، والبنسلينات من البنسيليوم — دول مضادات طبيعية؛ ونصف المخلقة جزء منها من الميكروب وبعده تعديل كيميائي زي كتير من البنسلينات، والمخلقة بالكامل زي السلفوناميدات."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Broad-spectrum antibiotics are useful when:",
+     "o": [
+      "The pathogen and its susceptibility are already identified",
+      "A narrow-spectrum agent can do the job",
+      "Treatment must begin before the pathogen or its antibiotic susceptibility is known",
+      "The patient is already having a superinfection"
+     ],
+     "a": 2,
+     "why": "الواسع مفيد لو لازم تبدأ علاج قبل ما تعرف الميكروب أو حساسيته، بس عيبه إنه بيدمّر الفلورا الطبيعية ويعمل عدوى فوقية، والسياسة بتمنع استخدامه لو في بديل أضيق."
+    }
+   ]
   }
  }
 }
