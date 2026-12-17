@@ -16491,6 +16491,272 @@
      "why": "الأمثال غير رسمية وممكن تلخبط أو تخوّف، واللغة الإكلينيكية بتبقى بسيطة."
     }
    ]
+  },
+  "assets/summaries/english-lecture-10-recovery-room-and-ai.pdf": {
+   "title": "إنجليزي — المحاضرة ١٠: The Recovery Room and AI in Nursing",
+   "source": "SUP131 English Language (1) — Recovery room and AI (week 11)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "PACU stands for:",
+     "o": [
+      "Primary Acute Care Unit",
+      "Patient Assessment Care Unit",
+      "Post-Anaesthetic Care Unit",
+      "Post-Acute Clinical Unit"
+     ],
+     "a": 2,
+     "why": "PACU = وحدة الرعاية بعد التخدير، غرفة الإفاقة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The recovery room's single job is:",
+     "o": [
+      "To do the surgery",
+      "To discharge patients quickly",
+      "To store equipment",
+      "To watch the patient until the anaesthetic has worn off enough to be safe"
+     ],
+     "a": 3,
+     "why": "وظيفتها الوحيدة: مراقبة المريض لحد ما التخدير يخف للدرجة الآمنة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which check comes first after anaesthesia?",
+     "o": [
+      "Consciousness",
+      "Pain",
+      "Airway",
+      "Temperature"
+     ],
+     "a": 2,
+     "why": "الترتيب بترتيب اللي بيقتل الأول: مجرى الهوا، التنفس، الدورة الدموية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Circulation is checked by:",
+     "o": [
+      "Rate and depth of breathing",
+      "Response to voice",
+      "Pain score",
+      "Pulse, blood pressure, colour and capillary refill"
+     ],
+     "a": 3,
+     "why": "الدورة الدموية: النبض والضغط واللون وامتلاء الشعيرات."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Consciousness is checked by:",
+     "o": [
+      "Response to voice and to command",
+      "Oxygen saturation",
+      "Capillary refill",
+      "Temperature"
+     ],
+     "a": 0,
+     "why": "الوعي: الاستجابة للصوت وللأوامر."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Why is the passive voice used in records?",
+     "o": [
+      "Because nurses prefer long sentences",
+      "Because it hides mistakes",
+      "Because it is easier to write",
+      "Because the action and the patient matter more than who did it"
+     ],
+     "a": 3,
+     "why": "المبني للمجهول بيحط المريض الأول والفاعل آخر أو بيشيله."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which sentence is in the passive voice?",
+     "o": [
+      "The patient was admitted at 09:00.",
+      "The nurse admitted the patient.",
+      "We gave oxygen.",
+      "I informed the doctor."
+     ],
+     "a": 0,
+     "why": "«was admitted» مبني للمجهول."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which sentence follows the record style?",
+     "o": [
+      "I gave oxygen via a mask.",
+      "We are giving oxygen.",
+      "Give oxygen now.",
+      "Oxygen was given via a mask."
+     ],
+     "a": 3,
+     "why": "السجل بيستخدم المبني للمجهول: اتادى أكسجين بقناع."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "A handover is:",
+     "o": [
+      "A long story about the shift",
+      "Only the patient's name",
+      "A list of medicines",
+      "Three sentences and a request"
+     ],
+     "a": 3,
+     "why": "التسليم تالت جمل وطلب: مين المريض، إيه اللي اتغير، إيه المستقر، وإيه اللي عايزه يتراجع."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which is a discharge criterion for the airway?",
+     "o": [
+      "Patent, with a good cough",
+      "Pain score below 3",
+      "Temperature normal",
+      "Awake and oriented"
+     ],
+     "a": 0,
+     "why": "معيار مجرى الهوا: مفتوح مع كحة كويسة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Clinical decision support is:",
+     "o": [
+      "Software that suggests but does not decide",
+      "Software that writes the record alone",
+      "A blood test",
+      "A type of monitor"
+     ],
+     "a": 0,
+     "why": "دعم القرار الإكلينيكي: برنامج بيقترح ومابيقررش."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "An early warning system:",
+     "o": [
+      "Replaces the nurse",
+      "Flags a patient whose numbers are worsening",
+      "Gives the diagnosis",
+      "Records the vitals automatically"
+     ],
+     "a": 1,
+     "why": "نظام إنذار مبكر بينبّه على مريض أرقامه بتسوء."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Bias in an AI tool means:",
+     "o": [
+      "A faster result",
+      "A cheaper test",
+      "An unfair or wrong result for a group because of the data",
+      "A missing sensor"
+     ],
+     "a": 2,
+     "why": "التحيز: نتيجة غير عادلة أو غلط لمجموعة بسبب البيانات."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which sentence hedges properly?",
+     "o": [
+      "The tool diagnoses sepsis.",
+      "The tool may help to identify deterioration earlier.",
+      "The tool is always right.",
+      "The tool decides the treatment."
+     ],
+     "a": 1,
+     "why": "التحوط: may / probably / suggests."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "'It does not replace clinical judgement' is an example of:",
+     "o": [
+      "Hedging",
+      "Caution",
+      "Doubt",
+      "Linking"
+     ],
+     "a": 1,
+     "why": "دي عبارة حذر: الأداة مش بديل عن الحكم الإكلينيكي."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which linking word shows contrast?",
+     "o": [
+      "Therefore",
+      "However",
+      "Meanwhile",
+      "Provided that"
+     ],
+     "a": 1,
+     "why": "however = لكن، للتعارض."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which linking word shows a result that follows?",
+     "o": [
+      "Therefore",
+      "Although",
+      "Meanwhile",
+      "However"
+     ],
+     "a": 0,
+     "why": "therefore = بالتالي، للنتيجة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which linking word sets a condition?",
+     "o": [
+      "Although",
+      "Meanwhile",
+      "Provided that",
+      "However"
+     ],
+     "a": 2,
+     "why": "provided that = بشرط إن."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "What must be done before sharing patient information?",
+     "o": [
+      "Upload it to a personal app",
+      "Anonymise it: no names, no ID numbers, no dates of birth",
+      "Send it on WhatsApp",
+      "Write it in the report"
+     ],
+     "a": 1,
+     "why": "شيل الهوية قبل المشاركة: مفيش أسماء ولا أرقام ولا تواريخ ميلاد."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Who is accountable for the record when AI is used?",
+     "o": [
+      "The software",
+      "The patient",
+      "The nurse",
+      "The company that made the tool"
+     ],
+     "a": 2,
+     "why": "الممرض هو المسؤول عن السجل، مش البرنامج."
+    }
+   ]
   }
  }
 }
