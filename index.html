@@ -4262,12 +4262,26 @@
   function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  /* صفّي في الترتيب بيتعرف ببصمة كودي (نفس طريقة بناء الملف)، وبعدها بالـ ID القديم لو مفيش كود */
+  function myKey() {
+    try { var m = JSON.parse(ls('camps3.member.v1') || 'null'); if (m && m.code) return hashStr(String(m.code).toUpperCase()); } catch (e) {}
+    var v = visitor(); return v ? hashStr(v.id) : '';
+  }
+  function myTag() {
+    try { var m = JSON.parse(ls('camps3.member.v1') || 'null'); if (m && m.code) { var d = String(m.code).replace(/[^0-9]/g, ''); return d.slice(-2); } } catch (e) {}
+    return '';
+  }
   /* الاسم الأول بس — مفيش اسم كامل ومفيش أي حاجة تانية */
   function firstName(name) {
     var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
     return parts[0] || '؟';
   }
-  function label(row) { return (SHOW_NAMES && row.n) ? row.n : (row.i || firstName(row.n)); }
+  /* الاسم الأول + تاج قصير (آخر رقمين من كود العضو) عشان الاسمين اللي زيهم زي بعض يتفرّقوا.
+     الكود الكامل عمره ما بيظهر هنا: الاسم + الكود = بيانات الدخول. */
+  function label(row) {
+    var nm = (SHOW_NAMES && row.n) ? row.n : (row.i || firstName(row.n));
+    return row.g ? (nm + ' ' + row.g) : nm;
+  }
 
   function panel() {
     var p = document.getElementById('sz-rank-panel');
@@ -4301,9 +4315,9 @@
       return;
     }
 
-    var myKey = me ? hashStr(me.id) : '';
+    var mineKey = myKey();
     var myIdx = -1;
-    for (var i = 0; i < rows.length; i++) { if (myKey && rows[i].k === myKey) { myIdx = i; break; } }
+    for (var i = 0; i < rows.length; i++) { if (mineKey && rows[i].k === mineKey) { myIdx = i; break; } }
 
     var mine = el('div', 'sz-r-mine');
     if (myIdx >= 0) {
@@ -4312,10 +4326,13 @@
       var who = rows.length === 1 ? 'لوحدك لسه' : ('من ' + rows.length + ' لاعبين');
       mine.appendChild(el('div', 's', rows[myIdx].s == null ? who : ('نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 ' + who)));
       if (rows[myIdx].st) mine.appendChild(el('div', 's', 'ستريكك ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
+      mine.appendChild(el('div', 's', 'اسمك في الترتيب: ' + label(rows[myIdx])));
     } else {
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', 'لسه مفيش'));
       mine.appendChild(el('div', 's', 'خلّص الامتحان ونتيجتك هتظهر في الترتيب.'));
+      var tg = myTag();
+      if (tg) mine.appendChild(el('div', 's', 'لو اسمك متكرر، هتلاقي جنبه رقم ' + tg + ' — ده اللي بيفرّقك عن اللي زيك.'));
     }
     b.appendChild(mine);
 
