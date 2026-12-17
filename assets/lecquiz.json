@@ -14895,6 +14895,272 @@
      "why": "الاشتباه في كسر: أشعة في الراديولوجي، وبعدها قسم العظام. Radiology بتصوّر الكسور والأعضاء الداخلية."
     }
    ]
+  },
+  "assets/summaries/english-lecture-04-patient-admission.pdf": {
+   "title": "إنجليزي — المحاضرة ٤: Patient Admission",
+   "source": "SUP131 English Language (1) — Patient Admission (week 5)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Why does admission accuracy matter?",
+     "o": [
+      "It makes the paperwork shorter",
+      "The more accurate the admission, the better the care, and a careful admission means fewer mistakes",
+      "It speeds up the discharge process only",
+      "It is only needed for emergency patients"
+     ],
+     "a": 1,
+     "why": "الاستقبال هو لحظة إنشاء السجل، وكل قرار بعده بيتسند عليه: تاريخ ميلاد غلط أو حساسية غلط بتتكرر مع كل ممرض يقرا الملف."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The waiting room is:",
+     "o": [
+      "The area where patients sit until they are called",
+      "The room where the patient is examined",
+      "The place where records are stored",
+      "The ward where patients sleep"
+     ],
+     "a": 0,
+     "why": "صالة الانتظار اللي المريض بيقعد فيها لحد ما ينادوا عليه. الكابينة هي المساحة الصغيرة اللي بيتم فيها الفحص."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Registration in the admissions procedure means:",
+     "o": [
+      "Deciding how urgent the case is",
+      "Doing the first physical check",
+      "Giving the first dose of treatment",
+      "Recording the patient's personal details"
+     ],
+     "a": 3,
+     "why": "التسجيل = تسجيل بيانات المريض الشخصية. تحديد الاستعجال شغل ممرض الفرز، والفحص الأول هو التقييم الأولي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The triage nurse is:",
+     "o": [
+      "The nurse who writes the discharge summary",
+      "The nurse who gives the medications on the round",
+      "A specialist nurse who is the first to see the patient and decides how urgent the case is",
+      "The nurse who manages the whole ward"
+     ],
+     "a": 2,
+     "why": "ممرض الفرز أول ممرض بيشوف المريض وبيحدد مدى استعجال حالته."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Initial assessment means:",
+     "o": [
+      "The final review before discharge",
+      "The recording of the patient's address",
+      "The first check of the patient and the problem",
+      "The plan written by the physiotherapist"
+     ],
+     "a": 2,
+     "why": "التقييم الأولي = أول فحص للمريض والمشكلة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A 'priority' case is:",
+     "o": [
+      "A case that needs no treatment",
+      "A case more urgent than others, seen first",
+      "A patient who arrives with an appointment",
+      "A patient who is ready for discharge"
+     ],
+     "a": 1,
+     "why": "الأولوية = حالة أكثر استعجالاً من غيرها وبتتشاف الأول."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "An emergency admission means:",
+     "o": [
+      "The patient arrives suddenly and needs immediate care, often through A&E",
+      "The admission is arranged in advance for a planned procedure",
+      "The patient comes for a routine clinic appointment",
+      "The patient is transferred only for rehabilitation"
+     ],
+     "a": 0,
+     "why": "الدخول الطارئ: المريض بييجي فجأة ومحتاج رعاية فورية، وغالباً عن طريق الطوارئ. المخطط بيتحدد قبلها لإجراء مبرمج."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "An elective (planned) admission is one where:",
+     "o": [
+      "The patient arrives by ambulance after trauma",
+      "The patient is admitted without any paperwork",
+      "The patient is admitted only for isolation",
+      "The admission is arranged in advance for a planned procedure"
+     ],
+     "a": 3,
+     "why": "الدخول المخطط متفق عليه قبلها والمريض بييجي جاهز. نفس الاستمارة بتتمال في الحالتين، لكن الأسئلة بتختلف."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "A 'life-threatening' condition is one that is:",
+     "o": [
+      "Painful but never dangerous",
+      "Only found in elderly patients",
+      "Always caused by an infection",
+      "So serious that the patient could die without quick treatment"
+     ],
+     "a": 3,
+     "why": "الحالة المهددة للحياة خطيرة لدرجة إن المريض ممكن يموت من غير علاج سريع."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "A cubicle is:",
+     "o": [
+      "The main reception desk",
+      "The store room for supplies",
+      "A small separate space where the patient is examined",
+      "The staff break room"
+     ],
+     "a": 2,
+     "why": "الكابينة مساحة صغيرة منفصلة بيتم فيها فحص المريض — ومنها جملة «الدكتور هيشوفك لما تفضى كابينة»."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which is the polite way to ask for a date of birth?",
+     "o": [
+      "\"Give me your date of birth.\"",
+      "\"Could you tell me your date of birth?\"",
+      "\"Date of birth. Now.\"",
+      "\"Write your date of birth here.\""
+     ],
+     "a": 1,
+     "why": "اللطف تقنية: هوّن الطلب بـ could و would، واشرح ليه محتاج التفصيلة، واشكر المريض. «Give me your ID» بتبان أمر."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "When asking a patient for details, the nurse should open with:",
+     "o": [
+      "The purpose — \"I need a few details to complete your record\"",
+      "A warning that the patient must answer",
+      "A question about payment",
+      "The patient's diagnosis"
+     ],
+     "a": 0,
+     "why": "ابدأ بالهدف، واستخدم أسئلة مؤدبة، وأكّد اللي سمعته بإعادة قوله للمريض."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "How should dates be said to a patient?",
+     "o": [
+      "In order: the first of August, nineteen seventy-four",
+      "As a string of single digits",
+      "As a fraction of the year",
+      "Only as a number such as 1/8/74"
+     ],
+     "a": 0,
+     "why": "التاريخ بالترتيب: اليوم من الشهر والسنة. وأرقام التليفون بتتقرا في مجموعات، ورقم الهوية رقم رقم مع الهدوء عند الأصفار."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "How should an ID number be read aloud?",
+     "o": [
+      "As one long number without pauses",
+      "Digit by digit, slowly on zeros, and ask the patient to repeat it back",
+      "In groups of three or four only",
+      "Only after the doctor arrives"
+     ],
+     "a": 1,
+     "why": "رقم الهوية بيتقرا رقم رقم وبهدوء عند الأصفار، ولو الرقم بيفرق في الهوية تطلب من المريض يعيده. رقم المستشفى بيتقري تالتة أو أربعة مع بعض."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which of these is one of the five essential fields of an admission record?",
+     "o": [
+      "The patient's meal preference",
+      "The name of the previous ward",
+      "The nurse's home address",
+      "Allergies, written clearly"
+     ],
+     "a": 3,
+     "why": "الخمس خانات: الاسم الكامل مع اللقب، تاريخ الميلاد، رقم تواصل متاح، سبب الدخول، والحساسية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "How should the reason for admission be written in the record?",
+     "o": [
+      "Only the clinical diagnosis, without the patient's words",
+      "Only the patient's words, as a diagnosis",
+      "The problem in the patient's words first, then in clinical terms",
+      "Left empty until the doctor writes it"
+     ],
+     "a": 2,
+     "why": "سبب الدخول بيتكتب بكلام المريض الأول وبعدين بالمصطلح الإكلينيكي — وتسجيل كلام المريض كأنه تشخيص من أخطاء الاستقبال."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "A short patient summary is written in:",
+     "o": [
+      "One long paragraph of findings",
+      "Only the vital signs and the plan",
+      "Four sentences: who, why, what was done, and what is next",
+      "A list of abbreviations"
+     ],
+     "a": 2,
+     "why": "الملخص القصير: سطر هوية، سطر شكوى، سطر نتائج، سطر خطة — أربع سطور والوردية الليلية بتبقى عارفة المريض."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which tense records a finished event, such as \"she arrived at 07:00\"?",
+     "o": [
+      "Present continuous",
+      "Present perfect",
+      "Present simple",
+      "Past simple"
+     ],
+     "a": 3,
+     "why": "الماضي البسيط للأحداث اللي انتهت. المضارع البسيط للحقائق، والمضارع المستمر للحاصل دلوقتي، والمضارع التام للي ليه أثر دلوقتي."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which sentence uses the present perfect for relevance now?",
+     "o": [
+      "\"The doctor has seen him.\"",
+      "\"The patient lives alone.\"",
+      "\"He is waiting in the cubicle.\"",
+      "\"She arrived at 07:00.\""
+     ],
+     "a": 0,
+     "why": "المضارع التام (has seen) للي ليه أثر دلوقتي. lives alone حقيقة (مضارع بسيط)، is waiting حاصل دلوقتي (مضارع مستمر)، arrived فعل انتهى (ماضي بسيط)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of these is an admission mistake the lecture warns against?",
+     "o": [
+      "Asking the patient to spell the surname",
+      "Leaving the allergy field empty because the patient did not mention it",
+      "Reading the file back to the patient before closing it",
+      "Writing the full name with the correct title"
+     ],
+     "a": 1,
+     "why": "من أخطاء الاستقبال: تخمين التهجئة بدل السؤال، اختصار مش مفهوم للوردية الجاية، تسجيل كلام المريض كتشخيص، وسيب خانة الحساسية فاضية — اسأل مباشرة."
+    }
+   ]
   }
  }
 }
