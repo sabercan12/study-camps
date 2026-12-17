@@ -4787,6 +4787,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         LECF[key] = files;
       });
     });
+    /* الأناتومي: ملهاش ملخصات ولا أسئلة في التطبيق، بس عناوينها اللي بعتها صاحب المعسكر
+       (8 محاضرات، بالترتيب ده) وبتتحسب في الخطة كعناصر مذاكرة. */
+    var hasAnat = false, kk;
+    for (kk in LEC) { if (LEC[kk][0] === 2) { hasAnat = true; break; } }
+    if (!hasAnat) {
+      ['Musculoskeletal system', 'Digestive system', 'Cardiovascular system', 'Respiratory system',
+       'Urinary system', 'Genital system', 'Endocrine system', 'Nervous system'].forEach(function (t, i) {
+        var key = 'L2-' + (i + 1);
+        LEC[key] = [2, i + 1, t];
+        LECF[key] = (bySub[2] && bySub[2][normName(t)]) || [];
+      });
+    }
     lecReady = Object.keys(LEC).length > 0;
   }
   function loadLectures(cb) {
