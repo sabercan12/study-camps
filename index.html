@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>معسكرات المذاكرة</title>
-    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v24.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNyg3Q7q-v25.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-tAYXuxsf-v2.css">
     <!-- خط التطبيق: Tajawal محلي جوه الريبو، من غير أي CDN، بياخد مكان خطوط الواجهة القديمة بنفس الأسماء -->
     <style id="sz-font">
@@ -5083,9 +5083,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     padding:4px 10px;border-radius:999px;border:1px solid #cfe5da;background:#f6fbf8;color:#0f5132;
     font-family:SabNaskh,SabKufi,system-ui,sans-serif;font-size:11.5px;font-weight:700;line-height:1.6;
     white-space:nowrap;max-width:100%}
-  #sz-final-badge.is-today{background:#0f5132;color:#fff;border-color:#0f5132}
+  #sz-final-badge.is-yellow{background:#fff7e6;border-color:#f0d9a8;color:#7a5a12}
+  #sz-final-badge.is-red{background:#fff1f1;border-color:#e7c6c6;color:#8a1c1c}
   html[data-sz-theme="dark"] #sz-final-badge{background:#16302a;border-color:#28564a;color:#e9f5ee}
-  html[data-sz-theme="dark"] #sz-final-badge.is-today{background:#1e7a50;border-color:#1e7a50;color:#fff}
+  html[data-sz-theme="dark"] #sz-final-badge.is-yellow{background:#3a2f14;border-color:#7a6320;color:#ffdd8a}
+  html[data-sz-theme="dark"] #sz-final-badge.is-red{background:#3a1a1a;border-color:#7a2b2b;color:#ffb3b3}
   .cp-top #sz-final-badge{display:flex;width:max-content;max-width:100%}
 </style>
 <script>
@@ -5112,7 +5114,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!el) { el = document.createElement('span'); el.id = 'sz-final-badge'; }
     var label = text(n);
     if (el.textContent !== label) el.textContent = label;
-    el.classList.toggle('is-today', n === 0);
+    /* إشارة واحدة: أخضر لما فاضل أكتر من ٥ أيام، أصفر من ٥ لـ ٣، أحمر عند يومين أو أقل (بما فيهم يوم الفاينل) */
+    var state = n > 5 ? 'is-green' : (n >= 3 ? 'is-yellow' : 'is-red');
+    el.classList.remove('is-green', 'is-yellow', 'is-red');
+    el.classList.add(state);
     var logo = top.querySelector('.cp-logo');
     var want = logo ? logo.nextSibling : null;
     if (el.parentNode !== top || el.nextSibling !== want) top.insertBefore(el, want);
