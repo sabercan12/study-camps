@@ -1849,7 +1849,7 @@
         + '<div style="font-size:12.5px;font-weight:700;color:#4a6572">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
         + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده كودك في المعسكر</div>'
         + '<div style="font-size:32px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:3px;margin:10px 0 4px">' + String(code) + '</div>'
-        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — هتدخل بيه من هنا ورايح، ومش هتحتاج الـ ID بتاع الجامعة تاني.</div>'
+        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — من المرة الجاية هتدخل بالاسم والكود ده، ومش هتحتاج الـ ID بتاع الجامعة تاني.</div>'
         + '<div style="display:flex;gap:8px;margin-top:14px">'
         +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الكود</button>'
         +   '<button id="sz-num-ok" type="button" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
@@ -1879,8 +1879,8 @@
     var SLOT_NOW = 'reg-now-10b';
     var SZ_FULL = 'العدد اكتمل — الأماكن اللي كانت متاحة خلصت. التسجيل اتقفل تاني.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
-    var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لـ 100 واحد كمان، وبيقفل لوحده لما الـ 100 يكملوا. اكتب اسمك وهنطلعلك كودك.';
-    var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — ١٠ أماكن بس. اكتب اسمك وهنطلعلك كودك.';
+    var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لـ 100 واحد كمان، وبيقفل لوحده لما الـ 100 يكملوا. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
+    var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — ١٠ أماكن بس. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
     function szHex(buf){ var a = new Uint8Array(buf), s = '', k; for (k = 0; k < a.length; k++) { s += ('0' + a[k].toString(16)).slice(-2); } return s; }
     function szAllowed(id){
       try {
@@ -1991,14 +1991,19 @@
         +     '<div id="sz-v-sub" style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">' + (openNow ? SZ_OPEN_SUB : SZ_NOW_SUB) + '</div>'
         +   '</div>'
         +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
+        +     '<div id="sz-v-mode" style="display:flex;gap:8px;margin-bottom:14px">'
+        +       '<button id="sz-v-m-ret" type="button" style="flex:1;padding:9px 6px;border:1.5px solid #0f5132;border-radius:11px;background:#0f5132;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer">عندي كود</button>'
+        +       '<button id="sz-v-m-new" type="button" style="flex:1;padding:9px 6px;border:1.5px solid #cfe5da;border-radius:11px;background:#fff;color:#1e7a50;font:inherit;font-size:12px;font-weight:800;cursor:pointer">أول مرة أسجل</button>'
+        +     '</div>'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
-        +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الـ ID القديم أو كودك (اختياري)</label>'
-        +     '<input id="sz-v-id" type="text" placeholder="22610050 أو MA-2308" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
-        +     '<button id="sz-v-new" type="button" style="margin-top:10px;background:none;border:0;padding:0;color:#1e7a50;font:inherit;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer">أول مرة أسجل — ملكش كود؟</button>'
+        +     '<div id="sz-v-codebox">'
+        +       '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">كودك</label>'
+        +       '<input id="sz-v-id" type="text" placeholder="MA-2308" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit">'
+        +     '</div>'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">اكتب اسمك الأول.</div>'
         +   '</div>'
-        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572">مش محتاج الـ ID بتاع الجامعة. أول ما تسجل هنطلعلك كود عضو، وهو اللي هتدخل بيه من هنا ورايح.<br>لو سجلت قبل كده، اكتب الـ ID القديم أو كودك في الخانة اللي فوق وهنجيبهولك.</div>'
+        +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572"></div>'
         +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
         +     '<button id="sz-v-save" type="button" style="flex:1;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-size:14px;font-weight:800;font-family:inherit">حفظ</button>'
         +   '</div>'
@@ -2009,17 +2014,25 @@
       var nameEl = wrap.querySelector('#sz-v-name');
       var idEl = wrap.querySelector('#sz-v-id');
       var errEl = wrap.querySelector('#sz-v-err');
-      var firstTime = false;
-      var newBtn = wrap.querySelector('#sz-v-new');
-      if (newBtn) newBtn.addEventListener('click', function(){
-        firstTime = !firstTime;
-        newBtn.textContent = firstTime ? 'لا، معايا كود — رجّع الخانة' : 'أول مرة أسجل — ملكش كود؟';
-        idEl.disabled = firstTime;
-        idEl.style.opacity = firstTime ? '.55' : '1';
-        idEl.value = '';
+      /* مسارين واضحين: عندي كود (الاسم + الكود) / أول مرة أسجل (الاسم بس) */
+      var mode = 'ret';
+      var codeBox = wrap.querySelector('#sz-v-codebox');
+      var noteEl = wrap.querySelector('#sz-v-note');
+      var mRet = wrap.querySelector('#sz-v-m-ret'), mNew = wrap.querySelector('#sz-v-m-new');
+      var NOTE_RET = 'اكتب اسمك وكودك. لو الكود مش معاك، اكتب الـ ID القديم بتاع الجامعة في خانة الكود وهنجيبهولك.';
+      var NOTE_NEW = 'اكتب اسمك بس، وهنطلعلك كودك على طول. من المرة الجاية هتدخل بالاسم والكود ده.';
+      function paintMode(){
+        var ret = (mode === 'ret');
+        if (codeBox) codeBox.style.display = ret ? 'block' : 'none';
+        if (noteEl) noteEl.textContent = ret ? NOTE_RET : NOTE_NEW;
+        if (mRet) { mRet.style.background = ret ? '#0f5132' : '#fff'; mRet.style.color = ret ? '#fff' : '#1e7a50'; mRet.style.borderColor = ret ? '#0f5132' : '#cfe5da'; }
+        if (mNew) { mNew.style.background = ret ? '#fff' : '#0f5132'; mNew.style.color = ret ? '#1e7a50' : '#fff'; mNew.style.borderColor = ret ? '#cfe5da' : '#0f5132'; }
+        if (idEl) { idEl.value = ''; }
         errEl.style.display = 'none';
-        if (firstTime) { errEl.textContent = ''; }
-      });
+      }
+      if (mRet) mRet.addEventListener('click', function(){ mode = 'ret'; paintMode(); });
+      if (mNew) mNew.addEventListener('click', function(){ mode = 'new'; paintMode(); });
+      paintMode();
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
       function full(){
@@ -2043,23 +2056,39 @@
         var code = '';
         function showErr(msg){ busy = false; errEl.textContent = msg; errEl.style.display = 'block'; }
         if (!n) { showErr('اكتب اسمك الأول.'); return; }
-        if (!i && !firstTime) { showErr('اكتب كودك أو الـ ID القديم. لو أول مرة تسجل دوس «أول مرة أسجل» تحت.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
-        if (i && /^[A-Za-z]{2}\s*-\s*[0-9]{4}$/.test(i)) {
-          /* دخل بكوده: لازم الكود يكون متسجل فعلاً */
-          var up = i.toUpperCase().replace(/\s/g, '');
-          loadMembers(function(m){
-            var hit = m && m.by_code ? m.by_code[up] : null;
-            if (!hit) { showErr('الكود ده مش موجود. راجعه، أو سيب الخانة فاضية لو أول مرة تسجل.'); return; }
-            code = up;
-            saveNum(n || hit.name, code, hit.seq || seqFromCode(code));
-            lss(KEY, JSON.stringify({ name: n || hit.name, code: code, ts: Date.now() }));
-            dropSlot(); close(); showNumCard(code, n || hit.name);
-          });
+        if (mode === 'ret') {
+          /* المسار التاني: الاسم + الكود، والكود إلزامي — أو الـ ID القديم عشان يسترجع كوده */
+          if (!i) { showErr('اكتب كودك. لو أول مرة تسجل، اختار «أول مرة أسجل» فوق.'); return; }
+          if (/^[A-Za-z]{2}\s*-\s*[0-9]{4}$/.test(i)) {
+            var up = i.toUpperCase().replace(/\s/g, '');
+            loadMembers(function(m){
+              var hit = m && m.by_code ? m.by_code[up] : null;
+              if (!hit) { showErr('الكود ده مش موجود عندنا. راجعه، أو اكتب الـ ID القديم بتاعك في نفس الخانة.'); return; }
+              code = up;
+              /* بنوري الاسم المسجل مع الكود، لو الاسم اللي اتكتب مش بتاع صاحب الكود بيبان على طول */
+              saveNum(hit.name || n, code, hit.seq || seqFromCode(code));
+              lss(KEY, JSON.stringify({ name: hit.name || n, code: code, ts: Date.now() }));
+              dropSlot(); close(); showNumCard(code, hit.name || n);
+            });
+            return;
+          }
+          if (/^22610[0-9]{3,}$/.test(i)) {
+            loadMembers(function(m){
+              var known = (m && m.by_id) ? m.by_id[i] : null;
+              if (!known) { showErr('الـ ID ده مش مسجل عندنا. لو أول مرة تسجل، اختار «أول مرة أسجل» فوق.'); return; }
+              var rn = (m.by_code && m.by_code[known] && m.by_code[known].name) || n;
+              saveNum(rn, known, (m.by_code && m.by_code[known]) ? m.by_code[known].seq : 0);
+              lss(KEY, JSON.stringify({ name: rn, code: known, id: i, ts: Date.now() }));
+              dropSlot(); close(); showNumCard(known, rn);
+            });
+            return;
+          }
+          showErr('الكود شكله حرفين وشرطة وأربع أرقام (زي MA-2308)، أو الـ ID القديم اللي بيبدأ بـ 22610.');
           return;
         }
-        if (i && !/^22610[0-9]{3,}$/.test(i)) { showErr('الـ ID لازم يبدأ بـ 22610، أو اكتب كودك زي MA-2308.'); return; }
+        i = '';
         if (busy) return;
         busy = true;
         errEl.style.display = 'none';
@@ -2084,6 +2113,21 @@
           });
         }
         function claimAndSend(){
+          /* شبكة أمان: لو حد سجل قبل كده وضغط «أول مرة» بالغلط، منطلّعله كوده القديم بدل ما نولّد كود تاني */
+          if (MEMBERS && MEMBERS.by_code) {
+            var nm = szNorm(n), found = '';
+            for (var kk in MEMBERS.by_code) {
+              if (!MEMBERS.by_code.hasOwnProperty(kk)) continue;
+              if (szNorm(MEMBERS.by_code[kk].name) === nm) { found = kk; break; }
+            }
+            if (found) {
+              code = found;
+              saveNum(n, code, (MEMBERS.by_code[code] || {}).seq || 0);
+              lss(KEY, JSON.stringify({ name: n, code: code, ts: Date.now() }));
+              dropSlot(); close(); showNumCard(code, n);
+              return;
+            }
+          }
           var win = Date.now() >= OPEN_AT;
           var key = win ? SLOT : SLOT_NOW;
           var cap = win ? CAP : CAP_NOW;
