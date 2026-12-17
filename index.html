@@ -252,11 +252,31 @@
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
     <div id="root"></div>
     <script>
+      /* تحديث ذاتي: أي فتحة للتطبيق بتسأل السيرفر لو فيه نسخة أحدث، ولو فيه بتنزّلها وبتشتغل على طول
+         من غير ما الطالب يعمل ريفريش أو يقفل ويفتح. مش بنعمل ريفريش لو بوابة التسجيل أو لوحة الجدول مفتوحة
+         عشان ما نضيّعش اللي بيكتبه — التحديث بيتفعّل في أول فتحة بعد كده. */
       if ('serviceWorker' in navigator) {
         var had = !!navigator.serviceWorker.controller;
-        navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__r) { window.__r = 1; location.reload(); } });
-        window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { r.update(); }).catch(function () {}); });
-        navigator.serviceWorker.ready.then(function (r) { try { if (r.active) r.active.postMessage('sz-topup'); } catch (e) {} }).catch(function () {});
+        window.__szUpdater = 1;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!had || window.__r) return;
+          window.__r = 1;
+          if (document.getElementById('sz-visitor-modal')) return;
+          var ep = document.getElementById('sz-exam-panel');
+          if (ep && ep.classList.contains('is-open')) return;
+          try { location.reload(); } catch (e) {}
+        });
+        var szReg = null;
+        function szCheck() { if (szReg) { try { szReg.update(); } catch (e) {} } }
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { szReg = r; szCheck(); }).catch(function () {});
+        });
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') szCheck(); });
+        window.addEventListener('pageshow', function () { szCheck(); });
+        window.addEventListener('focus', function () { szCheck(); });
+        setTimeout(szCheck, 3000);
+        setInterval(function () { if (document.visibilityState === 'visible') szCheck(); }, 300000);
+        navigator.serviceWorker.ready.then(function (r) { szReg = szReg || r; try { if (r.active) r.active.postMessage('sz-topup'); } catch (e) {} }).catch(function () {});
       }
     </script>
     <script>
@@ -2403,7 +2423,13 @@
         var last = parseInt(ls(LOGAT_KEY) || '0', 10);
         if (!last || Date.now() - last > 86400000) {
           lss(LOGAT_KEY, String(Date.now()));
-          logEntry(saved.name || '', saved.code || '');
+          /* الكود ممكن يكون ناقص في التسجيل القديم على الجهاز: بنجيبه من سجل العضوية، وبنصلّح التسجيل نفسه */
+          var c2 = String(saved.code || '');
+          if (!c2) {
+            try { var mm = JSON.parse(ls(NUM_KEY) || 'null'); if (mm && mm.code) c2 = String(mm.code); } catch (e) {}
+            if (c2) { try { saved.code = c2; lss(KEY, JSON.stringify(saved)); } catch (e) {} }
+          }
+          logEntry(saved.name || '', c2);
         }
       } catch(e){}
       /* أي جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة — حتى لو التسجيل قديم من غير كود */
