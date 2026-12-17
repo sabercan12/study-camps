@@ -12235,6 +12235,272 @@
      "why": "السلسلة: تحديد المشاكل ← ترتيب الأولويات ← تخطيط التدخلات ← تقييم النتائج — الفئات هي المفردات، والهرم هو الترتيب، والعملية التمريضية هي مكان الاستخدام."
     }
    ]
+  },
+  "assets/summaries/nursing-asepsis-and-infection-control-v1.pdf": {
+   "title": "تمريض — المحاضرة ٢: Asepsis and Infection Control",
+   "source": "AHN1111 Fundamentals of Nursing I — Asepsis and Infection Control",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Asepsis is best defined as:",
+     "o": [
+      "The absence of pathogenic (disease-producing) microorganisms",
+      "The complete destruction of all microbial life including spores",
+      "The physical removal of blood and soil from a surface",
+      "The separation of an infected patient from other patients"
+     ],
+     "a": 0,
+     "why": "العقامة = خلو المكان من الميكروبات الممرضة. مش التعقيم (تدمير كل الحياة الميكروبية) ولا التنضيف (إزالة المواد العضوية) ولا العزل (فصل المريض)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Medical asepsis (clean technique) aims to:",
+     "o": [
+      "Eliminate all microorganisms and spores",
+      "Sterilize invasive instruments before use",
+      "Reduce the number and spread of pathogens",
+      "Create a negative-pressure environment"
+     ],
+     "a": 2,
+     "why": "العقامة الطبية بتقلل العدد والانتشار (نظيف = الميكروبات أقل ما يمكن). إزالة كل الميكروبات والجراثيم دي العقامة الجراحية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which statement describes surgical asepsis?",
+     "o": [
+      "It reduces the number of pathogens on the skin and equipment",
+      "It eliminates ALL microorganisms and spores, and is required for invasive procedures",
+      "It is used for bed baths, oral medications and routine dressing changes",
+      "It applies only to the operating room and nowhere else"
+     ],
+     "a": 1,
+     "why": "الجراحية = إزالة كاملة لكل الميكروبات والجراثيم. الحمام وأدوية الفم وتغيير الشاش الروتيني دي عقامة طبية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A nosocomial infection is one that is acquired:",
+     "o": [
+      "Before the patient arrives at the hospital",
+      "Only after a surgical operation",
+      "Within the first 48 hours of admission",
+      "More than 48 hours after admission to hospital"
+     ],
+     "a": 3,
+     "why": "العدوى المكتسبة في المستشفى بتظهر بعد أكتر من ٤٨ ساعة من الدخول — لو ظهرت قبل كده تبقى كانت موجودة أو في حضانة وقت الدخول."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Put the six links of the chain of infection in the lecture's order:",
+     "o": [
+      "Infectious agent → portal of entry → reservoir → mode of transmission → portal of exit → susceptible host",
+      "Infectious agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host",
+      "Reservoir → infectious agent → portal of exit → portal of entry → mode of transmission → susceptible host",
+      "Infectious agent → mode of transmission → reservoir → portal of exit → portal of entry → susceptible host"
+     ],
+     "a": 1,
+     "why": "الترتيب: ميكروب ← مصدر ← باب خروج ← طريقة انتقال ← باب دخول ← مضيف قابل للإصابة. أي حلقة تتكسر الانتقال بيقف."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Hand hygiene breaks which link of the chain of infection?",
+     "o": [
+      "The mode of transmission",
+      "The infectious agent",
+      "The portal of entry",
+      "The susceptible host"
+     ],
+     "a": 0,
+     "why": "غسل الإيدين بيكسر طريقة الانتقال — الميكروب موجود والمريض موجود، اللي بنمنعه هو إنه يتنقل من واحد للتاني."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The four main routes of transmission named in the lecture are:",
+     "o": [
+      "Contact, droplet, airborne and vector-borne",
+      "Direct, indirect, sexual and blood-borne",
+      "Droplet, airborne, endogenous and exogenous",
+      "Contact, droplet, vehicle and airborne"
+     ],
+     "a": 3,
+     "why": "الأربعة: تلامس، رذاذ، وسيط (أكل/مية/دوا/دم ملوث)، وهوا. الحاجز بيتغير مع كل طريق."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which barrier stops airborne transmission?",
+     "o": [
+      "A surgical mask and a private room",
+      "Gown and gloves on room entry",
+      "A fit-tested N95 respirator and a negative-pressure room",
+      "Sterile single-use supplies"
+     ],
+     "a": 2,
+     "why": "الهوا = N95 متقاس + أوضة ضغط سالب. الكمامة الجراحية للرذاذ، والجاون والجوانتي للتلامس، والمستلزمات المعقمة للوسيط."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Disinfection differs from sterilization in that disinfection:",
+     "o": [
+      "Destroys all microbial life including endospores",
+      "Removes organic material, blood and soil with detergent and friction",
+      "Does not reliably destroy bacterial endospores",
+      "Is only used on living tissue"
+     ],
+     "a": 2,
+     "why": "التطهير بيقتل أغلب الميكروبات على الأسطح غير الحية بس مابيقتلش الجراثيم بشكل موثوق — الفرق الجوهري هو الجراثيم."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The three levels of decontamination, in order, are:",
+     "o": [
+      "Disinfection → cleaning → sterilization",
+      "Sterilization → disinfection → cleaning",
+      "Cleaning → sterilization → disinfection",
+      "Cleaning → disinfection → sterilization"
+     ],
+     "a": 3,
+     "why": "تنضيف ثم تطهير ثم تعقيم. التنضيف شرط قبل التطهير والتعقيم، والتعقيم إلزامي للأدوات اللي بتدخل الجسم."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "A sterile field stops being sterile when:",
+     "o": [
+      "It touches an unsterile object, is exposed to air, falls on the floor or becomes wet",
+      "It stays in view of the patient for more than an hour",
+      "The nurse turns her back to it for a moment",
+      "It is placed on a sterile drape above waist level"
+     ],
+     "a": 0,
+     "why": "أي حاجة معقمة تلمس غير معقم أو تتكشف للهوا أو تقع على الأرض أو تبتل بتبقى غير معقمة. الحفاظ على المجال المعقم التزام أخلاقي مطلق."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which gloving technique gives the highest sterility?",
+     "o": [
+      "Open gloving, because the gloves are easier to adjust",
+      "Closed gloving, with the hands kept inside the sleeves of a sterile gown",
+      "Double open gloving over clean gloves",
+      "Gloving after touching the outside of the package"
+     ],
+     "a": 1,
+     "why": "المقفول: اليد جوه الكم فمابتلمسش بره الجوانتي خالص — أعلى تعقيم، وبيستخدم في العمليات الكبيرة. المفتوح للإجراءات الصغيرة من غير جاون."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "The five moments of hand hygiene begin with:",
+     "o": [
+      "After patient contact, then after contact with surroundings",
+      "Before an aseptic task, then after body fluid exposure risk",
+      "After body fluid exposure risk, then before patient contact",
+      "Before patient contact, then before an aseptic task"
+     ],
+     "a": 3,
+     "why": "الترتيب: قبل لمس المريض ← قبل إجراء معقم ← بعد خطر سوائل الجسم ← بعد لمس المريض ← بعد لمس محيط المريض. أول اتنين قبل، والتلاتة الباقيين بعد."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Sharps containers must be:",
+     "o": [
+      "Any plastic bin with a lid, replaced when completely full",
+      "Rigid, puncture-resistant and leak-proof, and replaced when two-thirds to three-quarters full",
+      "Emptied and reused after disinfection",
+      "Kept in the utility room away from the point of use"
+     ],
+     "a": 1,
+     "why": "صندوق الحواد: صلب ومقاوم للثقب ومانع للتسريب، موجود عند مكان الاستخدام، وبيتغير عند ٢/٣ لـ ٣/٤ امتلاء — وممنوع تحشر حواد في صندوق مليان."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which set of diseases requires airborne precautions?",
+     "o": [
+      "Influenza, pertussis and meningococcal meningitis",
+      "MRSA, VRE and C. difficile",
+      "Tuberculosis, measles and varicella (chickenpox)",
+      "Cholera and Salmonella"
+     ],
+     "a": 2,
+     "why": "الهوا: الدرن والحصبة والجديري المائي — أوضة ضغط سالب بتغيير هوا ٦–١٢ مرة في الساعة وباب مقفول. الأنفلونزا والسعال الديكي والحمى الشوكية دي رذاذ."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A patient with chickenpox is placed in which isolation category?",
+     "o": [
+      "Strict isolation",
+      "Enteric isolation",
+      "Universal blood and body fluids isolation",
+      "Care of the severely immunocompromised"
+     ],
+     "a": 0,
+     "why": "كل نوع عزل ليه مثال: جديري = صارم، MRSA = تلامس، أنفلونزا = تنفسي، كوليرا = معوي، حروق مصابة = إفرازات، التهاب كبدي B = دم، مريض كيماوي = مناعة ضعيفة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The four sites most susceptible to healthcare-associated infections are:",
+     "o": [
+      "Skin, eyes, ears and mouth",
+      "Urinary tract, surgical wounds, respiratory tract and bloodstream",
+      "Liver, kidney, spleen and pancreas",
+      "Bones, joints, muscles and tendons"
+     ],
+     "a": 1,
+     "why": "المسالك (CAUTI حوالي ٣٠–٤٠٪ من العدوى)، الجرح الجراحي (SSI)، التنفسي (VAP)، والدم (CLABSI). الأربعة كلها مربوطة بأجهزة أو إجراءات."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The foundational premise of standard precautions is that:",
+     "o": [
+      "Only patients with a confirmed diagnosis need precautions",
+      "Gloves replace hand hygiene when contact is expected",
+      "Precautions apply only during invasive procedures",
+      "All blood, body fluids, non-intact skin and mucous membranes are treated as potentially infectious"
+     ],
+     "a": 3,
+     "why": "الاحتياطات العامة على الكل من غير استثناء — الجوانتي مش بديل عن غسل الإيدين، والاحتياطات حسب الانتقال بتبني فوقها مش بتلغيها."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which statement about the burden of healthcare-associated infections is correct?",
+     "o": [
+      "More than 50% of HAIs are preventable through nurse-led infection control practice",
+      "Fewer than 10% of HAIs can be prevented",
+      "HAIs shorten hospital stays and reduce costs",
+      "HAIs have no effect on mortality"
+     ],
+     "a": 0,
+     "why": "أكتر من النص ممكن نمنعه بممارسات يقودها التمريض، والعدوى بتزود المرض والوفاة وطول الإقامة والتكلفة — عشان كده منع العدوى التزام أخلاقي وقانوني ومهني."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "To reduce the risk of infection from an indwelling urinary catheter, the nurse should:",
+     "o": [
+      "Irrigate the catheter routinely with tap water",
+      "Disconnect the tubing daily to check the urine",
+      "Perform hygienic catheter care and keep the system closed and dependent",
+      "Leave the drainage bag resting on the floor"
+     ],
+     "a": 2,
+     "why": "عدوى المسالك هي أكبر نصيب من عدوى المستشفى، والوقاية بحماية باب الدخول: عناية صحية بالقسطرة ونظام مقفول. فصل الأنبوب أو وضع الكيس على الأرض بيدخّل الميكروب."
+    }
+   ]
   }
  }
 }
