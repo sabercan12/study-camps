@@ -7181,6 +7181,272 @@
      "why": "اللي عليه مسؤولية عليه محاسبة، والاتنين متشابكين مش منفصلين."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-08-patient-responsibilities.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٨: Patient Rights and Responsibilities",
+   "source": "Nursings rights and responsibilities 7TH.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The course's difference between patient rights and patient responsibilities is:",
+     "o": [
+      "Rights are what the patient is owed; responsibilities are the participation that makes care possible",
+      "Rights are optional; responsibilities are enforced by law",
+      "Rights belong to the nurse; responsibilities belong to the patient",
+      "There is no difference between them"
+     ],
+     "a": 0,
+     "why": "الحقوق هي اللي بيستحقه المريض، والمسؤوليات هي المشاركة اللي بتخلي الرعاية ممكنة — والاتنين اتفاق واحد."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Provision 1 of the code gives the patient:",
+     "o": [
+      "The right to choose their nurse",
+      "Compassion and respect for inherent dignity, worth and uniqueness, free from prejudice",
+      "Free treatment",
+      "The right to refuse documentation"
+     ],
+     "a": 1,
+     "why": "البند الأول: رحمة واحترام لكرامة المريض وقيمته وتميزه، ومن غير تحيّز."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Provision 3 of the code gives the patient:",
+     "o": [
+      "A bed in a single room",
+      "The nurse's primary commitment to the family only",
+      "Promotion and protection of rights, health and safety, privacy and confidentiality",
+      "The right to direct the nursing team"
+     ],
+     "a": 2,
+     "why": "البند الثالث: تعزيز وحماية حقوق المريض وصحته وسلامته وخصوصيته وسريته."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "According to the national code, care is unrestricted by:",
+     "o": [
+      "The patient's diagnosis",
+      "The ward's policy",
+      "The nurse's workload",
+      "Nationality, race, colour, age, sex, politics, religion or social status"
+     ],
+     "a": 3,
+     "why": "الميثاق القومي: الرعاية من غير قيود بالجنسية أو العرق أو اللون أو السن أو الجنس أو السياسة أو الدين أو الحالة الاجتماعية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "For consent to be informed, the patient must know:",
+     "o": [
+      "The diagnosis, its nature and purpose, risks and benefits, the alternatives, and the risk of not receiving treatment",
+      "Only the name of the procedure",
+      "Only the doctor's opinion",
+      "Only the cost"
+     ],
+     "a": 0,
+     "why": "الموافقة المستنيرة: المريض عارف التشخيص وطبيعته وهدفه، والمخاطر والفوائد، والبدائل، ومخاطر عدم تلقي العلاج."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of the following makes consent valid on the patient's side?",
+     "o": [
+      "Being accompanied by a relative",
+      "Signing quickly to save time",
+      "Being mentally and physically competent, a legal adult, giving consent voluntarily with questions answered",
+      "Being told the diagnosis after the procedure"
+     ],
+     "a": 2,
+     "why": "الموافقة الصحيحة من ناحية المريض: أهلية عقلية وجسدية، وبلوغ قانوني، وإرادة حرة، وفرصة إن كل أسئلته تتجاوب، والقدرة على فهم المعلومة والتواصل."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Implied consent is:",
+     "o": [
+      "Consent written and signed before surgery",
+      "Consent given by the family",
+      "Consent the patient gives by complying with the nurse's instructions, adequate for most nursing care",
+      "Consent given by the hospital manager"
+     ],
+     "a": 2,
+     "why": "الموافقة الضمنية بتحصل بالالتزام بتعليمات الممرض، وكافية لمعظم جوانب الرعاية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The lecture's example of implied consent is:",
+     "o": [
+      "Signing a surgery form",
+      "A relative agreeing on the patient's behalf",
+      "Refusing a procedure in writing",
+      "A patient holding out an arm for a TB skin test"
+     ],
+     "a": 3,
+     "why": "مثال المحاضرة: الممرض بيجهّز اختبار السل والمريض بيمد دراعه — ده موافقة ضمنية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Written consent is required for:",
+     "o": [
+      "Invasive procedures and surgery",
+      "Measuring blood pressure",
+      "Giving oral medication",
+      "Helping the patient walk"
+     ],
+     "a": 0,
+     "why": "الموافقة المكتوبة مطلوبة للإجراءات التداخلية والجراحة."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "When a patient refuses treatment, the nurse's duty:",
+     "o": [
+      "Ends completely",
+      "Shifts to informing, documenting and continuing the rest of the care",
+      "Becomes forcing the treatment",
+      "Passes to the patient's family"
+     ],
+     "a": 1,
+     "why": "الرفض حق، ومش بيسقط واجب الرعاية: الواجب بيتحوّل للتوعية والتوثيق واستكمال باقي الرعاية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Mrs. Huda refuses amputation. According to the lecture the resolution is:",
+     "o": [
+      "Overriding her decision in her best interest",
+      "Asking her family to sign instead",
+      "More information, not overriding her",
+      "Stopping all care for her"
+     ],
+     "a": 2,
+     "why": "حالة السيدة حُدى: الحل كان معلومات أكتر مش تجاوز قرارها."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Chapter 12 gives three cases of disclosure of patient information:",
+     "o": [
+      "With consent, without consent when legally required, and without consent when necessary for the public interest",
+      "With consent, with the family's consent, and with the manager's approval",
+      "Only with written consent",
+      "Only by court order"
+     ],
+     "a": 0,
+     "why": "حالات الإفصاح: بموافقة المريض، ومن غير موافقته لو القانون أو المحكمة طلبت، ومن غير موافقته لو لازم للمصلحة العامة زي انتشار الأوبئة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Disclosure without the patient's consent is allowed when necessary in the public interest, for example:",
+     "o": [
+      "A change of shift",
+      "An epidemic disease",
+      "A family request",
+      "A hospital audit"
+     ],
+     "a": 1,
+     "why": "من حالات الإفصاح من غير موافقة: لما يبقى لازم للمصلحة العامة زي انتشار الأوبئة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "According to the lecture, conflict arises when:",
+     "o": [
+      "The patient asks too many questions",
+      "The nurse documents too much",
+      "A right is claimed without the matching responsibility, or a responsibility is demanded without the right",
+      "Two nurses disagree"
+     ],
+     "a": 2,
+     "why": "الصراع بيحصل لما حق يتطالب بيه من غير المسؤولية المقابلة، أو مسؤولية تتطلب من غير الحق."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The nurse's tool in every conflict is:",
+     "o": [
+      "Escalating to the manager immediately",
+      "Refusing to continue care",
+      "Asking the patient to leave",
+      "Clarify, document, and keep advocating for the patient's stated wishes"
+     ],
+     "a": 3,
+     "why": "أداة الممرض واحدة في كل الحالات: يوضّح، ويوثّق، ويكمّل الدفاع عن رغبة المريض المعلنة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which of the following is one of the patient's responsibilities in the course?",
+     "o": [
+      "Giving accurate information and answering questions honestly",
+      "Choosing the nursing shift",
+      "Approving the hospital budget",
+      "Signing every procedure form without asking"
+     ],
+     "a": 0,
+     "why": "من مسؤوليات المريض: يدّي معلومات دقيقة ويجاوب بصدق عشان الرعاية تبقى آمنة — الصدق مبدأ في العلاقة في الاتجاهين."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is asked of the patient?",
+     "o": [
+      "To decide who is on duty",
+      "To respect the privacy and rights of other patients and staff",
+      "To keep the ward's equipment",
+      "To teach other patients"
+     ],
+     "a": 1,
+     "why": "من المطلوب من المريض: يحترم خصوصية وحقوق المرضى التانيين والفريق — الخصوصية والسرية في الاتجاهين."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The patient is asked to understand the procedure; the nurse's matching duty is to:",
+     "o": [
+      "Hand over the consent form only",
+      "Write the explanation in the file only",
+      "Explain in plain language, provide an interpreter when needed, and check understanding back",
+      "Leave the explanation to the doctor"
+     ],
+     "a": 2,
+     "why": "مقابل مسؤولية الفهم: الممرض يشرح بلغة بسيطة، ويوفر مترجم عند الحاجة، ويتأكد إن المريض فهم."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which of the following does the course never say?",
+     "o": [
+      "Consent is a process of communication",
+      "An uncooperative patient still has rights",
+      "The nurse may decide for a competent adult, even when disagreeing with their choice",
+      "Safety and documentation are professional responsibilities"
+     ],
+     "a": 2,
+     "why": "مفيش محاضرة بتسمح للممرض يقرر بدل بالغ كامل الأهلية حتى لو مش متفق مع اختياره، ومفيش حاجة بتعتبر المريض غير المتعاون مريض بلا حقوق."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Nothing in the course makes the patient responsible for:",
+     "o": [
+      "Giving accurate information",
+      "Understanding the procedure",
+      "Cooperating with care",
+      "Outcomes the nurse controls, such as safety, documentation and standards"
+     ],
+     "a": 3,
+     "why": "مفيش حاجة في المقرر بتحمّل المريض نتائج في إيد الممرض: السلامة والتوثيق والمعايير مسؤولية مهنية."
+    }
+   ]
   }
  }
 }
