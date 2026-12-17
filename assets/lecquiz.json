@@ -13565,6 +13565,272 @@
      "why": "غير الدوائي: حرارة وبرودة، TENS، تشتيت الانتباه، إبر صينية (acupuncture)، والتخيل الموجه — وكلها بتشتغل من غير أدوية."
     }
    ]
+  },
+  "assets/summaries/nursing-the-nursing-process-v1.pdf": {
+   "title": "تمريض — عملية التمريض (The Nursing Process)",
+   "source": "AHN1111 Fundamentals of Nursing I — The Nursing Process (W07)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The nursing process is defined as:",
+     "o": [
+      "A checklist of tasks completed once per shift",
+      "A deliberate problem-solving approach for meeting people's health care and nursing needs",
+      "A medical diagnosis made by the physician",
+      "An emergency protocol used only in crises"
+     ],
+     "a": 1,
+     "why": "التعريف ثلاث كلمات مع بعض: deliberate (مقصود مش رد فعل)، problem-solving (بيحل مشكلة)، approach (أسلوب ماشي بخطوات)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The six components of the nursing process, in order, are:",
+     "o": [
+      "Assessment, planning, diagnosis, implementation, evaluation and outcome identification",
+      "Diagnosis, assessment, planning, implementation, evaluation and outcome identification",
+      "Assessment, diagnosis, planning, implementation, evaluation and reassessment",
+      "Assessment, diagnosis, outcome identification, planning, implementation and evaluation"
+     ],
+     "a": 3,
+     "why": "الستة بالترتيب: التقييم ← التشخيص ← تحديد النتائج ← التخطيط ← التنفيذ ← التقييم النهائي. ولما المحاضرة تتكلم عن «الخطوات» بتعدّهم خمسة — نفس الترتيب من غير تحديد النتائج."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of these is an advantage of the nursing process?",
+     "o": [
+      "It provides individualized care and makes the client an active participant",
+      "It removes the need for documentation",
+      "It replaces the physician's treatment plan",
+      "It keeps the family out of the care process"
+     ],
+     "a": 0,
+     "why": "من المزايا: رعاية مخصصة، المريض مشارك نشط، استمرارية الرعاية، تواصل أفعل، خطة رعاية واضحة، رضا شخصي، ونمو مهني."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which characteristic of the nursing process means it keeps returning to the same point as the patient's condition changes?",
+     "o": [
+      "Its universal applicability",
+      "Its focus on critical thinking",
+      "Its cyclic and dynamic nature",
+      "Its interpersonal and collaborative style"
+     ],
+     "a": 2,
+     "why": "دائرية ومتغيرة: بترجع لنفس النقطة وبتتحرك مع الحالة. الخصائص التانية: محورها المريض، حل المشكلات واتخاذ القرار، أسلوب بين الأشخاص وتعاوني، تنفع لأي مريض، وبتستخدم التفكير النقدي."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "What does the assessment step produce?",
+     "o": [
+      "Nursing diagnoses and collaborative problems",
+      "Goals and a plan of care",
+      "Data on actual or potential health problems",
+      "The patient's response to interventions"
+     ],
+     "a": 2,
+     "why": "العمود اللي بيفرق بين الخطوات هو المخرجات: التقييم = بيانات، التشخيص = تشخيصات ومشاكل تعاونية، التخطيط = أهداف وخطة، التنفيذ = الخطة بتتنفذ، التقييم النهائي = استجابة المريض ومدى تحقيق النتائج."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The four types of assessment are:",
+     "o": [
+      "Initial, ongoing, focused and final",
+      "Initial, problem-focused, emergency and time-lapsed reassessment",
+      "Subjective, objective, verified and documented",
+      "Inspection, palpation, percussion and auscultation"
+     ],
+     "a": 1,
+     "why": "الأنواع الأربعة: الأولي بعد الدخول، المركّزة على مشكلة (مستمرة ومدمجة في الرعاية)، الطارئة في أي أزمة، والمرحلية بعد كذا شهر للمقارنة ببيانات الأساس."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which type of assessment is performed several months after the initial assessment to compare the client's current status with baseline data?",
+     "o": [
+      "Initial assessment",
+      "Problem-focused assessment",
+      "Emergency assessment",
+      "Time-lapsed reassessment"
+     ],
+     "a": 3,
+     "why": "المرحلية (time-lapsed) بعد شهور، هدفها المقارنة ببيانات الأساس. الأولي بتبني قاعدة البيانات، والطارئة للمشاكل المهددة للحياة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The four assessment activities, in order, are:",
+     "o": [
+      "Collecting data → organizing data → validating data → documenting data",
+      "Collecting data → documenting data → organizing data → validating data",
+      "Organizing data → collecting data → validating data → documenting data",
+      "Validating data → collecting data → organizing data → documenting data"
+     ],
+     "a": 0,
+     "why": "جمع ← تنظيم ← تحقق ← توثيق. التوثيق آخر خطوة مش أولها، وده اللي بيتسأل عنه."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Subjective data are best described as:",
+     "o": [
+      "Symptoms or covert data that can be described only by the person affected",
+      "Signs that any observer can detect",
+      "Measurements taken during the physical examination",
+      "Data obtained from the laboratory results"
+     ],
+     "a": 0,
+     "why": "الذاتية = أعراض أو بيانات خفية، المريض نفسه بس اللي يوصفها (إحساسات ومشاعر وقيم وإدراك). الموضوعية = علامات ظاهرة أي ملاحظ يقدر يلاحظها."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which of these is an example of objective data?",
+     "o": [
+      "The patient's report of nausea",
+      "The patient's description of his fear",
+      "Skin temperature felt by the nurse during the examination",
+      "The patient's belief about his illness"
+     ],
+     "a": 2,
+     "why": "الموضوعية بتتجاب بالملاحظة أو الفحص الجسدي — بتتشاف وتتسمع وتتحس وتتشم. الغثيان والخوف والمعتقدات كلها كلام المريض = ذاتية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which of the four assessment techniques is the simplest and uses vision and hearing?",
+     "o": [
+      "Palpation",
+      "Inspection",
+      "Percussion",
+      "Auscultation"
+     ],
+     "a": 1,
+     "why": "التفتيش أبسط مهارة من الأربعة، وبيستخدم النظر والسمع وبيعرف يفرق بين الطبيعي وغير الطبيعي. الترتيب في الفحص: تفتيش ← جس ← قرع ← سمع بالسماعة."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "When performing percussion, the nurse:",
+     "o": [
+      "Listens to internal sounds with a stethoscope",
+      "Uses the hands to distinguish texture, temperature and movement",
+      "Observes the client's appearance and behavior",
+      "Taps the body with the fingertips to produce a vibration that determines the location, size and density of structures"
+     ],
+     "a": 3,
+     "why": "القرع بالنقر بأطراف الصوابع لإنتاج اهتزاز، والصوت بيحدد المكان والحجم وكثافة الأنسجة. الجس بالإيد، والسمع بالسماعة، والتفتيش بالنظر."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which percussion sound is heard over a normal lung?",
+     "o": [
+      "Flat — soft",
+      "Dull — medium",
+      "Tympany — loud",
+      "Resonance — loud"
+     ],
+     "a": 3,
+     "why": "الأصوات الخمسة بأمثلتها: مسطح وهادي = الفخذ، باهت ومتوسط = الكبد، رنين وعالي = الرئة الطبيعية، رنين مفرط = رئة الانتفاخ، طبلية = الخد المنفوخ."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Nursing diagnoses are defined as:",
+     "o": [
+      "Actual or potential health problems that can be managed by independent nursing interventions",
+      "Physiologic complications the nurse only monitors",
+      "Medical conditions diagnosed by the physician",
+      "Problems that require surgery to resolve"
+     ],
+     "a": 0,
+     "why": "التشخيص التمريضي الممرض بيديره لوحده بتدخلات مستقلة. المشاكل التعاونية مضاعفات فسيولوجية الممرض بيراقبها بس عشان يكتشف بدايتها أو تغيّرها."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "A risk nursing diagnosis differs from an actual diagnosis because:",
+     "o": [
+      "It is always more urgent than an actual diagnosis",
+      "It requires collaborative rather than independent interventions",
+      "The problem does not exist yet; only risk factors are present, with no signs or symptoms",
+      "It is based on laboratory values only"
+     ],
+     "a": 2,
+     "why": "الفعلي: المشكلة موجودة وقت التقييم، والدليل علامات وأعراض. المحتمل: المشكلة مش موجودة، والدليل وجود عوامل خطر بس."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The three components of a nursing diagnostic statement are:",
+     "o": [
+      "Assessment, diagnosis and planning",
+      "Problem, etiology (related factors) and defining characteristics",
+      "Goal, intervention and evaluation",
+      "Subjective data, objective data and validation"
+     ],
+     "a": 1,
+     "why": "التلاتة بالترتيب: المشكلة (اسم التشخيص) · السبب (العوامل المرتبطة) · الدليل (العلامات والأعراض في التشخيص الفعلي)."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Goals in the planning step should be patient-centered and SMART, which stands for:",
+     "o": [
+      "Simple, Manageable, Accurate, Realistic, Timed",
+      "Specific, Measurable, Attainable, Relevant, Time bound",
+      "Specific, Medical, Assessed, Recorded, Tested",
+      "Safe, Measurable, Appropriate, Reviewed, Tracked"
+     ],
+     "a": 1,
+     "why": "SMART: محدد، قابل للقياس، قابل للتحقيق، مرتبط، ومحدد بوقت — والسؤال بييجي على حرف واحد فيهم."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "When the nurse assigns priorities to nursing diagnoses, the most critical problems receive the highest priority, and which framework does the lecture name for this?",
+     "o": [
+      "SMART goals",
+      "The chain of infection",
+      "Suchman's stages of illness",
+      "Maslow's hierarchy of needs, giving importance first to physical needs"
+     ],
+     "a": 3,
+     "why": "الأولويات بتتحدد حسب إلحاح المشكلة، وهرم ماسلو إطار لترتيب المشاكل مع أولوية للاحتياجات الفسيولوجية. وتحديد الأولويات شغل مشترك بين الممرض والمريض أو أهله."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The implementation step of the nursing process involves:",
+     "o": [
+      "Carrying out the proposed plan of nursing care through nursing interventions",
+      "Collecting the initial database",
+      "Writing the nursing diagnoses",
+      "Determining whether the outcomes were met"
+     ],
+     "a": 0,
+     "why": "التنفيذ = تنفيذ خطة الرعاية بالتدخلات، وأثناءه الممرض بيقيّم باستمرار المريض واستجابته. تحديد تحقيق النتائج ده التقييم النهائي."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The evaluation step is based on:",
+     "o": [
+      "The nurse's personal impression of the shift",
+      "The number of tasks completed on time",
+      "The plan of nursing care — determining the patient's response to interventions and how far outcomes were achieved",
+      "The physician's opinion only"
+     ],
+     "a": 2,
+     "why": "التقييم بيرجع لخطة الرعاية (التشخيصات والمشاكل والأولويات والتدخلات والنتائج المتوقعة)، وده اللي بيفرق بين تقييم مكتوب وتقييم انطباعي."
+    }
+   ]
   }
  }
 }
