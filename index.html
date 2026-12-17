@@ -717,17 +717,28 @@
           return '';
         }
         function wmTile(txt) {
-          var t = String(txt || '').replace(/[<>&"']/g, '').slice(0, 40);
+          var t = String(txt || '').replace(/[<>&"']/g, '').slice(0, 60);
           if (!t) return 'none';
-          var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150">' +
-            '<text x="120" y="78" fill="#0f5132" font-family="Tahoma,Arial,sans-serif" font-size="15" font-weight="700" ' +
-            'text-anchor="middle" transform="rotate(-28 120 78)">' + t + '</text></svg>';
+          var fs = t.length > 26 ? 11 : (t.length > 18 ? 13 : 15);
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160">' +
+            '<text x="130" y="84" fill="#0f5132" font-family="Tahoma,Arial,sans-serif" font-size="' + fs + '" font-weight="700" ' +
+            'text-anchor="middle" transform="rotate(-28 130 84)">' + t + '</text></svg>';
           return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+        }
+        function szWhoCode() {
+          try {
+            var m = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null');
+            if (m && m.code) return m.code;
+            var s2 = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null');
+            if (s2 && s2.code) return s2.code;
+          } catch (e) {}
+          return '';
         }
         function paintWm(v) {
           var wm = v.querySelector('#sz-sum-wm');
           if (!wm) return;
-          wm.style.backgroundImage = wmTile(szWho());
+          var nm = szWho(), cd = szWhoCode();
+          wm.style.backgroundImage = wmTile(cd ? (nm + ' \u00b7 ' + cd) : nm);
           var top = v.querySelector('.sz-sum-view-top');
           wm.style.top = Math.round(top ? top.getBoundingClientRect().height : 56) + 'px';
         }
