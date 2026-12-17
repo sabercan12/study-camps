@@ -8777,6 +8777,272 @@
      "why": "البريونات أصغر عامل معدي، ومكوّنة من بروتين بس، لا DNA ولا RNA. بتسبب القعاص في الغنم والجنون البقري في البقر، وكورو ومرض كروتزفيلد-ياكوب في الإنسان."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-2-bacterial-cell-structure-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٢: Structure of the Bacterial Cell",
+   "source": "MED226 Lecture 2 — Structure of the Bacterial Cell",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "In the glycocalyx, the substance that is organized and firmly attached to the cell wall is called:",
+     "o": [
+      "The slime layer",
+      "The capsule",
+      "The periplasmic space",
+      "The outer membrane"
+     ],
+     "a": 1,
+     "why": "الغلاف السكري (glycocalyx) لو منظم وملتصق بقوة بجدار الخلية اسمه كبسولة، ولو غير منظم وملتصق بشكل خفيف اسمه طبقة مخاطية (slime layer)."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of these is a function of the capsule?",
+     "o": [
+      "Transferring DNA to another bacterial cell",
+      "Rotating to move the bacterium",
+      "Cross-linking the peptidoglycan chains",
+      "Protecting the bacterium from phagocytosis and adding to its virulence"
+     ],
+     "a": 3,
+     "why": "الكبسولة بتحمي البكتيريا الممرضة من البلعمة (phagocytosis)، وبتزود قدرتها على إحداث المرض (virulence)، وبتساعدها على الالتصاق وبتخزن لها غذاء."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which strain of Streptococcus pneumoniae is the one that can cause pneumonia?",
+     "o": [
+      "The capsulated strain",
+      "The non-capsulated strain",
+      "Both strains equally",
+      "Neither strain"
+     ],
+     "a": 0,
+     "why": "السؤال في السلايد: الكبسولة بتقاوم البلعمة، فالسلالة المغلفة هي اللي بتقدر تسبب الالتهاب الرئوي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The protein that flagella are made of is:",
+     "o": [
+      "Pilin",
+      "Peptidoglycan",
+      "Flagellin",
+      "Mycolic acid"
+     ],
+     "a": 2,
+     "why": "السوط (flagellum) معناه سوط، ومكوّن من بروتين اسمه فلاجيلين، والحركة بتحصل بدورانه."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which flagellar arrangement has a tuft of flagella at one end of the cell?",
+     "o": [
+      "Monotrichous",
+      "Amphitrichous",
+      "Peritrichous",
+      "Lophotrichous"
+     ],
+     "a": 3,
+     "why": "الترتيب الخصلي (lophotrichous) خصلة أسواط في طرف واحد، والوحيد (monotrichous) سوط واحد في طرف، والطرفين (amphitrichous) أسواط في الطرفين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Pili differ from fimbriae in that pili:",
+     "o": [
+      "Are longer, one or two per cell, and allow conjugation",
+      "Are shorter and more numerous",
+      "Are used only for attachment",
+      "Are made of flagellin"
+     ],
+     "a": 0,
+     "why": "الخمل (fimbriae) قصير وبيبقى بالمئات ووظيفته الالتصاق والاستعمار، أما الـ pili فاطول وواحد أو اتنين في الخلية وبينقل DNA من خلية لخلية، وعشان كده اسمه السوط الجنسي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Conjugation in bacteria is:",
+     "o": [
+      "The fusion of two cells into one",
+      "Uptake of free DNA from the medium",
+      "DNA transfer from one cell to another through the sex pilus",
+      "Transfer of DNA by a virus"
+     ],
+     "a": 2,
+     "why": "الاقتران (conjugation) هو نقل الـ DNA من خلية لخلية عن طريق الـ pilus، وده اللي بيفرّقه عن الخمل اللي وظيفته التصاق بس."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of these is NOT one of the four functions of the cell wall?",
+     "o": [
+      "Maintaining the characteristic shape of the bacterium",
+      "Protein synthesis",
+      "Supporting the membrane against osmotic pressure",
+      "Playing a role in cell division"
+     ],
+     "a": 1,
+     "why": "وظايف الجدار أربعة: بيحافظ على شكل البكتيريا، وبيسند الغشاء البلازمي ضد الضغط الأسموزي العالي، وليه دور في الانقسام، ومسؤول عن صبغة الكائن."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The peptidoglycan backbone is:",
+     "o": [
+      "Alternating NAG and NAM units joined by glycosidic bonds",
+      "Two NAM units joined by tetrapeptides",
+      "NAG units joined by lipid carriers",
+      "A chain of D-alanine only"
+     ],
+     "a": 0,
+     "why": "الجدار شبكة كبيرة اسمها ببتيدوغليكان: طبقات أفقية من بوليمر متبادل بين NAG و NAM، متوصلة بروابط جليكوسيدية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The horizontal layers of peptidoglycan are cross-linked to each other by:",
+     "o": [
+      "Glycosidic bonds",
+      "Lipid A",
+      "Tetrapeptides",
+      "Teichoic acid"
+     ],
+     "a": 2,
+     "why": "الطبقات الأفقية بتتربط ببعضها بطبقات رأسية من رباعيات الببتيد (tetrapeptides)، وده اللي بيتوقف بالبنسلين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Fosfomycin acts on:",
+     "o": [
+      "Transpeptidase, stopping cross-linking",
+      "The lipid carrier, stopping transport",
+      "Transglycosylase, stopping polymerization",
+      "MurA, stopping the conversion of NAG to NAM"
+     ],
+     "a": 3,
+     "why": "الفوسفوميسين بيوقف إنزيم MurA اللي بيحوّل NAG إلى NAM، فأول خطوة في بناء الجدار بتقف."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "D-Cycloserine stops:",
+     "o": [
+      "MurA",
+      "D-alanine racemase and ligase",
+      "Transglycosylase",
+      "The lipid carrier"
+     ],
+     "a": 1,
+     "why": "الدي-سايكلوسيرين بيوقف الإنزيمين اللي بيحولوا L-alanine لـ D-alanine ويربطوا اتنين D-alanine بالـ NAM."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Bacitracin stops:",
+     "o": [
+      "Cross-linking of the tetrapeptide chains",
+      "Formation of the NAG-NAM polymer",
+      "The lipid carrier that moves NAG and NAM outside the cell membrane",
+      "Conversion of NAG to NAM"
+     ],
+     "a": 2,
+     "why": "الباسيتراسين بيوقف حامل الدهون (lipid carrier) اللي بينقل وحدات NAG و NAM بره غشاء الخلية."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Vancomycin stops:",
+     "o": [
+      "Transglycosylase, so the polymer of NAG and NAM never forms",
+      "Transpeptidase",
+      "MurA",
+      "D-alanine ligase"
+     ],
+     "a": 0,
+     "why": "الفانكومايسين بيوقف إنزيم transglycosylase اللي بيوصل وحدات NAG و NAM، فالبوليمر المتبادل مابيتكوّنش."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "β-lactam antibiotics such as penicillins stop:",
+     "o": [
+      "Transglycosylase",
+      "Transpeptidase, so the tetrapeptide chains are never cross-linked",
+      "The lipid carrier",
+      "MurA"
+     ],
+     "a": 1,
+     "why": "مضادات البيتا لاكتام (زي البنسلينات) بتوقف إنزيم transpeptidase، فالسلاسل الببتيدية مابتترابطش عرضياً والجدار بيضعف."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The outer membrane of Gram-negative bacteria consists of:",
+     "o": [
+      "Peptidoglycan and teichoic acid",
+      "Chitin and cellulose",
+      "Mycolic acid only",
+      "Phospholipids, lipoproteins and lipopolysaccharides"
+     ],
+     "a": 3,
+     "why": "الغشاء الخارجي في السالبة بيتكوّن من دهون فوسفورية وبروتينات دهنية (lipoproteins) وعديدات سكر دهنية (LPS)."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The part of LPS responsible for fever and shock is:",
+     "o": [
+      "Lipid A",
+      "The O antigen",
+      "The core polysaccharide",
+      "The lipoprotein"
+     ],
+     "a": 0,
+     "why": "الـ LPS تلات أجزاء: O antigen اللي بيستخدم في التمييز، والـ core اللي بيدي القوة، والـ lipid A اللي مسؤول عن تأثير السم الداخلي اللي بيسبب الحمى والصدمة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Compared with Gram-negative cells, Gram-positive cells have:",
+     "o": [
+      "A thin peptidoglycan layer and an outer membrane",
+      "No peptidoglycan at all",
+      "A periplasmic space between membrane and wall",
+      "A thick peptidoglycan layer (60–100%) and no outer membrane"
+     ],
+     "a": 3,
+     "why": "الموجبة: طبقة ببتيدوغليكان سميكة 60–100% ومفيش غشاء خارجي ومفيش فراغ بين الغشاء والجدار. السالبة: رقيقة 5–10% وغشاء خارجي وفراغ periplasmic."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The wall of acid-fast bacteria such as Mycobacteria contains:",
+     "o": [
+      "60% peptidoglycan",
+      "60% mycolic acid, a waxy lipid, in addition to peptidoglycan",
+      "Only polysaccharides and proteins",
+      "No wall at all"
+     ],
+     "a": 1,
+     "why": "البكتيريا المقاومة للحمض (زي الميكوباكتيريا) جدارها 60% منه حمض ميكوليك، وهو دهن شمعي، بالإضافة للببتيدوغليكان."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Mycoplasma is best described as:",
+     "o": [
+      "A Gram-positive bacterium with a thick wall",
+      "A fungus with a chitin wall",
+      "The smallest known bacteria, with no cell wall and sterols in its membrane",
+      "A bacterium whose wall is 60% mycolic acid"
+     ],
+     "a": 2,
+     "why": "الميكوبلازما أصغر بكتيريا معروفة، وبتعدي من الفلاتر البكتيرية، ومفيش عندها جدار خلية خالص، وغشاؤها فيه ستيرولات بتحميها من التحلل الأسموزي — وعشان كده البنسلين مش بيأثر عليها."
+    }
+   ]
   }
  }
 }
