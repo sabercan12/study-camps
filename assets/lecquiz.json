@@ -7322,11 +7322,11 @@
      "t": "Mrs. Huda refuses amputation. According to the lecture the resolution is:",
      "o": [
       "Overriding her decision in her best interest",
-      "Asking her family to sign instead",
       "More information, not overriding her",
+      "Asking her family to sign instead",
       "Stopping all care for her"
      ],
-     "a": 2,
+     "a": 1,
      "why": "حالة السيدة حُدى: الحل كان معلومات أكتر مش تجاوز قرارها."
     },
     {
@@ -7427,10 +7427,10 @@
      "o": [
       "Consent is a process of communication",
       "An uncooperative patient still has rights",
-      "The nurse may decide for a competent adult, even when disagreeing with their choice",
-      "Safety and documentation are professional responsibilities"
+      "Safety and documentation are professional responsibilities",
+      "The nurse may decide for a competent adult, even when disagreeing with their choice"
      ],
-     "a": 2,
+     "a": 3,
      "why": "مفيش محاضرة بتسمح للممرض يقرر بدل بالغ كامل الأهلية حتى لو مش متفق مع اختياره، ومفيش حاجة بتعتبر المريض غير المتعاون مريض بلا حقوق."
     },
     {
