@@ -830,6 +830,23 @@
           try { history.pushState({ szSec: 'bank', level: 2, quiz: i, si: si }, '', '#/bank/s' + si + '/q' + i); } catch (e) {}
           render();
         }
+        /* فتح كويز محاضرة من بره القسم: زرار "امتحن نفسك" جوه الملخص. */
+        window.__szLecQuiz = function (subjectId, quizIndex) {
+          loadData(function () {
+            if (!data) return;
+            var idx = -1;
+            data.subjects.forEach(function (s, i) { if (s.id === subjectId) idx = i; });
+            if (idx < 0) return;
+            var qs = data.subjects[idx].quizzes || [];
+            if (quizIndex < 0 || quizIndex >= qs.length) return;
+            var v = document.getElementById('sz-sum-view');
+            if (v) v.classList.remove('is-open');
+            show('bank', false);
+            level = 2; si = idx; quiz = quizIndex;
+            try { history.pushState({ szSec: 'bank', level: 2, quiz: quizIndex, si: idx }, '', '#/bank/s' + idx + '/q' + quizIndex); } catch (e) {}
+            render();
+          });
+        };
 
         function quizRange(i) {
           if (i === -2) return { name: 'الأخطاء', i0: 0, i1: -1, all: true };
@@ -4494,6 +4511,126 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   [1200, 2400, 4600, 7200].forEach(function (ms) { setTimeout(card, ms); });
   setInterval(card, 2500);
   window.__szMapOpen = open;
+})();
+</script>
+
+<style id="szlq-css">
+  #sz-lecquiz{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 10px 0;min-height:46px;padding:8px 12px;border-radius:14px;border:0;background:#0f5132;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:0 0 auto}
+  html[data-sz-theme="dark"] #sz-lecquiz{background:#1d8a6b}
+  #sz-lecquiz.is-empty{display:none}
+  #sz-lecquiz .szlq-n{font-weight:700;opacity:.85;font-size:11.5px}
+</style>
+<script>
+/* كويز المحاضرة: من جوه ملخص المحاضرة، بأسئلة البنك الخاصة بيها بس. مفيش حشو من محاضرات تانية. */
+(function () {
+  var SUM_URL = './assets/summaries.json', BANK_URL = './assets/qbank.json';
+  /* المحاضرة -> رقم الكويز في مادتها. الفسيولوجي وأساسيات التمريض والأناتومي مفيهمش أسئلة متقسّمة على محاضرات. */
+  var MAP = {
+    biochem: { 1: 0, 2: 1, 3: 2, 4: 4, 5: 6, 6: 7, 7: 8, 9: 9 },
+    english: { 2: 0, 3: 1, 5: 2, 9: 4, 10: 5 },
+    micro: { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 },
+    ethics: { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10, 12: 11 }
+  };
+  var sums = null, bank = null, busy = false;
+
+  function fetchJson(url, cb) {
+    try {
+      fetch(url, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('http');
+        return r.json();
+      }).then(cb).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+
+  function groupCount(sub, zi) {
+    var z = (sub.quizzes || [])[zi];
+    if (!z) return 0;
+    if (z.i0 != null) return z.i1 - z.i0;
+    if (z.r) { var n = 0; z.r.forEach(function (p) { n += p[1] - p[0] + 1; }); return n; }
+    return 0;
+  }
+
+  function findItem(href) {
+    if (!sums || !href) return null;
+    var out = null;
+    (sums.subjects || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) {
+        if (it.file && href.indexOf(it.file) >= 0) out = { sub: s, it: it };
+      });
+    });
+    return out;
+  }
+
+  function lecNo(it) {
+    if (it.lec != null && it.lec !== '') return Number(it.lec);
+    var m = String(it.title || '').match(/^\s*Lecture\s+(\d+)/i);
+    return m ? Number(m[1]) : null;
+  }
+
+  function quizOf(found) {
+    if (!found || !bank) return null;
+    var sid = found.sub.id, n = lecNo(found.it);
+    if (n == null) return null;
+    var zi = (MAP[sid] || {})[n];
+    if (zi == null) return null;
+    var sub = null;
+    (bank.subjects || []).forEach(function (s) { if (s.id === sid) sub = s; });
+    if (!sub) return null;
+    var cnt = groupCount(sub, zi);
+    if (!cnt) return null;
+    return { id: sid, zi: zi, n: cnt, name: (sub.quizzes[zi] || {}).n || '' };
+  }
+
+  function btn() {
+    var v = document.getElementById('sz-sum-view');
+    if (!v) return null;
+    var actions = v.querySelector('.sz-sum-actions');
+    if (!actions) return null;
+    var b = document.getElementById('sz-lecquiz');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'sz-lecquiz';
+      b.className = 'is-empty';
+      b.innerHTML = '<span class="szlq-t">امتحن نفسك</span><span class="szlq-n"></span>';
+      b.addEventListener('click', function () {
+        var q = b.__q;
+        if (q && window.__szLecQuiz) window.__szLecQuiz(q.id, q.zi);
+      });
+      var pages = v.querySelector('#sz-sum-pages');
+      if (pages) v.insertBefore(b, pages); else actions.insertBefore(b, actions.firstChild);
+    }
+    return b;
+  }
+
+  function sync() {
+    var v = document.getElementById('sz-sum-view');
+    if (!v || !v.classList.contains('is-open')) return;
+    var link = document.getElementById('sz-sum-pdf');
+    var b = btn();
+    if (!b) return;
+    var href = link ? link.getAttribute('href') : '';
+    var found = findItem(href);
+    if (!found && !sums && !busy) {
+      busy = true;
+      fetchJson(SUM_URL, function (j) { sums = j; busy = false; sync(); });
+      return;
+    }
+    if (!bank && !busy) {
+      busy = true;
+      fetchJson(BANK_URL, function (j) { bank = j; busy = false; sync(); });
+      return;
+    }
+    var q = quizOf(found);
+    if (!q) { b.classList.add('is-empty'); b.__q = null; return; }
+    b.__q = q;
+    b.classList.remove('is-empty');
+    b.querySelector('.szlq-n').textContent = q.n + (q.n < 20 ? ' سؤال · دي كل أسئلة المحاضرة' : ' سؤال');
+    b.setAttribute('aria-label', 'امتحن نفسك في المحاضرة دي · ' + q.n + ' سؤال');
+  }
+
+  setInterval(sync, 700);
+  window.addEventListener('popstate', function () { setTimeout(sync, 300); });
 })();
 </script>
 
