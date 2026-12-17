@@ -86,15 +86,16 @@
           /* سطر الكريدت مكان الوصف تحت اسم التطبيق، بخط عرض لاتيني أنيق. */
       @font-face{font-family:SabDisplay;src:url(./assets/playfair-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
       /* :not(#sab-x) بيرفع الأولوية فوق قاعدة الخط العامة اللي التطبيق بيحطها بـ !important. */
-      .cp-top .file-header > p.sz-credit:not(#sab-x){margin:10px 0 0;padding:7px 20px;text-align:center;color:#0f5132;
+      .cp-top .file-header > p.sz-credit:not(#sab-x){margin:10px 0 0;padding:7px 22px;text-align:center;color:#0b2f24;
         align-self:center;width:auto;max-width:100%;box-sizing:border-box;
-        background:linear-gradient(135deg,#eaf7f0 0%,#d8efe2 60%,#eef8f2 100%);
-        border:1px solid #b7dcc8;border-radius:999px;
-        box-shadow:0 2px 6px #0f51321f, inset 0 0 0 1px #ffffffb3;
-        direction:ltr;unicode-bidi:isolate;font-family:SabDisplay,SabNaskh,serif!important;font-weight:600!important;
-        font-size:1.15em;letter-spacing:.02em;line-height:1.6;font-synthesis:none}
+        background:linear-gradient(135deg,#fbeaa9 0%,#e8c65c 42%,#d4af37 68%,#f7e2a4 100%);
+        border:1px solid #b8912f;border-radius:999px;
+        box-shadow:0 3px 12px #0f51323d, 0 1px 2px #0f513229, inset 0 1px 0 #fffbdc, inset 0 0 0 1px #fff2bd80;
+        text-shadow:0 1px 0 #fff6cf;
+        direction:ltr;unicode-bidi:isolate;font-family:SabDisplay,SabNaskh,serif!important;font-weight:700!important;
+        font-size:1.15em;letter-spacing:.06em;line-height:1.6;font-synthesis:none}
       @media (max-width: 420px){
-        .cp-top .file-header > p.sz-credit:not(#sab-x){padding:6px 16px;font-size:1em;margin:8px 0 0}
+        .cp-top .file-header > p.sz-credit:not(#sab-x){padding:6px 16px;font-size:1em;margin:8px 0 0;letter-spacing:.04em}
       }
       /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
       .sz-secs{display:flex;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
@@ -3158,8 +3159,9 @@
   html[data-sz-theme="dark"] .sz-ex-key{border-color:#26453a!important;color:#dceee5!important}
   html[data-sz-theme="dark"] .sz-ex-key{color:#8fe0b4!important}
   html[data-sz-theme="dark"] .sz-sum-page{background:#fff!important}
-  html[data-sz-theme="dark"] .sz-credit{background:linear-gradient(135deg,#16352a,#1d4436 60%,#16352a)!important;
-    border-color:#3fbf8566!important;color:#a8ebc6!important;box-shadow:0 2px 6px #00000059,inset 0 0 0 1px #ffffff14!important}
+  html[data-sz-theme="dark"] .sz-credit{background:linear-gradient(135deg,#f6e2a3,#dcb94e 45%,#c9a233 70%,#f0d896)!important;
+    border-color:#a8862a!important;color:#12271f!important;text-shadow:0 1px 0 #fff8d4!important;
+    box-shadow:0 3px 12px #00000066, inset 0 1px 0 #fffbe0, inset 0 0 0 1px #ffeeb266!important}
   html[data-sz-theme="dark"] .sz-adhkar{border-color:#26453a!important}
   html[data-sz-theme="dark"] .sz-sec{background:linear-gradient(135deg,#0c3b28 0%,#17624a 100%)!important}
   html[data-sz-theme="dark"] .cp-hero{background:linear-gradient(135deg,#0c3b28,#17624a)!important}
