@@ -1595,6 +1595,538 @@
      "why": "المحاضرة: الودي جزء من الجهاز اللاإرادي اللي بيتحكم في القلب والعضلات الملساء والغدد."
     }
    ]
+  },
+  "assets/summaries/physio-endocrine-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٧: Endocrine System",
+   "source": "W09 endocrine1.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The endocrine system regulates body functions by:",
+     "o": [
+      "Nerve impulses only",
+      "Mechanical pressure",
+      "Releasing hormones into the circulation",
+      "Direct cell contact only"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الجهاز الصمّاوي نظام تنسيق واتصال، بينظّم أنشطة الجسم بإفراز مواد كيميائية (هرمونات) بتنتقل بالدورة الدموية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Cells that can recognise and respond to a hormone are called:",
+     "o": [
+      "Target cells",
+      "Donor cells",
+      "Stem cells",
+      "Chief cells"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الخلايا اللي عندها مستقبلات خاصة للهرمون وبتستجيب له اسمها target cells."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The most common mechanism regulating hormone secretion is:",
+     "o": [
+      "Positive feedback",
+      "Osmotic shock",
+      "Neural reflex",
+      "Negative feedback"
+     ],
+     "a": 3,
+     "why": "المحاضرة: التغذية الراجعة السلبية هي الأكثر شيوعاً، وبتكون self-limiting."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Insulin secretion in response to high blood glucose is an example of:",
+     "o": [
+      "Positive feedback",
+      "Negative feedback",
+      "Neurogenic control",
+      "Hormonal antagonism"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأنسولين بيفرزه البنكرياس لما الجلوكوز يعلى، فبيقلل الجلوكوز، وده بيوقف إفرازه تاني — تغذية راجعة سلبية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "The LH surge just before ovulation is an example of:",
+     "o": [
+      "Negative feedback",
+      "Positive feedback",
+      "Neural control",
+      "Renal control"
+     ],
+     "a": 1,
+     "why": "المحاضرة: طفرة LH قبل التبويض مثال على التغذية الراجعة الإيجابية، وهي نادرة ومتفجرة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The pituitary gland secretes how many major hormones?",
+     "o": [
+      "Three",
+      "Six",
+      "Twelve",
+      "Nine"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الغدة النخامية بتفرز تسعة هرمونات رئيسية بتنظّم وظايف كتير ونشاط غدد صماء تانية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The posterior pituitary is:",
+     "o": [
+      "An extension of the hypothalamus",
+      "An independent gland that makes its own hormones",
+      "Part of the thyroid",
+      "A separate lobe of the adrenal"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الفص الخلفي امتداد للهيبوثالاموس، وما بيفرزش هرموناته بنفسه لكن بيخزن ويفرز اللي بيوصله منه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The hypothalamus and anterior pituitary are connected by:",
+     "o": [
+      "The hypothalamohypophysial tract",
+      "The spinal cord",
+      "The hypothalamohypophysial portal system",
+      "The vagus nerve"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الفص الأمامي متصل بالهيبوثالاموس عن طريق الجهاز البوابي (portal system) اللي بيوصّل الهرمونات المنظمة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which hypothalamic hormone increases thyroid gland activity through the anterior pituitary?",
+     "o": [
+      "CRH",
+      "GnRH",
+      "PRH",
+      "TRH"
+     ],
+     "a": 3,
+     "why": "المحاضرة: TRH بيأثر على الفص الأمامي اللي بيأثر بدوره على نشاط الغدة الدرقية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Growth hormone stimulates:",
+     "o": [
+      "Only bone growth",
+      "Only fat storage",
+      "Uptake of amino acids and protein synthesis, fat breakdown and glucose synthesis",
+      "Only glucose uptake by cells"
+     ],
+     "a": 2,
+     "why": "المحاضرة: هرمون النمو بيزود دخول الأحماض الأمينية وتحويلها لبروتين، وبيزود تكسير الدهون وتكوين الجلوكوز، وبيحفّز إنتاج السوماتوميدين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "TSH stimulates the thyroid gland to:",
+     "o": [
+      "Secrete calcitonin only",
+      "Synthesise and secrete T3 and T4",
+      "Store iodine",
+      "Secrete PTH"
+     ],
+     "a": 1,
+     "why": "المحاضرة: TSH (thyrotropin) بيحفّز الغدة الدرقية على تصنيع وإفراز T3 و T4، وبيزود نشاط الفوسفوليبيز وفتح قنوات الكالسيوم."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "ACTH stimulates the adrenal cortex to synthesise:",
+     "o": [
+      "Cortisol and androgen",
+      "Aldosterone only",
+      "Adrenaline",
+      "Insulin"
+     ],
+     "a": 0,
+     "why": "المحاضرة: ACTH بيحفّز تكوين الكورتيزول والأندروجين من قشرة الكظرية، وبيتحكم فيه CRH من الهيبوثالاموس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Prolactin secretion is controlled by:",
+     "o": [
+      "PRH and PIH from the hypothalamus",
+      "TRH only",
+      "TSH",
+      "ADH"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البرولاكتين بيتحكم فيه هرمونان من الهيبوثالاموس: PRH المحفّز و PIH المثبّط، ووظيفته إنتاج اللبن في الثدي."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which hormone is stored in the posterior pituitary?",
+     "o": [
+      "Growth hormone",
+      "Prolactin",
+      "TSH",
+      "Oxytocin"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الفص الخلفي بيخزن ويفرز هرمونين: ADH والأوكسيتوسين."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "ADH is also called vasopressin because it:",
+     "o": [
+      "Increases urine output",
+      "Increases sweating",
+      "Constricts blood vessels and raises blood pressure",
+      "Dilates the bronchi"
+     ],
+     "a": 2,
+     "why": "المحاضرة: ADH (vasopressin) بيضيّق الأوعية ويرفع الضغط لما يفرز بكميات كبيرة، ووظيفته الأساسية حفظ الماء في أنابيب الكلى."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The primary target of ADH is:",
+     "o": [
+      "The liver",
+      "The kidney tubules",
+      "The bone",
+      "The thyroid"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الهدف الأساسي هو أنابيب الكلى، حيث بيزود إعادة امتصاص الماء ويقلل حجم البول."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Oxytocin causes:",
+     "o": [
+      "Relaxation of the uterus",
+      "Contraction of uterine smooth muscle during delivery and milk ejection",
+      "Water retention",
+      "Calcium deposition in bone"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأوكسيتوسين بيحفّز انقباض العضلات الملساء للرحم في الولادة، وبيطرد بطانة الرحم وقليل من الدم في الحيض، ومسؤول عن دفع اللبن."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Calcitonin is secreted by:",
+     "o": [
+      "Chief cells of the parathyroid",
+      "The anterior pituitary",
+      "Parafollicular cells of the thyroid",
+      "The adrenal cortex"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكالسيتونين بتفرزه الخلايا الجريبية المحيطة (parafollicular) في الغدة الدرقية، وبيزيد إفرازه لما الكالسيوم في الدم يعلى."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The main action of calcitonin is to:",
+     "o": [
+      "Decrease blood calcium and phosphate by inhibiting osteoclasts",
+      "Increase blood calcium",
+      "Increase intestinal absorption of calcium",
+      "Increase renal calcium reabsorption"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكالسيتونين بيقلل نشاط ناقضات العظم وبيطوّل عمر بانياته، فالنتيجة نقص الكالسيوم والفوسفات في الدم، والهدفه الأساسي العظم."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Parathyroid hormone acts on bone to:",
+     "o": [
+      "Inhibit osteoclasts",
+      "Reduce vitamin D activation",
+      "Deposit calcium in bone",
+      "Stimulate osteoclasts and release calcium into blood"
+     ],
+     "a": 3,
+     "why": "المحاضرة: PTH من الخلايا الرئيسية للجار درقية، وبيحفّز ناقضات العظم في العظم فيرتفع الكالسيوم، وبيزود إعادة امتصاصه في الكلى وتكوين فيتامين D النشط اللي بيزود امتصاصه من الأمعاء. المعدل الطبيعي للكالسيوم 8–10 مجم/دل."
+    }
+   ]
+  },
+  "assets/summaries/physio-respiratory-system-v1.pdf": {
+   "title": "فسيولوجي — المحاضرة ٨: Respiratory System",
+   "source": "W10 respiratory system.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The main function of the lung is:",
+     "o": [
+      "Regulation of blood pressure",
+      "Production of red cells",
+      "Gas exchange",
+      "Secretion of hormones"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الوظيفة الأساسية للرئة تبادل الغازات: الأكسجين يدخل من الهواء للدم الوريدي في الشعيرات الرئوية وثاني أكسيد الكربون يخرج."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is a non-respiratory function of the lung?",
+     "o": [
+      "Regulation of acid-base balance",
+      "Gas exchange",
+      "Diffusion of oxygen",
+      "Elimination of CO2"
+     ],
+     "a": 0,
+     "why": "المحاضرة: من الوظايف غير التنفسية: تنظيم الاتزان الحمضي القاعدي، الدفاع ضد الميكروبات، فقد الماء والحرارة، مساعدة عودة الدم الوريدي، وإخراج الصوت."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Inspiration is:",
+     "o": [
+      "A passive process",
+      "Caused by abdominal muscles",
+      "Caused by the internal intercostals",
+      "An active process due to contraction of the diaphragm and external intercostals"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الشهيق عملية إيجابية بتبدأ بانقباض الحجاب الحاجز والعضلات الوربية الخارجية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Contraction of the diaphragm increases which diameter of the thorax?",
+     "o": [
+      "Antero-posterior",
+      "Vertical",
+      "Transverse",
+      "All diameters equally"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الحجاب بيزود القطر الرأسي، والوربية الخارجية بتزود القطر الأمامي الخلفي والمستعرض."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "During quiet breathing, expiration is:",
+     "o": [
+      "Active",
+      "Passive",
+      "Absent",
+      "Prolonged by muscle contraction"
+     ],
+     "a": 1,
+     "why": "المحاضرة: في التنفس الهادئ الزفير عملية سلبية، الحجاب والعضلات الوربية الخارجية بترتخي والصدر بيرجع لحجمه الأصلي."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Forced expiration is produced by contraction of:",
+     "o": [
+      "Diaphragm and external intercostals",
+      "The sternocleidomastoid",
+      "Only the diaphragm",
+      "Internal intercostals and abdominal muscles"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الزفير القسري عملية إيجابية بعضلات الزفير: الوربية الداخلية وعضلات البطن."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Lung surfactant is secreted by:",
+     "o": [
+      "Type II alveolar cells",
+      "Type I alveolar cells",
+      "Macrophages",
+      "The bronchial glands"
+     ],
+     "a": 0,
+     "why": "المحاضرة: السيرفاكتانت بيتفرز من خلايا الحويصلة من النوع الثاني."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The main action of surfactant is to:",
+     "o": [
+      "Increase surface tension",
+      "Increase blood flow to the alveoli",
+      "Reduce surface tension of the alveolar fluid",
+      "Produce mucus"
+     ],
+     "a": 2,
+     "why": "المحاضرة: السيرفاكتانت مادة خافضة للتوتر السطحي، بتقلل التوتر بتحطيم القوى بين جزيئات السائل داخل الحويصلة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Surfactant is a mixture of:",
+     "o": [
+      "Proteins only",
+      "Cholesterol only",
+      "Water and salts",
+      "Phospholipids, apoproteins and calcium ions"
+     ],
+     "a": 3,
+     "why": "المحاضرة: طبيعته خليط من فوسفوليبيدات وبروتينات (apoproteins) وأيونات كالسيوم، والبروتينات والكالسيوم بيزودوا سرعة انتشار الفوسفوليبيد وفعاليته."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which of the following is a function of surfactant?",
+     "o": [
+      "Increasing the work of breathing",
+      "Causing pulmonary oedema",
+      "Preventing alveolar collapse during expiration",
+      "Increasing surface tension"
+     ],
+     "a": 2,
+     "why": "المحاضرة: وظايفه: منع انهيار الحويصلات، تسهيل تمدد الرئة، تقليل شغل التهوية، ومنع الوذمة الرئوية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Respiratory distress syndrome is common in:",
+     "o": [
+      "Athletes",
+      "Premature babies",
+      "Elderly men",
+      "Diabetic adults"
+     ],
+     "a": 1,
+     "why": "المحاضرة: RDS بيحصل في الأطفال المبتسرين وفي حالات طويلة من جراحة القلب بسبب نقص إفراز السيرفاكتانت."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which factor decreases lung surfactant?",
+     "o": [
+      "Cigarette smoking",
+      "Glucocorticoids",
+      "Thyroid hormones",
+      "Adequate nutrition"
+     ],
+     "a": 0,
+     "why": "المحاضرة: التدخين بيقلل السيرفاكتانت، أما هرمونات الغدة الدرقية فبتحفّز تصنيعه والجلوكوكورتيكويدات بتسرّع نضوجه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Hyperinsulinism in a newborn may cause respiratory distress because insulin:",
+     "o": [
+      "Inhibits surfactant secretion",
+      "Increases surfactant secretion",
+      "Destroys type I cells",
+      "Increases lung compliance"
+     ],
+     "a": 0,
+     "why": "المحاضرة: زيادة الأنسولين بتثبّط إفراز السيرفاكتانت، وده بيفسر زيادة RDS في أطفال الأمهات المصابات بالسكري."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Normal resting breathing is called:",
+     "o": [
+      "Tachypnea",
+      "Apnea",
+      "Hyperpnea",
+      "Eupnea"
+     ],
+     "a": 3,
+     "why": "المحاضرة: eupnea هو التنفس الطبيعي وقت الراحة، وtachypnea التنفس السريع، وhyperpnea التنفس العميق، وapnea توقف التنفس."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Difficult breathing on lying down is called:",
+     "o": [
+      "Hyperventilation",
+      "Apneusis",
+      "Orthopnea",
+      "Cyanosis"
+     ],
+     "a": 2,
+     "why": "المحاضرة: orthopnea هو صعوبة التنفس عند الاستلقاء، وبيخف بالجلوس، وده مميز للـ cardiac dyspnea."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Dyspnea described as 'air hunger' may be caused by:",
+     "o": [
+      "Only cardiac disease",
+      "Respiratory, cardiac or neurogenic causes",
+      "Only anaemia",
+      "Only muscle weakness"
+     ],
+     "a": 1,
+     "why": "المحاضرة: ضيق النفس له أسباب تنفسية (انسدادية أو تقييدية) وقلبية وعصبية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is an obstructive cause of dyspnea?",
+     "o": [
+      "Lung fibrosis",
+      "Bronchial asthma",
+      "Lung collapse",
+      "Pneumonia"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأمراض الانسدادية: الربو الشعبي والانتفاخ وانسداد مجرى الهواء بجسم غريب أو ورم. أما التليف والانهيار والالتهاب الرئوي فأمراض تقييدية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Asphyxia means:",
+     "o": [
+      "Rapid breathing",
+      "Deep breathing",
+      "Prevention of ventilation in the alveoli",
+      "Cessation of breathing during sleep"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الاختناق (asphyxia) هو منع التهوية في الحويصلات، وأسبابه انسداد مجرى الهواء والغرق وشلل عضلات التنفس."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Cyanosis appears when reduced haemoglobin exceeds:",
+     "o": [
+      "5 g%",
+      "2 g%",
+      "10 g%",
+      "15 g%"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الزرقة بتبان لما الهيموجلوبين المختزل يزيد عن 5 جم% في الدم الشعري، وبتظهر في الشفايف والأغشية المخاطية وأسرة الأظافر وشحمة الأذن."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Apnea may be all of the following types EXCEPT:",
+     "o": [
+      "Voluntary apnea",
+      "Swallowing apnea",
+      "Sleep apnea",
+      "Orthostatic apnea"
+     ],
+     "a": 3,
+     "why": "المحاضرة: أنواع انقطاع النفس: إرادي، عند البلع، أثناء النوم، وأدرينالي. مفيش نوع اسمه orthostatic apnea."
+    }
+   ]
   }
  }
 }
