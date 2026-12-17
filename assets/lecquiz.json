@@ -15427,6 +15427,272 @@
      "why": "ممرض الفرز بيحدد الترتيب مش التشخيص: بيرتب حسب الشدة، بيحمي مجرى الهواء، بيوثق التقييم، وبيصعّد فوراً لو مريض مستني حالته ساءت — وإعادة التقييم هي الجزء اللي بيتنسي."
     }
    ]
+  },
+  "assets/summaries/english-lecture-06-pain.pdf": {
+   "title": "إنجليزي — المحاضرة ٦: Describing Pain",
+   "source": "SUP131 English Language (1) — Describing pain (week 7)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Which type of pain feels like fire?",
+     "o": [
+      "Stabbing pain",
+      "Cramping pain",
+      "Burning pain",
+      "Gnawing pain"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الألم الحارق (burning) إحساسه زي النار."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "A pain that beats or pulses with each heartbeat is called:",
+     "o": [
+      "Throbbing pain",
+      "Shooting pain",
+      "Dull ache",
+      "Cramping pain"
+     ],
+     "a": 0,
+     "why": "النابض (throbbing) بينبض مع ضربات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which pain feels like a knife?",
+     "o": [
+      "Burning pain",
+      "Gnawing pain",
+      "Cramping pain",
+      "Stabbing pain"
+     ],
+     "a": 3,
+     "why": "الطاعن (stabbing) زي السكينة."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Gnawing pain is best described as:",
+     "o": [
+      "Sudden and easy to point to",
+      "Slow and continuous, like something eating you",
+      "A muscle squeezing",
+      "A pain that moves quickly"
+     ],
+     "a": 1,
+     "why": "القارض (gnawing) بطيء ومستمر زي حاجة بتأكل."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Sharp pain is:",
+     "o": [
+      "Mild but continuous",
+      "Sudden and easy to point to",
+      "A slow ache that never stops",
+      "A burning feeling under the skin"
+     ],
+     "a": 1,
+     "why": "الحاد (sharp) مفاجئ وسهل تحديد مكانه."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Pain that comes from tissue is called:",
+     "o": [
+      "Referred pain",
+      "Neuropathic pain",
+      "Chronic pain",
+      "Nociceptive pain"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الألم ليه نوع قبل ما يبقى رقم — جسدي من الأنسجة، عصبي من العصب، ومرجعي من مكان تاني."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "In PQRSTU, the letter P asks:",
+     "o": [
+      "What the pain feels like",
+      "Where the pain is and whether it moves",
+      "What makes the pain better or worse",
+      "When the pain started"
+     ],
+     "a": 2,
+     "why": "P = Provocation: إيه اللي بيزوّد الألم أو بيخففه."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "In PQRSTU, the letter Q asks:",
+     "o": [
+      "What the pain feels like: burning, stabbing or dull",
+      "How severe the pain is from one to ten",
+      "What the patient thinks is causing it",
+      "Where the pain is"
+     ],
+     "a": 0,
+     "why": "Q = Quality: شكل الألم."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The R in PQRSTU stands for:",
+     "o": [
+      "Region and radiation",
+      "Relief and recovery",
+      "Rating and record",
+      "Risk and reaction"
+     ],
+     "a": 0,
+     "why": "R = Region / Radiation: فين مكانه وبيتنقل لحتة تانية؟"
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The S in PQRSTU asks the patient to:",
+     "o": [
+      "Show where the pain started",
+      "Say what makes it worse",
+      "Rate the severity on a scale of one to ten",
+      "Say how long each episode lasts"
+     ],
+     "a": 2,
+     "why": "S = Severity: من واحد لعشرة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The T in PQRSTU asks about:",
+     "o": [
+      "The treatment already given",
+      "Timing: when it started and whether it is constant or comes and goes",
+      "The type of pain",
+      "The patient's temperature"
+     ],
+     "a": 1,
+     "why": "T = Timing: بدأ إمتى ومستمر ولا بييجي ويروح."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The U in PQRSTU asks:",
+     "o": [
+      "How urgent the pain is",
+      "Whether the patient can walk",
+      "What medicine the patient took",
+      "What the patient thinks is causing the pain"
+     ],
+     "a": 3,
+     "why": "U = Understanding: المريض شايف السبب إيه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which opening question invites the patient to tell a story instead of answering yes or no?",
+     "o": [
+      "Is the pain bad?",
+      "Tell me about the pain.",
+      "Does it hurt a lot?",
+      "Are you in pain?"
+     ],
+     "a": 1,
+     "why": "«احكيلي عن الألم» بتفتح حكاية، و«وحش؟» بترجّع أه أو لأ."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which question measures the pain?",
+     "o": [
+      "If ten is the worst pain you can imagine, what number is it now?",
+      "Tell me about the pain.",
+      "Show me exactly where it hurts.",
+      "What would you like me to do first?"
+     ],
+     "a": 0,
+     "why": "القياس هو سؤال الرقم من عشرة، وبعده تقفل بـ«تحب أبدأ بإيه؟»."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which sentence reports a change in pain with a comparative?",
+     "o": [
+      "She has pain in her back.",
+      "The pain started at nine o'clock.",
+      "She is a patient in bed four.",
+      "Her pain is much more severe today."
+     ],
+     "a": 3,
+     "why": "المقارنة بتحمل التغير: ألمها أشد بكتير النهاردة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Pain that is always there, as opposed to pain that comes and goes, is called:",
+     "o": [
+      "Radiating pain",
+      "Localised pain",
+      "Constant pain",
+      "Referred pain"
+     ],
+     "a": 2,
+     "why": "مستمر (constant) دايماً موجود، ومتقطع (intermittent) بييجي ويروح."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Pain that stays in one place, as opposed to pain that spreads, is called:",
+     "o": [
+      "Intermittent pain",
+      "Localised pain",
+      "Chronic pain",
+      "Referred pain"
+     ],
+     "a": 1,
+     "why": "موضعي (localised) في مكان واحد، ومنتشر (radiating) بيمتد."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Pain that is short and sudden, as opposed to long lasting, is called:",
+     "o": [
+      "Chronic pain",
+      "Constant pain",
+      "Bearable pain",
+      "Acute pain"
+     ],
+     "a": 3,
+     "why": "حاد (acute) قصير ومفاجئ، ومزمن (chronic) طويل الأمد."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which health idiom means recovering?",
+     "o": [
+      "On the mend",
+      "Under the weather",
+      "Run down",
+      "In pain"
+     ],
+     "a": 0,
+     "why": "On the mend = بيتحسّن. Under the weather = تعبان شوية، وrun down = منهك."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which tense reports change up to now, as in 'The pain has eased since the injection'?",
+     "o": [
+      "Present simple",
+      "Present continuous",
+      "Present perfect",
+      "Past simple"
+     ],
+     "a": 2,
+     "why": "التغير لحد دلوقتي = المضارع التام؛ والحاضر البسيط للي المريض بيقوله دلوقتي، والمستمر للي بيحصل."
+    }
+   ]
   }
  }
 }
