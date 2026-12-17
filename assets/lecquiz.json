@@ -6915,6 +6915,272 @@
      "why": "من طرق حماية نفسك: فّوض للكفء، حافظ على ترخيص ساري متجدد، واتعلم باستمرار — ومعاها معرفة صاحب القرار الإداري ومعايير الرعاية وحماية المريض."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-07-nurse-rights.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٧: The Nurse's Rights and Responsibilities",
+   "source": "Nursings rights and responsibilities 7TH.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A right is best defined as:",
+     "o": [
+      "Properties of an individual that should be protected, such as dignity, fairness and freedom",
+      "A reward for good performance at work",
+      "A law that punishes the nurse",
+      "A duty the nurse owes the hospital"
+     ],
+     "a": 0,
+     "why": "الحق: خصائص للفرد لازم تتprotect، زي الكرامة والعدل والحرية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The three types of rights in the lecture are:",
+     "o": [
+      "Legal, financial and social",
+      "Legal, ethical (moral) and option rights",
+      "Personal, family and public",
+      "Written, spoken and implied"
+     ],
+     "a": 1,
+     "why": "أنواع الحقوق الثلاثة: قانونية، وأخلاقية (معنوية)، واختيارية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "What makes a legal right different from the others?",
+     "o": [
+      "It cannot be written down",
+      "It depends on the nurse's mood",
+      "It is based on a legal power to benefit, is secured by law, and its violation can lead to punishment",
+      "It exists only in democratic societies"
+     ],
+     "a": 2,
+     "why": "الحقوق القانونية مبنية على قوة قانونية للمنفعة ومكفولة بالقوانين، ومخالفتها بتؤدي لعقاب."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Keeping the patient's privacy during catheterisation is the lecture's example of:",
+     "o": [
+      "A legal right",
+      "An option right",
+      "A general responsibility",
+      "An ethical (moral) right"
+     ],
+     "a": 3,
+     "why": "الحقوق الأخلاقية مبنية على مبدأ أخلاقي وعادة مفيش قانون بيجبرها؛ مثالها حفظ خصوصية المريض أثناء تركيب القسطرة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Practising one's religious beliefs is the lecture's example of:",
+     "o": [
+      "An option right",
+      "An ethical right",
+      "A legal right",
+      "A specific responsibility"
+     ],
+     "a": 0,
+     "why": "الحقوق الاختيارية مبنية على كرامة وحرية الإنسان وبتدي حرية الاختيار، وأوضح في المجتمعات الديمقراطية؛ مثالها ممارسة المعتقدات الدينية."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of the following is one of the nurse's rights in the workplace?",
+     "o": [
+      "Choosing their own working hours without agreement",
+      "Practising in environments that allow acting according to professional standards and the legal scope of practice",
+      "Refusing to document care",
+      "Being paid before doing the work"
+     ],
+     "a": 1,
+     "why": "من حقوق الممرض: يمارس في بيئة بتسمح له يعمل حسب المعايير المهنية والنطاق القانوني للممارسة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "According to the lecture, the nurse has the right to a work environment that is:",
+     "o": [
+      "Free from any supervision",
+      "Open only to senior nurses",
+      "Safe for the nurse and for patients",
+      "Shared with patients' relatives"
+     ],
+     "a": 2,
+     "why": "من حقوق الممرض: بيئة عمل آمنة للممرض ولمرضاه، وبيئة بتدعم الممارسة الأخلاقية حسب الميثاق."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The right to advocate freely and openly for themselves and their patients means:",
+     "o": [
+      "Speaking only through the manager",
+      "Advocating only after written permission",
+      "Advocating only for patients, not for themselves",
+      "Advocating without fear of being fired"
+     ],
+     "a": 3,
+     "why": "حق الدفاع عن النفس وعن المرضى بحرية وعلنًا من غير خوف من الفصل."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Regarding pay, the lecture states the nurse has the right to:",
+     "o": [
+      "Fair and regular payment that matches their knowledge, experience and professional responsibilities",
+      "A salary set by the patients",
+      "Payment only after the probation period",
+      "A salary equal to every other profession"
+     ],
+     "a": 0,
+     "why": "حق أجر عادل ومنتظم يتناسب مع معرفته وخبرته ومسؤولياته المهنية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The nurse's right to negotiate the conditions of employment is:",
+     "o": [
+      "Not recognised in nursing",
+      "Available individually or collectively",
+      "Available only to head nurses",
+      "Replaced by accepting any assignment"
+     ],
+     "a": 1,
+     "why": "حق التفاوض على شروط العمل، فرديًا أو جماعيًا."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which of the following is one of the nurse's rights listed in the lecture?",
+     "o": [
+      "Ignoring assignments they dislike",
+      "Refusing to work with other team members",
+      "Not to be abused in any form by other health team members, and to refuse an assignment they feel is unsafe",
+      "Deciding the patient's treatment plan alone"
+     ],
+     "a": 2,
+     "why": "حق إنه مايتبهدلش بأي شكل من أعضاء الفريق، وحق رفض أي تكليف حاسس إنه غير آمن، زي تحميله مرضى أكتر من طاقته."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Responsibility is defined as:",
+     "o": [
+      "A reward given for good behaviour",
+      "An optional extra task",
+      "The nurse's personal opinion about care",
+      "A duty or obligation to complete a task one must fulfil, with a consequent penalty for failure"
+     ],
+     "a": 3,
+     "why": "المسؤولية: واجب أو التزام بإنجاز مهمة لازم تتقضى، وفيه جزاء عند الفشل."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "The code of ethics of the profession:",
+     "o": [
+      "States the nurse's responsibilities and raises the quality of the profession",
+      "Replaces the law in the workplace",
+      "Protects the hospital from lawsuits only",
+      "Is optional for practising nurses"
+     ],
+     "a": 0,
+     "why": "ميثاق أخلاقيات المهنة بيحدد مسؤوليات الممرض وبيحسّن جودة المهنة، وهو الوجه التاني لحقوق الممرض."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Codes of ethics across different professions share:",
+     "o": [
+      "The same list of tasks",
+      "Honesty and not taking actions that harm others",
+      "The same salary scale",
+      "The same licence"
+     ],
+     "a": 1,
+     "why": "الميثاقات بتختلف بالمجال لكن بتتفق على الصدق وعدم إيذاء الآخر، وميثاق التمريض بيركز على السلوك المهني."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "'Having responsibility' (the legal aspect) means:",
+     "o": [
+      "Feeling emotionally involved with the patient",
+      "Doing extra shifts voluntarily",
+      "Being accountable to someone or something, usually defined by a written contract such as a job description",
+      "Choosing which tasks to accept"
+     ],
+     "a": 2,
+     "why": "«إنك عليك مسؤولية» هو الجانب القانوني: إنك محاسب أمام شخص أو جهة، وغالبًا بيتحدد بعقد مكتوب زي الوصف الوظيفي اللي بيحدد الحدود."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "'Being responsible' (the personal aspect) means:",
+     "o": [
+      "Signing the job description",
+      "Being blamed when something goes wrong",
+      "Working the longest shifts",
+      "Feeling involved with a person to fulfil the duty, aware of what is happening, prepared to engage and acting critically"
+     ],
+     "a": 3,
+     "why": "«إنك تكون مسؤول» هو الجانب الشخصي: إحساس بالانخراط مع الشخص لأداء الواجب، وهو فعل أخلاقي حقيقي لأن الشخص واعي ومستعد ويتصرف بوعي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is one of the nurse's general responsibilities?",
+     "o": [
+      "Promote and restore health, prevent illness and protect the people entrusted to their care",
+      "Document only after discharge",
+      "Supervise the hospital's budget",
+      "Choose the patient's treatment"
+     ],
+     "a": 0,
+     "why": "المسؤوليات العامة: تعزيز واستعادة الصحة، ومنع المرض، وحماية الناس المؤتمنين على رعايتهم، والعمل على تخفيف المعاناة للأفراد والأسر والجماعات والمجتمعات."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of the following is one of the nurse's specific responsibilities?",
+     "o": [
+      "Setting hospital policy alone",
+      "Using the nursing process to deliver comprehensive care and orienting the client to the ward environment and daily routine",
+      "Deciding the patient's diagnosis",
+      "Hiring new nurses"
+     ],
+     "a": 1,
+     "why": "من المسؤوليات الخاصة: استخدام العملية التمريضية، وتعريف المريض ببيئة القسم والروتين، والتأكد من إتمام العلاج، والبيئة الآمنة، وحفظ الممتلكات، والتوثيق."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "When staffing is short, which collision of rights does the lecture give?",
+     "o": [
+      "The nurse's right to pay against the patient's right to food",
+      "The nurse's right to holidays against the hospital's right to profit",
+      "The patient's right to information against the nurse's right to a safe workload",
+      "The nurse's right to refuse against the patient's right to privacy"
+     ],
+     "a": 2,
+     "why": "حق المريض في المعلومة ممكن يتصادم مع حق الممرض في حمل عمل آمن لما الكوادر قليلة، والرد المهني هو رفض التكليف غير الآمن مش التهرب من العمل."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "According to the lecture, accountability belongs to:",
+     "o": [
+      "The hospital manager only",
+      "The doctor in charge",
+      "Whoever signs the patient's file",
+      "Whoever has responsibility — the two are intertwined and not separate"
+     ],
+     "a": 3,
+     "why": "اللي عليه مسؤولية عليه محاسبة، والاتنين متشابكين مش منفصلين."
+    }
+   ]
   }
  }
 }
