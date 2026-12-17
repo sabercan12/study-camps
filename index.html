@@ -3880,9 +3880,8 @@
     btn.type = 'button';
     btn.className = 'sz-hdr-btn sz-rank-btn';
     btn.setAttribute('aria-label', 'ترتيب');
-    var ic = el('span', 'sz-hdr-ic', '');
     var lb = el('span', 'sz-hdr-lb', 'ترتيب');
-    btn.appendChild(ic); btn.appendChild(lb);
+    btn.appendChild(lb);
     btn.addEventListener('click', open);
     host.appendChild(btn);
     built = true;
@@ -3894,280 +3893,24 @@
 })();
 </script>
 
-<style id="sz-study-css">
-  /* امتحان المادة كامل: البنك كله، مادة مادة، من غير ترتيب ومن غير وقت */
-  #sz-study-panel{position:fixed;inset:0;z-index:99995;display:none;flex-direction:column;background:#eef4f0}
-  #sz-study-panel.is-open{display:flex}
-  .sz-st-list{display:grid;gap:10px}
-  .sz-st-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:#fff;border:1px solid #dfeae3;border-radius:14px;padding:12px 14px;text-align:start;font:inherit;cursor:pointer}
-  .sz-st-row:active{background:#f3faf6}
-  .sz-st-n{font-weight:800;color:#12312a;font-size:14.5px}
-  .sz-st-c{font-size:12px;color:#6b8b7d}
-  .sz-st-p{font-size:12px;font-weight:700;color:#1d8a6b;background:#e9f7ef;border-radius:999px;padding:2px 9px;white-space:nowrap}
-  .sz-st-bar{grid-column:1/-1;height:6px;border-radius:999px;background:#e6efe9;overflow:hidden}
-  .sz-st-bar>span{display:block;height:100%;background:#1d8a6b}
-  html[data-sz-theme="dark"] #sz-study-panel{background:#0b1512}
-  html[data-sz-theme="dark"] .sz-st-row{background:#0f1d18;border-color:#1e3a30}
-  html[data-sz-theme="dark"] .sz-st-n{color:#e4f1e9}
-  html[data-sz-theme="dark"] .sz-st-c{color:#8fb3a4}
-  html[data-sz-theme="dark"] .sz-st-p{background:#153328;color:#a8e6c8}
-  html[data-sz-theme="dark"] .sz-st-bar{background:#1a2c25}
-</style>
-<script>
-/* امتحان المادة كامل: كل أسئلة البنك لمادة واحدة، بترتيب ثابت للكل، وتقدر تكمّل
-   في أي وقت. مفيش ترتيب ومفيش إرسال نتيجة — دي مذاكرة، مش امتحان الترتيب.
-   الحفظ على الجهاز بس (camps3.study.v1). */
-(function () {
-  var BANK = './assets/qbank.json';
-  var STORE = 'camps3.study.v1';
-  var VIS = 'camps3.visitor.v1';
-  var SEED = 'sz-study-v1';
-  var SUBJ = [
-    ['biochem', 'بيوكيمستري وتغذية'],
-    ['physio', 'فسيولوجي'],
-    ['micro', 'مايكروبيولوجي ومكافحة العدوى'],
-    ['ethics', 'أخلاقيات المهنة والتشريعات'],
-    ['english', 'لغة إنجليزية'],
-    ['fund', 'أساسيات التمريض']
-  ];
-  var bankP = null, cur = null, built = false;
-
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function js(k, d) { try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
-  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-
-  function store() { return js(STORE, {}); }
-  function saveStore(o) { lss(STORE, JSON.stringify(o)); }
-  function prog(sid) { var st = store()[sid]; return (st && st.ans) ? st : null; }
-
-  function bank() {
-    if (!bankP) {
-      bankP = fetch(BANK, { cache: 'force-cache' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
-    }
-    return bankP;
-  }
-
-  function poolFor(sid) {
-    return bank().then(function (b) {
-      if (!b || !b.subjects) return [];
-      var s = null, i;
-      for (i = 0; i < b.subjects.length; i++) { if (b.subjects[i].id === sid) { s = b.subjects[i]; break; } }
-      if (!s) return [];
-      var out = [], seen = {};
-      (s.q || []).forEach(function (q) {
-        if (q.k !== 'mcq' || !q.o || q.o.length < 4) return;
-        if (typeof q.a !== 'number' || q.na) return;
-        var k = norm(q.t).slice(0, 90);
-        if (seen[k]) return;
-        seen[k] = 1;
-        out.push({ q: q.t, o: q.o.slice(0, 4), a: q.a, why: q.why || '' });
-      });
-      return out;
-    });
-  }
-
-  function build(sid, pool) {
-    var r = rng(hashStr(SEED + ':' + sid));
-    var arr = pool.slice();
-    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-    arr.forEach(function (q, idx) {
-      var rr = rng(hashStr(SEED + ':' + sid + '|' + idx));
-      var order = q.o.map(function (t, k) { return k; });
-      for (var i2 = order.length - 1; i2 > 0; i2--) { var j2 = Math.floor(rr() * (i2 + 1)); var t2 = order[i2]; order[i2] = order[j2]; order[j2] = t2; }
-      q.o = order.map(function (k) { return q.o[k]; });
-      q.a = order.indexOf(q.a);
-    });
-    return arr;
-  }
-
-  function panel() {
-    var p = document.getElementById('sz-study-panel');
-    if (p) return p;
-    p = document.createElement('div');
-    p.id = 'sz-study-panel';
-    p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-st-close">\u2192 رجوع</button><strong>امتحان المادة كامل</strong></div><div class="sz-d-body" id="sz-st-body"></div>';
-    document.body.appendChild(p);
-    p.querySelector('#sz-st-close').addEventListener('click', function () {
-      p.classList.remove('is-open');
-      try { document.documentElement.style.overflow = ''; } catch (e) {}
-    });
-    return p;
-  }
-  function body() { return panel().querySelector('#sz-st-body'); }
-  function open() {
-    var p = panel();
-    p.classList.add('is-open');
-    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-    list();
-  }
-
-  function list() {
-    var b = body();
-    b.innerHTML = '';
-    var head = el('div', 'sz-d-card');
-    head.appendChild(el('div', 'sz-d-h', 'البنك كله، مادة مادة'));
-    head.appendChild(el('p', 'sz-d-p', 'كل أسئلة المادة في امتحان واحد، بترتيب ثابت للكل. تقدر تكمّل في أي وقت، وإجاباتك بتتحفظ سؤال بسؤال. دي مذاكرة، مش امتحان الترتيب.'));
-    b.appendChild(head);
-    var wrap = el('div', 'sz-st-list');
-    b.appendChild(wrap);
-    bank().then(function () {
-      SUBJ.forEach(function (pair) {
-        var sid = pair[0], name = pair[1];
-        poolFor(sid).then(function (pool) {
-          var st = prog(sid);
-          var answered = st && st.ans ? Object.keys(st.ans).length : 0;
-          var row = document.createElement('button');
-          row.type = 'button';
-          row.className = 'sz-st-row';
-          row.appendChild(el('span', 'sz-st-n', name));
-          row.appendChild(el('span', 'sz-st-p', st && st.done ? 'خلصت ' + st.s + ' من ' + st.t : (answered ? answered + ' من ' + pool.length : pool.length + ' سؤال')));
-          row.appendChild(el('span', 'sz-st-c', st && st.done ? 'النتيجة ' + st.s + ' من ' + st.t : (answered ? 'كمّل من سؤال ' + (answered + 1) : 'ابدأ')));
-          var bar = el('span', 'sz-st-bar');
-          var fill = el('span');
-          var pct = pool.length ? Math.round(((st && st.done ? st.t : answered) / pool.length) * 100) : 0;
-          fill.style.width = pct + '%';
-          bar.appendChild(fill);
-          row.appendChild(bar);
-          row.addEventListener('click', function () { start(sid, name); });
-          wrap.appendChild(row);
-        });
-      });
-    });
-  }
-
-  function start(sid, name) {
-    var b = body();
-    b.innerHTML = '';
-    b.appendChild(el('div', 'sz-d-card', 'بنجهّز الأسئلة…'));
-    poolFor(sid).then(function (pool) {
-      if (!pool.length) {
-        b.innerHTML = '';
-        var c = el('div', 'sz-d-card');
-        c.appendChild(el('div', 'sz-d-h', 'مفيش أسئلة'));
-        c.appendChild(el('p', 'sz-d-p', 'افتح النت وجرب تاني.'));
-        b.appendChild(c);
-        return;
-      }
-      var items = build(sid, pool);
-      var st = prog(sid) || {};
-      var saved = st.ans || {};
-      var answers = [], first = 0;
-      for (var i = 0; i < items.length; i++) { answers[i] = (saved[i] !== undefined && saved[i] !== null) ? saved[i] : null; }
-      for (var j = 0; j < items.length; j++) { if (answers[j] === null) { first = j; break; } }
-      cur = { sid: sid, name: name, items: items, answers: answers };
-      ask(first);
-    });
-  }
-
-  function persist() {
-    if (!cur) return;
-    var all = store();
-    var out = {};
-    for (var i = 0; i < cur.answers.length; i++) { if (cur.answers[i] !== null && cur.answers[i] !== undefined) out[i] = cur.answers[i]; }
-    var prev = all[cur.sid] || {};
-    all[cur.sid] = { ans: out, at: Date.now() };
-    if (prev.done) { all[cur.sid].done = true; all[cur.sid].s = prev.s; all[cur.sid].t = prev.t; }
-    saveStore(all);
-  }
-
-  function ask(idx) {
-    var b = body();
-    b.innerHTML = '';
-    var items = cur.items, answers = cur.answers;
-    if (idx >= items.length) { finish(); return; }
-    var card = el('div', 'sz-d-card');
-    card.appendChild(el('div', 'sz-d-prog', 'سؤال ' + (idx + 1) + ' من ' + items.length + ' \u00b7 ' + cur.name));
-    card.appendChild(el('div', 'sz-d-q', items[idx].q));
-    items[idx].o.forEach(function (opt, k) {
-      var btn = el('button', 'sz-d-opt', String.fromCharCode(65 + k) + ') ' + opt);
-      btn.type = 'button';
-      btn.addEventListener('click', function () {
-        var all = card.querySelectorAll('.sz-d-opt');
-        for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
-        btn.classList.add('is-pick');
-        answers[idx] = k;
-        persist();
-        setTimeout(function () { ask(idx + 1); }, 150);
-      });
-      card.appendChild(btn);
-    });
-    var back = el('button', 'sz-d-btn', 'وقف هنا وكمّل بعدين');
-    back.type = 'button';
-    back.style.marginTop = '10px';
-    back.addEventListener('click', function () { list(); });
-    card.appendChild(back);
-    b.appendChild(card);
-  }
-
-  function finish() {
-    var b = body();
-    b.innerHTML = '';
-    var items = cur.items, answers = cur.answers, score = 0;
-    items.forEach(function (q, i) { if (answers[i] === q.a) score++; });
-    var all = store();
-    var prev = all[cur.sid] || {};
-    var best = (prev.done && prev.s > score) ? prev.s : score;
-    all[cur.sid] = { ans: prev.ans || {}, at: Date.now(), done: true, s: best, t: items.length };
-    saveStore(all);
-
-    var card = el('div', 'sz-d-card');
-    card.appendChild(el('div', 'sz-d-h', 'نتيجتك في ' + cur.name));
-    card.appendChild(el('div', 'sz-d-score', score + ' من ' + items.length));
-    card.appendChild(el('p', 'sz-d-p', 'ده مش امتحان الترتيب، فمفيش نتيجة بتتبعت. تقدر تعيده وقت ما تحب.'));
-    var again = el('button', 'sz-d-btn', 'رجوع للمواد');
-    again.type = 'button';
-    again.addEventListener('click', function () { list(); });
-    card.appendChild(again);
-    b.appendChild(card);
-
-    var toggle = el('button', 'sz-d-btn', 'راجع إجاباتك');
-    toggle.type = 'button';
-    toggle.style.marginTop = '10px';
-    card.appendChild(toggle);
-    toggle.addEventListener('click', function () {
-      var rev = el('div', 'sz-d-card');
-      rev.appendChild(el('div', 'sz-d-h', 'مراجعة'));
-      var shown = 0;
-      items.forEach(function (q, i) {
-        if (shown >= 40) return;
-        shown++;
-        var row = el('div', 'sz-d-rev');
-        row.appendChild(el('div', 'q', (i + 1) + '. ' + q.q));
-        var ok = answers[i] === q.a;
-        row.appendChild(el('div', 'a' + (ok ? '' : ' bad'), (ok ? '\u2713 ' : '\u2717 ') + q.o[q.a]));
-        rev.appendChild(row);
-      });
-      if (items.length > 40) rev.appendChild(el('p', 'sz-d-p', 'أول 40 سؤال بس هنا عشان الصفحة تفضل خفيفة.'));
-      b.appendChild(rev);
-    });
-  }
-
-  function card() {
-    var secs = document.getElementById('sz-secs');
-    if (!secs || !visitor()) return;
-    var c = document.getElementById('sz-study-card');
-    if (!c) {
-      c = document.createElement('button');
-      c.type = 'button';
-      c.id = 'sz-study-card';
-      c.innerHTML = '<span class="d-ic">بنك</span><span class="d-tx"><span class="d-t">امتحان المادة كامل</span><span class="d-s">كل أسئلة المادة، مادة مادة</span></span><span class="d-go">\u2039</span>';
-      c.addEventListener('click', open);
-    }
-    if (c.parentNode !== secs) secs.appendChild(c);
-  }
-
-  [900, 2000, 4000, 7000].forEach(function (ms) { setTimeout(card, ms); });
-  setInterval(card, 2000);
-})();
+<script>/* امتحان المادة كامل اتشال؛ لو جهاز لسه حافظ تقدّمه، بنمسح المفتاح */
+try { localStorage.removeItem('camps3.study.v1'); } catch (e) {}
 </script>
-
+<style id="sz-compact-css">
+  /* كروت البيت أضيق شوية عشان قايمة اليوم تبان أكتر فوق الشاشة */
+  #root .cp-hero{margin:8px 0;padding:11px 14px;border-radius:18px;gap:3px}
+  #root .cp-hero-l{font-size:.78em;line-height:1.35}
+  #root .cp-hero-n{font-size:1.35em;line-height:1.25}
+  #root .cp-hero-s{font-size:.76em;line-height:1.35}
+  #root .cp-hero .sab-camp-bar{height:6px;margin:6px 0 2px}
+  #sz-daily-card{box-sizing:border-box;min-height:44px;padding:7px 10px;gap:8px;border-radius:12px;margin:0 0 8px}
+  #sz-daily-card .d-ic{font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2}
+  #sz-daily-card .d-t{font-size:12.5px;line-height:1.35}
+  #sz-daily-card .d-s{font-size:10.5px;line-height:1.35;margin-top:1px}
+  #sz-daily-card .d-go{font-size:14px;line-height:1}
+  #sz-hdr-links .sz-rank-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 6px}
+  #sz-hdr-links .sz-rank-btn .sz-hdr-lb{font-size:12px;line-height:1.1}
+  html[data-sz-theme="dark"] #sz-daily-card .d-ic{background:#153328;color:#a8e6c8}
+</style>
 </body>
 </html>
