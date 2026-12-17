@@ -4029,7 +4029,9 @@
       c.innerHTML = '<span class="d-ic">امتحان</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">20 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
       c.addEventListener('click', open);
     }
-    if (c.parentNode !== secs) secs.appendChild(c);
+    var hb = window.__szHomeBox ? window.__szHomeBox() : null;
+    var host = hb || secs;
+    if (host && c.parentNode !== host) host.appendChild(c);
     var sub = c.querySelector('.d-s');
     if (sub) {
       var n = streakCount();
@@ -4793,12 +4795,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       c.innerHTML = '<span class="d-ic" style="font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2">خطة</span><span class="d-tx" style="flex:1"><span class="d-t" style="display:block;font-size:12.5px;font-weight:800;color:#0f5132;line-height:1.35">خطة النهاردة</span><span class="d-s" style="display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px"></span></span><span class="d-go" style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
       c.addEventListener('click', open);
     }
+    var hb2 = window.__szHomeBox ? window.__szHomeBox() : null;
+    var host2 = hb2 || secs;
+    if (host2 && c.parentNode !== host2) host2.appendChild(c);
     var s = c.querySelector('.d-s');
     if (s) {
       var first = d.late.length ? 'ابدأ بالمتأخر' : (d.tod.length ? 'النهاردة' : (d.nxt.length ? 'الجاي' : ''));
       s.textContent = left ? (first + ' · ' + cnt(left) + ' · حوالي ' + dur(left * MIN_PER_LECTURE)) : 'خلصت كل اللي في جدولك';
     }
-    if (c.parentNode !== secs) secs.appendChild(c);
   }
 
   [1000, 2200, 4200, 7000].forEach(function (ms) { setTimeout(card, ms); });
@@ -4989,6 +4993,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!secs || !visitor() || !window.__szLec) return;
     var c = document.getElementById('szm-card');
     var T = totals();
+    var place = function () { var hb3 = window.__szHomeBox ? window.__szHomeBox() : null; var host3 = hb3 || secs; if (host3 && c.parentNode !== host3) host3.appendChild(c); };
     if (!c) {
       c = document.createElement('button');
       c.type = 'button';
@@ -4999,6 +5004,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var s = c.querySelector('.szm-s');
     if (s) s.textContent = 'خلصت ' + T.done + ' من ' + T.all + (T.all ? ' · ' + Math.round(T.done / T.all * 100) + '%' : '');
+    place();
     var mini = c.querySelector('.szm-mini');
     if (mini) {
       mini.innerHTML = '';
@@ -5010,12 +5016,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         b.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:' + (g.list.length ? Math.round(d / g.list.length * 16) : 0) + 'px;background:#1d8a6b';
         col.appendChild(b); mini.appendChild(col);
       });
-    }
-    var plan = document.getElementById('sz-plan-card');
-    if (plan && plan.parentNode === secs) {
-      if (c.parentNode !== secs || plan.nextElementSibling !== c) secs.insertBefore(c, plan.nextElementSibling);
-    } else if (c.parentNode !== secs) {
-      secs.appendChild(c);
     }
   }
 
@@ -6076,6 +6076,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 500);
   else document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 500); });
+})();
+</script>
+
+<script>
+/* كروت الرئيسية التلاتة (امتحان الترتيب، خطة النهاردة، خريطة المعسكر) بتتجمع في صندوق واحد
+   تحت سطر الأذكار على طول، عشان تبان من غير سكرول وتفضل بنفس الترتيب مهما اتأخر تحميلها. */
+(function () {
+  window.__szHomeBox = function () {
+    var b = document.getElementById('sz-home-cards');
+    if (b) return b;
+    var host = document.getElementById('sz-adhkar') || document.querySelector('.file-intro');
+    if (!host || !host.parentNode) return null;
+    b = document.createElement('div');
+    b.id = 'sz-home-cards';
+    b.setAttribute('dir', 'rtl');
+    b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 0';
+    host.parentNode.insertBefore(b, host.nextSibling);
+    return b;
+  };
+  var IDS = ['sz-daily-card', 'sz-plan-card', 'szm-card'];
+  function place() {
+    var els = [];
+    IDS.forEach(function (id) { var e = document.getElementById(id); if (e) els.push(e); });
+    if (!els.length) return;
+    var b = document.getElementById('sz-home-cards');
+    if (!b) {
+      var host = document.getElementById('sz-adhkar') || document.querySelector('.file-intro');
+      if (!host || !host.parentNode) return;
+      b = document.createElement('div');
+      b.id = 'sz-home-cards';
+      b.setAttribute('dir', 'rtl');
+      b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 0';
+      host.parentNode.insertBefore(b, host.nextSibling);
+    }
+    els.forEach(function (e, i) { e.style.order = String(i + 1); if (e.parentNode !== b) b.appendChild(e); });
+  }
+  [700, 1400, 2600, 4200, 7000].forEach(function (ms) { setTimeout(place, ms); });
+  setInterval(place, 2500);
 })();
 </script>
 
