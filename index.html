@@ -2186,6 +2186,7 @@
             busy = false;
             var extra = mark.code ? (' كودك: ' + mark.code + ' — ادخل بيه من «عندي كود».') : '';
             showErr('انت مسجل بالفعل من الجهاز ده. ادخل بكودك.' + extra);
+            if (noteEl) noteEl.textContent = 'الجهاز ده عليه تسجيل بالفعل. ادخل من «عندي كود» بالاسم والكود.';
             return;
           }
           loadMembers(function(m){ if (m) MEMBERS = m; claimAndSend(); });
