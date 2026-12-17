@@ -4276,6 +4276,224 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   [1000, 2200, 4200, 7000].forEach(function (ms) { setTimeout(card, ms); });
   setInterval(card, 2000);
   window.__szPlanDraw = draw;  /* للاختبار بس */
+  window.__szLec = LEC; window.__szSubj = SUBJ;
+})();
+</script>
+
+<style id="szm-css">
+  #szm-panel{position:fixed;inset:0;z-index:2147482900;background:#f4f8f6;display:none;flex-direction:column;font-family:inherit;direction:rtl}
+  #szm-panel.is-open{display:flex}
+  .szm-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #dfeae3;flex:0 0 auto}
+  .szm-top strong{font-size:15px;color:#0f5132;font-weight:800}
+  .szm-back{margin-inline-start:auto;border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:7px 12px;cursor:pointer;min-height:36px}
+  .szm-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 48px;position:relative}
+  .szm-sum{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+  .szm-sum .szm-big{font-size:20px;font-weight:800;color:#0f5132}
+  .szm-sum p{margin:4px 0 0;font-size:11.5px;color:#6b8b7d;line-height:1.75}
+  .szm-strip{display:flex;gap:4px;margin-top:10px}
+  .szm-strip i{flex:1;height:6px;border-radius:99px;background:#e6f1eb;overflow:hidden;position:relative}
+  .szm-strip i b{display:block;height:100%;background:#1d8a6b;border-radius:99px}
+  .szm-sec{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+  .szm-sech{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .szm-sech strong{font-size:13.5px;color:#0f5132;font-weight:800}
+  .szm-cnt{font-size:11.5px;color:#6b8b7d;font-weight:700;white-space:nowrap}
+  .szm-bar{height:6px;border-radius:99px;background:#e6f1eb;overflow:hidden;margin:8px 0 4px}
+  .szm-bar i{display:block;height:100%;background:#1d8a6b;border-radius:99px}
+  .szm-trail{position:relative;list-style:none;margin:4px 0 0;padding:0}
+  .szm-trail::before{content:'';position:absolute;inset-inline-start:14px;top:16px;bottom:16px;width:2px;background:linear-gradient(to bottom,#1d8a6b var(--p,0%),#d7e9df var(--p,0%))}
+  .szm-node{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:9px;width:100%;padding:3px 0;background:none;border:0;font-family:inherit;text-align:right;cursor:pointer;color:inherit}
+  .szm-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;border:2px dashed #c3d9cd;color:#7d9a8f;position:relative;z-index:1;box-sizing:border-box}
+  .szm-node.is-done .szm-dot{background:#1d8a6b;border:2px solid #1d8a6b;color:#fff}
+  .szm-node.is-next .szm-dot{border:2px solid #1d8a6b;color:#0f5132;box-shadow:0 0 0 4px rgba(29,138,107,.14)}
+  .szm-tx{min-width:0}
+  .szm-tx b{display:block;font-size:12.5px;font-weight:700;color:#12312a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .szm-tx small{display:block;font-size:10.5px;font-weight:600;color:#6b8b7d;margin-top:1px}
+  .szm-node.is-done .szm-tx b{color:#7d9a8f}
+  .szm-week{list-style:none;margin:8px 0 0;padding-inline-start:40px;font-size:10.5px;font-weight:800;color:#8aa79a}
+  .szm-toast{position:absolute;inset-inline:16px;bottom:18px;background:#0f5132;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:5}
+  .szm-toast.is-on{opacity:1;transform:translateY(0)}
+  html[data-sz-theme="dark"] #szm-panel{background:#0b1512}
+  html[data-sz-theme="dark"] .szm-top{background:#0f1d18;border-bottom-color:#1e3a30}
+  html[data-sz-theme="dark"] .szm-sec,html[data-sz-theme="dark"] .szm-sum{background:#0f1d18;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .szm-sech strong,html[data-sz-theme="dark"] .szm-sum .szm-big{color:#a8e6c8}
+  html[data-sz-theme="dark"] .szm-tx b{color:#e4f1e9}
+  html[data-sz-theme="dark"] .szm-tx small,html[data-sz-theme="dark"] .szm-cnt,html[data-sz-theme="dark"] .szm-sum p,html[data-sz-theme="dark"] .szm-week{color:#a9c4b7}
+  html[data-sz-theme="dark"] .szm-dot{background:#0b1512;border-color:#2c4a3e;color:#a9c4b7}
+  html[data-sz-theme="dark"] .szm-trail::before{background:linear-gradient(to bottom,#1d8a6b var(--p,0%),#1e3a30 var(--p,0%))}
+  html[data-sz-theme="dark"] .szm-bar,html[data-sz-theme="dark"] .szm-strip i{background:#1e3a30}
+</style>
+<script>
+/* خريطة المعسكر: كل مادة مسار، وكل محاضرة نقطة عليه، والنقطة بتتلوّن لما تخلص. */
+(function () {
+  var DONE = 'camps2.done.v1', VIS = 'camps3.visitor.v1';
+  var dirty = false, toastT = 0;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function js(k, d) { try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function visitor() { var v = js(VIS, null); return (v && v.name && v.id) ? v : null; }
+  function doneMap() { var m = js(DONE, {}); return (m && typeof m === 'object') ? m : {}; }
+  function clean(n) { return String(n || '').replace(/\.(pdf|pptx|docx|ppt)$/i, '').trim(); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function groups() {
+    var L = window.__szLec || {}, S = window.__szSubj || [];
+    var by = {};
+    Object.keys(L).forEach(function (id) {
+      var r = L[id]; if (!r || typeof r[0] !== 'number') return;
+      (by[r[0]] = by[r[0]] || []).push({ id: id, w: r[1], n: clean(r[2]) });
+    });
+    var out = [];
+    Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).forEach(function (si) {
+      out.push({
+        si: si,
+        name: S[si] || ('مادة ' + (si + 1)),
+        list: by[si].sort(function (a, b) { return (a.w - b.w) || a.n.localeCompare(b.n); })
+      });
+    });
+    return out;
+  }
+
+  function totals() {
+    var g = groups(), dm = doneMap(), all = 0, done = 0;
+    g.forEach(function (s) { all += s.list.length; s.list.forEach(function (x) { if (dm[x.id]) done++; }); });
+    return { all: all, done: done, groups: g, dm: dm };
+  }
+
+  function toggle(id, name) {
+    var dm = doneMap(), on = !dm[id];
+    if (on) dm[id] = true; else delete dm[id];
+    try { localStorage.setItem(DONE, JSON.stringify(dm)); } catch (e) {}
+    dirty = true;
+    render();
+    toast(on ? ('علّمتها خلصت · ' + name) : ('شيلت العلامة · ' + name));
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('szm-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
+  }
+
+  function render() {
+    var body = document.getElementById('szm-body'); if (!body) return;
+    var keep = body.scrollTop;
+    var T = totals(), dm = T.dm;
+    body.innerHTML = '';
+
+    var sum = el('div', 'szm-sum');
+    sum.appendChild(el('div', 'szm-big', 'خلصت ' + T.done + ' من ' + T.all));
+    sum.appendChild(el('p', null, 'كل نقطة محاضرة. دوس على النقطة تعلّمها خلصت، وبتتعلّم في نفس مكان خطة الأيام.'));
+    var strip = el('div', 'szm-strip');
+    T.groups.forEach(function (s) {
+      var d = 0; s.list.forEach(function (x) { if (dm[x.id]) d++; });
+      var i = el('i'), b = el('b');
+      b.style.width = (s.list.length ? Math.round(d / s.list.length * 100) : 0) + '%';
+      i.appendChild(b); strip.appendChild(i);
+    });
+    sum.appendChild(strip);
+    body.appendChild(sum);
+
+    T.groups.forEach(function (s) {
+      var d = 0; s.list.forEach(function (x) { if (dm[x.id]) d++; });
+      var pct = s.list.length ? Math.round(d / s.list.length * 100) : 0;
+      var sec = el('div', 'szm-sec');
+      var h = el('div', 'szm-sech');
+      h.appendChild(el('strong', null, s.name));
+      h.appendChild(el('span', 'szm-cnt', d + ' من ' + s.list.length));
+      sec.appendChild(h);
+      var bar = el('div', 'szm-bar'), bi = el('i');
+      bi.style.width = pct + '%'; bar.appendChild(bi);
+      sec.appendChild(bar);
+      var trail = el('ol', 'szm-trail');
+      trail.style.setProperty('--p', pct + '%');
+      var nextMarked = false;
+      s.list.forEach(function (x, idx) {
+        var done = !!dm[x.id];
+        var isNext = !done && !nextMarked;
+        if (isNext) nextMarked = true;
+        var b = el('button', 'szm-node' + (done ? ' is-done' : '') + (isNext ? ' is-next' : ''));
+        b.type = 'button';
+        b.setAttribute('data-id', x.id);
+        b.appendChild(el('span', 'szm-dot', done ? '\u2713' : String(idx + 1)));
+        var tx = el('span', 'szm-tx');
+        tx.appendChild(el('b', null, x.n));
+        tx.appendChild(el('small', null, done ? 'خلصتها' : (isNext ? 'ابدأ من هنا' : 'الأسبوع ' + x.w)));
+        b.appendChild(tx);
+        b.addEventListener('click', function () { toggle(x.id, x.n); });
+        trail.appendChild(b);
+      });
+      sec.appendChild(trail);
+      body.appendChild(sec);
+    });
+    body.scrollTop = keep;
+  }
+
+  function panel() {
+    var p = document.getElementById('szm-panel');
+    if (!p) {
+      p = document.createElement('div');
+      p.id = 'szm-panel';
+      p.setAttribute('dir', 'rtl');
+      p.innerHTML = '<div class="szm-top"><strong>خريطة المعسكر</strong><button type="button" class="szm-back" id="szm-close">\u2192 رجوع</button></div><div class="szm-body" id="szm-body"></div><div class="szm-toast" id="szm-toast"></div>';
+      document.body.appendChild(p);
+      p.querySelector('#szm-close').addEventListener('click', close);
+    }
+    return p;
+  }
+
+  function open() {
+    var p = panel();
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    render();
+  }
+
+  function close() {
+    var p = document.getElementById('szm-panel');
+    if (p) p.classList.remove('is-open');
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+    if (dirty) { dirty = false; try { location.reload(); } catch (e) {} }
+  }
+
+  function card() {
+    var secs = document.getElementById('sz-secs');
+    if (!secs || !visitor() || !window.__szLec) return;
+    var c = document.getElementById('szm-card');
+    var T = totals();
+    if (!c) {
+      c = document.createElement('button');
+      c.type = 'button';
+      c.id = 'szm-card';
+      c.style.cssText = 'box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe5da;border-radius:12px;padding:7px 10px;margin:0 0 8px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer';
+      c.innerHTML = '<span style="font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2">خريطة</span><span style="flex:1"><span style="display:block;font-size:12.5px;font-weight:800;color:#0f5132;line-height:1.35">خريطة المعسكر</span><span class="szm-s" style="display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px"></span></span><span class="szm-mini" style="display:flex;gap:3px;align-items:flex-end;height:16px"></span><span style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
+      c.addEventListener('click', open);
+    }
+    var s = c.querySelector('.szm-s');
+    if (s) s.textContent = 'خلصت ' + T.done + ' من ' + T.all + (T.all ? ' · ' + Math.round(T.done / T.all * 100) + '%' : '');
+    var mini = c.querySelector('.szm-mini');
+    if (mini) {
+      mini.innerHTML = '';
+      T.groups.forEach(function (g) {
+        var d = 0; g.list.forEach(function (x) { if (T.dm[x.id]) d++; });
+        var col = document.createElement('span');
+        col.style.cssText = 'display:block;width:3px;height:16px;border-radius:2px;background:#e6f1eb;position:relative;overflow:hidden';
+        var b = document.createElement('span');
+        b.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:' + (g.list.length ? Math.round(d / g.list.length * 16) : 0) + 'px;background:#1d8a6b';
+        col.appendChild(b); mini.appendChild(col);
+      });
+    }
+    var plan = document.getElementById('sz-plan-card');
+    if (plan && plan.parentNode === secs) {
+      if (c.parentNode !== secs || plan.nextElementSibling !== c) secs.insertBefore(c, plan.nextElementSibling);
+    } else if (c.parentNode !== secs) {
+      secs.appendChild(c);
+    }
+  }
+
+  [1200, 2400, 4600, 7200].forEach(function (ms) { setTimeout(card, ms); });
+  setInterval(card, 2500);
+  window.__szMapOpen = open;
 })();
 </script>
 
