@@ -12501,6 +12501,272 @@
      "why": "عدوى المسالك هي أكبر نصيب من عدوى المستشفى، والوقاية بحماية باب الدخول: عناية صحية بالقسطرة ونظام مقفول. فصل الأنبوب أو وضع الكيس على الأرض بيدخّل الميكروب."
     }
    ]
+  },
+  "assets/summaries/nursing-communication-in-nursing-v1.pdf": {
+   "title": "تمريض — التواصل في التمريض (Communication in Nursing)",
+   "source": "AHN1111 Fundamentals of Nursing I — Communication in Nursing (W08)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Communication is defined in the lecture as:",
+     "o": [
+      "A one-way message sent from the nurse to the patient",
+      "An interaction between two persons, or between an individual and a group, to exchange information, knowledge and attitudes",
+      "The ability to speak clearly in front of a group of people",
+      "Writing down patient information in the medical record"
+     ],
+     "a": 1,
+     "why": "التواصل تفاعل رايح جاي بين شخصين أو فرد ومجموعة، وبيتبادل فيه تلات حاجات: معلومات ومعرفة واتجاهات."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The lecture says communication is a learned skill. This means:",
+     "o": [
+      "Everyone communicates well from birth without training",
+      "Only nurses can learn to communicate",
+      "Communication is a talent that cannot be improved",
+      "People are born with the physical ability to talk, but communicating well needs special effort to develop and refine"
+     ],
+     "a": 3,
+     "why": "القدرة على الكلام فسيولوجية وموجودة من الولادة، لكن التواصل الجيد مهارة بتتحسن بالمجهود والتدريب."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which type of communication has more impact on the receiver?",
+     "o": [
+      "Nonverbal communication",
+      "Verbal communication",
+      "Written communication only",
+      "Both have exactly the same impact"
+     ],
+     "a": 0,
+     "why": "الأبحاث بتقول إن الرسائل غير اللفظية تأثيرها أكبر بكتير من اللفظية — عشان كده الممرضة بتراقب تعبيرات وشها وهي بتتكلم."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The four nonverbal channels named in the lecture are:",
+     "o": [
+      "Tone of voice, words, writing and silence",
+      "Touch, smell, taste and hearing",
+      "Eye contact, facial expressions, gestures and personal space",
+      "Eye contact, speech, hearing and memory"
+     ],
+     "a": 2,
+     "why": "الأربعة: العين، تعبيرات الوش، الإيماءات، والمسافة الشخصية — وكلهم رسائل من غير كلام."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which part of the body transmits more information than any other?",
+     "o": [
+      "The hands",
+      "The mouth",
+      "The eyes",
+      "The shoulders"
+     ],
+     "a": 2,
+     "why": "العين بتنقل معلومات أكتر من أي جزء تاني في الجسم، وعشان كده في قواعد غير مكتوبة للنظر للآخرين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of these is an example of a gesture given in the lecture?",
+     "o": [
+      "Placing a hand over the mouth or crossing the legs",
+      "Standing 3 feet away from the patient",
+      "Looking the patient in the eye",
+      "Smiling at the patient"
+     ],
+     "a": 0,
+     "why": "الإيماءات: إيد على الفم، ضم الإيدين، رجل على رجل، قفل الدراعين. المسافة قناة تانية، والنظر قناة تالتة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Personal space as a nonverbal channel means:",
+     "o": [
+      "The nurse must always stand at the foot of the bed",
+      "Patients should be touched as little as possible",
+      "Only family members may sit near the patient",
+      "Standing too close or too far away can make the other person uncomfortable"
+     ],
+     "a": 3,
+     "why": "القرب الزيادة أو البعد الزيادة بيضايق الناس — زي الزبون اللي بيتضايق لو البياع وقف قريب منه أوي."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The three levels of communication are:",
+     "o": [
+      "Verbal, nonverbal and written",
+      "Interpersonal, intrapersonal and mass (public)",
+      "Formal, informal and therapeutic",
+      "Individual, family and community"
+     ],
+     "a": 1,
+     "why": "التلات مستويات: بين شخصين أو أكتر (interpersonal)، جوه الشخص نفسه (intrapersonal)، وجماهيري (mass/public)."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Self-talk and inner dialogue are an example of:",
+     "o": [
+      "Intrapersonal communication",
+      "Interpersonal communication",
+      "Mass communication",
+      "Nonverbal communication"
+     ],
+     "a": 0,
+     "why": "intra = جوه الشخص الواحد. الـ inter بين شخصين أو أكتر — فرق حرف واحد والمعنى عكس التاني."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Put the five elements of the communication process in order:",
+     "o": [
+      "Sender → channel → message → feedback → receptor",
+      "Message → sender → receptor → channel → feedback",
+      "Sender → message → channel → receptor → feedback",
+      "Sender → message → receptor → channel → feedback"
+     ],
+     "a": 2,
+     "why": "الترتيب: المرسل ← الرسالة ← الوسيلة ← المستقبل ← الرد. كل عنصر بيجاوب سؤال: مين؟ إيه؟ إزاي؟ لمين؟ وبعدين إيه اللي حصل؟"
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which element of the communication process answers the question \"how\"?",
+     "o": [
+      "The message",
+      "The channel",
+      "The receptor",
+      "The feedback"
+     ],
+     "a": 1,
+     "why": "الوسيلة (channel) هي \"إزاي\" وصلت الرسالة. الرسالة هي \"إيه\"، والمستقبل هو \"لمين\"، والرد هو \"بأي أثر\"."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Feedback in the communication process means:",
+     "o": [
+      "The sender repeats the message louder",
+      "The patient stays silent and listens",
+      "The nurse writes the message in the file",
+      "The message comes back and the nurse can see its effect"
+     ],
+     "a": 3,
+     "why": "الرد هو آخر عنصر، ومعناه إن الرسالة رجعت وبان أثرها — ولو مفيش رد يبقى مش عارفين الرسالة عملت إيه."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which factor does the lecture list first among the factors influencing communication?",
+     "o": [
+      "Gender",
+      "Values",
+      "The environment",
+      "The ability to listen"
+     ],
+     "a": 3,
+     "why": "أول عامل هو القدرة على الإنصات — يعني المشكلة مش دايماً في اللي بيتكلم، ممكن تكون في اللي مش سامع."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "How many factors influencing the communication process does the lecture count?",
+     "o": [
+      "Nine",
+      "Four",
+      "Six",
+      "Sixteen"
+     ],
+     "a": 0,
+     "why": "تسعة عوامل: الإنصات، فقدان حاسة، عوامل انفعالية، المرحلة النمائية، النوع، القيم، الفروق الاجتماعية والثقافية، المسافة، والبيئة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The therapeutic relationship is defined as:",
+     "o": [
+      "A friendship between the nurse and the patient that lasts after discharge",
+      "A relationship in which the nurse's comfort comes first",
+      "A relationship between nurse and client that helps the client meet his needs and overcome his problems",
+      "A relationship limited to giving the patient his medications"
+     ],
+     "a": 2,
+     "why": "العلاقة العلاجية بتساعد المريض يغطي احتياجاته ويتغلب على مشاكله — مقياس نجاحها هو المريض، مش ارتياح الممرضة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which of these is one of the four common goals of therapeutic communication?",
+     "o": [
+      "Making the patient depend on the nurse",
+      "Increasing independence for the patient",
+      "Keeping the relationship open-ended in time",
+      "Avoiding any discussion of feelings"
+     ],
+     "a": 1,
+     "why": "الأهداف الأربعة: علاقة بنّاءة · فهم · استقلالية للمريض · تحسين صحته. التواصل العلاجي بيقلل اعتماد المريض مش بيزوده."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which statement is one of the eight characteristics of the therapeutic relationship?",
+     "o": [
+      "It continues for as long as the patient wants, with no time limit",
+      "It focuses on the nurse's needs first",
+      "It is professional communication, not friendship, and it is time-limited",
+      "It needs no planned goals"
+     ],
+     "a": 2,
+     "why": "من الخصائص: تركيز على المريض أولاً ثم الممرضة، أغراض محددة، تفاعل محدود بوقت، تواصل مهني مش صداقة، ثقة واحترام متبادل، وممكن تتبني في أسابيع أو دقايق."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which component comes first among the six components of the nurse-client relationship?",
+     "o": [
+      "Trust",
+      "Acceptance",
+      "Empathy",
+      "Truth"
+     ],
+     "a": 1,
+     "why": "الترتيب: القبول ← تواصل ناجح ← ثقة ← تعاطف ← احترام ← صدق. القبول بيفتح الباب للمريض إنه يبدأ العلاقة."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which component means \"the dignity and worth of an individual regardless of his unacceptable behavior\"?",
+     "o": [
+      "Empathy",
+      "Acceptance",
+      "Truth",
+      "Respect"
+     ],
+     "a": 3,
+     "why": "الاحترام مش مشروط بحسن سلوك المريض — كلمة regardless هي مفتاح السؤال ده. التعاطف إنك تحس معاه، والصدق إن اللي جواك = اللي بتظهره."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Empathy requires the nurse to:",
+     "o": [
+      "Set aside her own values, opinions and judgments to see the situation as the patient sees it",
+      "Feel sorry for the patient and tell him everything will be fine",
+      "Agree with everything the patient says",
+      "Share her own personal problems with the patient"
+     ],
+     "a": 0,
+     "why": "التعاطف: تحس مع المريض وله ← تعزل قيمها وآرائها وأحكامها ← تفهم سلوكه. لو وقفت عند الإحساس بس تبقى شفقة مش تعاطف."
+    }
+   ]
   }
  }
 }
