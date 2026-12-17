@@ -3989,6 +3989,272 @@
      "why": "المحاضرة: البروتين المرجعي هو معيار بتتقارن بيه جودة البروتينات، وبيتعتمد على احتياجات الأطفال في سن ما قبل المدرسة. وفي آخر 6 شهور حمل بيتوصى بزيادة 14 جم/يوم، وأول 6 شهور رضاعة 25 جم/يوم."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-06-nutrition-assessment.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٦: Nutrition Assessment",
+   "source": "W07 L-6- Nutrition assessment.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The methods of nutritional assessment are summarised as:",
+     "o": [
+      "ABCD",
+      "SMART",
+      "RDA",
+      "BMI"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الطرق بتتلخص في ABCD: أنثروبومترية، بيوكيميائية (معملية)، إكلينيكية، وتقييم غذائي."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is an anthropometric measurement?",
+     "o": [
+      "Serum albumin",
+      "Absolute lymphocyte count",
+      "Waist circumference",
+      "24-hour urinary creatinine"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأنثروبومترية بتقيس الطول والوزن (BMI)، ومحيط الوسط ونسبة الوسط للحوض لتقييم توزيع الدهون، وسمك ثنية الجلد."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "BMI is calculated as:",
+     "o": [
+      "Weight (kg) ÷ height (m)",
+      "Weight (kg) ÷ height² (m²)",
+      "Height² ÷ weight",
+      "Waist ÷ hip"
+     ],
+     "a": 1,
+     "why": "المحاضرة: BMI = الوزن بالكيلو ÷ مربع الطول بالمتر."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A high BMI is associated with:",
+     "o": [
+      "Type 1 diabetes only",
+      "Anaemia only",
+      "Low blood pressure",
+      "Type 2 diabetes and high cardiovascular risk"
+     ],
+     "a": 3,
+     "why": "المحاضرة: ارتفاع BMI (السمنة) مرتبط بالسكري من النوع الثاني وزيادة أمراض القلب والوفاة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "BMI has an important limitation because it:",
+     "o": [
+      "Reflects height and weight and not body composition",
+      "Measures body fat directly",
+      "Cannot be calculated in adults",
+      "Is only for children"
+     ],
+     "a": 0,
+     "why": "المحاضرة: BMI بيعكس الطول والوزن مش تركيب الجسم، فممكن رياضي بعضلات كبيرة يتصنّف زايد وزن وهو مش سمين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Skin fold thickness is measured at how many sites?",
+     "o": [
+      "Three",
+      "Five",
+      "Seven",
+      "Ten"
+     ],
+     "a": 2,
+     "why": "المحاضرة: بيقيسوا سمك الجلد في سبعة أماكن، ومجموع الثنيات ليه علاقة قوية بنسبة دهون الجسم."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Waist/hip ratio is used mainly to assess:",
+     "o": [
+      "Body height",
+      "Fat distribution",
+      "Serum proteins",
+      "Hydration"
+     ],
+     "a": 1,
+     "why": "المحاضرة: محيط الوسط ونسبة الوسط للحوض لتقييم تركيب الجسم وتوزيع الدهون."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is a biochemical method of nutritional assessment?",
+     "o": [
+      "Skin fold thickness",
+      "Nail examination",
+      "Food frequency questionnaire",
+      "Serum albumin"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البيوكيميائي بيقيس بروتينات المصل زي الألبيومين، وصورة دهون الدم، والسكر، وصورة الدم الكاملة مع عدد الخلايا اللمفاوية المطلق، وكرياتينين البول 24 ساعة ونيتروجين اليوريا."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The main advantage of biochemical methods is that they:",
+     "o": [
+      "Are cheap",
+      "Replace dietary assessment",
+      "Need no equipment",
+      "Detect early changes in metabolism before clinical signs appear"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البيوكيميائي بيكشف التغيرات المبكرة في الأيض والتغذية قبل ظهور العلامات الإكلينيكية، وهو دقيق ومضبوط."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which tissues are most sensitive to nutrient deficiencies?",
+     "o": [
+      "Brain and skeletal muscle",
+      "Rapidly proliferating tissues such as oral mucosa, hair, skin and bone marrow",
+      "Bone and cartilage",
+      "Adipose tissue"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأنسجة سريعة التكاثر زي الغشاء المخاطي للفم والشعر والجلد وظهارة الجهاز الهضمي ونخاع العظم أكتر حساسية للنقص من الأنسجة بطيئة التجدد زي القلب والعضلات والمخ."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Signs of dehydration include all of the following EXCEPT:",
+     "o": [
+      "Edema",
+      "Tachycardia",
+      "Decreased axillary sweat",
+      "Hypotension"
+     ],
+     "a": 0,
+     "why": "المحاضرة: علامات الجفاف: هبوط ضغط، تسرع قلب، تغيرات وضعية، جفاف مخاطي، قلة عرق الإبط، جلد جاف. أما الوذمة والاستسقاء فعلامات زيادة السوائل."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Sparse and thin hair suggests deficiency of:",
+     "o": [
+      "Iron only",
+      "Vitamin C only",
+      "Protein, zinc and biotin",
+      "Vitamin K"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الشعر الخفيف الرقيق يدل على نقص بروتين وزنك وبيوتين، والشعر اللي بيتشد بسهولة نقص بروتين، والشعر الملتوي (corkscrew) نقص فيتامين C و A."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Spooning of the nails suggests deficiency of:",
+     "o": [
+      "Zinc",
+      "Vitamin A",
+      "Protein",
+      "Iron"
+     ],
+     "a": 3,
+     "why": "المحاضرة: تقعّر الأظافر (spooning) نقص حديد، والخطوط العرضية نقص بروتين."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Pallor of the skin suggests deficiency of:",
+     "o": [
+      "Vitamin K and C",
+      "Folic acid, iron and B12",
+      "Zinc and niacin",
+      "Vitamin B2 only"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الشحوب نقص فوليك وحديد و B12، والتقشر نقص B2 و A وزنك ونياسين، والكدمات نقص فيتامين K و C والفوليك."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Flaking dermatitis suggests deficiency of:",
+     "o": [
+      "Iron and copper",
+      "Vitamin K and C",
+      "Vitamin B2, vitamin A, zinc and niacin",
+      "Calcium and phosphorus"
+     ],
+     "a": 2,
+     "why": "المحاضرة: التهاب الجلد المتقشر بيتنسب لنقص B2 و A وزنك ونياسين."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A dietary assessment evaluates:",
+     "o": [
+      "A person's food intake",
+      "Blood chemistry",
+      "Body composition",
+      "Muscle strength"
+     ],
+     "a": 0,
+     "why": "المحاضرة: التقييم الغذائي هو تقييم مدخول الشخص من الأكل: أنواع وكميات الأكل الحالي، والتغيرات في الكمية والجودة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is a method of collecting dietary history?",
+     "o": [
+      "Skin fold measurement",
+      "24-hour dietary recall",
+      "Serum albumin",
+      "Nail examination"
+     ],
+     "a": 1,
+     "why": "المحاضرة: طرق جمع التاريخ الغذائي: استرجاع 24 ساعة، واستبيان معدل تكرار الأكل، والتاريخ الغذائي من الطفولة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "The qualitative interpretation of dietary data uses:",
+     "o": [
+      "Food composition tables only",
+      "Body mass index",
+      "Serum albumin levels",
+      "The food pyramid and the five food groups"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الطريقة النوعية بتستخدم الهرم الغذائي ومجموعات الأكل الخمسة: فواكه وخضار وحبوب ولحوم وبقوليات ولبن."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The five food groups are fruits, vegetables, grains, meat and legumes, and:",
+     "o": [
+      "Sweets",
+      "Fats",
+      "Milk",
+      "Water"
+     ],
+     "a": 2,
+     "why": "المحاضرة: المجموعات الخمسة: فواكه، خضار، حبوب، لحوم وبقوليات، ولبن. والاختيار من كل مجموعة بيسهّل تكوين نظام متوازن."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The quantitative interpretation of dietary data is:",
+     "o": [
+      "Expensive and time-consuming unless computing facilities are available",
+      "Quick and free",
+      "Not useful at all",
+      "The same as the food pyramid method"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الطريقة الكمية بتحسب الطاقة والعناصر في كل أكل باستخدام برامج تحليل غذائي أو جداول تركيب الأغذية وتقارنها بالـ RDI، وهي مكلفة ومستهلكة للوقت إلا لو فيه وسائل حساب."
+    }
+   ]
   }
  }
 }
