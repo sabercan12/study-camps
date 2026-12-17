@@ -8245,6 +8245,272 @@
      "why": "قوانين الدولة بتحدد مين يقدر يوافق وبتختلف في سن البلوغ والطوارئ، والممرض مسؤول يعرف قانون مكان ممارسته."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-12-ethical-issues.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ١٢: Ethical Issues in Nursing",
+   "source": "Chapter (11) Informed consent and (12) Ethical issues.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Ethics is defined in the lecture as:",
+     "o": [
+      "Standards of right and wrong, good and bad that prescribe what humans ought to do",
+      "The hospital's written policies",
+      "The law of the country",
+      "The doctor's personal opinion"
+     ],
+     "a": 0,
+     "why": "الأخلاقيات: معايير الصح والغلط والحسن والقبيح اللي بتحدد المفروض نعمله، زي الالتزام بتجنّب الضرر كالسرقة والقتل."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "An ethical issue is:",
+     "o": [
+      "Any mistake in documentation",
+      "A problem or situation that requires a person or organization to choose between alternatives that must be evaluated as right or wrong",
+      "A disagreement about the shift schedule",
+      "A legal case in court"
+     ],
+     "a": 1,
+     "why": "القضية الأخلاقية: مشكلة أو موقف بيتطلب الاختيار بين بدائل لازم تتقيّم صح أو غلط، زي الإجهاض وأبحاث الخلايا الجذعية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The framing question of the lecture is:",
+     "o": [
+      "How much is the nurse paid?",
+      "Who writes the nursing policy?",
+      "The nurse is constrained by the hospital, the physician, the patient and the profession — to what extent can she be her own person?",
+      "Why do nurses leave the profession?"
+     ],
+     "a": 2,
+     "why": "سؤال المحاضرة: الممرض محصور بين المستشفى اللي بيوظفه، والطبيب اللي بيشتغل معاه، والمريض اللي بيرعاه، والمهنة اللي بينتمي لها — فإلى أي حد يقدر يكون نفسه؟"
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The two most important ethical issues between nurses and patients are:",
+     "o": [
+      "Salary and promotion",
+      "Uniform and appearance",
+      "Strikes and negotiation",
+      "Confidentiality and advocacy"
+     ],
+     "a": 3,
+     "why": "أهم قضايا أخلاقية بين الممرض والمريض: السرية والدفاع."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Patient information may be disclosed without consent when:",
+     "o": [
+      "The disclosure is required by law or a court order, or is necessary in the public interest such as epidemics",
+      "A colleague asks about the patient",
+      "The family requests it",
+      "The nurse thinks it is useful"
+     ],
+     "a": 0,
+     "why": "المعلومة ممكن تتdisclosed بموافقة المريض، أو من غير موافقة لو القانون أو المحكمة طلبت، أو لو لازم للمصلحة العامة زي انتشار الأوبئة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Advocacy means:",
+     "o": [
+      "Writing the patient's file for him",
+      "Providing help and assistance to someone, with the advocate fighting to get the other's rights",
+      "Deciding instead of the patient",
+      "Reporting the patient to the manager"
+     ],
+     "a": 1,
+     "why": "الدفاع: تقديم مساعدة ودعم لشخص، والمدافع بيحارب عشان يجيب حقوقه."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Patients are described as a vulnerable group because:",
+     "o": [
+      "They cannot pay for care",
+      "They are always unconscious",
+      "They have different values and beliefs and come from different cultures and societies",
+      "They do not understand medicine at all"
+     ],
+     "a": 2,
+     "why": "المرضى فئة ضعيفة لأن قيمهم ومعتقداتهم مختلفة وبيجوا من ثقافات ومجتمعات مختلفة، وده سبب الحاجة للدفاع عنهم."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The most important ethical issue between the nurse and the physician is:",
+     "o": [
+      "Salary difference",
+      "Uniform rules",
+      "Shift handover",
+      "Nursing autonomy"
+     ],
+     "a": 3,
+     "why": "العلاقة بين الممرض والطبيب علاقة عمل بتتسم غالبًا بعدم تكافؤ اجتماعي ومهني، وأهم قضية أخلاقية بينهم هي الاستقلالية التمريضية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Nursing autonomy is:",
+     "o": [
+      "The ability of the nurse to make independent decisions and the freedom to act according to her professional knowledge base",
+      "The nurse's right to refuse all assignments",
+      "Working without a physician",
+      "Choosing the patient's treatment"
+     ],
+     "a": 0,
+     "why": "الاستقلالية التمريضية: قدرة الممرض على اتخاذ قرارات مستقلة وحرية التصرف حسب قاعدته المعرفية المهنية."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The impact of nursing autonomy includes:",
+     "o": [
+      "Reducing the nurse's responsibility",
+      "Clarifying and developing the profession, increasing nurse satisfaction and improving patient outcomes",
+      "Removing supervision",
+      "Replacing the physician"
+     ],
+     "a": 1,
+     "why": "أثر الاستقلالية: بتوضّح المهنة وبتطوّرها، وبتزوّد رضا الممرض، وبتتحسّن نتائج المرضى."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The most important ethical issue between nurses themselves is:",
+     "o": [
+      "Competition for promotion",
+      "Differences in salary",
+      "Tension between nurses",
+      "Disagreement about uniforms"
+     ],
+     "a": 2,
+     "why": "أهم قضية أخلاقية بين الممرضين هي التوتر بينهم."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Tension between nurses arises because:",
+     "o": [
+      "They work in different hospitals",
+      "They have different qualifications only",
+      "They do not meet each other",
+      "Nurses work closely together with overlapping activities, and most either supervise or are supervised"
+     ],
+     "a": 3,
+     "why": "سببا التوتر: الممرضين بيشتغلوا قريبين جدًا فأنشطة كل واحد بتتقاطع مع التانيين، وأغلبهم بيشرفوا أو بيتشرف عليهم غيرهم."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Regarding the nurse-employer relationship:",
+     "o": [
+      "The employer has the authority to hire and fire, and the relationship is formal, based on a contract",
+      "It is a friendship",
+      "It has no contract",
+      "The nurse sets the employer's conditions"
+     ],
+     "a": 0,
+     "why": "صاحب العمل هو اللي عنده سلطة التعيين والفصل، والعلاقة مبنية على عقد، وهي علاقة رسمية مش صداقة — الممرض بيقدّم الرعاية وصاحب العمل بيوفّر الشروط."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which ethical issues arise between the nurse and the employer?",
+     "o": [
+      "Confidentiality and advocacy",
+      "Standards of care, accountability, responsibility and strikes",
+      "Autonomy and veracity",
+      "Tension and supervision only"
+     ],
+     "a": 1,
+     "why": "الخلاف بين الممرض وصاحب العمل بينشأ حول الطلبات واحتياجات الطرفين، والقضايا اللي بتظهر: معايير الرعاية والمحاسبة والمسؤولية والإضرابات."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Standards of care are:",
+     "o": [
+      "Optional advice",
+      "A salary scale",
+      "General guidelines about how a nurse should act and what he should and should not do, and deviating can have legal implications",
+      "The hospital's profit plan"
+     ],
+     "a": 2,
+     "why": "معايير الرعاية: إرشادات عامة بتحدد كيف يتصرف الممرض وإيه اللي يعمله ومايعملوش، والخروج عنها ليه تبعات قانونية؛ وأهميتها حل المشكلات ودفع الممارسة للأمام وتوجيه وتقييم الرعاية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Accountability has two types:",
+     "o": [
+      "Written and spoken",
+      "Personal and public",
+      "Financial and clinical",
+      "Legal (from training and position) and moral (respect, goodness, justice, honesty)"
+     ],
+     "a": 3,
+     "why": "المحاسبة: إن الشخص مسؤول عن أفعاله ونتائجها، وأنواعها قانونية (من التدريب والوظيفة) وأخلاقية (احترام وخير وعدل وصدق)."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The relation between responsibility and accountability is that:",
+     "o": [
+      "Whoever has responsibility has accountability; the two are intertwined and not separate",
+      "They are the same word for different people",
+      "Accountability comes only after a mistake",
+      "Responsibility is optional"
+     ],
+     "a": 0,
+     "why": "المسؤولية واجب أو مهمة لازم تعملها لأنها صح أخلاقيًا ومطلوبة قانونيًا، وكل من عليه مسؤولية عليه محاسبة، والاتنين متشابكين مش منفصلين."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "A strike is:",
+     "o": [
+      "A single nurse refusing to work",
+      "A collective and organized stopping or slowdown of work by employees to force acceptance of their demands by the employer",
+      "A meeting with the manager",
+      "A legal complaint in court"
+     ],
+     "a": 1,
+     "why": "الإضراب: توقف جماعي منّظم أو تباطؤ في العمل من الموظفين لإجبار صاحب العمل على قبول مطالبهم، وسببه التفاوض على شروط العمل زي الأجور."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "When nurses vote to strike, what makes it defensible is that they:",
+     "o": [
+      "Stop working completely",
+      "Leave the hospital",
+      "Create mechanisms that ensure the well-being of patients and the community while taking their rights without affecting quality of care",
+      "Ask the doctors to cover their shifts"
+     ],
+     "a": 2,
+     "why": "لما الممرضين يصوّتوا على الإضراب، بيعملوا آليات تضمن سلامة المرضى والمجتمع، وياخدوا حقوقهم من غير ما يأثروا على جودة الرعاية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of the following is part of professionalism?",
+     "o": [
+      "Reflecting personal problems at work",
+      "Being cocky to gain respect",
+      "Avoiding communication with families",
+      "A clean neat uniform with a name tag, confident not cocky behaviour, truthfulness, attentive listening, and answering the phone with name and position"
+     ],
+     "a": 3,
+     "why": "المهنية: المظهر (زي نظيف مرتب، بادج، أظافر قصيرة، أدوات كاملة)، والسلوك (واثق مش متعجرف، مهذب، هادي تحت الضغط، صادق، بيسمع باهتمام، بيرد بالتليفون بالاسم والوظيفة، ومبيعكسش مشاكله الشخصية في الشغل)."
+    }
+   ]
   }
  }
 }
