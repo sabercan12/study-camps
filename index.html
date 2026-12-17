@@ -3642,6 +3642,71 @@
     });
   }
 
+  /* واجهة للّينك اللي فوق في التنبيهات: نفس مسار التفعيل بالظبط، من غير عنصر القايمة */
+  function enableFlow() {
+    var v = visitor();
+    if (!v) return Promise.resolve({ ok: false, reason: 'novisitor' });
+    if (!supported()) return Promise.resolve({ ok: false, reason: 'unsupported' });
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) { lss(STATE, 'on'); return { ok: true, already: true, sub: sub }; }
+        return Notification.requestPermission().then(function (perm) {
+          if (perm !== 'granted') return { ok: false, reason: 'perm' };
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(PUB) }).then(function (s) {
+            var j = s.toJSON();
+            var body = {
+              access_key: KEY3,
+              subject: 'معسكرات المذاكرة — إشعارات',
+              from_name: 'معسكرات المذاكرة',
+              'الاسم': v.name,
+              'الكود': (v && v.code) || '',
+              'الجهاز': device(),
+              'الرابط': j.endpoint,
+              'p256dh': (j.keys && j.keys.p256dh) || '',
+              'auth': (j.keys && j.keys.auth) || '',
+              'الوقت': new Date().toISOString()
+            };
+            return fetch(WEB3, {
+              method: 'POST', mode: 'cors', cache: 'no-store',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(body)
+            }).then(function (r) { return r.json(); }).then(function (res) {
+              lss(STATE, res && res.success ? 'on' : 'on-unsent');
+              try {
+                reg.showNotification('الإشعارات اتفعّلت', {
+                  body: 'من دلوقتي أي جديد ينزل على التطبيق هيوصلك هنا على الموبايل، حتى لو التطبيق مقفول. دي تجربة عشان تشوف شكلها.',
+                  icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+                  dir: 'rtl', lang: 'ar', tag: 'camps-welcome', renotify: true
+                });
+              } catch (e) {}
+              return { ok: true, sub: s, unsent: !(res && res.success) };
+            }).catch(function () {
+              lss(STATE, 'on-unsent');
+              return { ok: true, sub: s, unsent: true };
+            });
+          });
+        });
+      });
+    }).catch(function () { return { ok: false, reason: 'error' }; });
+  }
+  function repaint() {
+    var it = document.querySelector('#sz-bell-body [data-nid="' + NID + '"]');
+    if (!it) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (sub) { paint(it, reg, sub); }).catch(function () {});
+    }).catch(function () {});
+  }
+  window.__szPush = {
+    enable: enableFlow,
+    repaint: repaint,
+    supported: supported,
+    isiOS: isiOS,
+    current: function () {
+      if (!supported()) return Promise.resolve(null);
+      return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).catch(function () { return null; });
+    }
+  };
+
   function attach() {
     var item = document.querySelector('#sz-bell-body [data-nid="' + NID + '"]');
     if (!item || item.getAttribute('data-sz-push') === '1') return;
@@ -3651,6 +3716,116 @@
   }
   setInterval(attach, 700);
   [400, 1200, 2500].forEach(function (ms) { setTimeout(attach, ms); });
+})();
+</script>
+<style id="sz-push-top-css">
+  /* لينك تفعيل الإشعارات فوق قايمة التنبيهات: بيبان بس لو الإشعارات مش مفعّلة على الجهاز، وبيختفي أول ما تتفعّل */
+  #sz-push-top{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #9ecdb6;border-radius:14px;padding:11px 12px;margin:0 0 12px;direction:rtl}
+  #sz-push-top .pt-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#eaf7ef;color:#0f5132;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+  #sz-push-top .pt-tx{flex:1;min-width:0}
+  #sz-push-top .pt-t{font-size:13.5px;font-weight:800;color:#0f5132;line-height:1.4}
+  #sz-push-top .pt-s{font-size:11.5px;color:#4a6572;line-height:1.55;margin-top:2px}
+  #sz-push-top .pt-b{flex:0 0 auto;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 13px;cursor:pointer;min-height:36px}
+  #sz-push-top .pt-b:disabled{opacity:.6}
+  #sz-push-top.is-ok{border-color:#1a7f45;background:#f0fbf4}
+  #sz-push-top.is-err{border-color:#e0a9a3;background:#fdf4f3}
+  #sz-push-top.is-err .pt-t{color:#b3261e}
+  html[data-sz-theme="dark"] #sz-push-top{background:#0f1d18;border-color:#2c5a48}
+  html[data-sz-theme="dark"] #sz-push-top .pt-ic{background:#153328;color:#a8e6c8}
+  html[data-sz-theme="dark"] #sz-push-top .pt-t{color:#eafaf1}
+  html[data-sz-theme="dark"] #sz-push-top .pt-s{color:#9fbdb0}
+  html[data-sz-theme="dark"] #sz-push-top .pt-b{background:#1d8a6b}
+  html[data-sz-theme="dark"] #sz-push-top.is-err{background:#2a1512;border-color:#6a322c}
+</style>
+<script>
+/* لينك تفعيل الإشعارات فوق في التنبيهات: أول حاجة الطالب بيشوفها فوق القايمة،
+   وبيختفي خالص أول ما الإشعارات تتفعّل على الجهاز عشان مايبقاش رخم. */
+(function () {
+  var ID = 'sz-push-top';
+  var skip = false, wasOpen = false;
+  function visitor() { try { var v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function panelOpen() { var p = document.getElementById('sz-bell-panel'); return !!(p && p.classList.contains('is-open')); }
+  function body() { return document.getElementById('sz-bell-body'); }
+  function gone() { var c = document.getElementById(ID); if (c && c.parentNode) c.parentNode.removeChild(c); }
+
+  function build() {
+    var c = document.createElement('div'); c.id = ID;
+    var ic = document.createElement('div'); ic.className = 'pt-ic'; ic.textContent = '\u{1F514}';
+    var tx = document.createElement('div'); tx.className = 'pt-tx';
+    var t = document.createElement('div'); t.className = 'pt-t'; t.textContent = 'فعّل الإشعارات';
+    var s = document.createElement('div'); s.className = 'pt-s'; s.textContent = 'عشان يوصلك أي جديد على موبايلك، حتى لو التطبيق مقفول.';
+    tx.appendChild(t); tx.appendChild(s);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pt-b'; b.textContent = 'فعّل';
+    c.appendChild(ic); c.appendChild(tx); c.appendChild(b);
+    b.addEventListener('click', function () { tap(c, b); });
+    return c;
+  }
+
+  function tap(c, b) {
+    var api = window.__szPush;
+    if (!api || !api.enable) return;
+    var s = c.querySelector('.pt-s');
+    b.disabled = true; b.textContent = '...';
+    api.enable().then(function (r) {
+      if (r && r.ok) {
+        skip = true;
+        c.className = 'is-ok';
+        c.querySelector('.pt-t').textContent = 'الإشعارات اتفعّلت';
+        s.textContent = r.unsent ? 'اتفعّلت على الجهاز، بس التسجيل عند صاحب المعسكر ماحصلش. قول له.' : 'من دلوقتي أي جديد هيوصلك على موبايلك.';
+        b.style.display = 'none';
+        if (api.repaint) api.repaint();
+        setTimeout(gone, 2200);
+        return;
+      }
+      b.disabled = false; b.textContent = 'جرّب تاني';
+      c.className = 'is-err';
+      if (r && r.reason === 'perm') {
+        c.querySelector('.pt-t').textContent = 'الإشعارات مش مسموحة';
+        s.textContent = 'الإذن مرفوض. تقدر تسمح من إعدادات الموقع في المتصفح، وبعدها دوس جرّب تاني.';
+      } else {
+        c.querySelector('.pt-t').textContent = 'حصلت مشكلة';
+        s.textContent = 'جرّب تاني بعد لحظة.';
+      }
+    }).catch(function () { b.disabled = false; b.textContent = 'جرّب تاني'; });
+  }
+
+  function refresh(c) {
+    var api = window.__szPush;
+    if (!api) return;
+    var b = c.querySelector('.pt-b');
+    if (!api.supported()) {
+      c.className = 'is-err';
+      c.querySelector('.pt-t').textContent = 'الإشعارات مش مدعومة على المتصفح ده';
+      c.querySelector('.pt-s').textContent = api.isiOS()
+        ? 'على الآيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية، وبعدها افتح التطبيق من الأيقونة وفعّل الإشعارات.'
+        : 'جرّب تفتح التطبيق من كروم.';
+      if (b) b.style.display = 'none';
+      return;
+    }
+    api.current().then(function (sub) {
+      if (sub) { skip = true; gone(); return; }
+      if (window.Notification && Notification.permission === 'denied') {
+        c.className = 'is-err';
+        c.querySelector('.pt-t').textContent = 'الإشعارات مقفولة من إعدادات المتصفح';
+        c.querySelector('.pt-s').textContent = 'افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، وبعدها افتح التنبيهات تاني.';
+        if (b) b.style.display = 'none';
+      }
+    });
+  }
+
+  function ensure() {
+    if (skip || !panelOpen() || !visitor()) return;
+    var bd = body(); if (!bd) return;
+    var c = document.getElementById(ID);
+    if (!c) { c = build(); bd.insertBefore(c, bd.firstChild); refresh(c); }
+  }
+
+  setInterval(function () {
+    var o = panelOpen();
+    if (o && !wasOpen) skip = false;
+    wasOpen = o;
+    ensure();
+  }, 400);
 })();
 </script>
 
