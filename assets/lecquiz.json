@@ -9043,6 +9043,272 @@
      "why": "الميكوبلازما أصغر بكتيريا معروفة، وبتعدي من الفلاتر البكتيرية، ومفيش عندها جدار خلية خالص، وغشاؤها فيه ستيرولات بتحميها من التحلل الأسموزي — وعشان كده البنسلين مش بيأثر عليها."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-3-inside-the-cell-wall-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٣: Inside the Cell Wall",
+   "source": "MED226 Lecture 3 — Inside the Cell Wall",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The plasma membrane is best described as:",
+     "o": [
+      "The outermost layer of the bacterium, outside the capsule",
+      "A rigid layer made of peptidoglycan",
+      "The layer that carries the flagella only",
+      "A thin structure lying inside the cell wall and enclosing the cytoplasm"
+     ],
+     "a": 3,
+     "why": "الغشاء البلازمي تركيب رفيع جوه جدار الخلية وبيحيط بالسيتوبلازم."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which statement separates integral proteins from peripheral proteins?",
+     "o": [
+      "Integral proteins go through the membrane, peripheral ones work on its surface",
+      "Integral proteins work on the surface, peripheral ones go through the membrane",
+      "Both are found only outside the cell",
+      "Peripheral proteins are made of carbohydrate"
+     ],
+     "a": 0,
+     "why": "الفرق كلمة واحدة: البروتينات المحيطية (peripheral) بتشتغل على السطح، والبروتينات المدمجة (integral) بتعدّي جوه الغشاء."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of these is one of the functions of the plasma membrane?",
+     "o": [
+      "Protein synthesis",
+      "Storing reserve food",
+      "Selective permeability",
+      "Replicating the chromosome"
+     ],
+     "a": 2,
+     "why": "وظايف الغشاء أربعة: إنتاج الطاقة، والنفاذية الانتقائية، وإفراز الإنزيمات خارج الخلية، ونقل المواد."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The bacterial chromosome (nuclear area or nucleoid) is:",
+     "o": [
+      "Several linear chromosomes inside a nuclear membrane",
+      "A single long circular molecule of double-stranded DNA, with no nuclear membrane",
+      "A short piece of RNA",
+      "A protein core surrounded by DNA"
+     ],
+     "a": 1,
+     "why": "المنطقة النووية فيها كروموسوم واحد طويل دائري من DNA مزدوج الشريط، ومفيش غشاء نووي حواليه، فالكروموسوم حر في السيتوبلازم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Ribosomes are made of:",
+     "o": [
+      "DNA, and they store the genetic information",
+      "Protein only, and they move the cell",
+      "Peptidoglycan, and they build the wall",
+      "rRNA, and they are the site of protein synthesis"
+     ],
+     "a": 3,
+     "why": "الرايبوسوم مكوّن من rRNA ووظيفته مكان تصنيع البروتين، ومكوّن من وحدتين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The prokaryotic ribosome is:",
+     "o": [
+      "70S, made of a 50S and a 30S subunit",
+      "80S, made of a 60S and a 40S subunit",
+      "70S, made of a 40S and a 30S subunit",
+      "60S, made of a 50S and a 10S subunit"
+     ],
+     "a": 0,
+     "why": "ريبوسوم البكتيريا 70S = 50S + 30S، أما حقيقي النواة فـ 80S = 60S + 40S، والبدائي أصغر وأقل كثافة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The eukaryotic ribosome is:",
+     "o": [
+      "70S, made of a 50S and a 30S subunit",
+      "80S, made of a 60S and a 40S subunit",
+      "80S, made of a 50S and a 30S subunit",
+      "90S, made of a 60S and a 30S subunit"
+     ],
+     "a": 1,
+     "why": "الريبوسوم في حقيقي النواة 80S ومكوّن من 60S + 40S."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The S in 70S and 80S stands for:",
+     "o": [
+      "The size of the ribosome in nanometres",
+      "The number of subunits",
+      "Svedberg units, the relative rate of sedimentation in ultra-high-speed centrifugation",
+      "The solubility of the ribosome"
+     ],
+     "a": 2,
+     "why": "الـ S هي وحدات سفيدبرغ: سرعة الترسيب النسبية في الطرد المركزي فائق السرعة، مش الوزن ولا الحجم."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which antibiotics attach to the 30S subunit?",
+     "o": [
+      "Streptomycin and gentamycin",
+      "Erythromycin and chloramphenicol",
+      "Penicillin and vancomycin",
+      "Fosfomycin and bacitracin"
+     ],
+     "a": 0,
+     "why": "الستربتوميسين والجنتاميسين بيرتبطوا بالوحدة 30S، أما الإريثروميسين والكلورامفينيكول فبيشتغلوا على 50S."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which antibiotics interfere with protein synthesis by attaching to the 50S subunit?",
+     "o": [
+      "Streptomycin and gentamycin",
+      "Penicillin and cephalosporin",
+      "D-Cycloserine and bacitracin",
+      "Erythromycin and chloramphenicol"
+     ],
+     "a": 3,
+     "why": "الإريثروميسين والكلورامفينيكول بيرتبطوا بالوحدة 50S وبيعطلوا تصنيع البروتين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Plasmids are:",
+     "o": [
+      "The main bacterial chromosome",
+      "Small circular double-stranded DNA molecules outside the chromosome, replicating independently",
+      "RNA molecules that make the ribosome",
+      "Reserve food granules in the cytoplasm"
+     ],
+     "a": 1,
+     "why": "البلازميد جزيئات صغيرة دائرية من DNA مزدوج الشريط، موجودة بره الكروموسوم (extrachromosomal)، وبتتكرر بشكل مستقل عن الـ DNA الكروموسومي."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Metachromatic (volutin) granules are a reserve for:",
+     "o": [
+      "Glycogen, and they appear reddish brown with iodine",
+      "Lipids, and they stain with Sudan dyes",
+      "Inorganic phosphate, and they are characteristic of Corynebacterium diphtheriae",
+      "Water, and they resist drying"
+     ],
+     "a": 2,
+     "why": "حبيبات الميتاكروماتيك (الفولوتين) مخزن للفوسفات غير العضوي، ومميزة لبكتيريا الدفتيريا (Corynebacterium diphtheriae)."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "With iodine, glycogen and starch granules appear:",
+     "o": [
+      "Glycogen blue and starch reddish brown",
+      "Both reddish brown",
+      "Both colourless",
+      "Glycogen reddish brown and starch blue"
+     ],
+     "a": 3,
+     "why": "حبيبات السكريات: الجليكوجين بيبان بني محمر مع اليود، والنشا بيبان أزرق."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Lipid inclusions are:",
+     "o": [
+      "A polymer of β-hydroxybutyric acid, unique to bacteria such as Mycobacterium, revealed by Sudan dyes",
+      "A reserve of inorganic phosphate",
+      "Made of glycogen and stained by iodine",
+      "The same as metachromatic granules"
+     ],
+     "a": 0,
+     "why": "الدهون المخزنة بوليمر من حمض بيتا هيدروكسي بيوتيريك، ومميزة لبكتيريا زي الميكوباكتيريا، وبتظهر بصبغات السودان."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Endospores are formed by:",
+     "o": [
+      "Gram-negative bacteria when oxygen is present",
+      "Any bacterium when nutrients are plentiful",
+      "Gram-positive genera such as Clostridium and Bacillus, when essential nutrients are depleted",
+      "Fungi under high temperature"
+     ],
+     "a": 2,
+     "why": "الإندوسبور خلية ساكنة متخصصة بتتكون في بكتيريا جرام موجبة زي الكلوستريديا والباسيلس، لما العناصر الغذائية الأساسية تقل."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which of these is one of the causes of the endospore's resistance?",
+     "o": [
+      "A thick capsule of polysaccharide",
+      "High content of calcium and dipicolinic acid, with low water content",
+      "Active metabolism and fast division",
+      "A high water content in the cytoplasm"
+     ],
+     "a": 1,
+     "why": "أسباب المقاومة: نسبة عالية من الكالسيوم وحمض الدايبيكولينيك، ونسبة ماء قليلة، ونشاط أيضي منخفض جداً، وجدار قليل النفاذية. وعشان كده السبور بيعيش مع الحرارة والجفاف والمواد السامة والإشعاع."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The first event of binary fission is:",
+     "o": [
+      "The cell forms a septum across the midline",
+      "The cell elongates and pushes a chromosome to each end",
+      "The daughter cells separate completely",
+      "The cell replicates its chromosome and the duplicated DNA attaches to the cytoplasmic membrane"
+     ],
+     "a": 3,
+     "why": "أول خطوة في الانقسام الثنائي: الخلية بتكرر كروموسومها والـ DNA المكرر بيتعلق بالغشاء السيتوبلازمي، وبعدها بتستطيل وبيتكوّن الحاجز (septum) في النص."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "In the lag phase of the growth curve:",
+     "o": [
+      "There is no cell division; the bacteria adapt, grow in size, store nutrients and synthesize enzymes",
+      "The cells divide rapidly and the number doubles",
+      "The reproductive and death rates are equal",
+      "The number of cells declines sharply"
+     ],
+     "a": 0,
+     "why": "مرحلة اللاج: مفيش انقسام، البكتيريا بتتكيف مع البيئة الجديدة وبتكبر في الحجم وبتخزن غذاء وبتصنع إنزيمات. بعدها اللوج (انقسام نشط)، ثم الاستاسيوناري (معدل التكاثر = معدل الموت)، ثم الديكلاين."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The generation (doubling) time of Vibrio cholerae and Mycobacterium tuberculosis respectively is about:",
+     "o": [
+      "24 hours and 13 minutes",
+      "13 minutes and 24 hours",
+      "13 hours and 24 minutes",
+      "2 hours and 2 days"
+     ],
+     "a": 1,
+     "why": "زمن الجيل في بكتيريا الكوليرا ممكن يوصل 13 دقيقة بس، وفي بكتيريا السل يوصل 24 ساعة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "An obligate anaerobe such as Clostridium:",
+     "o": [
+      "Grows only in the presence of oxygen",
+      "Grows better with oxygen but survives without it",
+      "Cannot grow in the presence of oxygen and needs its complete absence",
+      "Needs a reduced oxygen level"
+     ],
+     "a": 2,
+     "why": "اللاهوائي الإجباري (obligate anaerobe) مابينموش في وجود الأكسجين وبيحتاج غيابه التام، زي الكلوستريديا. والهوائي الإجباري زي السودوموناس بينمو في وجوده بس، والاختياري زي الإيكولاي والاستاف بينمو أحسن بوجوده."
+    }
+   ]
   }
  }
 }
