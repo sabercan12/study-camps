@@ -6905,7 +6905,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* كارت حسابي في الرئيسية: أفاتار + الاسم + الكود */
   function card() {
-    var host = window.__szHomeBox ? window.__szHomeBox() : null;
+    /* ممنوع نعمل الصندوق بنفسنا: التطبيق هو اللي بيحدد مكانه (__szHomeBox بينشئه في
+       المكان الغلط لو نُدِس قبل ما الرئيسية تخلص). بنستنى الصندوق بتاعه بس. */
+    var host = document.getElementById('sz-home-cards');
     if (!host) return false;
     var v = me();
     var old = document.getElementById('sz-me-card');
@@ -6914,6 +6916,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (old) old.remove();
     var c = document.createElement('div');
     c.id = 'sz-me-card';
+    c.style.order = '0';
     c.setAttribute('data-for', v.name + '|' + (v.code || ''));
     c.appendChild(avatar(v.name, v.code || v.name, 'sz-av-lg'));
     var tx = document.createElement('div');
@@ -6949,10 +6952,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
-  function tick() { card(); rankRows(); }
+  function tick() { try { card(); rankRows(); } catch (e) {} }
   [600, 1400, 2600, 5000, 9000].forEach(function (ms) { setTimeout(tick, ms); });
   setInterval(tick, 2500);
-  new MutationObserver(function () { card(); rankRows(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 
