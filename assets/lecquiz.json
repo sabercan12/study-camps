@@ -3191,6 +3191,272 @@
      "why": "المحاضرة: التركيب الثانوي هو الالتفاف المنتظم المحلي للسلسلة، وأشهر أنواعه حلزون ألفا وصفائح بيتا المطوية والانعطافات بيتا، وحلزون ألفا بيثبّته الترابط الهيدروجيني بين كربونيل الرابطة الببتيدية وهيدروجين الأميد."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-03-amino-acids-2.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٣: Amino Acids and Proteins II",
+   "source": "W04 Lecture 3 Amino acids and Proteins.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "In globular proteins, β-pleated sheets usually form:",
+     "o": [
+      "The outer loops",
+      "The active site only",
+      "The core structure",
+      "The quaternary structure"
+     ],
+     "a": 2,
+     "why": "المحاضرة: في البروتينات الكروية صفائح بيتا بتكوّن القلب، والحلقات بتكون في المنطقة الخارجية. وحلزون ألفا وصفائح بيتا بيتواجدوا مع بعض في نفس البروتين."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The tertiary structure of a protein is:",
+     "o": [
+      "The sequence of amino acids",
+      "The folding pattern of secondary elements giving a 3D shape",
+      "The arrangement of subunits",
+      "The peptide bond geometry"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التركيب الثالثي هو طريقة التفاف عناصر التركيب الثانوي اللي بتدي شكل ثلاثي الأبعاد للسلسلة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of the following is a fibrous protein?",
+     "o": [
+      "Hemoglobin",
+      "Lysozyme",
+      "Insulin",
+      "Collagen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: التركيب الليفي أقل التفافاً وأكثر امتداداً، وهو بروتينات تركيبية زي الكولاجين والإيلاستين والكيراتين. أما الكروي فمطوي بشدة ومضغوط ووظيفي زي الجلوبين في الهيموجلوبين."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The quaternary structure of a protein refers to:",
+     "o": [
+      "The arrangement of polypeptide subunits",
+      "The folding of one chain",
+      "The amino acid sequence",
+      "The loss of activity"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الترتيب الرابع هو ترتيب الوحدات (subunits)، والوحدات بيتمسك بعضها بروابط غير تكافؤية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Insulin is an example of a:",
+     "o": [
+      "Monomer",
+      "Dimer",
+      "Tetramer",
+      "Hexamer"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأنسولين ثنائي الوحدات (α و β)، وإنزيم LDH رباعي (α2β2)، والجلوبين والهيموجلوبين رباعي (α2β2)."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which enzyme is a tetramer of α2β2 subunits?",
+     "o": [
+      "Insulin",
+      "Hemoglobin",
+      "LDH",
+      "Collagen"
+     ],
+     "a": 2,
+     "why": "المحاضرة: LDH إنزيم رباعي α2β2، زي الهيموجلوبين كمان."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Mild denaturation of a protein disrupts:",
+     "o": [
+      "Tertiary or quaternary structure",
+      "Peptide bonds",
+      "The amino acid sequence",
+      "Only the primary structure"
+     ],
+     "a": 0,
+     "why": "المحاضرة: التمسيخ الخفيف بيكسر التركيب الثالثي أو الرابع، والظروف العنيفة ممكن تقطع السلسلة نفسها."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is a chemical denaturing agent?",
+     "o": [
+      "Heat",
+      "UV radiation",
+      "Violent shaking",
+      "Urea"
+     ],
+     "a": 3,
+     "why": "المحاضرة: العوامل الكيميائية: أحماض وقلويات ومذيبات عضوية وأملاح معادن ثقيلة (رصاص وزئبق) ويوريا وساليسيلات ومنظفات زي SDS. الحرارة والأشعة والرج من العوامل الفيزيائية."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following is TRUE about denaturation?",
+     "o": [
+      "Peptide bonds are hydrolysed",
+      "The protein becomes more soluble",
+      "The protein loses its biological activity",
+      "It is always reversible"
+     ],
+     "a": 2,
+     "why": "المحاضرة: في التمسيخ البروتين بيفقد نشاطه البيولوجي، والحلزون الأصلي بيضيع، وروابط الببتيد ما بتتحللش، وبيبقى أقل ذوباناً في المذيب الأصلي، وعادةً غير قابل للرجوع."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Denatured protein is usually:",
+     "o": [
+      "Harder to digest",
+      "Easier to digest",
+      "Identical to native protein",
+      "More biologically active"
+     ],
+     "a": 1,
+     "why": "المحاضرة: من خصائص التمسيخ إن البروتين المتمسخ بيت digested بسهولة أكتر."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Complete proteins are those that:",
+     "o": [
+      "Have all ten essential amino acids in the required proportion",
+      "Lack one essential amino acid",
+      "Contain no essential amino acids",
+      "Are found only in plants"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البروتين الكامل فيه العشرة أحماض أساسية بالنسب المطلوبة وبيحقق نمو جيد، زي ألبيومين البيض وكازين اللبن."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Wheat and rice proteins are examples of:",
+     "o": [
+      "Complete proteins",
+      "Non-nutritive proteins",
+      "Incomplete proteins",
+      "Partially incomplete proteins"
+     ],
+     "a": 3,
+     "why": "المحاضرة: بروتينات القمح والأرز ناقصة جزئياً: ناقصة في ليسين وثريونين، وبتدي نمو متوسط."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Gelatin is an incomplete protein because it lacks:",
+     "o": [
+      "Lysine",
+      "Tryptophan",
+      "Methionine",
+      "Valine"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الجيلاتين ناقص تماماً في التربتوفان، والزين ناقص في التربتوفان والليسين، والاتنين مابيدعموش النمو خالص."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Zein lacks:",
+     "o": [
+      "Tryptophan only",
+      "Lysine only",
+      "Tryptophan and lysine",
+      "Methionine and valine"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الزين ناقص في التربتوفان والليسين مع بعض."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Molecular chaperones (chaperonins) help proteins to:",
+     "o": [
+      "Denature",
+      "Form amyloid",
+      "Break peptide bonds",
+      "Fold correctly"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الشابيرونات بتساعد السلسلة تتطوى صح بالشد والتنافر بين السلاسل الجانبية، والنتيجة بروتين مطوي صح وفي حالة طاقة منخفضة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Protein folding inside the cell takes:",
+     "o": [
+      "Seconds to minutes",
+      "Hours",
+      "Days",
+      "Weeks"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الطي بيحصل في الخلية في ثواني لدقائق."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Amyloid consists of:",
+     "o": [
+      "α-helices",
+      "Aggregates of twisted β-pleated sheet fibrils",
+      "Single amino acids",
+      "Denatured DNA"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الأميلويد تجمعات من ألياف صفائح بيتا الملتوية، غير قابلة للذوبان ومقاومة للتحلل بالإنزيمات، وترسبها بيأذي الأعضاء."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Amyloid deposits occur in all of the following EXCEPT:",
+     "o": [
+      "Chronic inflammatory diseases",
+      "Some cancers",
+      "Iron deficiency anaemia",
+      "Alzheimer's disease"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الترسبات بتحصل في أمراض التهابية مزمنة وبعض الأورام وفي المخ مع أمراض البريون وألزهايمر."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "In healthy adults, the rate of protein synthesis:",
+     "o": [
+      "Equals the rate of degradation",
+      "Exceeds degradation",
+      "Is lower than degradation",
+      "Is zero"
+     ],
+     "a": 0,
+     "why": "المحاضرة: في البالغ السليم معدل التصنيع بيساوي معدل التكسير، فمحتوى البروتين ثابت، وحوالي 300–400 جرام يومياً بتتحلل وتتصنع تاني."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which protein has the longest half-life?",
+     "o": [
+      "Hemoglobin",
+      "Ornithine decarboxylase",
+      "Digestive enzymes",
+      "Collagen"
+     ],
+     "a": 3,
+     "why": "المحاضرة: البروتينات التركيبية بطيئة التكسير وعمرها النصفي سنين زي الكولاجين وγ-كريستالين في عدسة العين. أما الديناميكية زي إنزيمات الهضم وبروتينات البلازما وأورنيثين ديكاربوكسيلاز والهيموجلوبين فعمرها قصير."
+    }
+   ]
   }
  }
 }
