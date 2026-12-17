@@ -11703,6 +11703,272 @@
      "why": "قواعد السلامة: ممنوع إعادة تغطية الإبرة، والتخلص منها فورًا في حاوية مقاومة للثقب، وممنوع نهائيًا نقل سرنجة وإبرتها متصلة."
     }
    ]
+  },
+  "assets/summaries/nursing-l1-introduction-to-nursing-v1.pdf": {
+   "title": "تمريض — المحاضرة ١: Introduction to Nursing",
+   "source": "AHN1111 Fundamentals of Nursing I — Lecture 1",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Florence Nightingale defined nursing as the act of utilizing:",
+     "o": [
+      "The family's support to speed recovery",
+      "The physician's orders to cure disease",
+      "The community's resources to prevent illness",
+      "The environment of the patient to assist him in his recovery"
+     ],
+     "a": 3,
+     "why": "تعريف نايتنجيل كلمته المفتاحية «البيئة»: استخدام بيئة المريض (هوا ونور ونضافة وهدوء وسكينة) عشان تساعده يرجع لصحته — ولو السؤال قال «مين ركّز على البيئة قبل الدوا؟» الإجابة نايتنجيل."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The American Nurses Association definition of nursing includes:",
+     "o": [
+      "Only the care of the dying",
+      "Protection, promotion and optimization of health and abilities, prevention of illness and injury, and alleviation of suffering through diagnosis and treatment",
+      "Only the administration of medicines",
+      "Only health education for families"
+     ],
+     "a": 1,
+     "why": "تعريف ANA: حماية وتعزيز وتحسين الصحة والقدرات، والوقاية من المرض والإصابة، وتخفيف المعاناة عن طريق التشخيص والعلاج — كلماته المفتاحية protection وpromotion وoptimization وprevention."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Virginia Henderson's definition of nursing centres on:",
+     "o": [
+      "Helping the client gain independence as rapidly as possible",
+      "Protecting the environment of the patient",
+      "Preventing illness in the community",
+      "Advocating for the client's legal rights"
+     ],
+     "a": 0,
+     "why": "هندرسون: الوظيفة الفريدة للممرض إنه يساعد الفرد — مريض أو سليم — في الأنشطة اللي كان هيعملها لوحده لو عنده القوة أو الإرادة أو المعرفة، وده عشان يحقق الاستقلال بأسرع وقت. كلمتها المفتاحية independence."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The expanded version of the ANA definition (\"What is Nursing\") adds two ideas:",
+     "o": [
+      "Environment and statistics",
+      "Licensure and autonomy",
+      "Human response and advocacy",
+      "Research and education"
+     ],
+     "a": 2,
+     "why": "الصيغة الموسعة بتحتفظ بتعريف ANA وتزود human response وadvocacy، وبتضيف الرعاية للأفراد والأسر والمجتمعات والسكان — عشان كده هي أأمن إجابة لو السؤال «عرف التمريض» من غير اسم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Saying that nursing is holistic means nursing considers:",
+     "o": [
+      "Only the physical illness",
+      "The whole person — body, mind and social life",
+      "Only the patient's family",
+      "Only the hospital environment"
+     ],
+     "a": 1,
+     "why": "الثيمات المشتركة بين التعريفات: عناية، فن، علم، محوره العميل، شامل (جسم ونفس واجتماع)، متكيف، ومعني بتعزيز الصحة والحفاظ عليها واستعادتها، ومهنة مساعدة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Nursing in its present form began to emerge only in:",
+     "o": [
+      "The 16th century",
+      "The 18th century",
+      "The 21st century",
+      "The 19th century"
+     ],
+     "a": 3,
+     "why": "التمريض بشكله الحالي ما ظهرش غير في القرن الـ١٩، واتوسع في المستشفيات في أواخر القرن الـ١٩، وفي القرن الـ٢٠ بقى حركة ناحية جسم معرفة علمي قايم على البحث."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The correct order of nursing's evolution is:",
+     "o": [
+      "Science and research → war → religion → family care",
+      "Formal profession → science → religion → war",
+      "Intuitive caregiving → religious duty → demands of war → formal profession → science and research",
+      "Religious duty → science → war → formal profession"
+     ],
+     "a": 2,
+     "why": "الترتيب بيتسأل: رعاية فطرية في الأسرة ← واجب ديني في الرهبنات ← حاجة الحرب (تنظيم ونضافة ومهارة) ← مهنة ← علم وبحث في القرن العشرين."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The first organized program for training nurses was:",
+     "o": [
+      "The Nightingale Training School for Nurses at St. Thomas' Hospital, London, in 1860",
+      "The Columbia University school in 1907",
+      "A hospital apprenticeship in Yathrib",
+      "The first nursing organization in the Crimean War"
+     ],
+     "a": 0,
+     "why": "نايتنجيل عملت أول برنامج منظم لتدريب الممرضات — مدرسة نايتنجيل في مستشفى سانت توماس بلندن سنة ١٨٦٠."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Nightingale's statistical proof that improved environmental cleanliness reduced mortality came from:",
+     "o": [
+      "The First World War",
+      "The American Civil War",
+      "The industrial revolution",
+      "The Crimean War"
+     ],
+     "a": 3,
+     "why": "في حرب القرم استخدمت بيانات إحصائية تثبت إن تحسين نظافة البيئة قلل الوفيات — وده اللي خلاها أول ممرضة ممارسة في epidemiology."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Mary Adelaide Nutting is remembered as:",
+     "o": [
+      "The first African-American professional nurse",
+      "The first professor of nursing at Columbia University, in 1907",
+      "The first Muslim nurse",
+      "The founder of the Nightingale school"
+     ],
+     "a": 1,
+     "why": "ناتنج = أول أستاذة تمريض في جامعة كولومبيا سنة ١٩٠٧، وخلصت إن تعليم التمريض محتاج دعم مالي أكتر يتقدم لمدارس التمريض الجامعية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Mary Mahoney, RN, is known for:",
+     "o": [
+      "Writing the first nursing code of ethics",
+      "Founding the first nursing school in London",
+      "Being the first African-American professional nurse and bringing awareness of cultural diversity",
+      "Being the first professor of nursing"
+     ],
+     "a": 2,
+     "why": "ماهوني = أول ممرضة أمريكية أفريقية، وأدت لوعي بالتنوع الثقافي واحترام الفرد مهما كان أصله أو عرقه أو لونه أو دينه."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Rufaidah bint Sa'ad is recognized as:",
+     "o": [
+      "The first Muslim nurse, born in Yathrib before the migration",
+      "The first professor of nursing in Columbia",
+      "The founder of modern nursing in Europe",
+      "The first nurse epidemiologist"
+     ],
+     "a": 0,
+     "why": "رفيدة بنت سعد = أول ممرضة مسلمة، اتولدت في يثرب قبل الهجرة، وكانت قائدة ومنظمة قادرة تحرك غيرها وتطلع شغل كويس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Compared with Nightingale's model, modern nursing focuses on:",
+     "o": [
+      "The disease only, not the person",
+      "The client himself — client-centered — while keeping the same environmental principle",
+      "The hospital building rather than the patient",
+      "Statistics instead of clinical care"
+     ],
+     "a": 1,
+     "why": "البيئة لسه موجودة في التعريف، بس التركيز اتحرك من اللي حوالين المريض (نايتنجيل) لصحته (ANA) لشخصه (هندرسون) لاستجابته وحقوقه (الصيغة الموسعة)."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "A profession is defined in this lecture as:",
+     "o": [
+      "Any job done for money",
+      "A role learned by watching others",
+      "A job that needs no preparation",
+      "An occupation that requires extensive education, or a calling that requires special knowledge, skills and preparation"
+     ],
+     "a": 3,
+     "why": "المهنة: شغل بيحتاج تعليم موسع، أو رسالة بتحتاج معرفة ومهارات وإعداد خاص — والتعريف بيقبل الاتنين، لكن الاتنين بيفرضوا نفس المطالب: تعليم ومعرفة ومهارات وإعداد قبل الممارسة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Autonomy as a criterion of a profession means:",
+     "o": [
+      "The profession regulates itself and sets standards for its members",
+      "The nurse decides the patient's treatment alone",
+      "The nurse works without any supervision",
+      "The hospital sets the nurse's salary"
+     ],
+     "a": 0,
+     "why": "معايير المهنة السبعة: تعليم متخصص، جسم معرفة، توجه للخدمة، بحث مستمر، كود أخالقيات، استقلالية (المهنة بتنظم نفسها وتحدد معايير لأعضائها)، وتنظيم/نقابة مهنية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The lecture's recommendation about nursing education levels is:",
+     "o": [
+      "One level only — the diploma",
+      "Three levels including the doctorate as entry",
+      "Two levels only — the associate degree and the baccalaureate degree",
+      "Five entry levels with no recommendation"
+     ],
+     "a": 2,
+     "why": "التوصية في معايير المهنة: مستويين بس (associate + baccalaureate) — لكن سلايد المسارات بيذكر خمس مسارات فعلية. في الامتحان: «إيه التوصية؟» = مستويين، «اذكر المسارات» = خمسة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The baccalaureate (BSN) program is described as:",
+     "o": [
+      "A hospital-based apprenticeship focused on direct clinical experience",
+      "A community-college program focused on technical skills",
+      "Continuing education required for licensure",
+      "University-level, integrating clinical practice, leadership, community health and research fundamentals"
+     ],
+     "a": 3,
+     "why": "الدبلوم = تدريب مباشر جوه المستشفى، والـADN = كلية مجتمع ومهارات تقنية، والـBSN = جامعة وقيادة وبحث وصحة مجتمع، والدراسات العليا (MSN/DNP/PhD) بتجهز ممارسين متقدمين ومعلمين وباحثين وإداريين."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Continuing education in nursing is:",
+     "o": [
+      "Optional and only for academic promotion",
+      "Required to maintain licensure and keep pace with evolving clinical standards",
+      "Needed only for the first year of practice",
+      "The same as the diploma program"
+     ],
+     "a": 1,
+     "why": "التعليم المستمر مش اختياري — هو شرط للترخيص ومتابعة المعايير الإكلينيكية المتغيرة، ومختلف عن باقي المسارات لأنه مستمر طول المهنة."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The four areas of nursing practice, in order, are:",
+     "o": [
+      "Promoting health and wellness → preventing illness → restoring health → care of the dying",
+      "Preventing illness → care of the dying → restoring health → promoting health",
+      "Restoring health → promoting health → preventing illness → care of the dying",
+      "Care of the dying → restoring health → preventing illness → promoting health"
+     ],
+     "a": 0,
+     "why": "المجالات الأربعة بالترتيب: تعزيز الصحة والعافية ← الوقاية من المرض ← استعادة الصحة ← رعاية المحتضر، والنطاق بيغطي فرد وأسرة ومجتمع."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The advocate role of the nurse means the nurse:",
+     "o": [
+      "Explains health concepts and demonstrates procedures",
+      "Helps the client regain health through the healing process",
+      "Protects the client's human and legal rights and helps assert them, keeping in mind religion and culture",
+      "Rehabilitates the client to the optimal functional level"
+     ],
+     "a": 2,
+     "why": "الأدوار: Caregiver (مساعدة المريض يرجع صحته)، Advocate (حماية الحقوق الإنسانية والقانونية ومساعدته يطالب بيها مع مراعاة دينه وثقافته)، Educator (شرح المفاهيم وعرض عملي للعناية الذاتية)، Communicator، ومعاهم الاستقلالية والمسؤولية المهنية والقانونية."
+    }
+   ]
   }
  }
 }
