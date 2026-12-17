@@ -15161,6 +15161,272 @@
      "why": "من أخطاء الاستقبال: تخمين التهجئة بدل السؤال، اختصار مش مفهوم للوردية الجاية، تسجيل كلام المريض كتشخيص، وسيب خانة الحساسية فاضية — اسأل مباشرة."
     }
    ]
+  },
+  "assets/summaries/english-lecture-05-triage.pdf": {
+   "title": "إنجليزي — المحاضرة ٥: Triage: Prioritising Patients",
+   "source": "SUP131 English Language (1) — Triage (week 6)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Triage is defined as:",
+     "o": [
+      "The process of diagnosing the patient's disease",
+      "The process of deciding which patients need care first",
+      "The process of registering the patient's personal details",
+      "The process of discharging patients from the ward"
+     ],
+     "a": 1,
+     "why": "الفرز = تحديد مين محتاج رعاية الأول. التشخيص شغل الطبيب، والتسجيل شغل الاستقبال."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The triage nurse is:",
+     "o": [
+      "The nurse who writes the discharge summary",
+      "The nurse who manages the ward's staff schedules",
+      "The nurse who assesses and prioritises patients when they arrive, often the first member of the team a patient meets in A&E",
+      "The nurse who assists with washing and feeding"
+     ],
+     "a": 2,
+     "why": "ممرض الفرز بيقيّم المرضى ويرتب أولوياتهم عند الوصول، وغالباً أول عضو في الفريق يقابل المريض في الطوارئ."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "In triage, patients are seen:",
+     "o": [
+      "In order of severity, not in order of arrival",
+      "In the exact order they arrive",
+      "Alphabetically by name",
+      "By age, oldest first"
+     ],
+     "a": 0,
+     "why": "المرضى بيتشافوا حسب شدة الحالة مش حسب ترتيب الوصول — وممرض الفرز بيدي كل مريض مستوى أولوية، وغالباً بيتعبر عنه بلون."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The first assessment in triage is short and focused on:",
+     "o": [
+      "The patient's full medical history",
+      "Insurance and payment details",
+      "The family's contact numbers",
+      "Airway, breathing, circulation, then the complaint"
+     ],
+     "a": 3,
+     "why": "التقييم الأول قصير ومركز: مجرى الهواء والتنفس والدورة الدموية، وبعدين الشكوى. ماتاخدش تاريخ كامل على الباب."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Why are vital signs measured early in triage?",
+     "o": [
+      "Because they are needed for the discharge letter",
+      "Because the doctor asks for them first",
+      "Because they replace the interview",
+      "Because the numbers move a patient up or down the list"
+     ],
+     "a": 3,
+     "why": "العلامات الحيوية بتتقاس بدري لأن الأرقام بتنقل المريض فوق أو تحت في القائمة — الشدة هي اللي المرض بيعمله، والأولوية مين بعده."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which term means 'how serious a condition or symptom is'?",
+     "o": [
+      "Severity",
+      "Priority",
+      "Triage",
+      "Symptom"
+     ],
+     "a": 0,
+     "why": "الشدة = قد إيه الحالة خطيرة. الأولوية = مكان المريض في الطابور. التقييم = فحص الحالة لتحديد الرعاية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "A 'paramedic' is:",
+     "o": [
+      "A doctor who performs operations",
+      "A nurse who works only in the operating theatre",
+      "A trained professional who gives emergency care before hospital",
+      "A technician who runs blood tests"
+     ],
+     "a": 2,
+     "why": "المسعف مختص مدرب بيقدم رعاية طارئة قبل المستشفى."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which question is the right way to open a triage interview?",
+     "o": [
+      "\"What is your diagnosis?\"",
+      "\"Tell me what brought you in today.\"",
+      "\"Why are you so late?\"",
+      "\"Give me your insurance card.\""
+     ],
+     "a": 1,
+     "why": "مقابلة الفرز بتبدأ بالسبب: «قولي إيه اللي جابك النهاردة»، وبعدين البداية والمدة، وبعدين الشدة والطبيعة، وتقفل بالخطة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which question asks about severity in the triage interview?",
+     "o": [
+      "\"When did the pain start?\"",
+      "\"On a scale of one to ten, how bad is it?\"",
+      "\"How long has it lasted?\"",
+      "\"Is it sharp or dull?\""
+     ],
+     "a": 1,
+     "why": "الشدة: «من واحد لعشرة الألم قد إيه؟». البداية: إمتى بدأ. المدة: كام له. الطبيعة: حاد ولا ضاغط."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "How should the triage nurse close the interview?",
+     "o": [
+      "With the diagnosis and the treatment plan",
+      "By telling the patient to come back tomorrow",
+      "By asking for the patient's address",
+      "With the plan: \"Please take a seat; you will be called by priority.\""
+     ],
+     "a": 3,
+     "why": "الإغلاق بالخطة: خد مكانك وهننادي عليك حسب الأولوية — عشان المريض يعرف اللي جاي."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "In a narrative description of an emergency scene, which tense describes the background action?",
+     "o": [
+      "Past continuous",
+      "Past simple",
+      "Past perfect",
+      "Present perfect"
+     ],
+     "a": 0,
+     "why": "الماضي المستمر للخلفية: «The triage nurse was checking another patient's vital signs». والماضي البسيط للأحداث الأساسية، والماضي التام للي كان حصل قبل."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which tense describes what had already happened before the event?",
+     "o": [
+      "Past simple",
+      "Past continuous",
+      "Past perfect",
+      "Past passive"
+     ],
+     "a": 2,
+     "why": "الماضي التام: «The paramedics had already given oxygen» — حاجة اتعملت قبل الحدث الأساسي."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which sentence uses the past passive correctly?",
+     "o": [
+      "\"He was assessing immediately.\"",
+      "\"He has assessed immediately.\"",
+      "\"He was assessed immediately.\"",
+      "\"He assesses immediately.\""
+     ],
+     "a": 2,
+     "why": "المبني للمجهول في الماضي بيقول اللي اتعمل للمريض: was assessed. والمضارع التام للنتيجة اللي لسه مهمة دلوقتي: the patient has stabilised."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "When describing an emergency scene, the nurse should:",
+     "o": [
+      "Start with her conclusion about the cause",
+      "Say what she sees before what she thinks",
+      "Report only what the doctor wants to hear",
+      "Use only medical abbreviations"
+     ],
+     "a": 1,
+     "why": "قول اللي شايفه قبل اللي بتفكر فيه — الوصف بالحواس بالترتيب (شوف، اسمع، شم، حس) بيمنع إن التخمين يتكتب كنتيجة."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "How should the nurse explain a wait to a patient?",
+     "o": [
+      "Say \"soon\" and walk away",
+      "Tell the patient to be quiet and wait",
+      "Promise an exact time for the doctor",
+      "Explain that the most urgent cases are seen first, and give an estimate rather than a promise"
+     ],
+     "a": 3,
+     "why": "اشرح القاعدة، وادي تقدير مش وعد («حوالي عشرين دقيقة» أحسن من «قريب»)، وقولهم يراقبوا إيه، وماتقللش من خوف المريض."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "What should a waiting patient be told to watch for?",
+     "o": [
+      "Worsening pain or shortness of breath, and to tell the nurse at once",
+      "Only the clock in the waiting room",
+      "The number of patients ahead of him",
+      "The name of the doctor on duty"
+     ],
+     "a": 0,
+     "why": "«لو الألم زاد أو حسيت بضيق نفس قولي على طول» — الانتظار خطر إكلينيكي، فلغة الانتظار لازم فيها وقت وعلامات خطر."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "When explaining a pulse oximeter at the door, the nurse should say what it measures, how long it takes, warn before touching, and:",
+     "o": [
+      "End with the result — \"Your reading is normal\"",
+      "Ask the patient to buy one",
+      "Explain the full physics of the device",
+      "Leave without saying anything"
+     ],
+     "a": 0,
+     "why": "شرح الأجهزة: سمّي الجهاز ووظيفته، المدة، حذّر قبل اللمس، واقفل بالنتيجة — تلات معلومات والمريض بيهدى."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "What is the difference between a symptom and a sign?",
+     "o": [
+      "A symptom is measured by a device; a sign is reported by the family",
+      "A symptom is always serious; a sign is always mild",
+      "A symptom is what the patient feels; a sign is what you observe",
+      "They mean exactly the same thing"
+     ],
+     "a": 2,
+     "why": "العَرَض اللي المريض بيحسه (ألم، دوخة)، والعلامة اللي إنت بتشوفها — من الأزواج اللي ممنوع تتلخبط."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "'Urgent' and 'emergency' differ because:",
+     "o": [
+      "Urgent means the patient is dying, emergency means he is stable",
+      "Urgent needs quick care, while emergency is life-threatening now",
+      "Urgent is used for children, emergency for adults",
+      "They are interchangeable in triage notes"
+     ],
+     "a": 1,
+     "why": "العاجل محتاج رعاية سريعة، والطارئ مهدد للحياة دلوقتي. والأزواج المتلخبطة بتتعلم كأضداد: urgent/emergent، acute/chronic، stable/critical."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The triage nurse's role includes escalating:",
+     "o": [
+      "Only at the end of the shift",
+      "Only after the doctor arrives",
+      "Never — the doctor decides everything",
+      "Immediately, when a waiting patient deteriorates"
+     ],
+     "a": 3,
+     "why": "ممرض الفرز بيحدد الترتيب مش التشخيص: بيرتب حسب الشدة، بيحمي مجرى الهواء، بيوثق التقييم، وبيصعّد فوراً لو مريض مستني حالته ساءت — وإعادة التقييم هي الجزء اللي بيتنسي."
+    }
+   ]
   }
  }
 }
