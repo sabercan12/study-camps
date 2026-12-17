@@ -1932,6 +1932,21 @@
       } catch (e) { return Promise.reject(e); }
     }
     function codeKnown(m, hex){ return !!(m && m.by_hash && hex && m.by_hash[hex]); }
+    /* بصمة الاسم: الملف العام فيه بصمات أسماء بس، عشان نرفض الاسم المكرر من غير ما نخزّن أسماء مقروءة */
+    var SZ_NAME_SALT = 'sz-camps-name-v1';
+    function nameHash(raw){
+      var t = szNorm(String(raw || '')).toLowerCase().replace(/\s+/g, '');
+      try {
+        if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.reject(new Error('no-crypto'));
+        var enc = new TextEncoder();
+        return window.crypto.subtle.importKey('raw', enc.encode(t), { name: 'PBKDF2' }, false, ['deriveBits'])
+          .then(function(k){
+            return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(SZ_NAME_SALT), iterations: SZ_CODE_ITER, hash: 'SHA-256' }, k, 256);
+          })
+          .then(function(b){ return szHex(b); });
+      } catch (e) { return Promise.reject(e); }
+    }
+    function nameTaken(m, hex){ return !!(m && m.by_name && hex && m.by_name[hex]); }
     /* بصمة الجهاز: علامة التسجيل بتتكتب في أربع أماكن مختلفة، فمسح واحدة مش بيفتح التسجيل تاني */
     var DEV_LS = 'camps3.dev.v1', DEV_CK = 'szdev', DEV_DB = 'szdevdb', DEV_ST = 'marks', DEV_CACHE = 'szdev-v1', DEV_KEY = '/__szdev';
     function devWrite(val){
@@ -2237,6 +2252,12 @@
             showErr('الاسم ده اسم صاحب المعسكر، ويدخل بكوده هو بس.');
             return;
           }
+          /* الكود مربوط بصاحبه: أول حرفين في الكود هما أول حرفين من اسمه */
+          var codeIni = up.slice(0, 2);
+          if (codeInitials(n) !== codeIni) {
+            showErr('الكود ده مش بتاع الاسم اللي كتبته. اكتب اسمك اللي سجلت بيه بالظبط، أو راجع كودك.');
+            return;
+          }
           loadMembers(function(m){
             if (!m) { showErr('مش قادرين نحمّل قائمة الأكواد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             codeHash(up).then(function(h){
@@ -2310,7 +2331,18 @@
             if (noteEl) noteEl.textContent = 'الجهاز ده عليه تسجيل بالفعل. ادخل من «عندي كود» بالاسم والكود.';
             return;
           }
-          loadMembers(function(m){ if (m) MEMBERS = m; claimAndSend(); });
+          loadMembers(function(m){
+            if (m) MEMBERS = m;
+            if (!MEMBERS || !MEMBERS.by_name) { claimAndSend(); return; }
+            nameHash(n).then(function(h){
+              if (nameTaken(MEMBERS, h)) {
+                busy = false;
+                showErr('الاسم ده مسجل عندنا بالفعل. اكتب اسمك كامل بتلاتة أو أربعة مقاطع (الاسم واسم الأب والجد والعيلة) عشان نعرف نفرّق بينك وبين اللي بنفس الاسم.');
+                return;
+              }
+              claimAndSend();
+            }).catch(function(){ claimAndSend(); });
+          });
         });
       });
     }
@@ -2586,36 +2618,109 @@
       return true;
     }
 
+    /* بصمة كودي: بنقارنها بـ to في البند، فالتنبيه الموجّه بيظهر لصاحبه بس */
+    var SALT_ = 'sz-camps-code-v1', ITER_ = 150000;
+    function myHash() {
+      var c = '';
+      try { var v = JSON.parse(ls('camps3.member.v1') || 'null'); c = (v && v.code) ? String(v.code) : ''; } catch (e) { c = ''; }
+      c = c.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!c) return Promise.resolve('');
+      try {
+        var enc = new TextEncoder();
+        return window.crypto.subtle.importKey('raw', enc.encode(c), { name: 'PBKDF2' }, false, ['deriveBits'])
+          .then(function (k) { return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(SALT_), iterations: ITER_, hash: 'SHA-256' }, k, 256); })
+          .then(function (b) { var a = new Uint8Array(b), o = '', i; for (i = 0; i < a.length; i++) o += ('0' + a[i].toString(16)).slice(-2); return o; });
+      } catch (e) { return Promise.resolve(''); }
+    }
+    function targeted(n) { return !!(n && n.to && n.to.length); }
     function boot() {
       fetch(URL_, { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
         .then(function (j) {
           var arr = (j && j.notices) || [];
           /* show_from: البند مابيظهرش خالص قبل ميعاده، وبعد كده بيظهر عادي */
-          list = arr.filter(function (n) {
+          var base = arr.filter(function (n) {
             if (!n || !n.title) return false;
             if (n.show_from) {
               var t = Date.parse(n.show_from);
               if (!isNaN(t) && Date.now() < t) return false;
             }
             return true;
-          })
-            .sort(function (a, b) { return tsOf(b) - tsOf(a); });
-          if (!list.length) return;
-          var sv = parseInt(ls(SEEN) || '0', 10);
-          seenTs = isNaN(sv) ? 0 : sv;
-          function ready() {
-            if (location.hash.indexOf('#/bell') === 0 && bellBtn) openList(bellBtn);
+          });
+          function start() {
+            list = list.sort(function (a, b) { return tsOf(b) - tsOf(a); });
+            if (!list.length) return;
+            var sv = parseInt(ls(SEEN) || '0', 10);
+            seenTs = isNaN(sv) ? 0 : sv;
+            function ready() {
+              if (location.hash.indexOf('#/bell') === 0 && bellBtn) openList(bellBtn);
+            }
+            if (!place()) {
+              var tries = 0;
+              var iv = setInterval(function () { tries++; if (place() || tries > 40) { clearInterval(iv); ready(); } }, 250);
+            } else { ready(); }
           }
-          if (!place()) {
-            var tries = 0;
-            var iv = setInterval(function () { tries++; if (place() || tries > 40) { clearInterval(iv); ready(); } }, 250);
-          } else { ready(); }
+          /* التنبيه الموجّه: بيظهر لصاحب الكود بس. مفيش كود محفوظ = مفيش موجّه */
+          if (!base.some(targeted)) { list = base; start(); return; }
+          myHash().then(function (h) {
+            list = base.filter(function (n) { return !targeted(n) || (h && n.to.indexOf(h) >= 0); });
+            start();
+          }).catch(function () {
+            list = base.filter(function (n) { return !targeted(n); });
+            start();
+          });
         })
         .catch(function () { /* مفيش تنبيهات: الجرس مايظهرش */ });
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 400);
     else document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 400); });
+  })();
+  </script>
+  <script>
+  /* بوابة العضوية: لو الكود المحفوظ على الجهاز ده مش في قايمة الأعضاء، بنوقّف التطبيق.
+     مابنمنعش حد أوفلاين ولا لو القايمة مش مقروءة — بس لما القايمة تتحمّل وتتحقق إنها كاملة. */
+  (function () {
+    var KEY = 'camps3.member.v1', VKEY = 'camps3.visitor.v1';
+    function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    var me = get(KEY);
+    if (!me || !me.code) return;
+    var code = String(me.code).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!code) return;
+    function hex(b) { var a = new Uint8Array(b), o = '', i; for (i = 0; i < a.length; i++) o += ('0' + a[i].toString(16)).slice(-2); return o; }
+    function hashOf(c) {
+      try {
+        var enc = new TextEncoder();
+        return window.crypto.subtle.importKey('raw', enc.encode(c), { name: 'PBKDF2' }, false, ['deriveBits'])
+          .then(function (k) { return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('sz-camps-code-v1'), iterations: 150000, hash: 'SHA-256' }, k, 256); })
+          .then(hex);
+      } catch (e) { return Promise.reject(e); }
+    }
+    function block() {
+      if (document.getElementById('sz-out-card')) return;
+      var w = document.createElement('div');
+      w.id = 'sz-out-card';
+      w.setAttribute('dir', 'rtl');
+      w.style.cssText = 'position:fixed;inset:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b2f24;font-family:inherit';
+      w.innerHTML = '<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:22px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
+        + '<div style="font-size:15px;font-weight:800;color:#0f5132">الكود ده مش مسجل عندنا</div>'
+        + '<div style="font-size:12.5px;line-height:1.9;color:#4a6572;margin-top:10px">اتأكد إنك بتكتب الكود الصح. لو محتاج مساعدة كلم صاحب المعسكر في جروب الواتساب.</div>'
+        + '<button id="sz-out-again" type="button" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">ادخل بكود تاني</button>'
+        + '</div>';
+      document.body.appendChild(w);
+      w.querySelector('#sz-out-again').addEventListener('click', function () {
+        try { localStorage.removeItem(KEY); localStorage.removeItem(VKEY); } catch (e) {}
+        location.reload();
+      });
+    }
+    hashOf(code).then(function (h) {
+      if (!h) return;
+      return fetch('./assets/members.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.by_hash) return;
+        if (Object.keys(j.by_hash).length < 20) return;   /* قايمة ناقصة أو مش متحمّلة صح: مانوقّفش حد */
+        if (j.by_hash[h]) return;
+        block();
+      });
+    }).catch(function () {});
   })();
   </script>
 <style id="sz-find-css">
