@@ -6649,6 +6649,272 @@
      "why": "وثيقة حقوق المريض المحتضر: المريض محتفظ بحقه في الكرامة والمعلومة والمشاركة في القرار لحد النهاية، والموافقة والخصوصية وقول الحق مش بتسقط لأنه في النهاية."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-06-negligence-and-malpractice.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٦: Negligence and Malpractice",
+   "source": "Negligence and malpractices.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Malpractice is defined as:",
+     "o": [
+      "Failure of the caregiver to deliver care at the standard of care, resulting in expected injury, harm or risk to the patient",
+      "Failure to exercise the degree of care a reasonable nurse would use in the same circumstances",
+      "A deliberate act intended to harm the patient",
+      "A breach of the employment contract"
+     ],
+     "a": 0,
+     "why": "سوء الممارسة: فشل مقدّم الرعاية في تقديم الرعاية على مستوى المعيار، فينتج ضرر أو خطر للمريض."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Negligence is defined as:",
+     "o": [
+      "Any injury that happens inside the hospital",
+      "Failure to exercise the degree of care that a reasonable nurse would exercise under the same or similar circumstances",
+      "Giving the wrong medication only",
+      "Working without a licence"
+     ],
+     "a": 1,
+     "why": "الإهمال: الفشل في بذل درجة العناية اللي ممرض معقول كان هيبذلها في نفس الظروف."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Malpractice differs from negligence in that it is:",
+     "o": [
+      "Always intentional",
+      "Never the nurse's responsibility",
+      "Professional negligence, measured against the professional standard of care",
+      "Punishable only by the hospital, not the law"
+     ],
+     "a": 2,
+     "why": "سوء الممارسة هو إهمال مهني: نفس فكرة الإهمال بس بيتقاس بمستوى الرعاية المهني."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of the following is one of the lecture's examples of malpractice?",
+     "o": [
+      "Leaving a sponge inside the patient during surgery",
+      "Not protecting a fall-risk patient",
+      "Improper handling of a hot water bag causing burns",
+      "Administering the wrong medicine"
+     ],
+     "a": 3,
+     "why": "أخطاء الدواء (إعطاء دواء غلط) من أمثلة سوء الممارسة، ومعاها أخطاء العلاج الوريدي وعدم تنفيذ أوامر الطبيب وعدم متابعة المريض وأخطاء التوثيق وعدم أخذ الموافقة المستنيرة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of the following is NOT an example of malpractice given in the lecture?",
+     "o": [
+      "Failing to protect a risky patient from falling",
+      "Failure to follow a physician's orders",
+      "Failure to monitor a patient",
+      "Performing a procedure incorrectly without training"
+     ],
+     "a": 0,
+     "why": "عدم حماية مريض معرّض للسقوط مثال إهمال مش سوء ممارسة. أمثلة سوء الممارسة: دواء غلط، عدم تنفيذ أوامر الطبيب، عدم متابعة المريض، إجراء غلط من غير تدريب، أخطاء التوثيق، وعدم الموافقة المستنيرة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of the following is one of the lecture's examples of negligence?",
+     "o": [
+      "Failure to obtain informed consent",
+      "Leaving a foreign object such as a sponge, instrument or needle inside the patient during surgery",
+      "Failing to follow a physician's order",
+      "Administering the wrong medicine"
+     ],
+     "a": 1,
+     "why": "من أمثلة الإهمال: عدم تطبيق الأسلوب المعقّم، وسيب جسم غريب (شاش أو أداة أو إبرة) جوه المريض أثناء الجراحة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Improper handling of a hot water bag that causes burns is an example of:",
+     "o": [
+      "Assault",
+      "Malpractice by definition of the ten rights",
+      "Negligence",
+      "False imprisonment"
+     ],
+     "a": 2,
+     "why": "تقديم رعاية بشكل بيأذي المريض — زي التعامل الغلط مع كيس مية سخنة بيسبب حروق — مثال إهمال في المحاضرة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is listed as a cause of malpractice?",
+     "o": [
+      "Nurses working excessively long shifts",
+      "Improper communication between nurses and patients",
+      "Work overload on the nurse",
+      "Hospitals hiring inadequately trained or unlicensed nurses to fill a need"
+     ],
+     "a": 3,
+     "why": "من أسباب سوء الممارسة: سوء تفويض المدير للمهام، وتوظيف ممرضين غير مدربين كفاية أو غير مرخصين، وقصور صاحب العمل في فرص التطوير وتوفير الأجهزة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following is listed as a cause of negligence?",
+     "o": [
+      "Nurses working excessively long shifts, with fatigue making them more liable to errors",
+      "Hospitals buying advanced equipment",
+      "Delegating duties to the appropriate person",
+      "Requesting a written job description"
+     ],
+     "a": 0,
+     "why": "أسباب الإهمال: الورديات الطويلة جدًا والإجهاد، والحمل الزائد، وعدم كفاية الإشراف، وسوء التواصل بين الممرضين والمرضى والأهل والفريق."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which of the following is one of the lecture's ways to prevent malpractice?",
+     "o": [
+      "Sign orders quickly to save time",
+      "Carry out the physician's instructions cautiously and read before you sign",
+      "Delegate medication administration to untrained staff",
+      "Rely on memory instead of documentation"
+     ],
+     "a": 1,
+     "why": "من الوقاية من سوء الممارسة: نفّذ أوامر الطبيب بحذر، واقرا قبل ما توقّع، واتبع أحدث السياسات والإجراءات."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which of the following is one of the ten rights of medication administration?",
+     "o": [
+      "Right price",
+      "Right shift",
+      "Right route",
+      "Right doctor"
+     ],
+     "a": 2,
+     "why": "حقوق الدواء العشرة: المريض الصح، الدواء الصح، الجرعة الصح، الوقت الصح، الطريق الصح، تعليم المريض، التوثيق، التقييم، التقييم البعدي، وحق المريض في الرفض."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which of the following pairs is NOT one of the ten rights of medication administration?",
+     "o": [
+      "Right patient and right medication",
+      "Right dose and right time",
+      "Right documentation and right assessment",
+      "Right insurance and right discount"
+     ],
+     "a": 3,
+     "why": "العشرة حقوق مالهاش علاقة بالتأمين أو الخصم؛ هي المريض والدواء والجرعة والوقت والطريق وتعليم المريض والتوثيق والتقييم والتقييم البعدي وحق الرفض."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which of the following is one of the lecture's ways to prevent negligence?",
+     "o": [
+      "Allocating nurses according to patient numbers and acuity and following a proper scheduling system",
+      "Letting each nurse choose their own standards",
+      "Avoiding supervision to save time",
+      "Documenting only after a complaint"
+     ],
+     "a": 0,
+     "why": "من الوقاية من الإهمال: تحسين التواصل، تقييم المرضى حسب المعايير، إشراف صارم وصيانة الأجهزة، إجراءات منع السقوط، توزيع الممرضين حسب العدد والخطورة، ونظام جدولة سليم."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The four elements of a claim are:",
+     "o": [
+      "Duty, consent, harm and payment",
+      "Duty, breach of duty, cause and harm",
+      "Malpractice, negligence, liability and harm",
+      "Duty, documentation, cause and compensation"
+     ],
+     "a": 1,
+     "why": "عناصر الدعوى الأربعة: الواجب، الإخلال بالواجب، السبب، والضرر."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Omitting to put the bed down, so the patient falls, is given in the lecture as an example of:",
+     "o": [
+      "Duty",
+      "Harm",
+      "Breach of duty",
+      "Liability"
+     ],
+     "a": 2,
+     "why": "الإخلال بالواجب: عدم الوفاء بمستوى الرعاية، زي إنك تسيب السرير عالي والمريض يقع."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The patient falls and breaks an arm. According to the lecture's example of harm:",
+     "o": [
+      "A fall without injury still gives the same damages",
+      "Harm is not needed if duty exists",
+      "Harm is the nurse's responsibility only",
+      "A fall without injury is poor care but gives no damages"
+     ],
+     "a": 3,
+     "why": "الضرر لازم يكون ناتج عن الإخلال: المريض كسر دراعه فيبقى فيه ضرر؛ أما الوقوع من غير إصابة فرعاية سيئة لكن بدون تعويض."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Liability is:",
+     "o": [
+      "Legal responsibility for failure to act, causing harm to another, for which the law requires payment or compensation",
+      "A hospital's internal warning",
+      "A mistake that causes no harm",
+      "A type of nursing licence"
+     ],
+     "a": 0,
+     "why": "المسؤولية: مسؤولية قانونية عن عدم التصرف اللي بسبب ضرر للغير، ويلزم القانون بالتعويض."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Regarding the job description as a way to protect yourself, the lecture advises the nurse to:",
+     "o": [
+      "Write it themselves after the first shift",
+      "Request a clear written copy when hired, to know roles, duties, skills and limits",
+      "Ignore it if it differs from what colleagues do",
+      "Keep it secret from the manager"
+     ],
+     "a": 1,
+     "why": "الوصف الوظيفي: اطلب نسخة مكتوبة واضحة عند التعيين تعرف منها الأدوار والواجبات والمهارات والحدود."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The documentation rule in this lecture is:",
+     "o": [
+      "Document at the end of the shift",
+      "Document only incidents that cause harm",
+      "If you did not document it, you did not do it",
+      "Documentation is the doctor's job"
+     ],
+     "a": 2,
+     "why": "قاعدة التوثيق: وثّق كل حاجة فورًا بعد الفعل — واللي مش موثّق كأنه ما حصلش."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of the following is part of protecting yourself against liability?",
+     "o": [
+      "Delegating to whoever is free",
+      "Letting the licence expire to save fees",
+      "Learning only from the hospital's old policies",
+      "Delegating to competent people, keeping a valid renewed licence, and continuing education"
+     ],
+     "a": 3,
+     "why": "من طرق حماية نفسك: فّوض للكفء، حافظ على ترخيص ساري متجدد، واتعلم باستمرار — ومعاها معرفة صاحب القرار الإداري ومعايير الرعاية وحماية المريض."
+    }
+   ]
   }
  }
 }
