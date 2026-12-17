@@ -7570,8 +7570,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var old = document.getElementById('sz-camp2-card');
     /* لحد ما صاحب المعسكر يجرّبها: القسم ظاهر لكوده هو بس */
     var TEST_CODE = 'SA7371';
-    if (myCode() !== TEST_CODE) { if (old) old.remove(); return; }
-    var camps = (data && data.camps) || [];
+    /* لينك معسكر (؟camp=) بيفتح المعسكر ده لأي حد، عشان اللينك يتشارك ويجيب ناس.
+       غير كده القسم لسه مقفول على كوده هو بس. */
+    var allCamps = (data && data.camps) || [];
+    var wanted = null;
+    if (WANT) { for (var wi = 0; wi < allCamps.length; wi++) { if (allCamps[wi].id === WANT) { wanted = allCamps[wi]; break; } } }
+    if (myCode() !== TEST_CODE && !wanted) { if (old) old.remove(); return; }
+    var camps = wanted ? [wanted] : allCamps;
     if (!host) return;
     if (!camps.length) { if (old) old.remove(); return; }
     var card = old || el('div');
@@ -7579,8 +7584,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     card.style.order = '0';
     card.innerHTML = '';
     var h = el('div', 'c2-h');
-    h.appendChild(el('strong', '', '\uD83C\uDFD5\uFE0F معسكرات مفتوحة'));
-    h.appendChild(el('span', 'c2-n', 'العدد بيتأكد بعد المزامنة'));
+    h.appendChild(el('strong', '', wanted ? '\uD83C\uDFD5\uFE0F معسكر معزوم ليه' : '\uD83C\uDFD5\uFE0F معسكرات مفتوحة'));
+    h.appendChild(el('span', 'c2-n', wanted ? 'ادخل بكودك وانضم' : 'العدد بيتأكد بعد المزامنة'));
     card.appendChild(h);
 
     camps.forEach(function (c) {
