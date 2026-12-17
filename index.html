@@ -6314,5 +6314,200 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 
+<style id="sz-exam-css">
+  /* جدول الامتحانات: كارت في الرئيسية تحت الأذكار + لوحة كاملة بجدول حقيقي */
+  #sz-exam-card{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;background:#0f5132;border:1px solid #d4a72c;border-radius:14px;padding:10px 12px;margin:10px 0 2px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer;box-shadow:0 1px 8px rgba(15,81,50,.18)}
+  #sz-exam-card .ec-ic{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:rgba(212,167,44,.18);color:#f3d27a;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  #sz-exam-card .ec-tx{flex:1;min-width:0}
+  #sz-exam-card .ec-t{display:block;font-size:13px;font-weight:800;color:#fff;line-height:1.4}
+  #sz-exam-card .ec-s{display:block;font-size:10.5px;color:#e7d9a8;line-height:1.5;margin-top:2px;direction:rtl}
+  #sz-exam-card .ec-s b{color:#f3d27a;font-weight:800}
+  #sz-exam-card .ec-go{flex:0 0 auto;color:#f3d27a;font-size:15px;line-height:1}
+  #sz-exam-panel{position:fixed;inset:0;z-index:99995;display:none;flex-direction:column;background:#eef4f0}
+  #sz-exam-panel.is-open{display:flex}
+  .sz-ex-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f5132;border-bottom:2px solid #d4a72c}
+  .sz-ex-top strong{font-size:16px;font-weight:800;color:#fff}
+  .sz-ex-back{margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:7px 12px;cursor:pointer;min-height:36px}
+  .sz-ex-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px}
+  .sz-ex-hero{background:#fff;border:1px solid #d4a72c;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+  .sz-ex-hero .k{font-size:11px;font-weight:800;color:#8a6a12;letter-spacing:.3px}
+  .sz-ex-hero .v{font-size:15px;font-weight:800;color:#0f5132;margin-top:3px;line-height:1.5}
+  .sz-ex-hero .w{font-size:12px;color:#4a6572;margin-top:4px;line-height:1.6}
+  .sz-ex-hero .w b{color:#0f5132}
+  .sz-ex-wrap{background:#fff;border:1px solid #cfe5da;border-radius:16px;overflow:hidden}
+  table.sz-ex-tbl{width:100%;border-collapse:collapse;font-family:inherit}
+  .sz-ex-tbl th{background:#0f5132;color:#fff;font-size:11px;font-weight:800;padding:8px 6px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.14)}
+  .sz-ex-tbl th:first-child{border-inline-start:0}
+  .sz-ex-tbl td{padding:9px 6px;font-size:11.5px;line-height:1.45;border-top:1px solid #e6efea;vertical-align:middle;text-align:center;color:#15352c}
+  .sz-ex-tbl tbody tr:nth-child(even) td{background:#f6fafb}
+  .sz-ex-tbl td.d{font-weight:800;color:#0f5132;white-space:nowrap}
+  .sz-ex-tbl td.d span{display:block;font-size:10px;font-weight:700;color:#6b8b7d;margin-top:1px;direction:ltr}
+  .sz-ex-tbl td.s{font-size:11px;font-weight:700;direction:ltr;text-align:center;line-height:1.35;color:#12312a;word-break:break-word}
+  .sz-ex-tbl td.m{white-space:nowrap;font-weight:700;font-size:11px;color:#0f5132;direction:rtl}
+  .sz-ex-tbl tr.is-next td{background:#fdf6df !important;box-shadow:inset 0 0 0 1px #d4a72c}
+  .sz-ex-tbl tr.is-next td.d{color:#8a6a12}
+  .sz-ex-tbl tr.is-past td{opacity:.5}
+  .sz-ex-badge{display:inline-block;margin-top:3px;background:#d4a72c;color:#2b1f00;font-size:9.5px;font-weight:800;border-radius:99px;padding:1px 7px;line-height:1.6}
+  .sz-ex-note{font-size:11px;color:#4a6572;line-height:1.7;margin:10px 2px 0;text-align:center}
+  html[data-sz-theme="dark"] #sz-exam-panel{background:#0b1512}
+  html[data-sz-theme="dark"] .sz-ex-hero{background:#0f1d18;border-color:#8a6a12}
+  html[data-sz-theme="dark"] .sz-ex-hero .k{color:#f3d27a}
+  html[data-sz-theme="dark"] .sz-ex-hero .v{color:#eafaf1}
+  html[data-sz-theme="dark"] .sz-ex-hero .w{color:#9fbdb0}
+  html[data-sz-theme="dark"] .sz-ex-hero .w b{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-ex-wrap{background:#0f1d18;border-color:#26453a}
+  html[data-sz-theme="dark"] .sz-ex-tbl td{color:#dcefe4;border-top-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-ex-tbl tbody tr:nth-child(even) td{background:#12281f}
+  html[data-sz-theme="dark"] .sz-ex-tbl td.d{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-ex-tbl td.d span{color:#8fb3a4}
+  html[data-sz-theme="dark"] .sz-ex-tbl td.s{color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-ex-tbl td.m{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-ex-tbl tr.is-next td{background:#22301f !important;box-shadow:inset 0 0 0 1px #d4a72c}
+  html[data-sz-theme="dark"] .sz-ex-tbl tr.is-next td.d{color:#f3d27a}
+  html[data-sz-theme="dark"] .sz-ex-note{color:#9fbdb0}
+</style>
+<script>
+/* جدول امتحانات الترم الأول — من بوستر الكلية، نفس السبعة سطور بالظبط.
+   الكارت في الرئيسية، واللوحة فيها جدول حقيقي، والامتحان الجاي بيتحسب من الساعة كل مرة. */
+(function () {
+  var EXAMS = [
+    { day: 'السبت',   date: '26/12/2026', subj: 'Professional Ethics and Legislation', from: '1:00', to: '2:00', sfx: 'م',  iso: '2026-12-26T13:00:00+02:00' },
+    { day: 'الاثنين',  date: '28/12/2026', subj: 'Fundamentals of Nursing',              from: '12:00', to: '3:00', sfx: 'م', iso: '2026-12-28T12:00:00+02:00' },
+    { day: 'الأربعاء', date: '30/12/2026', subj: 'Anatomy (Theory)',                     from: '10:30', to: '11:30', sfx: 'ص', iso: '2026-12-30T10:30:00+02:00' },
+    { day: 'السبت',   date: '02/01/2027', subj: 'Microbiology and Infection Control',    from: '12:00', to: '2:00', sfx: 'م', iso: '2027-01-02T12:00:00+02:00' },
+    { day: 'الثلاثاء', date: '05/01/2027', subj: 'English Language (1)',                  from: '12:00', to: '2:00', sfx: 'م', iso: '2027-01-05T12:00:00+02:00' },
+    { day: 'السبت',   date: '09/01/2027', subj: 'Physiology',                            from: '12:00', to: '2:00', sfx: 'م', iso: '2027-01-09T12:00:00+02:00' },
+    { day: 'الثلاثاء', date: '12/01/2027', subj: 'Biochemistry and Nutrition',           from: '2:30', to: '4:30', sfx: 'م',  iso: '2027-01-12T14:30:00+02:00' }
+  ];
+  function now() { return Date.now(); }
+  function nextIdx() {
+    for (var i = 0; i < EXAMS.length; i++) { if (Date.parse(EXAMS[i].iso) > now()) return i; }
+    return -1;
+  }
+  function daysLeft(i) {
+    var ms = Date.parse(EXAMS[i].iso) - now();
+    var d = Math.ceil(ms / 86400000);
+    if (d <= 0) return 'النهاردة';
+    if (d === 1) return 'بكرة';
+    if (d === 2) return 'بعد\u00a0بكرة';
+    return 'فاضل\u00a0' + d + '\u00a0أيام';
+  }
+  function timeSpan(x, cls) {
+    var s = document.createElement('span');
+    if (cls) s.className = cls;
+    s.setAttribute('dir', 'ltr');
+    s.style.unicodeBidi = 'isolate';
+    s.style.display = 'inline-block';
+    s.textContent = x.from + ' \u2013 ' + x.to + ' ' + x.sfx;
+    return s;
+  }
+  function timeHtml(x) { return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + x.from + ' \u2013 ' + x.to + ' ' + x.sfx + '</span>'; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function panel() {
+    var p = document.getElementById('sz-exam-panel');
+    if (p) return p;
+    p = document.createElement('div');
+    p.id = 'sz-exam-panel';
+    p.setAttribute('dir', 'rtl');
+    p.innerHTML = '<div class="sz-ex-top"><button type="button" class="sz-ex-back" id="sz-ex-close">\u2192 رجوع</button><strong>جدول الامتحانات</strong></div><div class="sz-ex-body" id="sz-ex-body"></div>';
+    document.body.appendChild(p);
+    p.querySelector('#sz-ex-close').addEventListener('click', function () {
+      p.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
+    return p;
+  }
+
+  function render() {
+    var p = panel(), b = p.querySelector('#sz-ex-body');
+    b.innerHTML = '';
+    var i = nextIdx();
+    var hero = el('div', 'sz-ex-hero');
+    if (i >= 0) {
+      hero.appendChild(el('div', 'k', 'الامتحان الجاي'));
+      var hv = el('div', 'v', EXAMS[i].day + ' ' + EXAMS[i].date + ' \u00b7 ');
+      hv.appendChild(timeSpan(EXAMS[i]));
+      hero.appendChild(hv);
+      var w = el('div', 'w');
+      w.innerHTML = '';
+      w.appendChild(el('b', null, EXAMS[i].subj));
+      w.appendChild(document.createTextNode(' \u00b7 ' + daysLeft(i)));
+      hero.appendChild(w);
+    } else {
+      hero.appendChild(el('div', 'k', 'الامتحانات'));
+      hero.appendChild(el('div', 'v', 'خلص جدول الترم ده'));
+      hero.appendChild(el('div', 'w', 'بالتوفيق في اللي جاي.'));
+    }
+    b.appendChild(hero);
+
+    var wrap = el('div', 'sz-ex-wrap');
+    var t = document.createElement('table');
+    t.className = 'sz-ex-tbl';
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['التاريخ', 'المادة', 'الميعاد'].forEach(function (h) { hr.appendChild(el('th', null, h)); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = document.createElement('tbody');
+    EXAMS.forEach(function (x, k) {
+      var tr = document.createElement('tr');
+      if (k === i) tr.className = 'is-next';
+      else if (Date.parse(x.iso) <= now()) tr.className = 'is-past';
+      var td1 = el('td', 'd');
+      td1.appendChild(document.createTextNode(x.day));
+      if (k === i) td1.appendChild(el('span', 'sz-ex-badge', 'الجاي'));
+      td1.appendChild(el('span', null, x.date));
+      tr.appendChild(td1);
+      tr.appendChild(el('td', 's', x.subj));
+      var tm = el('td', 'm');
+      tm.appendChild(timeSpan(x));
+      tr.appendChild(tm);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); b.appendChild(wrap);
+    b.appendChild(el('div', 'sz-ex-note', 'كلية التمريض — جامعة وادي النيل · الترم الأول 2026 – 2027 · من 26/12/2026 إلى 12/01/2027'));
+  }
+
+  function open() {
+    var p = panel();
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    render();
+  }
+  window.__szExamOpen = open;
+
+  function paintCard() {
+    var c = document.getElementById('sz-exam-card');
+    if (!c) return;
+    var s = c.querySelector('.ec-s');
+    var i = nextIdx();
+    if (!s) return;
+    if (i >= 0) s.innerHTML = '<b>' + EXAMS[i].day + ' ' + EXAMS[i].date + '</b> \u00b7 ' + timeHtml(EXAMS[i]) + ' \u00b7 ' + daysLeft(i);
+    else s.textContent = 'الجدول خلص';
+  }
+
+  function placeCard() {
+    if (document.getElementById('sz-exam-card')) { paintCard(); return; }
+    var host = document.getElementById('sz-adhkar') || document.querySelector('.file-intro');
+    if (!host || !host.parentNode || !document.contains(host)) {
+      host = document.querySelector('.file-header') || document.querySelector('.file-card');
+    }
+    if (!host) return;
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.id = 'sz-exam-card';
+    c.innerHTML = '<span class="ec-ic">\u{1F4C5}</span><span class="ec-tx"><span class="ec-t">جدول الامتحانات</span><span class="ec-s"></span></span><span class="ec-go">\u2039</span>';
+    c.addEventListener('click', open);
+    if (host.id === 'sz-adhkar' || host.className.indexOf('file-intro') >= 0) host.parentNode.insertBefore(c, host.nextSibling);
+    else host.appendChild(c);
+    paintCard();
+  }
+
+  [500, 1200, 2500, 5000].forEach(function (ms) { setTimeout(placeCard, ms); });
+  setInterval(placeCard, 3000);
+  setInterval(function () { if (document.getElementById('sz-exam-panel') && document.getElementById('sz-exam-panel').classList.contains('is-open')) render(); }, 60000);
+})();
+</script>
+
 </body>
 </html>
