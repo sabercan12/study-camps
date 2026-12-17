@@ -4618,6 +4618,7 @@
     return true;
   }
 
+  window.__szRankOpen = open;
   [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
   setInterval(place, 2000);
 })();
@@ -6273,38 +6274,60 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 
 <script>
-/* كروت الرئيسية التلاتة (امتحان الترتيب، خطة النهاردة، خريطة المعسكر) بتتجمع في صندوق واحد
-   تحت سطر الأذكار على طول، عشان تبان من غير سكرول وتفضل بنفس الترتيب مهما اتأخر تحميلها. */
+/* كروت آخر الرئيسية: امتحان الترتيب، قايمة الترتيب، خطة النهاردة، خريطة المعسكر.
+   بيتجمعوا في صندوق واحد في آخر الصفحة بعد كل حاجة، بنفس الترتيب ده مهما اتأخر تحميلهم. */
 (function () {
   function anchor() {
-    var sels = ['#sz-adhkar', '.file-intro', '#sz-prayer', '#sz-secs', '.file-card', '.file-header'];
+    var sels = ['.file-card', '#sz-secs', '.file-header'];
     for (var i = 0; i < sels.length; i++) {
       var e = document.querySelector(sels[i]);
-      if (e && e.parentNode && document.contains(e)) return e;
+      if (e && document.contains(e)) return e;
     }
-    return null;
+    return document.body;
   }
-  function make(host) {
+  function make() {
     var b = document.createElement('div');
     b.id = 'sz-home-cards';
     b.setAttribute('dir', 'rtl');
-    b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 0';
-    if (host && host.parentNode) host.parentNode.insertBefore(b, host.nextSibling);
-    else document.body.appendChild(b);
+    b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:10px 0 4px';
+    var host = anchor();
+    if (host === document.body) document.body.appendChild(b);
+    else host.appendChild(b);
     return b;
   }
   window.__szHomeBox = function () {
     var b = document.getElementById('sz-home-cards');
     if (b) return b;
-    return make(anchor());
+    return make();
   };
-  var IDS = ['sz-daily-card', 'sz-plan-card', 'szm-card'];
+  /* كارت قايمة الترتيب: بيفتح نفس لوحة الترتيب اللي في الهيدر */
+  function rankCard() {
+    var b = document.getElementById('sz-home-cards');
+    if (!b) return;
+    if (document.getElementById('sz-rank-card')) return;
+    if (!window.__szRankOpen) return;
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.id = 'sz-rank-card';
+    c.style.cssText = 'box-sizing:border-box;min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe5da;border-radius:12px;padding:7px 10px;margin:0;direction:rtl;text-align:right;font-family:inherit;cursor:pointer;width:100%';
+    c.innerHTML = '<span style="font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2">ترتيب</span>'
+      + '<span style="flex:1"><span style="display:block;font-size:12.5px;font-weight:800;color:#0f5132;line-height:1.35">قايمة الترتيب</span>'
+      + '<span style="display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px">شوف مركزك ونتايج اللي معاك</span></span>'
+      + '<span style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
+    if (document.documentElement.getAttribute('data-sz-theme') === 'dark') {
+      c.style.background = '#0f1d18'; c.style.borderColor = '#1e3a30';
+    }
+    c.addEventListener('click', function () { if (window.__szRankOpen) window.__szRankOpen(); });
+    b.appendChild(c);
+  }
+  var IDS = ['sz-daily-card', 'sz-rank-card', 'sz-plan-card', 'szm-card'];
   function place() {
+    var b = document.getElementById('sz-home-cards');
+    if (!b) b = make();
+    rankCard();
     var els = [];
     IDS.forEach(function (id) { var e = document.getElementById(id); if (e) els.push(e); });
     if (!els.length) return;
-    var b = document.getElementById('sz-home-cards');
-    if (!b) b = make(anchor());
     els.forEach(function (e, i) { e.style.order = String(i + 1); if (e.parentNode !== b) b.appendChild(e); });
   }
   [700, 1400, 2600, 4200, 7000].forEach(function (ms) { setTimeout(place, ms); });
