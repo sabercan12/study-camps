@@ -10905,6 +10905,272 @@
      "why": "الواسع مفيد لو لازم تبدأ علاج قبل ما تعرف الميكروب أو حساسيته، بس عيبه إنه بيدمّر الفلورا الطبيعية ويعمل عدوى فوقية، والسياسة بتمنع استخدامه لو في بديل أضيق."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-10-sterilization-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ١٠: Sterilization (التعقيم)",
+   "source": "MED226 Lecture 10 — Sterilization",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Sterilization is defined in this lecture as:",
+     "o": [
+      "Killing vegetative cells only",
+      "Reducing contamination to normal hygienic levels",
+      "Removing visible dirt and grease from instruments",
+      "Freeing an article from all living organisms, including spores, either by killing or by removing them"
+     ],
+     "a": 3,
+     "why": "التعقيم هو تحرير الشيء من كل الكائنات الحية بما فيها السبورات، إما بالقتل أو بالإزالة؛ واللي بيخلي التعقيم صعب هو السبورات — طالما عاشت، الحاجة مش معقمة مهما قتلنا من الميكروبات التانية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The statement that sterility is absolute means:",
+     "o": [
+      "Sterilization must be repeated twice",
+      "An article is either sterile or non-sterile, and it is never described as partially or relatively sterile",
+      "Only the inside of an article needs to be sterile",
+      "Sterility is measured as a percentage of killed organisms"
+     ],
+     "a": 1,
+     "why": "التعقيم مطلق: معقم أو غير معقم، ومفيش حاجة اسمها معقم جزئيًا أو نسبيًا — التعبير نفسه غلط."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Physical methods of sterilization differ from chemical methods in that physical methods:",
+     "o": [
+      "Do not remain in the final preparation",
+      "Are always stronger",
+      "Can be used on living tissue",
+      "Always need a bactericide added"
+     ],
+     "a": 0,
+     "why": "الطرق الفيزيائية (حرارة جافة ورطبة، إشعاع، فلترة) مابتسيبش أثر في المستحضر النهائي، والكيميائية بتفضل جوه المستحضر ما عدا الغازات — عشان كده الفيزيائية أفضل في الأدوية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of these is a physical method of sterilization?",
+     "o": [
+      "Ethylene oxide gas",
+      "Heating with a bactericide",
+      "Radiation with gamma rays, beta particles or ultraviolet",
+      "Formaldehyde gas"
+     ],
+     "a": 2,
+     "why": "الطرق الفيزيائية: حرارة جافة، حرارة رطبة، إشعاع (جاما وبيتا وفوق بنفسجي)، وفلترة. أما أكسيد الإيثيلين والفورمالدهيد والتسخين مع مبيد بكتيري فهي طرق كيميائية."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Incineration (flaming directly) is used for:",
+     "o": [
+      "Surgical dressing and media",
+      "Highly infectious materials such as loops and scissors",
+      "Sealed ampoules of aqueous injections",
+      "Thermolabile solutions"
+     ],
+     "a": 1,
+     "why": "الحرق المباشر للحاجات شديدة العدوى زي اللوب والمقصات، وهو فرع من الحرارة الجافة مع الفرن الهوائي."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Surgical dressing, microbiological media and aqueous injections in sealed containers are sterilized by:",
+     "o": [
+      "The hot air oven, at 160°C for 60 minutes",
+      "Incineration",
+      "Heating at 56°C for one hour",
+      "The autoclave, at 121°C for 20 minutes"
+     ],
+     "a": 3,
+     "why": "الحرارة الرطبة تحت ضغط: الأوتوكالف ١٢١° لمدة ٢٠ دقيقة، وهو مناسب للحقن المائية الثابتة بالحرارة في أمبوالت مقفولة والشاش وبيئات الميكروبيولوجي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which items are suitable for dry heat in the hot air oven?",
+     "o": [
+      "Water-containing substances",
+      "All fibers such as dressing",
+      "Empty glass (vials, ampoules) and metals (forceps, scissors)",
+      "Plastics"
+     ],
+     "a": 2,
+     "why": "كلمة السر «فاضي»: الزجاج الفاضي والمعادن ينفعوا في الفرن الهوائي؛ ومش مناسب للمواد اللي فيها مية ولا الحساسة للحرارة ولا الألياف (الشاش) ولا البلاستيك."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Dry heat is NOT suitable for:",
+     "o": [
+      "Water-containing substances, thermolabile substances, all fibers and plastics",
+      "Empty glass ampoules",
+      "Forceps and scissors",
+      "Thermostable substances"
+     ],
+     "a": 0,
+     "why": "الفرن الهوائي مناسب للمواد الثابتة بالحرارة والزجاج الفاضي والمعادن، ومش مناسب للمواد اللي فيها مية أو الحساسة للحرارة أو الألياف أو البلاستيك — الحرارة الجافة بتتلفها."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Latent heat, as defined in the lecture, is:",
+     "o": [
+      "The heat that raises water from 0°C to 100°C",
+      "The heat lost when the autoclave pressure falls",
+      "The temperature at which spores are killed",
+      "The 560 calories needed to turn one gram of water at 100°C into steam at 100°C"
+     ],
+     "a": 3,
+     "why": "كل جرام مية عند ١٠٠° بياخد ٥٦٠ كالوري عشان يتحول بخار عند نفس الدرجة، ودي الحرارة الكامنة — البخار شايلها جواه عشان كده أسرع وأقوى من المية السخنة ومن الهوا السخن."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Moist heat at normal pressure means heating:",
+     "o": [
+      "Above 100°C under pressure",
+      "At or below 100°C",
+      "Exactly at 121°C",
+      "Between 115 and 134°C"
+     ],
+     "a": 1,
+     "why": "الضغط العادي = عند ١٠٠° أو أقل، ودي طريقة تحضير اللقاحات: حرارة تقتل الميكروب من غير ما تأثر على الأنتيجينية؛ وفوق ١٠٠° لازم غلي تحت ضغط."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Cholera vaccine is sterilized by heating at:",
+     "o": [
+      "121°C for 20 minutes",
+      "160°C for 60 minutes",
+      "56°C for one hour",
+      "100°C for 20 minutes at 1 atmosphere"
+     ],
+     "a": 2,
+     "why": "لقاح الكوليرا بيتعقم عند ٥٦° لمدة ساعة — حرارة كافية لقتل الميكروب مع الحفاظ على antigenicity بتاعة اللقاح."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "To obtain steam at a temperature higher than 100°C:",
+     "o": [
+      "Water must boil under pressure, because temperature is directly proportional to pressure",
+      "The water must be heated longer at normal pressure",
+      "Air must be left inside the chamber",
+      "The load must be packed tightly in the chamber"
+     ],
+     "a": 0,
+     "why": "الحرارة طردية مع الضغط: عشان تجيب بخار أعلى من ١٠٠° المية لازم تغلي تحت ضغط، و١ ضغط جوي بيدي ١٢١° — ودي فكرة الأوتوكالف."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "In the autoclave, the air vent is closed:",
+     "o": [
+      "Before heating starts",
+      "After complete removal of air, which is noticed by a continuous and vigorous flow of steam from the vent",
+      "As soon as the pressure reaches 1 atmosphere",
+      "After the sterilization period ends"
+     ],
+     "a": 1,
+     "why": "الترتيب: تحميل ← قفل الباب ← فتح فتحة الهوا ← تسخين ← قفل الفتحة بعد خروج الهوا بالكامل ← وصول الضغط وبدء الوقت ← فصل الحرارة ← الفتح بعد نزول الضغط. وعلامة خروج الهوا تيار بخار قوي ومستمر، ولو الهوا فاضل البخار مش هيوصل لكل حاجة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The autoclave must not be opened before:",
+     "o": [
+      "The load has cooled to 40°C",
+      "The steam jacket is emptied",
+      "The safety valve is opened",
+      "The pressure has fallen down"
+     ],
+     "a": 3,
+     "why": "ممنوع فتح الأوتوكالف قبل ما الضغط ينزل — ودرجة الـ٤٠° بتاعة الفرن الهوائي الجاف مش الأوتوكالف."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The automatic ejector valve in the autoclave diagram:",
+     "o": [
+      "Is thermostatically controlled and closes on contact with pure steam when the air is removed",
+      "Removes the steam after sterilization",
+      "Controls the steam from the jacket to the chamber",
+      "Carries the load inside the chamber"
+     ],
+     "a": 0,
+     "why": "الصمام الطارد الأوتوماتيكي بيتحكم فيه ترموستات وبيقفل عند ملامسة البخار النقي بعد خروج الهوا؛ وصمام العادم (exhaust) هو اللي بيشيل البخار بعد التعقيم، وصمام التشغيل بيتحكم في البخار من الجاكيت للحجرة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A portable (bench) autoclave differs from a stationary one in that:",
+     "o": [
+      "Steam comes from a distant boiler",
+      "It is a large horizontal vessel",
+      "Steam is generated inside it, and it may be vertical or horizontal",
+      "It is used for routine hospital or industrial sterilization"
+     ],
+     "a": 2,
+     "why": "المحمول: البخار بيتولد جواه، رأسي أو أفقي، لتعقيم صغير في المعامل والعيادات والأدوات؛ والثابت: وعاء أفقي كبير والبخار من غلاية بعيدة، للتعقيم الروتيني في المستشفى أو الصناعة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Gaseous sterilization with ethylene oxide and formaldehyde is applied to:",
+     "o": [
+      "Oils and powders",
+      "Thermolabile liquids and solutions",
+      "Air inside the laminar flow cabinet",
+      "Reusable surgical instruments, certain medical and diagnostic equipment, and disposable medical devices"
+     ],
+     "a": 3,
+     "why": "التعقيم الغازي بأكسيد الإيثيلين والفورمالدهيد للأدوات الجراحية القابلة لإعادة الاستخدام وبعض الأجهزة الطبية والتشخيصية والأجهزة اللي تستخدم مرة واحدة — وهو من عيلة التعقيم البارد للحاجات اللي الحرارة بتخربها."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of these is ionizing radiation?",
+     "o": [
+      "Ultraviolet rays",
+      "Gamma rays and accelerated (high-speed) electrons, beta particles",
+      "Visible light",
+      "Sound waves"
+     ],
+     "a": 1,
+     "why": "الإشعاع المؤين: جاما والإلكترونات السريعة (بيتا). وغير المؤين: الأشعة فوق البنفسجية UV — والاتنين تحت التعقيم البارد مش تحت الحرارة."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Filtration is used for sterilizing:",
+     "o": [
+      "Thermolabile liquids or solutions, and air or gases",
+      "Oils and powders",
+      "Empty glass and metals",
+      "Surgical dressing"
+     ],
+     "a": 0,
+     "why": "الفلترة للسوائل اللي مش بتتحمل الحرارة والهوا والغازات: فالتر عميقة (سيراميك وزجاج وألياف) بتحبس الميكروب جوه جسم الفلتر، وفالتر غشائية (membrane) سطحية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "HEPA filters in a laminar flow system work by:",
+     "o": [
+      "Killing microorganisms with heat",
+      "Adding a bactericide to the air stream",
+      "Filtering air so it passes in parallel lines without turbulence",
+      "Passing steam through the cabinet"
+     ],
+     "a": 2,
+     "why": "HEPA نوع خاص من الفلاتر الغشائية بيفلتر الهوا، والهوا المفلتر بيمشي في خطوط متوازية بدون دوامات في نظام اللامينار، وكابينة اللامينار كابينة صغيرة بيوصلها هوا معقم أفقي أو رأسي — ومسار الهوا: هوا ملوث ← فلتر أولي ← HEPA ← غرفة تفاعل حفزي ← هوا معقم."
+    }
+   ]
   }
  }
 }
