@@ -2660,6 +2660,272 @@
     }
    ]
   },
+  "assets/summaries/ethics-lecture-01-introduction.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ١: Introduction to Ethics and Professional Practice",
+   "source": "W01 Nursing_Ethics Lecture_1.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Ethics is best defined as:",
+     "o": [
+      "The law of the country applied to hospitals",
+      "Standards of right and wrong, good and bad that prescribe what humans ought to do",
+      "The personal opinion of the nurse in each situation",
+      "A list of hospital rules and punishments"
+     ],
+     "a": 1,
+     "why": "المحاضرة بتعرّف الأخلاق إنها معايير الصح والغلط والحسن والسيء اللي بتحدد للإنسان المفروض يعمل إيه، زي الالتزام بعدم إيذاء الآخرين."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Nursing ethics is:",
+     "o": [
+      "The same as medical ethics with no difference",
+      "A branch of law that deals with malpractice",
+      "A branch of applied ethics concerning activities in nursing practice",
+      "Only about the personal virtues of the nurse"
+     ],
+     "a": 2,
+     "why": "أخلاقيات التمريض فرع من الأخلاق التطبيقية بيهتم بأنشطة ممارسة التمريض، وبتشترك في المبادئ مع أخلاقيات الطب لكن بتركز أكتر على العلاقات والكرامة والرعاية التعاونية."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Bioethics (healthcare ethics) is:",
+     "o": [
+      "The application of ethical theories and principles to moral issues or problems in health care",
+      "The study of biological diseases only",
+      "A religious system of punishment",
+      "A hospital administrative policy"
+     ],
+     "a": 0,
+     "why": "البيوإثيكس هي تطبيق النظريات والمبادئ الأخلاقية على المشاكل الأخلاقية في مجال الرعاية الصحية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "An ethical system is:",
+     "o": [
+      "A list of the hospital's rules",
+      "The nurse's personal feelings",
+      "A punishment for wrong actions",
+      "A specific formula for distinguishing right from wrong"
+     ],
+     "a": 3,
+     "why": "النظام الأخلاقي هو صيغة محددة بتميّز بين الصح والغلط."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "An action that violates the principles of one or more ethical systems, or counteracts an accepted ethical value, is described as:",
+     "o": [
+      "Illegal",
+      "Unethical",
+      "Immoral by law",
+      "Negligent"
+     ],
+     "a": 1,
+     "why": "الفعل اللي بيخالف مبادئ نظام أخلاقي أو أكتر، أو بيعارض قيمة أخلاقية مقبولة، بيتسمى unethical."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Morals are:",
+     "o": [
+      "Observable actions in clinical practice",
+      "Ideas built on faith rather than facts",
+      "A system of determining right and wrong usually established by an authority",
+      "A formula used only in research"
+     ],
+     "a": 2,
+     "why": "الأخلاقيات (morals) نظام لتحديد الصح والغلط، وغالبًا بضعه سلطة زي المسجد أو الكنيسة أو الأسرة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Beliefs are:",
+     "o": [
+      "Internal ideas, proven or unproven, built on faith rather than facts, and difficult to change",
+      "Observable clinical actions",
+      "A legal system of punishment",
+      "The way a person expresses values"
+     ],
+     "a": 0,
+     "why": "المعتقدات أفكار داخلية مبنية على الإيمان مش على الحقائق، وثابتة وصعب تغييرها، زي «الحياة بعد الموت» أو «المريض هيتحسن بالرعاية الجيدة»."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Attitude is:",
+     "o": [
+      "Observable actions only",
+      "Internal ideas built on faith",
+      "A fixed formula for right and wrong",
+      "The way a person expresses beliefs and values"
+     ],
+     "a": 3,
+     "why": "الاتجاه هو طريقة الشخص في التعبير عن معتقداته وقيمه، وهو إحساس ثابت وسلوك مستقر."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Behavior is:",
+     "o": [
+      "A feeling that never appears outside",
+      "Observable actions that directly reflect our attitude and inner values in clinical practice",
+      "An idea based on faith",
+      "A system set by authority"
+     ],
+     "a": 1,
+     "why": "السلوك هو الأفعال الملاحَظة اللي بتعكس اتجاهنا وقيمنا الداخلية في الممارسة الإكلينيكية. والسلسلة: معتقد → اتجاه → سلوك."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which core professional value means concern for the welfare and well-being of others?",
+     "o": [
+      "Integrity",
+      "Social justice",
+      "Altruism",
+      "Human dignity"
+     ],
+     "a": 2,
+     "why": "الإيثار (altruism) هو الاهتمام بمصلحة الآخرين ورفاهيتهم. القيم الأربعة الأساسية: altruism وhuman dignity وintegrity وsocial justice."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Human dignity as a professional value means:",
+     "o": [
+      "Respect for the inherent worth and uniqueness of individuals and populations",
+      "Following the doctor's orders without question",
+      "Giving the same treatment to everyone regardless of need",
+      "Keeping patient information in the file only"
+     ],
+     "a": 0,
+     "why": "الكرامة الإنسانية هي احترام القيمة المتأصلة وتفرّد كل فرد والمجموعات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Integrity as a professional value means:",
+     "o": [
+      "Being nice to patients",
+      "Acting in accordance with an appropriate code of ethics and professional standards",
+      "Never making a mistake",
+      "Obeying the hospital manager"
+     ],
+     "a": 1,
+     "why": "النزاهة (integrity) هي التصرف بما يتوافق مع مدونة أخلاقيات ومعايير مهنية مناسبة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Social justice as a professional value means:",
+     "o": [
+      "Punishing those who break the rules",
+      "Giving priority to wealthy patients",
+      "Equal pay for all nurses",
+      "Fair treatment regardless of economic status, age, race, citizenship or disabilities"
+     ],
+     "a": 3,
+     "why": "العدالة الاجتماعية هي المعاملة العادلة بغض النظر عن الحالة الاقتصادية أو السن أو العرق أو الجنسية أو الإعاقة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Historically, nursing ethics focused heavily on:",
+     "o": [
+      "Patient advocacy before all else",
+      "Research ethics only",
+      "Personal virtues of a good nurse and loyalty to the physician rather than patient advocacy",
+      "Legal defense in courts"
+     ],
+     "a": 2,
+     "why": "تاريخيًا كانت أخلاقيات التمريض بتركز على الفضائل الشخصية اللي بتعمل ممرضة شاطرة، وعلى الولاء للطبيب أكتر من المناداة بحقوق المريض."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Modern nursing ethics has shifted toward:",
+     "o": [
+      "The nurse's obligation to respect patient human rights",
+      "Loyalty to the physician above the patient",
+      "Avoiding any contact with patient families",
+      "Personal virtue only"
+     ],
+     "a": 0,
+     "why": "التحول الحديث بقى ناحية التزام الممرضة باحترام حقوق الإنسان للمريض، وده ظاهر في مدونات الأخلاقيات المهنية في العالم كله."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which of the following best describes the distinctive nature of nursing ethics compared with medical ethics?",
+     "o": [
+      "It focuses only on rare moral dilemmas",
+      "It emphasizes holistic care, everyday practice, defending dignity and caring relationships rather than cure alone",
+      "It ignores ethical principles completely",
+      "It deals only with legal documents"
+     ],
+     "a": 1,
+     "why": "أخلاقيات التمريض بتركز على الرعاية الشاملة والتنشئة مش على الشفاء بس، وعلى المواقف اليومية مش المعضلات النادرة، وبتدافع عن كرامة المريض وعلاقات الرعاية العلاجية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The primary sources of values are:",
+     "o": [
+      "Culture only",
+      "Genetics only",
+      "Genetic influence, cultural influence and socializing influences",
+      "Role models only"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتذكر تلات مصادر للقيم: تأثير وراثي، وتأثير ثقافي، وتأثيرات اجتماعية (المجتمع والقدوة والخبرات)."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "\"The Egyptian dream (equality, freedom)\" is given in the lecture as an example of:",
+     "o": [
+      "Cultural influence",
+      "Genetic influence",
+      "Socializing influence",
+      "Professional code"
+     ],
+     "a": 0,
+     "why": "التأثير الثقافي هو إطار الافتراضات اللي الناس بتشوف بيه الحياة، والمثال عليه «الحلم المصري» اللي فيه المساواة والحرية."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which of the following is one of the reasons to study ethics in nursing?",
+     "o": [
+      "It guarantees a higher salary",
+      "It replaces the need for clinical skills",
+      "It protects nurses from legal liabilities in practice",
+      "It removes the need for patient consent"
+     ],
+     "a": 2,
+     "why": "من أسباب دراسة الأخلاقيات إنها بتحمي الممرضة من المسؤولية القانونية في الممارسة، وبتحدد نطاق الدفاع القانوني، وبتوضح الفرق بين حقوق المريض وواجباته."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "The core principle stated in the lecture summary is:",
+     "o": [
+      "Technical competence alone is enough for safe practice",
+      "Ethics is only needed for managers",
+      "Nurses should avoid moral questions and follow orders",
+      "It is not enough for today's nurses to be technically competent, they also have to be morally and ethically grounded"
+     ],
+     "a": 3,
+     "why": "خلاصة المحاضرة: مش كفاية إن الممرضة تكون شاطرة تقنيًا، لازم كمان تكون متأسسة أخلاقيًا، وده اللي بيضمن ممارسة آمنة واحترام كرامة المريض وحمايته وحماية الممرضة."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
