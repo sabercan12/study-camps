@@ -2128,6 +2128,272 @@
     }
    ]
   },
+  "assets/summaries/biochem-lecture-09-obesity.pdf": {
+   "title": "بيوكيمستري — المحاضرة ١٠: Nutrition in Obesity",
+   "source": "W10 Lecture 10- Nutrition in obesity.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "According to BMI, a person with a BMI of 25.0–29.9 is classified as:",
+     "o": [
+      "Healthy weight",
+      "Overweight",
+      "Obese class I",
+      "Underweight"
+     ],
+     "a": 1,
+     "why": "تقسيم المحاضرة: أقل من ١٨.٥ تحت الوزن، ١٨.٥–٢٤.٩ وزن صحي، ٢٥–٢٩.٩ زيادة وزن، ٣٠–٣٤.٩ سمنة درجة أولى، ٣٥–٣٩.٩ تانية، ٤٠ وأكتر تالتة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "A BMI of 40 or more is classified as:",
+     "o": [
+      "Overweight",
+      "Obese class I",
+      "Obese class II",
+      "Obese class III"
+     ],
+     "a": 3,
+     "why": "السمنة من الدرجة التالتة بتبدأ من ٤٠ وأكتر."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The amount of fat in a person's body reflects:",
+     "o": [
+      "Only the number of fat cells",
+      "Only the size of fat cells",
+      "Both the number and the size of fat cells",
+      "Neither the number nor the size of fat cells"
+     ],
+     "a": 2,
+     "why": "كمية الدهن في الجسم بتعكس عدد الخلايا الدهنية وحجمها مع بعض، والناس اللي عندهم سمنة عندهم عدد وحجم أكبر من أصحاب الوزن الصحي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "When energy intake exceeds energy expenditure, fat cells:",
+     "o": [
+      "Expand in size",
+      "Shrink in size",
+      "Decrease in number",
+      "Stop functioning"
+     ],
+     "a": 0,
+     "why": "لما الطاقة الداخلة تزيد عن المصروفة، الخلايا الدهنية بتخزن تراي جليسرايد وتكبر في الحجم."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "When energy expenditure exceeds energy intake through physical activity, fat cells:",
+     "o": [
+      "Decrease in both size and number",
+      "Decrease in size but not in number",
+      "Decrease in number but not in size",
+      "Remain unchanged"
+     ],
+     "a": 1,
+     "why": "النشاط البدني بيصغّر حجم الخلية الدهنية لكن مابيقللش عددها، وعشان كده اللي عنده خلايا زيادة بيرجع يزيد بسرعة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "People who have an extra number of fat cells:",
+     "o": [
+      "Never regain lost weight",
+      "Lose weight faster than others",
+      "Have lower LPL activity",
+      "Regain the weight they lose more rapidly"
+     ],
+     "a": 3,
+     "why": "عدد الخلايا الزيادة بيفضل زي ما هو، فأصحاب العدد الزايد بيرجعوا يزودوا الوزن اللي خسروه أسرع من غيرهم."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "The enzyme lipoprotein lipase (LPL):",
+     "o": [
+      "Breaks down triglycerides in the blood only",
+      "Promotes fat storage in adipose and muscle cells",
+      "Blocks fat absorption from the gut",
+      "Increases energy expenditure"
+     ],
+     "a": 1,
+     "why": "LPL بيشجع تخزين الدهن في الخلايا الدهنية والعضلية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Compared with thin people, obese people generally have:",
+     "o": [
+      "Less LPL activity in fat cells",
+      "The same LPL activity",
+      "Much more LPL activity in fat cells",
+      "No LPL activity at all"
+     ],
+     "a": 2,
+     "why": "نشاط LPL عند أصحاب السمنة أعلى بكتير، فحتى الزيادة البسيطة في الطاقة بتأثر فيهم أكتر من النحيفين."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "In women, the fat cells that produce abundant LPL are mainly in the:",
+     "o": [
+      "Breasts, hips and thighs",
+      "Abdomen",
+      "Feet",
+      "Face and neck"
+     ],
+     "a": 0,
+     "why": "عند الستات الخلايا الدهنية في الصدر والأرداف والفخد بتنتج LPL بكثرة، وده اللي بيفسّر شكل الكمثرى (دهن الجزء السفلي)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "In men, abundant LPL production in the abdomen explains:",
+     "o": [
+      "Lower-body obesity",
+      "Pear-shaped fat distribution",
+      "Central (apple-shaped) obesity",
+      "Loss of muscle mass"
+     ],
+     "a": 2,
+     "why": "عند الرجالة الخلايا الدهنية في البطن بتنتج LPL بكثرة، فبيميلوا للسمنة المركزية حول البطن (شكل التفاحة)."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Accumulation of excess body fat occurs when:",
+     "o": [
+      "Energy expenditure exceeds energy intake",
+      "Energy intake exceeds energy expenditure",
+      "Protein intake is very high",
+      "Fat intake is zero"
+     ],
+     "a": 1,
+     "why": "الأساس في زيادة الوزن إن الطاقة الداخلة أكبر من المصروفة، وأسبابها إما وراثة أو بيئة."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The environmental causes of overweight and obesity include:",
+     "o": [
+      "Overeating and physical inactivity",
+      "Cold weather and high altitude",
+      "Genetics only",
+      "Sleep duration only"
+     ],
+     "a": 0,
+     "why": "البيئة بتشجع على الأكل الزايد (أكل عالي السعرات ورخيص ومتوفر ومعلن عنه) وعلى قلة الحركة، وفيه ناس بتزيد مش لأنها بتاكل كتير بس لأنها بتتحرك قليل."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which of the following proteins is mentioned among the genetic factors that may explain appetite control and energy regulation?",
+     "o": [
+      "Insulin",
+      "Hemoglobin",
+      "Albumin",
+      "Leptin"
+     ],
+     "a": 3,
+     "why": "المحاضرة ذكرت بروتينات ممكن تفسّر التحكم في الشهية وتنظيم الطاقة: leptin وadiponectin وghrelin وPYY والـ uncoupling proteins."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "A waist circumference that indicates high health risk is:",
+     "o": [
+      "Men more than 88 cm and women more than 102 cm",
+      "Men more than 102 cm and women more than 88 cm",
+      "Both more than 120 cm",
+      "Men more than 70 cm and women more than 60 cm"
+     ],
+     "a": 1,
+     "why": "مؤشرات الخطر: BMI أكبر من ٣٠، ومحيط الوسط أكبر من ١٠٢ سم للرجالة وأكبر من ٨٨ سم للستات، مع ملف الأمراض والخطر."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Weight loss is recommended for overweight people with a high waist circumference when they have at least how many risk factors for chronic disease?",
+     "o": [
+      "One",
+      "Three",
+      "Two or more",
+      "Five"
+     ],
+     "a": 2,
+     "why": "التوصية: خسارة الوزن للأشخاص اللي عندهم سمنة، أو زيادة وزن/محيط وسط كبير مع اتنين أو أكتر من عوامل الخطر زي الضغط والتدخين وارتفاع LDL وانخفاض HDL واضطراب تحمل الجلوكوز والتاريخ العائلي."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which of the following requires aggressive treatment for obesity?",
+     "o": [
+      "Type 2 diabetes, heart disease or sleep apnea",
+      "Mild hypertension alone",
+      "Family history of obesity",
+      "Being overweight with no risk factors"
+     ],
+     "a": 0,
+     "why": "أي حالة مهددة للحياة زي أمراض القلب أو السكري النوع التاني أو انقطاع النفس النومي بتستدعي علاج قوي للسمنة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Regarding the energy content of a weight-loss diet:",
+     "o": [
+      "Nutritional adequacy is easy below 800 kcalories",
+      "Nutritional adequacy is difficult to achieve on fewer than 1200 kcalories a day",
+      "Any very low intake is always adequate",
+      "Only supplements can be used"
+     ],
+     "a": 1,
+     "why": "صعب توصل لاحتياجك من العناصر لو السعرات أقل من ١٢٠٠ في اليوم، والنظام اللي بيوفر عناصر كفاية بينجح أكتر من الحرمان الشديد اللي بيعمل شعور بالجوع."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Eating fiber-rich fruits and vegetables:",
+     "o": [
+      "Increases energy density",
+      "Adds a lot of calories",
+      "Has no effect on satiety",
+      "Reduces energy density, lowers kcalorie intake and promotes satiety"
+     ],
+     "a": 3,
+     "why": "الألياف بتقلل كثافة الطاقة وتقلل السعرات وتزوّد الإحساس بالشبع، والفواكه والخضار والبقول والحبوب الكاملة فيها فيتامينات ومعادن وألياف وقليل دهن."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Current recommendations for preventing weight gain and supporting weight loss advise:",
+     "o": [
+      "60 minutes of moderately intense physical activity a day in addition to daily life activities",
+      "10 minutes of activity a week",
+      "Three hours of exercise once a week",
+      "No physical activity if dieting"
+     ],
+     "a": 0,
+     "why": "التوصيات بتقول ٦٠ دقيقة نشاط متوسط الشدة في اليوم، بالإضافة لأنشطة الحياة اليومية."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "People who combine diet with exercise, compared with those who only follow a weight-loss diet:",
+     "o": [
+      "Lose less fat",
+      "Retain less muscle",
+      "Lose more fat, retain more muscle and regain less weight",
+      "Show no difference at all"
+     ],
+     "a": 2,
+     "why": "اللي بيجمعوا بين النظام والرياضة بيخسروا دهن أكتر ويحافظوا على عضلات أكتر ويرجعوا يزودوا وزن أقل، وكمان الرياضة بتقلل سمنة البطن وبتعدّل الضغط ومقاومة الأنسولين ولياقة القلب."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
