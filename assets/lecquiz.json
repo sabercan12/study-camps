@@ -12767,6 +12767,272 @@
      "why": "التعاطف: تحس مع المريض وله ← تعزل قيمها وآرائها وأحكامها ← تفهم سلوكه. لو وقفت عند الإحساس بس تبقى شفقة مش تعاطف."
     }
    ]
+  },
+  "assets/summaries/nursing-documentation-and-reporting-v1.pdf": {
+   "title": "تمريض — التوثيق والتقارير (Documentation and Reporting)",
+   "source": "AHN1111 Fundamentals of Nursing I — Documentation and Reporting (week 9)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Documentation is best defined as:",
+     "o": [
+      "Verbal communication of the client's status to the next caregiver",
+      "A summary of the client's bills and insurance data",
+      "Written evidence of the interactions, the procedures, and the client's response to them",
+      "The nurse's personal diary about the shift"
+     ],
+     "a": 2,
+     "why": "التوثيق دليل مكتوب على التفاعلات والإجراءات واستجابة المريض. الكلام الشفهي ده التقرير (reporting) مش التوثيق."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Reporting is:",
+     "o": [
+      "The verbal communication of data on health status, needs, treatments, outcomes and responses",
+      "The written record kept in the medical file",
+      "The process of signing each entry in the chart",
+      "The audit of the record by the institution"
+     ],
+     "a": 0,
+     "why": "التقرير تواصل شفهي — بيسلم المعلومة بالكلام. الورق (documentation) هو اللي بيفضل شاهد."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The medical record is described in the lecture as:",
+     "o": [
+      "A summary sheet used only during the shift",
+      "A report given by phone to the physician",
+      "An optional teaching tool for students",
+      "The legal document recording all client activities assessed and initiated by practitioners"
+     ],
+     "a": 3,
+     "why": "الملف الطبي مستند قانوني لكل ما اتقيّم واتنفذ — وده اللي بيحمي المريض والممرض والمستشفى. اللي مش مكتوب كأنه مش حصل."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of these is one of the six purposes of documentation?",
+     "o": [
+      "Reducing the number of nurses on the shift",
+      "A written legal record that protects the client, institution and practitioner",
+      "Replacing verbal hand-over completely",
+      "Delaying care until the paperwork is finished"
+     ],
+     "a": 1,
+     "why": "الستة: تخطيط واستمرارية الرعاية · دليل مكتوب · التزام بمعايير المهنة · الالتزام بمعايير الاعتماد · مرجع للمراجعة والتدقيق والتعليم والبحث · سجل قانوني يحمي الكل."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Documentation is written evidence of which three things?",
+     "o": [
+      "Vital signs, medications and meals only",
+      "Interactions between professionals, clients and families; administration of tests, procedures, treatments and education; results and the client's response",
+      "Diagnoses, prescriptions and bills",
+      "Admission, transfer and discharge dates"
+     ],
+     "a": 1,
+     "why": "التلاتة: التفاعلات، وعمل الفحوصات والإجراءات والعلاج والتعليم، والنتائج أو استجابة المريض للتدخلات."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Whose identifying information must be on every page of the record?",
+     "o": [
+      "The nurse's name and license number",
+      "The physician's name and department",
+      "The hospital director's signature",
+      "The client's name and identifying information"
+     ],
+     "a": 3,
+     "why": "اتأكد إن الملف بتاع المريض الصح واسمه وبياناته على كل صفحة — ده أول قاعدة من قواعد التوثيق العامة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "When should the nurse document a client meeting?",
+     "o": [
+      "As soon as the meeting is finished, for accurate recall of the data",
+      "At the end of the shift, together with all other entries",
+      "Only after the physician signs the plan",
+      "The next morning, before the hand-over"
+     ],
+     "a": 0,
+     "why": "الوثّق أول ما تخلص عشان تفتكر بدقة — التأخير في التسجيل من الأخطاء اللي المحاضرة بتحذر منها."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "If the nurse makes an error in the record, the correct action is to:",
+     "o": [
+      "Erase it carefully with an eraser",
+      "Cover it with correction fluid and write over it",
+      "Draw a single line through it, then date, time and sign the correction",
+      "Tear out the page and start again"
+     ],
+     "a": 2,
+     "why": "خط واحد على الخطأ ثم التاريخ والوقت والتوقيع. ممنوع المسح أو السائل المصحح — الورق لازم يفضل دليل."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which statement about another person's entry in the record is correct?",
+     "o": [
+      "Correct it if you are sure it is wrong, then initial it",
+      "Rewrite it in your own handwriting the next shift",
+      "Cross it out and write the correct value above it",
+      "Never change another person's entry, even if it is incorrect"
+     ],
+     "a": 3,
+     "why": "ممنوع تغيّر مدخل حد تاني حتى لو غلط — التصحيح بيكون بمدخل جديد موقّع منك انت."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which pen does the lecture specify for documentation?",
+     "o": [
+      "A pencil, so errors can be corrected",
+      "Any colored pen the nurse prefers",
+      "A permanent-ink pen, black preferred because it photocopies well",
+      "A blue erasable pen"
+     ],
+     "a": 2,
+     "why": "قلم حبر دائم، والأسود أفضل لأنه بيتصور كويس — والقلم الرصاص ممنوع لأنه بيتشال."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "The five elements of effective documentation are:",
+     "o": [
+      "Diagnosis, intervention, evaluation, planning and assessment",
+      "Common vocabulary, legibility, abbreviations and symbols, organization and accuracy",
+      "Kardex, flow sheet, progress notes, discharge summary and MAR",
+      "Summary report, rounds, telephone orders and incident report"
+     ],
+     "a": 1,
+     "why": "خمسة: لغة مشتركة · وضوح · اختصارات ورموز مسموحة · تنظيم · دقة. الأربعة التانية في السؤال هي أشكال السجلات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Regarding abbreviations and symbols, the nurse should:",
+     "o": [
+      "Use only the facility's approved list and avoid ones that can be misunderstood",
+      "Invent short forms to save time",
+      "Use any abbreviation she learned in nursing school",
+      "Avoid abbreviations completely in all records"
+     ],
+     "a": 0,
+     "why": "كل مؤسسة عندها ليستة اختصارات ورموز مسموحة، والرجوع ليها إلزامي، والاختصار المفهوم غلط بيتجنب."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Legibility means that whatever is charted must be:",
+     "o": [
+      "Easily readable, with no chance of error; print if handwriting is not readable",
+      "Written in capital letters only",
+      "Written in the nurse's own shorthand",
+      "Typed on a computer in every case"
+     ],
+     "a": 0,
+     "why": "أي حاجة تتكتب لازم تكون مقروءة من غير أي احتمال خطأ — ولو الخط مش مقروء اكتب بالطباعة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Under organization, medications must be charted:",
+     "o": [
+      "Before they are given, as a plan",
+      "Immediately after administration, to avoid errors",
+      "At the end of the shift with the summary report",
+      "Only if the patient has a reaction"
+     ],
+     "a": 1,
+     "why": "سجّل الدواء بعد إعطائه على طول. وكمان ابدأ كل مدخل بالتاريخ والوقت، واكتب التقييم والملاحظات والتدخلات بالترتيب الزمني، ووقّع بعد كل مدخل."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which of these belongs to accuracy in documentation?",
+     "o": [
+      "Using as few words as possible, even if unclear",
+      "Writing the nurse's opinion about the patient's personality",
+      "Objective data, correct spelling and grammar, and reading the previous shift's notes",
+      "Leaving out findings that the nurse did not check"
+     ],
+     "a": 2,
+     "why": "الدقة: بيانات موضوعية وإملاء ونحو صح وجمل كاملة، تفريق مين عمل إيه، وقراءة ملاحظات الشيفت اللي فات والتعليق عليها لاستمرارية الرعاية."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The Kardex is:",
+     "o": [
+      "A detailed legal report of every procedure",
+      "The record of medications given",
+      "The discharge instructions given to the client",
+      "A summary worksheet of basic client information used during the shift and at change of shift"
+     ],
+     "a": 3,
+     "why": "الكاردكس ورقة ملخص لمعلومات المريض الأساسية، بتتستخدم طول الشيفت وفي التسليم، وممكن تكون بالكمبيوتر."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Flow sheets are used to:",
+     "o": [
+      "Summarize the illness and the course of care at discharge",
+      "Report an unusual occurrence to administration",
+      "Record dates and times in columns to show assessment and interventions and track changes in condition",
+      "List the client's medications only"
+     ],
+     "a": 2,
+     "why": "ورقة المتابعة أعمدة بالتاريخ والوقت للتقييم والتدخلات — عشان تغيّر الحالة يبان بسهولة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which form documents the client's condition, problems, interventions, response and achievement of outcomes?",
+     "o": [
+      "Kardex",
+      "Discharge summary",
+      "Incident report",
+      "Nurses' progress notes"
+     ],
+     "a": 3,
+     "why": "الـ progress notes بتركز على الحالة والمشاكل والتدخلات والاستجابة وتحقيق النتائج. ملخص الخروج بيلخص المرض ومسار الرعاية."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The discharge summary includes all of these EXCEPT:",
+     "o": [
+      "The complete shift-by-shift hand-over reports",
+      "The client's status at admission and discharge",
+      "Resolved problems and continuing care needs",
+      "Client instructions about medications, diet and follow-up"
+     ],
+     "a": 0,
+     "why": "ملخص الخروج: حالة المريض عند الدخول والخروج، ملخص الرعاية، نتائج التدخل والتعليم، المشاكل اللي اتحلت واللي لسه، وتعليمات الأدوية والأكل والنشاط والمتابعة — والأصل في الملف والمريض بياخد نسخة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "An incident report (occurrence report) is filed to:",
+     "o": [
+      "Punish the caregiver who made the mistake",
+      "Protect the client by informing administration, so risk management can prevent a repeat",
+      "Replace the entry in the nurse's progress notes",
+      "Document routine care given during the shift"
+     ],
+     "a": 1,
+     "why": "الأخلاق المهنية بتطلب التقرير لحماية المريض مش لمعاقبة الممرض؛ والتقرير بيبلغ الإدارة وrisk management عشان يمنعوا تكراره."
+    }
+   ]
   }
  }
 }
