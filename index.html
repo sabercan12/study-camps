@@ -7386,6 +7386,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .c2-ended{background:#1a2318;border-color:#3a4a2e;color:#c9d8a8}
   html[data-sz-theme="dark"] .c2-ok{color:#8fe0b4}
   html[data-sz-theme="dark"] .c2-err{color:#ff9d94}
+  #sz-c3{position:fixed;inset:0;z-index:2147482950;background:#f4f8f6;display:none;flex-direction:column;direction:rtl;font-family:inherit}
+  #sz-c3.is-open{display:flex}
+  .c3-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #dfeae3;flex:0 0 auto}
+  .c3-top strong{font-size:14.5px;color:#0f5132;font-weight:800}
+  .c3-x{margin-inline-start:auto;border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:7px 12px;min-height:36px}
+  .c3-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 48px}
+  .c3-sum{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+  .c3-sum p{margin:4px 0 0;font-size:11.5px;color:#6b8b7d;line-height:1.8}
+  .c3-day{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+  .c3-dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .c3-dh strong{font-size:13px;color:#0f5132;font-weight:800}
+  .c3-dh span{font-size:11px;color:#6b8b7d;font-weight:700;white-space:nowrap}
+  .c3-li{display:flex;gap:8px;align-items:baseline;margin:7px 0 0;font-size:12px;color:#12312a;line-height:1.6}
+  .c3-li b{font-weight:800;color:#7d9a8f;font-size:11px;min-width:16px}
+  .c3-li i{font-style:normal;font-size:10.5px;color:#6b8b7d;white-space:nowrap}
+  .c3-rest{font-size:11.5px;color:#6b8b7d;margin:8px 0 0}
+  html[data-sz-theme="dark"] #sz-c3{background:#0b1512}
+  html[data-sz-theme="dark"] .c3-top{background:#0f1d18;border-bottom-color:#1e3a30}
+  html[data-sz-theme="dark"] .c3-top strong{color:#a8e6c8}
+  html[data-sz-theme="dark"] .c3-x{background:#12281f;border-color:#2b5443;color:#a8e6c8}
+  html[data-sz-theme="dark"] .c3-sum,html[data-sz-theme="dark"] .c3-day{background:#0f1d18;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .c3-dh strong{color:#a8e6c8}
+  html[data-sz-theme="dark"] .c3-li{color:#e4f1e9}
+  html[data-sz-theme="dark"] .c3-sum p,html[data-sz-theme="dark"] .c3-dh span,html[data-sz-theme="dark"] .c3-li i,html[data-sz-theme="dark"] .c3-rest{color:#a9c4b7}
 </style>
 <script>
 (function () {
@@ -7418,6 +7442,64 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
   function ended(c) { return !!c.end && todayISO() > c.end; }
+  function campSubs(c) {
+    var list = (c.subjects && c.subjects.length) ? c.subjects.slice() : String(c.subject || '').split(/\s*[+,]\s*/);
+    return list.map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+  }
+  /* محاضرات مواد المعسكر بعناوينها الرسمية، مقسومة على أيامه */
+  function campDays(c) {
+    var subs = campSubs(c), idx = subs.map(function (n) { return SUBJ.indexOf(n); }).filter(function (i) { return i >= 0; });
+    var L = window.__szLec || {}, items = [];
+    for (var k in L) { if (idx.indexOf(L[k][0]) >= 0) items.push({ key: k, si: L[k][0], no: L[k][1], t: L[k][2] }); }
+    items.sort(function (a, b) { return (a.si - b.si) || (a.no - b.no); });
+    var start = c.start || todayISO(), total = Math.max(1, parseInt(c.days || '1', 10)), days = [];
+    for (var i = 0; i < total; i++) days.push({ date: addDays(start, i), list: [] });
+    var at = 0;
+    for (i = 0; i < total && at < items.length; i++) {
+      var take = Math.ceil((items.length - at) / (total - i));
+      for (var j = 0; j < take && at < items.length; j++) days[i].list.push(items[at++]);
+    }
+    return { days: days, items: items, subs: subs };
+  }
+  function openCamp(c) {
+    var p = document.getElementById('sz-c3');
+    if (!p) {
+      p = document.createElement('div');
+      p.id = 'sz-c3';
+      p.innerHTML = '<div class="c3-top"><strong id="c3-title"></strong><button type="button" class="c3-x" id="c3-x">\u2192 رجوع</button></div><div class="c3-body" id="c3-body"></div>';
+      document.body.appendChild(p);
+      p.querySelector('#c3-x').addEventListener('click', function () { p.classList.remove('is-open'); try { document.documentElement.style.overflow = ''; } catch (e) {} });
+    }
+    var d = campDays(c);
+    p.querySelector('#c3-title').textContent = c.name || 'المعسكر';
+    var b = p.querySelector('#c3-body');
+    b.innerHTML = '';
+    var sum = el('div', 'c3-sum');
+    sum.appendChild(el('div', 'c3-name', ''));
+    var st = el('p', null, 'من ' + arDate(c.start) + ' لـ ' + arDate(c.end) + ' \u00b7 ' + arNum(d.days.length) + ' أيام \u00b7 ' + d.subs.join(' + '));
+    sum.appendChild(st);
+    sum.appendChild(el('p', null, 'المحاضرات: ' + arNum(d.items.length) + ' \u00b7 متقسمة على الأيام بالترتيب، وكل يوم بياخد اللي بعده.'));
+    b.appendChild(sum);
+    d.days.forEach(function (day, i) {
+      var sec = el('div', 'c3-day');
+      var dh = el('div', 'c3-dh');
+      dh.appendChild(el('strong', null, 'اليوم ' + (i + 1) + ' \u2014 ' + arDate(day.date)));
+      dh.appendChild(el('span', null, day.list.length ? (day.list.length + ' محاضرات') : 'يوم راحة'));
+      sec.appendChild(dh);
+      if (!day.list.length) sec.appendChild(el('div', 'c3-rest', 'مفيش محاضرات في اليوم ده.'));
+      day.list.forEach(function (it, n) {
+        var li = el('div', 'c3-li');
+        li.appendChild(el('b', null, String(n + 1)));
+        var sp = el('span', null, it.t);
+        li.appendChild(sp);
+        li.appendChild(el('i', null, SUBJ[it.si] || ''));
+        sec.appendChild(li);
+      });
+      b.appendChild(sec);
+    });
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+  }
 
   function paint() {
     var host = document.getElementById('sz-home-cards');
@@ -7446,7 +7528,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var tx = el('div');
       tx.style.cssText = 'flex:1;min-width:0';
       tx.appendChild(el('div', 'c2-name', c.name || 'معسكر'));
-      tx.appendChild(el('div', 'c2-sub', (c.subject || '') + (c.days ? ' \u00b7 ' + arNum(c.days) + ' أيام' : '')));
+      tx.appendChild(el('div', 'c2-sub', campSubs(c).join(' + ') + (c.days ? ' \u00b7 ' + arNum(c.days) + ' أيام' : '')));
       var meta = el('div', 'c2-meta');
       meta.appendChild(document.createTextNode('من ' + arDate(c.start) + ' لـ ' + arDate(c.end) + ' \u00b7 '));
       var cnt = el('span', 'c2-cnt', 'انضم ' + arNum(count));
@@ -7456,8 +7538,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (isEnd) {
         t.appendChild(el('span', 'c2-ended', 'انتهى'));
       } else if (joined) {
-        var b = el('button', 'c2-btn', 'انضممت \u2713');
-        b.type = 'button'; b.disabled = true;
+        var b = el('button', 'c2-btn', 'خطة المعسكر');
+        b.type = 'button';
+        b.addEventListener('click', function () { openCamp(c); });
         t.appendChild(b);
       } else {
         var jb = el('button', 'c2-btn', 'انضم');
@@ -7498,7 +7581,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var m = js(JOINED) || {};
         m[c.id] = Date.now();
         lss(JOINED, JSON.stringify(m));
-        btn.textContent = 'انضممت \u2713';
+        btn.textContent = 'خطة المعسكر';
+        btn.disabled = false;
+        btn.onclick = function () { openCamp(c); };
         var ok = el('div', 'c2-ok', 'طلبك وصل. العدد الرسمي بيتحدّث بعد المزامنة (دقايق).');
         if (!row.querySelector('.c2-ok')) row.appendChild(ok);
       } else {
@@ -7539,9 +7624,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       box.innerHTML = '';
       var wrap = el('div');
       wrap.style.cssText = 'margin-top:8px;background:#fff;border:1px solid #b7dcc8;border-radius:14px;padding:12px';
-      var sel = document.createElement('select');
-      sel.style.cssText = 'width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px;background:#fff;margin-bottom:8px';
-      SUBJ.forEach(function (s, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = s; sel.appendChild(o); });
+      var picked = {};
+      var sel = el('div', '');
+      sel.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px';
+      var chips = [];
+      SUBJ.forEach(function (s, i) {
+        var ch = el('button', '', s);
+        ch.type = 'button';
+        ch.style.cssText = 'border:1px solid #b7dcc8;background:#fff;color:#0f5132;border-radius:99px;padding:7px 11px;font:inherit;font-size:12px;font-weight:700';
+        ch.addEventListener('click', function () {
+          picked[i] = !picked[i];
+          ch.style.background = picked[i] ? '#0f5132' : '#fff';
+          ch.style.color = picked[i] ? '#fff' : '#0f5132';
+        });
+        chips.push(ch);
+        sel.appendChild(ch);
+      });
       wrap.appendChild(sel);
       var nm = document.createElement('input');
       nm.placeholder = 'اسم المعسكر (مثال: معسكر الفسيولوجي)';
@@ -7578,14 +7676,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var name = String(nm.value || '').replace(/\s+/g, ' ').trim();
         var d = Math.max(1, Math.min(60, parseInt(days.value || '3', 10)));
         var s = st.value || todayISO();
+        var subs = SUBJ.filter(function (_, i) { return picked[i]; });
         if (name.length < 3) { msg.style.color = '#b3261e'; msg.textContent = 'اكتب اسم للمعسكر.'; return; }
+        if (!subs.length) { msg.style.color = '#b3261e'; msg.textContent = 'اختار مادة واحدة على الأقل.'; return; }
         send.disabled = true;
         fetch(WEB3, {
           method: 'POST', mode: 'cors', cache: 'no-store',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             access_key: KEY3, subject: 'معسكرات المذاكرة — إدارة: معسكر', from_name: 'معسكرات المذاكرة',
-            'الموضوع': SUBJ[parseInt(sel.value || '0', 10)] || '', 'اسم المعسكر': name,
+            'الموضوعات': subs.join(', '), 'الموضوع': subs[0], 'اسم المعسكر': name,
             'الأيام': String(d), 'البداية': s, 'النهاية': addDays(s, d - 1), 'جهاز': 'admin',
             'الوقت': new Date().toISOString()
           })
