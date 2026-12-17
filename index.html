@@ -3952,6 +3952,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-pl-li:before{content:'•';position:absolute;inset-inline-start:0;color:#8fb3a4}
   .sz-pl-meta{font-size:11.5px;color:#6b8b7d;margin:4px 0 0}
   .sz-pl-total{font-size:13px;font-weight:800;color:#0f5132;margin:0 0 10px}
+  .sz-pl-day{font-size:12.5px;font-weight:800;color:#0f5132;margin:12px 0 2px;padding-top:10px;border-top:1px dashed #dfeae3}
+  .sz-pl-day:first-of-type{margin-top:8px;padding-top:0;border-top:0}
   #sz-share-btn{width:100%;min-height:48px;border-radius:14px;border:0;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
   #sz-share-btn:disabled{opacity:.6}
   .sz-pl-note{font-size:11.5px;color:#6b8b7d;line-height:1.8;margin:8px 0 0}
@@ -3960,6 +3962,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .sz-pl-sec.late{background:#221912;border-color:#4a3524}
   html[data-sz-theme="dark"] .sz-pl-sec h3{color:#a8e6c8}
   html[data-sz-theme="dark"] .sz-pl-sub{color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-pl-day{color:#a8e6c8;border-top-color:#1e3a30}
   html[data-sz-theme="dark"] .sz-pl-li,html[data-sz-theme="dark"] .sz-pl-meta,html[data-sz-theme="dark"] .sz-pl-note{color:#a9c4b7}
 </style>
 <script>
@@ -4114,8 +4117,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var byD = {}, dts = [];
       d.later.forEach(function (x) { var dd = d.plan[x]; if (!byD[dd]) { byD[dd] = []; dts.push(dd); } byD[dd].push(x); });
       dts.sort().forEach(function (dd) {
-        s4.appendChild(el('p', 'sz-pl-sub', arDate(dd)));
+        s4.appendChild(el('p', 'sz-pl-day', arDate(dd)));
         s4.appendChild(el('p', 'sz-pl-meta', cnt(byD[dd].length) + ' · حوالي ' + dur(byD[dd].length * MIN_PER_LECTURE)));
+        bySubject(byD[dd]).forEach(function (g) {
+          s4.appendChild(el('div', 'sz-pl-sub', g.name));
+          g.items.slice(0, 6).forEach(function (n) { s4.appendChild(el('p', 'sz-pl-li', n)); });
+          if (g.items.length > 6) s4.appendChild(el('p', 'sz-pl-meta', 'و' + (g.items.length - 6) + ' كمان من نفس المادة'));
+        });
       });
       b.appendChild(s4);
     }
