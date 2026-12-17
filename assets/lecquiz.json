@@ -1862,6 +1862,272 @@
     }
    ]
   },
+  "assets/summaries/biochem-lecture-08-minerals.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٩: Minerals",
+   "source": "W09 Minerals .pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Minerals that the body needs in amounts more than 100 mg/day are called:",
+     "o": [
+      "Trace minerals",
+      "Vitamins",
+      "Macro-minerals",
+      "Amino acids"
+     ],
+     "a": 2,
+     "why": "المحاضرة بتقسم المعادن حسب الكمية: الماكرو (أكتر من ١٠٠ مجم في اليوم) زي الصوديوم والكالسيوم والفوسفور، والتريس (أقل من ١٠٠ مجم) زي الحديد والزنك."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of the following is a trace mineral?",
+     "o": [
+      "Calcium",
+      "Sodium",
+      "Phosphorus",
+      "Iron"
+     ],
+     "a": 3,
+     "why": "الحديد من المعادن النادرة (tris) لأن الجسم محتاجه بأقل من ١٠٠ مجم في اليوم، أما الكالسيوم والصوديوم والفوسفور فماكرو."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which pair of minerals functions mainly in acid-base balance, osmosis, fluid regulation and nerve impulse conduction?",
+     "o": [
+      "Sodium and potassium",
+      "Calcium and phosphorus",
+      "Iron and copper",
+      "Zinc and magnesium"
+     ],
+     "a": 0,
+     "why": "الوظايف التنظيمية زي توازن الحمض والقاعدة والأسمومية وتوصيل الإشارات العصبية بتقوم بيها الصوديوم والبوتاسيوم مع بعض."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Zinc and sulfur have a structural role in:",
+     "o": [
+      "Bone and teeth",
+      "Hemoglobin",
+      "Hair, skin and nails",
+      "Cell membranes"
+     ],
+     "a": 2,
+     "why": "الوظايف البنائية: الكالسيوم والفوسفور للعضم والأسنان، والحديد للهيموجلوبين، والزنك والكبريت للشعر والجلد والأظافر."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Calcium is important for all of the following EXCEPT:",
+     "o": [
+      "Formation of strong bone and teeth",
+      "Normal function of nervous system and muscles",
+      "Blood clotting",
+      "Formation of hemoglobin"
+     ],
+     "a": 3,
+     "why": "تكوين الهيموجلوبين وظيفة الحديد مش الكالسيوم. الكالسيوم للعضم والأسنان ووظايف الأعصاب والعضلات وتخثر الدم."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A poor intake of calcium increases the risk of:",
+     "o": [
+      "Osteoporosis later in life",
+      "Dental caries",
+      "Anemia",
+      "Goitre"
+     ],
+     "a": 0,
+     "why": "قلة الكالسيوم بتضعف صحة العضم وبتزوّد خطر هشاشة العظام (osteoporosis) بعدين في الحياة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "High doses of calcium supplements cause:",
+     "o": [
+      "Constipation",
+      "Dental fluorosis",
+      "Diarrhea and abdominal pain",
+      "Kidney stones"
+     ],
+     "a": 2,
+     "why": "الجرعات العالية من مكملات الكالسيوم بتعمل إسهال ومغص في البطن، زي ما المحاضرة بتقول."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Phosphorus is essential for:",
+     "o": [
+      "Hemoglobin synthesis",
+      "Structure of bone, cell membrane and energy metabolism",
+      "Blood clotting",
+      "Nerve impulse conduction only"
+     ],
+     "a": 1,
+     "why": "الفوسفور بيدخل في بناء العضم والأسنان وغشاء الخلية، وكمان في تمثيل الطاقة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "A good dietary source of potassium is:",
+     "o": [
+      "Table salt",
+      "White bread",
+      "Smoked fish",
+      "Bananas, dried fruits and green leafy vegetables"
+     ],
+     "a": 3,
+     "why": "البوتاسيوم في الفواكه زي الموز والفواكه المجففة والتوت، والخضار الورقي زي البروكلي والسبانخ، واللحوم والمكسرات والبقول."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Most of the sodium in the diet comes from:",
+     "o": [
+      "Salt added during processing, preparation, preservation and serving",
+      "Raw foods naturally",
+      "Drinking water",
+      "Fruits and vegetables"
+     ],
+     "a": 0,
+     "why": "الطعام الطازج فيه صوديوم قليل جدًا؛ أغلب الصوديوم بييجي من الملح اللي بيتضاف في التصنيع والتحضير والحفظ والتقديم، زي الجبن والسمك المدخن."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Consuming too much sodium increases the risk of:",
+     "o": [
+      "Dental caries",
+      "Osteoporosis",
+      "High blood pressure, heart disease and stroke",
+      "Anemia"
+     ],
+     "a": 2,
+     "why": "زيادة الصوديوم بترفع ضغط الدم، والضغط العالي مرتبط بزيادة خطر أمراض القلب والجلطات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Fluoride is essential for:",
+     "o": [
+      "Strong teeth and protection against dental caries",
+      "Bone marrow function",
+      "Hemoglobin formation",
+      "Nerve conduction"
+     ],
+     "a": 0,
+     "why": "الفلورايد بيدخل في تكوين أسنان قوية وبيحمي من تسوس الأسنان، ومصادره مية الشرب والشاي والسمك ومعجون الأسنان."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Consuming too much fluoride causes:",
+     "o": [
+      "Osteoporosis",
+      "Dental caries",
+      "Dental fluorosis (mottling or discoloration of teeth)",
+      "Anemia"
+     ],
+     "a": 2,
+     "why": "زيادة الفلورايد بتعمل تبقع وتغير لون الأسنان، وده اسمه dental fluorosis."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Too much iron is extremely toxic to tissues because it:",
+     "o": [
+      "Blocks calcium absorption",
+      "Promotes the formation of free radicals",
+      "Raises blood pressure",
+      "Causes dental fluorosis"
+     ],
+     "a": 1,
+     "why": "الحديد الزايد سام جدًا لأنه بيحرّض تكوين الشقوق الحرة، وممكن كمان يعمل إمساك وغثيان وترجيع."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "A lack of iron causes anemia, whose symptoms include:",
+     "o": [
+      "Bleeding gums",
+      "Bone deformities",
+      "Mottled teeth",
+      "Tiredness, lack of energy, weakness and poor concentration"
+     ],
+     "a": 3,
+     "why": "نقص الحديد بيقلل قدرة الدم على حمل الأكسجين، فالأعراض: تعب وقلة طاقة وضعف عام وضعف تركيز."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Heme iron is found in:",
+     "o": [
+      "Meat, fish and poultry",
+      "Beans, spinach and grains",
+      "Dairy products",
+      "Tea and coffee"
+     ],
+     "a": 0,
+     "why": "الحديد الهيمي في اللحوم والسمك والدواجن، أما النباتات (بقول، سبانخ، حبوب، مكسرات) والبيض والألبان ففيها حديد غير هيمي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following helps the absorption of non-heme iron?",
+     "o": [
+      "Tea",
+      "Coffee",
+      "Vitamin C",
+      "Phytates"
+     ],
+     "a": 2,
+     "why": "فيتامين C بيساعد على امتصاص الحديد غير الهيمي، أما الشاي والقهوة والمركبات النباتية (phytates) فبيقللوا امتصاصه."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Hepcidin is produced by hepatocytes when iron stores are full, and high levels of it:",
+     "o": [
+      "Increase intestinal iron absorption",
+      "Block intestinal iron absorption and macrophage iron recycling",
+      "Increase transferrin saturation",
+      "Have no effect on absorption"
+     ],
+     "a": 1,
+     "why": "الهيبسيدين هو المنظم الأساسي لاتزان الحديد: مستوياته العالية بتقفل امتصاص الحديد من الأمعاء وإعادة تدويره من الماكروفاج، وده بيعمل أنيميا."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Serum ferritin is used as:",
+     "o": [
+      "A direct measure of hemoglobin",
+      "A marker of calcium status",
+      "A measure of transferrin saturation",
+      "An indirect marker of the total amount of iron stored in the body"
+     ],
+     "a": 3,
+     "why": "الفيريتين هو بروتين التخزين اللي بيشيل لحد ٤٥٠٠ ذرة حديد، ومستواه في الدم مؤشر غير مباشر على إجمالي مخزون الحديد في الجسم."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "When pancreatic beta cells are loaded with hemosiderin, the result is:",
+     "o": [
+      "Anemia",
+      "Diabetes",
+      "Osteoporosis",
+      "Dental fluorosis"
+     ],
+     "a": 1,
+     "why": "خلايا بيتا في البنكرياس لما بتتملي هيموسيدرين مابتعرفش تنتج أو تخزن أنسولين كفاية، فالنتيجة سكري."
+    }
+   ]
+  },
   "assets/summaries/physio-blood-3-blood-groups-v1.pdf": {
    "title": "فسيولوجي — المحاضرة ٤: Blood 3 — Blood Groups",
    "source": "W04 blood 3.pptx",
