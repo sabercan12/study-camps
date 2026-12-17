@@ -3929,5 +3929,306 @@ try { localStorage.removeItem('camps3.study.v1'); } catch (e) {}
   #sz-hdr-links .sz-rank-btn .sz-hdr-lb{font-size:11.5px;line-height:1.2;margin-top:2px}
   html[data-sz-theme="dark"] #sz-daily-card .d-ic{background:#153328;color:#a8e6c8}
 </style>
+<style id="sz-plan-css">
+  /* خطة النهاردة + كارت المشاركة */
+  #sz-plan-panel{position:fixed;inset:0;z-index:99994;display:none;flex-direction:column;background:#eef4f0}
+  #sz-plan-panel.is-open{display:flex}
+  .sz-pl-sec{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+  .sz-pl-sec h3{margin:0 0 6px;font-size:14px;color:#0f5132;font-weight:800}
+  .sz-pl-sec.late{border-color:#f0c9a8;background:#fff8f1}
+  .sz-pl-sec.late h3{color:#8a3b0b}
+  .sz-pl-sub{font-size:12.5px;font-weight:700;color:#12312a;margin:8px 0 2px}
+  .sz-pl-li{font-size:12px;color:#4a6572;line-height:1.7;margin:0;padding-inline-start:12px;position:relative}
+  .sz-pl-li:before{content:'•';position:absolute;inset-inline-start:0;color:#8fb3a4}
+  .sz-pl-meta{font-size:11.5px;color:#6b8b7d;margin:4px 0 0}
+  .sz-pl-total{font-size:13px;font-weight:800;color:#0f5132;margin:0 0 10px}
+  #sz-share-btn{width:100%;min-height:48px;border-radius:14px;border:0;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  #sz-share-btn:disabled{opacity:.6}
+  .sz-pl-note{font-size:11.5px;color:#6b8b7d;line-height:1.8;margin:8px 0 0}
+  html[data-sz-theme="dark"] #sz-plan-panel{background:#0b1512}
+  html[data-sz-theme="dark"] .sz-pl-sec{background:#0f1d18;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-pl-sec.late{background:#221912;border-color:#4a3524}
+  html[data-sz-theme="dark"] .sz-pl-sec h3{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pl-sub{color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-pl-li,html[data-sz-theme="dark"] .sz-pl-meta,html[data-sz-theme="dark"] .sz-pl-note{color:#a9c4b7}
+</style>
+<script>
+/* خطة النهاردة: ترتيب اللي فاضل — المتأخر الأول، وبعده النهاردة، وبعده أقرب يوم جاي،
+   مجموعة بالمادة، ومعاها عدد المحاضرات والوقت التقريبي. وكارت مشاركة بيتعمل جوّه
+   الصفحة (canvas) وبيتبعت من شير الموبايل، ولو مش متاح بيتنزّل صورة.
+   كله من نفس مفاتيح التطبيق على الجهاز: مفيش سيرفر ومفيش حساب. */
+(function () {
+  var PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1', STREAK = 'camps3.streak.v1', VIS = 'camps3.visitor.v1';
+  var JOIN = 'https://sabercan12.github.io/study-camps/?k=vs5p4p4bapkzsd5qsvsdktypqgc2dntf8qryc8dc';
+  var MIN_PER_LECTURE = 20;
+  var SUBJ = ['بيوكيمستري وتغذية', 'فسيولوجي', 'أناتومي (نظري)', 'مايكروبيولوجي ومكافحة العدوى', 'أساسيات التمريض (نظري)', 'أخلاقيات المهنة والتشريعات', 'لغة إنجليزية'];
+  var LEC = {"1CvStWEEhOiVALksJrrBM-iU2uFDus8ef":[0,1,"Lecture 1_BIO"],"16P8XzIzWyDfJdDOVFLi0ZWgCge9o5pok":[0,3,"Lecture 2 Amino acids and Proteins I"],"1s4Ii3aUEGHO_hCPFLOj_nsShkAl9tKZH":[0,4,"Lecture 3 Amino acids and Proteins"],"1GM2QSQiEXeSwgXKCs3HS82WBiDpl9__0":[0,5,"lecture 4-  Lipid Chemistry"],"18vBQmTr043qs7bLSIvx-7HHc26ogTZ71":[0,6,"Lecture 5- Nutrition Principles"],"1KNg1y8ClaGW9pFYEgljx0BYUSpXCZzUz":[0,7,"L-6- Nutrition assessment"],"1iq55Thps9FGtWpBzla07LwBEI6Oxmn4V":[0,8,"7- Vitamins"],"1z7RbLezKCHF0OCMkyIOdg3ktJPtZjTh4":[0,9,"Minerals"],"1wX0tzQgVS3eLUkA8eYnIuxar80NI2AOq":[0,10,"Lecture 10- Nutrition in obesity"],"1QTJjqMUKkTDQNnFaOQCXF-dZCi4rd5Q6":[0,11,"Week-11 Nutrition in DM"],"11n0eA3g2HQkZGCeUVkk9TQ3iu6U_muHT":[1,1,"introduction.pptx"],"11qfvNqAizzm6nqoml_1Jha_IIrAorf9v":[1,2,"book 1.docx"],"1PI8QWuiccB7noFaTxaOmvEEhVsveEvs_":[1,2,"introduction 2.pptx"],"1boEFeXuV2cp4x3I5dJwgZnRpCq3jmTcE":[1,3,"blood 2.pptx"],"1Bb9zIIoZ7IcPvLB3B_RysqY_ApZXIpXc":[1,3,"book 1"],"1yDsIbzeIxHd56gTjKF5OcO2MQ-r6p47w":[1,3,"book 2"],"1ylXB45tnzkmbZI6xdZJGalJmXR-gE_-h":[1,4,"blood 3.pptx"],"1zhwG09LZwWpPTlEcHpK_I9Fz1ioj33Xs":[1,5,"CVS BOOK 3"],"1jlOVUwA_0Ewx5Ox8Zi2oLB_plVXMum2c":[1,5,"cvs.pptx"],"1AJVV44A12QXvpTOV7kuj6EUs_Rh5zmyj":[1,8,"nervous system.pptx"],"19nAOVoiglY2RwtvYnUyECN8lK3FYhbeP":[1,9,"endocrine1.pptx"],"1wz65StEeIv8_Z-F8xDfepovD6o3GzbcG":[1,9,"endocrine2.pptx"],"1faa5N3UfSzowb-CnQm3B5tuHdQaQWqiH":[1,10,"book5"],"1hAZ062Pz8l5QtYhwvzUDUaMjnGsXVwuK":[1,10,"respiratory system.pptx"],"1W1KoASihVXNjOiJ65xH7_UoLa8OhmYt6":[1,11,"digestive system.pptx"],"1sLAolrBRuj-tkb9ZBBNleax0TryxTXYQ":[2,3,"Musculoskeletal system"],"1DUTpqI322PWSwCqgZLrXPeEh4hZUSoej":[2,3,"Digestive system"],"1P1Y5izJuAoaDL61OKmwOLy6gYTtaxqz3":[2,7,"Cardiovascular system"],"1B7ARSH6G6bAGBUkNInnn7aTJ-a3VpRKV":[2,7,"Respiratory system"],"13h41jkRvetpcynzzmHVvuXMoC40ms4ki":[2,8,"Urinary system"],"1sGHEaQSLdl_2BlIRL5OnRwdIA-yecE8N":[2,8,"Genital system"],"1s_M2xcc3g3Vdy1cEMh8gVpv5t1EefHt-":[2,9,"Endocrine system"],"1wAxL6WgOKOMJPmd1hdYzE8YAW_GNgKDA":[2,10,"Nervous system"],"1R9VeqCT7FSEpYdfe7yiRRnN9ryfli9BI":[3,1,"Lecture 1--Microbiology--Nursing"],"1kom936yDr9YNmi4iNYkpzAz4FEmOPu5E":[3,1,"Question bank lecture-1"],"1ufGeO7tcTQPPnh1GEchf5Df1snJoEQ5T":[3,2,"Lecture 2--Microbiology--Nursing"],"1iNs2WkZyJcYpdPza2AyPnM9xSh_2HqVw":[3,2,"Question bank lecture 2"],"1OU73bBZx20j_M3kRDmlu8eF91AyMQBxx":[3,3,"Lecture 3--Microbiology--Nursing"],"1ngBi6SL71XmbMkVIoxsRq-ZpoiQlmZSD":[3,4,"Lecture 4---Nursing---Immunology-1"],"1uMXpcxKcTKurZ3i6O9XcMg-srDGiyO2w":[3,4,"Question bank lectures 4+5 ---consized"],"1HmZI-9BPS9ghzUxlSL8NtfWk2XtS-S4i":[3,5,"Lecture 5---Nursing---Immunology-2"],"1Jt-OIZbYuWg8JtWfOt7PKkHOQojHUaQI":[3,6,"Lecture 6---Nursing---Chain of Infection + G+ve bacteria"],"1_PQaEVcIDrqCTPqDBWpdcr5Vl60BhsPx":[3,7,"Lecture 7---Nursing---G-ve bacteria"],"1aUsQNdE98weBBjfhLQkgPLuemyt0TcY0":[3,8,"Lecture 8---Nursing---Virology"],"1VouZcVL2eAx8of7hMbzGw0QVnafZXL3z":[3,9,"Lecture 9---Nursing---Antibiotics, Resistance, Disinfectants, sterilization"],"1-ne61-f0Dh7Cq85WIJWPJRu_N87aRCgb":[3,10,"Lecture 10---Nursing---sterilization"],"1sp450AAFl61m6jqM-pRZuVdS_yKxmRUf":[3,11,"lecture 11 HAIs"],"16Je3XqWtBavyf31lOqHqHRpW5ZSVyBnp":[3,12,"lecture 12 Sampling"],"1_o4y0Erq5Ub0Ayuw7tav__oL15HxiIB7":[4,1,"oreintation day -19"],"18s4qAxmX5v_OwFOjh_vepybUYNdjpRB7":[4,2,"introduction in nursing theory 1st"],"1tK66dW64vLH5lhFOG0xW9annALhxqocP":[4,3,"INFECTION CONTROL Lec2 (1)"],"1OEh-JrJ7LgjVkr6WdA-3CLKUzeuZ9qdO":[4,4,"Vital signs  3rd"],"1R44597cKPuKXFCNGB2bjKz4eviwzSTTm":[4,5,"Vital signs  3rd"],"1uZvWSLf3sRYIvIw6CdVp_FeriM_6qhFM":[4,6,"Basic Human Needs- L 5 - Students"],"1fgI_ckZIs_NI9ZB-sIRF-IqMUwTTtjpU":[4,7,"fund theory NURSING PROCESS.pdf"],"1vAHLnxd420pJFlXgO2W1X4jH83L2La1w":[4,8,"communication"],"1OQ0uJJDOnfI7OjNcJmMD9ql0V-OSUrhG":[4,9,"Documentation"],"12W0dYlC0hxD9mgcqm2uJ3cJAmLvSSKth":[4,10,"Pain"],"1CfHh3AbeMu8f2dXlSedx7qxRzOz_XiFv":[4,11,"health and wellness"],"1H4SYQhxMND7pf99hU5ikKhoS-bq_xrb2":[5,1,"Nursing_Ethics Lecture_1.pptx"],"1jFQ1htqFkLz6ljdfP2S9Ra1urq8dPHck":[5,2,"Nursing_Ethics_Lectures_1_and_2-v4.pptx"],"1m2MsZ5u9rShoOpqx838LluPh0bXI8EnR":[5,3,"Nursing_Ethics_Code_of_Ethics.pptx"],"1MEz0gAValqTHpLyGqYQ75xhxzF6vdjb3":[5,3,"Nursing_Ethics_Ethical_Principles.pptx"],"17mLthqHUjjUK5KZAhQKB8KbfMUhVPYe7":[5,4,"Nursing_Code_of_Ethics_Lecture.pptx"],"1h5Lyw7i2jnuGp4kJQm0i1scC3zvt7IgC":[5,5,"Nursing ethics lec 4"],"1B895mOp-lddFFbwrwozsnfJe-suY-2tF":[5,6,"Crimes and torts"],"1o3nXgJYswqYldc1omTLVE4WGFrUUs9U4":[5,7,"Negligence and malpractices"],"1wKVe-KbqrSO2aL0XAXaKoDl90faBQfeQ":[5,8,"Negligence and malpractices"],"1uGLQn-fdDdJGuTShMKTrMJ1bKhDqhMdk":[5,9,"Nursings rights and responsibilities 7TH.pptx"],"1AfGgomN-DMxVmfTZAsr8g_QwOw9o0qd8":[5,10,"Chapter (11) Informed consent and (12) Ethical issues"],"1VVRaLKGp1S08o5P72-BgejCBYDJziMV5":[5,11,"Chapter (9) Ethical dilemma and decision making.pptx"],"1n_dGkeSKVZjlXyu02F3B31Rv1F_iAN9Q":[6,1,"Copy of English Nursing 101 2nd grooup"],"1-R9VCQ_XdhRdHjnxFMaKHXahYN4WHgZH":[6,2,"First chapter"],"1PqFOd7uvXE4IHEYp85qM6ZGdeRj3RUNH":[6,3,"nursing-medical-terminology-quiz-v2 (1) (1)"],"1gGMZRCULdyH4iZod-05xkjNndJjwsF3E":[6,4,"Nursing_English_Chapter_and_Question_Bank"],"1cr0Uqs9Z0O9ZvX5qfoA2v3i9S6nBdOvv":[6,5,"English for Nursing 101 – Chapter 4 Patient Admission"],"1ZFfoaBMWT3myb8JgMdu-oisFAb7kAj1j":[6,6,"English_for_Nursing_Freshmen_Chapter_5_Triage + question bank"],"1EuD3BrZB21LGdWtxX9eFvwrJFNWV3lX7":[6,7,"English for Nursing Freshmen Lecture 6 Study Chapter (Pain)"],"1qR1CmQD4VFKF_X7MxSY7w0hvVJFlQxfx":[6,8,"Chapter7_Describing_Symptoms_Study_Chapter (1)"],"1ZEO7Sw4EL87etoEkUXrw5tViEi1ySWsQ":[6,9,"Nursing101_Lecture8_Study_Chapter"],"1WX04jDmEOEmrwb3CFKzHMv6EFR0oKiMT":[6,10,"Nursing101_Lecture9_Study_Chapter_with_Question_Bank"],"1HRJ5oUASg0KHTevsT65iUW0aqnEImXHU":[6,11,"Nursing101_Chapter_and_Question_Bank_Recovery_AI"]};
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function js(k, d) { try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function visitor() { var v = js(VIS, null); return (v && v.name && v.id) ? v : null; }
+  function todayKey() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function shift(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function arDate(iso) {
+    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    catch (e) { return iso; }
+  }
+  function arShort(iso) {
+    try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
+    catch (e) { return iso; }
+  }
+  function cnt(n) { return n === 0 ? 'مفيش محاضرات' : (n === 1 ? 'محاضرة واحدة' : (n === 2 ? 'محاضرتين' : n + ' محاضرات')); }
+  function dur(min) {
+    if (min < 60) return min + ' دقيقة';
+    var h = Math.floor(min / 60), m = min % 60;
+    return m ? (h + ' ساعة و' + m + ' دقيقة') : (h + ' ساعة');
+  }
+
+  function streak() {
+    var a = js(STREAK, []), set = {}, i;
+    if (!Array.isArray(a)) a = [];
+    for (i = 0; i < a.length; i++) set[a[i]] = 1;
+    var d = todayKey();
+    if (!set[d]) d = shift(d, -1);
+    var n = 0;
+    while (set[d]) { n++; d = shift(d, -1); }
+    return n;
+  }
+
+  function data() {
+    var plan = (js(PLAN, {}) || {}).plan || {};
+    var done = js(DONE, {}) || {};
+    var today = todayKey();
+    var ids = [], id;
+    for (id in plan) { if (plan[id]) ids.push(id); }
+    var total = ids.length, doneCount = 0, i;
+    for (i = 0; i < ids.length; i++) { if (done[ids[i]]) doneCount++; }
+
+    var dates = {}, d;
+    for (i = 0; i < ids.length; i++) { d = plan[ids[i]]; if (d) dates[d] = 1; }
+    var future = Object.keys(dates).filter(function (x) { return x > today; }).sort();
+    var nextDate = null;
+    for (i = 0; i < future.length; i++) {
+      var any = false;
+      for (var j = 0; j < ids.length; j++) { if (plan[ids[j]] === future[i] && !done[ids[j]]) { any = true; break; } }
+      if (any) { nextDate = future[i]; break; }
+    }
+
+    var late = [], tod = [], nxt = [];
+    for (i = 0; i < ids.length; i++) {
+      id = ids[i]; d = plan[id];
+      if (done[id]) continue;
+      if (d < today) late.push(id);
+      else if (d === today) tod.push(id);
+      else if (d === nextDate) nxt.push(id);
+    }
+    return { today: today, nextDate: nextDate, late: late, tod: tod, nxt: nxt, total: total, done: doneCount };
+  }
+
+  function bySubject(list) {
+    var out = [], map = {};
+    list.forEach(function (id) {
+      var info = LEC[id] || [9, 0, 'محاضرة'];
+      var k = info[0];
+      if (!map[k]) { map[k] = { name: SUBJ[k] || 'محاضرة', items: [] }; out.push(map[k]); }
+      map[k].items.push(info[2]);
+    });
+    out.forEach(function (g) { g.items.sort(); });
+    return out;
+  }
+
+  function panel() {
+    var p = document.getElementById('sz-plan-panel');
+    if (p) return p;
+    p = document.createElement('div');
+    p.id = 'sz-plan-panel';
+    p.setAttribute('dir', 'rtl');
+    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-pl-close">\u2192 رجوع</button><strong>خطة النهاردة</strong></div><div class="sz-d-body" id="sz-pl-body"></div>';
+    document.body.appendChild(p);
+    p.querySelector('#sz-pl-close').addEventListener('click', function () {
+      p.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
+    return p;
+  }
+
+  function group(list, label, cls) {
+    if (!list.length) return null;
+    var sec = el('div', 'sz-pl-sec' + (cls ? ' ' + cls : ''));
+    sec.appendChild(el('h3', null, label));
+    var mins = list.length * MIN_PER_LECTURE;
+    sec.appendChild(el('p', 'sz-pl-meta', cnt(list.length) + ' · حوالي ' + dur(mins)));
+    bySubject(list).forEach(function (g) {
+      sec.appendChild(el('div', 'sz-pl-sub', g.name));
+      g.items.slice(0, 6).forEach(function (n) { sec.appendChild(el('p', 'sz-pl-li', n)); });
+      if (g.items.length > 6) sec.appendChild(el('p', 'sz-pl-meta', 'و' + (g.items.length - 6) + ' كمان من نفس المادة'));
+    });
+    return sec;
+  }
+
+  function render() {
+    var b = panel().querySelector('#sz-pl-body');
+    b.innerHTML = '';
+    var d = data();
+
+    if (!d.total) {
+      var e1 = el('div', 'sz-pl-sec');
+      e1.appendChild(el('h3', null, 'لسه مفيش جدول'));
+      e1.appendChild(el('p', 'sz-pl-li', 'اختار موادك من تاب إعدادات، والخطة هتتبني لوحدها.'));
+      b.appendChild(e1);
+      return;
+    }
+
+    var head = el('div', 'sz-pl-sec');
+    head.appendChild(el('h3', null, 'ابدأ بإيه'));
+    var first = d.late.length ? 'المتأخر الأول' : (d.tod.length ? 'محاضرات النهاردة' : (d.nxt.length ? 'أقرب يوم جاي' : 'خلصت كله'));
+    head.appendChild(el('p', 'sz-pl-li', first === 'خلصت كله' ? 'مفيش حاجة فاضلة. خلصت كل المحاضرات اللي في جدولك.' : 'ابدأ بـ ' + first + '، وبعده اللي بعده.'));
+    head.appendChild(el('p', 'sz-pl-meta', 'خلصت ' + d.done + ' من ' + d.total + (streak() ? ' · ستريكك ' + streak() + (streak() === 1 ? ' يوم' : ' أيام') : '')));
+    b.appendChild(head);
+
+    var totalMin = (d.late.length + d.tod.length + d.nxt.length) * MIN_PER_LECTURE;
+    if (totalMin) b.appendChild(el('p', 'sz-pl-total', 'فاضل ' + cnt(d.late.length + d.tod.length + d.nxt.length) + ' · حوالي ' + dur(totalMin)));
+
+    var s1 = group(d.late, 'متأخر من أيام فاتت', 'late'); if (s1) b.appendChild(s1);
+    var s2 = group(d.tod, 'النهاردة — ' + arShort(d.today), ''); if (s2) b.appendChild(s2);
+    var s3 = group(d.nxt, 'بعد كده — ' + (d.nextDate ? arDate(d.nextDate) : ''), ''); if (s3) b.appendChild(s3);
+
+    var card = el('div', 'sz-pl-sec');
+    var btn = el('button', null, 'شارك تقدمك');
+    btn.id = 'sz-share-btn';
+    btn.type = 'button';
+    btn.addEventListener('click', function () { share(btn); });
+    card.appendChild(btn);
+    card.appendChild(el('p', 'sz-pl-note', 'بيتعمل صورة فيها تقدمك وستريكك ولينك الانضمام، وتقدر تبعتها على واتساب. لو الشير مش متاح على جهازك، الصورة بتتنزّل.'));
+    b.appendChild(card);
+  }
+
+  function open() {
+    var p = panel();
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    render();
+  }
+
+  /* ---------- كارت المشاركة ---------- */
+  function draw() {
+    var d = data(), st = streak(), v = visitor();
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0f5132'); g.addColorStop(1, '#2fa36b');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.direction = 'rtl'; x.textAlign = 'right'; x.fillStyle = '#ffffff';
+    x.font = 'bold 64px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillText('معسكرات المذاكرة', W - 80, 200);
+    x.font = 'bold 46px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillStyle = '#d8f0e3';
+    x.fillText(v && v.name ? v.name.split(' ')[0] : 'طالب', W - 80, 280);
+
+    x.fillStyle = '#ffffff';
+    x.font = 'bold 120px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillText(d.done + ' من ' + d.total, W - 80, 470);
+    x.font = '40px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillStyle = '#d8f0e3';
+    x.fillText('محاضرة خلصتها', W - 80, 530);
+
+    var pct = d.total ? Math.round(d.done / d.total * 100) : 0;
+    x.fillStyle = 'rgba(255,255,255,.28)';
+    x.fillRect(80, 580, W - 160, 34);
+    x.fillStyle = '#ffc83d';
+    x.fillRect(W - 80 - Math.round((W - 160) * pct / 100), 580, Math.round((W - 160) * pct / 100), 34);
+    x.fillStyle = '#ffffff'; x.font = 'bold 38px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillText(pct + '%', W - 80, 670);
+
+    if (st) {
+      x.font = 'bold 54px system-ui, "Segoe UI", Tahoma, sans-serif';
+      x.fillText('ستريك ' + st + (st === 1 ? ' يوم' : ' أيام') + ' ورا بعض', W - 80, 780);
+    }
+    var left = d.late.length + d.tod.length + d.nxt.length;
+    x.font = '40px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillStyle = '#d8f0e3';
+    x.fillText(left ? ('فاضل ' + cnt(left) + ' في الخطة') : 'خلصت كل المحاضرات', W - 80, 850);
+
+    x.fillStyle = 'rgba(255,255,255,.14)';
+    x.fillRect(80, 930, W - 160, 260);
+    x.fillStyle = '#ffffff';
+    x.font = 'bold 38px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillText('انضم وابدأ مذاكرتك', W - 120, 1000);
+    x.font = '30px system-ui, "Segoe UI", Tahoma, sans-serif';
+    x.fillStyle = '#d8f0e3';
+    var link = JOIN.replace('https://', '');
+    x.fillText(link.slice(0, 42), W - 120, 1060);
+    if (link.length > 42) x.fillText(link.slice(42), W - 120, 1105);
+
+    x.fillStyle = '#ffffff';
+    x.font = 'italic bold 40px Georgia, "Times New Roman", serif';
+    x.fillText('By : DOCTOR SABOOOOR', W - 80, 1270);
+    return c;
+  }
+
+  function share(btn) {
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = 'بنجهّز الصورة…';
+    var c;
+    try { c = draw(); } catch (e) { btn.disabled = false; btn.textContent = old; return; }
+    c.toBlob(function (blob) {
+      if (!blob) { btn.disabled = false; btn.textContent = old; return; }
+      var name = 'study-camps.png';
+      var file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+      var nav = navigator;
+      if (file && nav.canShare && nav.canShare({ files: [file] }) && nav.share) {
+        nav.share({ files: [file], text: 'معسكرات المذاكرة' }).then(function () {
+          btn.disabled = false; btn.textContent = old;
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = old;
+        });
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      btn.disabled = false; btn.textContent = 'الصورة اتنزّلت';
+      setTimeout(function () { btn.textContent = old; }, 2500);
+    }, 'image/png');
+  }
+
+  function card() {
+    var secs = document.getElementById('sz-secs');
+    if (!secs || !visitor()) return;
+    var c = document.getElementById('sz-plan-card');
+    var d = data();
+    var left = d.late.length + d.tod.length + d.nxt.length;
+    if (!c) {
+      c = document.createElement('button');
+      c.type = 'button';
+      c.id = 'sz-plan-card';
+      c.className = 'sz-d-card';
+      c.style.cssText = 'box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe5da;border-radius:12px;padding:7px 10px;margin:0 0 8px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer';
+      c.innerHTML = '<span class="d-ic" style="font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2">خطة</span><span class="d-tx" style="flex:1"><span class="d-t" style="display:block;font-size:12.5px;font-weight:800;color:#0f5132;line-height:1.35">خطة النهاردة</span><span class="d-s" style="display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px"></span></span><span class="d-go" style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
+      c.addEventListener('click', open);
+    }
+    var s = c.querySelector('.d-s');
+    if (s) {
+      var first = d.late.length ? 'ابدأ بالمتأخر' : (d.tod.length ? 'النهاردة' : (d.nxt.length ? 'الجاي' : ''));
+      s.textContent = left ? (first + ' · ' + cnt(left) + ' · حوالي ' + dur(left * MIN_PER_LECTURE)) : 'خلصت كل اللي في جدولك';
+    }
+    if (c.parentNode !== secs) secs.appendChild(c);
+  }
+
+  [1000, 2200, 4200, 7000].forEach(function (ms) { setTimeout(card, ms); });
+  setInterval(card, 2000);
+  window.__szPlanDraw = draw;  /* للاختبار بس */
+})();
+</script>
+
 </body>
 </html>
