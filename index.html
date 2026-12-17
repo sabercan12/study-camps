@@ -1770,6 +1770,7 @@
   .sz-bell-item.is-new{border-color:#9ecdb6;box-shadow:0 1px 6px rgba(15,81,50,.10)}
   .sz-bell-date{font-size:11.5px;color:#4a6572}
   .sz-bell-t{font-size:15px;font-weight:700;color:#0f5132;margin:3px 0 5px;line-height:1.5}
+  .sz-bell-img{display:block;width:100%;max-width:100%;max-height:360px;object-fit:contain;margin:8px 0 2px;border-radius:12px;border:1px solid #cfe5da;background:#f4fbf7}
   .sz-bell-b{font-size:13.5px;line-height:1.85;color:#15352c;white-space:pre-wrap}
   .sz-bell-empty{color:#4a6572;font-size:13.5px;text-align:center;padding:24px 10px}
 </style>
@@ -2612,6 +2613,19 @@
         t.className = 'sz-bell-t';
         t.textContent = n.title || '';
         it.appendChild(t);
+        if (n.img) {
+          var lnk = document.createElement('a');
+          lnk.href = n.img;
+          lnk.target = '_blank';
+          lnk.rel = 'noopener';
+          var im = document.createElement('img');
+          im.className = 'sz-bell-img';
+          im.src = n.img;
+          im.loading = 'lazy';
+          im.alt = '';
+          lnk.appendChild(im);
+          it.appendChild(lnk);
+        }
         if (n.body) {
           var b = document.createElement('div');
           b.className = 'sz-bell-b';
@@ -5786,13 +5800,66 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ta = el('textarea');
     ta.placeholder = 'الرسالة اللي هتظهر لكل الطلبة في جرس التنبيهات';
     ta.style.cssText = 'width:100%;box-sizing:border-box;min-height:90px;margin-top:8px;padding:10px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:14px';
+    /* صورة مع الرسالة: بتتصغّر على الموبايل قبل الإرسال عشان تنزل بسرعة على النت الضعيف */
+    var pick = el('input');
+    pick.type = 'file'; pick.accept = 'image/*';
+    pick.style.cssText = 'display:none';
+    var pickBtn = el('button', null, '📷 ضيف صورة');
+    pickBtn.type = 'button';
+    pickBtn.style.cssText = 'width:100%;margin-top:8px;padding:11px;border:1px dashed #b7dcc8;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px';
+    var prev = el('div');
+    prev.style.cssText = 'margin-top:8px;font-size:12px;color:#4a6572;line-height:1.8';
+    var imgData = '';
     var send = el('button', null, 'ابعت للكل');
     send.type = 'button';
     send.style.cssText = 'width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#8c1d18;color:#fff;font:inherit;font-weight:800;font-size:13px';
     var note = el('div');
     note.style.cssText = 'font-size:12px;color:#4a6572;margin-top:8px;line-height:1.8';
-    card.appendChild(info); card.appendChild(ta); card.appendChild(send); card.appendChild(note);
+    card.appendChild(info); card.appendChild(ta); card.appendChild(pickBtn); card.appendChild(pick); card.appendChild(prev); card.appendChild(send); card.appendChild(note);
     box.appendChild(card);
+    function shrink(file, cb) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var max = 1000, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+        w = Math.round(w * k); h = Math.round(h * k);
+        function draw(ww, hh) { var c = document.createElement('canvas'); c.width = ww; c.height = hh; c.getContext('2d').drawImage(img, 0, 0, ww, hh); return c; }
+        var c = draw(w, h), q = 0.72, data = c.toDataURL('image/jpeg', q), guard = 0;
+        while (data.length > 165000 && guard < 10) {
+          q -= 0.08;
+          if (q < 0.36) { w = Math.max(320, Math.round(w * 0.8)); h = Math.max(240, Math.round(h * 0.8)); c = draw(w, h); q = 0.6; }
+          data = c.toDataURL('image/jpeg', q); guard++;
+        }
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        cb(data, w, h);
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+      img.src = url;
+    }
+    pickBtn.addEventListener('click', function () { pick.click(); });
+    pick.addEventListener('change', function () {
+      var f = pick.files && pick.files[0];
+      if (!f) return;
+      prev.textContent = 'بصغّر الصورة…';
+      shrink(f, function (data, w, h) {
+        if (!data) { prev.textContent = 'مش قادر أقرا الصورة دي. جرّب صورة تانية.'; return; }
+        imgData = data;
+        var kb = Math.round(data.length * 0.75 / 1024);
+        prev.innerHTML = '';
+        var im = document.createElement('img');
+        im.src = data;
+        im.style.cssText = 'display:block;width:100%;max-width:220px;border-radius:12px;border:1px solid #cfe5da';
+        prev.appendChild(im);
+        var cap = document.createElement('div');
+        cap.textContent = 'الصورة جاهزة: ' + w + '×' + h + ' · حوالي ' + kb + ' كيلو';
+        prev.appendChild(cap);
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.textContent = 'شيل الصورة';
+        rm.style.cssText = 'margin-top:6px;padding:7px 12px;border:1px solid #cfe5da;border-radius:10px;background:#fff;color:#8c1d18;font:inherit;font-weight:700;font-size:12px';
+        rm.addEventListener('click', function () { imgData = ''; prev.innerHTML = ''; pick.value = ''; });
+        prev.appendChild(rm);
+      });
+    });
+
     loadNames().then(function (m) {
       var n = Object.keys(m || {}).length;
       info.textContent = 'الرسالة دي هتوصل لـ ' + n + ' طالب — كل واحد مسجل بكود. مش هتتقدر تتبعت مرتين.';
@@ -5801,9 +5868,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     send.addEventListener('click', function () {
       if (sending || bcDone) return;
       var txt = String(ta.value || '').trim();
-      if (!txt) { note.textContent = 'اكتب الرسالة الأول.'; return; }
+      if (!txt && !imgData) { note.textContent = 'اكتب رسالة أو ضيف صورة الأول.'; return; }
       sending = true; send.disabled = true; send.textContent = 'بيبعت…';
-      post('معسكرات المذاكرة — إدارة: للكل', { 'النص': txt, 'جهاز': 'admin' })
+      var fields = { 'النص': txt, 'جهاز': 'admin' };
+      if (imgData) fields['صورة'] = imgData;
+      post('معسكرات المذاكرة — إدارة: للكل', fields)
         .then(function () {
           bcDone = true;
           send.textContent = 'اتبعتت ✓';
