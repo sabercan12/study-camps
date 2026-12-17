@@ -315,8 +315,7 @@
         var LINKS = [
           { side: 'right', href: 'https://chat.whatsapp.com/KbqrWzXuQX0Hmo3SdaDfMH?s=cl&p=a&iam=2', icon: '\u{1F4AC}', label: '\u0648\u0627\u062a\u0633\u0627\u0628', aria: '\u062c\u0631\u0648\u0628 \u0648\u0627\u062a\u0633\u0627\u0628 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
           { side: 'right', href: 'https://t.me/+1otJrg0EUGEyMGFk', icon: '\u2708\uFE0F', label: '\u062a\u0644\u064a\u062c\u0631\u0627\u0645', aria: '\u062c\u0631\u0648\u0628 \u062a\u0644\u064a\u062c\u0631\u0627\u0645 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
-          { side: 'left', href: 'https://t.me/nurse_onee1', icon: '\u{1F399}\uFE0F', label: '\u062a\u0633\u062c\u064a\u0644\u0627\u062a', aria: '\u0642\u0646\u0627\u0629 \u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' },
-          { side: 'left', href: 'https://36876242845715.sarhne.com', icon: '\u{1F92B}', label: '\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a', aria: '\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a' }
+          { side: 'left', href: 'https://t.me/nurse_onee1', icon: '\u{1F399}\uFE0F', label: '\u062a\u0633\u062c\u064a\u0644\u0627\u062a', aria: '\u0642\u0646\u0627\u0629 \u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' }
         ];
         /* سطر اللوجو هو المرجع: نفس الارتفاع ونفس السنتر، بعد ما الصورة تحمّل. */
         function place() {
@@ -6613,6 +6612,201 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   [500, 1200, 2500, 5000].forEach(function (ms) { setTimeout(placeCard, ms); });
   setInterval(placeCard, 3000);
   setInterval(function () { if (document.getElementById('sz-exam-panel') && document.getElementById('sz-exam-panel').classList.contains('is-open')) render(); }, 60000);
+})();
+</script>
+
+<style id="sz-sug-css">
+  /* الاقتراحات: زرار في الهيدر بيفتح شيت جوه التطبيق، والاقتراح بيوصل على بريد صاحب المعسكر
+     من غير ما يظهر أي إيميل في الصفحة ولا في الملفات المنشورة. */
+  #sz-sug-panel{position:fixed;inset:0;z-index:99994;display:none;background:rgba(8,24,18,.55);align-items:flex-end}
+  #sz-sug-panel.is-open{display:flex}
+  .sz-sug-card{box-sizing:border-box;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:20px 20px 0 0;border-top:3px solid #d4a72c;padding:14px 14px 20px;direction:rtl;text-align:right;font-family:inherit}
+  .sz-sug-top{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+  .sz-sug-top strong{font-size:16px;font-weight:800;color:#0f5132}
+  .sz-sug-x{margin-inline-start:auto;border:1px solid #cfe5da;background:#f2fbf6;color:#0f5132;font:inherit;font-weight:800;font-size:15px;line-height:1;border-radius:10px;width:34px;height:34px;cursor:pointer}
+  .sz-sug-sub{font-size:12px;color:#4a6572;line-height:1.85;margin:0 0 10px}
+  .sz-sug-name{box-sizing:border-box;width:100%;border:1.5px solid #d7e5dd;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:#15352c;background:#fff;margin:0 0 8px}
+  .sz-sug-ta{box-sizing:border-box;width:100%;min-height:110px;resize:vertical;border:1.5px solid #d7e5dd;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.8;color:#15352c;background:#fff}
+  .sz-sug-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .sz-sug-who{flex:1;min-width:0;font-size:11.5px;color:#4a6572;line-height:1.6}
+  .sz-sug-send{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:11px 22px;cursor:pointer;min-height:44px}
+  .sz-sug-send:disabled{opacity:.6}
+  .sz-sug-msg{font-size:12.5px;line-height:1.85;margin-top:9px;color:#b3261e;display:none}
+  .sz-sug-msg.is-ok{color:#0f5132;display:block}
+  .sz-sug-msg.is-err{display:block}
+  html[data-sz-theme="dark"] .sz-sug-card{background:#0f1d18;border-top-color:#8a6a12}
+  html[data-sz-theme="dark"] .sz-sug-top strong{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-sug-x{background:#12281f;border-color:#2b5443;color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-sug-sub{color:#9fbdb0}
+  html[data-sz-theme="dark"] .sz-sug-name,html[data-sz-theme="dark"] .sz-sug-ta{background:#0b1712;border-color:#24463a;color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-sug-who{color:#9fbdb0}
+  html[data-sz-theme="dark"] .sz-sug-msg{color:#ff9d94}
+  html[data-sz-theme="dark"] .sz-sug-msg.is-ok{color:#8fe0b4}
+</style>
+<script>
+/* الاقتراحات: الشيت بيبعت على نفس خدمة الفورم اللي التسجيل والملاحظات بيستخدموها،
+   فالاقتراح بيوصل على نفس البريد اللي بيوصله كل حاجة تانية من التطبيق. */
+(function () {
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
+  var VIS = 'camps3.visitor.v1', GEO = 'camps3.geo.v1';
+  var panel = null, built = false, busy = false;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function visitor() {
+    try {
+      var v = JSON.parse(ls(VIS) || 'null');
+      if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null');
+      if (!v || !v.name) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+  function country() { try { var g = JSON.parse(ls(GEO) || 'null'); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
+  function device() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
+    return 'computer';
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function build() {
+    if (panel) return panel;
+    panel = el('div', '');
+    panel.id = 'sz-sug-panel';
+    var card = el('div', 'sz-sug-card');
+    var top = el('div', 'sz-sug-top');
+    top.appendChild(el('strong', '', 'اقتراحاتك'));
+    var x = el('button', 'sz-sug-x', '\u2715');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'اقفل');
+    top.appendChild(x);
+    card.appendChild(top);
+    card.appendChild(el('div', 'sz-sug-sub', 'اكتب اللي نفسك يتضاف أو يتصلّح في التطبيق. رسالتك بتروح لصاحب المعسكر على بريده، ومحدش تاني بيشوفها.'));
+
+    var v = visitor();
+    var nameIn = null;
+    if (!v) {
+      nameIn = document.createElement('input');
+      nameIn.className = 'sz-sug-name';
+      nameIn.setAttribute('type', 'text');
+      nameIn.setAttribute('maxlength', '60');
+      nameIn.setAttribute('placeholder', 'اسمك (اختياري)');
+      card.appendChild(nameIn);
+    }
+
+    var ta = document.createElement('textarea');
+    ta.className = 'sz-sug-ta';
+    ta.setAttribute('maxlength', '2000');
+    ta.setAttribute('placeholder', 'اكتب اقتراحك هنا…');
+    card.appendChild(ta);
+
+    var row = el('div', 'sz-sug-row');
+    row.appendChild(el('span', 'sz-sug-who', v ? ('هيتبعت باسم: ' + v.name) : 'مش لازم تكتب اسمك.'));
+    var send = el('button', 'sz-sug-send', 'ابعت');
+    send.type = 'button';
+    row.appendChild(send);
+    card.appendChild(row);
+
+    var msg = el('div', 'sz-sug-msg');
+    card.appendChild(msg);
+    panel.appendChild(card);
+
+    function close() {
+      panel.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    }
+    function open() {
+      document.body.appendChild(panel);
+      panel.classList.add('is-open');
+      try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+      msg.className = 'sz-sug-msg';
+      msg.textContent = '';
+      setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
+    }
+    x.addEventListener('click', close);
+    panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
+
+    send.addEventListener('click', function () {
+      if (busy) return;
+      var text = (ta.value || '').replace(/\s+/g, ' ').trim();
+      if (text.length < 3) {
+        msg.className = 'sz-sug-msg is-err';
+        msg.textContent = 'اكتب اقتراحك الأول، ولو كلمتين.';
+        return;
+      }
+      var who = v ? v.name : ((nameIn && nameIn.value) ? nameIn.value.replace(/\s+/g, ' ').trim() : 'زائر');
+      busy = true;
+      send.disabled = true;
+      msg.className = 'sz-sug-msg';
+      msg.textContent = '';
+      fetch(WEB3, {
+        method: 'POST', mode: 'cors', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: KEY3,
+          subject: 'معسكرات المذاكرة — اقتراح',
+          from_name: 'معسكرات المذاكرة',
+          'الاسم': who,
+          'الكود': (v && v.code) ? v.code : '',
+          'الاقتراح': text,
+          'الجهاز': device(),
+          'كود الدولة': country(),
+          'الوقت': new Date().toISOString()
+        })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        busy = false;
+        send.disabled = false;
+        if (j && j.success) {
+          msg.className = 'sz-sug-msg is-ok';
+          msg.textContent = 'وصل اقتراحك، شكرًا.';
+          ta.value = '';
+          if (nameIn) nameIn.value = '';
+        } else {
+          msg.className = 'sz-sug-msg is-err';
+          msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.';
+        }
+      }).catch(function () {
+        busy = false;
+        send.disabled = false;
+        msg.className = 'sz-sug-msg is-err';
+        msg.textContent = 'مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.';
+      });
+    });
+
+    window.__szSugOpen = open;
+    return panel;
+  }
+
+  function place() {
+    if (built) return true;
+    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+    if (!host) return false;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sz-hdr-btn sz-sug-btn';
+    btn.setAttribute('aria-label', 'اقتراحات');
+    btn.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;margin:0;font:inherit;color:#0f5132;cursor:pointer';
+    var ic = el('span', 'sz-hdr-ic');
+    ic.textContent = '\u{1F4A1}';
+    var lb = el('span', 'sz-hdr-lb');
+    lb.textContent = 'اقتراحات';
+    btn.appendChild(ic);
+    btn.appendChild(lb);
+    btn.addEventListener('click', function () { build(); window.__szSugOpen(); });
+    host.appendChild(btn);
+    built = true;
+    return true;
+  }
+
+  [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
+  setInterval(place, 2000);
 })();
 </script>
 
