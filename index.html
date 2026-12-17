@@ -6901,6 +6901,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return a;
   }
   window.__szAvatar = avatar;
+  window.__szMeRefresh = function () { var o = document.getElementById('sz-me-card'); if (o) o.remove(); card(); };
 
   /* كارت حسابي في الرئيسية: أفاتار + الاسم + الكود */
   function card() {
@@ -6926,6 +6927,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else { s.textContent = 'لسه من غير كود — اكتب كودك عشان حسابك يبقى واحد على كل الأجهزة.'; }
     tx.appendChild(n); tx.appendChild(s);
     c.appendChild(tx);
+    var go = document.createElement('span');
+    go.className = 'me-go';
+    go.textContent = '\u2039';
+    c.appendChild(go);
+    c.addEventListener('click', function () { if (window.__szProfileOpen) window.__szProfileOpen(); });
     host.insertBefore(c, host.firstChild);
     return true;
   }
@@ -6947,6 +6953,321 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   [600, 1400, 2600, 5000, 9000].forEach(function (ms) { setTimeout(tick, ms); });
   setInterval(tick, 2500);
   new MutationObserver(function () { card(); rankRows(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+<style id="sz-prof-css">
+  /* حسابي: صفحة الطالب — تقدمه وإنجازاته، ورقمه، وتغيير اسمه. الرقم مايظهرش لأي حد غير صاحبه. */
+  #sz-prof-panel{position:fixed;inset:0;z-index:99993;display:none;flex-direction:column;background:#eef4f0;font-family:inherit}
+  #sz-prof-panel.is-open{display:flex}
+  .sz-pr-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f5132;border-bottom:2px solid #d4a72c}
+  .sz-pr-top strong{font-size:16px;font-weight:800;color:#fff}
+  .sz-pr-back{margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:7px 12px;cursor:pointer;min-height:36px}
+  .sz-pr-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px;direction:rtl;text-align:right}
+  .sz-pr-hero{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cfe5da;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+  .sz-pr-hero .h-tx{flex:1;min-width:0}
+  .sz-pr-hero .h-n{display:block;font-size:15px;font-weight:800;color:#0f5132;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sz-pr-hero .h-c{display:block;font-size:11.5px;color:#4a6572;margin-top:3px}
+  .sz-pr-hero .h-c b{direction:ltr;unicode-bidi:isolate;letter-spacing:1px;color:#0f5132}
+  .sz-pr-sec{background:#fff;border:1px solid #cfe5da;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+  .sz-pr-sec h3{margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0f5132}
+  .sz-pr-stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e6efea;font-size:12.5px;color:#15352c}
+  .sz-pr-stat:first-of-type{border-top:0}
+  .sz-pr-stat b{color:#0f5132;font-weight:800}
+  .sz-pr-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .sz-pr-badge{display:flex;align-items:center;gap:8px;border:1px solid #dbe9e2;background:#f7fcfa;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.5;color:#4a6572}
+  .sz-pr-badge .b-ic{font-size:15px;line-height:1}
+  .sz-pr-badge.is-on{border-color:#d4a72c;background:#fdf8e8;color:#0f5132;font-weight:800}
+  .sz-pr-fld{box-sizing:border-box;width:100%;border:1.5px solid #d7e5dd;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;color:#15352c;background:#fff;direction:ltr;text-align:left}
+  .sz-pr-row{display:flex;gap:8px;margin-top:8px}
+  .sz-pr-btn{flex:0 0 auto;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:10px 18px;cursor:pointer;min-height:44px}
+  .sz-pr-btn:disabled{opacity:.6}
+  .sz-pr-hint{font-size:11px;line-height:1.8;color:#4a6572;margin:8px 0 0}
+  .sz-pr-msg{font-size:12px;line-height:1.8;margin-top:8px;display:none}
+  .sz-pr-msg.is-ok{display:block;color:#0f5132}
+  .sz-pr-msg.is-err{display:block;color:#b3261e}
+  .sz-pr-gate{background:#f2fbf6;border:1px solid #cfe5da;border-radius:14px;padding:14px;text-align:center}
+  .sz-pr-gate .g-ic{font-size:22px;line-height:1}
+  .sz-pr-gate .g-t{font-size:13.5px;font-weight:800;color:#0f5132;margin:8px 0 6px}
+  .sz-pr-gate .g-b{font-size:12px;line-height:1.9;color:#4a6572}
+  #sz-me-card{cursor:pointer}
+  #sz-me-card .me-go{margin-inline-start:auto;color:#9ab7a9;font-size:16px;line-height:1}
+  html[data-sz-theme="dark"] #sz-prof-panel{background:#0b1512}
+  html[data-sz-theme="dark"] .sz-pr-hero,html[data-sz-theme="dark"] .sz-pr-sec{background:#0f1d18;border-color:#26453a}
+  html[data-sz-theme="dark"] .sz-pr-hero .h-n,html[data-sz-theme="dark"] .sz-pr-sec h3{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pr-hero .h-c,html[data-sz-theme="dark"] .sz-pr-hint{color:#9fbdb0}
+  html[data-sz-theme="dark"] .sz-pr-hero .h-c b{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pr-stat{color:#dcefe4;border-top-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-pr-stat b{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pr-badge{background:#12281f;border-color:#26453a;color:#9fbdb0}
+  html[data-sz-theme="dark"] .sz-pr-badge.is-on{background:#1a2f22;border-color:#8a6a12;color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pr-fld{background:#0b1712;border-color:#24463a;color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-pr-gate{background:#12281f;border-color:#2b5443}
+  html[data-sz-theme="dark"] .sz-pr-gate .g-t{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-pr-gate .g-b{color:#9fbdb0}
+</style>
+<script>
+/* حسابي: كارت الحساب بيفتح صفحة الطالب. التقدم والإنجازات من اللي التطبيق بيتتبعه فعلاً
+   (المحاضرات اللي خلصها، الستريك، الكويزات، آخر امتحان). الرقم بيتخزن على الجهاز بس
+   وبيتبعت لصاحب المعسكر على بريده زي باقي الفورمات — مايظهرش لأي طالب تاني. */
+(function () {
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
+  var VIS = 'camps3.visitor.v1', MEM = 'camps3.member.v1', DONE = 'camps2.done.v1',
+      PLAN = 'camps3.plan.v1', STREAK = 'camps3.streak.v1', LQ = 'camps3.lecq.v1',
+      RANK = 'camps3.rank.v1', PHONE = 'camps3.phone.v1', GEO = 'camps3.geo.v1';
+  var RESERVED = ['صابرعبدالله', 'saber', 'saberabdalla', 'doctorkanady', 'kanady', 'الاداره', 'admin', 'المؤسس'];
+  var panel = null, built = false;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function js(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+  function me() {
+    var v = js(VIS);
+    if (!v || !v.name) v = js(MEM);
+    if (!v || !v.name) return null;
+    return v;
+  }
+  function myCode() { var v = me(); return (v && v.code) ? String(v.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : ''; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
+  function device() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
+    return 'computer';
+  }
+  function country() { try { var g = js(GEO); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
+  function todayKey() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function shift(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function streak() {
+    var a = js(STREAK) || [], set = {}, i;
+    if (!Array.isArray(a)) a = [];
+    for (i = 0; i < a.length; i++) set[a[i]] = 1;
+    var d = todayKey();
+    if (!set[d]) d = shift(d, -1);
+    var n = 0;
+    while (set[d]) { n++; d = shift(d, -1); }
+    return n;
+  }
+  function normName(x) {
+    var s = String(x || '');
+    try { s = s.normalize('NFKD'); } catch (e) {}
+    return s.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim().toLowerCase().replace(/\s/g, '');
+  }
+  function nameHash(n) {
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(normName(n)), { name: 'PBKDF2' }, false, ['deriveBits'])
+      .then(function (k) { return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('sz-camps-name-v1'), iterations: 150000, hash: 'SHA-256' }, k, 256); })
+      .then(function (b) { var a = new Uint8Array(b), o = '', i; for (i = 0; i < a.length; i++) o += ('0' + a[i].toString(16)).slice(-2); return o; });
+  }
+
+  function stats() {
+    var done = js(DONE) || {}, plan = (js(PLAN) || {}).plan || {};
+    var doneN = 0, k;
+    for (k in done) if (done[k]) doneN++;
+    var planN = 0;
+    for (k in plan) if (plan[k]) planN++;
+    var lq = js(LQ) || {}, quizN = 0;
+    for (k in lq) quizN++;
+    var rec = js(RANK);
+    return { done: doneN, plan: planN, streak: streak(), quiz: quizN, rec: rec };
+  }
+
+  function paint() {
+    if (!panel) return;
+    var v = me(), st = stats();
+    var body = panel.querySelector('.sz-pr-body');
+    body.innerHTML = '';
+
+    var hero = el('div', 'sz-pr-hero');
+    if (window.__szAvatar) hero.appendChild(window.__szAvatar(v ? v.name : '', (v && v.code) || (v ? v.name : ''), 'sz-av-lg'));
+    var tx = el('div', 'h-tx');
+    tx.appendChild(el('span', 'h-n', v ? v.name : 'زائر'));
+    var c = el('span', 'h-c');
+    if (v && v.code) c.innerHTML = 'كودك: <b>' + String(v.code).replace(/[<>&]/g, '') + '</b>';
+    else c.textContent = 'لسه من غير كود';
+    tx.appendChild(c);
+    hero.appendChild(tx);
+    body.appendChild(hero);
+
+    var s1 = el('div', 'sz-pr-sec');
+    s1.appendChild(el('h3', '', 'تقدمك'));
+    function stat(k, val) { var r = el('div', 'sz-pr-stat'); r.appendChild(el('span', '', k)); r.appendChild(el('b', '', val)); s1.appendChild(r); }
+    stat('محاضرات خلصتها', arNum(st.done) + (st.plan ? ' من ' + arNum(st.plan) : ''));
+    stat('ستريكك', st.streak ? arNum(st.streak) + (st.streak === 1 ? ' يوم' : ' أيام') : 'لسه مبدئتش');
+    stat('أسئلة كويزات حليتها', arNum(st.quiz));
+    stat('آخر نتيجة امتحان ترتيب', st.rec ? (arNum(st.rec.s) + ' من ' + arNum(st.rec.t)) : 'لسه مجرّبتش');
+    body.appendChild(s1);
+
+    var s2 = el('div', 'sz-pr-sec');
+    s2.appendChild(el('h3', '', 'إنجازاتك'));
+    var grid = el('div', 'sz-pr-badges');
+    [['🌱', 'أول محاضرة', st.done >= 1], ['📚', '١٠ محاضرات', st.done >= 10], ['🔥', '٢٥ محاضرة', st.done >= 25],
+     ['🎯', '٥٠ محاضرة', st.done >= 50], ['📅', '٣ أيام ورا بعض', st.streak >= 3], ['⚡', '٧ أيام ورا بعض', st.streak >= 7],
+     ['❓', '٢٠ سؤال كويز', st.quiz >= 20], ['🏆', 'امتحان ترتيب', !!(st.rec && st.rec.done)]
+    ].forEach(function (b) {
+      var d = el('div', 'sz-pr-badge' + (b[2] ? ' is-on' : ''));
+      d.appendChild(el('span', 'b-ic', b[2] ? b[0] : '🔒'));
+      d.appendChild(el('span', '', b[1]));
+      grid.appendChild(d);
+    });
+    s2.appendChild(grid);
+    body.appendChild(s2);
+
+    if (!myCode()) {
+      var g = el('div', 'sz-pr-sec');
+      var gb = el('div', 'sz-pr-gate');
+      gb.appendChild(el('div', 'g-ic', '\uD83D\uDD12'));
+      gb.appendChild(el('div', 'g-t', 'الرقم والاسم للمسجلين'));
+      gb.appendChild(el('div', 'g-b', 'اكتب كودك في التطبيق الأول — من زرار «ادخل بكود تاني» في الرئيسية — وبعد كده ارجع هنا تعدّل رقمك واسمك.'));
+      g.appendChild(gb);
+      body.appendChild(g);
+      return;
+    }
+
+    /* الرقم */
+    var s3 = el('div', 'sz-pr-sec');
+    s3.appendChild(el('h3', '', 'رقمك — عشان التحديثات توصلك'));
+    var pf = document.createElement('input');
+    pf.className = 'sz-pr-fld'; pf.type = 'tel'; pf.setAttribute('inputmode', 'tel');
+    pf.setAttribute('placeholder', '01xxxxxxxxx'); pf.setAttribute('maxlength', '20');
+    var saved = js(PHONE);
+    if (saved && saved.p) pf.value = String(saved.p);
+    s3.appendChild(pf);
+    var pr = el('div', 'sz-pr-row');
+    var pb = el('button', 'sz-pr-btn', 'احفظ رقمي'); pb.type = 'button';
+    pr.appendChild(pb);
+    s3.appendChild(pr);
+    s3.appendChild(el('p', 'sz-pr-hint', 'الرقم ده بيوصل لصاحب المعسكر على بريده زي باقي الفورمات، وبيتخزن على جهازك بس. مش بيظهر لأي طالب تاني ولا في الترتيب.'));
+    var pm = el('div', 'sz-pr-msg'); s3.appendChild(pm);
+    body.appendChild(s3);
+    pb.addEventListener('click', function () {
+      var raw = String(pf.value || '').replace(/[^\d+]/g, '');
+      var digits = raw.replace(/[^\d]/g, '');
+      if (digits.length < 8 || digits.length > 15) {
+        pm.className = 'sz-pr-msg is-err'; pm.textContent = 'اكتب رقم صحيح، من 8 لـ 15 رقم.'; return;
+      }
+      pb.disabled = true;
+      fetch(WEB3, {
+        method: 'POST', mode: 'cors', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: KEY3, subject: 'معسكرات المذاكرة — تليفون', from_name: 'معسكرات المذاكرة',
+          'الاسم': v.name, 'الكود': myCode(), 'التليفون': raw, 'الجهاز': device(), 'كود الدولة': country(),
+          'الوقت': new Date().toISOString()
+        })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        pb.disabled = false;
+        if (j && j.success) {
+          lss(PHONE, JSON.stringify({ p: raw, ts: Date.now() }));
+          pm.className = 'sz-pr-msg is-ok'; pm.textContent = 'وصل رقمك، شكرًا.';
+        } else { pm.className = 'sz-pr-msg is-err'; pm.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; }
+      }).catch(function () {
+        pb.disabled = false;
+        pm.className = 'sz-pr-msg is-err'; pm.textContent = 'مفيش نت دلوقتي، جرّب تاني لما النت يرجع.';
+      });
+    });
+
+    /* الاسم */
+    var s4 = el('div', 'sz-pr-sec');
+    s4.appendChild(el('h3', '', 'اسمك'));
+    var nf = document.createElement('input');
+    nf.className = 'sz-pr-fld'; nf.type = 'text'; nf.setAttribute('maxlength', '60');
+    nf.setAttribute('dir', 'auto'); nf.setAttribute('placeholder', 'اكتب اسمك زي ما تحب يظهر');
+    nf.value = v.name;
+    nf.style.direction = 'rtl'; nf.style.textAlign = 'right';
+    s4.appendChild(nf);
+    var nr = el('div', 'sz-pr-row');
+    var nb = el('button', 'sz-pr-btn', 'غيّر اسمي'); nb.type = 'button';
+    nr.appendChild(nb);
+    s4.appendChild(nr);
+    s4.appendChild(el('p', 'sz-pr-hint', 'الاسم لازم يبقى مش مستخدم عند حد تاني في المعسكر. لو الاسم موجود بالفعل، اختار غيره.'));
+    var nm = el('div', 'sz-pr-msg'); s4.appendChild(nm);
+    body.appendChild(s4);
+    nb.addEventListener('click', function () {
+      var nn = String(nf.value || '').replace(/\s+/g, ' ').trim();
+      if (nn.length < 3) { nm.className = 'sz-pr-msg is-err'; nm.textContent = 'الاسم قصير أوي.'; return; }
+      if (RESERVED.indexOf(normName(nn)) >= 0) { nm.className = 'sz-pr-msg is-err'; nm.textContent = 'الاسم ده محجوز. اختار اسم تاني.'; return; }
+      if (normName(nn) === normName(v.name)) { nm.className = 'sz-pr-msg is-err'; nm.textContent = 'ده نفس اسمك الحالي.'; return; }
+      nb.disabled = true;
+      Promise.all([
+        fetch('./assets/members.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+        nameHash(nn)
+      ]).then(function (res) {
+        var j = res[0], h = res[1];
+        if (j && j.by_name && j.by_name[h]) {
+          nb.disabled = false;
+          nm.className = 'sz-pr-msg is-err';
+          nm.textContent = 'الاسم ده مستخدم عندنا بالفعل. جرّب اسم تاني.';
+          return;
+        }
+        var old = v.name;
+        var vv = js(VIS); if (vv) { vv.name = nn; lss(VIS, JSON.stringify(vv)); }
+        var mm = js(MEM); if (mm) { mm.name = nn; lss(MEM, JSON.stringify(mm)); }
+        if (window.__szMeRefresh) { try { window.__szMeRefresh(); } catch (e) {} }
+        nm.className = 'sz-pr-msg is-ok';
+        nm.textContent = 'اتغيّر اسمك.';
+        paint();
+        fetch(WEB3, {
+          method: 'POST', mode: 'cors', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: KEY3, subject: 'معسكرات المذاكرة — تغيير اسم', from_name: 'معسكرات المذاكرة',
+            'الاسم الجديد': nn, 'الاسم القديم': old, 'الكود': myCode(), 'الجهاز': device(),
+            'كود الدولة': country(), 'الوقت': new Date().toISOString()
+          })
+        }).catch(function () {});
+        /* لو عنده نتيجة امتحان ترتيب، بنبعتها تاني بالاسم الجديد عشان الترتيب يظهر بيه */
+        var rec = js(RANK);
+        if (rec && rec.done) {
+          fetch(WEB3, {
+            method: 'POST', mode: 'cors', cache: 'no-store',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: KEY3, subject: 'معسكرات المذاكرة — نتيجة ترتيب', from_name: 'معسكرات المذاكرة',
+              'الاسم': nn, 'الكود': myCode(), 'النتيجة': String(rec.s), 'من': String(rec.t),
+              'أيام': String(streak()), 'الوقت': new Date().toISOString()
+            })
+          }).catch(function () {});
+        }
+      }).catch(function () {
+        nb.disabled = false;
+        nm.className = 'sz-pr-msg is-err'; nm.textContent = 'حصلت مشكلة، جرّب تاني.';
+      });
+    });
+  }
+
+  function build() {
+    if (panel) return panel;
+    panel = document.createElement('div');
+    panel.id = 'sz-prof-panel';
+    var top = el('div', 'sz-pr-top');
+    top.appendChild(el('strong', '', 'حسابي'));
+    var back = el('button', 'sz-pr-back', '\u2039 رجوع');
+    back.type = 'button';
+    top.appendChild(back);
+    panel.appendChild(top);
+    panel.appendChild(el('div', 'sz-pr-body'));
+    back.addEventListener('click', function () {
+      panel.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
+    document.body.appendChild(panel);
+    return panel;
+  }
+
+  window.__szProfileOpen = function () {
+    build();
+    paint();
+    panel.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+  };
+  window.__szProfilePaint = paint;
 })();
 </script>
 
