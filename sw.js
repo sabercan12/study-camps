@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v220';
+const CACHE = 'camps-v221';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
@@ -83,6 +83,9 @@ self.addEventListener('fetch', event => {
   if (/\/assets\/notices\.json$/.test(url.pathname)) { return; }
   if (/\/assets\/rank\.json$/.test(url.pathname)) { return; }
   if (/\/assets\/members\.json$/.test(url.pathname)) { return; }
+  if (/\/assets\/progress\.json$/.test(url.pathname)) { return; }
+  if (/\/assets\/admin\.v1\.bin$/.test(url.pathname)) { return; }
+  if (/\/assets\/students\.json$/.test(url.pathname)) { return; }
   /* الشِل بيتحفظ باسم index.html بس لما تكون الفتحة على التطبيق نفسه بالظبط.
      أي صفحة تانية (PDF، صفحة الصلاة، صفحة الإحصائيات) بتتحفظ بلينكها، عشان ما تدوسش على شِل التطبيق. */
   const scopePath = new URL(self.registration.scope).pathname;
