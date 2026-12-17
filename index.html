@@ -3350,7 +3350,7 @@
   function renderIntro(b, day, subj) {
     var card = el('div', 'sz-d-card');
     card.appendChild(el('div', 'sz-d-h', 'امتحان النهاردة: ' + subj.name));
-    card.appendChild(el('p', 'sz-d-p', '١٠ أسئلة اختيار من متعدد من أسئلة المحاضرات والامتحانات، بتاخد دقيقتين تقريبًا. نفس الأسئلة لكل الناس النهاردة، ومرة واحدة في اليوم.'));
+    card.appendChild(el('p', 'sz-d-p', '10 أسئلة اختيار من متعدد من أسئلة المحاضرات والامتحانات، بتاخد دقيقتين تقريبًا. نفس الأسئلة لكل الناس النهاردة، ومرة واحدة في اليوم.'));
     var go = el('button', 'sz-d-btn', 'ابدأ');
     go.type = 'button';
     go.addEventListener('click', function () { start(b, day, subj, go); });
@@ -3459,7 +3459,7 @@
       c = document.createElement('button');
       c.type = 'button';
       c.id = 'sz-daily-card';
-      c.innerHTML = '<span class="d-ic">\u{1F4C5}</span><span class="d-tx"><span class="d-t">امتحان اليوم</span><span class="d-s">١٠ أسئلة، دقيقتين، مرة في اليوم</span></span><span class="d-go">\u2039</span>';
+      c.innerHTML = '<span class="d-ic">\u{1F4C5}</span><span class="d-tx"><span class="d-t">امتحان اليوم</span><span class="d-s">10 أسئلة، دقيقتين، مرة في اليوم</span></span><span class="d-go">\u2039</span>';
       c.addEventListener('click', open);
     }
     if (c.parentNode !== secs) secs.appendChild(c);
