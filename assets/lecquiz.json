@@ -14363,6 +14363,272 @@
      "why": "الكلام البسيط أفضل مع المريض: limbs = arms and legs. والمصطلح الطبي مكانه في تسجيل الفريق، مش في الكلام مع المريض."
     }
    ]
+  },
+  "assets/summaries/english-lecture-02-medical-terminology.pdf": {
+   "title": "إنجليزي — المحاضرة ٢: Medical Terminology: How Words Are Built",
+   "source": "SUP131 English Language (1) — Medical Terminology (week 3)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The four building blocks of a medical term are:",
+     "o": [
+      "Noun, verb, adjective and adverb",
+      "Root, stem, ending and accent",
+      "Word root, prefix, suffix and combining vowel",
+      "Prefix, suffix, plural and abbreviation"
+     ],
+     "a": 2,
+     "why": "أربع قطع: الجذر (المعنى الأساسي وغالباً العضو)، السابقة (قبل الجذر وبتغيّر معناه)، اللاحقة (بعد الجذر وبتحدد الحالة أو الإجراء أو التخصص)، وحرف الوصل."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "What does the word root usually represent?",
+     "o": [
+      "The core meaning — usually the organ or the tissue",
+      "The condition or procedure being described",
+      "The size or number involved",
+      "The time when the event happened"
+     ],
+     "a": 0,
+     "why": "الجذر هو المعنى الأساسي وغالباً العضو أو النسيج؛ اللاحقة هي اللي بتحدد الحالة أو الإجراء أو التخصص."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A prefix in a medical term:",
+     "o": [
+      "Comes after the root and names the specialty",
+      "Comes before the root and changes its meaning",
+      "Links two roots together",
+      "Shows that an organ has been removed"
+     ],
+     "a": 1,
+     "why": "السابقة بتيجي قبل الجذر وبتغيّر معناه. اللي بيربط جذرين هو حرف الوصل، والاستئصال بتيجي من لاحقة زي -ectomy."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "What is the purpose of the combining vowel?",
+     "o": [
+      "It changes the meaning of the root",
+      "It shows that the condition is acute",
+      "It means surgical removal of an organ",
+      "It eases pronunciation between two roots, or before a suffix that starts with a consonant"
+     ],
+     "a": 3,
+     "why": "حرف الوصل (غالباً o) وظيفته النطق: بيفصل الجذرين عشان cardiology ماتبقاش cardlogy، وبيتشال قبل الحقة بتبدأ بحرف متحرك. ومابيغيّرش المعنى ومش بيدل على حاد أو مزمن."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which letter is usually the combining vowel?",
+     "o": [
+      "o",
+      "a",
+      "e",
+      "i"
+     ],
+     "a": 0,
+     "why": "حرف الوصل غالباً o — زي gastr/o و cardi/o و dermat/o."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Gastroenterology means:",
+     "o": [
+      "The study of the liver and kidney",
+      "Inflammation of the stomach",
+      "Surgical removal of the intestine",
+      "The study of the stomach and intestines"
+     ],
+     "a": 3,
+     "why": "gastr/o = المعدة، enter/o = الأمعاء، -logy = علم أو دراسة — فالكلمة دراسة المعدة والأمعاء، مش الكبد والكلى."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "To read the meaning of a compound word, you should start with:",
+     "o": [
+      "The root, then the suffix",
+      "The prefix, then the vowel",
+      "The suffix, then the root",
+      "The longest part of the word"
+     ],
+     "a": 2,
+     "why": "اقرا المعنى من الآخر: الالحقة بتقولك هي إيه، والسابقة بتقولك فين أو قد إيه، والجذر بيقولك أنهي جزء."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which pair means 'naming the illness' and 'expected outcome'?",
+     "o": [
+      "Acute / chronic",
+      "Diagnosis / prognosis",
+      "Anterior / posterior",
+      "Benign / malignant"
+     ],
+     "a": 1,
+     "why": "diagnosis = تشخيص المرض، prognosis = التوقع المستقبلي. acute/chronic = حاد/مزمن، anterior/posterior = أمامي/خلفي، benign/malignant = حميد/خبيث."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "'Bilateral' and 'unilateral' mean:",
+     "o": [
+      "Above and below",
+      "Both sides and one side",
+      "Front and back",
+      "Not cancerous and cancerous"
+     ],
+     "a": 1,
+     "why": "bilateral = الجانبين، unilateral = جانب واحد. superior/inferior = أعلى/أسفل، anterior/posterior = أمامي/خلفي."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which preposition is used with a clock time?",
+     "o": [
+      "On — the handover begins on 07:00 AM",
+      "In — the handover begins in 07:00 AM",
+      "At — the handover begins at 07:00 AM",
+      "By — the handover begins by 07:00 AM"
+     ],
+     "a": 2,
+     "why": "at للساعة، on لليوم أو التاريخ، in للشهر أو الموسم أو الفترة العامة. والقاعدة: الوقت الأول وبعده اليوم — at 07:00 AM on Monday morning."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which preposition goes with a month?",
+     "o": [
+      "On — the annual audit occurs on October",
+      "At — the annual audit occurs at October",
+      "To — the annual audit occurs to October",
+      "In — the annual audit occurs in October"
+     ],
+     "a": 3,
+     "why": "in للشهور والسنين، on للأيام والتواريخ، at للساعات. حروف الجر بتشتغل بالمقاس."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Preposition questions are decided by:",
+     "o": [
+      "The noun that follows the preposition, not the verb",
+      "The verb in the sentence",
+      "The length of the sentence",
+      "The tense of the sentence"
+     ],
+     "a": 0,
+     "why": "أسئلة حروف الجر بتتحسم بالاسم اللي بعدها مش بالفعل — وترتيب الجملة مايغيّرش حرف الجر."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which habits make a clear clinical update to colleagues?",
+     "o": [
+      "Consistent eye contact, clear speech with paced delivery, and no unexplained abbreviations",
+      "Reading the dense slides word by word without looking up",
+      "Speaking as fast as possible to save time",
+      "Using as many abbreviations as possible"
+     ],
+     "a": 0,
+     "why": "عرض الحالة: تواصل بالعين، كلام واضح، سرعة موزونة، وقفات مقصودة، وماتقراش السلايدات من غير ما تبص للجمهور، وماتكترش من اختصارات غير مشروحة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The root 'cardi/o' means:",
+     "o": [
+      "Skin",
+      "Heart",
+      "Nerve",
+      "Kidney"
+     ],
+     "a": 1,
+     "why": "cardi/o = القلب، dermat/o = الجلد، neur/o = العصب، ren/o = الكلى."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The suffix '-itis' means:",
+     "o": [
+      "Surgical removal",
+      "Study of",
+      "Inflammation",
+      "Cutting into"
+     ],
+     "a": 2,
+     "why": "-itis = التهاب، -ectomy = استئصال جراحي، -ology = علم أو دراسة، -otomy = فتح جراحي."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The suffix '-otomy' means:",
+     "o": [
+      "Inflammation of",
+      "Removal of",
+      "Study of",
+      "Cutting into"
+     ],
+     "a": 3,
+     "why": "-otomy = فتح جراحي (قطع إلى)، بينما -ectomy استئصال كامل. الخلط بينهم بيغيّر قصة المريض مش الكلمة بس."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Dermatitis means:",
+     "o": [
+      "Surgical removal of the skin",
+      "Study of the skin",
+      "Cutting into the skin",
+      "Inflammation of the skin"
+     ],
+     "a": 3,
+     "why": "dermat (جلد) + -itis (التهاب) = التهاب الجلد."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Nephrectomy means:",
+     "o": [
+      "Inflammation of the kidney",
+      "Study of the kidney",
+      "Surgical removal of a kidney",
+      "Cutting into the kidney"
+     ],
+     "a": 2,
+     "why": "nephr (كلى) + -ectomy (استئصال جراحي) = استئصال الكلى جراحياً."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Who holds overall managerial responsibility for ward operations and standards of care?",
+     "o": [
+      "The Ward Sister or Charge Nurse",
+      "The staff nurse",
+      "The healthcare assistant",
+      "The student nurse"
+     ],
+     "a": 0,
+     "why": "رئيسة القسم / مسؤول الوردية: المسؤولية الإدارية الكاملة عن تشغيل القسم ومستوى الرعاية. ممرض القسم بيقدم رعاية مباشرة، والمساعد بيساعد في النظافة والحركة والتغذية، والطالب بيتعلم تحت إشراف."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "In the AIDET method, the letter D stands for:",
+     "o": [
+      "Diagnosis",
+      "Duration",
+      "Documentation",
+      "Discharge"
+     ],
+     "a": 1,
+     "why": "D = Duration: تقول هتاخد وقت قد إيه. والحرف اللي بيسهّل النطق في الكلمة الطبية إجابته حرف الوصل."
+    }
+   ]
   }
  }
 }
