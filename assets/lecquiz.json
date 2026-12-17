@@ -9841,6 +9841,272 @@
      "why": "العيار (titer) هو مقلوب أعلى تخفيف بيدي نتيجة موجبة. موجب في 1/8 يبقى العيار 8، وكل ما العيار يكبر كل ما ده يدل على وجود الأنتيجين بتركيز أقل."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-6-chain-of-infection-gram-positive-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٦: Chain of Infection + G+ve Bacteria",
+   "source": "MED226 Lecture 6 — Chain of Infection + G+ve Bacteria",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The six links of the chain of infection in order are:",
+     "o": [
+      "Infectious agent → portal of entry → reservoir → mode of transmission → portal of exit → susceptible host",
+      "Infectious agent → reservoir → portal of exit → mode of transmission → portal of entry → susceptible host",
+      "Reservoir → infectious agent → mode of transmission → portal of exit → portal of entry → susceptible host",
+      "Susceptible host → portal of entry → infectious agent → reservoir → portal of exit → mode of transmission"
+     ],
+     "a": 1,
+     "why": "سلسلة العدوى ست حلقات بالترتيب: العامل المعدي، ثم المخزن، ثم باب الخروج، ثم طريقة الانتقال، ثم باب الدخول، ثم المضيف القابل للإصابة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The idea behind breaking the chain of infection is:",
+     "o": [
+      "All six links must be broken at the same time",
+      "Only the reservoir can be broken",
+      "Only antibiotics break the chain",
+      "Breaking any one link stops the infection"
+     ],
+     "a": 3,
+     "why": "كسر أي حلقة واحدة من الست بيوقف العدوى، وده أساس كل إجراء تمريضي في المحاضرة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Microorganism A needs 1000 cells to cause infection while microorganism B needs only 1 cell. This means:",
+     "o": [
+      "B is more virulent than A",
+      "B is more pathogenic than A but not more virulent",
+      "A and B have the same virulence",
+      "A is more virulent than B"
+     ],
+     "a": 0,
+     "why": "الضراوة (virulence) هي درجة القدرة على إحداث المرض، مش مجرد القدرة. اللي محتاج خلية واحدة يبقى أشد ضراوة من اللي محتاج ألف خلية."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The more virulence factors an organism possesses:",
+     "o": [
+      "The less it can colonize the host",
+      "The lower its pathogenicity",
+      "The more severe the infection it can cause",
+      "The faster it dies outside the body"
+     ],
+     "a": 2,
+     "why": "عوامل الضراوة هي الأدوات الجزيئية اللي بيستخدمها الميكروب عشان يستعمر ويغزو ويضر المضيف، وكل ما زادت كل ما كانت العدوى أشد."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Invasiveness differs from toxigenicity in that invasiveness is:",
+     "o": [
+      "The ability to produce toxin, as in tetanus",
+      "The degree of pathogenicity of the organism",
+      "The ability to survive in soil and water",
+      "The ability to enter host tissue, spread and multiply, helped by fimbriae, capsules and enzymes such as hyaluronidase"
+     ],
+     "a": 3,
+     "why": "الغزو (invasiveness) هو القدرة على دخول أنسجة المضيف والانتشار والتكاثر، وبتساعده الخمل والكبسولة وإنزيمات زي الهيالورونيديز. أما إنتاج السموم (toxigenicity) فزي حالة التيتانوس."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which statement about exotoxins and endotoxins is correct?",
+     "o": [
+      "Exotoxins are found only in Gram-negative bacteria",
+      "Exotoxins are secreted by the living cell and are heat labile, while endotoxins are part of the Gram-negative cell wall and are heat stable",
+      "Endotoxins are secreted by the living cell",
+      "Exotoxins are moderately toxic and heat tolerant"
+     ],
+     "a": 1,
+     "why": "الإكسوتوكسين بيتفرز من الخلية الحية، وموجود في الموجب والسالب، وغير ثابت ويتكسر بالحرارة عند 60 درجة، وشديد السمية. الإندوتوكسين جزء من جدار السالب وبيتحرر بعد موت الخلية، وثابت حرارياً، ومتوسط السمية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "A reservoir is:",
+     "o": [
+      "The person who becomes infected",
+      "The route the organism leaves the body",
+      "The place where the microorganism survives, grows and multiplies, such as people, animals, soil, water and instruments",
+      "The toxin produced by the organism"
+     ],
+     "a": 2,
+     "why": "المخزن هو المكان اللي الميكروب بيعيش فيه وينمو ويتكاثر، وأمثلته الناس والحيوانات والنباتات والتربة والماء والهواء والمحاليل والأدوات — وعشان كده تعقيم الأدوات بيكسر السلسلة عند الحلقة التانية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of these is a portal of entry rather than a portal of exit?",
+     "o": [
+      "The bloodstream through needles and IV lines",
+      "The respiratory tract through coughing and sneezing",
+      "The gastrointestinal tract through feces",
+      "The genitourinary tract through urine"
+     ],
+     "a": 0,
+     "why": "الخروج: الجهاز التنفسي بالكحة والعطس، والهضمي بالبراز، والبولي بالبول، والجلد المتشقق، والدم وسوائل الجسم، والأغشية المخاطية، والمشيمة. الدخول: الأغشية المخاطية، والاستنشاق، والبلع، والجهاز البولي، والجلد المتشقق، والدم عن طريق الإبر وكانيولات الوريد، والمشيمة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The most common mode of transmission in healthcare settings is:",
+     "o": [
+      "Airborne transmission",
+      "Vector transmission",
+      "Vehicle transmission",
+      "Contact transmission"
+     ],
+     "a": 3,
+     "why": "الانتقال بالتلامس هو الأكثر شيوعاً في المستشفيات، وبيتقسم لتلامس مباشر (جلد لجذك) وغير مباشر عن طريق جسم ملوث (fomite) زي الإبر والضمادات والأدوات."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Indirect contact transmission means:",
+     "o": [
+      "Body surface to body surface contact such as touching or kissing",
+      "Contact of a susceptible host with a contaminated intermediate object such as a needle, dressing or unchanged gloves",
+      "Inhalation of particles smaller than 5 µm",
+      "Transmission through contaminated food and water"
+     ],
+     "a": 1,
+     "why": "التلامس غير المباشر بيحصل مع جسم وسيط ملوث (fomite) زي إبرة أو ضمادة أو كانيولا أو جوانتي مش بيتغير بين المرضى. التلامس المباشر هو جلد لجلد زي اللمس والتقبيل."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Droplet transmission compared with airborne transmission:",
+     "o": [
+      "Droplets are 5 µm or larger, travel less than 1 metre, and need a surgical mask, while airborne particles are 5 µm or smaller, travel more than 1 metre, and need an N95 and a negative pressure room",
+      "Droplets are smaller and travel further than airborne particles",
+      "Both need an N95 respirator",
+      "Airborne particles travel less than 1 metre"
+     ],
+     "a": 0,
+     "why": "الرذاذ قطره 5 ميكرومتر أو أكبر، فبيسقط على مسافة أقل من متر، ووقايته كمامة جراحية وتباعد المرضى. أما الهوائي فقطره 5 ميكرومتر أو أصغر، فبيفضل معلق وبيقطع مسافات أطول، ووقايته كمامة N95 وغرفة ضغط سلبي."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Vehicle transmission means:",
+     "o": [
+      "Transmission by insects and other invertebrate animals",
+      "Direct skin-to-skin contact",
+      "Indirect transmission through a contaminated material or substance such as food, water, blood products or IV fluids",
+      "Inhalation of droplet nuclei"
+     ],
+     "a": 2,
+     "why": "الانتقال بالمركبة (vehicle) بيحصل عن طريق مادة ملوثة زي الأكل والماء والدم ومكوناته والأدوات والمحاليل ومحاليل الوريد."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "A housefly that carries the pathogen on the surface of its body is:",
+     "o": [
+      "A biological vector",
+      "A mechanical vector",
+      "A reservoir",
+      "A vehicle"
+     ],
+     "a": 1,
+     "why": "الناقل الميكانيكي بيحمل الميكروب على سطح جسمه زي الذبابة المنزلية، أما البيولوجي فالميكروب بيتطور جواه زي البعوض والقراد — والملاريا مثال على النقل البيولوجي ببعوضة الأنوفيليس."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Hand hygiene breaks the chain of infection at:",
+     "o": [
+      "The reservoir",
+      "The portal of entry",
+      "The susceptible host",
+      "The mode of transmission, and it is the single most effective infection control measure"
+     ],
+     "a": 3,
+     "why": "غسيل الأيدي بيكسر طريقة الانتقال، وهو أنجح إجراء لمكافحة العدوى في المستشفيات، لأنه بيشيل الفلورا العابرة اللي بتتاخد من المرضى والأسطح."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Which organism appears as Gram-positive cocci in grape-like clusters?",
+     "o": [
+      "Staphylococcus aureus",
+      "Streptococcus pyogenes",
+      "Streptococcus pneumoniae",
+      "Corynebacterium diphtheriae"
+     ],
+     "a": 0,
+     "why": "المكور العنقودي الذهبي (S. aureus) مكورات موجبة في عناقيد زي العنب، وبيسبب الخراج والتهاب الجروح والالتهاب الرئوي والتهاب العظم والنقي والتهاب الشغاف وتسمم الدم، ومفيش له لقاح."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The complication of Streptococcus pyogenes infection is:",
+     "o": [
+      "Pseudomembranous colitis",
+      "Gas gangrene",
+      "Acute rheumatic fever and nephritic syndrome",
+      "Botulism"
+     ],
+     "a": 2,
+     "why": "المكور السبحي (S. pyogenes) مكورات موجبة في سلاسل أو أزواج، وبيسبب التهاب اللوزتين والحمراء والتهاب النسيج الخلوي والتهاب الشغاف، ومضاعفاته الحمى الروماتيزمية الحادة ومتلازمة التهاب الكلية، ووقايته بنسلين طويل المفعول."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Streptococcus pneumoniae is prevented by:",
+     "o": [
+      "A toxoid vaccine",
+      "Long-acting penicillin only",
+      "No prevention is available",
+      "A capsular polysaccharide vaccine"
+     ],
+     "a": 3,
+     "why": "المكور الرئوي مكورات موجبة في أزواج (diplococci)، وبيسبب التهاب السحايا عند الأطفال والالتهاب الرئوي وتسمم الدم، ووقايته لقاح عديد السكاريد الكبسولي."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Corynebacterium diphtheriae is characterized by:",
+     "o": [
+      "Gram-positive bacilli that form spores",
+      "Gram-positive bacilli, non-spore forming, arranged in Chinese-letter arrangement, causing a pseudo-membrane",
+      "Gram-positive cocci in chains",
+      "Gram-negative bacilli with an outer membrane"
+     ],
+     "a": 1,
+     "why": "الدفتيريا عصويات موجبة غير مكونة للسبور، بترتيب الحروف الصينية، وبتسبب غشاء كاذب على اللوزتين أو البلعوم أو الحنجرة، ووقايتها توكسويد الدفتيريا (DPT)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Clostridium difficile is the most common cause of hospital-acquired diarrhea, and its treatment is:",
+     "o": [
+      "A capsular polysaccharide vaccine",
+      "Anti-tetanus antibodies",
+      "Withdrawing the causative antibiotic with fluid replacement, plus metronidazole or vancomycin",
+      "Penicillin only"
+     ],
+     "a": 2,
+     "why": "الكلوستريديا الصعبة بتسبب التهاب القولون الغشائي الكاذب والإسهال المرتبط بالمضادات الحيوية، وعلاجها سحب المضاد المسبب مع تعويض السوائل، وميترونيدازول أو فانكومايسين."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Gas gangrene (myonecrosis) is caused by:",
+     "o": [
+      "Clostridium perfringens, through wound contamination by spores, and there is no vaccine",
+      "Clostridium botulinum through canned food",
+      "Clostridium tetani through a wound",
+      "Corynebacterium diphtheriae through droplets"
+     ],
+     "a": 0,
+     "why": "الكلوستريديا بيرفرنجنز بتسبب الغرغرينا الغازية (تموت العضل) عن طريق تلوث الجرح بالسبور، والغرغرينا بتبقى متورمة وغامقة اللون وريحتها وحشة، ومفيش لها لقاح."
+    }
+   ]
   }
  }
 }
