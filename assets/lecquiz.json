@@ -7713,6 +7713,272 @@
      "why": "متجاوبش بـ«اسأل الدكتور» وبس: للممرض دور في تسمية المعضلة والدفاع عن المريض."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-10-ethical-decision-making.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ١٠: Ethical Decision Making",
+   "source": "Chapter (9) Ethical dilemma and decision making.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Decision making is defined as:",
+     "o": [
+      "The process of choosing a course of action from different alternatives to solve a problem",
+      "The duty of the manager alone",
+      "A choice between two equal goods",
+      "Writing the patient's plan in the file"
+     ],
+     "a": 0,
+     "why": "اتخاذ القرار: عملية اختيار مسار عمل من بدائل مختلفة لحل مشكلة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Ethical decision making is defined as:",
+     "o": [
+      "Following hospital policy without discussion",
+      "A course of action to do the right thing toward the problem at hand",
+      "Choosing the cheapest available option",
+      "Obeying the family's wishes"
+     ],
+     "a": 1,
+     "why": "اتخاذ القرار الأخلاقي: مسار عمل لعمل الصح تجاه المشكلة القائمة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The goal of ethical decision making is:",
+     "o": [
+      "Avoiding blame",
+      "Finishing the shift on time",
+      "Doing the right thing at the right time",
+      "Satisfying all the relatives"
+     ],
+     "a": 2,
+     "why": "الهدف: عمل الصح في الوقت الصح."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "One characteristic of a proper ethical decision is that it is made by:",
+     "o": [
+      "Any nurse on the ward",
+      "The patient's family",
+      "The most senior doctor",
+      "A person who has the power to implement it"
+     ],
+     "a": 3,
+     "why": "من خصائص القرار الأخلاقي السليم: بياخده شخص عنده القدرة على تنفيذه."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Another characteristic of a proper ethical decision is that its alternatives should be:",
+     "o": [
+      "Based on evidence",
+      "Chosen by majority vote",
+      "Kept undocumented",
+      "Based on tradition"
+     ],
+     "a": 0,
+     "why": "بدائل القرار لازم تكون مبنية على دليل، والقرار نفسه لغرض سليم وواقعي وعملي."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "A proper ethical decision must be:",
+     "o": [
+      "Theoretical and ideal",
+      "Realistic and practical",
+      "Made quickly without discussion",
+      "Approved by the manager"
+     ],
+     "a": 1,
+     "why": "القرار لازم يكون واقعي وعملي، وبيتاخد لغرض سليم ومناسب."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "When the nurse makes the process possible and keeps it moving, this role is:",
+     "o": [
+      "Agitator and advocator",
+      "Clarifier and educator",
+      "Facilitator and organizer",
+      "Accountable for the outcome"
+     ],
+     "a": 2,
+     "why": "من أدوار الممرض: ميسّر ومنظّم — بيخلي العملية ممكنة وبيحرّكها."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The nurse's role of pushing for the patient's rights and speaking when the patient cannot is:",
+     "o": [
+      "Facilitator and organizer",
+      "Promoting justice",
+      "Clarifier and educator",
+      "Agitator and advocator"
+     ],
+     "a": 3,
+     "why": "دور المحرّك والمدافع: بيطالب بحقوق المريض وبيتكلم لما المريض ما يقدرش."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Which of the following does step 1 (identify the problem) ask?",
+     "o": [
+      "Is the situation damaging to someone or a group, and is an important principle, law or policy being abused?",
+      "What is the patient's blood sugar?",
+      "Who is the head nurse on duty?",
+      "How much will the treatment cost?"
+     ],
+     "a": 0,
+     "why": "الخطوة ١ بتسأل: هل الموقف بيضر شخص أو جماعة؟ وهل الاختيار بين خير وشر أو خيرين أو شرين؟ وهل فيه انتهاك لمبدأ أو قانون أو سياسة؟ وأنهي نتائج لازم نتجنبها؟"
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Step 2 (collect the information) includes:",
+     "o": [
+      "Choosing the alternative immediately",
+      "Gathering information on which rights are being rejected and to what degree, measuring the harm, and defining the principles in conflict",
+      "Writing the discharge summary",
+      "Asking the family to decide"
+     ],
+     "a": 1,
+     "why": "الخطوة ٢: تحليل المشكلة بجمع معلومات عن الحقوق المرفوضة ودرجتها، وقياس نوع الضرر ودرجته وحجمه، وتحديد المبادئ المتعارضة."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Step 3 of the process is to:",
+     "o": [
+      "Evaluate the results",
+      "Identify the problem",
+      "Generate a set of possible action alternatives that could resolve the situation",
+      "Implement the chosen alternative"
+     ],
+     "a": 2,
+     "why": "الخطوة ٣: توليد مجموعة بدائل ممكنة تحل الموقف."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The four weighing questions of step 4 ask which alternative:",
+     "o": [
+      "Is cheapest",
+      "Is fastest",
+      "The manager prefers",
+      "Produces the most good and least harm, respects everyone's rights, treats people equally, and serves the community as a whole"
+     ],
+     "a": 3,
+     "why": "الخطوة ٤ بتوازن كل بديل بأربع أسئلة: أكبر خير وأقل ضرر، واحترام حقوق الجميع، والمعاملة بالتساوي، وخدمة المجتمع كله مش فئة بس."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Step 5 is to:",
+     "o": [
+      "Choose the alternative that best answers the questions of step 4",
+      "Re-identify the problem",
+      "Ask for a second opinion",
+      "Document the patient's history"
+     ],
+     "a": 0,
+     "why": "الخطوة ٥: اختر البديل اللي بيجاوب أحسن على أسئلة الخطوة ٤."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Step 7 (evaluate the results) asks:",
+     "o": [
+      "How much the care cost",
+      "How it can be implemented with the greatest care, how negative consequences are handled, and whether the concerns of all stakeholders were attended to",
+      "Who signs the consent",
+      "When the next shift starts"
+     ],
+     "a": 1,
+     "why": "الخطوة ٧: قيّم النتائج — إزاي يتنفّذ بأكبر عناية، وإزاي تتعالج النتائج السلبية، وهل اهتمينا بمخاوف كل الأطراف."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Mrs. Huda's presentation in the case is:",
+     "o": [
+      "A 25-year-old with a fracture",
+      "A 60-year-old with pneumonia",
+      "40 years old, in a diabetic coma, right diabetic foot, acetone in urine +4 and random blood sugar 600",
+      "A 40-year-old with a healthy pregnancy"
+     ],
+     "a": 2,
+     "why": "السيدة حُدى، ٤٠ سنة، دخلت الطوارئ في غيبوبة سكرية مع قدم سكري في الرجل اليمين، أسيتون في البول ٤+، وسكر عشوائي ٦٠٠."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "The principles in conflict in Mrs. Huda's case are:",
+     "o": [
+      "Veracity versus non-maleficence",
+      "Justice versus fidelity",
+      "Autonomy versus veracity",
+      "Beneficence (surgery to save her life) versus autonomy (her right to decide her plan of care)"
+     ],
+     "a": 3,
+     "why": "التعارض: الإحسان (الجراحة لإنقاذ حياتها) مقابل الاستقلالية (حقها في تقرير خطة علاجها)."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "The three alternatives listed for Mrs. Huda were:",
+     "o": [
+      "Persuade her after full information; accept the refusal and do not operate; ignore the refusal and take family consent",
+      "Operate immediately; discharge her; transfer her",
+      "Ask the family; ask the manager; wait",
+      "Give more insulin; give antibiotics; do nothing"
+     ],
+     "a": 0,
+     "why": "البدائل التلاتة: (١) إقناعها بعد معلومات كاملة، (٢) قبول الرفض وعدم الجراحة، (٣) تجاهل الرفض وخد موافقة الأهل."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which alternative was chosen for Mrs. Huda, and why?",
+     "o": [
+      "The third, because the family agreed",
+      "The first, because it saves her life and also respects her autonomy",
+      "The second, because surgery is dangerous",
+      "None, because the case was left open"
+     ],
+     "a": 1,
+     "why": "اتختار البديل الأول: بينقذ حياتها وبيحترم استقلاليتها — والممرضة تدّيها معلومات أكتر ووقت تفكر وتوقّع."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Overriding the patient's autonomy always scores as the losing option because:",
+     "o": [
+      "It takes too much time",
+      "It needs the manager's approval",
+      "It violates a right",
+      "It costs more"
+     ],
+     "a": 2,
+     "why": "تجاوز الاستقلالية دايمًا بيتحسب البديل الخاسر لأنه بيخالف حق المريض في تقرير رعايته."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "According to the lecture's exam note, the winning alternative is the one that:",
+     "o": [
+      "Is fastest to implement",
+      "Needs no documentation",
+      "Avoids talking to the patient",
+      "Keeps both life and autonomy in the answer"
+     ],
+     "a": 3,
+     "why": "البديل الكاسب هو اللي بيحفظ الحياة والاستقلالية في نفس الإجابة، والبدائل التلاتة هي شكل الإجابة النموذجية."
+    }
+   ]
   }
  }
 }
