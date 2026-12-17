@@ -3208,7 +3208,8 @@
     { id: 'physio', bank: 'physio', name: 'فسيولوجي' },
     { id: 'english', bank: 'english', name: 'لغة إنجليزية' }
   ];
-  var N = 50;
+  var N = 20;
+  var RANK_V = 2;  /* نسخة ورقة الترتيب: لو عدد الأسئلة اتغير، التقديم القديم بيتصفّر */
   var cache = { day: null, items: null, state: 'idle' };
   var played = null;
 
@@ -3349,14 +3350,14 @@
     var subj = pickSubject(day);
     played = null;
     try { played = JSON.parse(ls(RANK) || 'null'); } catch (e) {}
-    if (played && played.done) { renderResult(b, day, subj, played); return; }
+    if (played && played.done && played.v === RANK_V) { renderResult(b, day, subj, played); return; }
     renderIntro(b, day, subj);
   }
 
   function partial() {
     var p = null;
     try { p = JSON.parse(ls(RANK) || 'null'); } catch (e) { return null; }
-    if (!p || p.done || !p.ans) return null;
+    if (!p || p.v !== RANK_V || p.done || !p.ans) return null;
     var n = 0;
     for (var k in p.ans) { if (p.ans[k] !== null && p.ans[k] !== undefined) n++; }
     return n ? { n: n, at: p.at || 0 } : null;
@@ -3383,16 +3384,16 @@
   function savePart(answers) {
     var out = {};
     for (var i = 0; i < answers.length; i++) { if (answers[i] !== null && answers[i] !== undefined) out[i] = answers[i]; }
-    lss(RANK, JSON.stringify({ ans: out, at: Date.now() }));
+    lss(RANK, JSON.stringify({ v: RANK_V, ans: out, at: Date.now() }));
   }
 
   function renderIntro(b, day, subj) {
     var part = partial();
     var card = el('div', 'sz-d-card');
     card.appendChild(el('div', 'sz-d-h', 'امتحان الترتيب'));
-    card.appendChild(el('p', 'sz-d-p', '50 سؤال اختيار من متعدد من البنك كله، نفس الـ 50 لكل الناس وبنفس الترتيب. تقدر تكمّل في أي وقت: إجاباتك بتتحفظ سؤال بسؤال، والنتيجة بتتحسب لما تخلّص الـ 50.'));
+    card.appendChild(el('p', 'sz-d-p', N + ' سؤال اختيار من متعدد من البنك كله، نفس الـ ' + N + ' لكل الناس وبنفس الترتيب. تقدر تكمّل في أي وقت: إجاباتك بتتحفظ سؤال بسؤال، والنتيجة بتتحسب لما تخلّص الـ ' + N + '.'));
     card.appendChild(el('p', 'sz-d-p', 'مرة واحدة على كل جهاز، والنتيجة هي اللي بتظهر في الترتيب.'));
-    if (part) card.appendChild(el('p', 'sz-d-p', 'جاوبت ' + part.n + ' من 50 لحد دلوقتي.'));
+    if (part) card.appendChild(el('p', 'sz-d-p', 'جاوبت ' + part.n + ' من ' + N + ' لحد دلوقتي.'));
     var sk = streakCount();
     if (sk) card.appendChild(el('p', 'sz-d-p', 'ستريكك: ' + streakText(sk) + ' ورا بعض.'));
     var go = el('button', 'sz-d-btn', part ? 'كمّل من سؤال ' + (part.n + 1) : 'ابدأ');
@@ -3416,7 +3417,7 @@
       }
       var items = build(day, subj, pool);
       var saved = {};
-      try { var p = JSON.parse(ls(RANK) || 'null'); saved = (p && p.ans) || {}; } catch (e) { saved = {}; }
+      try { var p = JSON.parse(ls(RANK) || 'null'); saved = (p && p.v === RANK_V && p.ans) ? p.ans : {}; } catch (e) { saved = {}; }
       var answers = [], first = 0;
       for (var i = 0; i < items.length; i++) {
         answers[i] = (saved[i] !== undefined && saved[i] !== null) ? saved[i] : null;
@@ -3454,7 +3455,7 @@
   function finish(b, day, subj, items, answers) {
     var score = 0;
     items.forEach(function (q, i) { if (answers[i] === q.a) score++; });
-    var rec = { done: true, d: day, s: score, t: items.length, subj: 'امتحان الترتيب', at: Date.now(), ans: answers, qs: items };
+    var rec = { v: RANK_V, done: true, d: day, s: score, t: items.length, subj: 'امتحان الترتيب', at: Date.now(), ans: answers, qs: items };
     lss(RANK, JSON.stringify(rec));
     lss(DAY_KEY, JSON.stringify({ d: day, s: score, t: items.length, subj: 'امتحان الترتيب', at: rec.at }));
     renderResult(b, day, subj, rec, true);
@@ -3521,14 +3522,14 @@
       c = document.createElement('button');
       c.type = 'button';
       c.id = 'sz-daily-card';
-      c.innerHTML = '<span class="d-ic">امتحان</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">50 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
+      c.innerHTML = '<span class="d-ic">امتحان</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">20 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
       c.addEventListener('click', open);
     }
     if (c.parentNode !== secs) secs.appendChild(c);
     var sub = c.querySelector('.d-s');
     if (sub) {
       var n = streakCount();
-      sub.textContent = '50 سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 ستريكك ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
+      sub.textContent = N + ' سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 ستريكك ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
     }
   }
 
