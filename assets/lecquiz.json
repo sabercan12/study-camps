@@ -10107,6 +10107,272 @@
      "why": "الكلوستريديا بيرفرنجنز بتسبب الغرغرينا الغازية (تموت العضل) عن طريق تلوث الجرح بالسبور، والغرغرينا بتبقى متورمة وغامقة اللون وريحتها وحشة، ومفيش لها لقاح."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-7-gram-negative-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٧: Gram-Negative Bacteria",
+   "source": "MED226 Lecture 7 — Gram-Negative Bacteria",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Gram-negative bacilli are divided in this lecture into:",
+     "o": [
+      "Cocci and bacilli",
+      "Spore forming and non-spore forming",
+      "Acid-fast and non-acid-fast",
+      "Enterobacteriaceae and non-Enterobacteriaceae"
+     ],
+     "a": 3,
+     "why": "شجرة المحاضرة: البكتيريا السالبة بتنقسم لكوريات (نيسيريا) وعصيات، والعصيات بتنقسم لعائلة الإنتيروبكتيريا وغير الإنتيروبكتيريا."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Enterobacteriaceae are classified according to:",
+     "o": [
+      "Their spore formation",
+      "Lactose fermentation on MacConkey's medium",
+      "Their Gram stain",
+      "Their capsule size"
+     ],
+     "a": 1,
+     "why": "تصنيف الإنتيروبكتيريا بيتعمل حسب تخمير اللاكتوز على وسط ماكونكي: مخمرة وغير مخمرة للاكتوز."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of these is a lactose fermenter?",
+     "o": [
+      "Klebsiella",
+      "Salmonella",
+      "Shigella",
+      "Proteus"
+     ],
+     "a": 0,
+     "why": "المخمرة للاكتوز: الإيكولاي والكليبسيال والإنتيروباكتر. وغير المخمرة: السالمونيلا والشيجيلا والبروتيوس."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which of these is a non-lactose fermenter?",
+     "o": [
+      "E. coli",
+      "Klebsiella",
+      "Proteus",
+      "Enterobacter"
+     ],
+     "a": 2,
+     "why": "غير المخمرة للاكتوز: السالمونيلا والشيجيلا والبروتيوس. والمخمرة: الإيكولاي والكليبسيال والإنتيروباكتر."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Neisseria gonorrhoeae is transmitted by:",
+     "o": [
+      "Respiratory droplets",
+      "Sexual intercourse, and during birth from the birth canal of an infected mother",
+      "Contaminated food and water",
+      "Unpasteurized milk"
+     ],
+     "a": 1,
+     "why": "المكور السيلاني (N. gonorrhoeae) مكورات سالبة مزدوجة بشكل الكلية، وبينتقل بالجماع أو أثناء الولادة من قناة الولادة المصابة، وبيسبب السيلان والتهاب ملتحمة حديثي الولادة، ومفيش له لقاح."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which organism causes meningitis and is prevented by a capsular polysaccharide vaccine?",
+     "o": [
+      "Neisseria gonorrhoeae",
+      "Haemophilus influenzae only",
+      "Bordetella pertussis",
+      "Neisseria meningitidis"
+     ],
+     "a": 3,
+     "why": "المكور السحائي (N. meningitidis) بينتقل بالرذاذ التنفسي وبيسبب التهاب السحايا، ووقايته لقاح عديد السكاريد الكبسولي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "E. coli is best described as:",
+     "o": [
+      "Gram-negative rods, normal intestinal flora, and some strains cause gastroenteritis",
+      "A Gram-positive coccus causing pneumonia",
+      "A spore-forming anaerobe",
+      "An acid-fast bacillus"
+     ],
+     "a": 0,
+     "why": "الإيكولاي عصيات سالبة، وموجود كفلورا طبيعية في الأمعاء، لكن فيه سلالات بتسبب أمراض معوية (gastroenteritis)، ومفيش له لقاح."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Klebsiella is characterized by:",
+     "o": [
+      "Absence of a capsule",
+      "Being a Gram-positive coccus",
+      "A thick protective polysaccharide capsule, and it causes pneumonia, bacteremia and catheter-associated UTI",
+      "Being an acid-fast bacillus"
+     ],
+     "a": 2,
+     "why": "الكليبسيال عصيات سالبة محاطة بكبسولة عديد سكاريد سميكة، وبتنتقل بالرذاذ وبالتلامس وتلوث الأسطح (عدوى مرتبطة بالرعاية الصحية)، وبتسبب التهاب رئوي وتسمم دم والتهاب جروح والتهاب مسالك بالقسطرة."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The diagnosis of typhoid fever in this lecture is by:",
+     "o": [
+      "Ziehl-Neelsen stain",
+      "Culture on Löwenstein-Jensen medium",
+      "The Elek's test",
+      "The Widal test, which detects antibodies appearing in the patient's serum"
+     ],
+     "a": 3,
+     "why": "تشخيص التيفود بيتم باختبار ويتدال اللي بيكشف الأجسام المضادة في سيرم المريض، والوقاية بلقاح TAB (تيفي وباراتيفي A و B مقتولة بالحرارة)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Salmonella reaches the body through:",
+     "o": [
+      "Respiratory droplets",
+      "Food or drink contaminated by urine or stool of a case or a carrier",
+      "Sexual contact",
+      "The birth canal"
+     ],
+     "a": 1,
+     "why": "السالمونيلا بتنتقل عن طريق أكل أو شرب ملوث ببول أو براز مريض أو حامل للميكروب، وبتسبب التيفود والباراتيفود."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Shigella is transmitted by the fecal-oral route described as the 4 F, which are:",
+     "o": [
+      "Feces, flies, fingers and food",
+      "Fever, fatigue, fluids and food",
+      "Feces, fingers, face and fluid",
+      "Food, fruit, flies and fever"
+     ],
+     "a": 0,
+     "why": "الشيجيلا بتنتقل بالطريق البرازي-الفموي بأربع F: البراز والذباب والأصابع والطعام، وبتسبب الدوسنتاريا الباسيلية (إسهال مع دم ومخاط ومغص شديد)، ومفيش لها لقاح."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The organism known as the catheter organism, causing catheter-associated UTI, is:",
+     "o": [
+      "Shigella",
+      "Vibrio",
+      "Proteus",
+      "Brucella"
+     ],
+     "a": 2,
+     "why": "البروتيوس بينتقل بالطريق البرازي-الفموي وبالأدوات الطبية الملوثة زي القسطرة (عدوى مستشفيات)، وبيسبب التهاب مسالك بولية وتسمم دم، ومفيش له لقاح."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which feature makes Pseudomonas aeruginosa an important nosocomial pathogen?",
+     "o": [
+      "It forms spores that survive boiling",
+      "It is highly resistant to antiseptics, disinfectants and antibiotics, and it can grow in commercial distilled water",
+      "It is an acid-fast bacillus",
+      "It only affects animals"
+     ],
+     "a": 1,
+     "why": "السيدوموناس عصيات سالبة، انتهازية مرتبطة بالرعاية الصحية، بتنتقل من الماء والتربة وأيدي العاملين، وبتسبب التهاب مسالك بالقسطرة والتهاب عين ممكن يسبب العمى (عدسات لاصقة) والتهاب جروح وحروق بصديد أخضر مزرق، ومقاومتها عالية للمطهرات والمضادات وبتنمو في الماء المقطر."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Helicobacter pylori survives the acidity of the stomach because of:",
+     "o": [
+      "Its thick polysaccharide capsule",
+      "Its ability to form spores",
+      "Its acid-fast wall",
+      "High urease activity"
+     ],
+     "a": 3,
+     "why": "جرثومة المعدة عصيات سالبة حلزونية متحركة، وبتعيش في المعدة رغم حمض الهيدروكلوريك بفضل نشاط اليورييز العالي، وبتنتقل عن طريق اللعاب (بوس أو تذوق بنفس المعلقة) والقيء والبراز، وبتسبب التهاب معدة وقرحة هضمية وخطر سرطان."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Vibrio cholerae causes:",
+     "o": [
+      "Bacillary dysentery with blood and mucus",
+      "Whooping cough",
+      "Watery diarrhoea described as rice-water stool, with rapid loss of water and electrolytes leading to shock and renal failure",
+      "Undulating fever"
+     ],
+     "a": 2,
+     "why": "الكوليرا عصيات سالبة على شكل فاصلة ومتحركة، بتنتقل بالطريق الفموي-البرازي عن طريق الأكل والماء حتى المالح، وبتسبب إسهال مائي زي ماء الأرز مع مخاط، وخطرها في فقد السوائل والأملاح السريع اللي بيوصل لصدمة وفشل كلوي، ووقايتها لقاح كول المقتول."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Haemophilus influenzae is prevented by:",
+     "o": [
+      "A capsular polysaccharide vaccine",
+      "A live attenuated vaccine given in the first month",
+      "The TAB vaccine",
+      "No vaccine exists"
+     ],
+     "a": 0,
+     "why": "الهيموفيلس عصيات سالبة بتنتقل بالرذاذ، وبتسبب التهاب جيوب والتهاب أذن وسطى والتهاب سحايا عند الأطفال، وكعدوى بكتيرية ثانوية بعد الأنفلونزا، ووقايته لقاح عديد السكاريد الكبسولي."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Bordetella pertussis causes whooping cough, and its vaccine is:",
+     "o": [
+      "BCG — live attenuated",
+      "TAB — heat killed",
+      "Koll's — killed bacteria",
+      "DPT — killed Bordetella pertussis"
+     ],
+     "a": 3,
+     "why": "السعال الديكي بيتسبب عن بورديتيلا بيرتوسيس، وبينتقل بالرذاذ، وأعراضه كحة بصوت الشهقة (whoop) وقيء وزرقة وتشنجات، ووقايته لقاح DPT المقتول."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Brucella abortus is transmitted by:",
+     "o": [
+      "Sexual contact only",
+      "Unpasteurized milk, contact with infected animals, and inhalation of aerosolized bacteria",
+      "Contaminated water only",
+      "Droplet nuclei from a patient"
+     ],
+     "a": 1,
+     "why": "البروسيلا ميكروب بيصيب الأبقار، وبيوصل الإنسان من اللبن غير المبستر ومن التعامل مع الحيوان المصاب ومن الاستنشاق، وبيسبب حمى متموجة (حمى مالطا) على شكل أسابيع بحمى وأسابيع من غيرها، والوقاية بتطعيم الحيوانات — مفيش لقاح بشري."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Mycobacterium tuberculosis is diagnosed in the laboratory by:",
+     "o": [
+      "Gram stain and MacConkey culture",
+      "The Widal test",
+      "Ziehl-Neelsen stain, and culture on Löwenstein-Jensen media after three morning sputum samples",
+      "Culture on blood agar only"
+     ],
+     "a": 2,
+     "why": "السل بيتشخص بصبغة زيل-نيلسن (بكتيريا مقاومة للحمض) وزراعة على وسط لوفنشتاين-جنسن بعد تجميع 3 عينات بلغم صباحية، وبينتقل باستنشاق الرشاشات الدقيقة من مريض سل رئوي مفتوح أو شرب لبن ملوث بـ M. bovis، ووقايته لقاح BCG الحي المستضعف في أول شهر من عمر الطفل."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which vaccine in this lecture is a live attenuated vaccine?",
+     "o": [
+      "BCG against tuberculosis",
+      "TAB against typhoid",
+      "Koll's against cholera",
+      "DPT against pertussis"
+     ],
+     "a": 0,
+     "why": "من جدول التطعيمات: عديد السكاريد الكبسولي للمكور السحائي والهيموفيلس، وTAB مقتول بالحرارة، وكول المقتول للكوليرا، وDPT مقتول للسعال الديكي، وBCG هو الوحيد الحي المستضعف (ضد السل)."
+    }
+   ]
   }
  }
 }
