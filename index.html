@@ -7402,6 +7402,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .c3-li b{font-weight:800;color:#7d9a8f;font-size:11px;min-width:16px}
   .c3-li i{font-style:normal;font-size:10.5px;color:#6b8b7d;white-space:nowrap}
   .c3-rest{font-size:11.5px;color:#6b8b7d;margin:8px 0 0}
+  .c3-li.is-done span{color:#7d9a8f;text-decoration:line-through}
+  .c3-ck{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid #c3d9cd;background:#fff;color:#fff;font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;padding:0;margin-inline-start:auto}
+  .c3-li.is-done .c3-ck{background:#1d8a6b;border-color:#1d8a6b}
+  html[data-sz-theme="dark"] .c3-ck{background:#0b1512;border-color:#2c4a3e}
+  html[data-sz-theme="dark"] .c3-li.is-done .c3-ck{background:#1d8a6b;border-color:#1d8a6b}
   html[data-sz-theme="dark"] #sz-c3{background:#0b1512}
   html[data-sz-theme="dark"] .c3-top{background:#0f1d18;border-bottom-color:#1e3a30}
   html[data-sz-theme="dark"] .c3-top strong{color:#a8e6c8}
@@ -7461,6 +7466,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return { days: days, items: items, subs: subs };
   }
+  var DONEKEY = 'camps2.done.v1';
+  function doneAll() { return js(DONEKEY) || {}; }
+  function isDone(key) {
+    if (window.__szLecDone) { try { return window.__szLecDone(key); } catch (e) {} }
+    return !!doneAll()[key];
+  }
+  function markDone(key, on) {
+    var d = doneAll();
+    var fs = (window.__szLecFiles && window.__szLecFiles(key)) || [];
+    if (!fs.length) fs = [key];
+    fs.forEach(function (f) { if (on) d[f] = Date.now(); else delete d[f]; });
+    lss(DONEKEY, JSON.stringify(d));
+  }
+  function refreshDayCounts() {
+    var p = document.getElementById('sz-c3'); if (!p) return;
+    p.querySelectorAll('.c3-day').forEach(function (sec) {
+      var lis = sec.querySelectorAll('.c3-li'), done = 0;
+      lis.forEach(function (li) { if (li.classList.contains('is-done')) done++; });
+      var sp = sec.querySelector('.c3-dh span');
+      if (sp && lis.length) sp.textContent = done + ' من ' + lis.length + ' خلصت';
+    });
+  }
+
   function openCamp(c) {
     var p = document.getElementById('sz-c3');
     if (!p) {
@@ -7484,7 +7512,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sec = el('div', 'c3-day');
       var dh = el('div', 'c3-dh');
       dh.appendChild(el('strong', null, 'اليوم ' + (i + 1) + ' \u2014 ' + arDate(day.date)));
-      dh.appendChild(el('span', null, day.list.length ? (day.list.length + ' محاضرات') : 'يوم راحة'));
+      var dn = 0;
+      day.list.forEach(function (it) { if (isDone(it.key)) dn++; });
+      dh.appendChild(el('span', null, day.list.length ? (dn + ' من ' + day.list.length + ' خلصت') : 'يوم راحة'));
       sec.appendChild(dh);
       if (!day.list.length) sec.appendChild(el('div', 'c3-rest', 'مفيش محاضرات في اليوم ده.'));
       day.list.forEach(function (it, n) {
@@ -7493,6 +7523,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var sp = el('span', null, it.t);
         li.appendChild(sp);
         li.appendChild(el('i', null, SUBJ[it.si] || ''));
+        var ck = el('button', 'c3-ck', '');
+        ck.type = 'button';
+        ck.setAttribute('aria-label', 'علّمها خلصت');
+        if (isDone(it.key)) { li.classList.add('is-done'); ck.textContent = '\u2713'; }
+        ck.addEventListener('click', function () {
+          var on = !isDone(it.key);
+          markDone(it.key, on);
+          if (on) { li.classList.add('is-done'); ck.textContent = '\u2713'; }
+          else { li.classList.remove('is-done'); ck.textContent = ''; }
+          refreshDayCounts();
+        });
+        li.appendChild(ck);
         sec.appendChild(li);
       });
       b.appendChild(sec);
