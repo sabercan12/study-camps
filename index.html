@@ -3664,5 +3664,154 @@
 })();
 </script>
 
+<style id="sz-rank-css">
+  /* ترتيب: أيقونة في الهيدر، وشاشة بترتب اللاعبين على النتيجة.
+     الأسماء هنا أول حرفين بس — مفيش اسم كامل ومفيش ID. */
+  #sz-rank-panel{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;background:#eef4f0}
+  #sz-rank-panel.is-open{display:flex}
+  .sz-r-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #d7e9df}
+  .sz-r-top strong{font-size:20px;font-weight:700;color:#0f5132}
+  .sz-r-back{border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer}
+  .sz-r-body{flex:1;overflow:auto;padding:14px 14px 30px}
+  .sz-r-mine{background:#0f5132;color:#fff;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+  .sz-r-mine .l{font-size:13px;opacity:.85}
+  .sz-r-mine .v{font-size:26px;font-weight:800;margin-top:4px}
+  .sz-r-mine .s{font-size:13px;opacity:.9;margin-top:4px}
+  .sz-r-list{background:#fff;border:1px solid #dfeae3;border-radius:16px;overflow:hidden}
+  .sz-r-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #eef4f0;font-size:14px}
+  .sz-r-row:first-child{border-top:0}
+  .sz-r-row.is-me{background:#e9f7ef}
+  .sz-r-pos{font-weight:800;color:#0f5132;font-size:15px}
+  .sz-r-nm{font-weight:700;color:#12312a}
+  .sz-r-sc{font-weight:700;color:#1d8a6b}
+  .sz-r-empty{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:16px;color:#3d5b52;font-size:13.5px;line-height:1.9}
+  .sz-r-note{font-size:11.5px;color:#6b8b7d;margin:10px 2px 0;line-height:1.8}
+  html[data-sz-theme="dark"] #sz-rank-panel{background:#0b1512}
+  html[data-sz-theme="dark"] .sz-r-top{background:#12211b;border-color:#1e3a30}
+  html[data-sz-theme="dark"] .sz-r-top strong{color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-r-back{background:#12211b;border-color:#24463a;color:#a8e6c8}
+  html[data-sz-theme="dark"] .sz-r-list,html[data-sz-theme="dark"] .sz-r-empty{background:#0f1d18;border-color:#1e3a30;color:#d6e8de}
+  html[data-sz-theme="dark"] .sz-r-row{border-color:#1a2c25}
+  html[data-sz-theme="dark"] .sz-r-row.is-me{background:#153328}
+  html[data-sz-theme="dark"] .sz-r-nm{color:#e4f1e9}
+  html[data-sz-theme="dark"] .sz-r-pos{color:#a8e6c8}
+</style>
+<script>
+/* ترتيب: بيقرا assets/rank.json اللي بيتحدّث من نتايج الامتحانات.
+   SHOW_NAMES = false يعني أول حرفين من الاسم بس؛ لو صاحب التطبيق سأل عن الأسماء الكاملة
+   بيتغير هنا وبس. مفيش ID ولا رقم تليفون ولا أي بيانات تانية بتظهر. */
+(function () {
+  var URL_ = './assets/rank.json';
+  var VIS = 'camps3.visitor.v1';
+  var SHOW_NAMES = false;
+  var built = false, data = null;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); return (v && v.name && v.id) ? v : null; } catch (e) { return null; } }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  function initials(name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    var s = parts.map(function (p) { return p.charAt(0); }).join('');
+    return s.slice(0, 2) || '؟';
+  }
+  function label(row) { return SHOW_NAMES ? (row.n || initials(row.n)) : (row.i || initials(row.n)); }
+
+  function panel() {
+    var p = document.getElementById('sz-rank-panel');
+    if (p) return p;
+    p = document.createElement('div');
+    p.id = 'sz-rank-panel';
+    p.setAttribute('dir', 'rtl');
+    p.innerHTML = '<div class="sz-r-top"><button type="button" class="sz-r-back" id="sz-r-close">\u2192 رجوع</button><strong>ترتيب</strong></div><div class="sz-r-body" id="sz-r-body"></div>';
+    document.body.appendChild(p);
+    p.querySelector('#sz-r-close').addEventListener('click', function () {
+      p.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    });
+    return p;
+  }
+
+  function render() {
+    var b = panel().querySelector('#sz-r-body');
+    b.innerHTML = '';
+    var me = visitor();
+    var rows = (data && data.rows) ? data.rows.slice() : [];
+    rows.sort(function (a, c) { return (c.s - a.s) || ((a.at || 0) - (c.at || 0)); });
+
+    if (!rows.length) {
+      var e1 = el('div', 'sz-r-empty', 'الترتيب لسه فاضي. أول ما الناس تخلص الامتحان، المركز والنتيجة بيظهروا هنا.');
+      b.appendChild(e1);
+      return;
+    }
+
+    var myKey = me ? hashStr(me.id) : '';
+    var myIdx = -1;
+    for (var i = 0; i < rows.length; i++) { if (myKey && rows[i].k === myKey) { myIdx = i; break; } }
+
+    var mine = el('div', 'sz-r-mine');
+    if (myIdx >= 0) {
+      mine.appendChild(el('div', 'l', 'مركزك'));
+      mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
+      mine.appendChild(el('div', 's', 'نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')));
+    } else {
+      mine.appendChild(el('div', 'l', 'مركزك'));
+      mine.appendChild(el('div', 'v', 'لسه مفيش'));
+      mine.appendChild(el('div', 's', 'خلّص الامتحان ونتيجتك هتظهر في الترتيب.'));
+    }
+    b.appendChild(mine);
+
+    var list = el('div', 'sz-r-list');
+    rows.forEach(function (row, idx) {
+      var r = el('div', 'sz-r-row' + (idx === myIdx ? ' is-me' : ''));
+      r.appendChild(el('span', 'sz-r-pos', '#' + (idx + 1)));
+      r.appendChild(el('span', 'sz-r-nm', label(row)));
+      r.appendChild(el('span', 'sz-r-sc', String(row.s) + (row.t ? '/' + row.t : '')));
+      list.appendChild(r);
+    });
+    b.appendChild(list);
+    b.appendChild(el('p', 'sz-r-note', SHOW_NAMES ? '' : 'الاسم هنا أول حرفين بس، ومفيش أي بيانات تانية عن حد.'));
+  }
+
+  function open() {
+    var p = panel();
+    p.classList.add('is-open');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    var b = p.querySelector('#sz-r-body');
+    b.innerHTML = '';
+    b.appendChild(el('div', 'sz-r-empty', 'بنجيب الترتيب…'));
+    fetch(URL_, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) { data = j || {}; render(); })
+      .catch(function () {
+        data = null;
+        b.innerHTML = '';
+        b.appendChild(el('div', 'sz-r-empty', 'مش قادرين نجيب الترتيب دلوقتي. جرب تاني بعد شوية.'));
+      });
+  }
+
+  function place() {
+    if (built) return true;
+    if (!visitor()) return false;
+    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+    if (!host) return false;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sz-hdr-btn sz-rank-btn';
+    btn.setAttribute('aria-label', 'ترتيب');
+    var ic = el('span', 'sz-hdr-ic', '\u{1F3C6}');
+    var lb = el('span', 'sz-hdr-lb', 'ترتيب');
+    btn.appendChild(ic); btn.appendChild(lb);
+    btn.addEventListener('click', open);
+    host.appendChild(btn);
+    built = true;
+    return true;
+  }
+
+  [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
+  setInterval(place, 2000);
+})();
+</script>
+
 </body>
 </html>
