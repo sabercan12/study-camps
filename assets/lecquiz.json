@@ -11171,6 +11171,272 @@
      "why": "HEPA نوع خاص من الفلاتر الغشائية بيفلتر الهوا، والهوا المفلتر بيمشي في خطوط متوازية بدون دوامات في نظام اللامينار، وكابينة اللامينار كابينة صغيرة بيوصلها هوا معقم أفقي أو رأسي — ومسار الهوا: هوا ملوث ← فلتر أولي ← HEPA ← غرفة تفاعل حفزي ← هوا معقم."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-11-hais-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ١١: Healthcare-Associated Infections",
+   "source": "MED226 Lecture 11 — Healthcare-Associated Infections",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "An infection counts as healthcare-associated (HAI) when it:",
+     "o": [
+      "Was present at the time of admission",
+      "Appears within the first 6 hours of admission",
+      "Only appears after surgery",
+      "Was not present at admission and develops typically 48 hours or more after admission"
+     ],
+     "a": 3,
+     "why": "الفرق كله في التوقيت: عدوى موجودة وقت الدخول = مجتمعية، وعدوى ظهرت بعد ٤٨ ساعة أو أكتر = مكتسبة من المستشفى (nosocomial) — مش شدة الأعراض هي اللي بتحسم."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "A patient whose pathogen multiplies and stimulates an immune response but who has NO noticeable signs or symptoms has:",
+     "o": [
+      "A clinical infection",
+      "A subclinical (asymptomatic) infection",
+      "Colonization",
+      "Contamination"
+     ],
+     "a": 1,
+     "why": "العدوى تحت السريرية فيها استجابة مناعية بدون أعراض (زي التهاب كبدي B بدون أعراض)، والسريرية فيها أعراض وضرر، والـcolonization نمو على السطح بدون غزو ولا استجابة، والـcontamination وجود عابر على سطح."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Colonization differs from contamination in that colonization:",
+     "o": [
+      "Is growth of microorganisms on body surfaces without tissue invasion, damage or an immune response",
+      "Is the transient presence of organisms on a fomite",
+      "Always causes fever and purulent drainage",
+      "Means the person has no microorganisms at all"
+     ],
+     "a": 0,
+     "why": "الـcolonization نمو على أسطح الجسم بدون غزو ولا ضرر ولا استجابة (فلورا الأمعاء، إيكولاي على العجان)، والـcontamination وجود عابر على أسطح جامدة أو أجزاء خارجية بدون نمو (السماعة، حواجز السرير، الإيدين غير المغسولة)."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A nurse carrying MRSA in the anterior nares without symptoms is best described as:",
+     "o": [
+      "A clinical case",
+      "A contaminated surface",
+      "A carrier — a potential source of infection to others",
+      "An immune person"
+     ],
+     "a": 2,
+     "why": "الحامل (carrier) بيشيل الميكروب بدون أعراض لكنه مصدر عدوى لغيره — زي ممرضة شايلة MRSA في الأنف."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of these is a reason the hospital is a primary source of infection?",
+     "o": [
+      "Patients in hospital are all immunocompetent",
+      "Extensive antibiotic use creates selection pressure favouring multidrug-resistant organisms such as MRSA, VRE and Pseudomonas",
+      "Hospital surfaces are always sterile",
+      "Invasive devices protect the natural barriers"
+     ],
+     "a": 1,
+     "why": "أسباب المستشفى: كثافة مرضى ضعاف، سوبر بجز نتيجة ضغط المضادات (MRSA وVRE والسيدوموناس)، إجراءات غازية بتكسر الحواجز الطبيعية، خزانات بيئية، وتراخي الالتزام بمكافحة العدوى."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which group is at highest risk of HAIs because of immature immunity and fragile skin?",
+     "o": [
+      "Young adults with closed fractures",
+      "Patients discharged last week",
+      "Health-care workers",
+      "Neonates and premature infants"
+     ],
+     "a": 3,
+     "why": "المبتسرين والمواليد: مناعة غير ناضجة ومستوى IgG منخفض وجلد هش ونفاذ وكثرة الوخز — ومجموعات الخطر كمان ناقصي المناعة وأصحاب الأجهزة الغازية وجراحات والصدمات ومرضى الرعاية الحرجة."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Skin flora entering a central venous catheter during insertion is an example of:",
+     "o": [
+      "An exogenous source from staff hands",
+      "A contaminated IV fluid",
+      "An endogenous source",
+      "A transplacental route"
+     ],
+     "a": 2,
+     "why": "المصدر الداخلي = فلورا المريض نفسه بتتنقل لمكان معقم أثناء الإجراء (فلورا الجلد تدخل الخط المركزي)، والخارجي = الطاقم والمرضى التانيين والأسطح والمحاليل الملوثة."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which organisms are listed as passing through blood transfusion in this lecture?",
+     "o": [
+      "Viruses HBV, HCV, HIV-1/2 and CMV; bacteria Staphylococcus and Pseudomonas; parasites Plasmodium",
+      "Only HBV and HIV",
+      "Only bacteria such as E. coli",
+      "Only fungi such as Candida"
+     ],
+     "a": 0,
+     "why": "نقل الدم بينقل فيروسات (HBV وHCV وHIV-1/2 وCMV) وبكتيريا (ستافيلوكوكس وسيدوموناس) وطفيليات (الملاريا)."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "TORCH stands for:",
+     "o": [
+      "Tetanus, Other, Rubella, Cholera, Hepatitis",
+      "Toxoplasma, Oral polio, Rotavirus, CMV, HIV",
+      "Tuberculosis, Other, Rubella, Candida, Herpes",
+      "Toxoplasma, Other (syphilis, varicella-zoster, Zika), Rubella, CMV, Herpes simplex / HIV"
+     ],
+     "a": 3,
+     "why": "TORCH هي اللي بتنتقل عبر المشيمة من الأم للجنين: Toxoplasma، Other (السفلس والجديري والزيكا)، Rubella، CMV، HSV/HIV."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which bacterial organisms are named as passing intrapartum from the birth canal?",
+     "o": [
+      "E. coli, Klebsiella and Proteus",
+      "Group B Streptococcus, Neisseria gonorrhoeae and Chlamydia trachomatis",
+      "Salmonella, Shigella and Vibrio",
+      "Mycobacterium tuberculosis and BCG"
+     ],
+     "a": 1,
+     "why": "أثناء الولادة: GBS، والمكور السيلاني (التهاب ملتحمة حديثي الولادة)، والكلاميديا (التهاب ملتحمة وليدي)؛ وفيروسيًا HSV-2 وHBV وHIV."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "CAUTI is associated with which device?",
+     "o": [
+      "Central venous catheters",
+      "Mechanical ventilators",
+      "Indwelling urinary catheters",
+      "Surgical incisions"
+     ],
+     "a": 2,
+     "why": "الأربع الكبار كل واحدة مربوطة بجهازها: CAUTI = قسطرة بول، CLABSI = خط مركزي، VAP = منفسة، SSI = شق جراحي."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which organism is highly associated with catheters in CAUTI?",
+     "o": [
+      "Proteus mirabilis",
+      "Candida albicans",
+      "Acinetobacter baumannii",
+      "Clostridium tetani"
+     ],
+     "a": 0,
+     "why": "ميكروبات CAUTI: إيكولاي وكليبسيال وProteus mirabilis (مرتبط بالقساطر) وسيدوموناس؛ والوقاية: تجنب القسطرة بلا داعي، نظام تصريف مغلق معقم، والكيس تحت مستوى المثانة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "The fungal organism listed as causing CLABSI is:",
+     "o": [
+      "Aspergillus niger",
+      "Candida albicans",
+      "Cryptococcus neoformans",
+      "Pneumocystis jirovecii"
+     ],
+     "a": 1,
+     "why": "ميكروبات CLABSI: S. aureus (بما فيها MRSA) وEnterococcus وCandida albicans (فطري)؛ والوقاية: scrub the hub والاحتياطات المعقمة الكاملة عند التركيب ومراجعة لزوم الخط يوميًا."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "\"Scrub the hub\" means:",
+     "o": [
+      "Washing the catheter bag with soap every shift",
+      "Changing the central line every 15 days",
+      "Rubbing the skin for 15 minutes before surgery",
+      "A 15-second friction rub with alcohol or chlorhexidine before accessing the line"
+     ],
+     "a": 3,
+     "why": "فرك ١٥ ثانية بالكحول أو الكلورهيدين قبل الوصول للخط المركزي — رقم ١٥ ثانية بيتسأل."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "In VAP prevention the head of the bed is elevated to:",
+     "o": [
+      "30° to 45°",
+      "10° to 15°",
+      "60° to 90°",
+      "Flat, with no elevation"
+     ],
+     "a": 0,
+     "why": "الوقاية من VAP: رفع رأس السرير ٣٠°–٤٥°، إيقاف التهدئة اليومي لتقييم إمكانية نزع الأنبوبة، وعناية فم دقيقة (غالبًا بالكلورهيكسيدين) كل ٢–٤ ساعات."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Oral hygiene for a ventilated patient is done:",
+     "o": [
+      "Once a day",
+      "Only when the patient asks",
+      "Every 2 to 4 hours, often with chlorhexidine",
+      "Every 12 hours"
+     ],
+     "a": 2,
+     "why": "العناية بالفم كل ٢–٤ ساعات وغالبًا بالكلورهيكسيدين، وده من أعمدة الوقاية من VAP."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which organism is described as highly common in abdominal surgical site infections?",
+     "o": [
+      "Neisseria meningitidis",
+      "Vibrio cholerae",
+      "Bordetella pertussis",
+      "E. coli"
+     ],
+     "a": 3,
+     "why": "ميكروبات SSI: ستافيلوكوكس، وإيكولاي (شائع جدًا في جراحات البطن)، وإنتروكوكس وسيدوموناس؛ والوقاية: تحضير جلد صحيح قبل العملية (دش كلورهيكسيدين) وتقنية معقمة صارمة عند تغيير الغيار."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "A surgical mask protects against:",
+     "o": [
+      "Airborne particles of 5 µm or less",
+      "Large droplets larger than 5 µm",
+      "All airborne pathogens including TB",
+      "Blood splashes only"
+     ],
+     "a": 1,
+     "why": "الماسك الجراحي بيحجب الرزاز الكبير (>٥ ميكرون)، والـN95 بيرشح ٩٥٪ على الأقل من الجزيئات المحمولة جوًا (≤٥ ميكرون) زي السل والحصبة والجديري، والنظارة للرزاز وقت الإجراءات المولدة للأيروسول."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "BCG at birth in the Egyptian schedule is given:",
+     "o": [
+      "Intradermally in the left deltoid, within 24–48 hours of birth",
+      "Intramuscularly in the right thigh",
+      "Subcutaneously in the right upper arm",
+      "Orally, two drops"
+     ],
+     "a": 0,
+     "why": "BCG حي مستضعف، داخلي الجلد (ID) في الكتف الشمال، في أول ٢٤–٤٨ ساعة؛ والالتهاب الكبدي B مأشوب عضل في الفخذ اليمين، وOPV-0 نقط بالفم، والـMMR تحت الجلد في الذراع اليمين عند ١٢ شهر."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "MMR-1 at 12 months is given:",
+     "o": [
+      "Intradermally in the left deltoid",
+      "Intramuscularly in the left thigh only",
+      "Subcutaneously in the right upper arm, with OPV-5 as oral drops",
+      "As a single oral dose without any injection"
+     ],
+     "a": 2,
+     "why": "MMR-1 عند ١٢ شهر: تحت الجلد (SC) في الذراع اليمين، ومعاها OPV-5 نقط بالفم؛ والـIPV (سالك) مقتول بالعضل، والـOPV (سابين) حي بالنقط."
+    }
+   ]
   }
  }
 }
