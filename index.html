@@ -256,16 +256,26 @@
          من غير ما الطالب يعمل ريفريش أو يقفل ويفتح. مش بنعمل ريفريش لو بوابة التسجيل أو لوحة الجدول مفتوحة
          عشان ما نضيّعش اللي بيكتبه — التحديث بيتفعّل في أول فتحة بعد كده. */
       if ('serviceWorker' in navigator) {
-        var had = !!navigator.serviceWorker.controller;
+        var had = !!navigator.serviceWorker.controller, szPend = 0, szDone = 0;
         window.__szUpdater = 1;
-        navigator.serviceWorker.addEventListener('controllerchange', function () {
-          if (!had || window.__r) return;
-          window.__r = 1;
+        /* الريفريش بيستنى لو الطالب بيكتب في بوابة التسجيل أو فاتح لوحة الجدول،
+           وبيرجع يحاول تاني أول ما يقفلهم — عشان ما نضيّعش اللي بيكتبه ومش نسيبه على نسخة قديمة */
+        function szReload() {
+          if (szDone || !szPend) return;
           if (document.getElementById('sz-visitor-modal')) return;
           var ep = document.getElementById('sz-exam-panel');
           if (ep && ep.classList.contains('is-open')) return;
+          szDone = 1;
           try { location.reload(); } catch (e) {}
+        }
+        window.__szReloadTry = szReload;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!had) return;
+          szPend = 1;
+          szReload();
         });
+        document.addEventListener('click', function () { if (szPend) setTimeout(szReload, 700); }, true);
+        setInterval(szReload, 4000);
         var szReg = null;
         function szCheck() { if (szReg) { try { szReg.update(); } catch (e) {} } }
         window.addEventListener('load', function () {
