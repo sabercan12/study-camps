@@ -3752,6 +3752,8 @@
   .sz-r-nm{font-weight:700;color:#12312a}
   .sz-r-sc{font-weight:700;color:#1d8a6b}
   .sz-r-st{font-size:11.5px;font-weight:700;color:#b26a00;margin-inline-start:6px;background:#fff3e0;border-radius:999px;padding:1px 7px}
+  .sz-r-tag{font-size:11px;font-weight:800;color:#0f5132;margin-inline-start:6px;background:#d8f0e3;border-radius:999px;padding:1px 8px;border:1px solid #b7e0cc}
+  html[data-sz-theme="dark"] .sz-r-tag{background:#153328;border-color:#24463a;color:#a8e6c8}
   html[data-sz-theme="dark"] .sz-r-st{background:#3a2a12;color:#ffc06a}
   .sz-r-empty{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:16px;color:#3d5b52;font-size:13.5px;line-height:1.9}
   .sz-r-note{font-size:11.5px;color:#6b8b7d;margin:10px 2px 0;line-height:1.8}
@@ -3806,7 +3808,11 @@
     b.innerHTML = '';
     var me = visitor();
     var rows = (data && data.rows) ? data.rows.slice() : [];
-    rows.sort(function (a, c) { return (c.s - a.s) || ((a.at || 0) - (c.at || 0)); });
+    /* صاحب التطبيق بيتثبّت في الأول دايماً، ولزقه لافتة من البيانات نفسها */
+    var pin = (data && data.pinned && data.pinned.k) ? data.pinned : null;
+    if (pin) rows = rows.filter(function (r) { return r.k !== pin.k; });
+    rows.sort(function (a, c) { return ((c.s || 0) - (a.s || 0)) || ((a.at || 0) - (c.at || 0)); });
+    if (pin) rows.unshift(pin);
 
     if (!rows.length) {
       var e1 = el('div', 'sz-r-empty', 'الترتيب لسه فاضي. أول ما الناس تخلص الامتحان، المركز والنتيجة بيظهروا هنا.');
@@ -3822,7 +3828,7 @@
     if (myIdx >= 0) {
       mine.appendChild(el('div', 'l', 'مركزك'));
       mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
-      mine.appendChild(el('div', 's', 'نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')));
+      mine.appendChild(el('div', 's', rows[myIdx].s == null ? ('من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين')) : ('نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 من ' + (rows.length === 1 ? 'لاعب واحد' : rows.length + ' لاعبين'))));
       if (rows[myIdx].st) mine.appendChild(el('div', 's', 'ستريكك ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
     } else {
       mine.appendChild(el('div', 'l', 'مركزك'));
@@ -3836,9 +3842,10 @@
       var r = el('div', 'sz-r-row' + (idx === myIdx ? ' is-me' : ''));
       r.appendChild(el('span', 'sz-r-pos', '#' + (idx + 1)));
       var nm = el('span', 'sz-r-nm', label(row));
+      if (row.label) nm.appendChild(el('span', 'sz-r-tag', String(row.label)));
       if (row.st && row.st > 0) nm.appendChild(el('span', 'sz-r-st', row.st + (row.st === 1 ? ' يوم' : ' أيام')));
       r.appendChild(nm);
-      r.appendChild(el('span', 'sz-r-sc', String(row.s) + (row.t ? '/' + row.t : '')));
+      r.appendChild(el('span', 'sz-r-sc', row.s == null ? '\u2014' : String(row.s) + (row.t ? '/' + row.t : '')));
       list.appendChild(r);
     });
     b.appendChild(list);
