@@ -4860,7 +4860,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function buildPlan() {
     var today = todayKey();
     var sh = js(SHARE, null) || {};
-    var fixed = (sh.date === today && sh.ids && sh.ids.length) ? sh.ids : null;
+    var fixed = (sh.date === today && sh.ids && sh.ids.length) ? sh.ids.filter(function (x) { return !!LEC[x]; }) : null;
+    if (fixed && !fixed.length) fixed = null;   /* نصيب محفوظ من نسخة قديمة بمفاتيح مابقتش موجودة */
     var bySub = {}, plan = {}, fresh = [], i, j, k, id;
     for (id in LEC) { if (!LEC[id]) continue; k = LEC[id][0]; (bySub[k] || (bySub[k] = [])).push(id); }
     for (k in bySub) {
