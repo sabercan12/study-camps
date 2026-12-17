@@ -7388,6 +7388,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .c2-sub{font-size:11px;color:#4a6572;margin-top:3px;line-height:1.6}
   .c2-meta{font-size:11px;color:#4a6572;margin-top:4px;line-height:1.6}
   .c2-cnt{display:inline-block;background:#f2fbf6;border:1px solid #cfe5da;color:#0f5132;font-weight:800;font-size:11px;border-radius:99px;padding:2px 9px;margin-inline-start:6px}
+  .c2-facts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .c2-fact{font-size:10.5px;font-weight:700;color:#0f5132;background:#f2fbf6;border:1px solid #cfe5da;border-radius:99px;padding:3px 8px;line-height:1.4}
+  .c2-fact b{font-weight:800}
+  html[data-sz-theme="dark"] .c2-fact{background:#12281f;border-color:#2b5443;color:#a8e6c8}
   .c2-btn{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:11px;padding:9px 16px;min-height:38px;cursor:pointer}
   .c2-btn:disabled{opacity:.55}
   .c2-ended{display:inline-block;background:#f4f1ea;border:1px solid #ddd2bd;color:#7a6a45;font-weight:800;font-size:11px;border-radius:99px;padding:4px 10px}
@@ -7463,6 +7467,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
   function ended(c) { return !!c.end && todayISO() > c.end; }
   var WANT = (function () { try { return new URLSearchParams(location.search).get('camp') || ''; } catch (e) { return ''; } })();
+  var MEMCOUNT = 0;
+  fetch('./assets/members.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (j) { MEMCOUNT = (j && j.count) || 0; try { paint(); } catch (e) {} })
+    .catch(function () {});
+  /* عدد محاضرات المعسكر من نفس قايمة المحاضرات الرسمية */
+  function campLectureCount(c) {
+    var L = window.__szLec || {}, idx = campSubs(c).map(function (n) { return SUBJ.indexOf(n); }).filter(function (i) { return i >= 0; });
+    var n = 0, k;
+    for (k in L) { if (idx.indexOf(L[k][0]) >= 0) n++; }
+    return n;
+  }
+
   var TEST_CODE = 'SA7371';
   function shareLink(id) {
     var key = '';
@@ -7597,10 +7613,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tx.appendChild(el('div', 'c2-name', c.name || 'معسكر'));
       tx.appendChild(el('div', 'c2-sub', campSubs(c).join(' + ') + (c.days ? ' \u00b7 ' + arNum(c.days) + ' أيام' : '')));
       var meta = el('div', 'c2-meta');
-      meta.appendChild(document.createTextNode('من ' + arDate(c.start) + ' لـ ' + arDate(c.end) + ' \u00b7 '));
-      var cnt = el('span', 'c2-cnt', 'انضم ' + arNum(count));
-      meta.appendChild(cnt);
+      meta.appendChild(document.createTextNode('من ' + arDate(c.start) + ' لـ ' + arDate(c.end)));
       tx.appendChild(meta);
+      var facts = el('div', 'c2-facts');
+      var lecN = campLectureCount(c);
+      if (MEMCOUNT) {
+        var f1 = el('span', 'c2-fact');
+        f1.innerHTML = '<b>' + arNum(MEMCOUNT) + '</b> طالب مسجل في Study Zone';
+        facts.appendChild(f1);
+      }
+      if (lecN) {
+        var f2 = el('span', 'c2-fact');
+        f2.innerHTML = '<b>' + arNum(lecN) + '</b> محاضرة في ' + arNum(c.days || 1) + ' أيام';
+        facts.appendChild(f2);
+      }
+      var f3 = el('span', 'c2-fact');
+      f3.innerHTML = '<b>' + arNum(count) + '</b> انضم';
+      facts.appendChild(f3);
+      tx.appendChild(facts);
       t.appendChild(tx);
       if (isEnd) {
         t.appendChild(el('span', 'c2-ended', 'انتهى'));
