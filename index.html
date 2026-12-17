@@ -1786,14 +1786,14 @@
   })();
   </script>
     <script>
-  /* كارت الزائر: الاسم والـ ID مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
+  /* كارت الزائر: الاسم والكود مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
   (function(){
     var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
     var ABACUS_GET = 'https://abacus.jasoncameron.dev/get/saber-camps/';
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
     var SLOT_STORE = 'camps3.slot.v1';
-    /* رقم العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده بدل الـ ID الجامعي */
+    /* كود العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده — مفيش أي حاجة للجامعة */
     var NUM_KEY = 'camps3.member.v1', NUM_SEEN = 'camps3.numseen.v1', MEMBERS_URL = './assets/members.json';
     var MEMBERS = null;
     function pad4(n){ n = String(n); while (n.length < 4) n = '0' + n; return n; }
@@ -1840,7 +1840,7 @@
         + '<div style="font-size:12.5px;font-weight:700;color:#4a6572">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
         + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده كودك في المعسكر</div>'
         + '<div style="font-size:32px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:3px;margin:10px 0 4px">' + String(code) + '</div>'
-        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — من المرة الجاية هتدخل بالاسم والكود ده، ومش هتحتاج الـ ID بتاع الجامعة تاني.</div>'
+        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — من المرة الجاية هتدخل بالاسم والكود ده، وهو اللي هتعرفه عنك في المعسكر.</div>'
         + '<div style="display:flex;gap:8px;margin-top:14px">'
         +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الكود</button>'
         +   '<button id="sz-num-ok" type="button" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
