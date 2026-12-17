@@ -6383,6 +6383,272 @@
      "why": "المحاضرة: أنواع انقطاع النفس: إرادي، عند البلع، أثناء النوم، وأدرينالي. مفيش نوع اسمه orthostatic apnea."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-05-crimes-and-torts.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٥: Crimes and Torts",
+   "source": "Crimes and torts.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "A crime is best defined as:",
+     "o": [
+      "An act in violation of public law, punishable by a fine or imprisonment",
+      "A civil wrong between two individuals",
+      "A mistake that is always accidental",
+      "A hospital policy that staff may ignore"
+     ],
+     "a": 0,
+     "why": "الجريمة فعل بيخالف القانون الجنائي (القانون العام) وعقوبته غرامة أو حبس."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which statement about intent in a crime is correct?",
+     "o": [
+      "A crime must always be deliberate",
+      "Only intentional acts are prosecuted",
+      "A crime does not have to be intended to be a crime",
+      "Accidental harm can never be a crime"
+     ],
+     "a": 2,
+     "why": "الجريمة مش لازم تكون مقصودة عشان تبقى جريمة؛ الغلط برضه بيتحسب جريمة."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "A tort is:",
+     "o": [
+      "A violation of criminal law prosecuted by the state",
+      "A civil wrong litigated between individuals, almost always based on fault",
+      "Always an intentional act",
+      "A type of contract"
+     ],
+     "a": 1,
+     "why": "الخطأ المدني بيتقاضي مدنيًا بين الأفراد، وغالبًا مبني على خطأ، ونوعين: عمدي وغير عمدي."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A nurse accidentally gives an additional, lethal dose of a narcotic to relieve a patient's discomfort. In the lecture this example shows that:",
+     "o": [
+      "Only deliberate harm counts as a crime",
+      "The act is a tort, never a crime",
+      "Narcotic errors are always malpractice only",
+      "An accidental act can still be a crime"
+     ],
+     "a": 3,
+     "why": "مثال المحاضرة: ممرض بالغلط أعطى جرعة زيادة وقاتلة من مخدر عشان يخفف الألم، والغلط برضه بيتحسب جريمة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Assault is:",
+     "o": [
+      "Placing a person in fear of being touched without consent",
+      "Actually touching a person without consent",
+      "Unlawful detention of a person",
+      "Injuring a person's reputation"
+     ],
+     "a": 0,
+     "why": "الاعتداء: إنك تحط شخص في خوف من لمس من غير موافقته، زي التهديد بالضرب."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Battery is:",
+     "o": [
+      "Threatening to hit someone",
+      "Actually touching someone without consent",
+      "Refusing to treat a patient",
+      "Telling a third person a falsehood"
+     ],
+     "a": 1,
+     "why": "الضرب: إنك تلمس شخص فعليًا من غير موافقته، زي إنك تضربه."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Forcing a patient to submit to treatment without consent, such as kidney dialysis, is:",
+     "o": [
+      "Assault",
+      "Negligence",
+      "Battery",
+      "False imprisonment"
+     ],
+     "a": 2,
+     "why": "إجبار المريض على علاج من غير موافقة، زي الغسيل الكلوي، يعتبر ضرب (battery)."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which of the following is NOT one of the lecture's examples of battery?",
+     "o": [
+      "Lifting a protesting patient from bed to a wheelchair without consent",
+      "Moving a protesting patient to a stretcher without consent",
+      "Cutting a patient's hair without consent",
+      "Explaining a procedure and obtaining the patient's written consent"
+     ],
+     "a": 3,
+     "why": "أمثلة الضرب في المحاضرة: رفع مريض مقاوم من السرير للكرسي أو النقالة، وقص شعره من غير موافقته. الموافقة المستنيرة هي عكس الضرب."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Extortion is:",
+     "o": [
+      "The illegal use of fear to obtain money or property from someone",
+      "Being connected with a crime without committing it",
+      "Written defamation",
+      "A deviation from the standard of care"
+     ],
+     "a": 0,
+     "why": "الابتزاز: استخدام الخوف بشكل غير قانوني للحصول على فلوس أو ممتلكات."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Being connected with the commission of a crime without doing it yourself is called:",
+     "o": [
+      "Fraud",
+      "Accessory",
+      "Slander",
+      "Assault"
+     ],
+     "a": 1,
+     "why": "المساعد (accessory): إنك تكون مرتبط بارتكاب جريمة من غير ما تعملها بنفسك."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "False imprisonment is:",
+     "o": [
+      "Detaining a patient who is a danger to himself, as the law allows",
+      "Keeping a patient's belongings until payment",
+      "Unlawful detention of a person against his wishes, e.g. keeping a patient hospitalized until he pays his bill",
+      "Restricting visitors during a procedure"
+     ],
+     "a": 2,
+     "why": "الحبس الكاذب: احتجاز شخص من غير حق ضد رغبته، زي حجزه لحد ما يدفع الفاتورة."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Invasion of privacy is:",
+     "o": [
+      "Telling a third person something untrue about a patient",
+      "Charging a patient for care that was not given",
+      "Refusing to let a patient see his own record",
+      "Violating a person's right to be left alone and to keep personal matters out of public view"
+     ],
+     "a": 3,
+     "why": "انتهاك الخصوصية: انتهاك حق الشخص إنه يكون في حاله وأموره الشخصية بعيدة عن الأنظار، زي تصوير طفل من غير إذن أهله."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Willful and purposeful misrepresentation that causes harm or loss is:",
+     "o": [
+      "Fraud",
+      "Negligence",
+      "Libel",
+      "Battery"
+     ],
+     "a": 0,
+     "why": "الغش: تحريف متعمد ومقصود بيسبب ضرر أو خسارة."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Injuring the good name of another person by telling falsehoods about him to a third person is defamation. Which pairing is correct?",
+     "o": [
+      "Libel is oral and slander is written",
+      "Libel is written defamation and slander is oral defamation",
+      "Libel and slander are both unintentional torts",
+      "Slander is written and libel is oral"
+     ],
+     "a": 1,
+     "why": "القذف المكتوب (libel) تشهير بالكتابة، والقذف الشفوي (slander) تشهير بالكلام. الكلام عن غلطة زميل في الكوريدور هو الصورة التمريضية للقذف الشفوي."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Negligence is:",
+     "o": [
+      "A deliberate act intended to harm",
+      "Professional negligence below the standard of care",
+      "A deviation from the standard behavior or actions that an ordinary, practical person would use in a similar situation",
+      "A breach of a written contract"
+     ],
+     "a": 2,
+     "why": "الإهمال: خروج عن السلوك أو الأفعال المعتادة اللي شخص عادي وعملي كان هيعملها في نفس الموقف."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Malpractice is:",
+     "o": [
+      "Any unintentional act by any person",
+      "A crime against public law",
+      "A civil wrong between two institutions",
+      "Professional negligence: a deviation from the standard of care a reasonably practical health-care professional would use"
+     ],
+     "a": 3,
+     "why": "سوء الممارسة: إهمال مهني، يعني خروج عن مستوى الرعاية اللي كان هيقدمه مختص صحي عملي في نفس الموقف، ومرتبط إلزاميًا بمجال ممارسة الممرض."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which of the following is required for a valid contract?",
+     "o": [
+      "Real consent of both parties, valid consideration, a lawful purpose, competent parties and a clear lawful form",
+      "A verbal promise only",
+      "Approval by the patient's family alone",
+      "A witness who is a nurse"
+     ],
+     "a": 0,
+     "why": "العقد تبادل وعود بين طرفين، وبيحتاج رضا حقيقي ومقابل صحيح وغرض مشروع وأطراف أهل وصيغة واضحة ومشروعة. الوصف الوظيفي للممرض هو العقد اللي بيحدد حدود الواجب."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of the following belongs to competent practice as a legal safeguard?",
+     "o": [
+      "Accepting any task assigned, whether prepared for it or not",
+      "Knowing personal strengths and weaknesses and refusing responsibilities one is not prepared for",
+      "Working without documenting the care given",
+      "Ignoring institutional policies to save time"
+     ],
+     "a": 1,
+     "why": "الممارسة الكفؤة: احترام الحدود القانونية للممارسة، والالتزام بإجراءات المؤسسة وسياساتها، ومعرفة قوتك وضعفك ورفض المسؤوليات اللي مش متجهز لها، وتحديث المعرفة والتوثيق الجيد."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "An incident report should contain:",
+     "o": [
+      "Only the name of the nurse who was on duty",
+      "The nurse's opinion about who is to blame",
+      "Names of all involved persons and witnesses, a complete factual account, date, time, place, and pertinent characteristics of those involved",
+      "A summary written only if the patient complains"
+     ],
+     "a": 2,
+     "why": "تقرير الحادث بيوثّق أي حاجة برّه العادي ممكن تضر مريض أو موظف أو زائر، وبيحتوي أسماء المتورطين والشهود وسرد واقعي والتاريخ والوقت والمكان وخصائص الأشخاص (واعي/بيتحرك/نايم). والقاعدة: اللي مش موثّق كأنه ما حصلش."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Regarding the dying patient's bill of rights, the lecture states that:",
+     "o": [
+      "Consent and privacy end once the patient is dying",
+      "The nurse may withhold information once treatment is futile",
+      "Only the family decides for a dying patient",
+      "The patient keeps the right to dignity, information and participation in decisions until the end"
+     ],
+     "a": 3,
+     "why": "وثيقة حقوق المريض المحتضر: المريض محتفظ بحقه في الكرامة والمعلومة والمشاركة في القرار لحد النهاية، والموافقة والخصوصية وقول الحق مش بتسقط لأنه في النهاية."
+    }
+   ]
   }
  }
 }
