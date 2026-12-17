@@ -13299,6 +13299,272 @@
      "why": "الثالثة بعد العجز الدائم وغير القابل للرجوع، وبتكون تأهيل مش تشخيص وعلاج. الثانوية هي التشخيص والتدخل السريع مع المرض والمضاعفات."
     }
    ]
+  },
+  "assets/summaries/nursing-pain-assessment-and-management-v1.pdf": {
+   "title": "تمريض — تقييم الألم وإدارته (Pain Assessment and Management)",
+   "source": "AHN1111 Fundamentals of Nursing I — Pain Assessment and Management (week 10)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Pain is defined in the lecture as:",
+     "o": [
+      "A purely physical sensation caused only by visible injury",
+      "A psychological reaction with no physiological basis",
+      "An unpleasant sensory and emotional experience associated with actual or potential tissue damage",
+      "A measurable vital sign that can be read by a device"
+     ],
+     "a": 2,
+     "why": "الألم تجربة حسية وانفعالية غير سارة مرتبطة بتلف حقيقي أو محتمل في الأنسجة — ووسيلة حماية وإشارة تحذير من الإصابة."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Pain is called the fifth vital sign, together with:",
+     "o": [
+      "Weight, height, urine output and blood sugar",
+      "Temperature, pulse, respiration and blood pressure",
+      "Temperature, pulse, oxygen saturation and pain score",
+      "Pulse, respiration, reflexes and pupil size"
+     ],
+     "a": 1,
+     "why": "الألم العالمة الحيوية الخامسة مع الحرارة والنبض والتنفس والضغط — عشان كده الممرض لازم يقدر يقيّمه وينفّذ التسكين ويقيّم فعاليته."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "What is the most reliable indicator of a patient's pain?",
+     "o": [
+      "The nurse's observation of the patient's face",
+      "The patient's heart rate and blood pressure",
+      "The size of the wound or injury",
+      "The patient's own self-report, whenever the patient can communicate"
+     ],
+     "a": 3,
+     "why": "الألم تجربة شخصية، وكلام المريض هو أدق مؤشر طالما يقدر يتواصل — مفيش جهاز يقيس الألم بدل المريض. مريضان بعد نفس العملية ممكن يقولوا 3/10 و9/10."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Nociceptive pain is:",
+     "o": [
+      "Harmful stimuli transmitted from the point of cellular injury along peripheral nerves, spinal cord, thalamus and cortex",
+      "Pain processed abnormally after damage to pain pathways",
+      "Pain felt in an area away from the organ that is diseased",
+      "Pain that continues after the limb has been amputated"
+     ],
+     "a": 0,
+     "why": "الاستقبالي: تلف خلوي ← أعصاب حسية طرفية ← الحبل الشوكي ← الثالاموس ← قشرة المخ. الكلمة المفتاحية: إصابة في الأنسجة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Neuropathic pain results from:",
+     "o": [
+      "Inflammation of the skin after an insect bite",
+      "Ischemia of an internal organ",
+      "Distention of the intestine with gas",
+      "Damage to pain pathways in peripheral nerves or to pain processing centers in the brain"
+     ],
+     "a": 3,
+     "why": "العصبي = الجهاز العصبي بيعالج الألم بشكل غير طبيعي بعد تلف في المسارات أو المراكز. أمثلته: الألم الوهمي، إصابات الحبل الشوكي، الجلطات، والسكر."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Phantom limb pain is an example of:",
+     "o": [
+      "Neuropathic pain",
+      "Somatic pain",
+      "Visceral pain",
+      "Referred pain"
+     ],
+     "a": 0,
+     "why": "بعد البتر المريض بيحس إن الطرف لسه موجود، مع حرقان وحكة وألم عميق في نسيج اتشال — وده ألم عصبي."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Referred pain is:",
+     "o": [
+      "Pain that moves from one organ to another over time",
+      "Pain that is felt only on the skin surface",
+      "Discomfort perceived in a general area of the body, not the exact site where the organ is located",
+      "Pain caused by a previous painful experience"
+     ],
+     "a": 2,
+     "why": "الرجيع: الإحساس في منطقة عامة مش مكان العضو — زي وجع في الكتف أو الذراع والمشكلة في القلب."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Which statement describes visceral pain?",
+     "o": [
+      "It is sharp, throbbing, intense and clearly localized",
+      "It is usually diffuse and poorly localized, with autonomic symptoms such as nausea, vomiting, pallor and sweating",
+      "It is always caused by damage to a peripheral nerve",
+      "It disappears completely once the cause is treated in every case"
+     ],
+     "a": 1,
+     "why": "الحشوي منتشر ومكانه مش واضح ومعاه أعراض ذاتية. الجسدي هو الحاد والخافق والشديد والمحدد المكان زي الكسر."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Acute pain is characterized by:",
+     "o": [
+      "Remote onset and absence of autonomic responses",
+      "Recent onset, short duration, and sympathetic responses such as hypertension, tachycardia, restlessness and anxiety",
+      "Duration longer than 6 months with depression",
+      "Poor response to drug therapy requiring increasing doses"
+     ],
+     "a": 1,
+     "why": "الحاد: بداية حديثة، من ثواني لأقل من 6 شهور، بيستجيب للدواء، المعاناة بتقل، وأعراض سمبثاوية (ضغط ونبض وقلق). المزمن هو العكس."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Chronic (nonmalignant) pain is defined as pain lasting:",
+     "o": [
+      "More than 48 hours",
+      "From a few seconds to a few days",
+      "6 months or longer",
+      "More than 2 weeks"
+     ],
+     "a": 2,
+     "why": "المزمن: 6 شهور أو أكتر، بدايته غالباً غير واضحة، بيستجيب للدواء بشكل ضعيف، والمعاناة بتزيد مع اكتئاب واضطراب نوم."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which response belongs to CHRONIC pain rather than acute pain?",
+     "o": [
+      "Depression and sleeping disorders",
+      "Dilated pupils and pallor",
+      "Increased heart rate and blood pressure",
+      "Increased blood sugar and decreased gastric motility"
+     ],
+     "a": 0,
+     "why": "المزمن: اكتئاب، اضطراب نوم، انشغال دائم بالألم، وميل لإنكار الألم — من غير أعراض ذاتية. الباقي كله استجابات للألم الحاد."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "The four steps of the physiology of pain, in order, are:",
+     "o": [
+      "Transmission → transduction → modulation → perception",
+      "Perception → transduction → transmission → modulation",
+      "Transduction → perception → transmission → modulation",
+      "Transduction → transmission → perception → modulation"
+     ],
+     "a": 3,
+     "why": "تحويل المنبه الضار لإشارة كهربية ← انتقالها في الجهاز العصبي ← إدراكها في المخ ← تعديلها."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which step of pain physiology involves conscious awareness of pain, with the brain discriminating its location and intensity?",
+     "o": [
+      "Perception",
+      "Transduction",
+      "Transmission",
+      "Modulation"
+     ],
+     "a": 0,
+     "why": "الإدراك هو الوعي بالألم، والمخ بيحدد مكانه وشدته. التحويل هو تحويل المنبه لإشارة، والانتقال حركتها، والتعديل تغييرها."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The six dimensions of pain assessment are:",
+     "o": [
+      "Onset, duration, cause, treatment, outcome and cost",
+      "Site, size, color, temperature, tenderness and swelling",
+      "Pulse, pressure, respiration, temperature, oxygen and pain",
+      "Location, quality, radiation, severity, timing and alleviating factors"
+     ],
+     "a": 3,
+     "why": "الستة: المكان، النوع، الانتشار، الشدة، التوقيت، والعوامل المخففة (إيه اللي بيحركه وإيه اللي بيوقفه)."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "In PQRST, the letter P asks about:",
+     "o": [
+      "The quality and quantity of the pain",
+      "What precipitated, triggered or stimulated the pain",
+      "The region where the pain is felt",
+      "The severity of the pain"
+     ],
+     "a": 1,
+     "why": "P = المحفز، Q = النوع والدرجة، R = المنطقة، S = الشدة، T = التوقيت."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which pain scale is used for infants and young children, or patients unable to self-report?",
+     "o": [
+      "The Numeric Rating Scale (NRS)",
+      "The Visual Analog Scale (VAS)",
+      "The FLACC scale",
+      "The Wong-Baker FACES scale"
+     ],
+     "a": 2,
+     "why": "FLACC للرّضع والأطفال الصغار واللي مش قادرين يقولوا. NRS للكبار والأطفال الكبار اللي بيفهموا الأرقام، وFACES للي بيفضلوا الوجوه."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "On the Numeric Rating Scale, a score from 7 to 10 means:",
+     "o": [
+      "No pain at all",
+      "Mild pain",
+      "Severe pain, associated with the worst outcomes",
+      "Moderate pain"
+     ],
+     "a": 2,
+     "why": "من 0 (مفيش ألم) لـ 10 (أسوأ ألم): 1–3 ألم بسيط، 4–6 متوسط، 7–10 شديد ومرتبط بأسوأ النتائج."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Opioid analgesics such as morphine relieve pain by:",
+     "o": [
+      "Interfering with pain perception centrally, at the brain",
+      "Altering neurotransmission at the peripheral site of injury",
+      "Blocking the transmission of pain in the spinal cord only",
+      "Reducing inflammation in the injured tissue"
+     ],
+     "a": 0,
+     "why": "الأفيونيات بتتدخل في إدراك الألم في المخ (مركزياً). غير الأفيونية بتغيّر النقل العصبي في مكان الإصابة (طرفياً)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Adjuvant drugs in pain management are:",
+     "o": [
+      "Used alone as the first-line treatment for severe pain",
+      "A type of non-pharmacological therapy",
+      "Drugs that reverse the effect of morphine",
+      "Combined with opioid and nonopioid analgesics, such as antidepressants, corticosteroids or anticonvulsants"
+     ],
+     "a": 3,
+     "why": "الأدوية المساعدة بتتدمج مع المسكنات — مضادات اكتئاب أو كورتيزون أو مضادات تشنج — ومابتستخدمش لوحدها كخط أول."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which of these is a non-pharmacological pain therapy described in the lecture?",
+     "o": [
+      "Intramuscular morphine",
+      "Transcutaneous electrical nerve stimulation (TENS)",
+      "Oral paracetamol",
+      "Adjuvant corticosteroids"
+     ],
+     "a": 1,
+     "why": "غير الدوائي: حرارة وبرودة، TENS، تشتيت الانتباه، إبر صينية (acupuncture)، والتخيل الموجه — وكلها بتشتغل من غير أدوية."
+    }
+   ]
   }
  }
 }
