@@ -13831,6 +13831,272 @@
      "why": "التقييم بيرجع لخطة الرعاية (التشخيصات والمشاكل والأولويات والتدخلات والنتائج المتوقعة)، وده اللي بيفرق بين تقييم مكتوب وتقييم انطباعي."
     }
    ]
+  },
+  "assets/summaries/nursing-vital-signs-v1.pdf": {
+   "title": "تمريض — العلامات الحيوية (Vital Signs)",
+   "source": "AHN1111 Fundamentals of Nursing I — Vital Signs (W04)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Vital signs are defined as:",
+     "o": [
+      "The patient's own description of how he feels",
+      "The laboratory values reported by the hospital",
+      "The physician's clinical diagnosis",
+      "Objective measurements of the essential physiological functions of a living organism"
+     ],
+     "a": 3,
+     "why": "العلامات الحيوية قياسات موضوعية للوظائف الفسيولوجية الأساسية، وبتتسمى حيوية لأنها أول خطوة في أي تقييم إكلينيكي."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "The six vital signs listed in the lecture are:",
+     "o": [
+      "Temperature, pulse, respirations, blood pressure, weight and height",
+      "Temperature, pulse, respirations, blood pressure, pain and oxygen saturation",
+      "Temperature, pulse, respirations, blood pressure, urine output and blood sugar",
+      "Pulse, respirations, blood pressure, reflexes, pupils and consciousness"
+     ],
+     "a": 1,
+     "why": "الستة: الحرارة، النبض، التنفس، الضغط، الألم، وتشبع الأكسجين."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "The normal adult range for body temperature is:",
+     "o": [
+      "36.5 – 37.5 °C",
+      "35.0 – 36.5 °C",
+      "37.5 – 38.5 °C",
+      "36.0 – 38.0 °C"
+     ],
+     "a": 0,
+     "why": "الحرارة الطبيعية 36.5 – 37.5 مئوية (96.6 – 100.4 فهرنهايت)، والتحويل: C = (F − 32) × 5/9."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "The normal adult pulse and respiratory rates are:",
+     "o": [
+      "Pulse 40 – 60 beats/min and respirations 20 – 30 breaths/min",
+      "Pulse 80 – 120 beats/min and respirations 10 – 16 breaths/min",
+      "Pulse 60 – 100 beats/min and respirations 12 – 20 breaths/min",
+      "Pulse 60 – 90 beats/min and respirations 16 – 24 breaths/min"
+     ],
+     "a": 2,
+     "why": "النبض 60–100 في الدقيقة، والتنفس 12–20 في الدقيقة، والضغط المتوسط 120/80 مع هامش 20/15، وضغط النبض 30–50."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which part of the hypothalamus controls heat production?",
+     "o": [
+      "The anterior hypothalamus",
+      "The thalamus",
+      "The posterior hypothalamus",
+      "The cerebral cortex"
+     ],
+     "a": 2,
+     "why": "الأمامي للفقد والخلفي للإنتاج. الوطاء (hypothalamus) بين نصفي المخ هو مركز التحكم في الحرارة."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "The four ways of heat loss are:",
+     "o": [
+      "Radiation, conduction, convection and evaporation",
+      "Sweating, shivering, vasodilatation and vasoconstriction",
+      "Inhalation, exhalation, diffusion and perfusion",
+      "Fever, hypothermia, pyrexia and afebrile states"
+     ],
+     "a": 0,
+     "why": "الأربعة: إشعاع بدون تلامس، توصيل بتلامس، حمل بحركة هوا، وتبخر (العرق بيتبخر)."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which mechanism of heat loss involves direct contact, as with an ice pack?",
+     "o": [
+      "Radiation",
+      "Conduction",
+      "Convection",
+      "Evaporation"
+     ],
+     "a": 1,
+     "why": "التوصيل (conduction) بانتقال الحرارة بالتلامس المباشر عبر solids/liquids/gases — زي كيس التلج أو الفوطة الباردة. الإشعاع بدون تلامس، والحمل بحركة الهوا (المروحة)."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "A temperature of 38.5 °C is classified as:",
+     "o": [
+      "Low grade fever",
+      "High grade fever",
+      "Hyperthermia (pyrexia)",
+      "Moderate grade fever"
+     ],
+     "a": 3,
+     "why": "درجات الحمى: بسيطة 37.3–38.0، متوسطة 38.1–39.0، عالية 39.1–41، وhyperthermia فوق 41."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Hypothermia is defined as an involuntary drop in core temperature below:",
+     "o": [
+      "36.5 °C (97.7 °F)",
+      "35 °C (95 °F)",
+      "37.5 °C (99.5 °F)",
+      "34 °C (93.2 °F)"
+     ],
+     "a": 1,
+     "why": "انخفاض الحرارة: هبوط لا إرادي تحت 35 درجة. علاماته: حرارة ونبض وتنفس أقل، رعشة شديدة، جلد شاحب بارد شمعي، ضغط منخفض، بول أقل وتشوش لغيبوبة."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which statement about the axillary site for temperature is correct?",
+     "o": [
+      "It is the most accurate site for core temperature",
+      "It is contraindicated in newborns",
+      "It reflects rapid changes in core temperature better than the oral site",
+      "It is safe and noninvasive and can be used with newborns and uncooperative clients, but needs a long measurement time"
+     ],
+     "a": 3,
+     "why": "تحت الإبط آمن وغير جارح وبيستخدم للمواليد وغير المتعاونين، بس وقته طويل ومحتاج تثبيت، وممنوع في الحروق أو الالتهاب في الإبط. الفم هو اللي بيعكس التغير السريع في الحرارة الداخلية."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which clinical signs are listed for fever?",
+     "o": [
+      "Decreased pulse and respiration with hypotension",
+      "Pale, cool, waxy skin with disorientation",
+      "Increased heart and respiratory rate, shivering, cold skin, cyanotic nail beds and stop of sweating",
+      "Bradycardia, hypertension and warm dry skin"
+     ],
+     "a": 2,
+     "why": "علامات الحمى: نبض وتنفس أسرع، رعشة وجلد بارد وشكوى من البرد، ازرقاق الأظافر وجلد الوزة، وتوقف التعرق. الشاحب الشمعي والضغط النازل دول للانخفاض."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which intervention is appropriate for a patient with hyperthermia?",
+     "o": [
+      "Administer antipyretics as ordered and reduce physical activity to limit heat production",
+      "Apply warm blankets and supply warm fluids",
+      "Restrict fluids to reduce metabolic demand",
+      "Keep the patient's limbs close to the body"
+     ],
+     "a": 0,
+     "why": "تدخلات الحمى: متابعة العلامات والجلد والتحاليل، شيل البطاطين الزيادة، تغذية وسوائل كافية، قياس الدخل والخرج، تقليل النشاط، خافضات الحرارة حسب الوصفة، عناية بالفم، وهدوم وملاءات ناشفة. البطاطين الدافية والسوائل الدافية للانخفاض."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "As age increases, the normal pulse rate:",
+     "o": [
+      "Gradually decreases — the pulse varies inversely with age",
+      "Gradually increases",
+      "Stays the same in all ages",
+      "Rises until adulthood then stays fixed"
+     ],
+     "a": 0,
+     "why": "النبض بيتغير عكسياً مع السن: المولود 100–170 (متوسط 140)، سنة 80–170، 6 سنين 75–120، والبالغ 60–100 (متوسط 80)."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which medication DECREASES the pulse rate according to the lecture?",
+     "o": [
+      "Epinephrine",
+      "Atropine",
+      "Digitalis",
+      "Salbutamol"
+     ],
+     "a": 2,
+     "why": "ديجيتاليس بيقلل المعدل، والإبينفرين بيرفعه. وكمان الستات أسرع شوية، والمجهود والعواطف والحمل والحرارة بيرفعوا المعدل."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "A pulse deficit is:",
+     "o": [
+      "The difference between the systolic and diastolic pressure",
+      "A pulse rate below 60 beats per minute",
+      "An irregular rhythm with an early or missed beat",
+      "The difference between the apical and radial rates — an apical 92 with a radial 78 gives a deficit of 14"
+     ],
+     "a": 3,
+     "why": "عجز النبض = القمة − الرسغ. 92 − 78 = 14. الفرق بين الانقباضي والانبساطي ده ضغط النبض، والنبض الأقل من 60 بطء (bradycardia)، والنظم الشاذ ده dysrhythmia."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which pulse site is NEVER assessed on both sides at the same time, because pressure may occlude blood supply to the brain?",
+     "o": [
+      "The radial",
+      "The carotid",
+      "The brachial",
+      "The popliteal"
+     ],
+     "a": 1,
+     "why": "التساوي بيتقاس على الجهتين مع بعض ما عدا السباتي — الضغط على الجهتين ممكن يقطع الدم عن المخ."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which statement about assessing respirations is correct?",
+     "o": [
+      "Tell the patient to breathe deeply and count aloud",
+      "Count a full inspiration and expiration without letting the client know, best right after the pulse with the hand still on the wrist",
+      "Count for 15 seconds and multiply by 4 in all cases",
+      "Assess respirations before the pulse so the patient stays calm"
+     ],
+     "a": 1,
+     "why": "التنفس بيتقاس من غير ما المريض يحس، وبعد النبض مباشرة والإيد لسه على الرسغ. والعمق بيتقاس بحركة جدار الصدر، والنظم منتظم أو غير منتظم."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Bradypnea and tachypnea are defined as:",
+     "o": [
+      "Bradypnea under 12 breaths/min and tachypnea over 20 breaths/min",
+      "Bradypnea under 20 and tachypnea over 30 breaths/min",
+      "Bradypnea under 60 and tachypnea over 100 breaths/min",
+      "Bradypnea under 8 and tachypnea over 24 breaths/min"
+     ],
+     "a": 0,
+     "why": "أقل من 12 = bradypnea، وأكتر من 20 = tachypnea، والمعدل الطبيعي للبالغ 12–20."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Blood pressure is best described as:",
+     "o": [
+      "The volume of blood pumped by the heart in one minute",
+      "The difference between systolic and diastolic pressure",
+      "The force exerted on the walls of an artery by the pulsing blood under pressure from the heart",
+      "The resistance of the arterioles to blood flow"
+     ],
+     "a": 2,
+     "why": "الضغط هو القوة على جدار الشريان، والانقباضي أقصى ضغط عند انقباض البطين والانبساطي أقله، والوحدة mmHg. والعلاقة: الضغط = النتاج × المقاومة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which reading indicates hypertension according to the lecture?",
+     "o": [
+      "Over 120 systolic and/or 80 diastolic",
+      "Over 100 systolic and/or 60 diastolic",
+      "Over 160 systolic and/or 100 diastolic",
+      "Over 140 systolic and/or 90 diastolic"
+     ],
+     "a": 3,
+     "why": "الضغط المتوسط 120/80 مع هامش 20/15، والهايبرتنشن أكتر من 140/90، والهايبوتنشن أقل من 100 انقباضي، والهبوط الوضعي 25/10 مع تغيير الوضع."
+    }
+   ]
   }
  }
 }
