@@ -3723,6 +3723,272 @@
      "why": "المحاضرة: الكيلوميكرونات بتنقل الدهون الثلاثية الغذائية من الأمعاء للأنسجة، والـ VLDL بتنقل الدهون الداخلية من الكبد للأنسجة خارج الكبد، والـ LDL بتنقل الكوليسترول، والـ HDL بترجعه للكبد. وتركيب الليبوبروتين: غلاف خارجي فيه أبوبروتينات وليبيدات مزدوجة المحبة، وقلب داخلي دهون غير قطبية."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-05-nutrition-principles.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٥: Nutrition Principles",
+   "source": "W06 Lecture 5- Nutrition Principles.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Nutrients are substances the body uses for:",
+     "o": [
+      "Energy only",
+      "Growth, maintenance and repair of tissues",
+      "Building bone only",
+      "Producing hormones only"
+     ],
+     "a": 1,
+     "why": "المحاضرة: العناصر الغذائية هي المواد اللي الجسم بيستخدمها للنمو والصيانة وإصلاح الأنسجة، وبتشمل المية والكربوهيدرات والدهون والبروتينات والفيتامينات وبعض المعادن."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Water makes up about what percentage of the human body?",
+     "o": [
+      "40%",
+      "50%",
+      "60%",
+      "75%"
+     ],
+     "a": 2,
+     "why": "المحاضرة: جسم الإنسان أغلبه مية (60%)، ومعاه دهون 13–21%، والباقي كربوهيدرات وبروتين وفيتامينات ومعادن."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which nutrients provide the body with energy?",
+     "o": [
+      "Carbohydrates, lipids and proteins",
+      "Vitamins and minerals",
+      "Water and fibers",
+      "Minerals only"
+     ],
+     "a": 0,
+     "why": "المحاضرة: وظايف العناصر: توفير الطاقة (كربوهيدرات ودهون وبروتينات)، بناء التركيب (بروتين للعضلات وكالسيوم للعظام)، وتنظيم التفاعلات الكيميائية (فيتامينات ومعادن)."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Macronutrients are needed by the body:",
+     "o": [
+      "In small amounts",
+      "Only in childhood",
+      "Only during illness",
+      "In large amounts and contribute bulk energy"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الماكرو = بروتين ودهون ومية وكربوهيدرات، الجسم محتاجها بكميات كبيرة وبتوفر الجزء الأكبر من الطاقة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of the following is a micronutrient?",
+     "o": [
+      "Protein",
+      "Iron",
+      "Water",
+      "Carbohydrate"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الميكرو = فيتامينات ومعادن زي الحديد والكوبالت والكروم والنحاس واليود والمنجنيز والسيلينيوم والزنك، بتعمل كمساعدات إنزيمية (cofactors)."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which minerals are sometimes called macro-minerals?",
+     "o": [
+      "Iron and zinc",
+      "Iodine and selenium",
+      "Calcium, sodium chloride, magnesium, potassium, phosphorus and sulfur",
+      "Copper and cobalt"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الكالسيوم وكلوريد الصوديوم والماغنيسيوم والبوتاسيوم والفوسفور والكبريت بيتسموا ماكرو-منيرالز لأن الجسم محتاجهم بكميات كبيرة مقارنة بالفيتامينات والمعادن التانية."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "RDI (recommended daily intake) is the intake sufficient for:",
+     "o": [
+      "All patients in hospital",
+      "Pregnant women only",
+      "Children only",
+      "98% of healthy individuals in a particular life stage and gender"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الـ RDI هو متوسط المدخول اليومي اللي بيكفي 98% من الأصحاء في مرحلة عمرية وجنس معين، وبيتطبق على الأصحاء مش المرضى أو ناقصي التغذية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Carbohydrates are the body's:",
+     "o": [
+      "Main source of energy",
+      "Main structural protein",
+      "Main source of vitamins",
+      "Main source of fiber only"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الكربوهيدرات المصدر الرئيسي للطاقة في الجسم."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Added sugars provide about how many kcal per 5-gram teaspoon?",
+     "o": [
+      "10 kcal",
+      "20 kcal",
+      "30 kcal",
+      "40 kcal"
+     ],
+     "a": 1,
+     "why": "المحاضرة: حوالي 20 كالوري للملعقة الصغيرة (5 جرام)، وأقل شوية للسكر العادي (16) وأكتر للعسل (22)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The WHO suggests restricting added sugars to less than:",
+     "o": [
+      "5% of total energy",
+      "25% of total energy",
+      "10% of total energy",
+      "50% of total energy"
+     ],
+     "a": 2,
+     "why": "المحاضرة: منظمة الصحة بتوصي بأقل من 10% من إجمالي الطاقة، يعني حوالي 200 كالوري."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Carbohydrates should provide about what percentage of energy requirement?",
+     "o": [
+      "25%",
+      "35%",
+      "70%",
+      "50%"
+     ],
+     "a": 3,
+     "why": "المحاضرة: التوصيات بتقول حوالي 50% من الطاقة (900–1300 كالوري، يعني 225–325 جرام)، والأفضل من مصادر معقدة زي الحبوب الكاملة والخضار والفواكه والبقوليات."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Soluble fiber (pectin) lowers blood cholesterol by:",
+     "o": [
+      "Binding dietary fats and cholesterol and decreasing their absorption",
+      "Increasing fat absorption",
+      "Increasing glucose absorption",
+      "Stimulating peristalsis"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الألياف الذائبة بتمتص مية وتكوّن جل فتلين البراز، وبتتخمر بالبكتيريا، وبتربط الدهون والكوليسترول فتقلل امتصاصهم وكوليسترول الدم، وبتقلل سرعة امتصاص الجلوكوز. موجودة في الشوفان والشعير والبقوليات والحمضيات."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Insoluble fiber prevents constipation by:",
+     "o": [
+      "Forming a gel",
+      "Binding cholesterol",
+      "Increasing stool bulk and stimulating peristalsis",
+      "Slowing glucose absorption"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الألياف غير الذائبة (سليلوز) مابتذوبش ومابتكوّنش جل وبتتخمر أقل، وبتزود حجم البراز فبتحفّز الحركة الدودية. موجودة في الحبوب الكاملة (الردة) والخضار."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The recommended daily intake of fiber is:",
+     "o": [
+      "15 g",
+      "30 g",
+      "20 g",
+      "50 g"
+     ],
+     "a": 1,
+     "why": "المحاضرة: 30 جرام يومياً، والزيادة عن كده بتسبب عدم راحة وانتفاخ وممكن تعطّل امتصاص المعادن."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "In adults, fats should represent about what percentage of dietary intake?",
+     "o": [
+      "10%",
+      "50%",
+      "40%",
+      "25%"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الدهون حوالي 25% من المدخول، و30–60 جرام يومياً للبالغين يعني 20–35% من الطاقة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "A major role of dietary fat is to:",
+     "o": [
+      "Act as a carrier of fat-soluble vitamins",
+      "Carry water-soluble vitamins",
+      "Supply fiber",
+      "Build muscle"
+     ],
+     "a": 0,
+     "why": "المحاضرة: وظايف الدهون: توفير الأحماض الدهنية الأساسية (PUFA)، حمل الفيتامينات الذائبة في الدهون، وطاقة مركزة بتوفر البروتين من إنه يتحرق للطاقة."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which fats promote atherosclerosis?",
+     "o": [
+      "PUFA",
+      "Excess saturated and trans fats",
+      "Monounsaturated fats",
+      "Omega-3 fats"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الزيادة من الدهون الثلاثية والكوليسترول والمشبعة والترانس بتحفّز تصلب الشرايين، أما الـ PUFA فبتعمل العكس، ولازم الـ PUFA والأحادية تحل محل المشبعة."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Protein requirement in a growing child is about:",
+     "o": [
+      "1 g/kg",
+      "1.2 g/kg",
+      "1.6 g/kg",
+      "2.5 g/kg"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الطفل النامي محتاج 1.6 جم/كجم، والبالغ 1 جم/كجم."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "In cereals, the limiting amino acids are:",
+     "o": [
+      "Methionine and cysteine",
+      "Leucine and isoleucine",
+      "Tryptophan and valine",
+      "Lysine and threonine"
+     ],
+     "a": 3,
+     "why": "المحاضرة: في الحبوب الليسين والثريونين هما المحددان، وفي البقوليات الميثيونين. ولو أكلنا حبوب وبقوليات مع بعض بيكملوا بعض وده اسمه mutual supplementation."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Reference protein is used as a standard based on the essential amino acid requirements of:",
+     "o": [
+      "Pre-school age children",
+      "Adults",
+      "Elderly people",
+      "Pregnant women"
+     ],
+     "a": 0,
+     "why": "المحاضرة: البروتين المرجعي هو معيار بتتقارن بيه جودة البروتينات، وبيتعتمد على احتياجات الأطفال في سن ما قبل المدرسة. وفي آخر 6 شهور حمل بيتوصى بزيادة 14 جم/يوم، وأول 6 شهور رضاعة 25 جم/يوم."
+    }
+   ]
   }
  }
 }
