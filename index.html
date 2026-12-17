@@ -2036,6 +2036,19 @@
       if (allPoetic) return bad;
       return '';
     }
+    /* اسم صاحب المعسكر محجوز: أي تسجيل جديد بالاسم ده بأي طريقة كتابة معقولة بيترفض */
+    function szOwnerName(raw){
+      var s = String(raw || '');
+      var k = szNorm(s).toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, '');
+      /* عربي: صابر + عبد الله بأي تشكيل أو مسافة */
+      if (k.indexOf('\u0635\u0627\u0628\u0631') >= 0 && /\u0639\u0628\u062f\u0627\u0644+\u0647/.test(k)) return true;
+      /* لاتيني: saber / sabir / saboor / sabour + abd alla / allah / ullah */
+      var latin = s.toLowerCase().replace(/[^a-z]/g, '');
+      var first = (s.toLowerCase().match(/[a-z]+/) || [''])[0];
+      var firstOk = /^(sab[aei]?r|sabo+r|sab[uo]+r|sab3r|saboor|sabooor)$/.test(first) || /^sab[aei]?r/.test(latin);
+      var secondOk = /abd+[aeiou]?l+/.test(latin) || /abd+ul+/.test(latin) || /abd[ae]?l+ah?/.test(latin);
+      return !!(firstOk && secondOk);
+    }
     function ui(){
       var openNow = Date.now() >= OPEN_AT;
       var wrap = document.createElement('div');
@@ -2117,6 +2130,10 @@
         if (!n) { showErr('اكتب اسمك الأول.'); return; }
         var ne = szNameError(n);
         if (ne) { showErr(ne); return; }
+        if (mode === 'new' && szOwnerName(n)) {
+          showErr('الاسم ده اسم صاحب المعسكر. اكتب اسمك الحقيقي.');
+          return;
+        }
         if (mode === 'ret') {
           /* المسار التاني: الاسم + الكود، والكود إلزامي — بنتحقق منه بالبصمة */
           if (!i) { showErr('اكتب كودك. لو أول مرة تسجل، اختار «أول مرة أسجل» فوق.'); return; }
