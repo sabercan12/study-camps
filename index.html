@@ -7467,10 +7467,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
   function ended(c) { return !!c.end && todayISO() > c.end; }
   var WANT = (function () { try { return new URLSearchParams(location.search).get('camp') || ''; } catch (e) { return ''; } })();
-  var MEMCOUNT = 0;
-  fetch('./assets/members.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (j) { MEMCOUNT = (j && j.count) || 0; try { paint(); } catch (e) {} })
-    .catch(function () {});
   /* عدد محاضرات المعسكر من نفس قايمة المحاضرات الرسمية */
   function campLectureCount(c) {
     var L = window.__szLec || {}, idx = campSubs(c).map(function (n) { return SUBJ.indexOf(n); }).filter(function (i) { return i >= 0; });
@@ -7617,11 +7613,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tx.appendChild(meta);
       var facts = el('div', 'c2-facts');
       var lecN = campLectureCount(c);
-      if (MEMCOUNT) {
-        var f1 = el('span', 'c2-fact');
-        f1.innerHTML = '<b>' + arNum(MEMCOUNT) + '</b> طالب مسجل في Study Zone';
-        facts.appendChild(f1);
-      }
       if (lecN) {
         var f2 = el('span', 'c2-fact');
         f2.innerHTML = '<b>' + arNum(lecN) + '</b> محاضرة في ' + arNum(c.days || 1) + ' أيام';
