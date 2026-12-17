@@ -3457,6 +3457,272 @@
      "why": "المحاضرة: البروتينات التركيبية بطيئة التكسير وعمرها النصفي سنين زي الكولاجين وγ-كريستالين في عدسة العين. أما الديناميكية زي إنزيمات الهضم وبروتينات البلازما وأورنيثين ديكاربوكسيلاز والهيموجلوبين فعمرها قصير."
     }
    ]
+  },
+  "assets/summaries/biochem-lecture-04-lipids.pdf": {
+   "title": "بيوكيمستري — المحاضرة ٤: Lipid Chemistry",
+   "source": "W05 lecture 4- Lipid Chemistry.pdf",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "Lipids are insoluble in water but soluble in:",
+     "o": [
+      "Nonpolar solvents such as ether and chloroform",
+      "Alcohol only",
+      "Acid solutions",
+      "Saline"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الليبيدات كارهة للمية وغير قابلة للذوبان فيها، لكن بتدوب في المذيبات غير القطبية زي الإيثر والكلوروفورم، والسبب في تركيب الأحماض الدهنية."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Lipids provide how much energy per gram?",
+     "o": [
+      "4 Cal/g",
+      "7 Cal/g",
+      "9 Cal/g",
+      "12 Cal/g"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الدهون بتدي 9 كالوري لكل جرام، أعلى من الكربوهيدرات والبروتينات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Fat under the skin acts mainly as:",
+     "o": [
+      "A padding against injury",
+      "A thermal insulator",
+      "A source of vitamins",
+      "A structural protein"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الدهن تحت الجلد عازل حراري ضد البرد، والثلاثي جليسريد رديء توصيل للحرارة. أما الدهن حول الكلية فوسادة ضد الإصابات."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Fat around the kidney acts as:",
+     "o": [
+      "A thermal insulator",
+      "A hormone source",
+      "An energy store for the kidney",
+      "Padding against injury"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الدهن حول الكلية بيحميها من الإصابات كوسادة."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Which of the following is NOT a lipid function?",
+     "o": [
+      "Carrying oxygen in blood",
+      "Source of steroid hormones",
+      "Source of bile acids",
+      "Structural component of cell membranes"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الليبيدات مصدر لهرمونات الستيرويد وفيتامين D والأحماض الصفراوية والبروتينات الدهنية، ومكوّن بنيوي للأغشية والنسيج العصبي. نقل الأكسجين وظيفة الهيموجلوبين."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Simple lipids are composed of:",
+     "o": [
+      "Fatty acid + carbohydrate",
+      "Fatty acid + phosphate",
+      "Fatty acid + alcohol",
+      "Fatty acid + protein"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الليبيدات البسيطة = حمض دهني + كحول، وتشمل الدهون والزيوت (ثلاثي الجليسريد) والشموع."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Phospholipids are classified as:",
+     "o": [
+      "Simple lipids",
+      "Waxes",
+      "Derived lipids",
+      "Compound lipids"
+     ],
+     "a": 3,
+     "why": "المحاضرة: المركبة (compound) بتتكوّن من ليبيد متحد مع مكون تاني: فوسفات → فوسفوليبد، كربوهيدرات → جليكوليبيد، بروتين → ليبوبروتين."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "A fatty acid containing one or more double bonds is:",
+     "o": [
+      "Saturated",
+      "Unsaturated",
+      "Essential only",
+      "A wax"
+     ],
+     "a": 1,
+     "why": "المحاضرة: المشبع مافيهوش روابط مزدوجة، وغير المشبع فيه رابطة أو أكثر."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Oleic acid contains how many double bonds?",
+     "o": [
+      "Three",
+      "Two",
+      "One",
+      "Five"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأوليك (زيت الزيتون) رابطة واحدة، واللينوليك رابطتين (PUFA)، والألفا-لينولينيك تلاتة، والتيمنودونيك خمسة (زيوت الأسماك)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Linoleic acid contains how many double bonds?",
+     "o": [
+      "Two",
+      "One",
+      "Three",
+      "Five"
+     ],
+     "a": 0,
+     "why": "المحاضرة: اللينوليك في زيت الذرة وعبّاد الشمس وفيه رابطتين، وبيعتبَر PUFA."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Timnodonic acid is found in:",
+     "o": [
+      "Olive oil",
+      "Fish oils",
+      "Butter",
+      "Coconut oil"
+     ],
+     "a": 1,
+     "why": "المحاضرة: التيمنودونيك (أوميغا 3) في زيوت الأسماك وفيه 5 روابط مزدوجة."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Essential fatty acids are:",
+     "o": [
+      "All saturated fatty acids",
+      "Fat-soluble vitamins",
+      "Only monounsaturated fatty acids",
+      "Polyunsaturated fatty acids that cannot be synthesized in the body"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الأساسية ما بتتصنعش في الجسم ولازم تتاخد من الأكل، وهي الـ PUFA اللي فيها أكتر من رابطة مزدوجة زي اللينوليك والألفا-لينولينيك والتيمنودونيك. كل المشبع والأحادي غير أساسي."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Essential fatty acids protect against atherosclerosis by:",
+     "o": [
+      "Decreasing free cholesterol and LDL",
+      "Increasing LDL",
+      "Increasing cholesterol absorption",
+      "Decreasing HDL"
+     ],
+     "a": 0,
+     "why": "المحاضرة: من فوائدها الحماية من تصلب الشرايين وأمراض القلب التاجية بإنها بتقلل الكوليسترول الحر والـ LDL، وبتدخل في تركيب الفوسفوليبيد وأغشية الخلايا."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Arachidonic acid is the precursor of:",
+     "o": [
+      "Vitamin D",
+      "Bile acids",
+      "Eicosanoids",
+      "Ketone bodies"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الأراكيدونيك حمض دهني أساسي وبيشتق منه مركبات اسمها eicosanoids، وهي مركبات حلقية بتشارك في توسيع الأوعية وانقباض الرحم وتجلط الدم والالتهاب."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "Phrynoderma (toad skin) is caused by deficiency of:",
+     "o": [
+      "Vitamin A",
+      "Essential fatty acids",
+      "Iron",
+      "Vitamin B12"
+     ],
+     "a": 1,
+     "why": "المحاضرة: نقص الأحماض الدهنية الأساسية بيسبب phrynoderma: طفح قرني وتقشر جلدي، مع تساقط شعر وضعف التئام الجروح وفشل النمو وزيادة معدل الأيض واضطرابات في الكبد والكلى."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Triglycerides are called neutral fats because they:",
+     "o": [
+      "Are basic",
+      "Contain glycerol",
+      "Are insoluble",
+      "Carry no charges"
+     ],
+     "a": 3,
+     "why": "المحاضرة: بنسميها دهون متعادلة لأنها ملهاش شحنات، وهي إسترات جليسرول مع حمض أو اثنين أو تلاتة أحماض دهنية."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Triglycerides rich in unsaturated fatty acids are:",
+     "o": [
+      "Solid at room temperature",
+      "Always rancid",
+      "Liquid at room temperature",
+      "Water soluble"
+     ],
+     "a": 2,
+     "why": "المحاضرة: الغنية بغير المشبع سائلة في حرارة الغرفة (زيوت)، والغنية بالمشبع صلبة (دهون). والكثافة النوعية أقل من 1 فبتطفو على المية."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which of the following is a chemical property of triglycerides?",
+     "o": [
+      "Saponification",
+      "Solubility in ether",
+      "Specific gravity",
+      "Melting point"
+     ],
+     "a": 0,
+     "why": "المحاضرة: الخصائص الكيميائية: التحلل المائي، الهدرجة، التصبن (saponification)، والأكسدة (الزنخ). الذوبان والكثافة ونقطة الانصهار خصائص فيزيائية."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Waxes are NOT digested by the body because they:",
+     "o": [
+      "Are solid at room temperature",
+      "Are esters with long-chain alcohols and are not attacked by lipase",
+      "Contain glycerol",
+      "Are water soluble"
+     ],
+     "a": 1,
+     "why": "المحاضرة: الشموع إسترات أحماض دهنية (بالميتيك أو ستيريك) مع كحول طويل السلسلة غير الجليسرول، ومش بتتهضم بإنزيم الليباز فمش بيستفيد منها الجسم، ومالهاش زنخ، وصلبة في حرارة الغرفة. زي شمع النحل واللانولين وإفرازات الجلد."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Chylomicrons transport:",
+     "o": [
+      "Endogenous triglycerides from liver",
+      "Cholesterol back to the liver",
+      "Cholesterol to peripheral tissues",
+      "Dietary triglycerides from the intestine to adipose, cardiac and skeletal muscle"
+     ],
+     "a": 3,
+     "why": "المحاضرة: الكيلوميكرونات بتنقل الدهون الثلاثية الغذائية من الأمعاء للأنسجة، والـ VLDL بتنقل الدهون الداخلية من الكبد للأنسجة خارج الكبد، والـ LDL بتنقل الكوليسترول، والـ HDL بترجعه للكبد. وتركيب الليبوبروتين: غلاف خارجي فيه أبوبروتينات وليبيدات مزدوجة المحبة، وقلب داخلي دهون غير قطبية."
+    }
+   ]
   }
  }
 }
