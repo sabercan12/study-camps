@@ -9575,6 +9575,272 @@
      "why": "الـ IgE بيرتبط بالخلايا البدينة (mast cells) وبيحمي من الديدان، وتركيزه أقل واحد في الدم (0.1 مجم/دل)."
     }
    ]
+  },
+  "assets/summaries/micro-lecture-5-immunology-2-v1.pdf": {
+   "title": "ميكروبيولوجي — المحاضرة ٥: Immunology 2",
+   "source": "MED226 Lecture 5 — Immunology 2",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "The primary immune response compared with the secondary response is:",
+     "o": [
+      "Slow — it takes 10 to 15 days to reach a level that kills the invading microbe — while the secondary is rapid (hours), higher and longer lasting",
+      "Faster and higher than the secondary response",
+      "Identical to the secondary response in speed and height",
+      "Faster but weaker than the secondary response"
+     ],
+     "a": 0,
+     "why": "الاستجابة الأولى بتاخد من 10 لـ 15 يوم عشان توصل لمستوى بيقتل الميكروب، أما الاستجابة التانية فسريعة (ساعات) وأعلى وبتفضل مدة أطول — وعشان كده بندي التطعيم."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Active immunity differs from passive immunity in that passive immunity:",
+     "o": [
+      "Needs a long period to build up and is used for prophylaxis only",
+      "Lasts longer than active immunity",
+      "Is built up immediately and can be used for treatment as well as prophylaxis",
+      "Comes only from giving an antigen"
+     ],
+     "a": 2,
+     "why": "المناعة السلبية مصدرها إعطاء أجسام مضادة، وبتتكون فوراً، ومدتها قصيرة، وبتستخدم للعلاج أو الوقاية. النشطة مصدرها إعطاء أنتيجين، وبتاخد وقت طويل، ومدتها طويلة، وبتستخدم للوقاية بس."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "Which of these is NOT one of the types of vaccines (artificial active immunization)?",
+     "o": [
+      "Live attenuated vaccines",
+      "Pooled normal human immunoglobulins",
+      "Killed vaccines",
+      "Toxoids"
+     ],
+     "a": 1,
+     "why": "أنواع التطعيم النشط: لقاحات حية مستضعفة، ومقتولة، وتوكسويدات، ومكونات بكتيرية، ومنتجات بالهندسة الوراثية زي لقاحات DNA. أما الجلوبيولينات المجمعة من البشر فهي مناعة سلبية (سيرم)."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "Which precaution applies to vaccination?",
+     "o": [
+      "A live vaccine is the only one safe in AIDS patients",
+      "Vaccines are the first-line treatment of an active infection",
+      "Vaccines may be given to treat a patient who is already ill",
+      "A live vaccine must not be given to an immunocompromised or immunosuppressed patient"
+     ],
+     "a": 3,
+     "why": "من الاحتياطات المهمة: ممنوع لقاح حي لمريض نقص المناعة أو اللي بياخد كورتيزون، وممنوع إعطاء أي لقاح لعلاج مريض — التطعيم للوقاية بس."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "Release of sequestered antigens as a cause of autoimmunity means:",
+     "o": [
+      "Hidden antigens such as those of the cornea, sperms or DNA become exposed to the immune system",
+      "The immune system stops making antibodies",
+      "Self-antigens are changed into foreign ones by drugs",
+      "Microbial antigens cross-react with self-antigens"
+     ],
+     "a": 0,
+     "why": "من أسباب المناعة الذاتية: فشل آلية التحمل، وانطلاق الأنتيجينات المحتجزة (زي القرنية والحيوانات المنوية والـ DNA)، وتغير الأنتيجين الذاتي لأنه أجنبي، والتعرض لأنتيجينات ميكروبية بتتفاعل مع الذاتي زي بروتين M مع المفاصل وصمامات القلب."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which of these is an organ-specific autoimmune disease?",
+     "o": [
+      "Rheumatoid arthritis",
+      "Systemic lupus erythematosus",
+      "Hashimoto thyroiditis",
+      "Both rheumatoid arthritis and lupus"
+     ],
+     "a": 2,
+     "why": "أمراض محددة العضو: الأنيميا الخبيثة، والتهاب الغدة الدرقية هاشيموتو (الغدة الدرقية)، ومرض أديسون (الغدد الكظرية). أما الروماتويد والذئبة فغير محددة العضو."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Type I hypersensitivity is:",
+     "o": [
+      "IgG or IgM binding to cell surfaces and destroying them",
+      "Antigen-antibody complexes depositing in tissues",
+      "T-cell mediated and appearing after 24 to 72 hours",
+      "IgE-mediated, with histamine release from mast cells, appearing minutes after exposure"
+     ],
+     "a": 3,
+     "why": "فرط الحساسية من النوع الأول (التأقي) بيتوسطه IgE وبيطلع الهيستامين من الخلايا البدينة، وبيظهر في دقايق من التعرض، وأمثلته الحساسية والربو والصدمة التحسسية."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "Type II hypersensitivity (cytotoxic) is caused by:",
+     "o": [
+      "IgE binding to mast cells",
+      "IgG or IgM antibodies binding to cell surfaces, leading to cell destruction",
+      "Immune complexes depositing in tissues",
+      "Sensitized T-lymphocytes"
+     ],
+     "a": 1,
+     "why": "النوع التاني (السمي للخلايا): أجسام مضادة IgG أو IgM بترتبط بأسطح الخلايا فبتدمرها، ومثاله نقل دم غير متوافق بيسبب تحلل الدم."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "Type III hypersensitivity is:",
+     "o": [
+      "IgE-mediated histamine release",
+      "Direct binding of antibody to cell surfaces",
+      "Antigen-antibody complexes depositing in tissues and causing inflammation, as in lupus and rheumatoid arthritis",
+      "T-cell mediated contact dermatitis"
+     ],
+     "a": 2,
+     "why": "النوع التالت: معقدات أنتيجين-جسم مضاد بتترسب في الأنسجة وبتسبب التهاب، وأمثلته الذئبة والروماتويد."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Type IV hypersensitivity appears:",
+     "o": [
+      "24 to 72 hours after exposure, and is cell-mediated",
+      "Within minutes of exposure",
+      "Within one hour only",
+      "Immediately and disappears after hours"
+     ],
+     "a": 0,
+     "why": "النوع الرابع بيتوسطه خلايا T وبيظهر بعد 24–72 ساعة، وأمثلته التهاب الجلد التلامسي (البلوط السام) واختبار التيوبركلين."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Which types of hypersensitivity are immediate?",
+     "o": [
+      "Type IV only",
+      "Types I, II and III",
+      "Types I and IV",
+      "All four types"
+     ],
+     "a": 1,
+     "why": "فرط الحساسية الفوري = الأنواع I و II و III، والمتأخر = النوع الرابع بس."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "Which statement about passive transfer of hypersensitivity is correct?",
+     "o": [
+      "Only delayed hypersensitivity can be passively transferred by serum",
+      "Both types can be transferred by serum",
+      "Neither type can be transferred by serum",
+      "Only immediate hypersensitivity can be passively transferred by serum"
+     ],
+     "a": 3,
+     "why": "السيرم فيه الأجسام المضادة، فالفوري (I و II و III) بس هو اللي بيقدر ينتقل بالسيرم، أما المتأخر فبيحتاج خلايا T."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Systemic (generalized) anaphylaxis usually occurs:",
+     "o": [
+      "5 to 30 minutes after the parenteral administration of the second dose of the allergen",
+      "24 hours after the first oral dose",
+      "Only after the first exposure",
+      "2 to 3 days after contact"
+     ],
+     "a": 0,
+     "why": "الصدمة التحسسية العامة بتحصل بعد إعطاء الجرعة التانية من الأنتيجين بالحقن بـ 5–30 دقيقة. والنوع الموضعي (atopy) بيظهر بالاستنشاق أو الأكل أو ملامسة الجلد."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "Which mediators are released when the antigen binds IgE on the mast cell?",
+     "o": [
+      "IgG, IgM and IgA",
+      "Complement C3 and C4",
+      "Histamine, bradykinin and serotonin",
+      "Interleukin 2 and interferon"
+     ],
+     "a": 2,
+     "why": "لما الأنتيجين يرتبط بالـ IgE على الخلية البدينة، الخلية بتفرز وسائط الالتهاب: الهيستامين والبراديكينين والسيروتونين."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The first-line treatment of anaphylaxis is:",
+     "o": [
+      "An oral antihistamine",
+      "Epinephrine (adrenaline), given intramuscularly in the outer thigh",
+      "An intravenous corticosteroid alone",
+      "A mast cell stabilizer by inhaler"
+     ],
+     "a": 1,
+     "why": "العلاج الأول للصدمة التحسسية هو الإبينفرين (الأدرينالين) بالحقن العضلي في الفخذ الخارجي، لأنه الوحيد اللي بيرفع ضغط الدم ويقلل التورم ويزوّد ضربات القلب، ويمكن تكرار جرعة تانية بعد 5–15 دقيقة."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Antihistamines in anaphylaxis:",
+     "o": [
+      "Reverse the drop in blood pressure",
+      "Are the first-line treatment instead of epinephrine",
+      "Prevent delayed biphasic reactions",
+      "Treat skin hives or itching, but do not stop airway closure or shock"
+     ],
+     "a": 3,
+     "why": "مضادات الهيستامين بتعالج الأرتيكاريا والحكة بس، ومش بتمنع انسداد المسالك الهوائية ولا الصدمة. الكورتيزون بيقلل فرصة التفاعل المتأخر (biphasic)، والسوائل الوريدية للضغط."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Severe combined immunodeficiency syndrome (SCIDS) means:",
+     "o": [
+      "Deficiency of phagocytes only",
+      "Deficiency of complement only",
+      "Deficiency of both B-cells and T-cells",
+      "Deficiency of B-cells only"
+     ],
+     "a": 2,
+     "why": "من أنواع نقص المناعة الأولي الخمسة: نقص خلايا B، ونقص خلايا T، ونقص المناعة المشترك الشديد (SCIDS) اللي فيه نقص في الاتنين مع بعض، وخلل البلعميات، ونقص الكومبليمنت."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Antigen-antibody reactions in serology are classified according to:",
+     "o": [
+      "The physical state of the antigen",
+      "The type of antibody involved",
+      "The temperature of the reaction",
+      "The age of the patient"
+     ],
+     "a": 0,
+     "why": "تفاعلات الأنتيجين-الجسم المضاد بتتصنف حسب الحالة الفيزيائية للأنتيجين: لو ذايب تبقى ترسيب (precipitation)، ولو خلايا أو أجزاء خلايا تبقى تلازن (agglutination)."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "A positive Elek's test means:",
+     "o": [
+      "A hemolytic transfusion reaction",
+      "A positive Widal test for Salmonella",
+      "Blood group AB",
+      "A toxogenic Corynebacterium diphtheriae"
+     ],
+     "a": 3,
+     "why": "اختبار إليك من اختبارات الترسيب، والنتيجة الموجبة معناها وجود كورينيبكتيريوم دفتيريا منتجة للسم (toxogenic)."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "If a serum gives a positive reaction at a dilution of 1/8, its titer is:",
+     "o": [
+      "1/8",
+      "8",
+      "4",
+      "16"
+     ],
+     "a": 1,
+     "why": "العيار (titer) هو مقلوب أعلى تخفيف بيدي نتيجة موجبة. موجب في 1/8 يبقى العيار 8، وكل ما العيار يكبر كل ما ده يدل على وجود الأنتيجين بتركيز أقل."
+    }
+   ]
   }
  }
 }
