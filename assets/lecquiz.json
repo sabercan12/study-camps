@@ -15693,6 +15693,272 @@
      "why": "التغير لحد دلوقتي = المضارع التام؛ والحاضر البسيط للي المريض بيقوله دلوقتي، والمستمر للي بيحصل."
     }
    ]
+  },
+  "assets/summaries/english-lecture-07-describing-symptoms.pdf": {
+   "title": "إنجليزي — المحاضرة ٧: Describing Symptoms",
+   "source": "SUP131 English Language (1) — Describing symptoms (week 8)",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "'Dizzy' means:",
+     "o": [
+      "Having pain in the head",
+      "Feeling that you may fall and the room seems to spin",
+      "A body temperature higher than normal",
+      "Skin that makes you want to scratch"
+     ],
+     "a": 1,
+     "why": "الدوخة: إحساس إنك هتقع أو الأوضة بتلف."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Which of these symptom words is a noun?",
+     "o": [
+      "A cough",
+      "Dizzy",
+      "Itchy",
+      "Sweaty"
+     ],
+     "a": 0,
+     "why": "الكحة اسم (وبتيجي فعل كمان): a cough. dizzy و itchy و sweaty صفات."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "'Nauseous' means:",
+     "o": [
+      "Feeling very tired",
+      "Having a sore throat",
+      "Feeling that you may vomit",
+      "Covered with sweat"
+     ],
+     "a": 2,
+     "why": "Nauseous: إحساس إنك هتستفرغ."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A runny nose is:",
+     "o": [
+      "An area of red spots on the skin",
+      "Pain in the stomach or abdomen",
+      "A painful throat when swallowing",
+      "A nose producing a lot of liquid"
+     ],
+     "a": 3,
+     "why": "الرشح: مناخير بتنزل سائل كتير."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "A sore throat is painful especially when:",
+     "o": [
+      "Talking",
+      "Lying down",
+      "Walking",
+      "Swallowing"
+     ],
+     "a": 3,
+     "why": "التهاب الزور بيوجع خصوصاً عند البلع."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "Which sentence is correct?",
+     "o": [
+      "She has dizzy.",
+      "She feels dizzy.",
+      "She is dizziness.",
+      "She have dizzy."
+     ],
+     "a": 1,
+     "why": "القاعدة: be أو feel معاها صفة، و have معاها اسم. فـ she feels dizzy."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "Which sentence is correct?",
+     "o": [
+      "He has a fever.",
+      "He is fever.",
+      "He have a fever.",
+      "He feels a fever."
+     ],
+     "a": 0,
+     "why": "have مع الاسم: he has a fever. «he is fever» من الأخطاء اللي المحاضرة حذّرت منها."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "The rule for symptom sentences is:",
+     "o": [
+      "Have takes an adjective and be takes a noun",
+      "Both be and have take an adjective",
+      "Be or feel takes an adjective and have takes a noun",
+      "Be takes a verb and have takes an adjective"
+     ],
+     "a": 2,
+     "why": "سطر واحد: be/feel + صفة، و have + اسم."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "The adjective form of the noun 'fever' is:",
+     "o": [
+      "Feverish",
+      "Feverly",
+      "Feverness",
+      "Fevering"
+     ],
+     "a": 0,
+     "why": "المحاضرة: feverish هي الصفة، والاسم fever."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "Which question is the best way to start asking about symptoms?",
+     "o": [
+      "Do you have a fever?",
+      "Are you dizzy?",
+      "What are your symptoms?",
+      "Is your throat sore?"
+     ],
+     "a": 2,
+     "why": "ابدأ مفتوح: «إيه الأعراض عندك؟» وبعدين ضيّق."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Why start with an open question?",
+     "o": [
+      "Because closed questions are rude",
+      "Because open questions are shorter",
+      "Because patients prefer them",
+      "Because a closed question gets you a yes and nothing else"
+     ],
+     "a": 3,
+     "why": "لو بدأت مقفول هتاخد «أه» ومش حاجة تانية."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "On the phone, the nurse should first:",
+     "o": [
+      "Confirm the diagnosis to reassure the caller",
+      "Identify the ward and herself",
+      "Ask about the diagnosis before the patient's details",
+      "Promise a time that suits the caller"
+     ],
+     "a": 1,
+     "why": "الاستفسار بالتليفون: تعرّف بالقسم ونفسك أول حاجة."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "Which is correct in a phone enquiry?",
+     "o": [
+      "Give a diagnosis over the phone",
+      "Promise the patient will be seen today",
+      "Offer an appointment or ask them to come in",
+      "Discuss the case with anyone who calls"
+     ],
+     "a": 2,
+     "why": "مفيش تشخيص ومفيش وعد على التليفون: موعد أو حضور."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "'On the mend' means:",
+     "o": [
+      "Exhausted and unwell",
+      "Feeling slightly ill",
+      "A sensitive, painful topic",
+      "Recovering"
+     ],
+     "a": 3,
+     "why": "On the mend = بيتحسّن."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "'Back on your feet' means:",
+     "o": [
+      "Still in bed",
+      "Well again after illness",
+      "In pain",
+      "Very tired"
+     ],
+     "a": 1,
+     "why": "Back on your feet = رجع لصحته."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "Which four parts belong in a symptom report?",
+     "o": [
+      "Complaint in the patient's words, measurable facts, relevant negatives, what you did",
+      "Temperature, pulse, blood pressure and weight",
+      "Diagnosis, treatment, discharge and follow-up",
+      "Name, age, address and phone number"
+     ],
+     "a": 0,
+     "why": "التقرير: الشكوى بكلام المريض، الحقائق المقاسة، النفي المهم، والإجراء."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "Which preposition is correct: 'pain ___ the chest'?",
+     "o": [
+      "On",
+      "In",
+      "At",
+      "Since"
+     ],
+     "a": 1,
+     "why": "in للأعضاء، و on للجلد."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "Which preposition is correct: 'a rash ___ the skin'?",
+     "o": [
+      "On",
+      "In",
+      "At",
+      "For"
+     ],
+     "a": 0,
+     "why": "on للجلد: a rash on the skin."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "Which is correct for a starting point in time?",
+     "o": [
+      "For two days",
+      "At two days",
+      "Due to two days",
+      "Since Monday"
+     ],
+     "a": 3,
+     "why": "since مع نقطة البداية، و for مع المدة."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "'She has dizzy' should be corrected to:",
+     "o": [
+      "She has a dizziness",
+      "She have dizzy",
+      "She feels dizzy",
+      "She is dizzy pain"
+     ],
+     "a": 2,
+     "why": "الصح: she feels dizzy، أو she has dizziness."
+    }
+   ]
   }
  }
 }
