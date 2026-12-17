@@ -7447,6 +7447,272 @@
      "why": "مفيش حاجة في المقرر بتحمّل المريض نتائج في إيد الممرض: السلامة والتوثيق والمعايير مسؤولية مهنية."
     }
    ]
+  },
+  "assets/summaries/ethics-lecture-09-ethical-dilemma.pdf": {
+   "title": "أخلاقيات المهنة — المحاضرة ٩: The Ethical Dilemma",
+   "source": "Chapter (9) Ethical dilemma and decision making.pptx",
+   "q": [
+    {
+     "n": 1,
+     "k": "mcq",
+     "t": "An ethical dilemma is:",
+     "o": [
+      "A situation involving competing ethical principles that appears to have no satisfactory solution",
+      "A situation where the nurse lacks the knowledge to decide",
+      "A disagreement between the nurse and the doctor",
+      "A mistake in documentation"
+     ],
+     "a": 0,
+     "why": "المعضلة الأخلاقية: موقف فيه مبادئ أخلاقية متعارضة ويبدو إن مفيش حل مُرضي له."
+    },
+    {
+     "n": 2,
+     "k": "mcq",
+     "t": "Ethical decisions in care are complex because they:",
+     "o": [
+      "Are always made by managers",
+      "Mix values, risks, benefits and harms",
+      "Depend only on the medical facts",
+      "Ignore the patient's opinion"
+     ],
+     "a": 1,
+     "why": "القرارات معقّدة لأنها بتمزج قيم ومخاطر وفوائد وأضرار — والتعقيد في الخلطة نفسها مش في الحقائق الطبية لوحدها."
+    },
+    {
+     "n": 3,
+     "k": "mcq",
+     "t": "One feature of the nature of a dilemma is that:",
+     "o": [
+      "One alternative is clearly better",
+      "There are many possible solutions",
+      "It is restricted to alternatives that are equally unsatisfactory",
+      "It can be solved by gathering more information"
+     ],
+     "a": 2,
+     "why": "من طبيعة المعضلة: البدائل محصورة في اختيارات كلها غير مُرضية بنفس الدرجة."
+    },
+    {
+     "n": 4,
+     "k": "mcq",
+     "t": "A dilemma is resolved by:",
+     "o": [
+      "Choosing both principles",
+      "Asking the family to decide",
+      "Waiting for the situation to change",
+      "Preferring one ethical principle over the other, with a stated justification"
+     ],
+     "a": 3,
+     "why": "المعضلة بتتحل لما مبدأ يتفضّل على التاني — ترتيب مبرَّر للمبادئ مع كتابة السبب، مش «الاتنين صح»."
+    },
+    {
+     "n": 5,
+     "k": "mcq",
+     "t": "A physician protects an infant from tetanus with a vaccine, though the injection causes pain and a risk of side effects and infection. The two principles in conflict are:",
+     "o": [
+      "Beneficence and non-maleficence",
+      "Autonomy and veracity",
+      "Justice and fidelity",
+      "Autonomy and beneficence"
+     ],
+     "a": 0,
+     "why": "النوع الأول: الإحسان (حماية الطفل من التيتانوس) مقابل عدم الإضرار (الألم والأعراض والعدوى)."
+    },
+    {
+     "n": 6,
+     "k": "mcq",
+     "t": "In the infant vaccine case, the lecture ranks:",
+     "o": [
+      "Non-maleficence above beneficence",
+      "Beneficence above non-maleficence",
+      "Veracity above autonomy",
+      "Both principles equally"
+     ],
+     "a": 1,
+     "why": "في حالة التطعيم الإحسان بيتفضّل على عدم الإضرار، لأن ضرر صغير مقبول بيبقى مبرر لما يمنع ضرر أكبر."
+    },
+    {
+     "n": 7,
+     "k": "mcq",
+     "t": "A 57-year-old man with pancreatic cancer refuses chemotherapy after being told the side effects. The conflicting principles are:",
+     "o": [
+      "Veracity and fidelity",
+      "Justice and beneficence",
+      "Autonomy and beneficence",
+      "Non-maleficence and justice"
+     ],
+     "a": 2,
+     "why": "النوع الثاني: حق المريض في الرفض (الاستقلالية) مقابل نية الطبيب في إنقاذ حياته (الإحسان)."
+    },
+    {
+     "n": 8,
+     "k": "mcq",
+     "t": "In a competent adult's refusal of treatment, the lecture ranks:",
+     "o": [
+      "Beneficence above autonomy",
+      "Non-maleficence above autonomy",
+      "The physician's judgment above all",
+      "Autonomy above beneficence"
+     ],
+     "a": 3,
+     "why": "المحاضرة بترجح الاستقلالية على الإحسان في رفض البالغ الكامل الأهلية، حتى لو الممرض شايف إن العلاج هيفيد."
+    },
+    {
+     "n": 9,
+     "k": "mcq",
+     "t": "A 25-year-old pregnant woman refuses blood transfusion and emergency surgery after a car accident. The conflicting principles are:",
+     "o": [
+      "Autonomy and non-maleficence",
+      "Veracity and non-maleficence",
+      "Beneficence and justice",
+      "Autonomy and veracity"
+     ],
+     "a": 0,
+     "why": "النوع الثالث: الاستقلالية (احترام قرارها) مقابل عدم الإضرار (نقل الدم لإنقاذ حياتها والجنين)."
+    },
+    {
+     "n": 10,
+     "k": "mcq",
+     "t": "The pregnant woman's dilemma is described as harder because:",
+     "o": [
+      "She is younger than the other patients",
+      "Two lives are on the autonomy side of the scale",
+      "The doctor refused to treat her",
+      "She did not understand the information"
+     ],
+     "a": 1,
+     "why": "المعضلة أصعب لأن حيتين على كفة الاستقلالية، والترتيب هنا محتاج عملية القرار الكاملة من الفصل العاشر مش شعار."
+    },
+    {
+     "n": 11,
+     "k": "mcq",
+     "t": "Two babies are switched in a maternity hospital, and nurse A must decide whether to tell the truth or protect her colleague. The conflict is:",
+     "o": [
+      "Autonomy versus beneficence",
+      "Justice versus fidelity",
+      "Veracity versus non-maleficence",
+      "Beneficence versus non-maleficence"
+     ],
+     "a": 2,
+     "why": "النوع الرابع: الصدق (قول الحقيقة) مقابل عدم الإضرار (السكوت لحماية الزميلة من الفصل والمحاسبة)."
+    },
+    {
+     "n": 12,
+     "k": "mcq",
+     "t": "In the switched-babies case, the lecture's framing is that:",
+     "o": [
+      "The colleague's career comes first",
+      "The nurse should stay silent and report later",
+      "The mothers should not be told to avoid harm",
+      "Protecting the colleague cannot outrank the two mothers and the two babies"
+     ],
+     "a": 3,
+     "why": "تأطير المحاضرة: حماية الزميلة مش ممكن تتقدّم على الأمتين والطفلين."
+    },
+    {
+     "n": 13,
+     "k": "mcq",
+     "t": "In an exam, the first step in naming a dilemma is to:",
+     "o": [
+      "Identify which two principles are pulling in opposite directions",
+      "Describe the patient's diagnosis in detail",
+      "State the hospital's policy",
+      "Write the treatment plan"
+     ],
+     "a": 0,
+     "why": "اقرا الحالة واسأل: أنهي مبدأين بيشدّوا في اتجاهين متعاكسين؟ وبعدين اكتب المبدأين بالاسم وحدد أنهي واحد المحاضرة بترجحه وليه."
+    },
+    {
+     "n": 14,
+     "k": "mcq",
+     "t": "The word 'appears' in the definition of an ethical dilemma means:",
+     "o": [
+      "The nurse needs more tests",
+      "The dilemma is a conflict of principles, not a lack of knowledge",
+      "The solution is hidden in the file",
+      "The patient is pretending"
+     ],
+     "a": 1,
+     "why": "الكلمة المهمة هي «يبدو»: المعضلة تعارض مبادئ مش نقص معلومات."
+    },
+    {
+     "n": 15,
+     "k": "mcq",
+     "t": "The 'duty holder' in the lecture's vocabulary is:",
+     "o": [
+      "The nurse on the shift",
+      "The hospital manager",
+      "The person the decision is owed to: self, family, patient, team or society",
+      "The doctor who writes the order"
+     ],
+     "a": 2,
+     "why": "صاحب الواجب: اللي القرار مستحق له — النفس أو الأهل أو المريض أو الفريق أو المجتمع."
+    },
+    {
+     "n": 16,
+     "k": "mcq",
+     "t": "'Competing principles' means:",
+     "o": [
+      "Two principles that agree",
+      "Principles written in the code",
+      "Principles chosen by the family",
+      "Two principles pulling in opposite directions, such as autonomy and beneficence"
+     ],
+     "a": 3,
+     "why": "مبدأين بيشدّوا في اتجاهين متعاكسين، زي الاستقلالية والإحسان."
+    },
+    {
+     "n": 17,
+     "k": "mcq",
+     "t": "In the worked ranking of the vaccine case, the final step after ranking is to:",
+     "o": [
+      "Give the vaccine, explain the expected reaction, document consent and the reasoning",
+      "Wait for the parents to ask",
+      "Refer the case to the manager",
+      "Record only the injection time"
+     ],
+     "a": 0,
+     "why": "تصرف ووثّق: أعطِ التطعيم، واشرح التفاعل المتوقع، ووثّق الموافقة وسبب القرار."
+    },
+    {
+     "n": 18,
+     "k": "mcq",
+     "t": "When two lives are at stake, the lecture says the ranking:",
+     "o": [
+      "Is decided by the nurse alone",
+      "Needs the full decision-making process of chapter 10, not a slogan",
+      "Follows the family's choice only",
+      "Is the same as the vaccine case"
+     ],
+     "a": 1,
+     "why": "لما تكون حيتين على المحك، الترتيب محتاج عملية القرار كاملة من الفصل العاشر مش شعار."
+    },
+    {
+     "n": 19,
+     "k": "mcq",
+     "t": "The constant across all four dilemmas in the lecture is:",
+     "o": [
+      "The doctor decides in the end",
+      "The family signs the form",
+      "The patient's stated wish is never silently overridden",
+      "The nurse follows hospital policy without discussion"
+     ],
+     "a": 2,
+     "why": "الثابت في الأربعة: رغبة المريض المعلنة عمرها ما بتتجاوز في صمت."
+    },
+    {
+     "n": 20,
+     "k": "mcq",
+     "t": "Which answer should the nurse never give alone when facing a dilemma?",
+     "o": [
+      "Naming the two principles",
+      "Stating which principle is ranked higher",
+      "Documenting the reasoning",
+      "'Ask the doctor' — the nurse has a role in naming and advocating"
+     ],
+     "a": 3,
+     "why": "متجاوبش بـ«اسأل الدكتور» وبس: للممرض دور في تسمية المعضلة والدفاع عن المريض."
+    }
+   ]
   }
  }
 }
