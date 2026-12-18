@@ -2108,7 +2108,6 @@
     }
     function deviceGate(code, cb){
       var up = String(code || '').toUpperCase();
-      (function(){
       var mine = myNum();
       if (mine && String(mine.code || '').toUpperCase() === up) { cb(true); return; }
       var tag = codeTag(up);
@@ -2121,7 +2120,6 @@
           cb(true);
         })
         .catch(function(){ cb(true); });
-      }).catch(function(){ cb(true); });
     }
     function freshCode(m, name, cb){
       var tries = 0;
