@@ -6425,7 +6425,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
 
     loadStu().then(function (st) {
-      var n = (st && st.by_hash) ? Object.keys(st.by_hash).length : 0;
+      var n = st ? Object.keys(st).length : 0;
       info.textContent = 'الرسالة دي هتوصل لـ ' + n + ' طالب — كل واحد مسجل بكود. مش هتتقدر تتبعت مرتين.';
     }).catch(function () { info.textContent = 'مش قادر أعدّ الطلبة دلوقتي.'; });
     var sending = false;
@@ -6470,7 +6470,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!raw) return;
     codeHash(t).then(function (h) {
       return loadStu().then(function (st) {
-        var meta = (st && st.by_hash) ? st.by_hash[h] : null;
+        var meta = (st && st[h]) ? st[h] : null;
         head.textContent = '';
         if (!meta) { head.textContent = 'مفيش طالب بالكود ده.'; return; }
         var b = el('button');
