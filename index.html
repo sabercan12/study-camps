@@ -6207,7 +6207,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   var ADM_SALT = 'sz-camps-admin-v1', ADM_ITER = 310000, ADM_HASH = '35206cc16e55f2e196d3aea9c536aebd55497426304fe38433edcabcb7dfd79b';
   var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-  var MEM = 'camps3.member.v1', BLOB = './assets/admin.v1.bin', PROG = './assets/progress.json', SUMS = './assets/summaries.json', STU = './assets/students.json', LEC = './assets/lecids.json';
+  var MEM = 'camps3.member.v1', PROG = './assets/progress.json', SUMS = './assets/summaries.json', STU = './assets/students.json', LEC = './assets/lecids.json';
   var map = null, prog = null, titles = null, stu = null, lecs = null, built = false;
 
   function js(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -6235,17 +6235,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .then(hex);
   }
   /* الأسماء: ملف مشفّر، مفتاحه كود صاحب المعسكر نفسه */
+  /* البحث بالاسم مقفول: مفيش ملف أسماء في الريبو العام، والبحث بقى بالكود بس */
+  var NAMES_OFF = true;
   function loadNames() {
-    if (map) return Promise.resolve(map);
-    return fetch(BLOB, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-      var raw = b64d(t);
-      if (raw.length < 40) throw new Error('bad blob');
-      var salt = raw.slice(0, 16), iv = raw.slice(16, 28), ct = raw.slice(28);
-      return window.crypto.subtle.importKey('raw', enc(myCode()), { name: 'PBKDF2' }, false, ['deriveKey'])
-        .then(function (k) { return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ADM_ITER, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
-        .then(function (key) { return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct); })
-        .then(function (buf) { map = JSON.parse(new TextDecoder().decode(buf)); return map; });
-    });
+    return Promise.resolve({});
   }
   var feedData = null;
   function loadFeed() {
@@ -6431,8 +6424,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
 
-    loadNames().then(function (m) {
-      var n = Object.keys(m || {}).length;
+    loadStu().then(function (st) {
+      var n = (st && st.by_hash) ? Object.keys(st.by_hash).length : 0;
       info.textContent = 'الرسالة دي هتوصل لـ ' + n + ' طالب — كل واحد مسجل بكود. مش هتتقدر تتبعت مرتين.';
     }).catch(function () { info.textContent = 'مش قادر أعدّ الطلبة دلوقتي.'; });
     var sending = false;
@@ -6455,44 +6448,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         .catch(function () { sending = false; send.disabled = false; send.textContent = 'ابعت للكل'; note.textContent = 'النت فصل. جرّب تاني.'; });
     });
   }
+  function namesOffLine() {
+    var l = el('div', null, 'البحث بالاسم مقفول دلوقتي — لحد ما تتحط كلمة سر خاصة للوحة. البحث بالكود شغال.');
+    l.style.cssText = 'font-size:12px;line-height:1.8;color:#8a5a00;background:#fffaf0;border:1px solid #f0e0bf;border-radius:10px;padding:8px 11px;margin:0 0 10px';
+    return l;
+  }
   function search(term) {
     var body = panel.querySelector('#sz-adm-body');
     body.innerHTML = '';
-    var t = String(term || '').trim().toLowerCase();
-    var head = el('div', null, 'بجيب القايمة…');
+    var raw = String(term || '').trim();
+    var t = raw.toUpperCase();
+    body.appendChild(namesOffLine());
+    var fb = el('div');
+    body.appendChild(fb);
+    loadFeed().then(function (f) { fb.appendChild(feedBlock(f)); }).catch(function () {});
+    var head = el('div', null, raw ? 'بجيب الطالب…' : 'اكتب كود الطالب فوق عشان تفتحه — الاسم مش متاح هنا.');
     head.style.cssText = 'font-size:12.5px;color:#4a6572;margin:0 2px 8px';
     body.appendChild(head);
-    loadNames().then(function (m) {
-      var codes = Object.keys(m || {}), out = [];
-      codes.forEach(function (c) {
-        var nm = String(m[c] || '');
-        if (!t || c.toLowerCase().indexOf(t) >= 0 || nm.toLowerCase().indexOf(t) >= 0) out.push([c, nm]);
-      });
-      out.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), 'ar'); });
-      body.innerHTML = '';
-      if (!out.length) { body.appendChild(el('div', null, 'مفيش طالب بالاسم أو الكود ده.')); return; }
-      head = el('div', null, t ? (out.length + ' نتيجة من ' + codes.length) : ('كل الطلبة: ' + codes.length + ' — اكتب فوق لو عايز تصفّي'));
-      head.style.cssText = 'font-size:12.5px;color:#4a6572;margin:0 2px 8px';
-      if (!t) {
-        var fb = el('div');
-        body.appendChild(fb);
-        loadFeed().then(function (f) { fb.appendChild(feedBlock(f)); }).catch(function () {});
-      }
-      body.appendChild(head);
-      out.slice(0, 300).forEach(function (r) {
+    if (!raw) return;
+    codeHash(t).then(function (h) {
+      return loadStu().then(function (st) {
+        var meta = (st && st.by_hash) ? st.by_hash[h] : null;
+        head.textContent = '';
+        if (!meta) { head.textContent = 'مفيش طالب بالكود ده.'; return; }
         var b = el('button');
         b.type = 'button';
         b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 6px;padding:11px 13px;border:1px solid #cfe5da;border-radius:12px;background:#fff;font:inherit;text-align:start;color:#0f5132;cursor:pointer';
-        var n1 = el('span', null, r[1]);
-        n1.style.cssText = 'font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0';
-        var n2 = el('span', null, r[0]);
-        n2.style.cssText = 'font-size:12px;color:#4a6572;direction:ltr;flex:0 0 auto;font-variant-numeric:tabular-nums';
+        var n1 = el('span', null, t);
+        n1.style.cssText = 'font-size:14px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums';
+        var n2 = el('span', null, meta.last ? ('آخر فتح: ' + meta.last) : 'مسجل');
+        n2.style.cssText = 'font-size:12px;color:#4a6572;flex:0 0 auto';
         b.appendChild(n1); b.appendChild(n2);
-        b.addEventListener('click', function () { student(r[0], r[1]); });
+        b.addEventListener('click', function () { student(t, ''); });
         body.appendChild(b);
       });
-      if (out.length > 300) body.appendChild(el('div', null, 'فيه ' + (out.length - 300) + ' كمان — استخدم البحث فوق.'));
-    }).catch(function () { body.innerHTML = ''; body.appendChild(el('div', null, 'مش قادر أفتح قايمة الأسماء. اتأكد إنك داخل بكود صاحب المعسكر.')); });
+    }).catch(function () { head.textContent = 'مش قادر أدوّر دلوقتي.'; });
   }
   function student(code, name) {
     var body = panel.querySelector('#sz-adm-body');
@@ -6504,10 +6494,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     body.appendChild(back);
     var card = el('div');
     card.style.cssText = 'background:#fff;border:1px solid #cfe5da;border-radius:16px;padding:14px';
-    card.appendChild(el('div', null, name));
-    var sub = el('div', null, code);
-    sub.style.cssText = 'font-size:13px;color:#4a6572;margin-top:2px;direction:ltr;text-align:start';
-    card.appendChild(sub);
+    var ttl = el('div', null, name || code);
+    ttl.style.cssText = 'direction:ltr;text-align:start;font-weight:800';
+    card.appendChild(ttl);
+    if (name) {
+      var sub = el('div', null, code);
+      sub.style.cssText = 'font-size:13px;color:#4a6572;margin-top:2px;direction:ltr;text-align:start';
+      card.appendChild(sub);
+    }
     var pr = el('div', null, 'بجيب التقدم…');
     pr.style.cssText = 'margin-top:10px;font-size:13px;line-height:1.9;color:#15352c';
     card.appendChild(pr);
