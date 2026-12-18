@@ -7804,11 +7804,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var capLine = el('div', 'sz-adm-cap', 'التسجيل: بنجيب الرقم…');
     capLine.style.cssText = 'font-size:12px;font-weight:800;color:#0f5132;background:#f1faf5;border:1px solid #d7e7dd;border-radius:10px;padding:8px 10px;margin:0 0 8px';
     box.appendChild(capLine);
+    /* الرقم اللي بيشوفه صاحب المعسكر = عدد المسجلين الحقيقي من الكشف، مش عدّاد النافذة */
     try {
-      fetch('https://abacus.jasoncameron.dev/get/saber-camps/reg-20261217b', { cache: 'no-store' })
+      fetch('assets/members.json?nc=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.json(); })
-        .then(function (j) {
-          var n = (j && typeof j.value === 'number') ? j.value : null;
+        .then(function (m) {
+          var n = (m && typeof m.count === 'number') ? m.count : null;
           capLine.textContent = (n === null) ? 'التسجيل: مش قادر أجيب الرقم دلوقتي' : ('التسجيل: ' + n + ' من 126');
         })
         .catch(function () { capLine.textContent = 'التسجيل: مش قادر أجيب الرقم دلوقتي'; });
