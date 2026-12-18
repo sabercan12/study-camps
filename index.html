@@ -6131,17 +6131,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function snapshot() {
     var st = js(CAMPS, null), done = js(DONE, {}) || {}, camps = [], seen = {};
+    var srv = js('camps3.srv.v1', null) || {}, liveN = srv.live || {}, seenN = srv.seen || {};
+    var hasSrv = !!(srv && (srv.live || srv.seen));   /* لسه ماشفناش قايمة السيرفر: منفلترش حاجة */
+    var activeName = '';
     if (st && st.list) {
+      st.list.forEach(function (c) { if (c.id === st.active) activeName = String(c.name || '').slice(0, 40); });
       st.list.forEach(function (c) {
         var plan = (c.plan && c.plan.plan) || {}, ids = Object.keys(plan), d = 0;
+        var nm = String(c.name || '').slice(0, 40);
         ids.forEach(function (id) { seen[id] = 1; if (done[id]) d++; });
-        camps.push([String(c.name || '').slice(0, 40), ids.length, d]);
+        /* معسكر اتشال من السيرفر: بنتجاهله خالص في التقدم (العلامات بتفضل مكانها).
+           ومعسكر محلي قديم مش شغال ومش على السيرفر: برضه مش بيظهر لحد. */
+        if (hasSrv && seenN[nm] && !liveN[nm]) return;
+        if (hasSrv && !liveN[nm] && nm !== activeName) return;
+        camps.push([nm, ids.length, d]);
       });
     }
     var all = Object.keys(done).filter(function (k) { return done[k]; });
     var qb = js(QB, null), qbn = 0;
     if (qb) { try { qbn = Object.keys(qb).filter(function (k) { return qb[k]; }).length; } catch (e) { qbn = 0; } }
-    return { c: camps, done: all.slice(0, 400), qb: qbn, n: all.length, t: Object.keys(seen).length };
+    return { c: camps, a: activeName, done: all.slice(0, 400), qb: qbn, n: all.length, t: Object.keys(seen).length };
   }
   function post() {
     var me = js(MEM, null);
@@ -6166,6 +6175,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).catch(function () {});
     } catch (e) {}
   }
+  window.__szProgSnapshot = snapshot;   /* للاختبار بس */
   function go() { setTimeout(post, 6000); }
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go);
@@ -6469,7 +6479,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var when = '';
       try { when = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(new Date(p.ts)); } catch (e) { when = p.ts || ''; }
       pr.appendChild(el('div', null, 'آخر تحديث للتقدم: ' + when));
+      var srvN = {}; try { srvN = JSON.parse(localStorage.getItem('camps3.srv.v1') || 'null') || {}; } catch (e) {}
+      var liveN = srvN.live || {}, seenN = srvN.seen || {};
       (p.c || []).forEach(function (c) {
+        var nm = String(c[0] || '');
+        /* معسكر اتشال من السيرفر، أو معسكر محلي قديم مش شغال: مايتعرضش */
+        if (seenN[nm] && !liveN[nm]) return;
+        if (Object.keys(liveN).length && !liveN[nm] && String(p.a || '') !== nm) return;
         var line = el('div', null, '• ' + c[0] + ': خلص ' + c[2] + ' من ' + c[1] + ' محاضرة');
         line.style.fontWeight = '700';
         pr.appendChild(line);
@@ -7759,9 +7775,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
+  /* بنحفظ أسماء المعسكرات اللي على السيرفر، وبنفتكر اللي كان عليها واتشال،
+     عشان أي معسكر محذوف مايتعرضش تاني في خريطة حد. */
+  function rememberServerCamps() {
+    try {
+      var old = js('camps3.srv.v1', null) || {}, live = {}, seen = old.seen || {};
+      ((data && data.camps) || []).forEach(function (c) { if (c && c.name) live[String(c.name)] = 1; });
+      Object.keys(live).forEach(function (n) { seen[n] = 1; });
+      setRaw('camps3.srv.v1', JSON.stringify({ live: live, seen: seen }));
+    } catch (e) {}
+  }
+
   function load() {
     fetch('./assets/camps.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (j) { data = j || {}; paint(); try { renderCampAdmin(); } catch (e) {} })
+      .then(function (j) { data = j || {}; rememberServerCamps(); paint(); try { renderCampAdmin(); } catch (e) {} })
       .catch(function () {});
   }
 
