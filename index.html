@@ -6278,7 +6278,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         admKey = key; map = m || {};
         try { localStorage.setItem(ADM_FLAG, '1'); } catch (e) {}
         return idbPut(key).catch(function () { return false; }).then(function () { return true; });
-      });
+      }).catch(function () { return false; });   /* كلمة سر غلط = false، مش خطأ */
     });
   }
   window.__szAdm = {
