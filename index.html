@@ -6240,53 +6240,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function loadNames() {
     return Promise.resolve({});
   }
-  var feedData = null;
-  function loadFeed() {
-    if (feedData) return Promise.resolve(feedData);
-    return fetch('./assets/feed.v1.bin', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-      var raw = b64d(t);
-      if (raw.length < 40) throw new Error('bad blob');
-      var salt = raw.slice(0, 16), iv = raw.slice(16, 28), ct = raw.slice(28);
-      return window.crypto.subtle.importKey('raw', enc(myCode()), { name: 'PBKDF2' }, false, ['deriveKey'])
-        .then(function (k) { return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ADM_ITER, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
-        .then(function (key) { return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct); })
-        .then(function (buf) { feedData = JSON.parse(new TextDecoder().decode(buf)); return feedData; });
-    }).catch(function () { feedData = { events: [] }; return feedData; });
-  }
-  var FEED_LABEL = { reg: 'تسجيل جديد', login: 'دخول', join: 'انضم لمعسكر', sub: 'اشترك في الإشعارات', msg: 'رسالة' };
-  function feedBlock(f) {
-    var wrap = el('div');
-    wrap.style.cssText = 'margin:0 0 14px';
-    var h = el('div', null, 'آخر النشاط');
-    h.style.cssText = 'font-size:13px;font-weight:800;color:#0f5132;margin:0 2px 8px';
-    wrap.appendChild(h);
-    var items = (f && f.events) || [];
-    if (!items.length) { var e0 = el('div', null, 'مفيش نشاط جديد.'); e0.style.cssText = 'font-size:12px;color:#4a6572;margin:0 2px'; wrap.appendChild(e0); return wrap; }
-    items.slice(0, 40).forEach(function (ev) {
-      var row = el('div');
-      row.style.cssText = 'display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:8px;height:auto;margin:0 0 6px;padding:8px 11px;border:1px solid #e3efe8;border-radius:11px;background:#f8fcf9';
-      var left = el('div');
-      left.style.cssText = 'display:block;flex:1 1 auto;min-width:0;text-align:start';
-      var nm = el('div', null, ev.name || '—');
-      nm.style.cssText = 'display:block;font-size:13px;font-weight:700;line-height:1.5;color:#0f5132;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-      var sub = el('div');
-      sub.style.cssText = 'display:block;font-size:11px;line-height:1.5;color:#4a6572;margin-top:1px';
-      var kind = el('span', null, FEED_LABEL[ev.t] || ev.t);
-      kind.style.cssText = 'font-weight:800';
-      sub.appendChild(kind);
-      if (ev.code) {
-        var cd = el('span', null, '\u00a0' + ev.code);
-        cd.style.cssText = 'direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums';
-        sub.appendChild(cd);
-      }
-      left.appendChild(nm); left.appendChild(sub);
-      var tm = el('div', null, ev.at || '');
-      tm.style.cssText = 'display:block;font-size:10.5px;line-height:1.5;color:#4a6572;direction:ltr;flex:0 0 auto;font-variant-numeric:tabular-nums;padding-top:2px';
-      row.appendChild(left); row.appendChild(tm);
-      wrap.appendChild(row);
-    });
-    return wrap;
-  }
   function loadProg() {
     if (prog) return Promise.resolve(prog);
     return fetch(PROG, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { prog = j || {}; return prog; }).catch(function () { prog = {}; return prog; });
@@ -6459,11 +6412,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var raw = String(term || '').trim();
     var t = raw.toUpperCase();
     body.appendChild(namesOffLine());
-    if (!raw) {
-      var fb = el('div');
-      body.appendChild(fb);
-      loadFeed().then(function (f) { fb.appendChild(feedBlock(f)); }).catch(function () {});
-    }
     var head = el('div', null, raw ? 'بجيب الطالب…' : 'اكتب كود الطالب فوق عشان تفتحه — الاسم مش متاح هنا.');
     head.style.cssText = 'font-size:12.5px;color:#4a6572;margin:0 2px 8px';
     body.appendChild(head);
