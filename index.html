@@ -308,62 +308,8 @@
       }
     </script>
     <script>
-      /* مدخل قسم الصلاة + لينكات جروبات المذاكرة في الهيدر، وبيتبنوا تاني لو ريندر جديد مسحهم. */
+      /* شريط الأيقونات اتشال بالكامل. فاضل بس مدخل قسم الصلاة. */
       (function () {
-        var LINKS = [
-          { side: 'left', href: 'https://t.me/nurse_onee1', icon: '\u{1F399}\uFE0F', label: '\u062a\u0633\u062c\u064a\u0644\u0627\u062a', aria: '\u0642\u0646\u0627\u0629 \u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' }
-        ];
-        /* سطر اللوجو هو المرجع: نفس الارتفاع ونفس السنتر، بعد ما الصورة تحمّل. */
-        function place() {
-          var top = document.querySelector('.cp-top');
-          var wrap = document.getElementById('sz-hdr-links');
-          if (!top || !wrap) return;
-          var logo = top.querySelector('.cp-logo');
-          if (!logo) return;
-          var tb = top.getBoundingClientRect(), lb = logo.getBoundingClientRect();
-          if (!lb.height || !tb.height) return;
-          /* النسبة بتشتغل مع الزووم اللي التطبيق بيستخدمه، فمفيش حسابات بكسل */
-          wrap.style.top = (((lb.top - tb.top) + lb.height / 2) / tb.height * 100) + '%';
-        }
-        function headerLinks() {
-          var top = document.querySelector('.cp-top');
-          if (!top) return;
-          var logo = top.querySelector('.cp-logo');
-          if (!document.getElementById('sz-hdr-links')) {
-            var wrap = document.createElement('div');
-            wrap.id = 'sz-hdr-links';
-            wrap.className = 'sz-hdr-links';
-            var right = document.createElement('div');
-            right.className = 'sz-hdr-side';
-            var left = document.createElement('div');
-            left.className = 'sz-hdr-side';
-            LINKS.forEach(function (l) {
-              var a = document.createElement('a');
-              a.className = 'sz-hdr-btn';
-              a.href = l.href;
-              a.target = '_blank';
-              a.rel = 'noopener';
-              a.setAttribute('aria-label', l.aria);
-              var ic = document.createElement('span');
-              ic.className = 'sz-hdr-ic';
-              ic.textContent = l.icon;
-              var lb = document.createElement('span');
-              lb.className = 'sz-hdr-lb';
-              lb.textContent = l.label;
-              a.appendChild(ic);
-              a.appendChild(lb);
-              (l.side === 'right' ? right : left).appendChild(a);
-            });
-            wrap.appendChild(right);
-            wrap.appendChild(left);
-            top.appendChild(wrap);
-          }
-          if (logo && !logo.getAttribute('data-sz-wired')) {
-            logo.setAttribute('data-sz-wired', '1');
-            logo.addEventListener('load', place);
-          }
-          place();
-        }
         function prayerRow() {
           var tabs = document.querySelector('.cp-tabs');
           if (!tabs || !tabs.parentElement || document.getElementById('sz-prayer')) return;
@@ -374,10 +320,8 @@
           a.innerHTML = '<strong>\u{1F54C} \u0627\u0644\u0635\u0644\u0627\u0629</strong><span>\u0627\u0644\u0645\u0648\u0627\u0642\u064a\u062a \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u0648\u0627\u0644\u0645\u0635\u062d\u0641 \u0648\u0648\u0631\u062f\u0643</span>';
           tabs.parentElement.insertBefore(a, tabs.nextSibling);
         }
-        function all() { headerLinks(); prayerRow(); }
+        function all() { prayerRow(); }
         all();
-        window.addEventListener('load', place);
-        window.addEventListener('resize', place);
         new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
@@ -2538,29 +2482,30 @@
       if (btn) paintBadge(btn);
     }
 
+    /* مفيش زرار في شريط — التنبيهات بقت كارت في الرئيسية، وبيظهر بس لو فيه جديد */
     function place() {
-      if (built) return true;
-      var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+      var host = document.getElementById('sz-home-cards');
       if (!host) return false;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sz-hdr-btn sz-bell';
-      btn.setAttribute('aria-label', 'التنبيهات');
-      var ic = document.createElement('span');
-      ic.className = 'sz-hdr-ic';
-      ic.textContent = '\u{1F514}';
-      var lb = document.createElement('span');
-      lb.className = 'sz-hdr-lb';
-      lb.textContent = 'تنبيهات';
-      btn.appendChild(ic);
-      btn.appendChild(lb);
-      btn.addEventListener('click', function () { openList(btn); });
-      host.appendChild(btn);
-      bellBtn = btn;
-      paintBadge(btn);
+      var card = document.getElementById('sz-notice-card');
+      var n = unreadCount();
+      if (!n) { if (card) card.remove(); bellBtn = null; built = true; return true; }
+      if (!card) {
+        card = document.createElement('button');
+        card.type = 'button';
+        card.id = 'sz-notice-card';
+        card.setAttribute('dir', 'rtl');
+        card.style.cssText = 'box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfe5da;border-radius:14px;padding:11px 13px;margin:0;text-align:right;font-family:inherit;cursor:pointer';
+        card.addEventListener('click', function () { openList(card); });
+        host.insertBefore(card, host.firstChild);
+      }
+      card.innerHTML = '<span style="flex:0 0 auto;font-size:16px">\uD83D\uDD14</span>'
+        + '<span style="flex:1;min-width:0;font-size:13px;font-weight:800;color:#0f5132">التنبيهات</span>'
+        + '<span style="flex:0 0 auto;background:#e0402b;color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px">' + (n > 9 ? '9+' : String(n)) + '</span>';
+      bellBtn = card;
       built = true;
       return true;
     }
+    setInterval(function () { try { place(); } catch (e) {} }, 4000);
 
     /* بصمة كودي: بنقارنها بـ to في البند، فالتنبيه الموجّه بيظهر لصاحبه بس */
     var SALT_ = 'sz-camps-code-v1', ITER_ = 150000;
@@ -6073,6 +6018,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
   window.__szAdmOpen = function () { try { open(); } catch (e) {} };
+  /* مدخل سرّي كمان: اللينك اللي فيه #panel بيفتح اللوحة على طول (مفيد كـ bookmark على جهازه). */
+  function hashOpen() { if (String(location.hash || '').toLowerCase().indexOf('panel') >= 0) { try { open(); } catch (e) {} } }
+  window.addEventListener('load', function () { setTimeout(hashOpen, 700); });
+  window.addEventListener('hashchange', hashOpen);
   function boot() {
     /* الضغطة السرية بتتركب على أي جهاز — عشان لو فتح اللوحة من جهاز جديد مايتقفلش بره */
     place();
