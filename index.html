@@ -4023,357 +4023,7 @@
   html[data-sz-theme="dark"] .sz-d-opt{background:#12281f;border-color:#24463a;color:#e4f1e9}
   html[data-sz-theme="dark"] .sz-d-q{color:#e4f1e9}
 </style>
-<script>
-/* امتحان اليوم: ١٠ أسئلة من بنك صاحب التطبيق نفسه، نفس الأسئلة للكل في نفس اليوم،
-   مرة واحدة في اليوم على كل جهاز. الترتيب بيتحسب من عدّادات عامة (خدمة العدّ اللي
-   مستخدمة أصلاً) من غير أي اسم ولا بيانات، فكل واحد بيشوف مكانه هو بس. */
-(function () {
-  var DAY_KEY = 'camps3.daily.v1';
-  var RANK = 'camps3.rank.v1';
-  var STREAK = 'camps3.streak.v1';
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-  var WEB3 = 'https://api.web3forms.com/submit';
-  var VIS = 'camps3.visitor.v1';
-  var QUIZ = './assets/exams.json', BANK = './assets/qbank.json';
-  var ABACUS = 'https://abacus.jasoncameron.dev';
-  var SUBJECTS = [
-    { id: 'fanda', bank: 'fund', name: 'أساسيات التمريض' },
-    { id: 'micro', bank: 'micro', name: 'مايكروبيولوجي ومكافحة العدوى' },
-    { id: 'ethics', bank: 'ethics', name: 'أخلاقيات المهنة' },
-    { id: 'physio', bank: 'physio', name: 'فسيولوجي' },
-    { id: 'english', bank: 'english', name: 'لغة إنجليزية' }
-  ];
-  var N = 20;
-  var RANK_V = 2;  /* نسخة ورقة الترتيب: لو عدد الأسئلة اتغير، التقديم القديم بيتصفّر */
-  var cache = { day: null, items: null, state: 'idle' };
-  var played = null;
 
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
-
-  /* تاريخ القاهرة، مش تاريخ الجهاز */
-  function dayKey() {
-    try {
-      var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' });
-      return f.format(new Date());
-    } catch (e) {
-      var d = new Date();
-      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    }
-  }
-  function msToNextDay() {
-    var now = new Date();
-    var next = new Date(now);
-    next.setHours(24, 0, 0, 0);
-    return next.getTime() - now.getTime();
-  }
-  function untilText() {
-    var ms = msToNextDay();
-    var h = Math.floor(ms / 3600000), m = Math.round((ms % 3600000) / 60000);
-    if (h <= 0) return m + ' دقيقة';
-    return h + ' ساعة و' + m + ' دقيقة';
-  }
-  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
-
-  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-
-  /* امتحان الترتيب: البنك كله، مش مادة واحدة */
-  function pickSubject(day) { return { id: 'rank', bank: '*', name: 'البنك كله' }; }
-  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-
-  function poolFor(day, subj) {
-    var want = { exams: null, bank: null };
-    return Promise.all([
-      fetch(QUIZ, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch(BANK, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-    ]).then(function (res) {
-      var out = [], seen = {};
-      function add(q, options, answer, explain) {
-        if (!q || !options || options.length < 4 || typeof answer !== 'number' || answer < 0 || answer >= options.length) return;
-        var k = norm(q).slice(0, 90);
-        if (seen[k]) return;
-        seen[k] = 1;
-        out.push({ q: q, o: options.slice(0, 4), a: answer, why: explain || '' });
-      }
-      var ex = res[0], bank = res[1];
-      if (subj.id !== 'rank' && ex && ex.subjects) {
-        for (var i = 0; i < ex.subjects.length; i++) {
-          var s = ex.subjects[i];
-          if (s.subject !== subj.id) continue;
-          (s.exams || []).forEach(function (e) {
-            (e.mcq || []).forEach(function (m) { add(m.q, m.options, m.answer, m.explain); });
-          });
-        }
-      }
-      if (bank && bank.subjects) {
-        for (var j = 0; j < bank.subjects.length; j++) {
-          var b = bank.subjects[j];
-          if (subj.bank !== '*' && b.id !== subj.bank) continue;
-          (b.q || []).forEach(function (q) {
-            if (q.k !== 'mcq' || !q.o || q.o.length < 4) return;
-            if (typeof q.a !== 'number' || q.na) return;
-            add(q.t, q.o, q.a, q.why);
-          });
-        }
-      }
-      return out;
-    });
-  }
-
-  function build(day, subj, pool) {
-    var seed = 'sz-rank-v1';
-    var r = rng(hashStr(seed));
-    var arr = pool.slice();
-    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-    var picked = arr.slice(0, Math.min(N, arr.length));
-    /* ترتيب الاختيارات ثابت للكل في نفس اليوم، ومحدش بيتغيّر عشوائي لكل واحد */
-    picked.forEach(function (q, idx) {
-      var rr = rng(hashStr(seed + '|' + idx));
-      var order = q.o.map(function (t, k) { return k; });
-      for (var i2 = order.length - 1; i2 > 0; i2--) { var j2 = Math.floor(rr() * (i2 + 1)); var t2 = order[i2]; order[i2] = order[j2]; order[j2] = t2; }
-      q.o = order.map(function (k) { return q.o[k]; });
-      q.a = order.indexOf(q.a);
-    });
-    return picked;
-  }
-
-  function bucket(day, score) { return 'saber-daily/' + day + '-s' + score; }
-  function bucketUrl(day, score) { return ABACUS + '/get/' + bucket(day, score); }
-
-  function readBoard(day) {
-    var jobs = [];
-    for (var s = 0; s <= N; s++) {
-      jobs.push(fetch(bucketUrl(day, s), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (j) { return (j && j.value) || 0; }).catch(function () { return 0; }));
-    }
-    return Promise.all(jobs);
-  }
-  function hitBucket(day, score) {
-    return fetch(ABACUS + '/hit/' + bucket(day, score), { cache: 'no-store' }).then(function (r) { return r.ok; }).catch(function () { return false; });
-  }
-
-  /* ------- الواجهة ------- */
-  function panel() {
-    var p = document.getElementById('sz-daily-panel');
-    if (p) return p;
-    p = document.createElement('div');
-    p.id = 'sz-daily-panel';
-    p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-d-close">\u2192 رجوع</button><strong>امتحان الترتيب</strong></div><div class="sz-d-body" id="sz-d-body"></div>';
-    document.body.appendChild(p);
-    p.querySelector('#sz-d-close').addEventListener('click', function () {
-      p.classList.remove('is-open');
-      try { document.documentElement.style.overflow = ''; } catch (e) {}
-    });
-    return p;
-  }
-  function open() {
-    var p = panel();
-    p.classList.add('is-open');
-    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-    render();
-  }
-
-  function body() { return panel().querySelector('#sz-d-body'); }
-
-  function render() {
-    var b = body();
-    b.innerHTML = '';
-    var day = dayKey();
-    var subj = pickSubject(day);
-    played = null;
-    try { played = JSON.parse(ls(RANK) || 'null'); } catch (e) {}
-    if (played && played.done && played.v === RANK_V) { renderResult(b, day, subj, played); return; }
-    renderIntro(b, day, subj);
-  }
-
-  function partial() {
-    var p = null;
-    try { p = JSON.parse(ls(RANK) || 'null'); } catch (e) { return null; }
-    if (!p || p.v !== RANK_V || p.done || !p.ans) return null;
-    var n = 0;
-    for (var k in p.ans) { if (p.ans[k] !== null && p.ans[k] !== undefined) n++; }
-    return n ? { n: n, at: p.at || 0 } : null;
-  }
-
-  /* الستريك: أي يوم بيجاوب فيه سؤال بيتحسب. الأيام محفوظة على الجهاز بس. */
-  function shiftDay(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
-  function loadDays() { try { var a = JSON.parse(ls(STREAK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function touchDay() {
-    var d = dayKey(), a = loadDays();
-    if (a.indexOf(d) < 0) { a.push(d); if (a.length > 400) a = a.slice(-400); lss(STREAK, JSON.stringify(a)); }
-  }
-  function streakCount() {
-    var set = {}, a = loadDays();
-    for (var i = 0; i < a.length; i++) set[a[i]] = 1;
-    var d = dayKey();
-    if (!set[d]) d = shiftDay(d, -1);
-    var n = 0;
-    while (set[d]) { n++; d = shiftDay(d, -1); }
-    return n;
-  }
-  function streakText(n) { return n === 1 ? 'يوم واحد' : n + ' أيام'; }
-
-  function savePart(answers) {
-    var out = {};
-    for (var i = 0; i < answers.length; i++) { if (answers[i] !== null && answers[i] !== undefined) out[i] = answers[i]; }
-    lss(RANK, JSON.stringify({ v: RANK_V, ans: out, at: Date.now() }));
-  }
-
-  function renderIntro(b, day, subj) {
-    var part = partial();
-    var card = el('div', 'sz-d-card');
-    card.appendChild(el('div', 'sz-d-h', 'امتحان الترتيب'));
-    card.appendChild(el('p', 'sz-d-p', N + ' سؤال اختيار من متعدد من البنك كله، نفس الـ ' + N + ' لكل الناس وبنفس الترتيب. تقدر تكمّل في أي وقت: إجاباتك بتتحفظ سؤال بسؤال، والنتيجة بتتحسب لما تخلّص الـ ' + N + '.'));
-    card.appendChild(el('p', 'sz-d-p', 'مرة واحدة على كل جهاز، والنتيجة هي اللي بتظهر في الترتيب.'));
-    if (part) card.appendChild(el('p', 'sz-d-p', 'جاوبت ' + part.n + ' من ' + N + ' لحد دلوقتي.'));
-    var sk = streakCount();
-    if (sk) card.appendChild(el('p', 'sz-d-p', 'ستريكك: ' + streakText(sk) + ' ورا بعض.'));
-    var go = el('button', 'sz-d-btn', part ? 'كمّل من سؤال ' + (part.n + 1) : 'ابدأ');
-    go.type = 'button';
-    go.addEventListener('click', function () { start(b, day, subj, go); });
-    card.appendChild(go);
-    b.appendChild(card);
-  }
-
-  function start(b, day, subj, btn) {
-    btn.disabled = true;
-    btn.textContent = 'بنجهّز الأسئلة…';
-    poolFor(day, subj).then(function (pool) {
-      if (!pool || pool.length < N) {
-        b.innerHTML = '';
-        var c = el('div', 'sz-d-card');
-        c.appendChild(el('div', 'sz-d-h', 'مش قادرين نجهّز الأسئلة'));
-        c.appendChild(el('p', 'sz-d-p', 'افتح النت وجرب تاني، أو اقفل التطبيق وافتحه.'));
-        b.appendChild(c);
-        return;
-      }
-      var items = build(day, subj, pool);
-      var saved = {};
-      try { var p = JSON.parse(ls(RANK) || 'null'); saved = (p && p.v === RANK_V && p.ans) ? p.ans : {}; } catch (e) { saved = {}; }
-      var answers = [], first = 0;
-      for (var i = 0; i < items.length; i++) {
-        answers[i] = (saved[i] !== undefined && saved[i] !== null) ? saved[i] : null;
-      }
-      for (var j = 0; j < items.length; j++) { if (answers[j] === null) { first = j; break; } }
-      ask(b, day, subj, items, first, answers);
-    });
-  }
-
-  function ask(b, day, subj, items, idx, answers) {
-    b.innerHTML = '';
-    var card = el('div', 'sz-d-card');
-    card.appendChild(el('div', 'sz-d-prog', 'سؤال ' + arNum(idx + 1) + ' من ' + arNum(items.length) + ' \u00b7 ' + subj.name));
-    card.appendChild(el('div', 'sz-d-q', items[idx].q));
-    items[idx].o.forEach(function (opt, k) {
-      var btn = el('button', 'sz-d-opt', String.fromCharCode(65 + k) + ') ' + opt);
-      btn.type = 'button';
-      btn.addEventListener('click', function () {
-        var all = card.querySelectorAll('.sz-d-opt');
-        for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
-        btn.classList.add('is-pick');
-        answers[idx] = k;
-        touchDay();
-        savePart(answers);
-        setTimeout(function () {
-          if (idx + 1 < items.length) { ask(b, day, subj, items, idx + 1, answers); }
-          else { finish(b, day, subj, items, answers); }
-        }, 160);
-      });
-      card.appendChild(btn);
-    });
-    b.appendChild(card);
-  }
-
-  function finish(b, day, subj, items, answers) {
-    var score = 0;
-    items.forEach(function (q, i) { if (answers[i] === q.a) score++; });
-    var rec = { v: RANK_V, done: true, d: day, s: score, t: items.length, subj: 'امتحان الترتيب', at: Date.now(), ans: answers, qs: items };
-    lss(RANK, JSON.stringify(rec));
-    lss(DAY_KEY, JSON.stringify({ d: day, s: score, t: items.length, subj: 'امتحان الترتيب', at: rec.at }));
-    renderResult(b, day, subj, rec, true);
-    submit(rec);
-  }
-
-  /* النتيجة بتروح لصندوق الإيميل اللي التطبيق بيستخدمه أصلاً، ومن هناك بتتجمّع في
-     assets/rank.json: أول حرفين من الاسم + النتيجة، ومفيش ID ولا اسم كامل. */
-  function submit(rec) {
-    var v = visitor();
-    if (!v) return;
-    try {
-      fetch(WEB3, {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: KEY3,
-          subject: 'معسكرات المذاكرة — نتيجة ترتيب',
-          from_name: 'معسكرات المذاكرة',
-          'الاسم': v.name,
-          'الكود': (v && v.code) || '',
-          'النتيجة': String(rec.s),
-          'من': String(rec.t),
-          'أيام': String(streakCount()),
-          'الوقت': new Date().toISOString()
-        })
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
-  function renderResult(b, day, subj, rec, justFinished) {
-    b.innerHTML = '';
-    var card = el('div', 'sz-d-card');
-    card.appendChild(el('div', 'sz-d-h', 'نتيجة امتحان الترتيب'));
-    card.appendChild(el('div', 'sz-d-score', rec.s + ' من ' + rec.t));
-    card.appendChild(el('p', 'sz-d-p', 'النتيجة اتحفظت. شوف مركزك في أيقونة 🏆 ترتيب فوق — الترتيب بيتحدّث كل شوية.'));
-    b.appendChild(card);
-
-    if (rec.qs && rec.ans) {
-      var rev = el('div');
-      rec.qs.forEach(function (q, i) {
-        var row = el('div', 'sz-d-rev');
-        var qt = el('div', 'q', (i + 1) + '. ' + q.q);
-        row.appendChild(qt);
-        var ok = rec.ans[i] === q.a;
-        var a = el('div', 'a' + (ok ? '' : ' bad'), (ok ? '\u2713 ' : '\u2717 ') + q.o[q.a]);
-        row.appendChild(a);
-        if (q.why) { var w = el('div', 'sz-d-exp', q.why); row.appendChild(w); }
-        rev.appendChild(row);
-      });
-      var wrap = el('div', 'sz-d-card');
-      wrap.appendChild(el('div', 'sz-d-h', 'راجع إجاباتك'));
-      wrap.appendChild(rev);
-      b.appendChild(wrap);
-    }
-  }
-
-  function card() {
-    if (!visitor()) return;
-    var secs = document.getElementById('sz-secs');
-    var c = document.getElementById('sz-daily-card');
-    if (!c) {
-      c = document.createElement('button');
-      c.type = 'button';
-      c.id = 'sz-daily-card';
-      c.innerHTML = '<span class="d-ic">امتحان</span><span class="d-tx"><span class="d-t">امتحان الترتيب</span><span class="d-s">20 سؤال من البنك كله، تكمّل في أي وقت</span></span><span class="d-go">\u2039</span>';
-      c.addEventListener('click', open);
-    }
-    var hb = window.__szHomeBox ? window.__szHomeBox() : null;
-    var host = hb || secs;
-    if (host && c.parentNode !== host) host.appendChild(c);
-    var sub = c.querySelector('.d-s');
-    if (sub) {
-      var n = streakCount();
-      sub.textContent = N + ' سؤال من البنك كله، تكمّل في أي وقت' + (n ? ' \u00b7 ستريكك ' + n + (n === 1 ? ' يوم' : ' أيام') : '');
-    }
-  }
-
-  function tick() { card(); }
-  [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(tick, ms); });
-  setInterval(tick, 1500);
-})();
-</script>
 
 <style>
   /* المتأخر: محاضرات أيام فاتت لسه مأشرتهاش */
@@ -4568,198 +4218,8 @@
 })();
 </script>
 
-<style id="sz-rank-css">
-  /* ترتيب: أيقونة في الهيدر، وشاشة بترتب اللاعبين على النتيجة.
-     الأسماء هنا أول حرفين بس — مفيش اسم كامل ومفيش ID. */
-  #sz-rank-panel{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;background:#eef4f0}
-  #sz-rank-panel.is-open{display:flex}
-  .sz-r-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #d7e9df}
-  .sz-r-top strong{font-size:20px;font-weight:700;color:#0f5132}
-  .sz-r-back{border:1px solid #cfe5da;background:#fff;color:#0f5132;font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer}
-  .sz-r-body{flex:1;overflow:auto;padding:14px 14px 30px}
-  .sz-r-mine{background:#0f5132;color:#fff;border-radius:16px;padding:14px 16px;margin:0 0 14px}
-  .sz-r-mine .l{font-size:13px;opacity:.85}
-  .sz-r-mine .v{font-size:26px;font-weight:800;margin-top:4px}
-  .sz-r-mine .s{font-size:13px;opacity:.9;margin-top:4px}
-  .sz-r-list{background:#fff;border:1px solid #dfeae3;border-radius:16px;overflow:hidden}
-  .sz-r-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #eef4f0;font-size:14px}
-  .sz-r-row:first-child{border-top:0}
-  .sz-r-row.is-me{background:#e9f7ef}
-  .sz-r-pos{font-weight:800;color:#0f5132;font-size:15px}
-  .sz-r-nm{font-weight:700;color:#12312a}
-  .sz-r-sc{font-weight:700;color:#1d8a6b}
-  .sz-r-st{font-size:11.5px;font-weight:700;color:#b26a00;margin-inline-start:6px;background:#fff3e0;border-radius:999px;padding:1px 7px}
-  .sz-r-tag{font-size:11px;font-weight:800;color:#0f5132;margin-inline-start:6px;background:#d8f0e3;border-radius:999px;padding:1px 8px;border:1px solid #b7e0cc}
-  html[data-sz-theme="dark"] .sz-r-tag{background:#153328;border-color:#24463a;color:#a8e6c8}
-  html[data-sz-theme="dark"] .sz-r-st{background:#3a2a12;color:#ffc06a}
-  .sz-r-empty{background:#fff;border:1px solid #dfeae3;border-radius:16px;padding:16px;color:#3d5b52;font-size:13.5px;line-height:1.9}
-  .sz-r-note{font-size:11.5px;color:#6b8b7d;margin:10px 2px 0;line-height:1.8}
-  html[data-sz-theme="dark"] #sz-rank-panel{background:#0b1512}
-  html[data-sz-theme="dark"] .sz-r-top{background:#12211b;border-color:#1e3a30}
-  html[data-sz-theme="dark"] .sz-r-top strong{color:#a8e6c8}
-  html[data-sz-theme="dark"] .sz-r-back{background:#12211b;border-color:#24463a;color:#a8e6c8}
-  html[data-sz-theme="dark"] .sz-r-list,html[data-sz-theme="dark"] .sz-r-empty{background:#0f1d18;border-color:#1e3a30;color:#d6e8de}
-  html[data-sz-theme="dark"] .sz-r-row{border-color:#1a2c25}
-  html[data-sz-theme="dark"] .sz-r-row.is-me{background:#153328}
-  html[data-sz-theme="dark"] .sz-r-nm{color:#e4f1e9}
-  html[data-sz-theme="dark"] .sz-r-pos{color:#a8e6c8}
-</style>
-<script>
-/* ترتيب: بيقرا assets/rank.json اللي بيتحدّث من نتايج الامتحانات.
-   SHOW_NAMES = false يعني أول حرفين من الاسم بس؛ لو صاحب التطبيق سأل عن الأسماء الكاملة
-   بيتغير هنا وبس. مفيش ID ولا رقم تليفون ولا أي بيانات تانية بتظهر. */
-(function () {
-  var URL_ = './assets/rank.json';
-  var VIS = 'camps3.visitor.v1';
-  var SHOW_NAMES = false;
-  var built = false, data = null;
 
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function hashStr(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
-  /* صفّي في الترتيب بيتعرف ببصمة كودي (نفس طريقة بناء الملف)، وبعدها بالـ ID القديم لو مفيش كود */
-  function myKey() {
-    try { var m = JSON.parse(ls('camps3.member.v1') || 'null'); if (m && m.code) return hashStr(String(m.code).toUpperCase()); } catch (e) {}
-    var v = visitor(); return v ? hashStr(v.id) : '';
-  }
-  function myTag() {
-    try { var m = JSON.parse(ls('camps3.member.v1') || 'null'); if (m && m.code) { var d = String(m.code).replace(/[^0-9]/g, ''); return d.slice(-2); } } catch (e) {}
-    return '';
-  }
-  /* الاسم الأول بس — مفيش اسم كامل ومفيش أي حاجة تانية */
-  function firstName(name) {
-    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-    return parts[0] || '؟';
-  }
-  /* الاسم الأول بس. الأسماء اللي بتتكرر بتتفرّق بلون مختلف لكل واحد، ومفيش أي رقم أو حرف من الكود هنا. */
-  function label(row) { return (SHOW_NAMES && row.n) ? row.n : (row.i || firstName(row.n)); }
 
-  function panel() {
-    var p = document.getElementById('sz-rank-panel');
-    if (p) return p;
-    p = document.createElement('div');
-    p.id = 'sz-rank-panel';
-    p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="sz-r-top"><button type="button" class="sz-r-back" id="sz-r-close">\u2192 رجوع</button><strong>ترتيب</strong></div><div class="sz-r-body" id="sz-r-body"></div>';
-    document.body.appendChild(p);
-    p.querySelector('#sz-r-close').addEventListener('click', function () {
-      p.classList.remove('is-open');
-      try { document.documentElement.style.overflow = ''; } catch (e) {}
-    });
-    return p;
-  }
-
-  function render() {
-    var b = panel().querySelector('#sz-r-body');
-    b.innerHTML = '';
-    var me = visitor();
-    var rows = (data && data.rows) ? data.rows.slice() : [];
-    /* صاحب التطبيق بيتثبّت في الأول دايماً، ولزقه لافتة من البيانات نفسها */
-    var pin = (data && data.pinned && data.pinned.k) ? data.pinned : null;
-    if (pin) rows = rows.filter(function (r) { return r.k !== pin.k; });
-    rows.sort(function (a, c) { return ((c.s || 0) - (a.s || 0)) || ((a.at || 0) - (c.at || 0)); });
-    if (pin) rows.unshift(pin);
-
-    if (!rows.length) {
-      var e1 = el('div', 'sz-r-empty', 'الترتيب لسه فاضي. أول ما الناس تخلص الامتحان، المركز والنتيجة بيظهروا هنا.');
-      b.appendChild(e1);
-      return;
-    }
-
-    var mineKey = myKey();
-    var myIdx = -1;
-    for (var i = 0; i < rows.length; i++) { if (mineKey && rows[i].k === mineKey) { myIdx = i; break; } }
-
-    var mine = el('div', 'sz-r-mine');
-    if (myIdx >= 0) {
-      mine.appendChild(el('div', 'l', 'مركزك'));
-      mine.appendChild(el('div', 'v', '#' + (myIdx + 1)));
-      var who = rows.length === 1 ? 'لوحدك لسه' : ('من ' + rows.length + ' لاعبين');
-      mine.appendChild(el('div', 's', rows[myIdx].s == null ? who : ('نتيجتك ' + rows[myIdx].s + (rows[myIdx].t ? ' من ' + rows[myIdx].t : '') + ' \u00b7 ' + who)));
-      if (rows[myIdx].st) mine.appendChild(el('div', 's', 'ستريكك ' + rows[myIdx].st + (rows[myIdx].st === 1 ? ' يوم' : ' أيام') + ' ورا بعض'));
-      mine.appendChild(el('div', 's', 'اسمك في الترتيب: ' + label(rows[myIdx])));
-    } else {
-      mine.appendChild(el('div', 'l', 'مركزك'));
-      mine.appendChild(el('div', 'v', 'لسه مفيش'));
-      mine.appendChild(el('div', 's', 'خلّص الامتحان ونتيجتك هتظهر في الترتيب.'));
-
-    }
-    b.appendChild(mine);
-
-    var list = el('div', 'sz-r-list');
-    /* الأسماء اللي بتتكرر: كل واحد بياخد لون مختلف. الاسم اللي لوحده بيفضل بلون النص العادي. */
-    var counts = {}, seen = {};
-    rows.forEach(function (row) { var k = label(row); counts[k] = (counts[k] || 0) + 1; });
-    rows.forEach(function (row, idx) {
-      var r = el('div', 'sz-r-row' + (idx === myIdx ? ' is-me' : ''));
-      r.appendChild(el('span', 'sz-r-pos', '#' + (idx + 1)));
-      var nmTxt = label(row), cls = '';
-      if (counts[nmTxt] > 1) {
-        seen[nmTxt] = (seen[nmTxt] || 0) + 1;
-        cls = ' sz-c' + (((seen[nmTxt] - 1) % 6) + 1);
-      }
-      var nm = el('span', 'sz-r-nm' + cls, nmTxt);
-      if (cls) {
-        var dot = el('span', 'sz-r-dot');
-        nm.insertBefore(dot, nm.firstChild);
-      }
-      if (row.label) nm.appendChild(el('span', 'sz-r-tag', String(row.label)));
-      if (row.st && row.st > 0) nm.appendChild(el('span', 'sz-r-st', row.st + (row.st === 1 ? ' يوم' : ' أيام')));
-      r.appendChild(nm);
-      r.appendChild(el('span', 'sz-r-sc', row.s == null ? '\u2014' : String(row.s) + (row.t ? '/' + row.t : '')));
-      list.appendChild(r);
-    });
-    b.appendChild(list);
-    b.appendChild(el('p', 'sz-r-note', SHOW_NAMES ? '' : 'الاسم الأول بس، ومفيش أي بيانات تانية عن حد.'));
-  }
-
-  function open() {
-    var p = panel();
-    p.classList.add('is-open');
-    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-    var b = p.querySelector('#sz-r-body');
-    b.innerHTML = '';
-    b.appendChild(el('div', 'sz-r-empty', 'بنجيب الترتيب…'));
-    fetch(URL_, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (j) { data = j || {}; render(); })
-      .catch(function () {
-        data = null;
-        b.innerHTML = '';
-        b.appendChild(el('div', 'sz-r-empty', 'مش قادرين نجيب الترتيب دلوقتي. جرب تاني بعد شوية.'));
-      });
-  }
-
-  function place() {
-    if (built) return true;
-    if (!visitor()) return false;
-    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:first-child') || document.querySelector('#sz-hdr-links');
-    if (!host) return false;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sz-hdr-btn sz-rank-btn';
-    btn.setAttribute('aria-label', 'ترتيب');
-    var wide = window.innerWidth > 430;
-    var side = wide ? 40 : 32;
-    btn.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:1px;width:' + side + 'px;min-width:' + side + 'px;background:none;border:0;padding:0;margin:0;font:inherit;color:#0f5132;cursor:pointer';
-    var ic = el('span', 'sz-rank-ic');
-    ic.style.cssText = 'width:' + side + 'px;height:' + side + 'px;border-radius:50%;background:#0f5132;display:inline-flex;align-items:center;justify-content:center';
-    ic.innerHTML = '<svg viewBox="0 0 24 24" width="' + (wide ? 22 : 17) + '" height="' + (wide ? 22 : 17) + '" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16M7.5 20v-6M12 20V5M16.5 20v-9"/></svg>';
-    var lb = el('span', 'sz-hdr-lb', 'ترتيب');
-    lb.style.cssText = 'font-size:' + (wide ? 9 : 7) + 'px;line-height:1.15;margin-top:1px;max-width:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-    btn.appendChild(ic); btn.appendChild(lb);
-    btn.addEventListener('click', open);
-    host.appendChild(btn);
-    built = true;
-    return true;
-  }
-
-  window.__szRankOpen = open;
-  [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
-  setInterval(place, 2000);
-})();
-</script>
 
 <script>/* امتحان المادة كامل اتشال؛ لو جهاز لسه حافظ تقدّمه، بنمسح المفتاح */
 try { localStorage.removeItem('camps3.study.v1'); } catch (e) {}
@@ -4785,9 +4245,6 @@ try { localStorage.removeItem('camps3.study.v1'); } catch (e) {}
     .sz-hdr-ic{width:32px;height:32px;font-size:14px}
     .sz-hdr-lb{font-size:7px;max-width:34px;overflow:hidden;text-overflow:ellipsis}
   }
-  #sz-hdr-links .sz-rank-btn{width:auto;min-width:44px;min-height:44px;padding:0}
-  #sz-hdr-links .sz-rank-ic{width:40px;height:40px;border-radius:50%;background:#0f5132;display:inline-flex;align-items:center;justify-content:center}
-  #sz-hdr-links .sz-rank-btn .sz-hdr-lb{font-size:11.5px;line-height:1.2;margin-top:2px}
   html[data-sz-theme="dark"] #sz-daily-card .d-ic{background:#153328;color:#a8e6c8}
 </style>
 <script>/* qrcode-generator v1.4.4 — MIT — Kazuhiko Arase — http://www.d-project.com/ */
@@ -5677,7 +5134,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     body.appendChild(list);
     var foot = el('div', 'szlq-foot');
-    foot.appendChild(el('span', 'szlq-foot-t', 'الأسئلة دي من سلايدات المحاضرة نفسها، ومش داخلة في الترتيب.'));
+    foot.appendChild(el('span', 'szlq-foot-t', 'الأسئلة دي من سلايدات المحاضرة نفسها.'));
     var again = el('button', 'szlq-again', 'ابدأ من جديد');
     again.type = 'button';
     again.addEventListener('click', function () {
@@ -6935,7 +6392,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 
 <script>
-/* كروت آخر الرئيسية: امتحان الترتيب، خطة النهاردة، خريطة المعسكر.
+/* كروت آخر الرئيسية: خطة النهاردة، خريطة المعسكر.
    بيتجمعوا في صندوق واحد في آخر الصفحة بعد كل حاجة، بنفس الترتيب ده مهما اتأخر تحميلهم. */
 (function () {
   function anchor() {
@@ -7551,20 +7008,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
 
-  /* نفس الأفاتار في الترتيب، عشان يبقى نفس الهوية في كل مكان */
-  function rankRows() {
-    var list = document.querySelectorAll('#sz-rank-panel .sz-r-nm');
-    for (var i = 0; i < list.length; i++) {
-      var nm = list[i];
-      if (nm.getAttribute('data-av') === '1') continue;
-      var txt = (nm.textContent || '').trim();
-      if (!txt) continue;
-      nm.setAttribute('data-av', '1');
-      nm.insertBefore(avatar(txt, txt, 'sz-av-sm'), nm.firstChild);
-    }
-  }
 
-  function tick() { try { card(); rankRows(); } catch (e) {} }
+
+  function tick() { try { card(); } catch (e) {} }
   [600, 1400, 2600, 5000, 9000].forEach(function (ms) { setTimeout(tick, ms); });
   setInterval(tick, 2500);
 })();
@@ -7715,7 +7161,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     stat('محاضرات خلصتها', arNum(st.done) + (st.plan ? ' من ' + arNum(st.plan) : ''));
     stat('ستريكك', st.streak ? arNum(st.streak) + (st.streak === 1 ? ' يوم' : ' أيام') : 'لسه مبدئتش');
     stat('أسئلة كويزات حليتها', arNum(st.quiz));
-    stat('آخر نتيجة امتحان ترتيب', st.rec ? (arNum(st.rec.s) + ' من ' + arNum(st.rec.t)) : 'لسه مجرّبتش');
     body.appendChild(s1);
 
     var s2 = el('div', 'sz-pr-sec');
@@ -7723,7 +7168,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var grid = el('div', 'sz-pr-badges');
     [['🌱', 'أول محاضرة', st.done >= 1], ['📚', '10 محاضرات', st.done >= 10], ['🔥', '25 محاضرة', st.done >= 25],
      ['🎯', '50 محاضرة', st.done >= 50], ['📅', '3 أيام ورا بعض', st.streak >= 3], ['⚡', '7 أيام ورا بعض', st.streak >= 7],
-     ['❓', '20 سؤال كويز', st.quiz >= 20], ['🏆', 'امتحان ترتيب', !!(st.rec && st.rec.done)]
+     ['❓', '20 سؤال كويز', st.quiz >= 20], ['🏆', 'ختمت معسكر', !!(st.camps && st.camps.length)]
     ].forEach(function (b) {
       var d = el('div', 'sz-pr-badge' + (b[2] ? ' is-on' : ''));
       d.appendChild(el('span', 'b-ic', b[2] ? b[0] : '🔒'));
@@ -7757,7 +7202,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pb = el('button', 'sz-pr-btn', 'احفظ رقمي'); pb.type = 'button';
     pr.appendChild(pb);
     s3.appendChild(pr);
-    s3.appendChild(el('p', 'sz-pr-hint', 'الرقم ده بيوصل لصاحب المعسكر على بريده زي باقي الفورمات، وبيتخزن على جهازك بس. مش بيظهر لأي طالب تاني ولا في الترتيب.'));
+    s3.appendChild(el('p', 'sz-pr-hint', 'الرقم ده بيوصل لصاحب المعسكر على بريده زي باقي الفورمات، وبيتخزن على جهازك بس. مش بيظهر لأي طالب تاني.'));
     var pm = el('div', 'sz-pr-msg'); s3.appendChild(pm);
     body.appendChild(s3);
     pb.addEventListener('click', function () {
