@@ -6524,7 +6524,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     host.appendChild(head);
     var norm = t.replace(/[^A-Z0-9]/g, '');
     if (/^[A-Z]{2,3}[0-9]{4}$/.test(norm)) norm = norm.replace(/^([A-Z]{2,3})([0-9]{4})$/, '$1-$2');
-    var nm = (map && map[norm]) ? map[norm] : '';
+    var nm = (map && (map[norm] || map[norm.replace(/-/g, '')])) ? (map[norm] || map[norm.replace(/-/g, '')]) : '';
     sidOf(norm).then(function (sid) {
       return loadStu().then(function (st) {
         var meta = (sid && st && st[sid]) ? st[sid] : (nm ? { reg: '' } : null);
@@ -6777,9 +6777,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     var out = [];
+    var tn = t.replace(/[^a-z0-9]/g, '');
     codes.forEach(function (c) {
       var nm = String(map[c] || '');
-      if (!t || c.toLowerCase().indexOf(t) >= 0 || nm.toLowerCase().indexOf(t) >= 0) out.push([c, nm]);
+      var cn = String(c).toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!t || c.toLowerCase().indexOf(t) >= 0 || nm.toLowerCase().indexOf(t) >= 0 || (tn && cn.indexOf(tn) >= 0)) out.push([c, nm]);
     });
     out.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), 'ar'); });
     var head = el('div', null, t ? (out.length + ' نتيجة من ' + codes.length) : ('كل الطلبة: ' + codes.length + ' — اكتب اسم أو كود فوق لو عايز تصفّي'));
