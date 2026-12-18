@@ -47,31 +47,42 @@
    "dev": "dctc94lt558"
   },
   "3a64d4383a5054b3471d6d8ef77980b1": {
+   "ts": "2026-12-18T15:52:32.615Z",
    "c": [
     [
      "معسكر المذاكرة",
      0,
      0
+    ],
+    [
+     "معسكر 2",
+     0,
+     0
     ]
    ],
+   "a": "معسكر 2",
    "done": [
     "18s4qAxmX5v_OwFOjh_vepybUYNdjpRB7",
     "1_o4y0Erq5Ub0Ayuw7tav__oL15HxiIB7",
     "1OEh-JrJ7LgjVkr6WdA-3CLKUzeuZ9qdO",
     "1R44597cKPuKXFCNGB2bjKz4eviwzSTTm",
     "1tK66dW64vLH5lhFOG0xW9annALhxqocP",
-    "1H4SYQhxMND7pf99hU5ikKhoS-bq_xrb2",
     "1jFQ1htqFkLz6ljdfP2S9Ra1urq8dPHck",
-    "1m2MsZ5u9rShoOpqx838LluPh0bXI8EnR",
-    "1MEz0gAValqTHpLyGqYQ75xhxzF6vdjb3",
     "17mLthqHUjjUK5KZAhQKB8KbfMUhVPYe7",
-    "1h5Lyw7i2jnuGp4kJQm0i1scC3zvt7IgC"
+    "1H4SYQhxMND7pf99hU5ikKhoS-bq_xrb2",
+    "1MEz0gAValqTHpLyGqYQ75xhxzF6vdjb3",
+    "1m2MsZ5u9rShoOpqx838LluPh0bXI8EnR",
+    "1h5Lyw7i2jnuGp4kJQm0i1scC3zvt7IgC",
+    "1B895mOp-lddFFbwrwozsnfJe-suY-2tF",
+    "1o3nXgJYswqYldc1omTLVE4WGFrUUs9U4",
+    "1wKVe-KbqrSO2aL0XAXaKoDl90faBQfeQ",
+    "1uGLQn-fdDdJGuTShMKTrMJ1bKhDqhMdk",
+    "1VVRaLKGp1S08o5P72-BgejCBYDJziMV5",
+    "1AfGgomN-DMxVmfTZAsr8g_QwOw9o0qd8"
    ],
    "qb": 0,
-   "n": 11,
-   "t": 0,
-   "ts": "2026-12-17T13:36:27.612Z",
-   "dev": "dnvv6jprsly"
+   "n": 17,
+   "t": 0
   },
   "969130d9ec0cda890c44905cfdfa2447": {
    "c": [
