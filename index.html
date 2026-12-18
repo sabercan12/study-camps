@@ -2099,6 +2099,8 @@
       return v;
     }
     function logEntry(name, code){
+      /* مفيش إيميل دخول من غير كود — الدخول من غير كود مالوش معنى في السجل */
+      if (!String(code || '').trim()) return;
       try {
         fetch('https://api.web3forms.com/submit', {
           method: 'POST', mode: 'cors', cache: 'no-store',
@@ -2272,6 +2274,7 @@
         +       '<div style="font-size:11px;line-height:1.8;color:#6b7f8a;margin-top:6px">ضاع كودك؟ اطلبه من صاحب المعسكر في <a href="https://chat.whatsapp.com/KbqrWzXuQX0Hmo3SdaDfMH" target="_blank" rel="noopener" style="color:#1e7a50;font-weight:800">جروب الواتساب</a>.</div>'
         +     '</div>'
         +     '<div id="sz-v-err" style="color:#b3261e;font-size:11.5px;font-weight:700;margin-top:8px;display:none">اكتب اسمك الأول.</div>'
+        +     '<div id="sz-v-hint" style="color:#8a5a00;font-size:11.5px;font-weight:700;margin-top:8px;display:none"></div>'
         +   '</div>'
         +   '<div id="sz-v-note" style="padding:2px 18px 6px;font-size:11.5px;line-height:1.75;color:#4a6572"></div>'
         +   '<div id="sz-v-actions" style="display:flex;padding:10px 18px 16px">'
@@ -2300,9 +2303,31 @@
         if (idEl) { idEl.value = ''; }
         errEl.style.display = 'none';
       }
-      if (mRet) mRet.addEventListener('click', function(){ mode = 'ret'; paintMode(); });
-      if (mNew) mNew.addEventListener('click', function(){ mode = 'new'; paintMode(); });
+      var saveBtn = wrap.querySelector('#sz-v-save');
+      var hintEl = wrap.querySelector('#sz-v-hint');
+      /* زرار الحفظ مقفول لحد ما الاسم (والكود في مسار «عندي كود») يتكتبوا */
+      function syncSave(){
+        var hasName = !!(nameEl.value || '').trim();
+        var hasCode = !!(idEl.value || '').trim();
+        var need = (mode === 'ret') ? (hasName && hasCode) : hasName;
+        if (saveBtn) {
+          saveBtn.disabled = !need;
+          saveBtn.style.opacity = need ? '1' : '.5';
+          saveBtn.style.cursor = need ? 'pointer' : 'not-allowed';
+        }
+        if (hintEl) {
+          if (mode === 'ret' && !hasCode) {
+            hintEl.textContent = 'اكتب كودك عشان تدخل — مفيش دخول من غير الكود.';
+            hintEl.style.display = 'block';
+          } else { hintEl.style.display = 'none'; }
+        }
+      }
+      if (nameEl) nameEl.addEventListener('input', syncSave);
+      if (idEl) idEl.addEventListener('input', syncSave);
+      if (mRet) mRet.addEventListener('click', function(){ mode = 'ret'; paintMode(); syncSave(); });
+      if (mNew) mNew.addEventListener('click', function(){ mode = 'new'; paintMode(); syncSave(); });
       paintMode();
+      syncSave();
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
       function full(){
@@ -2442,6 +2467,43 @@
         });
       });
     }
+    /* التسجيل على الجهاز من غير كود: منبعتش دخول فاضي، بنسأله عن كوده في كارت صغير */
+    function askCode(name){
+      try {
+        var K = 'camps3.askcode.v1';
+        var last = parseInt(ls(K) || '0', 10);
+        if (last && Date.now() - last < 86400000) return;
+        lss(K, String(Date.now()));
+        if (document.getElementById('sz-askcode')) return;
+        var box = document.createElement('div');
+        box.id = 'sz-askcode';
+        box.setAttribute('dir', 'rtl');
+        box.style.cssText = 'position:fixed;z-index:99990;inset-inline:10px;bottom:12px;max-width:420px;margin:0 auto;background:#fff;border:1.5px solid #cfe5da;border-radius:16px;box-shadow:0 10px 30px rgba(15,81,50,.16);padding:13px 14px;font-family:inherit';
+        box.innerHTML = ''
+          + '<div style="display:flex;align-items:flex-start;gap:8px">'
+          +   '<div style="flex:1;min-width:0">'
+          +     '<div id="sz-askcode-t" style="font-size:13.5px;font-weight:800;color:#0f5132;line-height:1.6">جهازك مش متسجل بكود</div>'
+          +     '<div id="sz-askcode-m" style="font-size:12px;line-height:1.8;color:#4a6572;margin-top:3px">اكتب كودك عشان يتحفظ لك تقدمك. من غير الكود مش هعرف أتابعك في المعسكر.</div>'
+          +   '</div>'
+          +   '<button type="button" id="sz-askcode-x" style="border:0;background:transparent;color:#4a6572;font-size:16px;font-weight:800;line-height:1;padding:2px 4px;cursor:pointer">×</button>'
+          + '</div>'
+          + '<div style="display:flex;gap:8px;margin-top:10px">'
+          +   '<button type="button" id="sz-askcode-go" style="flex:1;padding:10px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer">ادخل بكودك</button>'
+          + '</div>';
+        document.body.appendChild(box);
+        box.querySelector('#sz-askcode-x').addEventListener('click', function(){ try { box.remove(); } catch(e){} });
+        box.querySelector('#sz-askcode-go').addEventListener('click', function(){ try { box.remove(); } catch(e){} ui(); });
+      } catch(e){}
+    }
+    try {
+      var askCss = document.createElement('style');
+      askCss.textContent = 'html[data-sz-theme="dark"] #sz-askcode{background:#12281f!important;border-color:#2b5443!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important}'
+        + 'html[data-sz-theme="dark"] #sz-askcode-t{color:#8fe0b4!important}'
+        + 'html[data-sz-theme="dark"] #sz-askcode-m{color:#b9cdc4!important}'
+        + 'html[data-sz-theme="dark"] #sz-askcode-x{color:#b9cdc4!important}'
+        + 'html[data-sz-theme="dark"] #sz-askcode-go{background:#1d8a6b!important}';
+      document.head.appendChild(askCss);
+    } catch(e){}
     function boot(){
       if (window.__SZ_LOCKED) return;
       countVisit();
@@ -2458,7 +2520,8 @@
             try { var mm = JSON.parse(ls(NUM_KEY) || 'null'); if (mm && mm.code) c2 = String(mm.code); } catch (e) {}
             if (c2) { try { saved.code = c2; lss(KEY, JSON.stringify(saved)); } catch (e) {} }
           }
-          logEntry(saved.name || '', c2);
+          if (String(c2 || '').trim()) logEntry(saved.name || '', c2);
+          else askCode(saved.name || '');
         }
       } catch(e){}
       /* أي جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة — حتى لو التسجيل قديم من غير كود */
