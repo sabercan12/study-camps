@@ -7715,6 +7715,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     items.sort(function (a, b) { return (a.si - b.si) || (a.no - b.no); });
     var start = c.start || todayISO(), total = Math.max(1, parseInt(c.days || '1', 10)), days = [];
     for (var i = 0; i < total; i++) days.push({ date: addDays(start, i), list: [] });
+    var mix = c.dayMix;
+    if (Array.isArray(mix) && mix.length === total && idx.length === subs.length &&
+        mix.every(function(r){ return Array.isArray(r) && r.length === idx.length && r.every(function(n){ return Number.isInteger(n) && n >= 0; }); })) {
+      var groups = idx.map(function(si){ return items.filter(function(it){ return it.si === si; }); });
+      if (groups.every(function(g, k){ return g.length === mix.reduce(function(n,r){ return n + r[k]; }, 0); })) {
+        var assigned = idx.map(function(){ return 0; });
+        mix.forEach(function(r, day){
+          r.forEach(function(n, k){
+            days[day].list = days[day].list.concat(groups[k].slice(assigned[k], assigned[k] + n));
+            assigned[k] += n;
+          });
+        });
+        return { days: days, items: items, subs: subs, mixed: true };
+      }
+    }
     var at = 0;
     for (i = 0; i < total && at < items.length; i++) {
       var take = Math.ceil((items.length - at) / (total - i));
@@ -7762,7 +7777,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sum.appendChild(el('div', 'c3-name', ''));
     var st = el('p', null, 'من ' + arDate(c.start) + ' لـ ' + arDate(c.end) + ' \u00b7 ' + arNum(d.days.length) + ' أيام \u00b7 ' + d.subs.join(' + '));
     sum.appendChild(st);
-    sum.appendChild(el('p', null, 'المحاضرات: ' + arNum(d.items.length) + ' \u00b7 متقسمة على الأيام بالترتيب، وكل يوم بياخد اللي بعده.'));
+    sum.appendChild(el('p', null, 'المحاضرات: ' + arNum(d.items.length) + (d.mixed ? ' · كل يوم فيه 3 مواد، ومحاضرات كل مادة بالترتيب.' : ' \u00b7 متقسمة على الأيام بالترتيب، وكل يوم بياخد اللي بعده.')));
     b.appendChild(sum);
     d.days.forEach(function (day, i) {
       var sec = el('div', 'c3-day');
