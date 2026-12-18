@@ -2927,47 +2927,7 @@
   /* بوابة العضوية: لو الكود المحفوظ على الجهاز ده مش في قايمة الأعضاء، بنوقّف التطبيق.
      مابنمنعش حد أوفلاين ولا لو القايمة مش مقروءة — بس لما القايمة تتحمّل وتتحقق إنها كاملة. */
   (function () {
-    var KEY = 'camps3.member.v1', VKEY = 'camps3.visitor.v1';
-    function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-    var me = get(KEY);
-    if (!me || !me.code) return;
-    var code = String(me.code).toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!code) return;
-    function hex(b) { var a = new Uint8Array(b), o = '', i; for (i = 0; i < a.length; i++) o += ('0' + a[i].toString(16)).slice(-2); return o; }
-    function hashOf(c) {
-      try {
-        var enc = new TextEncoder();
-        return window.crypto.subtle.importKey('raw', enc.encode(c), { name: 'PBKDF2' }, false, ['deriveBits'])
-          .then(function (k) { return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('sz-camps-code-v1'), iterations: 150000, hash: 'SHA-256' }, k, 256); })
-          .then(hex);
-      } catch (e) { return Promise.reject(e); }
-    }
-    function block() {
-      if (document.getElementById('sz-out-card')) return;
-      var w = document.createElement('div');
-      w.id = 'sz-out-card';
-      w.setAttribute('dir', 'rtl');
-      w.style.cssText = 'position:fixed;inset:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b2f24;font-family:inherit';
-      w.innerHTML = '<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:22px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
-        + '<div style="font-size:15px;font-weight:800;color:#0f5132">الكود ده مش مسجل عندنا</div>'
-        + '<div style="font-size:12.5px;line-height:1.9;color:#4a6572;margin-top:10px">اتأكد إنك بتكتب الكود الصح. لو محتاج مساعدة كلم صاحب المعسكر في جروب الواتساب.</div>'
-        + '<button id="sz-out-again" type="button" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">ادخل بكود تاني</button>'
-        + '</div>';
-      document.body.appendChild(w);
-      w.querySelector('#sz-out-again').addEventListener('click', function () {
-        try { localStorage.removeItem(KEY); localStorage.removeItem(VKEY); } catch (e) {}
-        location.reload();
-      });
-    }
-    hashOf(code).then(function (h) {
-      if (!h) return;
-      return fetch('./assets/members.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || !j.by_hash) return;
-        if (Object.keys(j.by_hash).length < 20) return;   /* قايمة ناقصة أو مش متحمّلة صح: مانوقّفش حد */
-        if (j.by_hash[h]) return;
-        block();
-      });
-    }).catch(function () {});
+    /* اتشال: الفحص القديم اللي كان بيقفل الشاشة لو الكود مش في الملف العام — السيرفر بقى هو اللي بيرفض */
   })();
   </script>
 <style id="sz-find-css">
