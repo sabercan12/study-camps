@@ -6323,7 +6323,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return panel;
   }
 
-  /* الزرار اتشال من شريط الأيقونات — الشيت بقى بيتفتح من آخر «التنبيهات» */
+  /* الزرار اتشال من شريط الأيقونات — الشيت بقى بيتفتح من آخر «التنبيهات».
+     بنبنيه مرة واحدة من غير ما نعرضه، عشان مدخل «التنبيهات» يلاقيه جاهز. */
+  (function ensure() {
+    try { build(); } catch (e) {}
+    if (!window.__szSugOpen) { var n = 0, iv = setInterval(function () { n++; try { build(); } catch (e) {} if (window.__szSugOpen || n > 40) clearInterval(iv); }, 250); }
+  })();
   [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
   setInterval(place, 2000);
 })();
