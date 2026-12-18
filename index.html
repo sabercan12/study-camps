@@ -6459,9 +6459,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var raw = String(term || '').trim();
     var t = raw.toUpperCase();
     body.appendChild(namesOffLine());
-    var fb = el('div');
-    body.appendChild(fb);
-    loadFeed().then(function (f) { fb.appendChild(feedBlock(f)); }).catch(function () {});
+    if (!raw) {
+      var fb = el('div');
+      body.appendChild(fb);
+      loadFeed().then(function (f) { fb.appendChild(feedBlock(f)); }).catch(function () {});
+    }
     var head = el('div', null, raw ? 'بجيب الطالب…' : 'اكتب كود الطالب فوق عشان تفتحه — الاسم مش متاح هنا.');
     head.style.cssText = 'font-size:12.5px;color:#4a6572;margin:0 2px 8px';
     body.appendChild(head);
