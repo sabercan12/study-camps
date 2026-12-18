@@ -6184,7 +6184,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   /* اللوحة بتتفتح بكلمة سر طويلة (مش الكود القصير). المفتاح بيتطلع منها بـ PBKDF2 بطيء،
      وقائمة الأسماء بتيجي مشفّرة بنفس المفتاح — فمفيش أسماء ولا أكواد مقروءة في الريبو. */
-  var ADM_SALT = 'sz-adm-v4-ca40d4e205042ee4', ADM_ITER = 600000, ADM_FLAG = 'camps3.adm.v4', ROSTER = './assets/roster.v1.bin';
+  var ADM_SALT = 'sz-adm-v4-ca40d4e205042ee4', ADM_ITER = 600000, ADM_FLAG = 'camps3.adm.v4', ROSTER = './assets/roster.v1.bin', IDB_DB = 'camps3.adm.v5', IDB_ST = 'keys', IDB_KEY = 'adm';
   var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var MEM = 'camps3.member.v1', PROG = './assets/progress.json', SUMS = './assets/summaries.json', STU = './assets/students.json', LEC = './assets/lecids.json';
   var map = null, prog = null, titles = null, stu = null, lecs = null, built = false;
@@ -6202,11 +6202,66 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var admKey = null;
   function keyB64(buf) { var a = new Uint8Array(buf), o = '', i; for (i = 0; i < a.length; i++) o += String.fromCharCode(a[i]); return btoa(o); }
   function keyFromB64(t) { var bin = atob(String(t || '')), n = bin.length, u = new Uint8Array(n), i; for (i = 0; i < n; i++) u[i] = bin.charCodeAt(i); return u; }
-  function isAdmin() { try { return Promise.resolve(!!localStorage.getItem(ADM_FLAG)); } catch (e) { return Promise.resolve(false); } }
+  /* المفتاح بيتحفظ كـ CryptoKey غير قابل للتصدير في IndexedDB — مفيش بايتات مقروءة على الجهاز.
+     localStorage مابقى فيه غير علامة إن الجهاز ده اتفتح عليه قبل كده. */
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      try {
+        if (!window.indexedDB) { rej(new Error('no idb')); return; }
+        var r = window.indexedDB.open(IDB_DB, 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore(IDB_ST); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error('idb open')); };
+      } catch (e) { rej(e); }
+    });
+  }
+  function idbPut(k) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var tx = db.transaction(IDB_ST, 'readwrite');
+          tx.objectStore(IDB_ST).put(k, IDB_KEY);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { rej(tx.error || new Error('idb put')); };
+          tx.onabort = function () { rej(tx.error || new Error('idb abort')); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  function idbGet() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var tx = db.transaction(IDB_ST, 'readonly');
+          var rq = tx.objectStore(IDB_ST).get(IDB_KEY);
+          rq.onsuccess = function () { res(rq.result || null); };
+          rq.onerror = function () { rej(rq.error || new Error('idb get')); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  function idbDel() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(IDB_ST, 'readwrite');
+          tx.objectStore(IDB_ST).delete(IDB_KEY);
+          tx.oncomplete = function () { res(true); };
+          tx.onerror = function () { res(false); };
+        } catch (e) { res(false); }
+      });
+    }).catch(function () { return false; });
+  }
+  function hasStored() {
+    return idbGet().then(function (k) { return !!k; }).catch(function () {
+      try { return !!localStorage.getItem(ADM_FLAG); } catch (e) { return false; }
+    });
+  }
+  function isAdmin() { return hasStored(); }
   function deriveAdmKey(pass) {
     return window.crypto.subtle.importKey('raw', enc(String(pass || '')), { name: 'PBKDF2' }, false, ['deriveKey'])
       .then(function (k) {
-        return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc(ADM_SALT), iterations: ADM_ITER, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+        return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc(ADM_SALT), iterations: ADM_ITER, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       });
   }
   function decryptRoster(key) {
@@ -6220,11 +6275,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function unlockWith(pass) {
     return deriveAdmKey(pass).then(function (key) {
       return decryptRoster(key).then(function (m) {
-        return window.crypto.subtle.exportKey('raw', key).then(function (raw) {
-          try { localStorage.setItem(ADM_FLAG, keyB64(raw)); } catch (e) {}
-          admKey = key; map = m || {};
-          return true;
-        });
+        admKey = key; map = m || {};
+        try { localStorage.setItem(ADM_FLAG, '1'); } catch (e) {}
+        return idbPut(key).catch(function () { return false; }).then(function () { return true; });
       });
     });
   }
@@ -6234,22 +6287,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     roster: function () { return map || {}; },
     unlocked: function () { return !!(admKey && map); },
     signOut: function () {
-      try { localStorage.removeItem(ADM_FLAG); } catch (e) {}
+      clearKey();
       try { localStorage.removeItem('camps3.member.v1'); } catch (e) {}
       try { localStorage.removeItem('camps3.num.v1'); } catch (e) {}
       location.reload();
     }
   };
   function restoreKey() {
-    var t = null;
-    try { t = localStorage.getItem(ADM_FLAG); } catch (e) {}
-    if (!t) return Promise.resolve(false);
-    try {
-      return window.crypto.subtle.importKey('raw', keyFromB64(t), { name: 'AES-GCM' }, true, ['decrypt'])
-        .then(function (k) { admKey = k; return decryptRoster(k); })
-        .then(function (m) { map = m || {}; return true; })
-        .catch(function () { try { localStorage.removeItem(ADM_FLAG); } catch (e) {} return false; });
-    } catch (e) { return Promise.resolve(false); }
+    return idbGet().then(function (k) {
+      if (!k) return null;
+      return decryptRoster(k).then(function (m) { admKey = k; map = m || {}; return true; });
+    }).catch(function () { return null; }).then(function (ok) {
+      if (ok === true) return true;
+      /* ترحيل المفتاح القديم اللي كان متخزّن كنص في localStorage */
+      var t = null;
+      try { t = localStorage.getItem(ADM_FLAG); } catch (e) {}
+      if (!t || t === '1') return false;
+      try {
+        return window.crypto.subtle.importKey('raw', keyFromB64(t), { name: 'AES-GCM' }, false, ['decrypt'])
+          .then(function (kk) { return decryptRoster(kk).then(function (m) { admKey = kk; map = m || {}; return idbPut(kk).catch(function () {}).then(function () { return true; }); }); })
+          .then(function (done) { if (done) { try { localStorage.setItem(ADM_FLAG, '1'); } catch (e) {} } return !!done; })
+          .catch(function () { clearKey(); return false; });
+      } catch (e) { clearKey(); return false; }
+    });
+  }
+  function clearKey() {
+    try { localStorage.removeItem(ADM_FLAG); } catch (e) {}
+    try { idbDel(); } catch (e) {}
+    admKey = null; map = null;
   }
   function codeHash(code) {
     var up = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -6295,7 +6360,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function close() { if (panel) { panel.remove(); panel = null; } }
   function open() {
     if (panel) return;
-    if (admKey && map) openFull(); else openLocked();
+    if (admKey && map) { openFull(); return; }
+    var p = shell('لوحة الإدارة');
+    var box = el('div', null, 'بفتح اللوحة…');
+    box.style.cssText = 'flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#4a6572';
+    p.appendChild(box);
+    restoreKey().then(function (ok) {
+      close();
+      if (ok && admKey && map) openFull(); else openLocked();
+    }).catch(function () { close(); openLocked(); });
   }
   function shell(title) {
     panel = el('div');
@@ -6311,7 +6384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var out = panel.querySelector('#sz-adm-out');
     if (out) out.addEventListener('click', function () {
       if (!window.confirm('تسجيل الخروج؟ هتحتاج تكتب كلمة السر تاني المرة الجاية.')) return;
-      try { localStorage.removeItem(ADM_FLAG); } catch (e) {}
+      clearKey();
       try { localStorage.removeItem('camps3.member.v1'); } catch (e) {}
       try { localStorage.removeItem('camps3.num.v1'); } catch (e) {}
       location.reload();
@@ -6766,7 +6839,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function boot() {
     isAdmin().then(function (ok) {
       if (!ok) return;
-      if (!place()) { var n = 0, iv = setInterval(function () { n++; if (place() || n > 40) clearInterval(iv); }, 250); }
+      restoreKey().catch(function () { return false; }).then(function () {
+        if (!place()) { var n = 0, iv = setInterval(function () { n++; if (place() || n > 40) clearInterval(iv); }, 250); }
+      });
     }).catch(function () {});
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 500);
