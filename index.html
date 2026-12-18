@@ -2567,7 +2567,7 @@
       if (window.__SZ_LOCKED) return;
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
-      if (!saved) { setTimeout(ui, 900); return; }
+      if (!saved) { setTimeout(saveLine, 700); return; }
       /* سجل الدخول: أول فتح لكل جهاز، وبعد كده مرة كل يوم على الأكثر (عشان الإيميلات ما تتكدّسش) */
       try {
         var last = parseInt(ls(LOGAT_KEY) || '0', 10);
@@ -2587,6 +2587,28 @@
         if (!raw) devWrite(JSON.stringify({ name: saved.name || '', code: saved.code || '', ts: Date.now() }));
       });
     }
+    /* سطر هادي: التطبيق مفتوح للكل، والتسجيل اختياري — بيتعرض بس لجهاز لسه مش متسجل */
+    function saveLine(){
+      try {
+        if (document.getElementById('sz-save-line')) return;
+        var v = null;
+        try { v = JSON.parse(ls(KEY) || 'null'); } catch (e) {}
+        if (v && v.code) return;
+        var host = document.querySelector('.file-header') || document.querySelector('main') || document.body;
+        if (!host) return;
+        var b = document.createElement('div');
+        b.id = 'sz-save-line';
+        b.setAttribute('dir', 'rtl');
+        b.style.cssText = 'display:flex;align-items:center;gap:8px;background:#f4fbf7;border:1px solid #d7e9df;border-radius:12px;padding:8px 11px;margin:8px 12px;font-size:12px;line-height:1.7;color:#15352c';
+        b.innerHTML = '<div style="flex:1;min-width:0">تقدّمك محفوظ على الجهاز ده. عايزه يتحفظ على حسابك وعلى أي جهاز تاني؟ سجّل بكود.</div>'
+          + '<button type="button" id="sz-save-go" style="border:0;border-radius:10px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:12px;padding:8px 12px">سجّل</button>'
+          + '<button type="button" id="sz-save-x" aria-label="قفل" style="border:0;background:transparent;color:#4a6572;font-size:16px;font-weight:800;padding:0 4px;cursor:pointer">×</button>';
+        host.insertBefore(b, host.firstChild);
+        b.querySelector('#sz-save-go').addEventListener('click', function () { try { b.remove(); } catch (e) {} ui(); });
+        b.querySelector('#sz-save-x').addEventListener('click', function () { try { b.remove(); } catch (e) {} });
+      } catch (e) {}
+    }
+    window.__szSaveLine = saveLine;
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
   })();
@@ -7561,11 +7583,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function join(c, btn, row) {
     var code = myCode();
-    if (!code) {
-      var e1 = el('div', 'c2-err', 'لازم تكتب كودك الأول عشان تنضم — من زرار «ادخل بكود تاني» في الرئيسية.');
-      if (!row.querySelector('.c2-err')) row.appendChild(e1);
-      return;
-    }
     btn.disabled = true;
     var v = me();
     var m = js(JOINED) || {};
