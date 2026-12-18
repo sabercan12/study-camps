@@ -130,6 +130,7 @@
    "dev": "doe0fdqgv5z"
   },
   "3ca6c6097fade532989d31f8a7598823": {
+   "ts": "2026-12-18T21:07:34.914Z",
    "c": [
     [
      "معسكر المذاكرة",
@@ -137,12 +138,15 @@
      0
     ]
    ],
-   "done": [],
+   "a": "معسكر المذاكرة",
+   "done": [
+    "1_PQaEVcIDrqCTPqDBWpdcr5Vl60BhsPx",
+    "1R9VeqCT7FSEpYdfe7yiRRnN9ryfli9BI",
+    "11n0eA3g2HQkZGCeUVkk9TQ3iu6U_muHT"
+   ],
    "qb": 0,
-   "n": 0,
-   "t": 0,
-   "ts": "2026-12-17T14:13:11.347Z",
-   "dev": "djmhd8p34tu"
+   "n": 3,
+   "t": 0
   },
   "ba299bfca85bdd8bdcfae909971f599a": {
    "c": [
