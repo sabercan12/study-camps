@@ -2349,7 +2349,7 @@
         }
         if (hintEl) {
           if (mode === 'ret' && !hasCode) {
-            hintEl.textContent = 'اكتب كودك عشان تدخل — مفيش دخول من غير الكود.';
+            hintEl.textContent = 'اكتب كودك عشان تفتح حسابك ويتحفظ تقدمك — التطبيق مفتوح من غيره.';
             hintEl.style.display = 'block';
           } else { hintEl.style.display = 'none'; }
         }
@@ -2599,7 +2599,7 @@
         b.id = 'sz-save-line';
         b.setAttribute('dir', 'rtl');
         b.style.cssText = 'display:flex;align-items:center;gap:8px;background:#f4fbf7;border:1px solid #d7e9df;border-radius:12px;padding:8px 11px;margin:8px 12px;font-size:12px;line-height:1.7;color:#15352c';
-        b.innerHTML = '<div style="flex:1;min-width:0">تقدّمك محفوظ على الجهاز ده. عايزه يتحفظ على حسابك وعلى أي جهاز تاني؟ سجّل بكود.</div>'
+        b.innerHTML = '<div style="flex:1;min-width:0">تقدّمك محفوظ على الجهاز ده. سجّل بكود عشان يتحفظ على حسابك كمان.</div>'
           + '<button type="button" id="sz-save-go" style="border:0;border-radius:10px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:12px;padding:8px 12px">سجّل</button>'
           + '<button type="button" id="sz-save-x" aria-label="قفل" style="border:0;background:transparent;color:#4a6572;font-size:16px;font-weight:800;padding:0 4px;cursor:pointer">×</button>';
         host.insertBefore(b, host.firstChild);
