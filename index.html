@@ -2106,11 +2106,12 @@
       for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = (h * 16777619) & 0xFFFFFFFF; }
       return 'dv-' + ('00000000' + (h >>> 0).toString(16)).slice(-8);
     }
-    function deviceGate(code, cb){
+    var DEVICE_RESETS = {"aefd58693aa789b7e8dcc30c68955613a5da67eb0e1f62b9e7e06de6175c622d":"dv-r-856c2725bfc8742e8c2f86fd5b4a1709"};
+    function deviceGate(code, memberHash, cb){
       var up = String(code || '').toUpperCase();
       var mine = myNum();
       if (mine && String(mine.code || '').toUpperCase() === up) { cb(true); return; }
-      var tag = codeTag(up);
+      var tag = DEVICE_RESETS[memberHash] || codeTag(up);
       fetch('https://abacus.jasoncameron.dev/get/saber-camps/' + tag, { cache: 'no-store' })
         .then(function(r){ return r.json(); })
         .then(function(j){
@@ -2387,7 +2388,7 @@
             if (!m) { showErr('مش قادرين نحمّل قائمة الأكواد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             codeHash(up).then(function(h){
               if (!codeKnown(m, h)) { showErr('الكود ده مش موجود عندنا. راجعه، ولو مش فاكره اطلبه من صاحب المعسكر في جروب الواتساب.'); return; }
-              deviceGate(up, function(ok, why){
+              deviceGate(up, h, function(ok, why){
                 if (!ok) { showErr(why); return; }
                 saveNum(n, up);
                 lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
