@@ -1960,6 +1960,22 @@
       } catch (e) { return Promise.resolve({ ok: false, reason: 'net' }); }
     }
     window.__szApi = api;
+    /* ترقية هادئة: جهاز عنده كود قديم من غير رقم داخلي بيجيبه من السيرفر مرة واحدة */
+    try {
+      (function () {
+        var v = null;
+        try { v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); } catch (e) {}
+        if (!v || !v.code) { try { v = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null'); } catch (e) {} }
+        if (!v || !v.code || v.id) return;
+        api('/check', { name: v.name || '', code: v.code, device: devId() }).then(function (r) {
+          if (!r || !r.ok || !r.id) return;
+          v.id = r.id;
+          try { localStorage.setItem('camps3.visitor.v1', JSON.stringify(v)); } catch (e) {}
+          try { localStorage.setItem('camps3.member.v1', JSON.stringify(v)); } catch (e) {}
+          try { location.reload(); } catch (e) {}
+        });
+      })();
+    } catch (e) {}
     function devId(){
       var k = 'camps3.devid2.v1', v = null;
       try { v = localStorage.getItem(k); } catch (e) {}
