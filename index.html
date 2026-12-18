@@ -2378,15 +2378,11 @@
             return;
           }
           if (!i) { showErr('اكتب كودك. لو أول مرة تسجل، اختار «أول مرة أسجل» فوق.'); return; }
-          if (!/^[A-Za-z]{2}\s*-\s*[0-9]{4}$/.test(i)) { showErr('الكود شكله حرفين وشرطة وأربع أرقام (زي MA-2308).'); return; }
-          var up = i.toUpperCase().replace(/\s/g, '');
+          /* الكود بيتقبل بشرطة أو من غيرها، وبمسافات أو من غيرها */
+          var up = i.toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (/^[A-Z]{2,3}[0-9]{4}$/.test(up)) up = up.replace(/^([A-Z]{2,3})([0-9]{4})$/, '$1-$2');
+          if (!/^[A-Z]{2,3}-[0-9]{4}$/.test(up)) { showErr('الكود شكله حرفين وشرطة وأربع أرقام (زي MA-2308).'); return; }
           var goEntry = function(){
-          /* الكود مربوط بصاحبه: أول حرفين في الكود هما أول حرفين من اسمه */
-          var codeIni = up.slice(0, 2);
-          if (codeInitials(n) !== codeIni) {
-            showErr('الكود ده مش بتاع الاسم اللي كتبته. اكتب اسمك اللي سجلت بيه بالظبط، أو راجع كودك.');
-            return;
-          }
           loadMembers(function(m){
             if (!m) { showErr('مش قادرين نحمّل قائمة الأكواد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             codeHash(up).then(function(h){
