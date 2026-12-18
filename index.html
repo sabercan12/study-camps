@@ -2271,6 +2271,7 @@
         +   '<div style="background:#0f5132;color:#fff;padding:16px 18px">'
         +     '<div style="font-size:16px;font-weight:800">أهلاً بيك في معسكرات المذاكرة</div>'
         +     '<div id="sz-v-sub" style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">' + (openNow ? SZ_OPEN_SUB : SZ_NOW_SUB) + '</div>'
+        +     '<div id="sz-v-social" style="display:none;margin-top:9px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 11px;width:fit-content"></div>'
         +   '</div>'
         +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
         +     '<div id="sz-v-mode" style="display:flex;gap:8px;margin-bottom:14px">'
@@ -2352,7 +2353,13 @@
         if (fu) fu.style.display = 'block';
         if (sb) sb.textContent = 'التسجيل مقفول دلوقتي.';
       }
-      /* لو الجهاز حاجز مكان بالفعل (إرسال فشل قبل كده) منقفلوش عليه حتى لو العدّاد وصل للسقف */
+      /* سطر التشجيع: الرقم بيتقري من الكشف، وبينزل لأقرب عشرة — مفيش رقم ثابت في الكود */
+      rosterCount().then(function(n){
+        if (n >= 10) {
+          var so = wrap.querySelector('#sz-v-social');
+          if (so) { so.textContent = 'انضم للمنصة أكتر من ' + (Math.floor(n / 10) * 10) + ' طالب'; so.style.display = 'block'; }
+        }
+      });
       rosterCount().then(function(n){ if (n >= 0 && n >= (openNow ? CAP : CAP_NOW)) full(); });
       /* دوسة واحدة بس في المرة: لو الإيد ضغطت مرتين بسرعة، الضغطة التانية بتتجاهل لحد ما الأولى تخلص */
       var busy = false;
