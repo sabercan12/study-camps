@@ -1912,8 +1912,8 @@
     var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
     var ABACUS_GET = 'https://abacus.jasoncameron.dev/get/saber-camps/';
     var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-    /* تسجيل الزوار: بعد نشر Apps Script بنحط اللينك هنا، والتسجيل يبقى من غير أي حد شهري */
-    var REG_URL = '';
+    /* مفتاح فورم التسجيل: حساب تاني مخصص للتسجيل بس، عشان حصة الفورم القديم ما تتاكلش */
+    var REG_KEY = 'e00fa44f-47a5-4523-b526-bd51d10020ed';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
     var SLOT_STORE = 'camps3.slot.v1';
     /* كود العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده — مفيش أي حاجة للجامعة */
@@ -1992,7 +1992,7 @@
     var SZ_FULL = 'التسجيل مقفول دلوقتي — مش بنقبل تسجيل جديد دلوقتي. لو سجلت قبل كده ادخل بكودك.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
     /* التسجيل الجديد مقفول بأمر صاحب المعسكر — الدخول بالكود شغال زي ما هو */
-    var SZ_REG_OPEN = false;
+    var SZ_REG_OPEN = true;
     var SZ_REG_CLOSED = 'التسجيل مقفول دلوقتي. اللي سجل قبل كده بس هو اللي بيدخل، باسمه وكوده.';
     var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
     var SZ_NOW_SUB = 'التسجيل مفتوح دلوقتي. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
@@ -2396,30 +2396,11 @@
               country: (g&&g.country)||'', cc: (g&&g.cc)||'',
               time: new Date().toISOString(), v: 1
             };
-            /* المسار الأساسي: Apps Script على حساب صاحب المعسكر — مفيش حد شهري */
-            if (REG_URL) {
-              var tries = 0;
-              (function attempt(){
-                tries++;
-                fetch(REG_URL, {
-                  method:'POST', mode:'cors', cache:'no-store',
-                  headers:{'Content-Type':'text/plain;charset=utf-8'},
-                  body: JSON.stringify(payload)
-                }).then(function(r){ return r.json(); }).then(function(j){
-                  if (j && j.success) { done(); return; }
-                  showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
-                }).catch(function(){
-                  if (tries < 3) { setTimeout(attempt, 1200 * tries); return; }
-                  showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
-                });
-              })();
-              return;
-            }
             fetch('https://api.web3forms.com/submit', {
               method:'POST', mode:'cors', cache:'no-store',
               headers:{'Content-Type':'application/json','Accept':'application/json'},
               body: JSON.stringify({
-                access_key: KEY3, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
+                access_key: REG_KEY, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
                 'الاسم': n, 'الكود': code, 'الجهاز': d,
                 'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
                 'الوقت': new Date().toISOString()
@@ -6386,6 +6367,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tools = el('div');
     tools.innerHTML = '<div style="margin:10px 12px 0;font-size:11.5px;line-height:1.7;color:#4a6572;background:#f4fbf7;border:1px solid #d7e9df;border-radius:10px;padding:7px 10px">اللوحة بقت بتتفتح بكلمة سر طويلة بدل الكود القصير، وبتدخلك حسابك في نفس الوقت.</div>'
       + '<div style="padding:10px 12px 0"><input id="sz-adm-q" placeholder="دوّر باسم أو كود" style="width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:15px;background:#fff"></div>'
+      + '<div style="padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap"><input id="sz-adm-nn" placeholder="اسم الطالب" style="flex:1 1 46%;min-width:0;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #b7dcc8;border-radius:11px;font:inherit;font-size:13px;background:#fff"><input id="sz-adm-nc" placeholder="الكود XX-1234" style="flex:1 1 30%;min-width:0;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #b7dcc8;border-radius:11px;font:inherit;font-size:13px;background:#fff;direction:ltr"><button type="button" id="sz-adm-nadd" style="flex:0 0 auto;padding:0 14px;min-height:40px;border:0;border-radius:11px;background:#1e7a50;color:#fff;font:inherit;font-weight:800;font-size:13px">إضافة طالب</button></div>'
+      + '<div id="sz-adm-nmsg" style="padding:4px 12px 0;font-size:12px;line-height:1.7;color:#4a6572"></div>'
       + '<div style="padding:8px 12px 0;display:flex;gap:8px"><button type="button" id="sz-adm-bc" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">ابعت رسالة للكل</button></div>'
       + '<div id="sz-adm-bcbox" style="padding:0 12px"></div>'
       + '<div id="sz-adm-body" style="flex:1;overflow:auto;padding:10px 12px 30px"></div>';
@@ -6394,7 +6377,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     p.querySelector('#sz-adm-bc').addEventListener('click', broadcast);
     var q = p.querySelector('#sz-adm-q');
     q.addEventListener('input', function () { search(q.value); });
+    p.querySelector('#sz-adm-nadd').addEventListener('click', addStudent);
     search('');
+  }
+  /* إضافة طالب من اللوحة: نفس مسار التسجيل، والكشف بيتحدّث لوحده بعد المزامنة */
+  var REGKEY = 'e00fa44f-47a5-4523-b526-bd51d10020ed';
+  var addBusy = false;
+  function addStudent() {
+    var nn = panel.querySelector('#sz-adm-nn'), nc = panel.querySelector('#sz-adm-nc'), msg = panel.querySelector('#sz-adm-nmsg');
+    if (!nn || !nc || !msg) return;
+    var name = (nn.value || '').trim();
+    var code = (nc.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (/^[A-Z]{2,3}[0-9]{4}$/.test(code)) code = code.replace(/^([A-Z]{2,3})([0-9]{4})$/, '$1-$2');
+    if (!name) { msg.textContent = 'اكتب اسم الطالب.'; return; }
+    if (!/^[A-Z]{2,3}-[0-9]{4}$/.test(code)) { msg.textContent = 'الكود شكله حرفين وشرطة وأربع أرقام (زي MA-2308).'; return; }
+    if (map && map[code]) { msg.textContent = 'الكود ده موجود بالفعل عند: ' + map[code]; return; }
+    if (addBusy) return;
+    addBusy = true;
+    msg.textContent = 'ببعت…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', mode: 'cors', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: REGKEY, subject: 'معسكرات المذاكرة — إضافة طالب', from_name: 'معسكرات المذاكرة',
+        'الاسم': name, 'الكود': code, 'الجهاز': 'admin', 'الوقت': new Date().toISOString()
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      addBusy = false;
+      if (j && j.success) {
+        msg.textContent = 'تم. ' + name + ' هيتضاف خلال دقايق ويقدر يدخل بكوده.';
+        nn.value = ''; nc.value = '';
+      } else { msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.'; }
+    }).catch(function () { addBusy = false; msg.textContent = 'مفيش نت دلوقتي، جرّب لما يرجع.'; });
   }
   /* رسالة للكل: بتوري عدد الطلبة الأول، وبتتقفل أول ما تتبعت عشان ما تتبعتش مرتين */
   var bcBusy = false, bcDone = false, bcOpen = false;
