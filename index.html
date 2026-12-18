@@ -2277,8 +2277,9 @@
       var secondOk = /abd+[aeiou]?l+/.test(latin) || /abd+ul+/.test(latin) || /abd[ae]?l+ah?/.test(latin);
       return !!(firstOk && secondOk);
     }
+    /* مدخل التسجيل الهادي من صفحة «حسابي» — ui دالة مرفوعة فبتنفع قبل تعريفها */
+    window.__szOpenGate = function () { try { ui(); } catch (e) {} };
     function ui(){
-      window.__szOpenGate = ui;   /* مدخل التسجيل الهادي من صفحة «حسابي» */
       var openNow = Date.now() >= OPEN_AT;
       var wrap = document.createElement('div');
       wrap.id = 'sz-visitor-modal';
