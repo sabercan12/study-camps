@@ -2085,21 +2085,6 @@
       }
       return v;
     }
-    function logEntry(name, code){
-      /* مفيش إيميل دخول من غير كود — الدخول من غير كود مالوش معنى في السجل */
-      if (!String(code || '').trim()) return;
-      try {
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST', mode: 'cors', cache: 'no-store',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: KEY3, subject: 'معسكرات المذاكرة — دخول', from_name: 'معسكرات المذاكرة',
-            'الاسم': name || '', 'الكود': code || '', 'الجهاز': device(), 'جهاز': devId(),
-            'الوقت': new Date().toISOString()
-          })
-        }).catch(function(){});
-      } catch(e){}
-    }
     function freshCode(m, name, cb){
       var tries = 0;
       function step(){
@@ -2370,7 +2355,6 @@
               lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
               /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
               devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
-              logEntry(n, up);
               dropSlot(); close(); showNumCard(up, n);
             }).catch(function(){ showErr('مش قادرين نتحقق من الكود دلوقتي. جرّب تاني بعد لحظة.'); });
           });
@@ -2505,8 +2489,7 @@
             try { var mm = JSON.parse(ls(NUM_KEY) || 'null'); if (mm && mm.code) c2 = String(mm.code); } catch (e) {}
             if (c2) { try { saved.code = c2; lss(KEY, JSON.stringify(saved)); } catch (e) {} }
           }
-          if (String(c2 || '').trim()) logEntry(saved.name || '', c2);
-          else askCode(saved.name || '');
+          if (!String(c2 || '').trim()) askCode(saved.name || '');
         }
       } catch(e){}
       /* أي جهاز عليه تسجيل قديم بيتعلّم عليه مرة واحدة — حتى لو التسجيل قديم من غير كود */
@@ -6137,34 +6120,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (qb) { try { qbn = Object.keys(qb).filter(function (k) { return qb[k]; }).length; } catch (e) { qbn = 0; } }
     return { c: camps, a: activeName, done: all.slice(0, 400), qb: qbn, n: all.length, t: Object.keys(seen).length };
   }
-  function post() {
-    var me = js(MEM, null);
-    if (!me || !me.code) return;
-    var s = snapshot();
-    if (!s.c.length && !s.n) return;
-    var sig = JSON.stringify(s);
-    var last = js(SYNC, null) || { sig: '', ts: 0 };
-    var age = Date.now() - (last.ts || 0);
-    if (sig === last.sig && age < 24 * 3600 * 1000) return;
-    if (age < 2 * 3600 * 1000) return;
-    lss(SYNC, JSON.stringify({ sig: sig, ts: Date.now() }));
-    try {
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: KEY3, subject: 'معسكرات المذاكرة — تقدم', from_name: 'معسكرات المذاكرة',
-          'الاسم': me.name || '', 'الكود': String(me.code || '').toUpperCase(), 'جهاز': devId(),
-          'البيانات': JSON.stringify(s), 'الوقت': new Date().toISOString()
-        })
-      }).catch(function () {});
-    } catch (e) {}
-  }
   window.__szProgSnapshot = snapshot;   /* للاختبار بس */
-  function go() { setTimeout(post, 6000); }
-  if (document.readyState === 'complete') go();
-  else window.addEventListener('load', go);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') post(); });
 })();
 </script>
 
@@ -7898,32 +7854,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     btn.disabled = true;
     var v = me();
-    fetch(WEB3, {
-      method: 'POST', mode: 'cors', cache: 'no-store',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: KEY3, subject: 'معسكرات المذاكرة — انضم لمعسكر', from_name: 'معسكرات المذاكرة',
-        'المعسكر': c.id, 'اسم المعسكر': c.name || '', 'الاسم': v.name, 'الكود': code,
-        'الجهاز': device(), 'الوقت': new Date().toISOString()
-      })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.success) {
-        var m = js(JOINED) || {};
-        m[c.id] = Date.now();
-        lss(JOINED, JSON.stringify(m));
-        btn.textContent = 'خطة المعسكر';
-        btn.disabled = false;
-        btn.onclick = function () { openCamp(c); };
-        var ok = el('div', 'c2-ok', 'طلبك وصل. العدد الرسمي بيتحدّث بعد المزامنة (دقايق).');
-        if (!row.querySelector('.c2-ok')) row.appendChild(ok);
-      } else {
-        btn.disabled = false;
-        if (!row.querySelector('.c2-err')) row.appendChild(el('div', 'c2-err', 'حصلت مشكلة في الإرسال، جرّب تاني.'));
-      }
-    }).catch(function () {
-      btn.disabled = false;
-      if (!row.querySelector('.c2-err')) row.appendChild(el('div', 'c2-err', 'مفيش نت دلوقتي، جرّب لما يرجع.'));
-    });
+    var m = js(JOINED) || {};
+    m[c.id] = Date.now();
+    lss(JOINED, JSON.stringify(m));
+    btn.textContent = 'خطة المعسكر';
+    btn.disabled = false;
+    btn.onclick = function () { openCamp(c); };
+    var ok = el('div', 'c2-ok', 'انضميت للمعسكر. خطة الأيام جاهزة.');
+    if (!row.querySelector('.c2-ok')) row.appendChild(ok);
   }
 
   /* بنحفظ أسماء المعسكرات اللي على السيرفر، وبنفتكر اللي كان عليها واتشال،
