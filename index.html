@@ -391,10 +391,10 @@
         var PLAN = 'camps3.plan.v1', DONE = 'camps2.done.v1', EMPTY = 'sz.camp.empty.v1';
         function readPlan() { try { return JSON.parse(localStorage.getItem(PLAN) || 'null') || {}; } catch (e) { return {}; } }
         function todayISO() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-        function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+        function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
         function arDate(d) {
           if (!d) return '';
-          try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch (e) { return d; }
+          try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch (e) { return d; }
         }
         function campName() { return 'معسكر المذاكرة'; }
 
@@ -526,7 +526,7 @@
           if (txt != null) e.textContent = txt;
           return e;
         }
-        function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+        function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
         function doneMap() { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { return {}; } }
         function setDone(k, on) {
           var m = doneMap();
@@ -869,7 +869,7 @@
           exCard.appendChild(exHead);
           exCard.appendChild(el('span', 'sz-mist-sub', exSt && !exSt.fin
             ? 'فيه امتحان شغال — اضغط تكمل'
-            : '٢٠ سؤال عشوائي من أي مادة · تختار الوقت بنفسك'));
+            : '20 سؤال عشوائي من أي مادة · تختار الوقت بنفسك'));
           exCard.addEventListener('click', function () { openMockExam(); });
           b.appendChild(exCard);
           data.subjects.forEach(function (s, i) {
@@ -1053,7 +1053,7 @@
           try { if (st) localStorage.setItem(EX_KEY, JSON.stringify(st)); else localStorage.removeItem(EX_KEY); } catch (e) {}
         }
         function exStop() { if (exTimer) { clearInterval(exTimer); exTimer = null; } }
-        function exPad(n) { return n < 10 ? ('\u0660' + arNum(n)) : arNum(n); }
+        function exPad(n) { return n < 10 ? ('0' + arNum(n)) : arNum(n); }
         function exClock(ms) {
           if (ms < 0) ms = 0;
           var tot = Math.round(ms / 1000), m = Math.floor(tot / 60), sec = tot % 60;
@@ -1168,7 +1168,7 @@
           });
           head.appendChild(pick);
           if (n === 0) head.appendChild(el('p', 'sz-ex-note', 'المادة دي مفيها ولا سؤال ليه إجابة على المنصة، فمينفعش نعمل منها امتحان.'));
-          else if (n < 20) head.appendChild(el('p', 'sz-ex-note', 'المادة دي فيها ' + arNum(n) + ' سؤال بس ليه إجابة على المنصة، فهنجيب الـ ' + arNum(n) + ' كلهم مش ٢٠.'));
+          else if (n < 20) head.appendChild(el('p', 'sz-ex-note', 'المادة دي فيها ' + arNum(n) + ' سؤال بس ليه إجابة على المنصة، فهنجيب الـ ' + arNum(n) + ' كلهم مش 20.'));
           var acts = el('div', 'sz-ex-actions');
           var back = el('button', 'sz-ex-btn', '\u2192 مادة تانية');
           back.type = 'button';
@@ -1989,7 +1989,7 @@
     var SZ_FULL = 'العدد اكتمل — الأماكن اللي كانت متاحة خلصت. التسجيل اتقفل تاني.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
     var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي لـ 100 واحد كمان، وبيقفل لوحده لما الـ 100 يكملوا. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
-    var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — ١٠ أماكن بس. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
+    var SZ_NOW_SUB = 'التسجيل مفتوح لعدد محدود دلوقتي — 10 أماكن بس. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
     function szHex(buf){ var a = new Uint8Array(buf), s = '', k; for (k = 0; k < a.length; k++) { s += ('0' + a[k].toString(16)).slice(-2); } return s; }
     /* التحقق من الكود بالبصمة: الملف العام فيه بصمات بس — مفيش أسماء ولا أكواد مقروءة */
     var SZ_CODE_SALT = 'sz-camps-code-v1', SZ_CODE_ITER = 150000;
@@ -2683,13 +2683,13 @@
 
     function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-    function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+    function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
     function tsOf(n) { var t = Date.parse(n.date || ''); return isNaN(t) ? 0 : t; }
     function fmtDate(n) {
       var t = tsOf(n);
       if (!t) return '';
       try {
-        return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t));
+        return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t));
       } catch (e) { return ''; }
     }
     function unreadCount() {
@@ -4056,7 +4056,7 @@
     if (h <= 0) return m + ' دقيقة';
     return h + ' ساعة و' + m + ' دقيقة';
   }
-  function arNum(n) { try { return new Intl.NumberFormat('ar-EG').format(n); } catch (e) { return String(n); } }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
 
   function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -4409,7 +4409,7 @@
     try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.parse(iso + 'T12:00:00Z'))); }
     catch (e) { return iso; }
   }
-  function arNum(n) { try { return new Intl.NumberFormat('ar-EG').format(n); } catch (e) { return String(n); } }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
   function words(n) { return n === 1 ? 'محاضرة واحدة' : (n === 2 ? 'محاضرتين' : n + ' محاضرات'); }
   function normName(x) { return String(x || '').replace(/\.pdf\s*$/i, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -5830,10 +5830,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function rm(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function todayISO() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
   function addDays(iso, n) { var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-  function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+  function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
   function arDate(iso) {
     if (!iso) return '';
-    try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')); } catch (e) { return iso; }
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')); } catch (e) { return iso; }
   }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function arToInt(s) {
@@ -6086,7 +6086,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var FINAL = '2026-12-26';
   function todayISO() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
   function daysBetween(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
-  function arNum(n) { return new Intl.NumberFormat('ar-EG').format(n); }
+  function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
   function text(n) {
     if (n === 0) return 'الفاينل النهاردة';
     if (n === 1) return 'فاضل يوم واحد على الفاينل';
@@ -6454,7 +6454,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       pr.innerHTML = '';
       function fmt(t) {
         if (!t) return '';
-        try { return new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: /:/.test(t) ? 'short' : undefined, timeZone: 'Africa/Cairo' }).format(new Date(String(t).replace(' ', 'T') + (/^\d{4}-\d{2}-\d{2}$/.test(t) ? 'T00:00:00' : ''))); } catch (e) { return t; }
+        try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: /:/.test(t) ? 'short' : undefined, timeZone: 'Africa/Cairo' }).format(new Date(String(t).replace(' ', 'T') + (/^\d{4}-\d{2}-\d{2}$/.test(t) ? 'T00:00:00' : ''))); } catch (e) { return t; }
       }
       var l1 = el('div', null, 'اتسجل في: ' + (meta.reg ? fmt(meta.reg) : 'مش متسجل عندي'));
       l1.style.fontWeight = '700';
@@ -6467,7 +6467,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       var when = '';
-      try { when = new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(new Date(p.ts)); } catch (e) { when = p.ts || ''; }
+      try { when = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(new Date(p.ts)); } catch (e) { when = p.ts || ''; }
       pr.appendChild(el('div', null, 'آخر تحديث للتقدم: ' + when));
       (p.c || []).forEach(function (c) {
         var line = el('div', null, '• ' + c[0] + ': خلص ' + c[2] + ' من ' + c[1] + ' محاضرة');
@@ -7344,9 +7344,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var s2 = el('div', 'sz-pr-sec');
     s2.appendChild(el('h3', '', 'إنجازاتك'));
     var grid = el('div', 'sz-pr-badges');
-    [['🌱', 'أول محاضرة', st.done >= 1], ['📚', '١٠ محاضرات', st.done >= 10], ['🔥', '٢٥ محاضرة', st.done >= 25],
-     ['🎯', '٥٠ محاضرة', st.done >= 50], ['📅', '٣ أيام ورا بعض', st.streak >= 3], ['⚡', '٧ أيام ورا بعض', st.streak >= 7],
-     ['❓', '٢٠ سؤال كويز', st.quiz >= 20], ['🏆', 'امتحان ترتيب', !!(st.rec && st.rec.done)]
+    [['🌱', 'أول محاضرة', st.done >= 1], ['📚', '10 محاضرات', st.done >= 10], ['🔥', '25 محاضرة', st.done >= 25],
+     ['🎯', '50 محاضرة', st.done >= 50], ['📅', '3 أيام ورا بعض', st.streak >= 3], ['⚡', '7 أيام ورا بعض', st.streak >= 7],
+     ['❓', '20 سؤال كويز', st.quiz >= 20], ['🏆', 'امتحان ترتيب', !!(st.rec && st.rec.done)]
     ].forEach(function (b) {
       var d = el('div', 'sz-pr-badge' + (b[2] ? ' is-on' : ''));
       d.appendChild(el('span', 'b-ic', b[2] ? b[0] : '🔒'));
