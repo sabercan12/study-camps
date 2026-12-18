@@ -2184,6 +2184,16 @@
     function heldSlot(k){ try { var o = JSON.parse(ls(SLOT_STORE) || 'null'); return (o && o.k === k && typeof o.v === 'number') ? o.v : 0; } catch(e){ return 0; } }
     function keepSlot(k, v){ try { localStorage.setItem(SLOT_STORE, JSON.stringify({k:k, v:v})); } catch(e){} }
     function dropSlot(){ try { localStorage.removeItem(SLOT_STORE); } catch(e){} }
+    /* السقف بيتقاس على عدد المسجلين في الكشف نفسه — نفس الرقم اللي بيشوفه صاحب المعسكر */
+    function rosterCount(){
+      if (MEMBERS && typeof MEMBERS.count === 'number') { return Promise.resolve(MEMBERS.count); }
+      try {
+        return fetch('assets/members.json?nc=' + Date.now(), { cache: 'no-store' })
+          .then(function(r){ return r.json(); })
+          .then(function(m){ return (m && typeof m.count === 'number') ? m.count : -1; })
+          .catch(function(){ return -1; });
+      } catch(e) { return Promise.resolve(-1); }
+    }
     function abGet(k){ try { return fetch(ABACUS_GET + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(abNum).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     function abClaim(k){ try { return fetch(ABACUS + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var v = abNum(j); return v < 0 ? -1 : v; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
     /* لينك من غير عدّ: ?nc=1 بيفتح التطبيق من غير ما يزوّد أي عدّاد (بنستخدمه في الفحص والصور) */
@@ -2296,6 +2306,7 @@
       var NOTE_RET = 'اكتب اسمك وكودك.';
       var NOTE_NEW = 'اكتب اسمك بس، وهنطلعلك كودك على طول. من المرة الجاية هتدخل بالاسم والكود ده. ولو سجلت قبل كده ومعاك كود، ارجع لـ «عندي كود» وادخل بيه.';
       function paintMode(){
+        if (isFull) { full(); return; }
         var ret = (mode === 'ret');
         if (codeBox) codeBox.style.display = ret ? 'block' : 'none';
         if (noteEl) noteEl.textContent = ret ? NOTE_RET : NOTE_NEW;
@@ -2331,7 +2342,9 @@
       syncSave();
       setTimeout(function(){ try { nameEl.focus(); } catch(e){} }, 250);
       function close(){ try { wrap.remove(); } catch(e){} try { document.documentElement.style.overflow = ''; } catch(e){} }
+      var isFull = false;
       function full(){
+        isFull = true;
         var f = wrap.querySelector('#sz-v-form'), nt = wrap.querySelector('#sz-v-note'), ac = wrap.querySelector('#sz-v-actions'), fu = wrap.querySelector('#sz-v-full'), sb = wrap.querySelector('#sz-v-sub');
         if (f) f.style.display = 'none';
         if (nt) nt.style.display = 'none';
@@ -2340,10 +2353,7 @@
         if (sb) sb.textContent = 'التسجيل مقفول دلوقتي.';
       }
       /* لو الجهاز حاجز مكان بالفعل (إرسال فشل قبل كده) منقفلوش عليه حتى لو العدّاد وصل للسقف */
-      if (!heldSlot(openNow ? SLOT : SLOT_NOW)) {
-        if (openNow) { abGet(SLOT).then(function(n){ if (n >= CAP) full(); }); }
-        else { abGet(SLOT_NOW).then(function(n){ if (n >= CAP_NOW) full(); }); }
-      }
+      rosterCount().then(function(n){ if (n >= 0 && n >= (openNow ? CAP : CAP_NOW)) full(); });
       /* دوسة واحدة بس في المرة: لو الإيد ضغطت مرتين بسرعة، الضغطة التانية بتتجاهل لحد ما الأولى تخلص */
       var busy = false;
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
@@ -2434,12 +2444,10 @@
           var win = Date.now() >= OPEN_AT;
           var key = win ? SLOT : SLOT_NOW;
           var cap = win ? CAP : CAP_NOW;
-          var held = heldSlot(key);
-          if (held && held <= cap) { issue(); return; }
-          abClaim(key).then(function(v){
-            if (v < 0) { showErr('مش قادرين نتأكد من العدد دلوقتي. جرّب تاني بعد لحظة.'); return; }
-            if (v > cap) { busy = false; full(); return; }
-            keepSlot(key, v);
+          /* القفل على عدد الكشف، والعدّاد بيتسجل في الخلفية بس — مش هو اللي بيقفل */
+          rosterCount().then(function(n){
+            if (n >= 0 && n >= cap) { busy = false; full(); return; }
+            try { abClaim(key).catch(function(){}); } catch(e) {}
             issue();
           });
         }
