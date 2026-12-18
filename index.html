@@ -2474,8 +2474,13 @@
       p.id = 'sz-bell-panel';
       p.setAttribute('dir', 'rtl');
       p.innerHTML = '<div class="sz-bell-top"><button type="button" class="sz-bell-back" id="sz-bell-close">\u2192 رجوع</button>' +
-        '<strong>التنبيهات</strong></div><div class="sz-bell-body" id="sz-bell-body"></div>';
+        '<strong>التنبيهات</strong></div><div class="sz-bell-body" id="sz-bell-body"></div>'
+        + '<div style="padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #d7e9df;background:#fff;text-align:center">'
+        +   '<button type="button" id="sz-bell-sug" style="border:0;background:none;color:#4a6572;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer">عندك اقتراح؟ ابعتلنا</button>'
+        + '</div>';
       document.body.appendChild(p);
+      var sugBtn = p.querySelector('#sz-bell-sug');
+      if (sugBtn) sugBtn.addEventListener('click', function () { if (window.__szSugOpen) window.__szSugOpen(); });
       p.querySelector('#sz-bell-close').addEventListener('click', function () {
         p.classList.remove('is-open');
         try { document.documentElement.style.overflow = ''; } catch (e) {}
@@ -6313,32 +6318,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
 
-    window.__szSugOpen = open;
+    window.__szSugOpen = function () { try { build(); } catch (e) {} open(); };
     window.__szSugGate = gate;
     return panel;
   }
 
-  function place() {
-    if (built) return true;
-    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
-    if (!host) return false;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sz-hdr-btn sz-sug-btn';
-    btn.setAttribute('aria-label', 'اقتراحات');
-    btn.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;margin:0;font:inherit;color:#0f5132;cursor:pointer';
-    var ic = el('span', 'sz-hdr-ic');
-    ic.textContent = '\u{1F4A1}';
-    var lb = el('span', 'sz-hdr-lb');
-    lb.textContent = 'اقتراحات';
-    btn.appendChild(ic);
-    btn.appendChild(lb);
-    btn.addEventListener('click', function () { build(); window.__szSugOpen(); });
-    host.appendChild(btn);
-    built = true;
-    return true;
-  }
-
+  /* الزرار اتشال من شريط الأيقونات — الشيت بقى بيتفتح من آخر «التنبيهات» */
   [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
   setInterval(place, 2000);
 })();
