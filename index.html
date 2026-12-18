@@ -1915,6 +1915,7 @@
     /* مفتاح فورم التسجيل: حساب تاني مخصص للتسجيل بس، عشان حصة الفورم القديم ما تتاكلش */
     var REG_KEY = 'e00fa44f-47a5-4523-b526-bd51d10020ed';
     var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
+    try { loadEpochs(); } catch (e) {}
     var SLOT_STORE = 'camps3.slot.v1';
     /* كود العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده — مفيش أي حاجة للجامعة */
     var NUM_KEY = 'camps3.member.v1', NUM_SEEN = 'camps3.numseen.v1', MEMBERS_URL = './assets/members.json';
@@ -2012,6 +2013,39 @@
       } catch (e) { return Promise.reject(e); }
     }
     function codeKnown(m, hex){ return !!(m && m.by_hash && hex && m.by_hash[hex]); }
+    /* حد جهازين لكل كود: عدّاد لكل كود، والجهاز بياكل مكان مرة واحدة بس بعد دخول ناجح */
+    function codeTag(code){
+      var h = 2166136261, t = String(code || '').toUpperCase();
+      for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = (h * 16777619) & 0xFFFFFFFF; }
+      return 'dv-' + ('00000000' + (h >>> 0).toString(16)).slice(-8);
+    }
+    var SLOTS_LS = 'camps3.slots.v1', SLOTS_CK = 'szslot', DEVLIMIT_URL = './assets/devlimit.json', DEV_EPOCH = {};
+    function slotMap(){ try { return JSON.parse(ls(SLOTS_LS) || '{}') || {}; } catch (e) { return {}; } }
+    function slotSeen(h){ var m = slotMap(); if (m[h]) return true; try { return ('; ' + document.cookie).indexOf('; ' + SLOTS_CK + '=' + h) >= 0; } catch (e) { return false; } }
+    function slotMark(h){ try { var m = slotMap(); m[h] = 1; lss(SLOTS_LS, JSON.stringify(m)); } catch (e) {} try { document.cookie = SLOTS_CK + '=' + h + ';max-age=31536000;path=/;SameSite=Lax'; } catch (e) {} }
+    function loadEpochs(){
+      return fetch(DEVLIMIT_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.by_hash) DEV_EPOCH = j.by_hash; }).catch(function () {});
+    }
+    function slotTag(code, h){ var e = DEV_EPOCH[h]; return codeTag(code) + (e ? '-' + e : ''); }
+    var SLOT_MSG = 'الكود ده متسجل على جهازين. لو محتاج جهاز تالت، اطلب من صاحب المعسكر يصفّر أجهزتك.';
+    function deviceGate(code, memberHash, cb){
+      if (slotSeen(memberHash)) { cb(true); return; }
+      fetch(ABACUS_GET + slotTag(code, memberHash), { cache: 'no-store' })
+        .then(function (r) { return r.status === 404 ? { value: 0 } : r.json(); })
+        .then(function (j) {
+          var n = (j && typeof j.value === 'number') ? j.value : 0;
+          if (n >= 2) { cb(false, SLOT_MSG); return; }
+          cb(true);
+        })
+        .catch(function () { cb(true); });
+    }
+    function consumeSlot(code, memberHash){
+      if (slotSeen(memberHash)) return;
+      slotMark(memberHash);
+      try { fetch(ABACUS + slotTag(code, memberHash), { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+    }
+
     /* بصمة الاسم: الملف العام فيه بصمات أسماء بس، عشان نرفض الاسم المكرر من غير ما نخزّن أسماء مقروءة */
     var SZ_NAME_SALT = 'sz-camps-name-v1';
     function nameHash(raw){
@@ -2362,11 +2396,15 @@
             if (!m) { showErr('مش قادرين نحمّل قائمة الأكواد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             codeHash(up).then(function(h){
               if (!codeKnown(m, h)) { showErr('الكود ده مش موجود عندنا. راجعه، ولو مش فاكره اطلبه من صاحب المعسكر في جروب الواتساب.'); return; }
+              deviceGate(up, h, function (ok, why) {
+              if (!ok) { showErr(why); return; }
               saveNum(n, up);
               lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
               /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
               devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
+              consumeSlot(up, h);
               dropSlot(); close(); showNumCard(up, n);
+              });
             }).catch(function(){ showErr('مش قادرين نتحقق من الكود دلوقتي. جرّب تاني بعد لحظة.'); });
           });
           };
@@ -6369,6 +6407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       + '<div style="padding:10px 12px 0"><input id="sz-adm-q" placeholder="دوّر باسم أو كود" style="width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:1px solid #b7dcc8;border-radius:12px;font:inherit;font-size:15px;background:#fff"></div>'
       + '<div style="padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap"><input id="sz-adm-nn" placeholder="اسم الطالب" style="flex:1 1 46%;min-width:0;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #b7dcc8;border-radius:11px;font:inherit;font-size:13px;background:#fff"><input id="sz-adm-nc" placeholder="الكود XX-1234" style="flex:1 1 30%;min-width:0;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #b7dcc8;border-radius:11px;font:inherit;font-size:13px;background:#fff;direction:ltr"><button type="button" id="sz-adm-nadd" style="flex:0 0 auto;padding:0 14px;min-height:40px;border:0;border-radius:11px;background:#1e7a50;color:#fff;font:inherit;font-weight:800;font-size:13px">إضافة طالب</button></div>'
       + '<div id="sz-adm-nmsg" style="padding:4px 12px 0;font-size:12px;line-height:1.7;color:#4a6572"></div>'
+      + '<div style="padding:6px 12px 0"><button type="button" id="sz-adm-nreset" style="width:100%;padding:10px;border:1px solid #cfe5da;border-radius:11px;background:#fff;color:#0f5132;font:inherit;font-weight:800;font-size:12.5px">تصفير أجهزة الكود المكتوب فوق</button></div>'
       + '<div style="padding:8px 12px 0;display:flex;gap:8px"><button type="button" id="sz-adm-bc" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">ابعت رسالة للكل</button></div>'
       + '<div id="sz-adm-bcbox" style="padding:0 12px"></div>'
       + '<div id="sz-adm-body" style="flex:1;overflow:auto;padding:10px 12px 30px"></div>';
@@ -6378,11 +6417,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var q = p.querySelector('#sz-adm-q');
     q.addEventListener('input', function () { search(q.value); });
     p.querySelector('#sz-adm-nadd').addEventListener('click', addStudent);
+    p.querySelector('#sz-adm-nreset').addEventListener('click', resetDevices);
     search('');
   }
   /* إضافة طالب من اللوحة: نفس مسار التسجيل، والكشف بيتحدّث لوحده بعد المزامنة */
   var REGKEY = 'e00fa44f-47a5-4523-b526-bd51d10020ed';
   var addBusy = false;
+  /* تصفير أجهزة كود: بيتبعت كطلب إدارة، والمزامنة بتنشر عدّاد جديد للكود ده */
+  function resetDevices() {
+    var nc = panel.querySelector('#sz-adm-nc'), msg = panel.querySelector('#sz-adm-nmsg');
+    if (!nc || !msg) return;
+    var code = (nc.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (/^[A-Z]{2,3}[0-9]{4}$/.test(code)) code = code.replace(/^([A-Z]{2,3})([0-9]{4})$/, '$1-$2');
+    if (!/^[A-Z]{2,3}-[0-9]{4}$/.test(code)) { msg.textContent = 'اكتب الكود اللي عايز تصفّر أجهزته في خانة الكود.'; return; }
+    msg.textContent = 'ببعت طلب التصفير…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', mode: 'cors', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: REGKEY, subject: 'معسكرات المذاكرة — إدارة: تصفير أجهزة', from_name: 'معسكرات المذاكرة',
+        'الكود': code, 'الاسم': (map && map[code]) || '', 'جهاز': 'admin', 'الوقت': new Date().toISOString()
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      msg.textContent = (j && j.success) ? 'تم. أجهزة ' + code + ' هتتصفّر خلال دقايق.' : 'حصلت مشكلة في الإرسال، جرّب تاني.';
+    }).catch(function () { msg.textContent = 'مفيش نت دلوقتي، جرّب لما يرجع.'; });
+  }
   function addStudent() {
     var nn = panel.querySelector('#sz-adm-nn'), nc = panel.querySelector('#sz-adm-nc'), msg = panel.querySelector('#sz-adm-nmsg');
     if (!nn || !nc || !msg) return;
