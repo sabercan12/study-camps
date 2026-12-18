@@ -2278,6 +2278,7 @@
       return !!(firstOk && secondOk);
     }
     function ui(){
+      window.__szOpenGate = ui;   /* مدخل التسجيل الهادي من صفحة «حسابي» */
       var openNow = Date.now() >= OPEN_AT;
       var wrap = document.createElement('div');
       wrap.id = 'sz-visitor-modal';
@@ -2566,7 +2567,7 @@
       if (window.__SZ_LOCKED) return;
       countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
-      if (!saved) { setTimeout(saveLine, 700); return; }
+      if (!saved) { return; }
       /* سجل الدخول: أول فتح لكل جهاز، وبعد كده مرة كل يوم على الأكثر (عشان الإيميلات ما تتكدّسش) */
       try {
         var last = parseInt(ls(LOGAT_KEY) || '0', 10);
@@ -2586,28 +2587,6 @@
         if (!raw) devWrite(JSON.stringify({ name: saved.name || '', code: saved.code || '', ts: Date.now() }));
       });
     }
-    /* سطر هادي: التطبيق مفتوح للكل، والتسجيل اختياري — بيتعرض بس لجهاز لسه مش متسجل */
-    function saveLine(){
-      try {
-        if (document.getElementById('sz-save-line')) return;
-        var v = null;
-        try { v = JSON.parse(ls(KEY) || 'null'); } catch (e) {}
-        if (v && v.code) return;
-        var host = document.querySelector('.file-header') || document.querySelector('main') || document.body;
-        if (!host) return;
-        var b = document.createElement('div');
-        b.id = 'sz-save-line';
-        b.setAttribute('dir', 'rtl');
-        b.style.cssText = 'display:flex;align-items:center;gap:8px;background:#f4fbf7;border:1px solid #d7e9df;border-radius:12px;padding:8px 11px;margin:8px 12px;font-size:12px;line-height:1.7;color:#15352c';
-        b.innerHTML = '<div style="flex:1;min-width:0">تقدّمك محفوظ على الجهاز ده. سجّل بكود عشان يتحفظ على حسابك كمان.</div>'
-          + '<button type="button" id="sz-save-go" style="border:0;border-radius:10px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:12px;padding:8px 12px">سجّل</button>'
-          + '<button type="button" id="sz-save-x" aria-label="قفل" style="border:0;background:transparent;color:#4a6572;font-size:16px;font-weight:800;padding:0 4px;cursor:pointer">×</button>';
-        host.insertBefore(b, host.firstChild);
-        b.querySelector('#sz-save-go').addEventListener('click', function () { try { b.remove(); } catch (e) {} ui(); });
-        b.querySelector('#sz-save-x').addEventListener('click', function () { try { b.remove(); } catch (e) {} });
-      } catch (e) {}
-    }
-    window.__szSaveLine = saveLine;
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 300);
     else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 300); });
   })();
@@ -6940,9 +6919,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!myCode()) {
       var g = el('div', 'sz-pr-sec');
       var gb = el('div', 'sz-pr-gate');
-      gb.appendChild(el('div', 'g-ic', '\uD83D\uDD12'));
-      gb.appendChild(el('div', 'g-t', 'الرقم والاسم للمسجلين'));
-      gb.appendChild(el('div', 'g-b', 'اكتب كودك في التطبيق الأول — من زرار «ادخل بكود تاني» في الرئيسية — وبعد كده ارجع هنا تعدّل رقمك واسمك.'));
+      gb.appendChild(el('div', 'g-ic', '\uD83D\uDD11'));
+      gb.appendChild(el('div', 'g-t', 'تقدّمك يتحفظ على حسابك'));
+      gb.appendChild(el('div', 'g-b', 'التطبيق شغال من غير كود، وتقدّمك محفوظ على الجهاز ده. لو عايزه يتحفظ على حسابك، سجّل بكود.'));
+      var gbtn = el('button', 'sz-pr-btn', 'سجّل بكود');
+      gbtn.type = 'button';
+      gbtn.style.marginTop = '10px';
+      gbtn.addEventListener('click', function () {
+        try { panel.classList.remove('is-open'); document.documentElement.style.overflow = ''; } catch (e) {}
+        if (window.__szOpenGate) window.__szOpenGate();
+      });
+      gb.appendChild(gbtn);
       g.appendChild(gb);
       body.appendChild(g);
       return;
@@ -7019,6 +7006,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
   };
   window.__szProfilePaint = paint;
+
+  /* مدخل هادي في الهيدر: «حسابي». مش بيسأل حد على حاجة، وبيوصّل لصفحة الحساب والتسجيل بالكود. */
+  (function placeProfileBtn() {
+    var tries = 0;
+    function put() {
+      if (document.getElementById('sz-hdr-prof')) return true;
+      var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
+      if (!host) return false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'sz-hdr-prof';
+      btn.className = 'sz-hdr-btn';
+      btn.setAttribute('aria-label', 'حسابي');
+      var ic = document.createElement('span'); ic.className = 'sz-hdr-ic'; ic.textContent = '\uD83D\uDC64';
+      var lb = document.createElement('span'); lb.className = 'sz-hdr-lb'; lb.textContent = 'حسابي';
+      btn.appendChild(ic); btn.appendChild(lb);
+      btn.addEventListener('click', function () { window.__szProfileOpen(); });
+      host.appendChild(btn);
+      return true;
+    }
+    var iv = setInterval(function () { tries++; if (put() || tries > 40) clearInterval(iv); }, 250);
+    window.addEventListener('load', function () { setTimeout(put, 300); });
+  })();
 })();
 </script>
 
