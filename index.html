@@ -311,8 +311,6 @@
       /* مدخل قسم الصلاة + لينكات جروبات المذاكرة في الهيدر، وبيتبنوا تاني لو ريندر جديد مسحهم. */
       (function () {
         var LINKS = [
-          { side: 'right', href: 'https://chat.whatsapp.com/KbqrWzXuQX0Hmo3SdaDfMH?s=cl&p=a&iam=2', icon: '\u{1F4AC}', label: '\u0648\u0627\u062a\u0633\u0627\u0628', aria: '\u062c\u0631\u0648\u0628 \u0648\u0627\u062a\u0633\u0627\u0628 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
-          { side: 'right', href: 'https://t.me/+1otJrg0EUGEyMGFk', icon: '\u2708\uFE0F', label: '\u062a\u0644\u064a\u062c\u0631\u0627\u0645', aria: '\u062c\u0631\u0648\u0628 \u062a\u0644\u064a\u062c\u0631\u0627\u0645 \u0644\u0644\u0645\u0630\u0627\u0643\u0631\u0629' },
           { side: 'left', href: 'https://t.me/nurse_onee1', icon: '\u{1F399}\uFE0F', label: '\u062a\u0633\u062c\u064a\u0644\u0627\u062a', aria: '\u0642\u0646\u0627\u0629 \u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a' }
         ];
         /* سطر اللوجو هو المرجع: نفس الارتفاع ونفس السنتر، بعد ما الصورة تحمّل. */
@@ -6045,28 +6043,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
+  /* زرار «الإدارة» اتشال من شريط الأيقونات. الدخول للوحة بقى بضغطة سرية على اللوجو:
+     خمس دوسات ورا بعض في أقل من ٢.٥ ثانية — مش مكتوب في أي مكان في الشاشة. */
   function place() {
     if (built) return true;
-    var host = document.querySelector('#sz-hdr-links .sz-hdr-side:last-child') || document.querySelector('#sz-hdr-links');
-    if (!host) return false;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sz-hdr-btn';
-    btn.setAttribute('aria-label', 'الإدارة');
-    var ic = document.createElement('span'); ic.className = 'sz-hdr-ic'; ic.textContent = '\u2699\uFE0F';
-    var lb = document.createElement('span'); lb.className = 'sz-hdr-lb'; lb.textContent = 'الإدارة';
-    btn.appendChild(ic); btn.appendChild(lb);
-    btn.addEventListener('click', open);
-    host.appendChild(btn);
     built = true;
+    var taps = 0, last = 0;
+    function target(e) {
+      var t = e.target;
+      while (t && t !== document.body) {
+        if (t.id === 'sz-logo-hot' || t.classList && (t.classList.contains('cp-logo') || t.tagName === 'IMG' || t.tagName === 'H1')) return true;
+        t = t.parentElement;
+      }
+      return false;
+    }
+    document.addEventListener('click', function (e) {
+      if (!target(e)) return;
+      var now = Date.now();
+      if (now - last > 2500) taps = 0;
+      last = now;
+      taps++;
+      if (taps >= 5) { taps = 0; try { open(); } catch (err) {} }
+    }, true);
     return true;
   }
+  window.__szAdmOpen = function () { try { open(); } catch (e) {} };
   function boot() {
+    /* الضغطة السرية بتتركب على أي جهاز — عشان لو فتح اللوحة من جهاز جديد مايتقفلش بره */
+    place();
     isAdmin().then(function (ok) {
       if (!ok) return;
-      restoreKey().catch(function () { return false; }).then(function () {
-        if (!place()) { var n = 0, iv = setInterval(function () { n++; if (place() || n > 40) clearInterval(iv); }, 250); }
-      });
+      restoreKey().catch(function () { return false; });
     }).catch(function () {});
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 500);
