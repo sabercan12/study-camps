@@ -2100,28 +2100,6 @@
         }).catch(function(){});
       } catch(e){}
     }
-    /* حد جهازين لكل كود: عدّاد على abacus لكل كود، والجهاز بيزوّده مرة واحدة بس */
-    function codeTag(code){
-      var h = 2166136261, t = String(code || '').toUpperCase();
-      for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = (h * 16777619) & 0xFFFFFFFF; }
-      return 'dv-' + ('00000000' + (h >>> 0).toString(16)).slice(-8);
-    }
-    var DEVICE_RESETS = {"aefd58693aa789b7e8dcc30c68955613a5da67eb0e1f62b9e7e06de6175c622d":"dv-r-856c2725bfc8742e8c2f86fd5b4a1709","2026932f53e3318f66e7fdc4eb14261f6135abf75478938753fa47205d004493":"dv-r-af59d1bc9381e04f1ce9fcef9e31e173"};
-    function deviceGate(code, memberHash, cb){
-      var up = String(code || '').toUpperCase();
-      var mine = myNum();
-      if (mine && String(mine.code || '').toUpperCase() === up) { cb(true); return; }
-      var tag = DEVICE_RESETS[memberHash] || codeTag(up);
-      fetch('https://abacus.jasoncameron.dev/get/saber-camps/' + tag, { cache: 'no-store' })
-        .then(function(r){ return r.json(); })
-        .then(function(j){
-          var n = (j && typeof j.value === 'number') ? j.value : 0;
-          if (n >= 2) { cb(false, 'الكود ده اتفتح على جهازين خلاص. لو إنت صاحبه ومحتاج جهاز تالت، اطلبه من صاحب المعسكر.'); return; }
-          fetch('https://abacus.jasoncameron.dev/hit/saber-camps/' + tag, { cache: 'no-store' }).catch(function(){});
-          cb(true);
-        })
-        .catch(function(){ cb(true); });
-    }
     function freshCode(m, name, cb){
       var tries = 0;
       function step(){
@@ -2388,15 +2366,12 @@
             if (!m) { showErr('مش قادرين نحمّل قائمة الأكواد دلوقتي. جرّب تاني بعد لحظة.'); return; }
             codeHash(up).then(function(h){
               if (!codeKnown(m, h)) { showErr('الكود ده مش موجود عندنا. راجعه، ولو مش فاكره اطلبه من صاحب المعسكر في جروب الواتساب.'); return; }
-              deviceGate(up, h, function(ok, why){
-                if (!ok) { showErr(why); return; }
-                saveNum(n, up);
-                lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
-                /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
-                devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
-                logEntry(n, up);
-                dropSlot(); close(); showNumCard(up, n);
-              });
+              saveNum(n, up);
+              lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
+              /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
+              devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
+              logEntry(n, up);
+              dropSlot(); close(); showNumCard(up, n);
             }).catch(function(){ showErr('مش قادرين نتحقق من الكود دلوقتي. جرّب تاني بعد لحظة.'); });
           });
           };
