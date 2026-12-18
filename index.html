@@ -1985,31 +1985,19 @@
     }
     window.__szDevId = devId;
     function showNumCard(code, name){
+      /* تأكيد الدخول بس — الكود مابقاش بيتعرض على الشاشة */
       var old = document.getElementById('sz-num-card');
       if (old) old.remove();
       var w = document.createElement('div');
       w.id = 'sz-num-card';
       w.setAttribute('dir','rtl');
       w.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,40,32,.5);font-family:inherit';
-      w.innerHTML = '<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
-        + '<div style="font-size:12.5px;font-weight:700;color:#4a6572">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
-        + '<div style="font-size:12.5px;color:#4a6572;margin-top:6px">ده كودك في المعسكر</div>'
-        + '<div style="font-size:32px;font-weight:800;color:#0f5132;direction:ltr;letter-spacing:3px;margin:10px 0 4px">' + String(code) + '</div>'
-        + '<div style="font-size:11.5px;line-height:1.8;color:#4a6572">احفظه عندك — من المرة الجاية هتدخل بالاسم والكود ده، وهو اللي هتعرفه عنك في المعسكر.</div>'
-        + '<div style="display:flex;gap:8px;margin-top:14px">'
-        +   '<button id="sz-num-copy" type="button" style="flex:1;padding:11px;border:1px solid #cfe5da;border-radius:12px;background:#f4fbf7;color:#0f5132;font:inherit;font-weight:800;font-size:13px">انسخ الكود</button>'
-        +   '<button id="sz-num-ok" type="button" style="flex:1;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
-        + '</div></div>';
+      w.innerHTML = '<div style="width:100%;max-width:320px;background:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)">'
+        + '<div style="font-size:15px;font-weight:800;color:#0f5132">' + (name ? ('أهلاً ' + name) : 'أهلاً بيك') + '</div>'
+        + '<div style="font-size:12px;line-height:1.9;color:#4a6572;margin-top:8px">دخلت على حسابك. تقدّمك بقى يتحفظ عليه.</div>'
+        + '<button id="sz-num-ok" type="button" style="width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px">تمام</button>'
+        + '</div>';
       document.body.appendChild(w);
-      var txt = String(code);
-      w.querySelector('#sz-num-copy').addEventListener('click', function(){
-        var b = this;
-        function done(){ b.textContent = 'اتنسخ ✓'; }
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(done); return; }
-        } catch(e){}
-        try { var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch(e){}
-      });
       w.querySelector('#sz-num-ok').addEventListener('click', function(){ w.remove(); });
     }
     var SZ_CLOSED = 'التسجيل مقفول دلوقتي — مفيش تسجيل جديد. لو إنت سجّلت قبل كده ادخل بكودك.';
@@ -2024,7 +2012,7 @@
     var SZ_FULL = 'التسجيل مقفول دلوقتي — مش بنقبل تسجيل جديد دلوقتي. لو سجلت قبل كده ادخل بكودك.';
     var SZ_CLOSED_SUB = 'التسجيل مقفول دلوقتي. الكارت مفتوح للي سجّلوا قبل كده بس.';
     /* التسجيل الجديد مقفول بأمر صاحب المعسكر — الدخول بالكود شغال زي ما هو */
-    var SZ_REG_OPEN = true;
+    var SZ_REG_OPEN = false;   /* مفيش تسجيل جديد من التطبيق خلاص: الشيت بيدخل بالكود بس */
     var SZ_REG_CLOSED = 'التسجيل مقفول دلوقتي. اللي سجل قبل كده بس هو اللي بيدخل، باسمه وكوده.';
     var SZ_OPEN_SUB = 'التسجيل مفتوح دلوقتي. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
     var SZ_NOW_SUB = 'التسجيل مفتوح دلوقتي. أول مرة؟ اسمك بس وهنطلعلك كود. سجلت قبل كده؟ اسمك وكودك.';
@@ -2288,15 +2276,11 @@
       wrap.innerHTML = ''
         + '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden">'
         +   '<div style="background:#0f5132;color:#fff;padding:16px 18px">'
-        +     '<div style="font-size:16px;font-weight:800">أهلاً بيك في معسكرات المذاكرة</div>'
-        +     '<div id="sz-v-sub" style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">' + (SZ_REG_OPEN ? (openNow ? SZ_OPEN_SUB : SZ_NOW_SUB) : SZ_REG_CLOSED) + '</div>'
+        +     '<div style="font-size:16px;font-weight:800">ادخل بكودك</div>'
+        +     '<div id="sz-v-sub" style="font-size:11.5px;opacity:.85;margin-top:4px;line-height:1.7">الكود بيفتح حسابك ويتحفظ عليه تقدّمك. مفيش تسجيل جديد — الكود من صاحب المعسكر.</div>'
         +     '<div id="sz-v-social" style="display:none;margin-top:9px;font-size:11.5px;font-weight:800;line-height:1.75;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px;width:fit-content;max-width:100%"></div>'
         +   '</div>'
         +   '<div id="sz-v-form" style="padding:16px 18px 6px">'
-        +     '<div id="sz-v-mode" style="display:flex;gap:8px;margin-bottom:14px">'
-        +       '<button id="sz-v-m-ret" type="button" style="flex:1;padding:9px 6px;border:1.5px solid #0f5132;border-radius:11px;background:#0f5132;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer">عندي كود</button>'
-        +       '<button id="sz-v-m-new" type="button" style="flex:1;padding:9px 6px;border:1.5px solid #cfe5da;border-radius:11px;background:#fff;color:#1e7a50;font:inherit;font-size:12px;font-weight:800;cursor:pointer">أول مرة أسجل</button>'
-        +     '</div>'
         +     '<label style="display:block;font-size:11.5px;font-weight:700;color:#0f5132;margin-bottom:5px">الاسم</label>'
         +     '<input id="sz-v-name" type="text" autocomplete="name" placeholder="اسمك" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d7e5dd;border-radius:11px;font-size:14px;font-family:inherit;margin-bottom:12px">'
         +     '<div id="sz-v-codebox">'
@@ -2318,7 +2302,7 @@
       var nameEl = wrap.querySelector('#sz-v-name');
       var idEl = wrap.querySelector('#sz-v-id');
       var errEl = wrap.querySelector('#sz-v-err');
-      /* مسارين واضحين: عندي كود (الاسم + الكود) / أول مرة أسجل (الاسم بس) */
+      /* مسار واحد بس: عندي كود (الاسم + الكود). مفيش تسجيل جديد من التطبيق. */
       var mode = 'ret';
       var codeBox = wrap.querySelector('#sz-v-codebox');
       var noteEl = wrap.querySelector('#sz-v-note');
@@ -2384,7 +2368,6 @@
           }
         }
       });
-      rosterCount().then(function(n){ if (n >= 0 && n >= (openNow ? CAP : CAP_NOW)) full(); });
       /* دوسة واحدة بس في المرة: لو الإيد ضغطت مرتين بسرعة، الضغطة التانية بتتجاهل لحد ما الأولى تخلص */
       var busy = false;
       wrap.querySelector('#sz-v-save').addEventListener('click', function(){
@@ -2419,7 +2402,7 @@
             }).catch(function () { showErr('مش قادر أفتح دلوقتي. جرّب تاني.'); });
             return;
           }
-          if (!i) { showErr(SZ_REG_OPEN ? 'اكتب كودك. لو أول مرة تسجل، اختار «أول مرة أسجل» فوق.' : 'اكتب كودك.'); return; }
+          if (!i) { showErr('اكتب كودك. لو مش معاك كود، اطلبه من صاحب المعسكر.'); return; }
           /* الكود بيتقبل بشرطة أو من غيرها، وبمسافات أو من غيرها */
           var up = i.toUpperCase().replace(/[^A-Z0-9]/g, '');
           if (/^[A-Z]{2,3}[0-9]{4}$/.test(up)) up = up.replace(/^([A-Z]{2,3})([0-9]{4})$/, '$1-$2');
@@ -2452,79 +2435,8 @@
           goEntry();
           return;
         }
-        i = '';
-        if (busy) return;
-        busy = true;
-        errEl.style.display = 'none';
-        var d = device(), newId = '';
-        function done(){
-          lss(KEY, JSON.stringify({name:n, code:code, id:(newId||code), ts:Date.now()}));
-          saveNum(n, code);
-          devWrite(JSON.stringify({ name: n, code: code, ts: Date.now(), reg: 1 }));
-          dropSlot(); close(); showNumCard(code, n);
-        }
-        function send(){
-          geo(function(g){
-            var payload = {
-              name: n, code: code, device: d,
-              country: (g&&g.country)||'', cc: (g&&g.cc)||'',
-              time: new Date().toISOString(), v: 1
-            };
-            fetch('https://api.web3forms.com/submit', {
-              method:'POST', mode:'cors', cache:'no-store',
-              headers:{'Content-Type':'application/json','Accept':'application/json'},
-              body: JSON.stringify({
-                access_key: REG_KEY, subject:'معسكرات المذاكرة — زائر جديد', from_name:'معسكرات المذاكرة',
-                'الاسم': n, 'الكود': code, 'الجهاز': d,
-                'الدولة': (g&&g.country)||'', 'كود الدولة': (g&&g.cc)||'',
-                'الوقت': new Date().toISOString()
-              })
-            }).then(function(r){ return r.json(); }).then(function(j){
-              if (j && j.success) { done(); }
-              else { showErr('حصلت مشكلة في الإرسال، جرّب تاني.'); }
-            }).catch(function(){
-              showErr('حصلت مشكلة في الإرسال، جرّب تاني.');
-            });
-          });
-        }
-        function issue(){
-          /* الكود بقى بيتولد على السيرفر، والملف العام مابقاش فيه أي بصمات */
-          busy = true;
-          api('/claim', { name: n, device: devId() }).then(function (r) {
-            if (!r || !r.ok) {
-              busy = false;
-              if (r && r.reason === 'name') showErr('الاسم ده مسجل عندنا بالفعل. اكتب اسمك كامل بتلاتة أو أربعة مقاطع (الاسم واسم الأب والجد والعيلة) عشان نعرف نفرّق بينك وبين اللي بنفس الاسم.');
-              else if (r && r.reason === 'net') showErr('مفيش نت دلوقتي. جرّب لما يرجع.');
-              else showErr('مش قادر أسجل دلوقتي. جرّب تاني بعد لحظة.');
-              return;
-            }
-            code = r.code; newId = r.id || '';
-            send();
-          });
-        }
-        function claimAndSend(){
-          var win = Date.now() >= OPEN_AT;
-          var key = win ? SLOT : SLOT_NOW;
-          var cap = win ? CAP : CAP_NOW;
-          /* القفل على عدد الكشف، والعدّاد بيتسجل في الخلفية بس — مش هو اللي بيقفل */
-          rosterCount().then(function(n){
-            if (n >= 0 && n >= cap) { busy = false; full(); return; }
-            try { abClaim(key).catch(function(){}); } catch(e) {}
-            issue();
-          });
-        }
-        /* جهاز واحد = تسجيل واحد: بنتأكد من بصمة الجهاز قبل أي حجز مكان */
-        devRead(function(raw){
-          var mark = devParsed(raw);
-          /* جهاز واحد = حساب واحد: بنقفل التسجيل بس لو الجهاز ده هو اللي سجل قبل كده */
-          if (mark && mark.reg) {
-            busy = false;
-            showErr('الجهاز ده عليه حساب بالفعل. ادخل بكودك من «عندي كود».');
-            if (noteEl) noteEl.textContent = 'الجهاز ده عليه حساب بالفعل. ادخل من «عندي كود».';
-            return;
-          }
-          claimAndSend();
-        });
+        showErr('مفيش تسجيل جديد. لو معاك كود، اكتب اسمك وكودك.');
+        busy = false;
       });
     }
     /* التسجيل على الجهاز من غير كود: منبعتش دخول فاضي، بنسأله عن كوده في كارت صغير */
@@ -6711,44 +6623,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.__szAvatar = avatar;
   window.__szMeRefresh = function () { var o = document.getElementById('sz-me-card'); if (o) o.remove(); card(); };
 
-  /* كارت حسابي في الرئيسية: أفاتار + الاسم + الكود */
-  function card() {
-    /* ممنوع نعمل الصندوق بنفسنا: التطبيق هو اللي بيحدد مكانه (__szHomeBox بينشئه في
-       المكان الغلط لو نُدِس قبل ما الرئيسية تخلص). بنستنى الصندوق بتاعه بس. */
-    var host = document.getElementById('sz-home-cards');
-    if (!host) return false;
-    var v = me();
-    var old = document.getElementById('sz-me-card');
-    if (!v) { if (old) old.remove(); return true; }
-    if (old && old.getAttribute('data-for') === (v.name + '|' + (v.code || ''))) return true;
-    if (old) old.remove();
-    var c = document.createElement('div');
-    c.id = 'sz-me-card';
-    c.style.order = '0';
-    c.setAttribute('data-for', v.name + '|' + (v.code || ''));
-    c.appendChild(avatar(v.name, v.code || v.name, 'sz-av-lg'));
-    var tx = document.createElement('div');
-    tx.className = 'me-tx';
-    var n = document.createElement('strong');
-    n.className = 'me-n';
-    n.textContent = v.name;
-    var s = document.createElement('span');
-    s.className = 'me-c';
-    if (v.code) { s.innerHTML = 'كودك: <b>' + String(v.code).replace(/[<>&]/g, '') + '</b>'; }
-    else { s.textContent = 'لسه من غير كود — اكتب كودك عشان حسابك يبقى واحد على كل الأجهزة.'; }
-    tx.appendChild(n); tx.appendChild(s);
-    c.appendChild(tx);
-    var go = document.createElement('span');
-    go.className = 'me-go';
-    go.textContent = '\u2039';
-    c.appendChild(go);
-    c.addEventListener('click', function () { if (window.__szProfileOpen) window.__szProfileOpen(); });
-    host.insertBefore(c, host.firstChild);
-    return true;
-  }
-
-
-
+  /* كارت الحساب اتشال من الرئيسية: مفيش اسم ولا كود بيتعرض هناك. الحساب مكانه «حسابي» في شريط الأيقونات. */
+  function card() { var old = document.getElementById('sz-me-card'); if (old) old.remove(); return true; }
   function tick() { try { card(); } catch (e) {} }
   [600, 1400, 2600, 5000, 9000].forEach(function (ms) { setTimeout(tick, ms); });
   setInterval(tick, 2500);
@@ -6921,9 +6797,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var g = el('div', 'sz-pr-sec');
       var gb = el('div', 'sz-pr-gate');
       gb.appendChild(el('div', 'g-ic', '\uD83D\uDD11'));
-      gb.appendChild(el('div', 'g-t', 'تقدّمك يتحفظ على حسابك'));
-      gb.appendChild(el('div', 'g-b', 'التطبيق شغال من غير كود، وتقدّمك محفوظ على الجهاز ده. لو عايزه يتحفظ على حسابك، سجّل بكود.'));
-      var gbtn = el('button', 'sz-pr-btn', 'سجّل بكود');
+      gb.appendChild(el('div', 'g-t', 'معاك كود؟'));
+      gb.appendChild(el('div', 'g-b', 'التطبيق شغال من غير كود، وتقدّمك محفوظ على الجهاز ده. لو معاك كود من صاحب المعسكر، ادخل بيه عشان تقدّمك يتحفظ على حسابك.'));
+      var gbtn = el('button', 'sz-pr-btn', 'ادخل بكود');
       gbtn.type = 'button';
       gbtn.style.marginTop = '10px';
       gbtn.addEventListener('click', function () {
