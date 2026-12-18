@@ -5566,7 +5566,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 
 <script>
-/* ===== تقدّم الطالب: الجهاز بيبعت عدده للمخزن اللي بنستخدمه أصلاً (نفس الويب هوكس بتاع الدخول) ===== */
+/* ===== تقدّم الطالب: الجهاز المسجل بيبعت تقدمه للسيرفر، واللوحة بتقراه من progress.json ===== */
 (function () {
   var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var MEM = 'camps3.member.v1', CAMPS = 'camps3.camps.v1', DONE = 'camps2.done.v1', QB = 'sz.qbank.done.v1',
@@ -5603,7 +5603,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   /* ===== البعث: التقدم بيتبعت لحساب الطالب على السيرفر — للمسجلين بس (اللي عندهم كود) =====
      مش بيتبعت غير لما يحصل تغيير، وبحد أقصى مرة كل 20 دقيقة، عشان مفيش زحمة على البريد. */
-  var WEB3 = 'https://api.web3forms.com/submit';
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var pushing = false;
   function account() {
     var m = js(MEM, null);
@@ -5623,22 +5623,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (pushing) return;
     pushing = true;
-    var body = {
-      access_key: KEY3, subject: 'معسكرات المذاكرة — تقدم', from_name: 'معسكرات المذاكرة',
-      'الاسم': a.name || '', 'الكود': a.code || '', 'الجهاز': devId(),
-      'المعسكر_الحالي': snap.a || '',
-      'المعسكرات': (snap.c || []).map(function (x) { return x[0] + '|' + x[2] + '/' + x[1]; }).join('; '),
-      'المحاضرات': String(snap.n || 0),
-      'اللي_خلص': (snap.done || []).join(','),
-      'بنك_الأسئلة': String(snap.qb || 0),
-      'الوقت': new Date().toISOString()
-    };
+    var body = { code: a.code, ts: new Date().toISOString(), p: snap };
     try {
-      fetch(WEB3, { method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      fetch(AUTH + '/prog', { method: 'POST', mode: 'cors', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.success) lss(SYNC, JSON.stringify({ h: sig, ts: now })); pushing = false; })
+        .then(function (j) { if (j && j.ok) lss(SYNC, JSON.stringify({ h: sig, ts: now })); pushing = false; })
         .catch(function () { pushing = false; });
     } catch (e) { pushing = false; }
   }
