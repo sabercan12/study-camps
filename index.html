@@ -2436,6 +2436,7 @@
               }
               saveNum(r.name || n, up);
               lss(KEY, JSON.stringify({ name: r.name || n, code: up, id: r.id || '', ts: Date.now() }));
+              try { if (window.__szProgPush) setTimeout(function () { window.__szProgPush(true); }, 1200); } catch (e) {}
               /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
               devWrite(JSON.stringify({ name: n, code: up, ts: Date.now(), reg: (function(){ var m = devParsed(ls(DEV_LS) || ''); return (m && m.reg) ? 1 : 0; })() }));
               dropSlot(); close(); showNumCard(up, n);
@@ -5600,6 +5601,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (qb) { try { qbn = Object.keys(qb).filter(function (k) { return qb[k]; }).length; } catch (e) { qbn = 0; } }
     return { c: camps, a: activeName, done: all.slice(0, 400), qb: qbn, n: all.length, t: Object.keys(seen).length };
   }
+  /* ===== البعث: التقدم بيتبعت لحساب الطالب على السيرفر — للمسجلين بس (اللي عندهم كود) =====
+     مش بيتبعت غير لما يحصل تغيير، وبحد أقصى مرة كل 20 دقيقة، عشان مفيش زحمة على البريد. */
+  var WEB3 = 'https://api.web3forms.com/submit';
+  var pushing = false;
+  function account() {
+    var m = js(MEM, null);
+    if (m && m.code) return m;
+    var v = js('camps3.visitor.v1', null);
+    if (v && v.code) return v;
+    return null;
+  }
+  function push(force) {
+    var a = account();
+    if (!a || !a.code) return;                 /* من غير كود: مفيش حساب، مفيش بعث */
+    var snap = snapshot(), sig = JSON.stringify(snap);
+    var st = js(SYNC, null) || {}, now = Date.now();
+    if (!force) {
+      if (now - (st.ts || 0) < 60 * 1000) return;                       /* مش أكتر من مرة في الدقيقة */
+      if (st.h === sig && now - (st.ts || 0) < 20 * 60 * 1000) return;  /* نفس الأرقام ولسه قريب */
+    }
+    if (pushing) return;
+    pushing = true;
+    var body = {
+      access_key: KEY3, subject: 'معسكرات المذاكرة — تقدم', from_name: 'معسكرات المذاكرة',
+      'الاسم': a.name || '', 'الكود': a.code || '', 'الجهاز': devId(),
+      'المعسكر_الحالي': snap.a || '',
+      'المعسكرات': (snap.c || []).map(function (x) { return x[0] + '|' + x[2] + '/' + x[1]; }).join('; '),
+      'المحاضرات': String(snap.n || 0),
+      'اللي_خلص': (snap.done || []).join(','),
+      'بنك_الأسئلة': String(snap.qb || 0),
+      'الوقت': new Date().toISOString()
+    };
+    try {
+      fetch(WEB3, { method: 'POST', mode: 'cors', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.success) lss(SYNC, JSON.stringify({ h: sig, ts: now })); pushing = false; })
+        .catch(function () { pushing = false; });
+    } catch (e) { pushing = false; }
+  }
+  window.__szProgPush = push;
+  setTimeout(function () { push(false); }, 5000);
+  setInterval(function () { push(false); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) push(false); });
+  window.addEventListener('pagehide', function () { push(false); });
   window.__szProgSnapshot = snapshot;   /* للاختبار بس */
 })();
 </script>
