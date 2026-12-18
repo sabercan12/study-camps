@@ -2401,7 +2401,7 @@
               saveNum(n, up);
               lss(KEY, JSON.stringify({ name: n, code: up, id: up, ts: Date.now() }));
               /* الدخول بكود صحيح بيعلّم الجهاز كمان، فلو حد مسح بياناته ورجع بكوده الجهاز يترصد */
-              devWrite(JSON.stringify({ name: n, code: up, ts: Date.now() }));
+              devWrite(JSON.stringify({ name: n, code: up, ts: Date.now(), reg: (function(){ var m = devParsed(ls(DEV_LS) || ''); return (m && m.reg) ? 1 : 0; })() }));
               consumeSlot(up, h);
               dropSlot(); close(); showNumCard(up, n);
               });
@@ -2424,7 +2424,7 @@
         function done(){
           lss(KEY, JSON.stringify({name:n, code:code, id:code, ts:Date.now()}));
           saveNum(n, code);
-          devWrite(JSON.stringify({ name: n, code: code, ts: Date.now() }));
+          devWrite(JSON.stringify({ name: n, code: code, ts: Date.now(), reg: 1 }));
           dropSlot(); close(); showNumCard(code, n);
         }
         function send(){
@@ -2469,11 +2469,12 @@
         /* جهاز واحد = تسجيل واحد: بنتأكد من بصمة الجهاز قبل أي حجز مكان */
         devRead(function(raw){
           var mark = devParsed(raw);
-          if (mark) {
+          /* جهاز واحد = حساب واحد: بنقفل التسجيل بس لو الجهاز ده هو اللي سجل قبل كده */
+          if (mark && mark.reg) {
             busy = false;
             var extra = mark.code ? (' كودك: ' + mark.code + ' — ادخل بيه من «عندي كود».') : '';
-            showErr('انت مسجل بالفعل من الجهاز ده. ادخل بكودك.' + extra);
-            if (noteEl) noteEl.textContent = 'الجهاز ده عليه تسجيل بالفعل. ادخل من «عندي كود» بالاسم والكود.';
+            showErr('الجهاز ده عليه حساب بالفعل. ادخل بكودك من «عندي كود».' + extra);
+            if (noteEl) noteEl.textContent = 'الجهاز ده عليه حساب بالفعل. ادخل من «عندي كود» بالاسم والكود.';
             return;
           }
           loadMembers(function(m){
