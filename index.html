@@ -6680,9 +6680,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var i = 0; i < EXAMS.length; i++) { if (Date.parse(EXAMS[i].iso) > now()) return i; }
     return -1;
   }
+  /* عدد الأيام بيتحسب بالتقويم بتاع القاهرة، مش بتقسيم الساعات:
+     لو الامتحان الساعة ١ الضهر بعد ٨ أيام، الساعات هتطلع ٨ أيام وكام ساعة،
+     والـ ceil كان بيحوّلها ٩. بنقارن تاريخ اليوم بتاريخ يوم الامتحان. */
+  function cairoDay(ms) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  }
   function daysLeft(i) {
-    var ms = Date.parse(EXAMS[i].iso) - now();
-    var d = Math.ceil(ms / 86400000);
+    var a = cairoDay(Date.parse(EXAMS[i].iso)), b = cairoDay(now());
+    var d = Math.round((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000);
     if (d <= 0) return 'النهاردة';
     if (d === 1) return 'بكرة';
     if (d === 2) return 'بعد\u00a0بكرة';
