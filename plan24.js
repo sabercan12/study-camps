@@ -230,7 +230,7 @@
     var doneN = d.blocks.filter(function (b) { return t[b.id]; }).length;
     var card = document.createElement('div');
     card.id = CARD_ID;
-    card.innerHTML = '<div class="p24-h"><strong>⚡ خطة 24 ساعة</strong><span class="p24-n">' + (d.inExam ? 'امتحان النهاردة' : 'امتحان بكرة') + '</span></div>'
+    card.innerHTML = '<div class="p24-h"><strong>⚡ ' + (d.hoursLeft > 24 && !d.inExam ? 'خطة آخر يوم' : 'خطة 24 ساعة') + '</strong><span class="p24-n">' + (d.inExam ? 'امتحان النهاردة' : 'امتحان بكرة') + '</span></div>'
       + '<div class="p24-cd">' + countdown(d) + '</div>'
       + '<div class="p24-bar"><i style="width:' + (d.blocks.length ? Math.round(doneN / d.blocks.length * 100) : 0) + '%"></i></div>'
       + '<div class="p24-meta">' + d.subject + ' · ' + arDate(d.examISO) + ' · خلصت ' + arNum(doneN) + ' من ' + arNum(d.blocks.length) + ' ساعات</div>'
