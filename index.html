@@ -6000,6 +6000,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   #sz-fbq .szfq-b.on{background:#0f5132;border-color:#0f5132;color:#fff;font-weight:800}
   html[data-sz-theme="dark"] #sz-fbq .szfq-b{background:#1e3a2c;border-color:#2f5643;color:#d9ede2}
   html[data-sz-theme="dark"] #sz-fbq .szfq-b.on{background:#2f7a55;border-color:#2f7a55;color:#fff}
+  #sz-fbq .szfq-dw{margin:0 0 10px}
+  #sz-fbq .szfq-d{width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;padding:9px 11px;
+    font:inherit;font-size:13px;background:#fff;color:inherit;resize:vertical;min-height:58px}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-d{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
   #sz-fbq .szfq-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
   html[data-sz-theme="dark"] #sz-fbq .szfq-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
@@ -6017,8 +6021,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = 'camps-v440';
-  var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
+  var BUILD = 'camps-v441';
+  var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
+  var DEV = '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -6066,13 +6071,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     w.setAttribute('aria-modal', 'true');
     w.innerHTML = '<div class="szfq-c">' +
       '<div class="szfq-t">\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643\u061f</div>' +
-      '<div class="szfq-h">\u0627\u062e\u062a\u0627\u0631 \u0648\u0627\u062d\u062f \u0645\u0646 \u0627\u0644\u062a\u0644\u0627\u062a\u0629 \u0623\u0648 \u0627\u0643\u062a\u0628 \u0633\u0637\u0631 \u0628\u0631\u0623\u064a\u0643\u060c \u0648\u0628\u0639\u062f\u064a\u0646 \u062a\u062f\u062e\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642.</div>' +
+      '<div class="szfq-h">\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0645\u0646 \u0627\u0644\u0623\u0631\u0628\u0639\u0629\u060c \u0648\u0628\u0639\u062f\u064a\u0646 \u062a\u062f\u062e\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642.</div>' +
       '<div class="szfq-row">' +
       '<button class="szfq-b" type="button" data-c="0">' + CHOICES[0] + '</button>' +
       '<button class="szfq-b" type="button" data-c="1">' + CHOICES[1] + '</button>' +
       '<button class="szfq-b" type="button" data-c="2">' + CHOICES[2] + '</button>' +
+      '<button class="szfq-b" type="button" data-c="3">' + CHOICES[3] + '</button>' +
       '</div>' +
-      '<input class="szfq-n" type="text" maxlength="140" placeholder="\u0627\u0643\u062a\u0628 \u0631\u0623\u064a\u0643 \u0641\u064a \u0633\u0637\u0631 (\u0623\u0648 \u0627\u062e\u062a\u0627\u0631 \u0645\u0646 \u0641\u0648\u0642)" />' +
+      '<div class="szfq-dw" style="display:none">' +
+      '<textarea class="szfq-d" rows="2" maxlength="200" placeholder="\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631\u061f"></textarea>' +
+      '</div>' +
+      '<input class="szfq-n" type="text" maxlength="140" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
       '<div class="szfq-e"></div>' +
       '<button class="szfq-s" type="button" disabled>\u0625\u0631\u0633\u0627\u0644</button>' +
       '</div>';
@@ -6080,10 +6089,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     card = w;
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
     var inp = w.querySelector('.szfq-n');
+    var devW = w.querySelector('.szfq-dw');
+    var dev = w.querySelector('.szfq-d');
     var btn = w.querySelector('.szfq-s');
     var err = w.querySelector('.szfq-e');
+    function isDev() { return chosen === DEV; }
     function refresh() {
-      var ok = !!chosen || String(inp.value || '').trim().length > 0;
+      var ok;
+      if (isDev()) ok = String(dev.value || '').trim().length > 0;
+      else ok = !!chosen || String(inp.value || '').trim().length > 0;
       btn.disabled = !ok;
       if (ok) err.textContent = '';
     }
@@ -6092,13 +6106,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         chosen = CHOICES[+b.getAttribute('data-c')] || '';
         Array.prototype.forEach.call(w.querySelectorAll('.szfq-b'), function (o) { o.className = 'szfq-b'; });
         b.className = 'szfq-b on';
+        devW.style.display = isDev() ? 'block' : 'none';
+        inp.style.display = isDev() ? 'none' : 'block';
         refresh();
+        if (isDev()) setTimeout(function () { try { dev.focus(); } catch (e) {} }, 30);
       };
     });
     inp.oninput = refresh;
+    dev.oninput = refresh;
     inp.onkeydown = function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); };
     btn.onclick = function () {
-      var n = String(inp.value || '').trim().slice(0, 140);
+      var n = String(isDev() ? dev.value : inp.value || '').trim().slice(0, 200);
+      if (isDev() && !n) { err.textContent = '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631'; return; }
       if (!chosen && !n) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0623\u0648 \u0627\u0643\u062a\u0628 \u0633\u0637\u0631 \u0628\u0631\u0623\u064a\u0643'; return; }
       var p = { d: devId(), ts: new Date().toISOString(), v: BUILD, c: chosen, n: n, k: myCode() };
       lss(KEY, JSON.stringify({ done: 1, c: chosen, n: n, ts: p.ts }));
