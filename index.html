@@ -6136,9 +6136,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = 'camps-v450';
+  var BUILD = 'camps-v451';
   var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
   var DEV = '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631';
+  var BAD = '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a';
+  var DEV_PH = '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631\u061f';
+  var BAD_PH = '\u0625\u064a\u0647 \u0645\u0634\u0643\u0644\u062a\u0643 \u0645\u0639 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u061f';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -6210,9 +6213,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var btn = w.querySelector('.szfq-s');
     var err = w.querySelector('.szfq-e');
     function isDev() { return chosen === DEV; }
+    /* الردود السلبية («محتاج تطوير» و«مش فادني») لازم معاها كلام — مفيش إرسال من غير سبب */
+    function needBox() { return chosen === DEV || chosen === BAD; }
+    function boxPrompt() { return chosen === BAD ? BAD_PH : DEV_PH; }
     function refresh() {
       var ok;
-      if (isDev()) ok = String(dev.value || '').trim().length > 0;
+      if (needBox()) ok = String(dev.value || '').trim().length > 0;
       else ok = !!chosen || String(inp.value || '').trim().length > 0;
       btn.disabled = !ok;
       if (ok) err.textContent = '';
@@ -6222,18 +6228,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         chosen = CHOICES[+b.getAttribute('data-c')] || '';
         Array.prototype.forEach.call(w.querySelectorAll('.szfq-b'), function (o) { o.className = 'szfq-b'; });
         b.className = 'szfq-b on';
-        devW.style.display = isDev() ? 'block' : 'none';
-        inp.style.display = isDev() ? 'none' : 'block';
+        devW.style.display = needBox() ? 'block' : 'none';
+        inp.style.display = needBox() ? 'none' : 'block';
+        if (needBox()) { dev.setAttribute('placeholder', boxPrompt()); dev.value = ''; }
         refresh();
-        if (isDev()) setTimeout(function () { try { dev.focus(); } catch (e) {} }, 30);
+        if (needBox()) setTimeout(function () { try { dev.focus(); } catch (e) {} }, 30);
       };
     });
     inp.oninput = refresh;
     dev.oninput = refresh;
     inp.onkeydown = function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); };
     btn.onclick = function () {
-      var n = String(isDev() ? dev.value : inp.value || '').trim().slice(0, 200);
-      if (isDev() && !n) { err.textContent = '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631'; return; }
+      var n = String(needBox() ? dev.value : inp.value || '').trim().slice(0, 200);
+      if (needBox() && !n) { err.textContent = chosen === BAD ? '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0645\u0634\u0643\u0644\u062a\u0643 \u0645\u0639 \u0627\u0644\u062a\u0637\u0628\u064a\u0642' : '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631'; return; }
       if (!chosen && !n) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0623\u0648 \u0627\u0643\u062a\u0628 \u0633\u0637\u0631 \u0628\u0631\u0623\u064a\u0643'; return; }
       var p = { d: devId(), ts: new Date().toISOString(), v: BUILD, c: chosen, n: n, k: myCode() };
       lss(KEY, JSON.stringify({ done: 1, c: chosen, n: n, ts: p.ts }));
