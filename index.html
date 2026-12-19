@@ -5985,5 +5985,93 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 
+<style>
+  /* كارت السؤال عن الاستخدام: صغير تحت، وما بيوقفش التطبيق */
+  #sz-fbq{position:fixed;left:12px;right:12px;bottom:14px;z-index:9000;max-width:430px;margin:0 auto;
+    background:#fff;border:1px solid #cfe5da;border-radius:16px;box-shadow:0 10px 28px rgba(15,81,50,.18);
+    padding:12px 14px;box-sizing:border-box;font-family:inherit;direction:rtl;color:#123}
+  html[data-sz-theme="dark"] #sz-fbq{background:#16281f;border-color:#2c4a3a;color:#e8f5ee;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  #sz-fbq .szfq-t{font-weight:700;font-size:15px;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #sz-fbq .szfq-x{border:0;background:transparent;font-size:19px;line-height:1;color:inherit;opacity:.55;cursor:pointer;padding:0 4px}
+  #sz-fbq .szfq-row{display:flex;gap:6px;flex-wrap:wrap}
+  #sz-fbq .szfq-b{flex:1 1 0;min-width:80px;border:1px solid #b7dcc8;background:#f3faf6;color:#0f5132;
+    border-radius:999px;padding:9px 8px;font:inherit;font-size:13px;cursor:pointer}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-b{background:#1e3a2c;border-color:#2f5643;color:#d9ede2}
+  #sz-fbq .szfq-b:active{transform:scale(.98)}
+  #sz-fbq .szfq-n{margin:8px 0 0;width:100%;box-sizing:border-box;border:1px solid #dfeae3;border-radius:10px;
+    padding:8px 10px;font:inherit;font-size:13px;background:#fff;color:inherit}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+  #sz-fbq .szfq-s{margin:8px 2px 0;border:0;background:transparent;color:inherit;opacity:.6;font:inherit;
+    font-size:12px;text-decoration:underline;cursor:pointer}
+</style>
+<script>
+/* سؤال الاستخدام — بيظهر مرة واحدة لكل جهاز بعد أول فتح، وما بيرجعش بعد الرد ولا التخطي.
+   ما بيوقفش التطبيق: كارت صغير تحت الشاشة، وكل حاجة وراه شغالة عادي. */
+(function () {
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var KEY = 'camps3.fbq.v1';
+  var BUILD = 'camps-v438';
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function devId() {
+    var k = 'camps3.devid2.v1', v = ls(k);
+    if (!v) {
+      v = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID()
+        : ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+      lss(k, v);
+    }
+    return String(v).slice(0, 64);
+  }
+  function answered() {
+    try { var s = JSON.parse(ls(KEY) || 'null'); return !!(s && s.done); } catch (e) { return false; }
+  }
+  function mark(c, n) { lss(KEY, JSON.stringify({ done: 1, c: c || '', n: n || '', ts: new Date().toISOString() })); }
+  function send(c, n) {
+    try {
+      fetch(AUTH + '/fb', { method: 'POST', mode: 'cors', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ d: devId(), ts: new Date().toISOString(), v: BUILD, c: c || '', n: String(n || '').slice(0, 140) }) })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function close(card) { try { if (card && card.parentNode) card.parentNode.removeChild(card); } catch (e) {} }
+  function build() {
+    if (answered() || document.getElementById('sz-fbq') || !document.body) return;
+    var c = document.createElement('div');
+    c.id = 'sz-fbq';
+    c.innerHTML = '<div class="szfq-t"><span>\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643\u061f</span>' +
+      '<button class="szfq-x" type="button" aria-label="\u0642\u0641\u0644">\u00d7</button></div>' +
+      '<div class="szfq-row">' +
+      '<button class="szfq-b" type="button" data-c="\u0641\u0627\u062f\u0646\u064a">\u0641\u0627\u062f\u0646\u064a</button>' +
+      '<button class="szfq-b" type="button" data-c="\u0639\u0627\u062f\u064a">\u0639\u0627\u062f\u064a</button>' +
+      '<button class="szfq-b" type="button" data-c="\u0645\u0634 \u0641\u0627\u062f\u0646\u064a">\u0645\u0634 \u0641\u0627\u062f\u0646\u064a</button>' +
+      '</div>' +
+      '<input class="szfq-n" type="text" maxlength="140" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<button class="szfq-s" type="button">\u062a\u062e\u0637\u064a</button>';
+    document.body.appendChild(c);
+    var inp = c.querySelector('.szfq-n');
+    function skip() { mark('skip', ''); send('skip', ''); close(c); }
+    c.querySelector('.szfq-x').onclick = skip;
+    c.querySelector('.szfq-s').onclick = skip;
+    Array.prototype.forEach.call(c.querySelectorAll('.szfq-b'), function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-c');
+        var n = String(inp.value || '').trim().slice(0, 140);
+        mark(v, n); send(v, n); close(c);
+      };
+    });
+    inp.onkeydown = function (e) {
+      if (e.key !== 'Enter') return;
+      var n = String(inp.value || '').trim().slice(0, 140);
+      if (!n) return;
+      mark('note', n); send('note', n); close(c);
+    };
+  }
+  function later() { setTimeout(build, 6000); }
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later);
+})();
+</script>
+
 </body>
 </html>
