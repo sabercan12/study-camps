@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1528" viewBox="0 0 780 1528" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="24" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700" direction="rtl">التغذية العلاجية في مرض السكر</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="15" direction="ltr">Nutrition Support in Diabetic Patients</text>
+<line x1="390.0" y1="128" x2="390.0" y2="144" stroke="#8fbfa6" stroke-width="4"/>
+<rect x="24" y="144" width="732" height="166" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="144" width="8" height="166" rx="4" fill="#0f5132"/>
+<text x="738" y="178" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">تعريف مرض السكر</text>
+<text x="738" y="200" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Definition</text>
+<line x1="40" y1="210" x2="742" y2="210" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="233" r="4" fill="#8fbfa6"/>
+<text x="730" y="238" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">السكر مرض أيضي معّق د</text>
+<circle cx="742" cy="285" r="4" fill="#8fbfa6"/>
+<text x="730" y="290" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">أو الخلايا مش بترد عىل الأنسولين اللي بيتنتج صح</text>
+<rect x="24" y="334" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="334" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="368" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">الأنواع التلاتة</text>
+<text x="738" y="390" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">The Three Types</text>
+<line x1="40" y1="400" x2="742" y2="400" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="423" r="4" fill="#8fbfa6"/>
+<text x="730" y="428" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وبيتسمى سكر معتمد عىل ، البنكرياس بيفشل ينتج أنسولين كفاية</text>
+<circle cx="742" cy="475" r="4" fill="#8fbfa6"/>
+<text x="730" y="480" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الأنسولين أو سكر الأحداث</text>
+<circle cx="742" cy="527" r="4" fill="#8fbfa6"/>
+<text x="730" y="532" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وممكن يظهر نقص ، الخلايا مش بترد عليه صح : بيبدأ بمقاومة أنسولين</text>
+<circle cx="742" cy="579" r="4" fill="#8fbfa6"/>
+<text x="730" y="584" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">بيتسمى غير معتمد عىل الأنسولين أو سكر البالغين</text>
+<rect x="24" y="628" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="628" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="662" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">إيه اللي بيزّو د الخطر</text>
+<text x="738" y="684" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">What Raises the Risk</text>
+<line x1="40" y1="694" x2="742" y2="694" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="717" r="4" fill="#8fbfa6"/>
+<text x="730" y="722" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وبقلة الحركة ، وبالتقدم في السن ، خطر النوع التاني بيزيد بالسمنة…</text>
+<circle cx="742" cy="769" r="4" fill="#8fbfa6"/>
+<text x="730" y="774" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">والسمنة نفسها ممكن تسبب درجة من مقاومة الأنسولين</text>
+<circle cx="742" cy="821" r="4" fill="#8fbfa6"/>
+<text x="730" y="826" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الست اللي عندها سكر حمل خطرها أعىل إن يجيها النوع التاني بعدين</text>
+<circle cx="742" cy="873" r="4" fill="#8fbfa6"/>
+<text x="730" y="878" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وأوالدها خطرهم أعىل للسمنة والسكر التاني لما يدخلوا سن الرشد</text>
+<rect x="24" y="922" width="732" height="218" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="922" width="8" height="218" rx="4" fill="#0f5132"/>
+<text x="738" y="956" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">الوزن في كل نوع</text>
+<text x="738" y="978" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Body Weight in Each Type</text>
+<line x1="40" y1="988" x2="742" y2="988" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1011" r="4" fill="#8fbfa6"/>
+<text x="730" y="1016" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">احتملا زيادة الوزن أقل من عامة الناس ، في النوع الأول</text>
+<circle cx="742" cy="1063" r="4" fill="#8fbfa6"/>
+<text x="730" y="1068" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">والسمنة ممكن تكون عامل بيئي موّلد للسكر في اللي عندهم استعداد ور…</text>
+<circle cx="742" cy="1115" r="4" fill="#8fbfa6"/>
+<text x="730" y="1120" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الرابط ده شّغ ال من خلال تأثير السمنة عىل مقاومة الأنسولين</text>
+<rect x="24" y="1164" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1164" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1198" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">ليه خسارة الوزن بتساعد</text>
+<text x="738" y="1220" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Why Weight Loss Helps</text>
+<line x1="40" y1="1230" x2="742" y2="1230" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1253" r="4" fill="#8fbfa6"/>
+<text x="730" y="1258" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">حتى خسارة وزن متوسطة بتحّس ن التحكم في السكر ودهون الدم والضغط</text>
+<circle cx="742" cy="1305" r="4" fill="#8fbfa6"/>
+<text x="730" y="1310" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">فإدارة الوزن هدف علاجي مهم لمريض ما قبل السكر أو السكر</text>
+<circle cx="742" cy="1357" r="4" fill="#8fbfa6"/>
+<text x="730" y="1362" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الميتابوليك سيندروم هو الاسم الطبي الجتماع السكر وارتفاع الضغط و…</text>
+<circle cx="742" cy="1409" r="4" fill="#8fbfa6"/>
+<text x="730" y="1414" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الاجتماع ده بيزّو د خطر أمراض الشرايين التاجية والجلطة</text>
+</svg>

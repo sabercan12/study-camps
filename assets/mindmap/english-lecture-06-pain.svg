@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1632" viewBox="0 0 780 1632" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="24" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700" direction="rtl">وصف الألم</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="15" direction="ltr">Describing Pain</text>
+<line x1="390.0" y1="128" x2="390.0" y2="144" stroke="#8fbfa6" stroke-width="4"/>
+<rect x="24" y="144" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="144" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="178" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">المعنى</text>
+<text x="738" y="200" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Word</text>
+<line x1="40" y1="210" x2="742" y2="210" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="233" r="4" fill="#8fbfa6"/>
+<text x="730" y="238" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">زي السكينة : ألم طاعن</text>
+<circle cx="742" cy="285" r="4" fill="#8fbfa6"/>
+<text x="730" y="290" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">بينبض مع ضربات : ألم نابض</text>
+<circle cx="742" cy="337" r="4" fill="#8fbfa6"/>
+<text x="730" y="342" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">حاسس زي النار : ألم حارق</text>
+<circle cx="742" cy="389" r="4" fill="#8fbfa6"/>
+<text x="730" y="394" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">زي كبس العضلة : ألم تقّلصي</text>
+<rect x="24" y="438" width="732" height="218" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="438" width="8" height="218" rx="4" fill="#0f5132"/>
+<text x="738" y="472" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">وبيتنقل لحتة تانية؟ ، فين مكانه</text>
+<text x="738" y="494" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">S – Severity</text>
+<line x1="40" y1="504" x2="742" y2="504" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="527" r="4" fill="#8fbfa6"/>
+<text x="730" y="532" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">قد إيه؟ ، من واحد لعشرة</text>
+<circle cx="742" cy="579" r="4" fill="#8fbfa6"/>
+<text x="730" y="584" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">ومستمر وال بييجي ويروح؟ ، بدأ إمتى</text>
+<circle cx="742" cy="631" r="4" fill="#8fbfa6"/>
+<text x="730" y="636" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">إنت شايف سببه إيه؟</text>
+<rect x="24" y="680" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="680" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="714" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">السؤلا عن الألم بلطف</text>
+<text x="738" y="736" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Asking About Pain Politely</text>
+<line x1="40" y1="746" x2="742" y2="746" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="769" r="4" fill="#8fbfa6"/>
+<text x="730" y="774" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «احكيلي عن الألم : ابدأ سؤلا مفتوح</text>
+<circle cx="742" cy="821" r="4" fill="#8fbfa6"/>
+<text x="730" y="826" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «وّريني مكانه بالظبط : وبعدين ضّيق</text>
+<circle cx="742" cy="873" r="4" fill="#8fbfa6"/>
+<text x="730" y="878" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» الرقم دلوقتي كام؟ ، «لو عشرة هو أسوأ ألم تتخيله : وبعدين قيس</text>
+<circle cx="742" cy="925" r="4" fill="#8fbfa6"/>
+<text x="730" y="930" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «تحب أبدأ بإيه؟ : وبعدين اقفل</text>
+<rect x="24" y="974" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="974" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1008" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">مثلا</text>
+<text x="738" y="1030" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Comparative adjective</text>
+<line x1="40" y1="1040" x2="742" y2="1040" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1063" r="4" fill="#8fbfa6"/>
+<text x="730" y="1068" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">ألمها أشد بكتير النهاردة</text>
+<circle cx="742" cy="1115" r="4" fill="#8fbfa6"/>
+<text x="730" y="1120" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الألم أقل حدة بعد القرص</text>
+<circle cx="742" cy="1167" r="4" fill="#8fbfa6"/>
+<text x="730" y="1172" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">هو زي ما كان بالليل</text>
+<circle cx="742" cy="1219" r="4" fill="#8fbfa6"/>
+<text x="730" y="1224" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الألم بيزيد لما بتكح</text>
+<rect x="24" y="1268" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1268" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1302" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">صفات محتاجها جنب السرير</text>
+<text x="738" y="1324" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Constant versus intermittent: always there, or coming…</text>
+<line x1="40" y1="1334" x2="742" y2="1334" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1357" r="4" fill="#8fbfa6"/>
+<text x="730" y="1362" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وال بييجي ويروح ، دايًم ا موجود : مستمر أو متقّط ع</text>
+<circle cx="742" cy="1409" r="4" fill="#8fbfa6"/>
+<text x="730" y="1414" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وال بيمتد ، في مكان واحد : موضعي أو منتشر</text>
+<circle cx="742" cy="1461" r="4" fill="#8fbfa6"/>
+<text x="730" y="1466" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">المريض يقدر يتحمله وال أل : محتمل أو غير محتمل</text>
+<circle cx="742" cy="1513" r="4" fill="#8fbfa6"/>
+<text x="730" y="1518" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">وال طويل الأمد ، قصير ومفاجئ : حاد أو مزمن</text>
+</svg>

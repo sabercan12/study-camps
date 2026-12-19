@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1632" viewBox="0 0 780 1632" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="24" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700" direction="rtl">قياس درجة حرارة الجسم</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="15" direction="ltr">Monitoring Body Temperature</text>
+<line x1="390.0" y1="128" x2="390.0" y2="144" stroke="#8fbfa6" stroke-width="4"/>
+<rect x="24" y="144" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="144" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="178" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">أفعلا مركبة في القياس</text>
+<text x="738" y="200" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Phrasal Verbs of Measurement</text>
+<line x1="40" y1="210" x2="742" y2="210" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="233" r="4" fill="#8fbfa6"/>
+<text x="730" y="238" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">اكتبها / سّجلها / قيس الحرارة</text>
+<circle cx="742" cy="285" r="4" fill="#8fbfa6"/>
+<text x="730" y="290" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">سّجلها وبّلغ الممرضة المسؤولة</text>
+<circle cx="742" cy="337" r="4" fill="#8fbfa6"/>
+<text x="730" y="342" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">القراءة طلعت بالليل ونزلت بعد خافض الحرارة</text>
+<circle cx="742" cy="389" r="4" fill="#8fbfa6"/>
+<text x="730" y="394" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">رّجع الترمومتر وارمي الغلاف</text>
+<rect x="24" y="438" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="438" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="472" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">مثلا</text>
+<text x="738" y="494" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Comparative</text>
+<line x1="40" y1="504" x2="742" y2="504" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="527" r="4" fill="#8fbfa6"/>
+<text x="730" y="532" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">قراية بالليل أعىل من قراية الصبح</text>
+<circle cx="742" cy="579" r="4" fill="#8fbfa6"/>
+<text x="730" y="584" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الشرجي أدق مكان في الأطفال</text>
+<circle cx="742" cy="631" r="4" fill="#8fbfa6"/>
+<text x="730" y="636" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">قراية الإبط مش أدق زي قراية الفم</text>
+<circle cx="742" cy="683" r="4" fill="#8fbfa6"/>
+<text x="730" y="688" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">أعىل شوية من الطبيعي؛ وأعىل بكتير من إمبارح</text>
+<rect x="24" y="732" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="732" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="766" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">تعليمات آمنة</text>
+<text x="738" y="788" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Giving Safe Instructions</text>
+<line x1="40" y1="798" x2="742" y2="798" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="821" r="4" fill="#8fbfa6"/>
+<text x="730" y="826" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «خلي الترمومتر تحت لسانك واقفل شفايفك</text>
+<circle cx="742" cy="873" r="4" fill="#8fbfa6"/>
+<text x="730" y="878" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «ماتعّض هوش وماتتكلمش لحد ما يصفر</text>
+<circle cx="742" cy="925" r="4" fill="#8fbfa6"/>
+<text x="730" y="930" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» أو أسرع لو حسيت بحرارة ، «هقيسها تاني بعد أربع ساعات</text>
+<circle cx="742" cy="977" r="4" fill="#8fbfa6"/>
+<text x="730" y="982" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» هستنى ربع ساعة ، «لو شربت حاجة سخنة</text>
+<rect x="24" y="1026" width="732" height="218" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1026" width="8" height="218" rx="4" fill="#0f5132"/>
+<text x="738" y="1060" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">التسجيل في الشارت</text>
+<text x="738" y="1082" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Record the value, the site and the time</text>
+<line x1="40" y1="1092" x2="742" y2="1092" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1115" r="4" fill="#8fbfa6"/>
+<text x="730" y="1120" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">ماتسّجلش قراية ماخدتهاش بنفسك</text>
+<circle cx="742" cy="1167" r="4" fill="#8fbfa6"/>
+<text x="730" y="1172" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» وتم إبالغ الطبيب ، «كمادات فاترة : ضيف اللي عملته</text>
+<circle cx="742" cy="1219" r="4" fill="#8fbfa6"/>
+<text x="730" y="1224" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الإجراء هو اللي بيخلي الشارت وثيقة إكلينيكية مش قائمة</text>
+<rect x="24" y="1268" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1268" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1302" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">الكالم مع مريض قلقان</text>
+<text x="738" y="1324" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Talking to a Worried Patient</text>
+<line x1="40" y1="1334" x2="742" y2="1334" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1357" r="4" fill="#8fbfa6"/>
+<text x="730" y="1362" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «هجيبلك حاجة ليها وأبلغ الدكتور</text>
+<circle cx="742" cy="1409" r="4" fill="#8fbfa6"/>
+<text x="730" y="1414" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «اشرب مية واستريح؛ هقيسها تاني بعد ساعة</text>
+<circle cx="742" cy="1461" r="4" fill="#8fbfa6"/>
+<text x="730" y="1466" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» اضغط الجرس ، «لو حسيت برجفة أو تعبت أكتر</text>
+<circle cx="742" cy="1513" r="4" fill="#8fbfa6"/>
+<text x="730" y="1518" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">جملة شبكة الأمان هي اللي بتخليه ينام . وشبكة الأمان ، والخطة</text>
+</svg>

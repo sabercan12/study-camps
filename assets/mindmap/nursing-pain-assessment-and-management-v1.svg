@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1424" viewBox="0 0 780 1424" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="24" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700" direction="rtl">1 · Learning Objectives ( )أهداف المحاضرة</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="15" direction="ltr">Pain Assessment and Management ( )تقييم الألم وإدارته</text>
+<line x1="390.0" y1="128" x2="390.0" y2="144" stroke="#8fbfa6" stroke-width="4"/>
+<rect x="24" y="144" width="732" height="218" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="144" width="8" height="218" rx="4" fill="#0f5132"/>
+<text x="738" y="178" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">تجربة حسية وانفعلاية غير سارة : الألم</text>
+<text x="738" y="200" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Differentiate between acute and chronic pain.</text>
+<line x1="40" y1="210" x2="742" y2="210" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="233" r="4" fill="#8fbfa6"/>
+<text x="730" y="238" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يفّرق بين الألم الحاد والمزمن</text>
+<circle cx="742" cy="285" r="4" fill="#8fbfa6"/>
+<text x="730" y="290" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">انتقلا المنبه الضار : الألم الاستقبالي</text>
+<circle cx="742" cy="337" r="4" fill="#8fbfa6"/>
+<text x="730" y="342" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يحدد العوامل الجسمية والنفسية المؤثرة في الإحساس بالألم</text>
+<rect x="24" y="386" width="732" height="166" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="386" width="8" height="166" rx="4" fill="#0f5132"/>
+<text x="738" y="420" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">يوصف أنواع الألم وخصائصه</text>
+<text x="738" y="442" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Identify common physiological and behavioral manifesta…</text>
+<line x1="40" y1="452" x2="742" y2="452" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="475" r="4" fill="#8fbfa6"/>
+<text x="730" y="480" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">خلل في معلاجة الألم : الألم العصبي</text>
+<circle cx="742" cy="527" r="4" fill="#8fbfa6"/>
+<text x="730" y="532" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يحدد مظاهر الألم الجسمية والسلوكية</text>
+<rect x="24" y="576" width="732" height="166" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="576" width="8" height="166" rx="4" fill="#0f5132"/>
+<text x="738" y="610" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">بيتحس في مكان بعيد عن العضو</text>
+<text x="738" y="632" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">PQRST: precipitating, quality, region, severity, timin…</text>
+<line x1="40" y1="642" x2="742" y2="642" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="665" r="4" fill="#8fbfa6"/>
+<text x="730" y="670" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يوضح أدوات تقييم الألم المناسبة</text>
+<circle cx="742" cy="717" r="4" fill="#8fbfa6"/>
+<text x="730" y="722" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يشرح طرق علاج الألم الدوائية وغير الدوائية</text>
+<rect x="24" y="766" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="766" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="800" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">خمس حروف لتقييم الألم</text>
+<text x="738" y="822" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Adjuvant drugs: combined with opioid and nonopioid ana…</text>
+<line x1="40" y1="832" x2="742" y2="832" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="855" r="4" fill="#8fbfa6"/>
+<text x="730" y="860" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">أدوية مساعدة مع المسكنات</text>
+<circle cx="742" cy="907" r="4" fill="#8fbfa6"/>
+<text x="730" y="912" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">يناقش مسؤوليات الممرض في التقييم والعلاج والتقييم</text>
+<circle cx="742" cy="959" r="4" fill="#8fbfa6"/>
+<text x="730" y="964" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الألم هو العلامة الحيوية الخامسة مع الحرارة والنبض والتنفس والضغ…</text>
+<circle cx="742" cy="1011" r="4" fill="#8fbfa6"/>
+<text x="730" y="1016" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الممرض بيقابل الألم في المستشفى والعيادة والرعاية طويلة الأمد وف…</text>
+<rect x="24" y="1060" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1060" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1094" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">وسيلة حماية</text>
+<text x="738" y="1116" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">It is a warning signal of injury.</text>
+<line x1="40" y1="1126" x2="742" y2="1126" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1149" r="4" fill="#8fbfa6"/>
+<text x="730" y="1154" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">إشارة تحذير من الإصابة</text>
+<circle cx="742" cy="1201" r="4" fill="#8fbfa6"/>
+<text x="730" y="1206" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الألم اللي مش بيتعلاج كفاية بيضر أكتر من الوجع نفسه</text>
+<circle cx="742" cy="1253" r="4" fill="#8fbfa6"/>
+<text x="730" y="1258" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الألم اللي مش بيرتاح بيمنع مريض العمليات إنه ينام : مثلا</text>
+<circle cx="742" cy="1305" r="4" fill="#8fbfa6"/>
+<text x="730" y="1310" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">استقبالي أو عصبي : حسب المصدر</text>
+</svg>

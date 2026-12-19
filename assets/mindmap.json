@@ -1,0 +1,16 @@
+{
+ "subjects": {
+  "biochem-lecture-01-carbohydrates-detailed": {
+   "sid": "biochem",
+   "title": "الكربوهيدرات (السكريات)",
+   "file": "assets/mindmap/biochem-lecture-01-carbohydrates-detailed.svg",
+   "branches": 16
+  },
+  "biochem-lecture-01-carbohydrates": {
+   "sid": "biochem",
+   "title": "الكربوهيدرات (السكريات)",
+   "file": "assets/mindmap/biochem-lecture-01-carbohydrates.svg",
+   "branches": 6
+  }
+ }
+}

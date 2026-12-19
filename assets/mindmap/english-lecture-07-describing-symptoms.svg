@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1476" viewBox="0 0 780 1476" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="24" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700" direction="rtl">وصف الأعراض</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="15" direction="ltr">Describing Symptoms</text>
+<line x1="390.0" y1="128" x2="390.0" y2="144" stroke="#8fbfa6" stroke-width="4"/>
+<rect x="24" y="144" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="144" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="178" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">المعنى</text>
+<text x="738" y="200" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Term</text>
+<line x1="40" y1="210" x2="742" y2="210" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="233" r="4" fill="#8fbfa6"/>
+<text x="730" y="238" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">مناخير بتنزل سائل كتير : رشح</text>
+<circle cx="742" cy="285" r="4" fill="#8fbfa6"/>
+<text x="730" y="290" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">بقع حمرا أو جلد متهّيج : طفح جلدي</text>
+<circle cx="742" cy="337" r="4" fill="#8fbfa6"/>
+<text x="730" y="342" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">خصوًص ا عند البلع ، التهاب في الزور</text>
+<circle cx="742" cy="389" r="4" fill="#8fbfa6"/>
+<text x="730" y="394" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">مغص أو ألم في المعدة أو البطن</text>
+<rect x="24" y="438" width="732" height="166" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="438" width="8" height="166" rx="4" fill="#0f5132"/>
+<text x="738" y="472" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">السؤلا عن الأعراض</text>
+<text x="738" y="494" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Asking About Symptoms</text>
+<line x1="40" y1="504" x2="742" y2="504" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="527" r="4" fill="#8fbfa6"/>
+<text x="730" y="532" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «حاسس بإيه النهاردة؟» و«إيه أخبارك؟ : عام</text>
+<circle cx="742" cy="579" r="4" fill="#8fbfa6"/>
+<text x="730" y="584" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «إيه الأعراض عندك؟» و«فيه أعراض تانية؟ : قائمة مفتوحة</text>
+<rect x="24" y="628" width="732" height="166" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="628" width="8" height="166" rx="4" fill="#0f5132"/>
+<text x="738" y="662" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">» «عندك حرارة أو رشح أو التهاب زور؟</text>
+<text x="738" y="684" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Clarifying: &quot;Are you dizzy at all?&quot; and &quot;When did it s…</text>
+<line x1="40" y1="694" x2="742" y2="694" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="717" r="4" fill="#8fbfa6"/>
+<text x="730" y="722" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «عندك دوخة أصاًل ؟» و«بدأ إمتى؟ : توضيح</text>
+<circle cx="742" cy="769" r="4" fill="#8fbfa6"/>
+<text x="730" y="774" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">هتاخد «أه» ومش حاجة تانية ، لو بدأت مقفول .» ابدأ بـ«إيه الأعراض…</text>
+<rect x="24" y="818" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="818" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="852" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">الاستفسار بالتليفون</text>
+<text x="738" y="874" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Phone Enquiries</text>
+<line x1="40" y1="884" x2="742" y2="884" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="907" r="4" fill="#8fbfa6"/>
+<text x="730" y="912" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» أنا سارة ممرضة ، ده القسم ، «صباح الخير</text>
+<circle cx="742" cy="959" r="4" fill="#8fbfa6"/>
+<text x="730" y="964" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">اطلب بيانات المريض قبل أي كالم إكلينيكي</text>
+<circle cx="742" cy="1011" r="4" fill="#8fbfa6"/>
+<text x="730" y="1016" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">ماتأّك دش تشخيص عىل التليفون؛ اعرض موعد أو اطلب حضورهم</text>
+<circle cx="742" cy="1063" r="4" fill="#8fbfa6"/>
+<text x="730" y="1068" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">اقفل بإعادة اللي هيحصل وامتى</text>
+<rect x="24" y="1112" width="732" height="270" rx="18" fill="#ffffff" stroke="#cfe3d7" stroke-width="2"/>
+<rect x="24" y="1112" width="8" height="270" rx="4" fill="#0f5132"/>
+<text x="738" y="1146" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700" direction="rtl">كتابة تقرير الأعراض</text>
+<text x="738" y="1168" text-anchor="end" fill="#6d8b7c" font-size="13" direction="ltr">Writing the Symptom Report</text>
+<line x1="40" y1="1178" x2="742" y2="1178" stroke="#e6f0ea" stroke-width="2"/>
+<circle cx="742" cy="1201" r="4" fill="#8fbfa6"/>
+<text x="730" y="1206" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «بيقوا إنه بيحس بدوخة لما يقف : ابدأ بالشكوى بكالم المريض</text>
+<circle cx="742" cy="1253" r="4" fill="#8fbfa6"/>
+<text x="730" y="1258" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">الحرارة والمدة والتكرار : ضيف الحقائق القابلة للقياس</text>
+<circle cx="742" cy="1305" r="4" fill="#8fbfa6"/>
+<text x="730" y="1310" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» «مفيش ألم صدر وال ضيق نفس : ضيف النفي المهم</text>
+<circle cx="742" cy="1357" r="4" fill="#8fbfa6"/>
+<text x="730" y="1362" text-anchor="start" fill="#1d3b31" font-size="15.5" direction="rtl">» وأبلغت الطبيب ، «عرضت سوائل : اقفل باللي عملته</text>
+</svg>

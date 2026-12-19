@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="4060" viewBox="0 0 390 4060" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="14" y="14" width="362" height="64" rx="18" fill="#0f5132"/>
+<text x="195.0" y="40" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">الكربوهيدرات (السكريات)</text>
+<text x="195.0" y="62" text-anchor="middle" fill="#bfe3d0" font-size="11.5" direction="ltr">Carbohydrates (CHO) — Lecture 1</text>
+<rect x="14" y="92" width="362" height="200" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="92" width="6" height="200" rx="3" fill="#0f5132"/>
+<text x="360" y="112" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">يعني إيه كربوهيدرات</text>
+<text x="360" y="126" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">What a Carbohydrate Is</text>
+<line x1="22" y1="134" x2="368" y2="134" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="154" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="158" text-anchor="start" fill="#1d3b31" font-size="12.5">السكريات، وصيغتها العامة (CH2O)n: كربون مع ماء</text>
+<circle cx="362" cy="180" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="184" text-anchor="start" fill="#1d3b31" font-size="12.5">النبات بيعملها بالبناء الضوئي: ثاني أكسيد الكربون</text>
+<text x="352" y="202" text-anchor="start" fill="#1d3b31" font-size="12.5">من الهوا + مية من التربة</text>
+<circle cx="362" cy="224" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="228" text-anchor="start" fill="#1d3b31" font-size="12.5">هي أرخص وأسرع مصدر للطاقة في الأكل</text>
+<circle cx="362" cy="250" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="254" text-anchor="start" fill="#1d3b31" font-size="12.5">الاسم نفسه صيغة: كربون وهيدروجين وأكسجين بنسبة</text>
+<text x="352" y="272" text-anchor="start" fill="#1d3b31" font-size="12.5">الماء</text>
+<rect x="14" y="304" width="362" height="244" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="304" width="6" height="244" rx="3" fill="#0f5132"/>
+<text x="360" y="324" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">ليه الجسم محتاجها</text>
+<text x="360" y="338" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Why the Body Needs Them</text>
+<line x1="22" y1="346" x2="368" y2="346" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="366" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="370" text-anchor="start" fill="#1d3b31" font-size="12.5">طاقة: بتوفّر طاقة أو بتتخزن جليكوجين في الكبد</text>
+<circle cx="362" cy="392" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="396" text-anchor="start" fill="#1d3b31" font-size="12.5">بناء: بتدخل في تكوين عناصر تركيبية في النبات</text>
+<text x="352" y="414" text-anchor="start" fill="#1d3b31" font-size="12.5">والحيوان</text>
+<circle cx="362" cy="436" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="440" text-anchor="start" fill="#1d3b31" font-size="12.5">الأحماض النووية: ريبوز مفسفر في RNA وديوكسي ريبوز</text>
+<text x="352" y="458" text-anchor="start" fill="#1d3b31" font-size="12.5">في DNA</text>
+<circle cx="362" cy="480" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="484" text-anchor="start" fill="#1d3b31" font-size="12.5">الأغشية: الجليكوليبيد (سكر + دهن) والجليكوبروتين</text>
+<text x="352" y="502" text-anchor="start" fill="#1d3b31" font-size="12.5">(سكر + بروتين)</text>
+<circle cx="362" cy="524" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="528" text-anchor="start" fill="#1d3b31" font-size="12.5">وبيشكّلوا نسبة كبيرة من أكل الإنسان الطبيعي</text>
+<rect x="14" y="560" width="362" height="216" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="560" width="6" height="216" rx="3" fill="#0f5132"/>
+<text x="360" y="580" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">وظايف الكربوهيدرات في سطر</text>
+<text x="360" y="594" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">The Functions at a Glance</text>
+<line x1="22" y1="602" x2="368" y2="602" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="622" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="626" text-anchor="start" fill="#1d3b31" font-size="12.5">مصدر طاقة لكل خلية، وخصوصًا المخ والعضلة</text>
+<circle cx="362" cy="648" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="652" text-anchor="start" fill="#1d3b31" font-size="12.5">تخزين على هيئة جليكوجين في الكبد والعضلة</text>
+<circle cx="362" cy="674" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="678" text-anchor="start" fill="#1d3b31" font-size="12.5">تركيب: سيليلوز في النبات وGAGs في الحيوان</text>
+<circle cx="362" cy="700" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="704" text-anchor="start" fill="#1d3b31" font-size="12.5">أحماض نووية: ريبوز في RNA وديوكسي ريبوز في DNA</text>
+<circle cx="362" cy="726" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="730" text-anchor="start" fill="#1d3b31" font-size="12.5">غشاء الخلية: جليكوليبيد وجليكوبروتين</text>
+<circle cx="362" cy="752" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="756" text-anchor="start" fill="#1d3b31" font-size="12.5">بيوفّر البروتين إنه ميتحرقش للطاقة</text>
+<rect x="14" y="788" width="362" height="164" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="788" width="6" height="164" rx="3" fill="#0f5132"/>
+<text x="360" y="808" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">التقسيم حسب عدد الوحدات</text>
+<text x="360" y="822" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">The Four Classes</text>
+<line x1="22" y1="830" x2="368" y2="830" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="850" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="854" text-anchor="start" fill="#1d3b31" font-size="12.5">أحادية: وحدة سكر واحدة — جلوكوز وفركتوز وجالاكتوز</text>
+<circle cx="362" cy="876" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="880" text-anchor="start" fill="#1d3b31" font-size="12.5">ثنائية: وحدتين — لاكتوز ومالتوز وسكروز</text>
+<circle cx="362" cy="902" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="906" text-anchor="start" fill="#1d3b31" font-size="12.5">قليلة: من ٣ لـ ١٠ وحدات</text>
+<circle cx="362" cy="928" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="932" text-anchor="start" fill="#1d3b31" font-size="12.5">متعددة: ١٠ وحدات أو أكثر — نشا وجليكوجين وسليلوز</text>
+<rect x="14" y="964" width="362" height="266" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="964" width="6" height="266" rx="3" fill="#0f5132"/>
+<text x="360" y="984" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">السكريات الأحادية: خماسية</text>
+<text x="360" y="1003" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">وسداسية</text>
+<text x="360" y="1017" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Monosaccharides: Pentoses and</text>
+<text x="360" y="1030" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Hexoses</text>
+<line x1="22" y1="1038" x2="368" y2="1038" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="1058" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1062" text-anchor="start" fill="#1d3b31" font-size="12.5">ريبوز في تركيب RNA وATP وGTP وNAD وNADP</text>
+<circle cx="362" cy="1084" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1088" text-anchor="start" fill="#1d3b31" font-size="12.5">ديوكسي ريبوز في تركيب DNA</text>
+<circle cx="362" cy="1110" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1114" text-anchor="start" fill="#1d3b31" font-size="12.5">جلوكوز: سكر الدم الأساسي وأهم مصدر طاقة</text>
+<circle cx="362" cy="1136" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1140" text-anchor="start" fill="#1d3b31" font-size="12.5">مانوز في جليكوبروتينات جدار الخلية</text>
+<circle cx="362" cy="1162" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1166" text-anchor="start" fill="#1d3b31" font-size="12.5">جالاكتوز بيتصنّع في الغدة اللبنية لعمل اللاكتوز</text>
+<circle cx="362" cy="1188" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1192" text-anchor="start" fill="#1d3b31" font-size="12.5">فركتوز في الفواكه والعسل والسكر الأساسي في السائل</text>
+<text x="352" y="1210" text-anchor="start" fill="#1d3b31" font-size="12.5">المنوي</text>
+<rect x="14" y="1242" width="362" height="200" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="1242" width="6" height="200" rx="3" fill="#0f5132"/>
+<text x="360" y="1262" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">أسماء السكريات الثنائية</text>
+<text x="360" y="1276" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">The Disaccharides Named</text>
+<line x1="22" y1="1284" x2="368" y2="1284" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="1304" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1308" text-anchor="start" fill="#1d3b31" font-size="12.5">لاكتوز: جلوكوز + جالاكتوز — سكر اللبن</text>
+<circle cx="362" cy="1330" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1334" text-anchor="start" fill="#1d3b31" font-size="12.5">مالتوز: جلوكوز + جلوكوز — بيتكون من هضم النشا</text>
+<text x="352" y="1352" text-anchor="start" fill="#1d3b31" font-size="12.5">بإنزيم الأميليز</text>
+<circle cx="362" cy="1374" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1378" text-anchor="start" fill="#1d3b31" font-size="12.5">سكروز: جلوكوز + فركتوز — سكر المائدة</text>
+<circle cx="362" cy="1400" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1404" text-anchor="start" fill="#1d3b31" font-size="12.5">سيلوبيوز: جلوكوز + جلوكوز برابطة بيتا — من التحلل</text>
+<text x="352" y="1422" text-anchor="start" fill="#1d3b31" font-size="12.5">الجزئي للسيليلوز</text>
+<rect x="14" y="1454" width="362" height="276" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="1454" width="6" height="276" rx="3" fill="#0f5132"/>
+<text x="360" y="1474" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">السكريات الثنائية والرابطة</text>
+<text x="360" y="1493" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">الجليكوسيدية</text>
+<text x="360" y="1507" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Disaccharides and the Glycosidic</text>
+<text x="360" y="1520" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Bond</text>
+<line x1="22" y1="1528" x2="368" y2="1528" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="1548" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1552" text-anchor="start" fill="#1d3b31" font-size="12.5">الثنائي هو اتحاد سكرين أحاديين برابطة جليكوسيدية</text>
+<circle cx="362" cy="1574" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1578" text-anchor="start" fill="#1d3b31" font-size="12.5">اللاكتوز سكر اللبن، وبيظهر في البول في آخر الحمل</text>
+<text x="352" y="1596" text-anchor="start" fill="#1d3b31" font-size="12.5">وأثناء الرضاعة</text>
+<circle cx="362" cy="1618" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1622" text-anchor="start" fill="#1d3b31" font-size="12.5">المالتوز بيتكون أثناء هضم النشا بواسطة إنزيم</text>
+<text x="352" y="1640" text-anchor="start" fill="#1d3b31" font-size="12.5">الأميليز</text>
+<circle cx="362" cy="1662" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1666" text-anchor="start" fill="#1d3b31" font-size="12.5">السيلوبيوز بينتج من التحلل الجزئي للسيليلوز في</text>
+<text x="352" y="1684" text-anchor="start" fill="#1d3b31" font-size="12.5">النباتات</text>
+<circle cx="362" cy="1706" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1710" text-anchor="start" fill="#1d3b31" font-size="12.5">السكروز سكر المائدة: جلوكوز + فركتوز</text>
+<rect x="14" y="1742" width="362" height="231" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="1742" width="6" height="231" rx="3" fill="#0f5132"/>
+<text x="360" y="1762" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">قليلة التسكر والسكريات الصغيرة</text>
+<text x="360" y="1776" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Oligosaccharides and the Small</text>
+<text x="360" y="1789" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Polysaccharides</text>
+<line x1="22" y1="1797" x2="368" y2="1797" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="1817" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1821" text-anchor="start" fill="#1d3b31" font-size="12.5">قليلة التسكر من ٣ لـ ١٠ وحدات، بين الثنائي</text>
+<text x="352" y="1839" text-anchor="start" fill="#1d3b31" font-size="12.5">والمتعدد</text>
+<circle cx="362" cy="1861" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1865" text-anchor="start" fill="#1d3b31" font-size="12.5">الدكسترينات سلاسل قصيرة بتنتج لما النشا يبدأ يتكسر</text>
+<circle cx="362" cy="1887" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1891" text-anchor="start" fill="#1d3b31" font-size="12.5">الإينولين سكر متعدد نباتي من الفركتوز، في</text>
+<text x="352" y="1909" text-anchor="start" fill="#1d3b31" font-size="12.5">الشيكوريا والبصل</text>
+<circle cx="362" cy="1931" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="1935" text-anchor="start" fill="#1d3b31" font-size="12.5">الدكسترانات بوليمرات جلوكوز من البكتيريا، بتستخدم</text>
+<text x="352" y="1953" text-anchor="start" fill="#1d3b31" font-size="12.5">كموسعات للبلازما</text>
+<rect x="14" y="1985" width="362" height="167" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="1985" width="6" height="167" rx="3" fill="#0f5132"/>
+<text x="360" y="2005" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">السكريات المتعددة: متجانسة</text>
+<text x="360" y="2024" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">وغير متجانسة</text>
+<text x="360" y="2038" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Polysaccharides: Homo and Hetero</text>
+<line x1="22" y1="2046" x2="368" y2="2046" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="2066" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2070" text-anchor="start" fill="#1d3b31" font-size="12.5">متجانسة: وحدات متشابهة — نشا ودكسترين وجليكوجين</text>
+<text x="352" y="2088" text-anchor="start" fill="#1d3b31" font-size="12.5">وسليلوز وإينولين ودكستران</text>
+<circle cx="362" cy="2110" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2114" text-anchor="start" fill="#1d3b31" font-size="12.5">غير متجانسة: وحدات مختلفة — الجليكوزأمينوجليكان</text>
+<text x="352" y="2132" text-anchor="start" fill="#1d3b31" font-size="12.5">(GAGs) زي الهيالورونيك والهيبارين</text>
+<rect x="14" y="2164" width="362" height="244" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="2164" width="6" height="244" rx="3" fill="#0f5132"/>
+<text x="360" y="2184" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">النشا والجليكوجين</text>
+<text x="360" y="2198" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Starch and Glycogen</text>
+<line x1="22" y1="2206" x2="368" y2="2206" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="2226" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2230" text-anchor="start" fill="#1d3b31" font-size="12.5">النشا أكثر كربوهيدرات في الأكل: حبوب وبطاطس</text>
+<text x="352" y="2248" text-anchor="start" fill="#1d3b31" font-size="12.5">وبقوليات وخضار</text>
+<circle cx="362" cy="2270" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2274" text-anchor="start" fill="#1d3b31" font-size="12.5">النشا طبقتين: أميلوز من الداخل وأميلوبكتين من</text>
+<text x="352" y="2292" text-anchor="start" fill="#1d3b31" font-size="12.5">الخارج</text>
+<circle cx="362" cy="2314" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2318" text-anchor="start" fill="#1d3b31" font-size="12.5">جليكوجين الكبد بيحافظ على سكر الدم في أول ساعات</text>
+<text x="352" y="2336" text-anchor="start" fill="#1d3b31" font-size="12.5">الصيام</text>
+<circle cx="362" cy="2358" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2362" text-anchor="start" fill="#1d3b31" font-size="12.5">بعد ١٢-١٨ ساعة صيام: جليكوجين الكبد بيخلص</text>
+<circle cx="362" cy="2384" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2388" text-anchor="start" fill="#1d3b31" font-size="12.5">جليكوجين العضلة وقود للعضلة نفسها وقت الانقباض</text>
+<rect x="14" y="2420" width="362" height="304" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="2420" width="6" height="304" rx="3" fill="#0f5132"/>
+<text x="360" y="2440" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">النشا والجليكوجين والسيليلوز</text>
+<text x="360" y="2459" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">جنب بعض</text>
+<text x="360" y="2473" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Starch, Glycogen and Cellulose</text>
+<text x="360" y="2486" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Side by Side</text>
+<line x1="22" y1="2494" x2="368" y2="2494" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="2514" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2518" text-anchor="start" fill="#1d3b31" font-size="12.5">المصدر: النشا تخزين نباتي، الجليكوجين تخزين</text>
+<text x="352" y="2536" text-anchor="start" fill="#1d3b31" font-size="12.5">حيواني، السيليلوز تركيب نباتي</text>
+<circle cx="362" cy="2558" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2562" text-anchor="start" fill="#1d3b31" font-size="12.5">التفرعات: أميلوز مستقيم وأميلوبكتين متفرع،</text>
+<text x="352" y="2580" text-anchor="start" fill="#1d3b31" font-size="12.5">الجليكوجين شديد التفرع، السيليلوز سلسلة بيتا غير</text>
+<text x="352" y="2598" text-anchor="start" fill="#1d3b31" font-size="12.5">متفرعة</text>
+<circle cx="362" cy="2620" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2624" text-anchor="start" fill="#1d3b31" font-size="12.5">الهضم: النشا والجليكوجين بيت digest بالإنزيم،</text>
+<text x="352" y="2642" text-anchor="start" fill="#1d3b31" font-size="12.5">السيليلوز لأ</text>
+<circle cx="362" cy="2664" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2668" text-anchor="start" fill="#1d3b31" font-size="12.5">الاستخدام: النشا سكر دم بعد الأكل، الجليكوجين</text>
+<text x="352" y="2686" text-anchor="start" fill="#1d3b31" font-size="12.5">الكبد بيحافظ على سكر الدم والعضلة بتغذي نفسها،</text>
+<text x="352" y="2704" text-anchor="start" fill="#1d3b31" font-size="12.5">السيليلوز كتلة وحركة أمعاء</text>
+<rect x="14" y="2736" width="362" height="280" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="2736" width="6" height="280" rx="3" fill="#0f5132"/>
+<text x="360" y="2756" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">السيليلوز والألياف</text>
+<text x="360" y="2770" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Cellulose and Dietary Fibre</text>
+<line x1="22" y1="2778" x2="368" y2="2778" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="2798" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2802" text-anchor="start" fill="#1d3b31" font-size="12.5">السيليلوز هو السكر المتعدد التركيبي وبيكون هيكل</text>
+<text x="352" y="2820" text-anchor="start" fill="#1d3b31" font-size="12.5">خلية النبات: خضار ورقي وفواكه وخشب</text>
+<circle cx="362" cy="2842" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2846" text-anchor="start" fill="#1d3b31" font-size="12.5">سلسلة طويلة غير متفرعة من الجلوكوز برابطة</text>
+<text x="352" y="2864" text-anchor="start" fill="#1d3b31" font-size="12.5">جليكوسيدية بيتا</text>
+<circle cx="362" cy="2886" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2890" text-anchor="start" fill="#1d3b31" font-size="12.5">الإنسان مابيهضمهوش لأن مفيش إنزيم هيدروليز بيكسر</text>
+<text x="352" y="2908" text-anchor="start" fill="#1d3b31" font-size="12.5">الرابطة دي</text>
+<circle cx="362" cy="2930" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2934" text-anchor="start" fill="#1d3b31" font-size="12.5">كألياف بيزود حجم البراز ويحفّز الأمعاء فيمنع</text>
+<text x="352" y="2952" text-anchor="start" fill="#1d3b31" font-size="12.5">الإمساك</text>
+<circle cx="362" cy="2974" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="2978" text-anchor="start" fill="#1d3b31" font-size="12.5">وبيقلل امتصاص المركبات السامة وبيقلل حدوث سرطان</text>
+<text x="352" y="2996" text-anchor="start" fill="#1d3b31" font-size="12.5">القولون</text>
+<rect x="14" y="3028" width="362" height="130" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="3028" width="6" height="130" rx="3" fill="#0f5132"/>
+<text x="360" y="3048" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">الجليكوزأمينوجليكان في الجسم</text>
+<text x="360" y="3062" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Glycosaminoglycans in the Body</text>
+<line x1="22" y1="3070" x2="368" y2="3070" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="3090" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3094" text-anchor="start" fill="#1d3b31" font-size="12.5">الهيالورونيك في السائل الزلالي وغضاريف المفاصل</text>
+<text x="352" y="3112" text-anchor="start" fill="#1d3b31" font-size="12.5">والأنسجة الجنينية ويساعد في التئام الجروح</text>
+<circle cx="362" cy="3134" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3138" text-anchor="start" fill="#1d3b31" font-size="12.5">الهيبارين في الدم وبيشغل مضاد للتجلط</text>
+<rect x="14" y="3170" width="362" height="324" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="3170" width="6" height="324" rx="3" fill="#0f5132"/>
+<text x="360" y="3190" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">عدم تحمّل اللاكتوز خطوة بخطوة</text>
+<text x="360" y="3204" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Lactose Intolerance Step by Step</text>
+<line x1="22" y1="3212" x2="368" y2="3212" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="3232" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3236" text-anchor="start" fill="#1d3b31" font-size="12.5">اللاكتوز بيوصل للأمعاء وبينقسم باللاكتيز لجلوكوز</text>
+<text x="352" y="3254" text-anchor="start" fill="#1d3b31" font-size="12.5">وجالاكتوز</text>
+<circle cx="362" cy="3276" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3280" text-anchor="start" fill="#1d3b31" font-size="12.5">لما اللاكتيز بيقل، اللاكتوز يفضل من غير هضم وبيسحب</text>
+<text x="352" y="3298" text-anchor="start" fill="#1d3b31" font-size="12.5">مية للأمعاء فيبقى البراز لين</text>
+<circle cx="362" cy="3320" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3324" text-anchor="start" fill="#1d3b31" font-size="12.5">بكتيريا الأمعاء بتخمّره وتطلّع غازات أهمها ثاني</text>
+<text x="352" y="3342" text-anchor="start" fill="#1d3b31" font-size="12.5">أكسيد الكربون</text>
+<circle cx="362" cy="3364" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3368" text-anchor="start" fill="#1d3b31" font-size="12.5">غازات + مية = انتفاخ ووجع وقرقرة وإسهال بعد ساعة</text>
+<text x="352" y="3386" text-anchor="start" fill="#1d3b31" font-size="12.5">من اللبن تقريبًا</text>
+<circle cx="362" cy="3408" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3412" text-anchor="start" fill="#1d3b31" font-size="12.5">دي نقص إنزيم مش حساسية مناعية، فكميات صغيرة ممكن</text>
+<text x="352" y="3430" text-anchor="start" fill="#1d3b31" font-size="12.5">تتحمّل</text>
+<circle cx="362" cy="3452" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3456" text-anchor="start" fill="#1d3b31" font-size="12.5">الزبادي والجبنة الصلبة لاكتوزها أقل لأن التخمّر</text>
+<text x="352" y="3474" text-anchor="start" fill="#1d3b31" font-size="12.5">استهلك جزء منه</text>
+<rect x="14" y="3506" width="362" height="236" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="3506" width="6" height="236" rx="3" fill="#0f5132"/>
+<text x="360" y="3526" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">حالة: مارك بعد الفطار</text>
+<text x="360" y="3540" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Case: Mark After Breakfast</text>
+<line x1="22" y1="3548" x2="368" y2="3548" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="3568" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3572" text-anchor="start" fill="#1d3b31" font-size="12.5">الحالة: طالب صيدلة شاب أكل كورن فليكس مع لبن</text>
+<text x="352" y="3590" text-anchor="start" fill="#1d3b31" font-size="12.5">وزبادي وقهوة باللبن</text>
+<circle cx="362" cy="3612" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3616" text-anchor="start" fill="#1d3b31" font-size="12.5">الأعراض: انتفاخ ووجع بطن ودخول حمام متكرر بعد ساعة</text>
+<text x="352" y="3634" text-anchor="start" fill="#1d3b31" font-size="12.5">تقريبًا</text>
+<circle cx="362" cy="3656" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3660" text-anchor="start" fill="#1d3b31" font-size="12.5">الميكانيزم: اللاكتيز قليل فاللاكتوز يعدي غير مهضوم</text>
+<text x="352" y="3678" text-anchor="start" fill="#1d3b31" font-size="12.5">وتتكوّن غازات</text>
+<circle cx="362" cy="3700" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3704" text-anchor="start" fill="#1d3b31" font-size="12.5">الإجابة: أغلب الاحتمال عدم تحمّل لاكتوز — نقص</text>
+<text x="352" y="3722" text-anchor="start" fill="#1d3b31" font-size="12.5">إنزيم مش حساسية</text>
+<rect x="14" y="3754" width="362" height="280" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="370" y="3754" width="6" height="280" rx="3" fill="#0f5132"/>
+<text x="360" y="3774" text-anchor="start" fill="#0f5132" font-size="15" font-weight="700">مصايد في الامتحان</text>
+<text x="360" y="3788" text-anchor="end" fill="#8aa79a" font-size="10.5" direction="ltr">Exam Traps</text>
+<line x1="22" y1="3796" x2="368" y2="3796" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="362" cy="3816" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3820" text-anchor="start" fill="#1d3b31" font-size="12.5">الريبوز في RNA وATP وGTP وNAD وNADP، والديوكسي</text>
+<text x="352" y="3838" text-anchor="start" fill="#1d3b31" font-size="12.5">ريبوز في DNA بس</text>
+<circle cx="362" cy="3860" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3864" text-anchor="start" fill="#1d3b31" font-size="12.5">الجالاكتوز بيتصنّع في الغدة اللبنية، والفركتوز هو</text>
+<text x="352" y="3882" text-anchor="start" fill="#1d3b31" font-size="12.5">السكر الأساسي في السائل المنوي</text>
+<circle cx="362" cy="3904" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3908" text-anchor="start" fill="#1d3b31" font-size="12.5">النشا أميلوز من الداخل وأميلوبكتين من الخارج،</text>
+<text x="352" y="3926" text-anchor="start" fill="#1d3b31" font-size="12.5">والجليكوجين هو المخزون الحيواني</text>
+<circle cx="362" cy="3948" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3952" text-anchor="start" fill="#1d3b31" font-size="12.5">جليكوجين الكبد بيغذي سكر الدم، وجليكوجين العضلة</text>
+<text x="352" y="3970" text-anchor="start" fill="#1d3b31" font-size="12.5">بيغذي العضلة</text>
+<circle cx="362" cy="3992" r="3.2" fill="#8fbfa6"/>
+<text x="352" y="3996" text-anchor="start" fill="#1d3b31" font-size="12.5">السيليلوز مابيهضمش عند الإنسان لأن رابطة بيتا مفيش</text>
+<text x="352" y="4014" text-anchor="start" fill="#1d3b31" font-size="12.5">لها إنزيم عندنا</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1318" viewBox="0 0 780 1318" font-family="Noto Naskh Arabic, Noto Kufi Arabic, sans-serif" direction="rtl">
+<rect width="100%" height="100%" fill="#f2f6f3"/>
+<rect x="24" y="24" width="732" height="104" rx="18" fill="#0f5132"/>
+<text x="390.0" y="68" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">الكربوهيدرات (السكريات)</text>
+<text x="390.0" y="100" text-anchor="middle" fill="#bfe3d0" font-size="14" direction="ltr">Carbohydrates (CHO) — Lecture 1</text>
+<rect x="24" y="142" width="732" height="169" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="142" width="6" height="169" rx="3" fill="#0f5132"/>
+<text x="740" y="170" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">يعني إيه كربوهيدرات</text>
+<text x="740" y="188" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">What a Carbohydrate Is</text>
+<line x1="32" y1="199" x2="748" y2="199" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="225" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="229" text-anchor="start" fill="#1d3b31" font-size="15.5">السكريات صيغتها العامة (CH2O)n — كربون مع ماء</text>
+<circle cx="742" cy="255" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="259" text-anchor="start" fill="#1d3b31" font-size="15.5">النبات بيعملها بالبناء الضوئي من ثاني أكسيد الكربون والمية</text>
+<circle cx="742" cy="285" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="289" text-anchor="start" fill="#1d3b31" font-size="15.5">أرخص وأسرع مصدر للطاقة في الأكل</text>
+<rect x="24" y="329" width="732" height="169" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="329" width="6" height="169" rx="3" fill="#0f5132"/>
+<text x="740" y="357" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">ليه الجسم محتاجها</text>
+<text x="740" y="375" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">Why the Body Needs Them</text>
+<line x1="32" y1="386" x2="748" y2="386" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="412" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="416" text-anchor="start" fill="#1d3b31" font-size="15.5">طاقة: بتتوفّر طاقة أو تتخزن جليكوجين في الكبد</text>
+<circle cx="742" cy="442" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="446" text-anchor="start" fill="#1d3b31" font-size="15.5">بناء: بتدخل في تكوين عناصر تركيبية في النبات والحيوان</text>
+<circle cx="742" cy="472" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="476" text-anchor="start" fill="#1d3b31" font-size="15.5">الأغشية: جليكوليبيد وجليكوبروتين بيدخلوا في غشاء الخلية</text>
+<rect x="24" y="516" width="732" height="169" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="516" width="6" height="169" rx="3" fill="#0f5132"/>
+<text x="740" y="544" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">وظايفها في سطر</text>
+<text x="740" y="562" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">The Functions at a Glance</text>
+<line x1="32" y1="573" x2="748" y2="573" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="599" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="603" text-anchor="start" fill="#1d3b31" font-size="15.5">مصدر طاقة لكل خلية وخصوصًا المخ والعضلة</text>
+<circle cx="742" cy="629" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="633" text-anchor="start" fill="#1d3b31" font-size="15.5">تخزين على هيئة جليكوجين في الكبد والعضلة</text>
+<circle cx="742" cy="659" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="663" text-anchor="start" fill="#1d3b31" font-size="15.5">تركيب: سيليلوز في النبات وGAGs في الحيوان</text>
+<rect x="24" y="703" width="732" height="199" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="703" width="6" height="199" rx="3" fill="#0f5132"/>
+<text x="740" y="731" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">التقسيم حسب عدد الوحدات</text>
+<text x="740" y="749" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">The Four Classes</text>
+<line x1="32" y1="760" x2="748" y2="760" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="786" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="790" text-anchor="start" fill="#1d3b31" font-size="15.5">أحادية: وحدة سكر واحدة</text>
+<circle cx="742" cy="816" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="820" text-anchor="start" fill="#1d3b31" font-size="15.5">ثنائية: وحدتين</text>
+<circle cx="742" cy="846" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="850" text-anchor="start" fill="#1d3b31" font-size="15.5">قليلة: من ٣ لـ ١٠ وحدات</text>
+<circle cx="742" cy="876" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="880" text-anchor="start" fill="#1d3b31" font-size="15.5">متعددة: ١٠ وحدات أو أكثر</text>
+<rect x="24" y="920" width="732" height="169" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="920" width="6" height="169" rx="3" fill="#0f5132"/>
+<text x="740" y="948" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">السكريات الأحادية</text>
+<text x="740" y="966" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">Monosaccharides: Pentoses and Hexoses</text>
+<line x1="32" y1="977" x2="748" y2="977" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="1003" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1007" text-anchor="start" fill="#1d3b31" font-size="15.5">ريبوز في تركيب RNA وATP وGTP</text>
+<circle cx="742" cy="1033" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1037" text-anchor="start" fill="#1d3b31" font-size="15.5">جلوكوز: سكر الدم الأساسي وأهم مصدر طاقة</text>
+<circle cx="742" cy="1063" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1067" text-anchor="start" fill="#1d3b31" font-size="15.5">فركتوز في الفواكه والعسل والسائل المنوي</text>
+<rect x="24" y="1107" width="732" height="169" rx="14" fill="#ffffff" stroke="#cfe3d7" stroke-width="1.5"/>
+<rect x="750" y="1107" width="6" height="169" rx="3" fill="#0f5132"/>
+<text x="740" y="1135" text-anchor="start" fill="#0f5132" font-size="20" font-weight="700">أسماء السكريات الثنائية</text>
+<text x="740" y="1153" text-anchor="end" fill="#8aa79a" font-size="13" direction="ltr">The Disaccharides Named</text>
+<line x1="32" y1="1164" x2="748" y2="1164" stroke="#e6f0ea" stroke-width="1.5"/>
+<circle cx="742" cy="1190" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1194" text-anchor="start" fill="#1d3b31" font-size="15.5">لاكتوز: جلوكوز + جالاكتوز — سكر اللبن</text>
+<circle cx="742" cy="1220" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1224" text-anchor="start" fill="#1d3b31" font-size="15.5">مالتوز: جلوكوز + جلوكوز — من هضم النشا</text>
+<circle cx="742" cy="1250" r="3.2" fill="#8fbfa6"/>
+<text x="732" y="1254" text-anchor="start" fill="#1d3b31" font-size="15.5">سكروز: جلوكوز + فركتوز — سكر المائدة</text>
+</svg>
