@@ -789,6 +789,12 @@
     "missing": 0,
     "kind": "review",
     "lang": "en-ar"
+   },
+   "onepage": {
+    "title": "ملخص الصابر للطالب اللي مش صابر",
+    "file": "onepage-biochem.html",
+    "pages": 10,
+    "kind": "onepage"
    }
   }
  ]
