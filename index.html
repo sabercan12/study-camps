@@ -175,6 +175,9 @@
         background-repeat:repeat;background-position:center top;opacity:.17}
       .sz-sum-view.is-open .sz-sum-wm{display:block}
       .sz-sum-pages .sz-sum-page{-webkit-user-drag:none;user-drag:none}
+      /* صفحة المادة الواحدة: بتفتح جوه التطبيق في إطار، مش في تاب جديد */
+      .sz-sum-pages.is-frame{overflow:hidden;padding:0;background:#fff}
+      .sz-onepage-frame{width:100%;height:100%;border:0;display:block;background:#fff}
       .sz-sum-page{display:block;width:100%;height:auto;border-radius:10px;background:#fff;margin:0 0 10px;
         box-shadow:0 2px 10px rgba(15,81,50,.12)}
       .sz-subj-bar{height:6px;border-radius:6px;background:#e2ece6;overflow:hidden}
@@ -891,7 +894,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             ptxt.appendChild(el('span', 'sz-sum-sub', pb.join(' \u00b7 ')));
             prow.appendChild(ptxt);
             prow.appendChild(el('span', 'sz-sum-go', '\u2039'));
-            prow.addEventListener('click', function () { window.open(s.onepage.file, '_blank', 'noopener'); });
+            prow.addEventListener('click', function () { openOnepage(s.onepage); });
             b.appendChild(prow);
           }
         }
@@ -955,6 +958,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           var v = sumView();
           document.getElementById('sz-sum-title').textContent = it.title;
           var link = document.getElementById('sz-sum-pdf');
+          link.style.display = '';
+          resetSumChrome();
           link.href = it.file;
           link.setAttribute('aria-label', 'تحميل ' + it.title + ' كملف PDF');
           var box = document.getElementById('sz-sum-pages');
@@ -974,6 +979,37 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           paintWm(v);
           try { history.pushState({ szSum: 1 }, '', '#/notes/pdf'); } catch (e) {}
         }
+        /* صفحة المادة الواحدة بتفتح جوه التطبيق نفسه: نفس شاشة الملخص، بس الإطار
+           بيحمّل صفحة HTML، وزر الرجوع بيرجّع لصفحة المادة اللي فتحناها منها. */
+        function openOnepage(it) {
+          if (!it || !it.file) return;
+          var v = sumView();
+          resetSumChrome();
+          document.getElementById('sz-sum-title').textContent = it.title || 'صفحة واحدة';
+          var link = document.getElementById('sz-sum-pdf');
+          link.style.display = 'none';
+          var closeBtn = document.getElementById('sz-sum-close');
+          closeBtn.textContent = '\u2192 رجوع';
+          var box = document.getElementById('sz-sum-pages');
+          box.innerHTML = '';
+          box.classList.add('is-frame');
+          var fr = document.createElement('iframe');
+          fr.className = 'sz-onepage-frame';
+          fr.setAttribute('title', it.title || 'صفحة واحدة');
+          fr.setAttribute('loading', 'eager');
+          fr.src = it.file;
+          box.appendChild(fr);
+          box.scrollTop = 0;
+          v.classList.add('is-open');
+          paintWm(v);
+          try { history.pushState({ szSum: 1, szOne: 1 }, '', '#/notes/onepage'); } catch (e) {}
+        }
+        function resetSumChrome() {
+          var c = document.getElementById('sz-sum-close');
+          if (c) c.textContent = 'إغلاق \u2715';
+          var b = document.getElementById('sz-sum-pages');
+          if (b) b.classList.remove('is-frame');
+        }
         function closeSummary(back) {
           var v = document.getElementById('sz-sum-view');
           if (v) {
@@ -981,6 +1017,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             var box = document.getElementById('sz-sum-pages');
             if (box) box.innerHTML = '';
           }
+          resetSumChrome();
           if (back && history.state && history.state.szSum) { try { history.back(); } catch (e) {} }
         }
 
@@ -1630,6 +1667,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             sv.classList.remove('is-open');
             var sb = document.getElementById('sz-sum-pages');
             if (sb) sb.innerHTML = '';
+            resetSumChrome();
             if (!st || !st.szSec) return;
           }
           if (!st || !st.szSec) { hide(); return; }
