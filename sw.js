@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v462';
+const CACHE = 'camps-v463';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json',
@@ -113,6 +113,19 @@ self.addEventListener('fetch', event => {
         if (response.ok) { const copy = response.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); }
         return response;
       }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html', { ignoreSearch: true })))
+    );
+    return;
+  }
+  /* ملفات JSON (زي summaries.json) بتتغير مع كل نشر: نجيبها من الشبكة الأول
+     ونحتفظ بالنسخة القديمة للأوفلاين بس، عشان ما تعلقش على نسخة قديمة */
+  if (/\.json$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(new Request(event.request.url, { cache: 'no-cache' }))
+        .then(r => {
+          if (r && r.ok) { const copy = r.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); return r; }
+          return caches.match(event.request, { ignoreSearch: true }).then(hit => hit || r);
+        })
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || Response.error()))
     );
     return;
   }
