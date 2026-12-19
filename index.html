@@ -1002,6 +1002,10 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           box.scrollTop = 0;
           v.classList.add('is-open');
           paintWm(v);
+          /* لو الصفحة اللي تحتها اتفتحت من غير حالة في الهيستوري (فتحة مباشرة
+             على صفحة المادة)، بنفتكرها عشان الرجوع ما يرميش لبره التطبيق */
+          window.__szOneBack = (history.state && history.state.szSec)
+            ? null : { si: si, level: level };
           try { history.pushState({ szSum: 1, szOne: 1 }, '', '#/notes/onepage'); } catch (e) {}
         }
         function resetSumChrome() {
@@ -1009,6 +1013,19 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           if (c) c.textContent = 'إغلاق \u2715';
           var b = document.getElementById('sz-sum-pages');
           if (b) b.classList.remove('is-frame');
+        }
+        /* بيرجّع صفحة المادة اللي فتحنا الملخص منها، لو الهيستوري رجّع لصفحة
+           من غير حالة (فتحة مباشرة على #/notes/s…) */
+        function restoreSubject(pb) {
+          var p = document.getElementById('sz-sec-panel');
+          if (p && p.classList.contains('is-open')) return;
+          var mm = /^#\/notes\/s(\d+)/.exec(location.hash || '');
+          var idx = mm ? (parseInt(mm[1], 10) || 0) : (pb ? pb.si : null);
+          if (idx === null || typeof idx === 'undefined') return;
+          show('notes', false);
+          si = idx;
+          level = pb ? (pb.level || 0) : 1;
+          render();
         }
         function closeSummary(back) {
           var v = document.getElementById('sz-sum-view');
@@ -1019,6 +1036,9 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           }
           resetSumChrome();
           if (back && history.state && history.state.szSum) { try { history.back(); } catch (e) {} }
+          var pb = window.__szOneBack;
+          window.__szOneBack = null;
+          setTimeout(function () { restoreSubject(pb); }, 140);
         }
 
         function loadData(cb) {
@@ -1668,7 +1688,12 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             var sb = document.getElementById('sz-sum-pages');
             if (sb) sb.innerHTML = '';
             resetSumChrome();
-            if (!st || !st.szSec) return;
+            if (!st || !st.szSec) {
+              var pb = window.__szOneBack;
+              window.__szOneBack = null;
+              restoreSubject(pb);
+              return;
+            }
           }
           if (!st || !st.szSec) { hide(); return; }
           if (st.szSec !== openKey) { show(st.szSec, false); }
