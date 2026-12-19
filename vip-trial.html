@@ -103,6 +103,35 @@ html[data-vip-gold="1"] .tile{background:#140f05;border-color:#3a3120}
 html[data-vip-gold="1"] .tile.ok{background:linear-gradient(180deg,#3a2b0d,#1d1507);border-color:var(--gold);box-shadow:0 8px 20px rgba(200,162,74,.22);color:#f6ecd2}
 .tile:active{transform:scale(.985)}
 
+/* صفحة الأرقام */
+#numsView{display:none}
+#numsView.on{display:block}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:86px}
+.ncard.wide{grid-column:1/-1}
+.ncard b{display:block;font-family:SabDisplay,sans-serif;font-size:19px;color:var(--green);line-height:1.35;font-weight:700}
+.ncard span{display:block;font-size:11.5px;color:var(--ink);margin-top:3px;line-height:1.7;font-weight:700}
+.ncard em{display:block;font-size:10.5px;color:var(--mut);font-style:normal;margin-top:5px;line-height:1.7}
+html[data-vip-gold="1"] .ncard{border-color:var(--gold);background:#140f05}
+html[data-vip-gold="1"] .ncard b,html[data-vip-gold="1"] .ncard span{color:var(--gold2)}
+.cta{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1e06;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.cta:active{transform:scale(.985)}
+#certWrap{margin-top:12px}
+
+/* الشهادة */
+#cert{position:fixed;inset:0;z-index:85;display:none;flex-direction:column;background:rgba(6,24,15,.95);padding:14px;overflow-y:auto}
+#cert.on{display:flex}
+.certcard{background:linear-gradient(160deg,#fffdf6,#fbf0d2);color:#2a1e06;border-radius:18px;padding:18px 16px;border:2px solid #c8a24a;box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:center;margin:auto 0 0}
+.certcard .seal{width:60px;height:60px;margin:0 auto 4px;display:block}
+.certcard .ck{font-size:11px;letter-spacing:.08em;color:#8a6a1e;font-weight:800}
+.certcard .cn{font-family:SabDisplay,sans-serif;font-size:23px;margin:8px 0 2px;color:#5d3f06}
+.certcard .csub{font-family:SabDisplay,sans-serif;font-size:16px;margin:6px 0 2px;color:#3a2b0d;line-height:1.6}
+.certcard .cline{height:1px;background:linear-gradient(90deg,transparent,#c8a24a,transparent);margin:11px 0}
+.certcard .cmeta{font-size:11.5px;color:#6b5a2c;line-height:1.95}
+#cert .cbtn{display:flex;gap:8px;margin-top:12px}
+#cert .cbtn button{flex:1;min-height:46px;border:0;border-radius:13px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:#fdf3d8;color:#3a2b0d}
+#cert .cbtn #certSave{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1e06}
+
 /* وضع التركيز */
 #focus{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:var(--bg);padding:14px}
 #focus.on{display:flex}
@@ -163,6 +192,11 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
       <button class="tbtn" id="replayBtn" type="button">🔁 شاشة الافتتاح</button>
     </div>
 
+    <div class="tools">
+      <button class="tbtn" id="numsBtn" type="button">🏅 أرقامك</button>
+      <button class="tbtn" id="shareBtn2" type="button">📤 شارك إنجازك</button>
+    </div>
+
     <div class="grid" id="subjGrid"></div>
     <p class="note">دي نسخة تجربة: الشكل بس. التطبيق الحقيقي مفتوح من <a href="./">هنا</a> ومفيش فيه أي تغيير.</p>
   </div>
@@ -174,6 +208,42 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
     </div>
     <div class="tiles" id="tileList"></div>
     <p class="note">المحاضرات اللي خلصتها بتلمع، والباقي مطفّي. دوس على محاضرة تفتح وضع التركيز.</p>
+    <div id="certWrap" style="display:none">
+      <button class="cta" id="certBtn" type="button">🎓 شهادة إتمام المادة</button>
+    </div>
+  </div>
+
+  <div id="numsView">
+    <div class="topbar">
+      <button class="back" id="numsBack" type="button">→ رجوع</button>
+      <strong>أرقامك</strong>
+    </div>
+    <div class="nums" id="numsGrid"></div>
+    <button class="cta" id="shareBtn" type="button">📤 شارك إنجازك</button>
+    <p class="note">كل رقم هنا محسوب من بياناتك اللي جوه التطبيق — مفيش رقم من عندنا.</p>
+  </div>
+</div>
+
+<div id="cert">
+  <div class="certcard">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#c8a24a" stroke-width="2.5"/>
+      <path d="M30 44h26a8 8 0 0 1 8 8v34a6 6 0 0 0-6-6H30z" fill="#c8a24a" opacity=".92"/>
+      <path d="M90 44H64a8 8 0 0 0-8 8v34a6 6 0 0 1 6-6h28z" fill="#c8a24a" opacity=".72"/>
+      <path d="M60 26l3.6 8.4 9.1.8-6.9 6 2.1 8.9L60 45.6l-7.9 4.5 2.1-8.9-6.9-6 9.1-.8z" fill="#c8a24a"/>
+    </svg>
+    <div class="ck">شهادة إتمام</div>
+    <div class="cn" id="certName">صابر</div>
+    <div class="csub" id="certSubj">المادة</div>
+    <div class="cline"></div>
+    <div class="cmeta" id="certMeta"></div>
+    <div class="cmeta" id="certDate"></div>
+    <div class="cmeta" style="margin-top:10px;font-weight:800;color:#6b4a08">معسكرات المذاكرة</div>
+    <div class="cmeta" style="font-size:10px;opacity:.7">نسخة تجربة</div>
+  </div>
+  <div class="cbtn">
+    <button id="certSave" type="button">⬇️ احفظها صورة</button>
+    <button id="certClose" type="button">→ رجوع</button>
   </div>
 </div>
 
@@ -217,6 +287,9 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
   var name = (me && me.name) ? String(me.name).split(' ')[0] : 'صابر';
   var done = j(LS.done, {}) || {};
   var subs = [], loaded = false;
+  /* مفاتيح المحاضرات عند التطبيق الحقيقي: المادة بترتيب التطبيق (مش ترتيب الملخصات) */
+  var SIDX = { biochem: 0, physiology: 1, anatomy: 2, micro: 3, nursing: 4, ethics: 5, english: 6 };
+  var LECMAP = {};
 
   function streakN() {
     var a = j(LS.streak, []); if (!Array.isArray(a)) return 0;
@@ -226,13 +299,69 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
     return n;
   }
   function lecKey(si, i) { return 'L' + si + '-' + (i + 1); }
-  function isDone(si, i) { return !!done[lecKey(si, i)]; }
+  function isDone(si, i) {
+    var k = lecKey(si, i);
+    if (done[k]) return true;
+    var e = LECMAP[k];
+    if (e && e.f && e.f.length) {
+      for (var j = 0; j < e.f.length; j++) if (!done[e.f[j]]) return false;
+      return true;
+    }
+    return false;
+  }
   function subjDone(s) {
     if (!s.items.length) return false;
     for (var i = 0; i < s.items.length; i++) if (!isDone(s.si, i)) return false;
     return true;
   }
   function leftOf(s) { var n = 0; for (var i = 0; i < s.items.length; i++) if (!isDone(s.si, i)) n++; return n; }
+  /* آخر تاريخ اتعلمت فيه المحاضرة — العلامة في التطبيق بتتحفظ كرقم وقت، أو true لو اتعلمت من غير وقت */
+  function doneAt(si, i) {
+    var k = lecKey(si, i), e = LECMAP[k], best = 0, v = done[k];
+    if (typeof v === 'number' && v > best) best = v;
+    if (e && e.f) { for (var j = 0; j < e.f.length; j++) { var x = done[e.f[j]]; if (typeof x === 'number' && x > best) best = x; } }
+    return best;
+  }
+  function studyDays() {
+    var a = j(LS.streak, []), set = {};
+    if (Array.isArray(a)) a.forEach(function (x) { if (typeof x === 'string') set[x] = 1; });
+    return Object.keys(set).sort();
+  }
+  function longestRun(days) {
+    if (!days.length) return 0;
+    var best = 1, cur = 1;
+    for (var i = 1; i < days.length; i++) {
+      if (days[i] === shift(days[i - 1], 1)) { cur++; if (cur > best) best = cur; } else cur = 1;
+    }
+    return best;
+  }
+  function fmtDay(dt) {
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(dt); }
+    catch (e) { return ''; }
+  }
+  /* أسرع مادة خلصتها: من أول محاضرة اتعلّمت لآخرها — بالتواريخ المسجلة بس */
+  function fastestSubj() {
+    var best = null;
+    subs.forEach(function (s) {
+      if (!subjDone(s)) return;
+      var t = [];
+      s.items.forEach(function (_, i) { var d0 = doneAt(s.si, i); if (d0) t.push(d0); });
+      if (t.length < 2) return;
+      t.sort(function (a, b) { return a - b; });
+      var span = Math.max(1, Math.round((t[t.length - 1] - t[0]) / 86400000));
+      if (!best || span < best.span) best = { name: s.name, span: span };
+    });
+    return best;
+  }
+  /* وقت التركيز: التطبيق الحقيقي مش بيسجل وقت مذاكرة، فالنسخة التجريبية بتحسبه بنفسها من دلوقتي */
+  var TIMEK = 'camps3.vip.time.v1';
+  function timeMs() { var v = j(TIMEK, 0); return typeof v === 'number' ? v : 0; }
+  function timeTxt(ms) {
+    var m = Math.floor(ms / 60000);
+    if (m < 1) return 'أقل من دقيقة';
+    if (m < 60) return arNum(m) + ' دقيقة';
+    return arNum(Math.floor(m / 60)) + ' ساعة' + ((m % 60) ? (' و' + arNum(m % 60) + ' دقيقة') : '');
+  }
   /* درجته المتوقعة من نتايجه المسجلة (نفس حساب صفحة «درجتك المتوقعة») */
   function pctOf(s) {
     var m = j(LS.lecq, {}) || {}, r = 0, w = 0, k;
@@ -350,6 +479,9 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
       t.addEventListener('click', function () { openFocus(s, it, i); });
       list.appendChild(t);
     });
+    var cw = document.getElementById('certWrap');
+    cw.style.display = subjDone(s) ? 'block' : 'none';
+    document.getElementById('certBtn').onclick = function () { openCert(s); };
     window.scrollTo(0, 0);
     try { history.pushState({ vipSubj: 1 }, '', '#subj-' + s.id); } catch (e) {}
   }
@@ -363,15 +495,24 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
     try { if ((location.hash || '').indexOf('#subj-') === 0) history.back(); } catch (e) {}
   });
 
+  var focusT0 = 0;
+  function focusStop() {
+    if (!focusT0) return;
+    var add = Date.now() - focusT0; focusT0 = 0;
+    if (add > 2000) { try { localStorage.setItem(TIMEK, JSON.stringify(timeMs() + add)); } catch (e) {} }
+  }
   function openFocus(s, it, i) {
+    focusT0 = Date.now();
     document.getElementById('focusSubj').textContent = s.name;
     document.getElementById('focusTitle').textContent = it.ar || it.title;
     document.getElementById('focus').classList.add('on');
     document.getElementById('focusDone').onclick = function () {
+      focusStop();
       document.getElementById('focus').classList.remove('on');
     };
   }
   document.getElementById('focusBack').addEventListener('click', function () {
+    focusStop();
     document.getElementById('focus').classList.remove('on');
   });
 
@@ -398,12 +539,267 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
     setTimeout(hideSplash, 2300);
   });
 
+  /* ===== صفحة الأرقام ===== */
+  function showNums() {
+    document.getElementById('homeView').style.display = 'none';
+    document.getElementById('subjectView').classList.remove('on');
+    document.getElementById('numsView').classList.add('on');
+    renderNums();
+    window.scrollTo(0, 0);
+  }
+  function hideNums() {
+    document.getElementById('numsView').classList.remove('on');
+    document.getElementById('homeView').style.display = '';
+    window.scrollTo(0, 0);
+  }
+  function renderNums() {
+    var allN = 0, doneN = 0;
+    subs.forEach(function (s) { s.items.forEach(function (_, i) { allN++; if (isDone(s.si, i)) doneN++; }); });
+    var m = j(LS.lecq, {}) || {}, qn = 0, qr = 0, k;
+    for (k in m) { if (m[k] === 1) { qn++; qr++; } else if (m[k] === 'w') { qn++; } }
+    var days = studyDays(), bestRun = longestRun(days), fast = fastestSubj(), t = timeMs();
+    var cards = [];
+    cards.push({ b: arNum(doneN) + ' من ' + arNum(allN), s: 'محاضرة خلصتها', e: 'من علامات «خلصت» اللي في التطبيق.' });
+    cards.push({ b: arNum(days.length), s: 'يوم ذاكرت فيهم', e: 'أيام مسجّلة في سجل المذاكرة.' });
+    cards.push({ b: arNum(bestRun), s: 'أطول سلسلة أيام ورا بعض', e: 'أطول عدد أيام متتالية ذاكرت فيهم.' });
+    cards.push({ b: qn ? (arNum(Math.round(qr / qn * 100)) + '%') : '—', s: 'نسبة الصح في أسئلة المحاضرات', e: qn ? ('من ' + arNum(qn) + ' سؤال حلّيتهم.') : 'لسه محلّتش أسئلة محاضرات.' });
+    cards.push({ b: timeTxt(t), s: 'وقت التركيز المسجّل', e: 'بيتحسب من أول مرة تفتح وضع التركيز في النسخة التجريبية. التطبيق الحقيقي مش بيسجل وقت مذاكرة، فالرقم ده مابيرجعش لتاريخك القديم.', wide: 1 });
+    cards.push({ b: '—', s: 'مركزك بين اللي بيرفعوا تقدمهم', e: 'مقارنة بعدد المحاضرات اللي خلّصتها بالتقدم اللي على السيرفر.', wide: 1, id: 'posCard' });
+    if (fast) cards.push({ b: fast.name, s: 'أسرع مادة خلصتها', e: 'في ' + daysTxt(fast.span) + ' — من أول محاضرة علّمتها لآخرها.', wide: 1 });
+    else cards.push({ b: '—', s: 'أسرع مادة خلصتها', e: 'بيظهر لما تخلص مادة وتكون محاضراتها متعلّمة بتواريخ.', wide: 1 });
+
+    var g = document.getElementById('numsGrid');
+    g.innerHTML = '';
+    cards.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'ncard' + (c.wide ? ' wide' : '');
+      if (c.id) d.id = c.id;
+      d.innerHTML = '<b>' + c.b + '</b><span>' + c.s + '</span><em>' + c.e + '</em>';
+      g.appendChild(d);
+    });
+
+    fetch('./assets/progress.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var by = (d && d.by_id) || {}, tot = 0, ahead = 0, id;
+      for (id in by) { tot++; if (((by[id] && by[id].done) || []).length > doneN) ahead++; }
+      var el = document.getElementById('posCard');
+      if (!el || !tot) return;
+      el.querySelector('b').textContent = 'المركز ' + arNum(ahead + 1) + ' من ' + arNum(tot);
+      el.querySelector('em').textContent = 'مقارنة بعدد المحاضرات اللي خلّصتها بالتقدم اللي على السيرفر (آخر مرة اترفع).';
+    }).catch(function () {
+      var el = document.getElementById('posCard');
+      if (el) el.querySelector('em').textContent = 'مش قادر أقرا التقدم من السيرفر دلوقتي.';
+    });
+  }
+
+  /* ===== الشهادة ===== */
+  var certSubj = null;
+  function openCert(s) {
+    certSubj = s;
+    var n = s.items.length, last = 0;
+    s.items.forEach(function (_, i) { var t = doneAt(s.si, i); if (t > last) last = t; });
+    document.getElementById('certName').textContent = name;
+    document.getElementById('certSubj').textContent = s.name;
+    document.getElementById('certMeta').textContent = 'خلّص كل محاضرات المادة (' + arNum(n) + ' محاضرة)';
+    document.getElementById('certDate').textContent = last
+      ? ('تاريخ الإتمام: ' + fmtDay(new Date(last)))
+      : ('صدرت في: ' + fmtDay(new Date()));
+    document.getElementById('cert').classList.add('on');
+  }
+  document.getElementById('certClose').addEventListener('click', function () {
+    document.getElementById('cert').classList.remove('on');
+  });
+
+  function roundRect(x, a, b, w, h, r) {
+    x.beginPath();
+    x.moveTo(a + r, b);
+    x.arcTo(a + w, b, a + w, b + h, r);
+    x.arcTo(a + w, b + h, a, b + h, r);
+    x.arcTo(a, b + h, a, b, r);
+    x.arcTo(a, b, a + w, b, r);
+    x.closePath();
+  }
+  function withFonts(fn) {
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('700 60px SabDisplay'),
+        document.fonts.load('800 40px SabTaj'),
+        document.fonts.load('400 30px SabTaj')
+      ]).then(fn, fn);
+    } else fn();
+  }
+  function saveCanvas(c, fname, label) {
+    c.toBlob(function (blob) {
+      if (!blob) return;
+      var file = null;
+      try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) { file = null; }
+      var nav = navigator;
+      if (file && nav.canShare && nav.canShare({ files: [file] }) && nav.share) {
+        nav.share({ files: [file], text: 'معسكرات المذاكرة' }).catch(function () {});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      if (label) { var o = label.textContent; label.textContent = 'اتنزلت ✓'; setTimeout(function () { label.textContent = o; }, 2400); }
+    }, 'image/png');
+  }
+
+  function certCanvas() {
+    var s = certSubj, W = 1080, H = 1400;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.direction = 'rtl'; x.textAlign = 'center';
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#f8ecc9');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#c8a24a'; x.lineWidth = 10;
+    roundRect(x, 40, 40, W - 80, H - 80, 34); x.stroke();
+    x.strokeStyle = 'rgba(200,162,74,.45)'; x.lineWidth = 3;
+    roundRect(x, 68, 68, W - 136, H - 136, 24); x.stroke();
+    /* الشعار */
+    x.strokeStyle = '#c8a24a'; x.lineWidth = 5;
+    x.beginPath(); x.arc(W / 2, 250, 92, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = '#c8a24a';
+    x.beginPath(); x.moveTo(W / 2 - 56, 214); x.lineTo(W / 2 - 6, 214); x.quadraticCurveTo(W / 2 + 8, 214, W / 2 + 8, 228);
+    x.lineTo(W / 2 + 8, 316); x.quadraticCurveTo(W / 2 - 12, 306, W / 2 - 56, 310); x.closePath(); x.fill();
+    x.globalAlpha = .72;
+    x.beginPath(); x.moveTo(W / 2 + 56, 214); x.lineTo(W / 2 + 6, 214); x.quadraticCurveTo(W / 2 - 8, 214, W / 2 - 8, 228);
+    x.lineTo(W / 2 - 8, 316); x.quadraticCurveTo(W / 2 + 12, 306, W / 2 + 56, 310); x.closePath(); x.fill();
+    x.globalAlpha = 1;
+    x.fillStyle = '#8a6a1e';
+    x.font = '800 34px SabTaj, Tahoma, sans-serif';
+    x.fillText('شهادة إتمام', W / 2, 430);
+    x.fillStyle = '#5d3f06';
+    x.font = '700 84px SabDisplay, SabTaj, Tahoma, sans-serif';
+    x.fillText(name, W / 2, 560);
+    x.strokeStyle = '#c8a24a'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(240, 620); x.lineTo(W - 240, 620); x.stroke();
+    x.fillStyle = '#3a2b0d';
+    x.font = '700 46px SabDisplay, SabTaj, Tahoma, sans-serif';
+    var sub = s.name;
+    x.fillText(sub.length > 34 ? sub.slice(0, 34) + '…' : sub, W / 2, 710);
+    x.fillStyle = '#6b5a2c';
+    x.font = '400 32px SabTaj, Tahoma, sans-serif';
+    x.fillText('خلّص كل محاضرات المادة (' + arNum(s.items.length) + ' محاضرة)', W / 2, 790);
+    var last = 0;
+    s.items.forEach(function (_, i) { var t = doneAt(s.si, i); if (t > last) last = t; });
+    x.fillText(last ? ('تاريخ الإتمام: ' + fmtDay(new Date(last))) : ('صدرت في: ' + fmtDay(new Date())), W / 2, 860);
+    x.fillStyle = '#6b4a08';
+    x.font = '800 40px SabDisplay, SabTaj, Tahoma, sans-serif';
+    x.fillText('معسكرات المذاكرة', W / 2, 1130);
+    x.fillStyle = 'rgba(107,90,44,.7)';
+    x.font = '400 26px SabTaj, Tahoma, sans-serif';
+    x.fillText('نسخة تجربة', W / 2, 1180);
+    return c;
+  }
+  document.getElementById('certSave').addEventListener('click', function () {
+    if (!certSubj) return;
+    var btn = this, o = btn.textContent;
+    btn.textContent = 'بنجهّز الصورة…';
+    withFonts(function () {
+      try { saveCanvas(certCanvas(), 'شهادة-' + (certSubj.id || 'subject') + '.png', null); } catch (e) {}
+      btn.textContent = o;
+    });
+  });
+
+  /* ===== صورة «شارك إنجازك» ===== */
+  function shareCanvas() {
+    var allN = 0, doneN = 0;
+    subs.forEach(function (s) { s.items.forEach(function (_, i) { allN++; if (isDone(s.si, i)) doneN++; }); });
+    var st = streakN(), days = studyDays().length, bestRun = longestRun(studyDays());
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.direction = 'rtl'; x.textAlign = 'center';
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#12603c'); g.addColorStop(.55, '#0b3322'); g.addColorStop(1, '#06180f');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var rg = x.createRadialGradient(W / 2, 380, 40, W / 2, 380, 560);
+    rg.addColorStop(0, 'rgba(200,162,74,.30)'); rg.addColorStop(1, 'rgba(200,162,74,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#c8a24a'; x.lineWidth = 6;
+    roundRect(x, 48, 48, W - 96, H - 96, 34); x.stroke();
+    x.fillStyle = '#f0d68a';
+    x.font = '800 34px SabTaj, Tahoma, sans-serif';
+    x.fillText('معسكرات المذاكرة', W / 2, 170);
+    x.fillStyle = '#fff3c9';
+    x.font = '700 78px SabDisplay, SabTaj, Tahoma, sans-serif';
+    x.fillText(name, W / 2, 290);
+    x.fillStyle = '#cfe9da';
+    x.font = '400 32px SabTaj, Tahoma, sans-serif';
+    x.fillText('إنجازي لحد دلوقتي', W / 2, 360);
+    x.fillStyle = '#fff3c9';
+    x.font = '700 190px SabDisplay, SabTaj, Tahoma, sans-serif';
+    x.fillText(arNum(st), W / 2, 600);
+    x.fillStyle = '#f0d68a';
+    x.font = '800 40px SabTaj, Tahoma, sans-serif';
+    x.fillText('يوم ورا بعض', W / 2, 670);
+    /* تلات أرقام */
+    var row = [[arNum(doneN), 'محاضرة خلصتها'], [arNum(days), 'يوم مذاكرة'], [arNum(bestRun), 'أطول سلسلة']];
+    var cw = (W - 200) / 3;
+    row.forEach(function (r, i) {
+      var cx = 100 + cw * i + cw / 2;
+      x.fillStyle = 'rgba(255,255,255,.08)';
+      roundRect(x, 100 + cw * i + 8, 760, cw - 16, 190, 22); x.fill();
+      x.fillStyle = '#fff3c9';
+      x.font = '700 62px SabDisplay, SabTaj, Tahoma, sans-serif';
+      x.fillText(r[0], cx, 850);
+      x.fillStyle = '#cfe9da';
+      x.font = '400 26px SabTaj, Tahoma, sans-serif';
+      x.fillText(r[1], cx, 905);
+    });
+    /* أقرب امتحان */
+    var nearest = null;
+    subs.forEach(function (s) { if (!s.exam) return; var d = daysTo(s.exam); if (d < 0) return; if (!nearest || d < nearest.d) nearest = { d: d, s: s }; });
+    if (nearest) {
+      x.fillStyle = '#f0d68a';
+      x.font = '800 34px SabTaj, Tahoma, sans-serif';
+      x.fillText('فاضل ' + daysTxt(nearest.d) + ' على ' + SHORT[nearest.s.id], W / 2, 1050);
+    }
+    x.fillStyle = 'rgba(207,233,218,.75)';
+    x.font = '400 26px SabTaj, Tahoma, sans-serif';
+    x.fillText(arDate(todayKey()), W / 2, 1170);
+    x.fillStyle = 'rgba(240,214,138,.8)';
+    x.font = '400 24px SabTaj, Tahoma, sans-serif';
+    x.fillText('نسخة تجربة', W / 2, 1225);
+    return c;
+  }
+  function doShare(btn) {
+    if (!subs.length) return;
+    var o = btn.textContent;
+    btn.textContent = 'بنجهّز الصورة…';
+    withFonts(function () {
+      try { saveCanvas(shareCanvas(), 'إنجازي.png', null); } catch (e) {}
+      btn.textContent = o;
+    });
+  }
+  document.getElementById('shareBtn').addEventListener('click', function () { doShare(this); });
+  document.getElementById('shareBtn2').addEventListener('click', function () { doShare(this); });
+  window.__vipShare = shareCanvas; window.__vipCert = certCanvas;  /* للاختبار بس */
+  document.getElementById('numsBtn').addEventListener('click', showNums);
+  document.getElementById('numsBack').addEventListener('click', hideNums);
+
   fetch('./assets/summaries.json', { cache:'no-store' }).then(function (r) { return r.json(); }).then(function (j2) {
     subs = (j2.subjects || []).map(function (s, i) {
-      return { id: s.id, name: s.name, code: s.code, si: i, items: s.items || [], exam: EX[s.id] || '' };
+      var si = (SIDX[s.id] != null) ? SIDX[s.id] : i;
+      return { id: s.id, name: s.name, code: s.code, si: si, items: s.items || [], exam: EX[s.id] || '' };
     });
+    /* ترتيب المواد زي التطبيق الحقيقي بالظبط */
+    subs.sort(function (a, b) { return a.si - b.si; });
     loaded = true;
-    renderHome();
+    return fetch('./assets/lecmap.json', { cache:'no-store' }).then(function (r) { return r.json(); }).then(function (m) { LECMAP = m || {}; }).catch(function () { LECMAP = {}; }).then(function () {
+      var hasAnat = false;
+      subs.forEach(function (x) { if (x.id === 'anatomy') hasAnat = true; });
+      if (!hasAnat) {
+        var an = [];
+        for (var kk in LECMAP) { if (LECMAP[kk] && LECMAP[kk].id === 'anatomy') an.push({ n: LECMAP[kk].n, ar: LECMAP[kk].t, title: LECMAP[kk].t }); }
+        an.sort(function (a, b) { return a.n - b.n; });
+        if (an.length) { subs.push({ id: 'anatomy', name: 'أناتومي (نظري)', code: '', si: 2, items: an, exam: EX.anatomy || '' }); subs.sort(function (a, b) { return a.si - b.si; }); }
+      }
+      renderHome();
+    });
   }).catch(function () {
     document.getElementById('invText').textContent = 'مش قادر أحمّل بيانات المواد دلوقتي.';
   });
