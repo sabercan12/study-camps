@@ -1,0 +1,16 @@
+{
+  "name": "معسكرات المذاكرة — نسخة تجربة",
+  "short_name": "معسكرات VIP",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./vip-trial.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3322",
+  "theme_color": "#0f5132",
+  "icons": [
+    { "src": "./vip-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./vip-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
