@@ -4275,11 +4275,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-pl-sec.late{border-color:#f0c9a8;background:#fff8f1}
   .sz-pl-sec.late h3{color:#8a3b0b}
   .sz-pl-sub{font-size:12.5px;font-weight:700;color:#12312a;margin:8px 0 2px}
-  .sz-pl-li{font-size:12px;color:#4a6572;line-height:1.7;margin:0;padding-inline-start:12px;position:relative}
+  .sz-pl-li{font-size:12px;color:#4a6572;line-height:1.7;margin:0;padding-inline-start:12px;position:relative;unicode-bidi:plaintext}
   .sz-pl-li:before{content:'•';position:absolute;inset-inline-start:0;color:#8fb3a4}
   .sz-pl-meta{font-size:11.5px;color:#6b8b7d;margin:4px 0 0}
   .sz-pl-total{font-size:13px;font-weight:800;color:#0f5132;margin:0 0 10px}
   .sz-pl-day{font-size:12.5px;font-weight:800;color:#0f5132;margin:12px 0 2px;padding-top:10px;border-top:1px dashed #dfeae3}
+  .sz-pl-day.sz-pl-today{color:#0b6b45}
+  .sz-pl-day .sz-pl-tag{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#1d8a6b;border-radius:7px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
+  .sz-pl-day.sz-pl-rest{color:#7d9a8f;font-weight:700;border-top-style:dotted}
+  .sz-pl-exam{margin:6px 0 4px;padding:6px 10px;border-radius:10px;background:#fff6e8;border:1px solid #f0d6a8;color:#8a5a00;font-size:12px;font-weight:800;line-height:1.5}
+  html[data-sz-theme="dark"] .sz-pl-day.sz-pl-today{color:#8fe0b4}
+  html[data-sz-theme="dark"] .sz-pl-day .sz-pl-tag{background:#1d8a6b;color:#04120c}
+  html[data-sz-theme="dark"] .sz-pl-day.sz-pl-rest{color:#6f8a7f}
+  html[data-sz-theme="dark"] .sz-pl-exam{background:#2a2114;border-color:#5c4720;color:#f0c986}
+  html[data-sz-theme="dark"] #sz-plan-panel .sz-d-top{background:#0f1d18;border-bottom-color:#1e3a30}
+  html[data-sz-theme="dark"] #sz-plan-panel .sz-d-top strong{color:#a8e6c8}
+  html[data-sz-theme="dark"] #sz-plan-panel .sz-d-back{background:#12241d;border-color:#2a4a3d;color:#a8e6c8}
   .sz-pl-day:first-of-type{margin-top:8px;padding-top:0;border-top:0}
   #sz-share-btn{width:100%;min-height:48px;border-radius:14px;border:0;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
   #sz-share-btn:disabled{opacity:.6}
@@ -4415,6 +4426,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function buildPlan() {
     var today = todayKey();
+    var examDays = {}, ek;
+    for (ek in EXAMS) { if (EXAMS[ek]) examDays[EXAMS[ek]] = 1; }
     var sh = js(SHARE, null) || {};
     var fixed = (sh.date === today && sh.ids && sh.ids.length) ? sh.ids.filter(function (x) { return !!LEC[x]; }) : null;
     if (fixed && !fixed.length) fixed = null;   /* نصيب محفوظ من نسخة قديمة بمفاتيح مابقتش موجودة */
@@ -4427,7 +4440,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!list.length) continue;
       list.sort(function (a, b) { return (LEC[a][1] - LEC[b][1]) || String(LEC[a][2]).localeCompare(String(LEC[b][2])); });
       var days = [], d = today, guard = 0;
-      while (d < exam && guard++ < 400) { days.push(d); d = shift(d, 1); }
+      /* يوم الامتحان مش يوم مذاكرة: بيتشال من أيام الخطة لأي مادة، عشان يوم الامتحان يبقى للامتحان بس */
+      while (d < exam && guard++ < 400) { if (!examDays[d]) days.push(d); d = shift(d, 1); }
       if (!days.length) continue;
       var rest = list, start = 0;
       if (fixed) {
@@ -4441,12 +4455,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         rest = list.slice(i);
         start = 1;
       }
-      var idx = 0, leftDays = days.length - start;
-      for (i = start; i < days.length && idx < rest.length; i++) {
-        var n = Math.ceil((rest.length - idx) / (days.length - i));
-        for (j = 0; j < n && idx < rest.length; j++) plan[rest[idx++]] = days[i];
+      /* توزيع متساوي: كل محاضرة بتاخد يومها بنسبة متساوية على كل الأيام اللي قبل امتحان مادتها،
+         عشان الخطة تفضل ماشية لحد يوم الامتحان ومتخلصش كلها في أول أسبوع وتسيب آخر الفترة فاضي. */
+      var span = days.length - start;
+      if (!span) { rest.forEach(function (x) { plan[x] = today; }); continue; }
+      for (i = 0; i < rest.length; i++) {
+        var di = Math.floor(i * span / rest.length);
+        if (di >= span) di = span - 1;
+        plan[rest[i]] = days[start + di];
       }
-      if (!leftDays) rest.forEach(function (x) { plan[x] = today; });
     }
     if (!fixed) { try { localStorage.setItem(SHARE, JSON.stringify({ date: today, ids: fresh })); } catch (e) {} }
     return plan;
@@ -4531,7 +4548,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     p = document.createElement('div');
     p.id = 'sz-plan-panel';
     p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-pl-close">\u2192 رجوع</button><strong>خطة النهاردة</strong></div><div class="sz-d-body" id="sz-pl-body"></div>';
+    p.innerHTML = '<div class="sz-d-top"><button type="button" class="sz-d-back" id="sz-pl-close">\u2192 رجوع</button><strong>خطة المذاكرة</strong></div><div class="sz-d-body" id="sz-pl-body"></div>';
     document.body.appendChild(p);
     p.querySelector('#sz-pl-close').addEventListener('click', function () {
       p.classList.remove('is-open');
@@ -4551,6 +4568,62 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       g.items.slice(0, 6).forEach(function (n) { sec.appendChild(el('p', 'sz-pl-li', n)); });
       if (g.items.length > 6) sec.appendChild(el('p', 'sz-pl-meta', 'و' + (g.items.length - 6) + ' كمان من نفس المادة'));
     });
+    return sec;
+  }
+
+  function fmtClock(t) {
+    var p = String(t || '').split(':'), h = Number(p[0]), m = Number(p[1] || 0);
+    if (isNaN(h) || !t) return '';
+    var ap = h < 12 ? 'ص' : 'م', hh = h % 12; if (!hh) hh = 12;
+    return hh + ':' + ('0' + m).slice(-2) + ' ' + ap;
+  }
+
+  /* خطة كل يوم: من النهاردة لحد آخر امتحان، كل يوم وتحته المحاضرات بتاعته بعنوانها.
+     الخطة بتتحسب من الأول كل مرة (buildPlan)، فاليوم اللي بيفوت من غير مذاكرة محاضراته
+     بترجع تتوزّع على الأيام اللي بعده لوحدها، ومفيش حاجة بتضيع. */
+  function calendar(d) {
+    var sec = el('div', 'sz-pl-sec');
+    sec.appendChild(el('h3', null, 'خطة الأيام — يوم بيوم'));
+    sec.appendChild(el('p', 'sz-pl-meta', 'كل يوم وتذاكر فيه إيه بالظبط، لحد آخر امتحان. لو فوّت يوم، محاضراته بترجع تتوزّع لوحدها على الأيام اللي بعده.'));
+    var byD = {}, id, k;
+    for (id in d.plan) {
+      if (!d.plan[id] || !LEC[id] || lecDone(id)) continue;
+      (byD[d.plan[id]] || (byD[d.plan[id]] = [])).push(id);
+    }
+    var exBy = {}, last = '';
+    for (k in EXAMS) {
+      if (EXAMS[k] > last) last = EXAMS[k];
+      if (EXAMS[k] >= d.today) (exBy[EXAMS[k]] || (exBy[EXAMS[k]] = [])).push(k);
+    }
+    var cur = d.today, guard = 0;
+    while (cur <= last && guard++ < 400) {
+      var list = byD[cur] || [], exs = exBy[cur] || [], isToday = (cur === d.today);
+      if (!list.length && !exs.length) {
+        if (!isToday) sec.appendChild(el('p', 'sz-pl-day sz-pl-rest', arDate(cur) + ' — يوم راحة'));
+        cur = shift(cur, 1); continue;
+      }
+      var head = el('p', 'sz-pl-day' + (isToday ? ' sz-pl-today' : ''), arDate(cur));
+      if (isToday) head.appendChild(el('span', 'sz-pl-tag', 'النهاردة'));
+      sec.appendChild(head);
+      exs.forEach(function (k2) {
+        var t = (EXAM_TIMES[k2] || [])[0];
+        sec.appendChild(el('p', 'sz-pl-exam', 'امتحان ' + (SHORT[k2] || SUBJ[k2] || '') + (t ? ' — ' + fmtClock(t) : '')));
+      });
+      if (list.length) {
+        list.sort(function (a, b) {
+          var ea = EXAMS[LEC[a][0]] || '9999', eb = EXAMS[LEC[b][0]] || '9999';
+          return (ea < eb ? -1 : ea > eb ? 1 : 0) || (LEC[a][0] - LEC[b][0]) || (LEC[a][1] - LEC[b][1]);
+        });
+        sec.appendChild(el('p', 'sz-pl-meta', cnt(list.length) + ' · حوالي ' + dur(list.length * MIN_PER_LECTURE)));
+        bySubject(list).forEach(function (g) {
+          sec.appendChild(el('div', 'sz-pl-sub', g.name));
+          g.items.forEach(function (n) { sec.appendChild(el('p', 'sz-pl-li', n)); });
+        });
+      } else {
+        sec.appendChild(el('p', 'sz-pl-meta', 'مفيش محاضرات عليك النهاردة'));
+      }
+      cur = shift(cur, 1);
+    }
     return sec;
   }
 
@@ -4593,24 +4666,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (totalMin) b.appendChild(el('p', 'sz-pl-total', 'فاضل ' + cnt(leftAll) + ' · حوالي ' + dur(totalMin)));
 
     var s1 = group(d.late, 'متأخر من أيام فاتت', 'late'); if (s1) b.appendChild(s1);
-    var s2 = group(d.tod, 'النهاردة — ' + arShort(d.today), ''); if (s2) b.appendChild(s2);
-    var s3 = group(d.nxt, 'بعد كده — ' + (d.nextDate ? arDate(d.nextDate) : ''), ''); if (s3) b.appendChild(s3);
-    if (d.later.length) {
-      var s4 = el('div', 'sz-pl-sec');
-      s4.appendChild(el('h3', null, 'أيام جايّة'));
-      var byD = {}, dts = [];
-      d.later.forEach(function (x) { var dd = d.plan[x]; if (!byD[dd]) { byD[dd] = []; dts.push(dd); } byD[dd].push(x); });
-      dts.sort().forEach(function (dd) {
-        s4.appendChild(el('p', 'sz-pl-day', arDate(dd)));
-        s4.appendChild(el('p', 'sz-pl-meta', cnt(byD[dd].length) + ' · حوالي ' + dur(byD[dd].length * MIN_PER_LECTURE)));
-        bySubject(byD[dd]).forEach(function (g) {
-          s4.appendChild(el('div', 'sz-pl-sub', g.name));
-          g.items.slice(0, 6).forEach(function (n) { s4.appendChild(el('p', 'sz-pl-li', n)); });
-          if (g.items.length > 6) s4.appendChild(el('p', 'sz-pl-meta', 'و' + (g.items.length - 6) + ' كمان من نفس المادة'));
-        });
-      });
-      b.appendChild(s4);
-    }
+    b.appendChild(calendar(d));
 
     var card = el('div', 'sz-pl-sec');
     var btn = el('button', null, 'شارك تقدمك');
