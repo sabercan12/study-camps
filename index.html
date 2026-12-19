@@ -6017,7 +6017,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = 'camps-v439';
+  var BUILD = 'camps-v440';
   var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -6030,6 +6030,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       lss(k, v);
     }
     return String(v).slice(0, 64);
+  }
+  function myCode() {
+    /* لو الجهاز داخل بكود طالب، بنبعت الكود مع الرد عشان يتعرف اسمه */
+    var m = null;
+    try { m = JSON.parse(ls('camps3.member.v1') || 'null'); } catch (e) { m = null; }
+    if (!m || !m.code) { try { m = JSON.parse(ls('camps3.visitor.v1') || 'null'); } catch (e) { m = null; } }
+    return (m && m.code) ? String(m.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
   }
   function answered() {
     try { var s = JSON.parse(ls(KEY) || 'null'); return !!(s && s.done); } catch (e) { return false; }
@@ -6093,7 +6100,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     btn.onclick = function () {
       var n = String(inp.value || '').trim().slice(0, 140);
       if (!chosen && !n) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0623\u0648 \u0627\u0643\u062a\u0628 \u0633\u0637\u0631 \u0628\u0631\u0623\u064a\u0643'; return; }
-      var p = { d: devId(), ts: new Date().toISOString(), v: BUILD, c: chosen, n: n };
+      var p = { d: devId(), ts: new Date().toISOString(), v: BUILD, c: chosen, n: n, k: myCode() };
       lss(KEY, JSON.stringify({ done: 1, c: chosen, n: n, ts: p.ts }));
       lss(PEND, JSON.stringify(p));
       unlock();
