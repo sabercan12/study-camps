@@ -15,16 +15,26 @@
   function shift(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   /* دلوقتي: الوقت الحقيقي، أو وقت المعاينة لو اتحط. */
   function nowMs() { return window.__szPlan24Now ? Date.parse(window.__szPlan24Now) : Date.now(); }
-  /* الامتحان في التطبيق تاريخ بس، فبنعتبره بيبدأ أول اليوم بتوقيت الجهاز. */
+  /* ميعاد الامتحان: تاريخ + ساعة البداية والنهاية لو معروفين للتطبيق. */
+  function examTimes(iso, k) {
+    var t = (window.__szExams && window.__szExams.TIMES) ? window.__szExams.TIMES[k] : null;
+    if (!t || !t[0]) return null;
+    var st = Date.parse(iso + 'T' + t[0] + ':00'), en = Date.parse(iso + 'T' + (t[1] || t[0]) + ':00');
+    if (isNaN(st) || isNaN(en) || en <= st) return null;
+    return { start: st, end: en };
+  }
+  /* لو مفيش ساعة متسجلة للامتحان: بنعتبره بيبدأ أول اليوم (السلوك القديم). */
   function examStartMs(iso) { return Date.parse(iso + 'T00:00:00'); }
   /* الكارت بيفتح من ٢٤ ساعة قبل الامتحان، ويفضل لحد آخر يوم الامتحان. */
   function pickExam() {
     var ex = window.__szExams; if (!ex) return null;
     var now = nowMs(), best = null;
     for (var i in ex.EXAMS) {
-      var iso = ex.EXAMS[i], start = examStartMs(iso);
-      var from = start - 24 * 3600000, to = start + 24 * 3600000;
-      if (now >= from && now < to && (!best || start < best.start)) best = { k: +i, iso: iso, start: start, from: from, to: to };
+      var iso = ex.EXAMS[i], tt = examTimes(iso, i);
+      var start = tt ? tt.start : examStartMs(iso);
+      var to = tt ? tt.end : (start + 24 * 3600000);
+      var from = start - 24 * 3600000;
+      if (now >= from && now < to && (!best || start < best.start)) best = { k: +i, iso: iso, start: start, end: to, from: from, to: to };
     }
     return best;
   }
