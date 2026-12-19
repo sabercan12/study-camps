@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sz-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ملخص الصابر للطالب اللي مش صابر</title>
+<style>
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-500-arabic.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[data-sz-theme]{
+  --ink:#0d2b21; --ink2:rgba(13,43,33,.66); --ink3:rgba(13,43,33,.5);
+  --card:rgba(255,255,255,.66); --card2:rgba(255,255,255,.46);
+  --line:rgba(255,255,255,.85); --shadow:0 14px 30px rgba(15,61,45,.13), inset 0 1px 0 rgba(255,255,255,.75);
+  --accent:#126f52; --accent-ink:#fff; --accent-soft:rgba(18,111,82,.10);
+  --page:radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+         radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+         radial-gradient(60% 40% at 76% 92%, #dfe0ff 0%, rgba(223,224,255,0) 66%),
+         linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --ink:#eaf7f0; --ink2:rgba(234,247,240,.70); --ink3:rgba(234,247,240,.52);
+  --card:rgba(255,255,255,.075); --card2:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.18); --shadow:0 20px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#7ee2b8; --accent-ink:#06251a; --accent-soft:rgba(126,226,184,.12);
+  --page:linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--page); background-attachment:fixed; background-size:cover;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+  padding:18px 14px calc(28px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+.head{padding:6px 4px 14px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--ink2);margin:0 0 6px}
+h1{font-size:26px;font-weight:800;margin:0 0 8px;line-height:1.25;text-shadow:0 2px 14px rgba(255,255,255,.28)}
+html[data-sz-theme="dark"] h1{text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.sub{font-size:13px;color:var(--ink2);margin:0;line-height:1.6}
+.chip{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  padding:14px 14px 12px;margin:0 0 12px}
+.c>header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.tt{flex:1 1 auto;min-width:0}
+h2{font-size:16px;font-weight:800;margin:0;line-height:1.3}
+.en{font-size:10.5px;font-weight:500;color:var(--ink3);margin:2px 0 0;letter-spacing:.2px}
+.st{flex:0 0 auto;font-size:10px;color:#c98a00;letter-spacing:1px;margin-top:4px;font-family:system-ui,sans-serif}
+html[data-sz-theme="dark"] .st{color:#ffd98a}
+ul{margin:0;padding:0;list-style:none}
+li{position:relative;padding:0 14px 0 0;margin:0 0 9px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+li:last-child{margin-bottom:2px}
+li:before{content:"";position:absolute;right:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+.note{margin:10px 0 2px;padding:9px 11px;border-radius:12px;background:var(--accent-soft);
+  border:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.nums .grid{display:grid;grid-template-columns:1fr;gap:0}
+.row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row b{direction:ltr;flex:0 0 auto;min-width:44px;text-align:center;font-size:15px;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border-radius:10px;padding:3px 6px}
+.row span{font-size:13px;line-height:1.55;color:var(--ink)}
+.foot{margin:16px 4px 0;font-size:11.5px;line-height:1.7;color:var(--ink3);text-align:center}
+</style>
+</head>
+<body>
+<div class="head"><p class="eyebrow">MED121 · فسيولوجي</p><h1>ملخص الصابر للطالب اللي مش صابر</h1><p class="sub">فسيولوجي بشري (MED121) — كل أقسام مراجعتك النهائية في صفحة واحدة تفتحها قبل الامتحان.</p><span class="chip">امتحانك: الأربعاء ٣٠ ديسمبر</span></div>
+<section class="c"><header><span class="n">١</span><div class="tt"><h2>سوائل الجسم والاتزان الداخلي</h2><p class="en">Body Fluids and Homeostasis</p></div><span class="st">★★★</span></header><ul><li>ماء الجسم الكلي 60% من الوزن في الذكر البالغ الطبيعي.</li><li>السائل داخل الخلايا 40% من الوزن، يعني تلتي ماء الجسم الكلي؛ وخارج الخلايا 20%، يعني التلت الباقي.</li><li>السائل خارج الخلايا بيتقسم لبلازما (5% من الوزن) وسائل بيني (15%).</li><li>البيئة الداخلية للجسم هي السائل البيني، مش الدم ولا السائل داخل الخلايا.</li><li>الاتزان الداخلي بثبات الظروف الداخلية في حدود ضيقة، والجهازان المنظّمان العصبي والصمّاوي.</li><li>الجسم 75–100 تريليون خلية، والخلايا بتعيش في مدى ضيق من الأكسجين وثاني أكسيد الكربون والأس الهيدروجيني والجلوكوز والأيونات.</li></ul><p class="note">فخ: 60% للذكر البالغ الطبيعي، مش لكل واحد. البدين والكبير في السن ماء جسمهم أقل.</p></section>
+<section class="c"><header><span class="n">٢</span><div class="tt"><h2>الدم وبلازما وبروتيناتها</h2><p class="en">Blood and Plasma Proteins</p></div><span class="st">★★★</span></header><ul><li>الدم 8% من وزن الجسم، يعني حوالي 5.6 لتر في شخص 70 كجم.</li><li>البلازما 55% من حجم الدم، والخلايا 45%؛ وحجم البلازما 3000–3500 مل، يعني 5% من الوزن.</li><li>مكونات البلازما: 90% ماء، و0.9% مواد غير عضوية، و9.1% مواد عضوية، وبروتينات البلازما 7.2–7.4 جم/دل.</li><li>أهم كاتيون في البلازما الصوديوم، وأهم الأنيونات الكلوريد والبيكربونات.</li><li>بروتينات البلازما أربع مجموعات: ألبومين، وجلوبيولين، وفibrينوجين، وبروثرومبين.</li><li>الكبد بيصنع الألبومين والفibrينوجين والبروثرومبين و50% بس من الجلوبيولين.</li><li>وظايف بروتينات البلازما: الألبومين ضغط أسموزي 28 مم زئبق، و15% تقريباً من تخزين الدم، والجاما جلوبيولين أجسام مضادة (دفاعية)، والفibrينوجين والبروثرومبين للتجلط، ولزوجة الدم 3 أضعاف لزوجة الماء.</li><li>السيرم هو البلازما بعد سحب عوامل التجلط منها.</li></ul><p class="note">ركّز: الكبد مش بيصنع كل الجلوبيولين، بيصنع نصه بس.</p></section>
+<section class="c"><header><span class="n">٣</span><div class="tt"><h2>كرية الدم الحمراء والهيموجلوبين</h2><p class="en">The Red Cell and Haemoglobin</p></div><span class="st">★★★</span></header><ul><li>الكديسة مش خلية حقيقية: مفيش نواة ولا ميتوكوندريا.</li><li>شكلها قرص مقعر قطره 8 ميكرومتر، سمكه 2 عند الحافة و1 في النص.</li><li>العدد 5.4 مليون/مم³ في الرجل و4.8 مليون في المرأة.</li><li>الشكل المقعر بيدي مساحة سطح كبيرة لانتشار ومسافة انتشار قصيرة.</li><li>الهيموجلوبين 4 وحدات، كل وحدة سلسلة ببتيدية + هيم.</li><li>الكديسة بتعيش 120 يوم وبتتكسر في الطحال.</li><li>الكرات مسؤولة عن 60% من لزوجة الدم.</li></ul><p class="note">فخ: 120 يوم هي عمر كديسة الدم الحمراء مش الهيموجلوبين؛ و8 ميكرومتر هي القطر مش السمك.</p></section>
+<section class="c"><header><span class="n">٤</span><div class="tt"><h2>تكوين الكرات والأنيميا</h2><p class="en">Erythropoiesis and Anaemia</p></div><span class="st">★★★</span></header><ul><li>تكوين الكرات بيتطلب نخاع عظمي سليم وكبد شغال.</li><li>الإريثروبويتين 85% من الكلية و15% من الكبد في حياة البالغ.</li><li>نقص الأكسجين هو المحفز الأساسي لإفراز الإريثروبويتين.</li><li>المواد الخام: بروتين عالي القيمة، وحديد، وفيتامين B12، وفيتامين C، وحمض فوليك، وكوبالت.</li><li>الحديد اليومي 20 مجم، بيتشاف +Fe3 ويتحول +Fe2 بفعل حمض المعدة وفيتامين C.</li><li>أنواع الأنيميا: نقص الحديد خلايا صغيرة وهيموجلوبين قليل؛ ونقص B12 أو الفوليك خلايا كبيرة (ميجالوبلاستيك)؛ والانحلالية تكسير زيادة للكرات؛ والنزفية بعد فقد دم حاد.</li></ul><p class="note">ركّز: سبب كل أنيميا وحجم الخلية اللي بيفرّق نقص الحديد عن نقص B12.</p></section>
+<section class="c"><header><span class="n">٥</span><div class="tt"><h2>فصائل الدم و(Rh)</h2><p class="en">Blood Groups and Rh</p></div><span class="st">★★★</span></header><ul><li>فصائل الدم أنتيجينات وراثية على سطح الكديسة، والنظامان ABO وRh.</li><li>النسب: A 40%، وB 10%، وAB 5%، وO 45%.</li><li>الأنتيجينات على الكرية (agglutinogens) والأجسام المضادة في البلازما (agglutinins).</li><li>نظام ABO بيستخدم في نقل الدم وقانونياً لنفي الأبوة، مش لإثباتها.</li><li>مفيش anti-D من الولادة؛ بيتكوّن بعد تعرض الشخص السلبي لدم سلسلي موجب.</li><li>أنيميا الجنين الانحلالية لما الأم سالبة والجنين موجب.</li></ul><p class="note">الأسئلة بتيجي: مين بيدي لمين، وليه O متبرع عام وAB مستقبل عام.</p></section>
+<section class="c"><header><span class="n">٦</span><div class="tt"><h2>الجهاز الدوري والقلب</h2><p class="en">The Cardiovascular System</p></div><span class="st">★★★</span></header><ul><li>القلب مضخة مزدوجة: ضغط منخفض للرئتين وضغط عالي للجسم، والصمامات بتخلي الدم في اتجاه واحد.</li><li>القلب محاط بكيس غشائي مزدوج (التامور) وبيتقبض من الحياة الجنينية لحد الموت.</li><li>99% خلايا انقباضية و1% خلايا منظّمة مابتنقبضش.</li><li>القلب مش محتاج عصب عشان يدق: أسرع خلية منظّمة بتحدد المعدل.</li><li>خصايص عضلة القلب: التلقائية الذاتية بتدق بانتظام لوحدها؛ والتوصيلية بتحمل موجة الإثارة؛ والاستثارة بتستجيب لمؤثر؛ والانقباضية بتتقبض عشان تدفع الدم.</li><li>رسم القلب بيسجل الإثارة من على سطح الجسم، مش الانقباض نفسه.</li></ul><p class="note">فخ: الـECG إثارة مش انقباض؛ سؤال بييجي كتير بصيغة عكسية.</p></section>
+<section class="c"><header><span class="n">٧</span><div class="tt"><h2>الجهاز التنفسي</h2><p class="en">The Respiratory System</p></div><span class="st">★★★</span></header><ul><li>الشهيق نشاط بيبدأ بانقباض الحجاب الحاجز؛ والزفير الهادي سلبي، والقسري نشط.</li><li>معدل التنفس الطبيعي 12 نفس في الدقيقة.</li><li>المادة السطحية بتفرزها الخلايا السنخية نوع II؛ ومكوّنها فوسفوليبيدات وبروتينات وكالسيوم، وبتقلل التوتر السطحي.</li><li>مصطلحات: Dyspnea ضيق نفس وجوع للهوا؛ Orthpnea ضيق نفس مستلقي وبيرتاح بالقعدة؛ Apnea توقف النفس؛ Apneusis شهيق مستمر؛ Asphyxia منع التهوية في الحويصلات؛ Cyanosis لون مزرق لما الهيموجلوبين المختزل يعدي 5 جم.</li></ul><p class="note">ركّز: الزفير الهادي سلبي، والقسري نشط. و12 نفس في الدقيقة رقم الامتحان.</p></section>
+<section class="c"><header><span class="n">٨</span><div class="tt"><h2>الكلية وتكوين البول</h2><p class="en">The Kidney and Urine Formation</p></div><span class="st">★★★</span></header><ul><li>وزن الكلية 150 جم وحجمها قد قبضة اليد، ومحاطة بمحفظة رقيقة قوية.</li><li>الوحدة الوظيفية النيفرون، وكل نيفرون قادر يكوّن بول.</li><li>وظايف الكلية أساسية للاتزان، فالفشل الثنائي أو استئصال الكليتين قاتل.</li><li>البول بيتكوّن بتلات عمليات: ترشيح، ثم إعادة امتصاص، ثم إفراز.</li><li>المرشّح شبه خالي من البروتين ومفيهوش خلايا؛ ووجودهم في البول معناه إن الفلتر اتضر.</li><li>ضغط الشعيرات حول الأنابيب 13 مم زئبق، وده اللي بيسّهل الامتصاص.</li><li>الإخراج = المترشّح − المعاد امتصاصه + المفرز.</li><li>مصطلحات: Polyuria بول بكمية كبيرة؛ Oliguria كمية قليلة؛ Anuria مفيش بول.</li></ul><p class="note">فخ: المعادلة نفسها سؤال. الإخراج مش المترشّح، لازم تطرح المعاد امتصاصه وتجمع المفرز.</p></section>
+<section class="c"><header><span class="n">٩</span><div class="tt"><h2>الجهاز الصمّاوي</h2><p class="en">The Endocrine System</p></div><span class="st">★★★</span></header><ul><li>الجهاز الصمّاوي بينظم باقي الأعضاء بهرمونات في الدم، والخلايا المستهدفة هي اللي بتستجيب.</li><li>السلبية أكثر شيوعاً؛ والإيجابية نادرة ومتفجرة وبتعزز نفسها زي موجة LH قبل التبويض.</li><li>الغدة النخامية الخلفية امتداد للهيبوثالاموس وبتخزن هرموناته، والأمامية بتفرز هرموناتها.</li><li>هرمونات لازم تعرفها: هرمون النمو بيتحكم فيه هرمونات الهيبوثالاموس وبيكبر العظم؛ ADH من النخامية الخلفية وبيحفظ الماء؛ الأوكسيتوسين لإخراج اللبن وانقباض الرحم؛ الكالسيتونين من الغدة الدرقية وبيقلل كالسيوم الدم؛ PTH من الجاردرقية وبيزود كالسيوم الدم؛ الكورتيزول من قشرة الكظر وبيزود السكر ومضاد للالتهاب والمناعة؛ الإنسولين الهرمون الوحيد اللي بيقلل السكر؛ الجلوكاجون بيرفعه.</li></ul><p class="note">ركّز: الإنسولين هو الهرمون الوحيد اللي بيقلل الجلوكوز. أي هرمون تاني في القايمة بيرفعه.</p></section>
+<section class="c"><header><span class="n">١٠</span><div class="tt"><h2>الجهاز العصبي</h2><p class="en">The Nervous System</p></div><span class="st">★★</span></header><ul><li>الجهاز العصبي بيتحكم في الوظايف الإرادية واللاإرادية بإشارات حسية وحركية.</li><li>المركزي المخ والحبل الشوكي؛ والمحيطي بيتقسم جسمي ولاإرادي.</li><li>الجسمي إرادي على العضلات الهيكلية؛ واللاإرادي لاإرادي وبيتقسم سمبثاوي وباراسمبثاوي.</li><li>قطاعات الحبل الشوكي: 8 عنقي، و12 صدري، و5 قطني، و5 عجزي.</li><li>قوس المنعكس خمسة أجزاء: مستقبل، عصب حسي، مركز، عصب حركي، عضو مستجيب.</li><li>السمبثاوي للطوارئ والهروب: بيسرّع القلب وبيقلل الهضم؛ والباراسمبثاوي للراحة والتغذية: بيبطأ القلب وبيزود الهضم.</li><li>أكثر الأنسجة استثارةً العصبي والعضلي، وجهد الراحة فرق جهد ثابت بين الداخل والخارج.</li></ul><p class="note">فخ: الجدول بيتسأل بالعكس. لو السؤال عن الهضم، السمبثاوي بيقلله مش بيزوده.</p></section>
+<section class="c"><header><span class="n">١١</span><div class="tt"><h2>الجهاز الهضمي</h2><p class="en">The Digestive System</p></div><span class="st">★★</span></header><ul><li>أول خطوة هضمية ميكانيكية (المضغ) وبيتحكم فيها منعكس المضغ.</li><li>تلات أزواج من الغدد اللعابية: النكفية مائية مصلية، وتحت الفكية مختلطة.</li><li>البلع تلات مراحل، والفموية بس إرادية.</li><li>المعدة بتفرز بيسينوجين وحمض الهيدروكلوريك بينشّطه لبيسين.</li><li>الكبد بيفرز من نص لتر صفرا في اليوم.</li><li>البيليروبين الطبيعي أقل من 1 مجم%، والصفرة بتبان فوق 2 مجم%.</li></ul><p class="note">ركّز: الفموية هي المرحلة الإرادية الوحيدة في البلع، و2 مجم% هو رقم الصفرة.</p></section>
+<section class="c nums"><header><span class="n">١٢</span><div class="tt"><h2>أرقام لازم تحفظها قبل الامتحان</h2><p class="en">Numbers You Must Know Before the Exam</p></div><span class="st">★★★</span></header><div class="grid"><div class="row"><b>60%</b><span>ماء الجسم الكلي من الوزن</span></div><div class="row"><b>40% / 20%</b><span>داخل الخلايا / خارج الخلايا</span></div><div class="row"><b>8%</b><span>الدم من وزن الجسم</span></div><div class="row"><b>55% / 45%</b><span>بلازما / خلايا من حجم الدم</span></div><div class="row"><b>7.2–7.4 جم/دل</b><span>بروتينات البلازما</span></div><div class="row"><b>28 مم زئبق</b><span>الضغط الأسموزي للألبومين</span></div><div class="row"><b>5.4 / 4.8 مليون</b><span>عدد الكرات في الرجل / المرأة</span></div><div class="row"><b>120 يوم</b><span>عمر كديسة الدم الحمراء</span></div><div class="row"><b>85% / 15%</b><span>الإريثروبويتين من الكلية / الكبد</span></div><div class="row"><b>40 / 10 / 5 / 45%</b><span>الفصائل A / B / AB / O</span></div><div class="row"><b>99% / 1%</b><span>خلايا القلب الانقباضية / المنظّمة</span></div><div class="row"><b>12 في الدقيقة</b><span>معدل التنفس</span></div><div class="row"><b>5 جم%</b><span>حد الهيموجلوبين المختزل للزرقة</span></div><div class="row"><b>13 مم زئبق</b><span>ضغط الشعيرات حول الأنابيب</span></div><div class="row"><b>150 جم</b><span>وزن الكلية الواحدة</span></div><div class="row"><b>1 / 2 مجم%</b><span>البيليروبين الطبيعي / بداية الصفرة</span></div></div></section>
+<p class="foot">كل اللي فوق من ملفك انت: مراجعتك النهائية لفسيولوجي MED121، وجدول الأرقام من نفس الملف.<br>مفيش حاجة من بره.</p>
+<script>try{var t=localStorage.getItem("sz.theme.v1");document.documentElement.setAttribute("data-sz-theme",t==="dark"?"dark":"light")}catch(e){}</script>
+</body></html>
