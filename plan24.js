@@ -33,7 +33,8 @@
       var iso = ex.EXAMS[i], tt = examTimes(iso, i);
       var start = tt ? tt.start : examStartMs(iso);
       var to = tt ? tt.end : (start + 24 * 3600000);
-      var from = start - 24 * 3600000;
+      /* الكارت بيفتح من أول اليوم اللي قبل الامتحان (نص الليل)، ويفضل لحد آخر الامتحان. */
+      var from = examStartMs(iso) - 24 * 3600000;
       if (now >= from && now < to && (!best || start < best.start)) best = { k: +i, iso: iso, start: start, end: to, from: from, to: to };
     }
     return best;

@@ -858,6 +858,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             row.appendChild(el('span', 'sz-sum-go', '\u2039'));
             row.addEventListener('click', function () { openSummary(it); });
             b.appendChild(row);
+          });
           /* المراجعة النهائية: كل محاضرات المادة في ملف واحد، تحت المحاضرات. */
           if (s.final && s.final.file) {
             var frow = el('button', 'sz-sum-row is-final');
@@ -893,7 +894,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             prow.addEventListener('click', function () { window.open(s.onepage.file, '_blank', 'noopener'); });
             b.appendChild(prow);
           }
-          });
         }
 
         function sumView() {
