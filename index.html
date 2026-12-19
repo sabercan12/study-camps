@@ -921,6 +921,21 @@
             : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا'));
           mcard.addEventListener('click', function () { openMistakes(); });
           b.appendChild(mcard);
+          var LECID = { biochem: 'biochem', physio: 'physiology', micro: 'micro', ethics: 'ethics', english: 'english', fund: 'nursing' };
+          var lid = LECID[subj().id] || subj().id;
+          var lc = (window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lid) : 0;
+          var lcard = el('button', 'sz-quiz sz-mist' + (lc ? '' : ' is-empty'));
+          lcard.type = 'button';
+          lcard.id = 'sz-lecmist';
+          var lh = el('div', 'sz-quiz-head');
+          lh.appendChild(el('strong', 'sz-quiz-name', '\u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a'));
+          lh.appendChild(el('span', 'sz-quiz-count', arNum(lc)));
+          lcard.appendChild(lh);
+          lcard.appendChild(el('span', 'sz-mist-sub', lc
+            ? '\u0623\u0633\u0626\u0644\u0629 \u00ab\u0627\u0645\u062a\u062d\u0646 \u0646\u0641\u0633\u0643\u00bb \u0627\u0644\u0644\u064a \u063a\u0644\u0637\u062a \u0641\u064a\u0647\u0627 \u2014 \u062d\u0644\u0647\u0627 \u062a\u0627\u0646\u064a \u0648\u0647\u062a\u062a\u0634\u0627\u0644 \u0644\u0648\u062d\u062f\u0647\u0627'
+            : '\u0645\u0641\u064a\u0634 \u0623\u062e\u0637\u0627\u0621 \u0645\u0646 \u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a \u0644\u062d\u062f \u062f\u0644\u0648\u0642\u062a\u064a'));
+          lcard.addEventListener('click', function () { if (window.__szLecMist) window.__szLecMist.open(lid); });
+          b.appendChild(lcard);
           if (pdfs.length) {
             var pl = el('div', 'sz-qbank-pdfs');
             pl.setAttribute('dir', 'rtl');
@@ -4761,7 +4776,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function doneMap() { var m = js(DONE_KEY, {}); return (m && typeof m === 'object') ? m : {}; }
   function qid(key, n) { return key + '#' + n; }
 
-  function card(q, key, refresh) {
+  /* أخطاء أسئلة المحاضرات («امتحن نفسك»): بتتسجل لكل مادة وبتظهر في بنك الأسئلة جنب أخطاء البنك. */
+  var MIST_KEY = 'camps3.lecq.mist.v1';
+  function mistAll() { var m = js(MIST_KEY, {}); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
+  function mistList(sid) { var m = mistAll(); return Array.isArray(m[sid]) ? m[sid] : []; }
+  function mistAdd(sid, q) {
+    var m = mistAll(), l = Array.isArray(m[sid]) ? m[sid] : [];
+    var hit = l.some(function (x) { return x.n === q.n && x.t === q.t; });
+    if (!hit) l.push({ n: q.n, t: q.t, o: q.o || [], a: q.a, why: q.why || '' });
+    if (l.length > 200) l = l.slice(-200);
+    m[sid] = l; save(MIST_KEY, m);
+  }
+  function mistDel(sid, q) {
+    var m = mistAll();
+    m[sid] = (Array.isArray(m[sid]) ? m[sid] : []).filter(function (x) { return !(x.n === q.n && x.t === q.t); });
+    save(MIST_KEY, m);
+  }
+
+  function card(q, key, refresh, retry) {
     var c = el('div', 'sz-q');
     c.setAttribute('dir', 'ltr');
     var head = el('div', 'sz-q-head');
@@ -4793,6 +4825,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       c.setAttribute('data-answered', '1');
       var right = i === q.a;
       var m = doneMap(); m[qid(key, q.n)] = right ? 1 : 'w'; save(DONE_KEY, m);
+      if (right) mistDel(key, q); else mistAdd(key, q);
       opts.forEach(function (o, k) {
         o.classList.add('is-locked');
         if (k === q.a) o.classList.add('is-right');
@@ -4812,9 +4845,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       if (refresh) refresh();
     }
-    if (prev) answer(prev === 1 ? q.a : -1);
+    if (prev && !retry) answer(prev === 1 ? q.a : -1);
     return c;
   }
+
+  function mistPanel() {
+    var p = document.getElementById('sz-lqm-panel');
+    if (!p) {
+      p = document.createElement('div');
+      p.id = 'sz-lqm-panel';
+      p.className = 'sz-panel';
+      p.setAttribute('dir', 'rtl');
+      p.innerHTML = '<div class="sz-panel-top"><button type="button" class="sz-panel-back" id="sz-lqm-back">\u2192 \u0631\u062c\u0648\u0639</button><strong class="sz-panel-title">\u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a</strong></div><div class="sz-panel-body" id="sz-lqm-body"></div>';
+      document.body.appendChild(p);
+      p.querySelector('#sz-lqm-back').addEventListener('click', function () { p.classList.remove('is-open'); });
+    }
+    return p;
+  }
+  function mistRender(sid) {
+    var p = mistPanel(), body = p.querySelector('#sz-lqm-body');
+    body.innerHTML = '';
+    var l = mistList(sid);
+    var bar = el('div', 'sz-qbar');
+    bar.appendChild(el('span', 'sz-qbar-t', l.length ? ('\u0641\u0627\u0636\u0644 ' + l.length + ' \u0633\u0624\u0627\u0644 \u063a\u0644\u0637') : '\u062e\u0644\u0635\u062a \u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a \u0643\u0644\u0647\u0627'));
+    body.appendChild(bar);
+    if (!l.length) {
+      body.appendChild(el('p', 'sz-load', '\u0645\u0641\u064a\u0634 \u0623\u062e\u0637\u0627\u0621 \u0645\u0646 \u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a \u0641\u064a \u0627\u0644\u0645\u0627\u062f\u0629 \u062f\u064a. \u0623\u064a \u0633\u0624\u0627\u0644 \u062a\u062c\u0627\u0648\u0628\u0647 \u063a\u0644\u0637 \u0641\u064a \u00ab\u0627\u0645\u062a\u062d\u0646 \u0646\u0641\u0633\u0643\u00bb \u0647\u064a\u064a\u062c\u064a \u0647\u0646\u0627.'));
+      return;
+    }
+    var list = el('div', 'sz-qlist');
+    l.slice().forEach(function (q) { list.appendChild(card(q, sid, function () { mistRender(sid); }, true)); });
+    body.appendChild(list);
+    body.scrollTop = 0;
+  }
+  window.__szLecMist = {
+    count: function (sid) { return mistList(sid).length; },
+    open: function (sid) { mistRender(sid); mistPanel().classList.add('is-open'); try { history.pushState({ szLecMist: 1 }, '', '#/lecqmist'); } catch (e) {} }
+  };
 
   function renderRun(panel, lec) {
     var body = panel.querySelector('.sz-lq-body');
