@@ -6107,7 +6107,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = 'camps-v446';
+  var BUILD = 'camps-v447';
   var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
   var DEV = '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -6252,6 +6252,122 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+</script>
+
+
+<style>
+#sz-lr-pill{position:fixed;inset-inline-start:12px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid #b7dcc8;background:#0f5132;color:#fff;font:700 12.5px/1.2 inherit;box-shadow:0 6px 18px rgba(15,81,50,.28);cursor:pointer;touch-action:manipulation}
+#sz-lr-pill .d{font-weight:800;background:#fff;color:#0f5132;border-radius:999px;padding:1px 7px;font-size:11.5px}
+html[data-sz-theme="dark"] #sz-lr-pill{background:#1d6f4c;border-color:#2f8f66;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#sz-lr{position:fixed;inset:0;z-index:9500;background:#f4f7f3;display:none;flex-direction:column}
+#sz-lr.on{display:flex}
+html[data-sz-theme="dark"] #sz-lr{background:#0f1512}
+#sz-lr .h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f5132;color:#fff;flex:0 0 auto}
+#sz-lr .h b{font-size:14px}
+#sz-lr .h button{margin-inline-start:auto;min-height:40px;padding:8px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 12.5px/1 inherit;cursor:pointer}
+#sz-lr .tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 12px 6px;flex:0 0 auto}
+#sz-lr .tabs button{flex:0 0 auto;min-height:40px;padding:8px 12px;border-radius:11px;border:1px solid #cfe3d7;background:#fff;color:#12312a;font:700 12px/1 inherit;cursor:pointer}
+#sz-lr .tabs button.on{background:#0f5132;color:#fff;border-color:#0f5132}
+html[data-sz-theme="dark"] #sz-lr .tabs button{background:#16211c;color:#dfeee6;border-color:#2a3b33}
+#sz-lr .b{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 24px}
+#sz-lr .note{margin:6px 0 10px;padding:9px 11px;border-radius:11px;background:#fff7e6;border:1px solid #f0d9a8;color:#6b4e12;font-size:11.5px;line-height:1.65}
+html[data-sz-theme="dark"] #sz-lr .note{background:#241d0d;border-color:#4a3c17;color:#f0d9a8}
+#sz-lr .pt{background:#fff;border:1px solid #dbe9e1;border-radius:14px;padding:11px 12px;margin:9px 0}
+html[data-sz-theme="dark"] #sz-lr .pt{background:#16211c;border-color:#2a3b33;color:#dfeee6}
+#sz-lr .pt .n{float:inline-end;font:800 11px/1 inherit;color:#0f5132;background:#eaf5ef;border-radius:999px;padding:3px 7px;margin-inline-start:8px}
+html[data-sz-theme="dark"] #sz-lr .pt .n{color:#a9e3c6;background:#1d2c25}
+#sz-lr .pt .f{font-size:13px;line-height:1.75;color:#12312a}
+html[data-sz-theme="dark"] #sz-lr .pt .f{color:#e6f2ea}
+#sz-lr .pt .t{margin-top:6px;font-size:11.5px;line-height:1.6;color:#5b6f66}
+html[data-sz-theme="dark"] #sz-lr .pt .t{color:#93a8a0}
+#sz-lr .pt .m{margin-top:6px;font-size:10.5px;color:#8a6d1f}
+#sz-lr .pt.miss{border-color:#f0c2a8;background:#fff8f3}
+html[data-sz-theme="dark"] #sz-lr .pt.miss{background:#241a13;border-color:#5a3a26}
+#sz-lr .tag{display:inline-block;margin-top:6px;font-size:10px;background:#fdece2;color:#8a3b12;border-radius:6px;padding:2px 6px}
+</style>
+<script>
+/* مراجعة الساعة الأخيرة: 20 نقطة لكل مادة، مبنية من البنك نفسه (شرح المحاضرات + الأسئلة).
+   المحتوى بيتولد وقت الـbuild في assets/lastreview.json — مفيش نص مخترع هنا. */
+(function () {
+  var EX = { 0: '2027-01-12', 1: '2027-01-09', 3: '2026-12-30', 4: '2026-12-28', 5: '2027-01-02', 6: '2026-12-26' };
+  var SH = { 0: 'بيوكيمستري', 1: 'فسيولوجي', 3: 'ميكروبيولوجي', 4: 'تمريض', 5: 'أخلاقيات', 6: 'إنجليزي' };
+  var data = null, cur = null, pill = null, box = null;
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function days() {
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var best = null;
+    for (var k in EX) { var d = Math.round((new Date(EX[k] + 'T00:00:00') - t) / 86400000); if (d >= 0 && (best === null || d < best.d)) best = { d: d, k: +k }; }
+    return best;
+  }
+  function missed() {
+    var o = {};
+    try { var m = JSON.parse(ls('camps3.mist.v1') || '{}'); for (var k in m) if (m[k]) o[k] = 1; } catch (e) {}
+    return o;
+  }
+  function paint() {
+    var sub = data.subjects[String(cur)];
+    if (!sub) return;
+    var m = missed(), pts = sub.points.slice();
+    pts.sort(function (a, b) { var am = m[sub.dp + a.n] ? 0 : 1, bm = m[sub.dp + b.n] ? 0 : 1; return am - bm; });
+    var h = '';
+    if (sub.why < 12) h += '<div class="note">المادة دي البنك بيشرحها باختصار، فالنقط اللي هنا مكتوبة من الإجابات الصح نفسها — مش شرح مضاف من عندي.</div>';
+    h += '<div class="note">مصدر النقط: أسئلة المادة وشرحها في البنك' + (sub.total > sub.n ? ' — 20 نقطة مختارة من ' + sub.total + ' سؤال' : '') + '.</div>';
+    pts.forEach(function (p, i) {
+      var isM = m[sub.dp + p.n];
+      h += '<div class="pt' + (isM ? ' miss' : '') + '"><span class="n">' + (i + 1) + '</span>';
+      h += '<div class="f">' + esc(p.f || p.a) + '</div>';
+      if (p.f && p.a) h += '<div class="t">' + esc(p.t) + '</div>';
+      else if (p.t) h += '<div class="t">' + esc(p.t) + '</div>';
+      h += '<div class="t">' + esc(p.z) + '</div>';
+      if (isM) h += '<span class="tag">غلطت فيها قبل كده</span>';
+      h += '</div>';
+    });
+    box.querySelector('.b').innerHTML = h;
+    [].forEach.call(box.querySelectorAll('.tabs button'), function (b) { b.classList.toggle('on', +b.dataset.k === cur); });
+  }
+  function open(k) {
+    cur = (k == null) ? cur : k;
+    if (cur == null) cur = days() ? days().k : 0;
+    if (!data || !data.subjects[String(cur)]) { var f = Object.keys(data.subjects)[0]; cur = +f; }
+    box.classList.add('on');
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    paint();
+  }
+  function close() { box.classList.remove('on'); try { document.documentElement.style.overflow = ''; } catch (e) {} }
+  function mount() {
+    if (document.getElementById('sz-lr-pill')) return;
+    pill = document.createElement('button');
+    pill.id = 'sz-lr-pill'; pill.type = 'button';
+    pill.innerHTML = '⏱ مراجعة الساعة الأخيرة';
+    pill.addEventListener('click', function (e) { e.stopPropagation(); open(null); });
+    document.body.appendChild(pill);
+    box = document.createElement('div'); box.id = 'sz-lr';
+    box.innerHTML = '<div class="h"><b>⏱ مراجعة الساعة الأخيرة</b><button type="button" id="sz-lr-x">رجوع</button></div><div class="tabs"></div><div class="b"></div>';
+    document.body.appendChild(box);
+    box.querySelector('#sz-lr-x').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    fetch('assets/lastreview.json?v=447').then(function (r) { return r.json(); }).then(function (j) {
+      data = j;
+      var tabs = box.querySelector('.tabs'), h = '';
+      Object.keys(j.subjects).sort(function (a, b) { return +a - +b; }).forEach(function (k) {
+        h += '<button type="button" data-k="' + k + '">' + esc(SH[k] || j.subjects[k].name) + '</button>';
+      });
+      tabs.innerHTML = h;
+      [].forEach.call(tabs.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function (e) { e.stopPropagation(); cur = +b.dataset.k; paint(); });
+      });
+      var d = days();
+      if (d && d.d <= 10 && j.subjects[String(d.k)]) {
+        pill.innerHTML = '⏱ ' + esc(SH[d.k]) + ' بعد <span class="d">' + d.d + '</span> ' + (d.d === 0 ? 'النهاردة' : d.d === 1 ? 'يوم' : 'أيام');
+        pill.dataset.k = d.k;
+        pill.onclick = function (e) { e.stopPropagation(); open(d.k); };
+        cur = d.k;
+      } else { cur = 0; }
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  document.addEventListener('click', function (e) { if (pill && !box.contains(e.target) && e.target !== pill) { if (!pill.contains(e.target)) {} } });
 })();
 </script>
 
