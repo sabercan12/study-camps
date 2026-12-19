@@ -50,7 +50,9 @@
       @font-face{font-family:SabRakkas;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
       @font-face{font-family:SabRakkas;src:url(./assets/fonts/tajawal-800-latin.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
       html, body, body *, button, input, select, textarea { font-family: SabNaskh, SabKufi, SabRakkas, system-ui, sans-serif; }
-    </style>
+      .sz-mist-sec{margin:12px 2px 4px;font-size:12px;font-weight:700;color:#5b6f66;letter-spacing:.2px}
+  html[data-sz-theme="dark"] .sz-mist-sec{color:#9fb5ab}
+</style>
     <style>
       /* مدخل الصلاة: صف كامل تحت تابات المعسكر، بنفس أخضر التطبيق. */
       .sz-prayer{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:12px 14px;border-radius:14px;
@@ -484,8 +486,22 @@
         }
         function subjectQuestions(s) { return s.q; }
         function mistakesOf(s) {
-          var m = doneMap(), out = [];
-          (s.q || []).forEach(function (q) { if (m[s.dp + q.n] === 'w') out.push(q); });
+          var m = doneMap(), out = [], fixed = false;
+          var wrongKeys = [];
+          for (var kk in m) { if (m[kk] === 'w') wrongKeys.push(kk); }
+          (s.q || []).forEach(function (q) {
+            var k = s.dp + q.n;
+            if (m[k] === 'w') { out.push(q); return; }
+            /* أخطاء قديمة اتسجلت بمفتاح فيه الكويز: «p:12#3» أو «12#3» — بنستعيدها وننقلها للمفتاح الصح */
+            var tail = '#' + q.n;
+            for (var i = 0; i < wrongKeys.length; i++) {
+              var kk = wrongKeys[i];
+              if (kk.slice(-tail.length) === tail && kk.indexOf(s.dp) === 0 && kk !== k) {
+                out.push(q); m[k] = 'w'; fixed = true; break;
+              }
+            }
+          });
+          if (fixed) { try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {} }
           return out;
         }
 
@@ -856,6 +872,10 @@
           try { history.pushState({ szSec: 'bank', level: 1, quiz: -1, si: si }, '', '#/bank/s' + si); } catch (e) {}
           render();
         }
+        function lecId() {
+          var M = { biochem: 'biochem', physio: 'physiology', micro: 'micro', ethics: 'ethics', english: 'english', fund: 'nursing' };
+          return M[subj().id] || subj().id;
+        }
         function openMistakes() {
           level = 2;
           quiz = -2;
@@ -909,33 +929,21 @@
           var qs = subj().quizzes || [];
           var pdfs = subj().pdfs || [];
           var mis = mistakesOf(subj());
-          var mcard = el('button', 'sz-quiz sz-mist' + (mis.length ? '' : ' is-empty'));
+          var lid = lecId();
+          var lc = (window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lid) : 0;
+          var mtotal = mis.length + lc;
+          var mcard = el('button', 'sz-quiz sz-mist' + (mtotal ? '' : ' is-empty'));
           mcard.type = 'button';
           mcard.id = 'sz-mist';
           var mh = el('div', 'sz-quiz-head');
           mh.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء'));
-          mh.appendChild(el('span', 'sz-quiz-count', arNum(mis.length)));
+          mh.appendChild(el('span', 'sz-quiz-count', arNum(mtotal)));
           mcard.appendChild(mh);
-          mcard.appendChild(el('span', 'sz-mist-sub', mis.length
-            ? 'الأسئلة اللي غلطت فيها — حلها تاني وهتتشال لوحدها'
+          mcard.appendChild(el('span', 'sz-mist-sub', mtotal
+            ? 'أسئلة غلطت فيها من البنك ومن «امتحن نفسك» — حلها تاني وهتتشال لوحدها'
             : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا'));
           mcard.addEventListener('click', function () { openMistakes(); });
           b.appendChild(mcard);
-          var LECID = { biochem: 'biochem', physio: 'physiology', micro: 'micro', ethics: 'ethics', english: 'english', fund: 'nursing' };
-          var lid = LECID[subj().id] || subj().id;
-          var lc = (window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lid) : 0;
-          var lcard = el('button', 'sz-quiz sz-mist' + (lc ? '' : ' is-empty'));
-          lcard.type = 'button';
-          lcard.id = 'sz-lecmist';
-          var lh = el('div', 'sz-quiz-head');
-          lh.appendChild(el('strong', 'sz-quiz-name', '\u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a'));
-          lh.appendChild(el('span', 'sz-quiz-count', arNum(lc)));
-          lcard.appendChild(lh);
-          lcard.appendChild(el('span', 'sz-mist-sub', lc
-            ? '\u0623\u0633\u0626\u0644\u0629 \u00ab\u0627\u0645\u062a\u062d\u0646 \u0646\u0641\u0633\u0643\u00bb \u0627\u0644\u0644\u064a \u063a\u0644\u0637\u062a \u0641\u064a\u0647\u0627 \u2014 \u062d\u0644\u0647\u0627 \u062a\u0627\u0646\u064a \u0648\u0647\u062a\u062a\u0634\u0627\u0644 \u0644\u0648\u062d\u062f\u0647\u0627'
-            : '\u0645\u0641\u064a\u0634 \u0623\u062e\u0637\u0627\u0621 \u0645\u0646 \u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0627\u062a \u0644\u062d\u062f \u062f\u0644\u0648\u0642\u062a\u064a'));
-          lcard.addEventListener('click', function () { if (window.__szLecMist) window.__szLecMist.open(lid); });
-          b.appendChild(lcard);
           if (pdfs.length) {
             var pl = el('div', 'sz-qbank-pdfs');
             pl.setAttribute('dir', 'rtl');
@@ -993,7 +1001,9 @@
           if (!t || !data) return;
           if (quiz === -2) {
             var w = mistakesOf(subj());
-            t.textContent = w.length ? ('فاضل ' + arNum(w.length) + ' سؤال غلط') : 'خلصت الأخطاء كلها';
+            var lw = (window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lecId()) : 0;
+            var tot = w.length + lw;
+            t.textContent = tot ? ('فاضل ' + arNum(tot) + ' سؤال غلط') : 'خلصت الأخطاء كلها';
             return;
           }
           var items = quizQuestions(quiz);
@@ -1381,22 +1391,33 @@
           var r = quizRange(quiz);
           var qs = quizQuestions(quiz);
           setTitle(r.name);
-          if (quiz === -2 && !qs.length) {
+          var lc = (quiz === -2 && window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lecId()) : 0;
+          if (quiz === -2 && !qs.length && !lc) {
             b.classList.add('is-center');
             b.appendChild(emptyCard('\u2705', 'مفيش أخطاء في المادة دي', 'أي سؤال تجاوبه غلط هييجي هنا، وأول ما تحله صح بيتشال لوحده.'));
             return;
           }
           var bar = el('div', 'sz-qbar');
           var barT = el('span', 'sz-qbar-t', quiz === -2
-            ? 'فاضل ' + arNum(qs.length) + ' سؤال غلط'
+            ? 'فاضل ' + arNum(qs.length + lc) + ' سؤال غلط'
             : 'خلصت ' + arNum(doneInList(qs)) + ' من ' + arNum(qs.length));
           barT.id = 'sz-qbar-t';
           bar.appendChild(barT);
           bar.id = 'sz-qbar';
           b.appendChild(bar);
-          var list = el('div', 'sz-qlist');
-          qs.forEach(function (q) { list.appendChild(qCard(q)); });
-          b.appendChild(list);
+          if (qs.length) {
+            if (quiz === -2) b.appendChild(el('p', 'sz-mist-sec', 'من بنك الأسئلة'));
+            var list = el('div', 'sz-qlist');
+            qs.forEach(function (q) { list.appendChild(qCard(q)); });
+            b.appendChild(list);
+          }
+          if (quiz === -2 && lc) {
+            b.appendChild(el('p', 'sz-mist-sec', 'من أسئلة المحاضرات («امتحن نفسك»)'));
+            var lbox = el('div', 'sz-qlist');
+            lbox.id = 'sz-mist-lec';
+            b.appendChild(lbox);
+            if (window.__szLecMist.renderInto) window.__szLecMist.renderInto(lecId(), lbox);
+          }
           b.classList.add('is-list');
         }
 
@@ -4889,6 +4910,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   window.__szLecMist = {
     count: function (sid) { return mistList(sid).length; },
+    /* بيرسم كروت أخطاء المحاضرات جوه أي صندوق — عشان تبقى صفحة أخطاء واحدة للبنك والمحاضرات */
+    renderInto: function (sid, box) {
+      if (!box) return;
+      box.innerHTML = '';
+      var l = mistList(sid);
+      if (!l.length) { box.appendChild(el('p', 'sz-load', 'مفيش أخطاء من أسئلة المحاضرات في المادة دي.')); return; }
+      l.slice().forEach(function (q) { box.appendChild(card(q, sid, function () { window.__szLecMist.renderInto(sid, box); }, true, sid)); });
+    },
     open: function (sid) { mistRender(sid); mistPanel().classList.add('is-open'); try { history.pushState({ szLecMist: 1 }, '', '#/lecqmist'); } catch (e) {} }
   };
 
@@ -6107,7 +6136,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = 'camps-v449';
+  var BUILD = 'camps-v450';
   var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
   var DEV = '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
