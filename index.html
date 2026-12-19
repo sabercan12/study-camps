@@ -833,24 +833,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         function renderSumRows(b, s) {
           setTitle(s.name);
           var items = s.items || [];
-          /* المراجعة النهائية: كل محاضرات المادة في ملف واحد، فوق المحاضرات. */
-          if (s.final && s.final.file) {
-            var frow = el('button', 'sz-sum-row is-final');
-            frow.type = 'button';
-            frow.appendChild(el('span', 'sz-sum-ic', '\u{1F4DA}'));
-            var ftxt = el('div', 'sz-sum-txt');
-            ftxt.appendChild(el('strong', 'sz-sum-name', 'مراجعة نهائية'));
-            var fb = [s.final.kind === 'review' ? 'مراجعة مركزة لأهم نقاط المادة' : 'كل المحاضرات في ملف واحد'];
-            fb.push(arNum(s.final.pages) + ' صفحة');
-            if (s.final.size_mb) fb.push(arNum(s.final.size_mb) + ' ميجا');
-            ftxt.appendChild(el('span', 'sz-sum-sub', fb.join(' \u00b7 ')));
-            frow.appendChild(ftxt);
-            frow.appendChild(el('span', 'sz-sum-go', '\u2039'));
-            frow.addEventListener('click', function () {
-              window.open(s.final.file, '_blank', 'noopener');
-            });
-            b.appendChild(frow);
-          }
           items.forEach(function (it) {
             var row = el('button', 'sz-sum-row');
             row.type = 'button';
@@ -876,6 +858,41 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             row.appendChild(el('span', 'sz-sum-go', '\u2039'));
             row.addEventListener('click', function () { openSummary(it); });
             b.appendChild(row);
+          /* المراجعة النهائية: كل محاضرات المادة في ملف واحد، تحت المحاضرات. */
+          if (s.final && s.final.file) {
+            var frow = el('button', 'sz-sum-row is-final');
+            frow.type = 'button';
+            frow.appendChild(el('span', 'sz-sum-ic', '\u{1F4DA}'));
+            var ftxt = el('div', 'sz-sum-txt');
+            ftxt.appendChild(el('strong', 'sz-sum-name', 'مراجعة نهائية'));
+            var fb = [s.final.kind === 'review' ? 'مراجعة مركزة لأهم نقاط المادة' : 'كل المحاضرات في ملف واحد'];
+            fb.push(arNum(s.final.pages) + ' صفحة');
+            if (s.final.size_mb) fb.push(arNum(s.final.size_mb) + ' ميجا');
+            ftxt.appendChild(el('span', 'sz-sum-sub', fb.join(' \u00b7 ')));
+            frow.appendChild(ftxt);
+            frow.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            frow.addEventListener('click', function () {
+              window.open(s.final.file, '_blank', 'noopener');
+            });
+            b.appendChild(frow);
+          }
+          /* صفحة واحدة للمادة: سطر تحت المحاضرات، بيفتح صفحة HTML في تاب جديد.
+             مش من عناصر المحاضرات، فمش بتتحسب محاضرة ولا بتظهر في خطة الـ٢٤ ساعة. */
+          if (s.onepage && s.onepage.file) {
+            var prow = el('button', 'sz-sum-row is-final');
+            prow.type = 'button';
+            prow.id = 'sz-sum-onepage';
+            prow.appendChild(el('span', 'sz-sum-ic', '\u{1F4D6}'));
+            var ptxt = el('div', 'sz-sum-txt');
+            ptxt.appendChild(el('strong', 'sz-sum-name', s.onepage.title || 'صفحة واحدة'));
+            var pb = ['المادة كلها في صفحة واحدة'];
+            if (s.onepage.pages) pb.push(arNum(s.onepage.pages) + ' محاضرة');
+            ptxt.appendChild(el('span', 'sz-sum-sub', pb.join(' \u00b7 ')));
+            prow.appendChild(ptxt);
+            prow.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            prow.addEventListener('click', function () { window.open(s.onepage.file, '_blank', 'noopener'); });
+            b.appendChild(prow);
+          }
           });
         }
 
