@@ -250,7 +250,192 @@
       .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       body.sz-sec-open{overflow:hidden}
     </style>
-  </head>
+  <style id="sz-glass-skin">
+/* ============================================================
+   Study Zone — Glass skin (direction 3)
+   Visual only: background, glass surfaces, borders, shadows, type.
+   No layout, order, or behaviour change.
+   ============================================================ */
+
+html[data-sz-theme]{
+  --g-ink:#0d2b21; --g-ink2:rgba(13,43,33,.66);
+  --g-card:rgba(255,255,255,.60); --g-card-soft:rgba(255,255,255,.44);
+  --g-line:rgba(255,255,255,.85); --g-line-soft:rgba(255,255,255,.65);
+  --g-shadow:0 16px 34px rgba(15,61,45,.14), inset 0 1px 0 rgba(255,255,255,.75);
+  --g-accent:#126f52; --g-accent-ink:#fff; --g-accent-soft:rgba(18,111,82,.10);
+  --g-title-shadow:0 2px 14px rgba(255,255,255,.35);
+  --g-page:
+    radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+    radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+    radial-gradient(60% 40% at 76% 92%, #dfe0ff 0%, rgba(223,224,255,0) 66%),
+    linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --g-ink:#eaf7f0; --g-ink2:rgba(234,247,240,.70);
+  --g-card:rgba(255,255,255,.075); --g-card-soft:rgba(255,255,255,.05);
+  --g-line:rgba(255,255,255,.18); --g-line-soft:rgba(255,255,255,.12);
+  --g-shadow:0 22px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16);
+  --g-accent:#7ee2b8; --g-accent-ink:#06251a; --g-accent-soft:rgba(126,226,184,.12);
+  --g-title-shadow:0 4px 26px rgba(0,0,0,.45);
+  --g-page:
+    radial-gradient(60% 40% at 14% 6%, #1f7a5a 0%, rgba(31,122,90,0) 62%),
+    radial-gradient(52% 34% at 92% 16%, #2a4d8f 0%, rgba(42,77,143,0) 64%),
+    radial-gradient(60% 40% at 74% 92%, #573a86 0%, rgba(87,58,134,0) 66%),
+    linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+
+/* page */
+html[data-sz-theme] .sab-bg{
+  background-color:transparent!important; background-image:var(--g-page)!important;
+  background-attachment:fixed!important; background-size:cover!important; background-position:center!important;
+}
+html[data-sz-theme] .sab-bg>main.file-card{background:transparent!important}
+
+/* every glass surface */
+html[data-sz-theme] .sz-adhkar,
+html[data-sz-theme] #sz-camps-btn,
+html[data-sz-theme] main.file-card>.cp-hero,
+html[data-sz-theme] .cp-tabs button,
+html[data-sz-theme] .cp-day,
+html[data-sz-theme] #sz-prayer,
+html[data-sz-theme] #sz-find-bar,
+html[data-sz-theme] .sz-sec,
+html[data-sz-theme] #sz-notice-card,
+html[data-sz-theme] #sz-camp2-card{
+  background:var(--g-card)!important;
+  border:1px solid var(--g-line)!important;
+  box-shadow:var(--g-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  color:var(--g-ink)!important;
+}
+
+/* header + titles */
+html[data-sz-theme] .file-title{color:var(--g-ink)!important;text-shadow:var(--g-title-shadow);letter-spacing:0}
+html[data-sz-theme] .file-intro{color:var(--g-ink2)!important}
+html[data-sz-theme] .sz-hdr-lb{color:var(--g-ink)!important}
+html[data-sz-theme] .sz-hdr-ic{filter:drop-shadow(0 2px 6px rgba(0,0,0,.28))}
+html[data-sz-theme] .sz-hdr-btn{color:var(--g-ink)!important}
+html[data-sz-theme] .cp-logo{
+  border:1px solid var(--g-line)!important; box-shadow:var(--g-shadow)!important; border-radius:20px!important;
+}
+html[data-sz-theme] .sz-credit{
+  color:#8a6a12!important; background:var(--g-card)!important; border:1px solid var(--g-line)!important;
+  box-shadow:var(--g-shadow)!important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-radius:999px; padding:6px 16px!important;
+}
+html[data-sz-theme="dark"] .sz-credit{color:#ffd98a!important}
+html[data-sz-theme] .sz-adhkar{border-radius:16px!important}
+html[data-sz-theme] .sz-adhkar-t{color:var(--g-ink)!important;opacity:.92!important}
+
+/* hero */
+html[data-sz-theme] main.file-card>.cp-hero{
+  background:linear-gradient(140deg,var(--g-accent-soft),rgba(255,255,255,0))!important;
+  background-color:var(--g-card)!important;
+  border-radius:22px!important;
+}
+html[data-sz-theme] main.file-card>.cp-hero .cp-hero-l{color:var(--g-ink2)!important;opacity:1!important}
+html[data-sz-theme] main.file-card>.cp-hero .cp-hero-n{color:var(--g-ink)!important;text-shadow:var(--g-title-shadow)}
+html[data-sz-theme] main.file-card>.cp-hero .cp-hero-s{color:var(--g-ink2)!important}
+html[data-sz-theme] main.file-card>.cp-hero .sab-camp-bar{background:rgba(0,0,0,.18)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+html[data-sz-theme="dark"] main.file-card>.cp-hero .sab-camp-bar{background:rgba(255,255,255,.14)!important}
+
+/* tabs */
+html[data-sz-theme] .cp-tabs button{
+  border-radius:14px!important; color:var(--g-ink)!important;
+  background:var(--g-card-soft)!important; font-weight:700;
+}
+html[data-sz-theme] .cp-tabs button.is-on{
+  background:var(--g-accent)!important; color:var(--g-accent-ink)!important;
+  border-color:transparent!important; box-shadow:0 12px 26px rgba(0,0,0,.28)!important;
+}
+
+/* day rows */
+html[data-sz-theme] .cp-day{border-radius:16px!important;background:var(--g-card-soft)!important}
+html[data-sz-theme] .cp-day.is-today{
+  background:var(--g-card)!important; border-color:var(--g-accent)!important;
+  box-shadow:0 0 0 1px var(--g-accent-soft),var(--g-shadow)!important;
+}
+html[data-sz-theme] .cp-daydate{color:var(--g-ink)!important}
+html[data-sz-theme] .sab-lec-size{color:var(--g-ink2)!important}
+html[data-sz-theme] .sab-camp-badge{background:var(--g-accent)!important;color:var(--g-accent-ink)!important;font-weight:800}
+html[data-sz-theme] .cp-note{color:var(--g-ink2)!important}
+
+/* prayer / search / quick buttons */
+html[data-sz-theme] #sz-prayer{
+  background:linear-gradient(135deg,var(--g-accent-soft),rgba(255,255,255,0))!important;
+  background-color:var(--g-card)!important; border-radius:20px!important;
+}
+html[data-sz-theme] #sz-prayer strong{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-prayer span{color:var(--g-ink2)!important;opacity:1!important}
+html[data-sz-theme] #sz-find-bar{border-radius:16px!important}
+html[data-sz-theme] #sz-find-bar .sz-find-ph{color:var(--g-ink2)!important}
+html[data-sz-theme] .sz-sec{border-radius:18px!important;padding-left:4px!important;padding-right:4px!important;gap:4px!important;overflow:hidden}
+/* the three quick-button labels always sit inside their cards: the label wraps at the space
+   instead of spilling over the card edge (the app's own layout overflows there at 390px) */
+html[data-sz-theme] .sz-sec .sz-sec-row-ic{flex:0 0 auto!important;font-size:1em!important;line-height:1}
+html[data-sz-theme] .sz-sec strong{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:keep-all!important;text-align:center;line-height:1.25}
+html[data-sz-theme] .sz-sec strong{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camps-btn{border-radius:16px!important;font-weight:800;color:var(--g-ink)!important}
+
+/* home cards */
+html[data-sz-theme] #sz-notice-card{border-radius:16px!important;color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card{border-radius:18px!important}
+html[data-sz-theme] #sz-camp2-card .c2-h strong{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card .c2-n,
+html[data-sz-theme] #sz-camp2-card .c2-name,
+html[data-sz-theme] #sz-camp2-card .c2-sub,
+html[data-sz-theme] #sz-camp2-card .c2-meta{color:var(--g-ink2)!important}
+html[data-sz-theme] #sz-camp2-card .c2-name{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card .c2-row{border-top:1px solid var(--g-line-soft)!important}
+html[data-sz-theme] #sz-camp2-card .c2-fact{
+  color:var(--g-ink)!important; background:var(--g-card-soft)!important; border:1px solid var(--g-line-soft)!important;
+}
+html[data-sz-theme] #sz-camp2-card .c2-btn{
+  background:var(--g-accent)!important; color:var(--g-accent-ink)!important; border:0!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.28)!important;
+}
+html[data-sz-theme] .file-closing{color:var(--g-ink2)!important}
+
+/* dark: notice label keeps its inline dark-green, force light */
+html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(2){color:#d8f6ea!important}
+html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}/* narrow phones: one step down so even single-word labels stay inside the card */
+@media (max-width:369px){
+  html[data-sz-theme] .sz-sec{gap:2px!important;padding-left:2px!important;padding-right:2px!important}
+  html[data-sz-theme] .sz-sec strong{font-size:12.5px!important}
+  html[data-sz-theme] .sz-sec .sz-sec-row-ic{font-size:.9em!important}
+}
+@media (max-width:330px){
+  html[data-sz-theme] .sz-sec strong{font-size:11.5px!important}
+  html[data-sz-theme] .sz-sec .sz-sec-row-ic{font-size:.8em!important}
+}
+html[data-sz-theme] .sz-sec strong{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camps-btn{border-radius:16px!important;font-weight:800;color:var(--g-ink)!important}
+
+/* home cards */
+html[data-sz-theme] #sz-notice-card{border-radius:16px!important;color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card{border-radius:18px!important}
+html[data-sz-theme] #sz-camp2-card .c2-h strong{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card .c2-n,
+html[data-sz-theme] #sz-camp2-card .c2-name,
+html[data-sz-theme] #sz-camp2-card .c2-sub,
+html[data-sz-theme] #sz-camp2-card .c2-meta{color:var(--g-ink2)!important}
+html[data-sz-theme] #sz-camp2-card .c2-name{color:var(--g-ink)!important}
+html[data-sz-theme] #sz-camp2-card .c2-row{border-top:1px solid var(--g-line-soft)!important}
+html[data-sz-theme] #sz-camp2-card .c2-fact{
+  color:var(--g-ink)!important; background:var(--g-card-soft)!important; border:1px solid var(--g-line-soft)!important;
+}
+html[data-sz-theme] #sz-camp2-card .c2-btn{
+  background:var(--g-accent)!important; color:var(--g-accent-ink)!important; border:0!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.28)!important;
+}
+html[data-sz-theme] .file-closing{color:var(--g-ink2)!important}
+
+/* dark: notice label keeps its inline dark-green, force light */
+html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(2){color:#d8f6ea!important}
+html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+</style>
+</head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
     <div id="root"></div>
