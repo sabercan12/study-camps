@@ -338,6 +338,41 @@
         }
       });
 
+      /* الامتحانات: علّم اللي خلصته */
+      body.appendChild(el('h3', null, 'امتحانات خلصتها'));
+      body.appendChild(el('div', 'sub', 'علّم الامتحان اللي خلصته، ولو دُست بالغلط ارجع شيل العلامة. كل امتحان = 25 نقطة.'));
+      get('assets/exams.json').then(function (ex) {
+        var subs = (ex && ex.subjects) || [];
+        var m = js('sz.mot.exams.v1', {}) || {};
+        subs.forEach(function (s2) {
+          var exs = s2.exams || [];
+          if (!exs.length) return;
+          var wrap = el('div', 'map');
+          var head = el('div', 'row');
+          head.appendChild(el('b', null, s2.name || s2.subject));
+          head.appendChild(el('span', null, exs.length + ' امتحان'));
+          wrap.appendChild(head);
+          var chips = el('div', 'th');
+          exs.forEach(function (x) {
+            var k = (s2.subject || s2.name) + '|' + x.n;
+            var b = el('button', m[k] ? 'on' : '', (m[k] ? '✓ ' : '') + (x.title || ('امتحان ' + x.n)));
+            b.type = 'button';
+            b.onclick = function () {
+              var mm = js('sz.mot.exams.v1', {}) || {};
+              if (mm[k]) { delete mm[k]; toast('شيلت علامة الامتحان.', 2200); }
+              else { mm[k] = 1; buzz(18); beep(true); toast('✅ امتحان خلصته — 25 نقطة زيادة.', 3200); }
+              save('sz.mot.exams.v1', mm);
+              renderSheet();
+              var card = document.getElementById('sz-mot-card');
+              if (card) card.dispatchEvent(new Event('sz-mot-refresh'));
+            };
+            chips.appendChild(b);
+          });
+          wrap.appendChild(chips);
+          body.appendChild(wrap);
+        });
+      });
+
       /* حيطة الإنجازات */
       body.appendChild(el('h3', null, 'حيطة إنجازاتك'));
       var wall = el('div', 'sub');

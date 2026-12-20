@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var KEY = 'sz.mot.v1';
-  var XP_LEC = 10, XP_Q = 2, LEVEL_STEP = 100;
+  var XP_LEC = 10, XP_Q = 2, XP_EXAM = 25, LEVEL_STEP = 100;
 
   var CSS = '' +
     '#sz-mot-card{display:flex;flex-direction:column;gap:8px;width:100%;text-align:right;cursor:pointer;' +
@@ -87,7 +87,9 @@
     });
     var qm = js('sz.qbank.done.v1', {}) || {};
     Object.keys(qm).forEach(function (k) { if (qm[k] === 1 || qm[k] === true) qDone++; });
-    var xp = lecDone * XP_LEC + qDone * XP_Q;
+    var exDone = 0;
+    try { var em = JSON.parse(localStorage.getItem('sz.mot.exams.v1') || '{}') || {}; exDone = Object.keys(em).filter(function (k) { return em[k]; }).length; } catch (e) { exDone = 0; }
+    var xp = lecDone * XP_LEC + qDone * XP_Q + exDone * XP_EXAM;
     var level = Math.floor(xp / LEVEL_STEP) + 1;
     var inLevel = xp % LEVEL_STEP;
     var streakDays = js('camps3.streak.v1', []) || [];
@@ -102,7 +104,7 @@
       if (i && sorted[i] === shift(sorted[i - 1], 1)) run++; else run = 1;
       if (run > best) best = run;
     }
-    return { xp: xp, level: level, inLevel: inLevel, lec: lecDone, q: qDone, per: per,
+    return { xp: xp, level: level, inLevel: inLevel, lec: lecDone, q: qDone, ex: exDone, per: per,
       titles: titles, streak: cur, best: best, doneKeys: doneKeys, qm: qm, subs: subs.length };
   }
 
@@ -203,7 +205,7 @@
     body.appendChild(xp);
     var l1 = el('div', 'mo-row');
     l1.appendChild(el('b', null, 'محاضرات خلصتها'));
-    l1.appendChild(el('span', null, c.lec + ' محاضرة · ' + c.q + ' سؤال محلول'));
+    l1.appendChild(el('span', null, c.lec + ' محاضرة · ' + c.q + ' سؤال محلول · ' + (c.ex || 0) + ' امتحان'));
     body.appendChild(l1);
 
     body.appendChild(el('h3', null, 'الشارات'));
