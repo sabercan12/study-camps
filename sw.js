@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v499';
+const CACHE = 'camps-v500';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -14,7 +14,7 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png',
   'assets/fonts/tajawal-700-arabic.woff2',
   'assets/fonts/tajawal-700-latin.woff2',
   'assets/fonts/tajawal-800-arabic.woff2',
-  'assets/fonts/tajawal-800-latin.woff2', 'grade.js', 'explain.js', 'pairs.js', 'bored.js'];
+  'assets/fonts/tajawal-800-latin.woff2', 'grade.js', 'explain.js', 'pairs.js', 'bored.js', 'session.js'];
 
 /* ==== الملفات اللي لازم تبقى على الجهاز: كل الملخصات والمراجعات والبنك ==== */
 /* القائمة بتتقرا من summaries.json و qbank.json وقت التشغيل، فمش محتاجة تتكتب هنا */
