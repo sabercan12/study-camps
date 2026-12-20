@@ -128,6 +128,10 @@
     + '#sz-vip-row button{flex:1;min-height:34px;border:1px solid #cfe5da;background:#fff;border-radius:12px;font-family:inherit;font-weight:800;font-size:11px;color:#0f5132;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:3px 5px}'
     + 'html[data-sz-theme="dark"] #sz-vip-row button{background:#12241d;border-color:#25463a;color:#a8e6c8}'
     + '#sz-vip-row button.is-on{background:linear-gradient(160deg,#f0d68a,#c8a24a);border-color:#c8a24a;color:#2a1e06}'
+    /* مسافات أضيق فوق شان الصف يبان كامل في أول شاشة — مفيش عنصر بيتشال */
+    + '.cp-top .sz-credit{margin-top:-12px!important}'
+    + '.cp-top .file-intro{margin-top:-14px!important}'
+    + '.cp-top .sz-adhkar{margin-top:-10px!important}'
     /* لوحة ألوان أقوى في الوضع العادي: أخضر أغمق، تباين أوضح، بلاط بحدود واضحة */
     + 'html:not([data-sz-theme="dark"]) body{background:#e6f1ea}'
     + 'html:not([data-sz-theme="dark"]) .sab-bg{background-image:radial-gradient(60% 40% at 10% 0%,#7fd3ab 0%,rgba(127,211,171,0) 62%),radial-gradient(52% 36% at 95% 4%,#8fc3e8 0%,rgba(143,195,232,0) 60%),linear-gradient(180deg,#e2f2e9 0%,#edf7f1 46%,#f7fbf9 100%)!important}'
