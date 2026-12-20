@@ -155,6 +155,18 @@
   }
 
   /* ---------- أسئلة من جمل حقيقية ---------- */
+  function trimAround(t, needle, n) {
+    t = String(t || '');
+    var i = t.indexOf(needle);
+    if (i < 0) return trim(t, n);
+    var half = Math.floor((n - needle.length) / 2);
+    var start = Math.max(0, i - half), end = Math.min(t.length, start + n);
+    if (end === t.length) start = Math.max(0, end - n);
+    var out = t.slice(start, end).trim();
+    if (start > 0) out = '\u2026 ' + out;
+    if (end < t.length) out = out + ' \u2026';
+    return out;
+  }
   function trim(t, n) {
     t = String(t || '').trim();
     if (t.length <= n) return t;
@@ -325,7 +337,7 @@
     var q = st.qs[st.i];
     var head = el('div', 'y-card');
     head.appendChild(el('p', 'y-count', 'سؤال ' + arNum(st.i + 1) + ' من ' + arNum(st.qs.length) + (q.lec ? ' \u00b7 ' + q.lec : '')));
-    head.appendChild(el('p', 'y-q', trim(q.stem, 210)));
+    head.appendChild(el('p', 'y-q', trimAround(q.stem, '\u2B1C', 200)));
     var opts = [q.term, q.other];
     var shown = [q.term, q.other];
     opts.forEach(function (o, k) {
@@ -351,12 +363,12 @@
       var why = el('div', 'y-why');
       why.appendChild(el('b', null, 'الفرق من محتواك'));
       if (q.lineTerm) {
-        var l1 = el('p', null, trim(q.lineTerm, 180));
+        var l1 = el('p', null, trimAround(q.lineTerm, q.term, 180));
         l1.setAttribute('dir', 'auto');
         why.appendChild(l1);
       }
       if (q.lineOther) {
-        var l2 = el('p', null, trim(q.lineOther, 180));
+        var l2 = el('p', null, trimAround(q.lineOther, q.other, 180));
         l2.setAttribute('dir', 'auto');
         l2.style.cssText = 'margin-top:6px;color:#5b6f66';
         why.appendChild(l2);
