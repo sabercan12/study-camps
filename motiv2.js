@@ -207,6 +207,12 @@
     'camps3.lecq.v1', 'camps3.lecq.mist.v1', 'camps3.numseen.v1', 'camps3.notices.seen.v1',
     'camps3.progsync.v1', 'sz.mot.v1', 'sz.mot2.v1', 'sz.mot.exams.v1', 'sz.theme.v1', 'sz.font.v1'];
   function b64enc(str) { try { return btoa(unescape(encodeURIComponent(str))); } catch (e) { return ''; } }
+  function arCount(n, one, two, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + ' ' + many;
+    return n + ' ' + one;
+  }
   function b64dec(str) { try { return decodeURIComponent(escape(atob(str))); } catch (e) { return ''; } }
   function exportProgress() {
     var out = {};
@@ -457,7 +463,15 @@
           var curQ = parseInt(js('sz.mot.qbrest.v1', 0), 10) || 0;
           if (qbn > curQ) save('sz.mot.qbrest.v1', qbn);
           var campName = p2.a || (p2.c && p2.c[0] && p2.c[0][0]) || '';
-          var lines = 'رجّعنا من حسابك: ' + added + ' محاضرة و' + Math.max(qbn, curQ) + ' سؤال';
+          var qUp = qbn > curQ;
+          if (!added && !qUp) {
+            toast('✅ تقدمك على الجهاز ده كامل أصلاً، مفيش حاجة ناقصة ترجعها' + (campName ? ' · المعسكر: ' + campName : '') + '.', 6000);
+            var card0 = document.getElementById('sz-mot-card');
+            if (card0) card0.remove();
+            renderSheet();
+            return;
+          }
+          var lines = 'رجّعنا من حسابك: ' + arCount(added, 'محاضرة واحدة', 'محاضرتين', 'محاضرات') + ' و' + arCount(Math.max(qbn, curQ), 'سؤال واحد', 'سؤالين', 'أسئلة');
           if (campName) lines += ' · المعسكر: ' + campName;
           toast('✅ ' + lines + '. اللي مش بيرجع: تفاصيل أسئلة البنك بالاسم، والسلسلة، وعلامات المعسكر.', 7000);
           var card = document.getElementById('sz-mot-card');
