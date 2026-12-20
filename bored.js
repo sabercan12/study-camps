@@ -62,7 +62,24 @@
     + '#' + PANEL + ' .z-row{display:flex;gap:8px;margin-top:10px}'
     + '#' + PANEL + ' .z-row button{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-size:13px;font-weight:800}'
     + '#' + PANEL + ' .z-save{background:#0f5132;color:#fff}'
-    + '#' + PANEL + ' .z-cancel{background:#eef4f0;color:#0f5132;border:1px solid #cfe5da}';
+    + '#' + PANEL + ' .z-cancel{background:#eef4f0;color:#0f5132;border:1px solid #cfe5da}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + '{background:#0b1512}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-top{background:#0f1d18;border-bottom-color:#1e3a30}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-top strong{color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-back{background:#12241d;border-color:#2a4a3d;color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-card{background:#0f1d18;border-color:#1e3a30}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-item{background:#12241d;border-color:#25463a}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-item .t{color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-item .h{color:#9fb5ab}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-note{color:#9fb5ab}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-lab{color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-in{background:#0b1512;border-color:#25463a;color:#dff3e8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-mini{background:#12241d;border-color:#2a4a3d;color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-mini.del{background:#2a1414;border-color:#5a2a2a;color:#ff9d94}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-empty{color:#9fb5ab}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-empty b{color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-pick button{background:#12241d;border-color:#25463a;color:#a8e6c8}'
+    + 'html[data-sz-theme="dark"] #' + PANEL + ' .z-pick button.on{background:#1e7a50;color:#fff;border-color:#1e7a50}'
   function injectCSS() {
     if (document.getElementById('sz-bored-css')) return;
     var s = document.createElement('style');
@@ -79,9 +96,10 @@
     fetch(REPO_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       var list = (j && j.items) || [];
       repo.items = list.filter(function (x) { return x && (x.url || x.file); }).map(function (x, i) {
-        return { id: 'r' + i, title: String(x.title || 'بدون اسم'),
+        return { id: 'r' + i, label: x.label ? String(x.label) : '', title: String(x.title || 'بدون اسم'),
           url: x.url ? (fixUrl(x.url) || String(x.url)) : '',
           file: x.file ? String(x.file) : '',
+          embed: x.embed ? String(x.embed) : '',
           kind: x.type === 'video' ? 'video' : 'audio',
           source: x.source ? String(x.source) : '',
           length: x.length ? String(x.length) : '',
@@ -135,12 +153,55 @@
       b.appendChild(e);
     } else {
       all.forEach(function (it) {
+        if (it.from === 'repo' && it.embed && !it.file) {
+          var vb = el('div', 'z-item z-video');
+          vb.style.cssText = 'display:block';
+          var vh = el('div');
+          vh.style.cssText = 'display:flex;align-items:flex-start;gap:8px;width:100%';
+          var vtx = el('div');
+          vtx.style.cssText = 'flex:1;min-width:0;text-align:right';
+          if (it.label) {
+            var lb2 = el('span', 't', it.label);
+            vtx.appendChild(lb2);
+          }
+          var tt2 = el('span', 'h', it.title);
+          tt2.style.cssText = 'display:block;font-size:11px;line-height:1.6;color:#4a6572;margin-top:3px;word-break:break-word';
+          vtx.appendChild(tt2);
+          if (it.source) {
+            var src2 = el('span', 'h', it.source);
+            src2.style.cssText = 'display:block;font-size:10.5px;color:#7d9a8f;margin-top:3px';
+            vtx.appendChild(src2);
+          }
+          vh.appendChild(vtx);
+          vh.appendChild(el('span', 'z-kind video', 'فيديو'));
+          vb.appendChild(vh);
+          var slot = el('div');
+          slot.style.cssText = 'width:100%;margin-top:8px';
+          var playBtn = el('button', 'z-mini', '\u25B6\uFE0F شغّله هنا');
+          playBtn.type = 'button';
+          playBtn.style.cssText = 'width:100%;padding:10px';
+          playBtn.addEventListener('click', function () {
+            slot.innerHTML = '';
+            var fr = document.createElement('iframe');
+            fr.src = it.embed + (it.embed.indexOf('?') >= 0 ? '&' : '?') + 'autoplay=1&playsinline=1&rel=0';
+            fr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+            fr.setAttribute('allowfullscreen', '');
+            fr.setAttribute('loading', 'lazy');
+            fr.style.cssText = 'width:100%;aspect-ratio:9/16;max-height:70vh;border:0;border-radius:12px;background:#000';
+            slot.appendChild(fr);
+            playBtn.remove();
+          });
+          slot.appendChild(playBtn);
+          vb.appendChild(slot);
+          b.appendChild(vb);
+          return;
+        }
         if (it.from === 'repo' && it.file) {
           var blk = el('div', 'z-item z-media');
           var head2 = el('div');
           head2.style.cssText = 'flex:1;text-align:right;min-width:0';
           var kk = el('span', 'z-kind ' + (it.kind === 'video' ? 'video' : 'audio'), it.kind === 'video' ? 'فيديو' : 'صوت');
-          head2.appendChild(el('span', 't', it.title));
+          head2.appendChild(el('span', 't', it.label || it.title));
           var meta = el('span', 'h', [it.source, it.length].filter(Boolean).join(' \u00b7 '));
           head2.appendChild(meta);
           blk.appendChild(head2);

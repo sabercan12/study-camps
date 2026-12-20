@@ -2,12 +2,22 @@
   "v": 1,
   "items": [
     {
+      "label": "حل إشكالية الكسل",
       "title": "حل إشكالية الكسل",
       "source": "نافع | Nafe3",
       "type": "audio",
       "file": "assets/fun/kasl.ogg",
       "length": "12:24",
       "note": "عن الكسل، ومسؤوليتك، والدعاء، وإنك تلزم نفسك وتشتغل"
+    },
+    {
+      "label": "دكتور عماد رشاد",
+      "title": "عمري ما فهمت نفسي غير لما عملت كده. عماد رشاد عثمان #الاكتئاب #الحزن #الفراغ #journaling #التفريغ",
+      "source": "نُفوس مُطمئنة",
+      "type": "video",
+      "url": "https://youtube.com/shorts/G9Qz2wxeMWY",
+      "embed": "https://www.youtube-nocookie.com/embed/G9Qz2wxeMWY",
+      "note": ""
     }
   ]
 }
