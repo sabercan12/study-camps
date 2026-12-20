@@ -88,7 +88,9 @@
     var w = pop.offsetWidth || 240, h = pop.offsetHeight || 90;
     var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
     var top = r.top - h - 10;
-    if (top < 8) top = Math.min(r.bottom + 10, window.innerHeight - h - 8);
+    if (top < 8) top = r.bottom + 10;
+    if (top + h > window.innerHeight - 8) top = window.innerHeight - h - 8;
+    if (top < 8) top = 8;
     pop.style.left = left + 'px';
     pop.style.top = Math.max(8, top) + 'px';
   }
