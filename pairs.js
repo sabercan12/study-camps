@@ -54,7 +54,11 @@
     return out;
   }
   function clean(t) { return String(t || '').replace(/^[\s"'(\[]+/, '').replace(/[\s"')\].,;:?!،؛؟]+$/, '').trim(); }
-  function key(a, b) { var x = a.toLowerCase(), y = b.toLowerCase(); return x < y ? x + '||' + y : y + '||' + x; }
+  function key(a, b) {
+    function n(t) { return String(t).toLowerCase().replace(/[\s\-_]+/g, ''); }
+    var x = n(a), y = n(b);
+    return x < y ? x + '||' + y : y + '||' + x;
+  }
   function esc(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
   /* ---------- البيانات ---------- */
