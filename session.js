@@ -11,8 +11,6 @@
   var SESS = 'camps3.sess.v1', TASKS = 'camps3.tasks.v1', MINS = 'camps3.mins.v1', Q = 'camps3.minq.v1';
   var MEM = 'camps3.member.v1', VIS = 'camps3.visitor.v1', CAMPS = 'camps3.camps.v1', NAME = 'camps3.study.name.v1';
   var PANEL = 'sz-study-panel', TAB = 'sz-sec-study';
-  var DUA_BEFORE = 'رب اشرح لي صدري ويسر لي أمري، اللهم انفعني بما علمتني وعلمني ما ينفعني';
-  var DUA_AFTER = 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلمت، فرده إليّ عند حاجتي إليه';
   var CAP = 3 * 3600;            /* أقصى حاجة تتسجل من فتحة واحدة: ٣ ساعات */
   var tickT = 0, pingT = 0, sending = false, rankData = null, rankView = 'total', rankBusy = false, liveN = null;
 
@@ -163,8 +161,6 @@
     + 'html[data-sz-theme="dark"] #' + PANEL + ' .st-card{background:#0f1d18;border-color:#1e3a30}'
     + '#' + PANEL + ' .st-h{font-size:12.5px;font-weight:800;color:#0f5132;margin:0 0 8px}'
     + 'html[data-sz-theme="dark"] #' + PANEL + ' .st-h{color:#a8e6c8}'
-    + '#' + PANEL + ' .st-dua{font-size:12px;line-height:1.95;color:#3d6b57;text-align:center;margin:0 0 8px;font-weight:600}'
-    + 'html[data-sz-theme="dark"] #' + PANEL + ' .st-dua{color:#a9c4b7}'
     + '#' + PANEL + ' .st-clock{font-size:40px;font-weight:800;letter-spacing:1px;text-align:center;color:#0f5132;font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0 4px}'
     + 'html[data-sz-theme="dark"] #' + PANEL + ' .st-clock{color:#a8e6c8}'
     + '#' + PANEL + ' .st-note{text-align:center;font-size:11.5px;color:#4a6572;line-height:1.7}'
@@ -286,8 +282,6 @@
     /* الجلسة */
     var card = el('div', 'st-card');
     card.appendChild(el('div', 'st-h', s.run ? 'جلسة شغالة' : 'جلسة مذاكرة'));
-    /* دعاء قبل المذاكرة وهو شغال، ودعاء بعدها لما يوقف — بالنص زي ما هو */
-    card.appendChild(el('div', 'st-dua', s.run ? DUA_BEFORE : DUA_AFTER));
     card.appendChild(el('div', 'st-clock', fmt(elapsedMs())));
     card.appendChild(el('div', 'st-note', s.run ? 'المؤقت شغال — سيب الموبايل وذاكر.' : (s.acc ? 'متوقف مؤقتًا. الدقايق اللي فاتت محسوبة.' : 'اضغط ابدأ لما تبدأ تذاكر بجد.')));
     var btns = el('div', 'st-btns');
