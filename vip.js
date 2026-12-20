@@ -127,6 +127,12 @@
     + '#sz-vip-row button{flex:1;min-height:40px;border:1px solid #cfe5da;background:#fff;border-radius:12px;font-family:inherit;font-weight:800;font-size:11.5px;color:#0f5132;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:4px 6px}'
     + 'html[data-sz-theme="dark"] #sz-vip-row button{background:#12241d;border-color:#25463a;color:#a8e6c8}'
     + '#sz-vip-row button.is-on{background:linear-gradient(160deg,#f0d68a,#c8a24a);border-color:#c8a24a;color:#2a1e06}'
+    /* لوحة ألوان أقوى في الوضع العادي: أخضر أغمق، تباين أوضح، بلاط بحدود واضحة */
+    + 'html:not([data-sz-theme="dark"]) body{background:#e6f1ea}'
+    + 'html:not([data-sz-theme="dark"]) .sab-bg{background-image:radial-gradient(60% 40% at 10% 0%,#7fd3ab 0%,rgba(127,211,171,0) 62%),radial-gradient(52% 36% at 95% 4%,#8fc3e8 0%,rgba(143,195,232,0) 60%),linear-gradient(180deg,#e2f2e9 0%,#edf7f1 46%,#f7fbf9 100%)!important}'
+    + 'html:not([data-sz-theme="dark"]) #sz-secs .sz-sec{background:linear-gradient(160deg,#ffffff,#e6f3eb)!important;border:1px solid #a9d3bf!important;box-shadow:0 6px 16px rgba(15,81,50,.14)!important;color:#0b3d27!important}'
+    + 'html:not([data-sz-theme="dark"]) .sz-d-card,html:not([data-sz-theme="dark"]) #sz-plan-card,html:not([data-sz-theme="dark"]) #sz-grade-card,html:not([data-sz-theme="dark"]) #sz-notice-card,html:not([data-sz-theme="dark"]) #sz-camp2-card{background:#fff!important;border-color:#bcdccb!important;box-shadow:0 8px 20px rgba(15,81,50,.10)!important}'
+    + 'html:not([data-sz-theme="dark"]) #sz-vip-row button{background:#fff;border-color:#a9d3bf;box-shadow:0 4px 12px rgba(15,81,50,.10);color:#0b3d27}'
     /* الوضع الذهبي: بيشغّل الوضع الليلي بتاع التطبيق نفسه وبيحط فوقه ذهبي */
     + 'html[data-vip-gold="1"] .sab-bg{opacity:.45}'
     + 'html[data-vip-gold="1"] #sz-plan-card,html[data-vip-gold="1"] #sz-grade-card,html[data-vip-gold="1"] #sz-notice-card{background:linear-gradient(160deg,#1b1206,#241a09)!important;border-color:#c8a24a!important;box-shadow:0 6px 18px rgba(200,162,74,.18)!important}'
@@ -293,7 +299,13 @@
       row.querySelector('#sz-vip-focusbtn').addEventListener('click', openFocus);
       row.querySelector('#sz-vip-numsbtn').addEventListener('click', openPanel);
     }
-    if (row.parentNode !== host) host.appendChild(row);
+    /* مكانه: بعد كارت الصلاة وقبل بلاط الأقسام — أول شاشة من غير سكرول */
+    var secs = document.getElementById('sz-secs');
+    if (secs && secs.parentNode) {
+      if (row.nextElementSibling !== secs) secs.parentNode.insertBefore(row, secs);
+    } else if (row.parentNode !== host) {
+      host.appendChild(row);
+    }
     setGold(goldOn());
     tiltAll();
   }
@@ -633,7 +645,7 @@
     try { setGold(!!ls(GOLD, 0)); } catch (e) {}
     buildRow();
     [700, 1600, 3000, 5000, 8000].forEach(function (ms) { setTimeout(buildRow, ms); });
-    setInterval(buildRow, 4000);
+    setInterval(buildRow, 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
