@@ -192,10 +192,14 @@
     + '#' + PANEL + ' .x-item input{width:18px;height:18px;accent-color:#0f5132}'
     + '#' + PANEL + ' .x-count{font-size:12px;color:#4a6572;margin:2px 0 8px}'
     + '#' + PANEL + ' .x-audio{width:100%;margin-top:8px}'
-    + '#sz-explain-card{box-sizing:border-box;width:100%;min-height:46px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe5da;border-radius:12px;padding:7px 10px;margin:0 0 8px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer}'
-    + '#sz-explain-card .a-ic{font-size:10px;font-weight:800;color:#1d8a6b;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2}'
+    + '#sz-explain-card{box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe5da;border-radius:12px;padding:7px 10px;margin:0 0 8px;direction:rtl;text-align:right;font-family:inherit;cursor:pointer}'
+    + 'html[data-sz-theme="dark"] #sz-explain-card{background:#12241d;border-color:#25463a}'
+    + '#sz-explain-card .a-ic{font-size:10px;font-weight:800;color:#0f5132;background:#e9f7ef;border-radius:8px;padding:3px 6px;line-height:1.2}'
+    + 'html[data-sz-theme="dark"] #sz-explain-card .a-ic{color:#a8e6c8;background:#1b3229}'
     + '#sz-explain-card .a-t{display:block;font-size:12.5px;font-weight:800;color:#0f5132;line-height:1.35}'
-    + '#sz-explain-card .a-s{display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px}';
+    + 'html[data-sz-theme="dark"] #sz-explain-card .a-t{color:#a8e6c8}'
+    + '#sz-explain-card .a-s{display:block;font-size:10.5px;color:#4a6572;line-height:1.35;margin-top:1px}'
+    + 'html[data-sz-theme="dark"] #sz-explain-card .a-s{color:#9fb5ab}';
   function injectCSS() {
     if (document.getElementById('sz-explain-css')) return;
     var st = document.createElement('style');
@@ -521,7 +525,7 @@
       c = document.createElement('button');
       c.type = 'button';
       c.id = CARD;
-      c.innerHTML = '<span class="a-ic">صوت</span><span style="flex:1"><span class="a-t">اشرح بصوتك</span><span class="a-s"></span></span><span style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
+      c.innerHTML = '<span class="a-ic">اشرح</span><span style="flex:1"><span class="a-t">اشرح بصوتك</span><span class="a-s"></span></span><span style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
       c.addEventListener('click', open);
     }
     if (c.parentNode !== hb) hb.appendChild(c);
@@ -533,6 +537,7 @@
     }
   }
 
+  injectCSS();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildCard);
   else buildCard();
   [800, 2000, 4000, 7000].forEach(function (ms) { setTimeout(buildCard, ms); });
