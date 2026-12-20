@@ -245,7 +245,7 @@
     }
     lset(GOLD, on ? 1 : 0);
     var b = document.getElementById('sz-vip-goldbtn');
-    if (b) { b.classList.toggle('is-on', !!on); b.querySelector('i').textContent = on ? '✨ الوضع الذهبي شغال' : '✨ الوضع الذهبي'; }
+    if (b) { b.classList.toggle('is-on', !!on); b.querySelector('i').textContent = on ? '✨ ذهبي شغال' : '✨ ذهبي'; }
   }
 
   /* ===== الكروت الطايرة ===== */
@@ -293,7 +293,7 @@
     if (!row) {
       row = document.createElement('div');
       row.id = ROW_ID;
-      row.innerHTML = '<button type="button" id="sz-vip-goldbtn"><i>\u2728 الوضع الذهبي</i></button>'
+      row.innerHTML = '<button type="button" id="sz-vip-goldbtn"><i>\u2728 ذهبي</i></button>'
         + '<button type="button" id="sz-vip-focusbtn">\uD83C\uDFAF وضع التركيز</button>'
         + '<button type="button" id="sz-vip-numsbtn">\uD83C\uDFC5 أرقامك</button>';
       row.querySelector('#sz-vip-goldbtn').addEventListener('click', function () { setGold(!goldOn()); });
