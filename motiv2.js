@@ -200,6 +200,30 @@
     }
   }
 
+
+  /* ---------- نقل التقدم بين موقع وموقع ---------- */
+  var MOVE_KEYS = ['camps2.done.v1', 'sz.qbank.done.v1', 'camps3.streak.v1', 'camps3.plan.v1',
+    'camps3.plan.share.v1', 'camps3.camps.v1', 'camps3.slots.v1', 'camps3.slot.v1',
+    'camps3.lecq.v1', 'camps3.lecq.mist.v1', 'camps3.numseen.v1', 'camps3.notices.seen.v1',
+    'camps3.progsync.v1', 'sz.mot.v1', 'sz.mot2.v1', 'sz.mot.exams.v1', 'sz.theme.v1', 'sz.font.v1'];
+  function b64enc(str) { try { return btoa(unescape(encodeURIComponent(str))); } catch (e) { return ''; } }
+  function b64dec(str) { try { return decodeURIComponent(escape(atob(str))); } catch (e) { return ''; } }
+  function exportProgress() {
+    var out = {};
+    MOVE_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v != null) out[k] = v; });
+    return b64enc(JSON.stringify(out));
+  }
+  function importProgress(payload) {
+    var obj = null;
+    try { obj = JSON.parse(b64dec(payload) || '{}'); } catch (e) { obj = null; }
+    if (!obj) return 0;
+    var n = 0;
+    MOVE_KEYS.forEach(function (k) {
+      if (obj[k] != null) { try { localStorage.setItem(k, obj[k]); n++; } catch (e) {} }
+    });
+    return n;
+  }
+
   /* ---------- الشهادة ---------- */
   function certificate(subName) {
     var c = document.createElement('canvas');
@@ -405,6 +429,19 @@
       });
       body.appendChild(th);
       body.appendChild(el('div', 'sub', 'الثيم بيغيّر لون الخلفية والكروت الأساسية، والنقاط اللي فتحته بتفضل معاك.'));
+
+      /* نقل التقدم لموقع تاني */
+      body.appendChild(el('h3', null, 'نقل تقدمي'));
+      body.appendChild(el('div', 'sub', 'التقدم محفوظ في المتصفح لوحده لكل موقع. لو فتحت التطبيق من عنوان تاني، اضغط هنا وأنقله معاك في ثانية.'));
+      var mv = el('button', 'cert', '↗️ انقل تقدمي للعنوان التاني');
+      mv.type = 'button';
+      mv.onclick = function () {
+        var payload = exportProgress();
+        var target = 'https://study-camps-mirror.pages.dev/#szimport=' + payload;
+        try { window.open(target, '_blank'); } catch (e) { location.href = target; }
+        toast('فتحت العنوان التاني وجايب معايا تقدمك. استنى ثانية وهيتحفظ هناك.', 4200);
+      };
+      body.appendChild(mv);
     });
   }
 
@@ -423,6 +460,15 @@
 
   function boot() {
     injectCss();
+    /* لو جاي من زر النقل: نستقبل التقدم ونمسح الأثر من العنوان */
+    try {
+      var h = location.hash || '';
+      if (h.indexOf('#szimport=') === 0) {
+        var n = importProgress(h.slice(10));
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+        if (n) setTimeout(function () { toast('✅ وصل تقدمك على العنوان ده (' + n + ' حاجة).', 5000); }, 1200);
+      }
+    } catch (e) {}
     renderCard();
     var mo = new MutationObserver(function () { renderCard(); applyTheme(); });
     mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sz-theme'] });
