@@ -160,7 +160,7 @@
     host.appendChild(sum);
     p.blocks.forEach(function (b) {
       var row = el('div', 'pf-row');
-      row.appendChild(el('span', 'pf-min', b.from + '–' + b.to + ' د'));
+      row.appendChild(el('span', 'pf-min', b.from + '–' + b.to));
       var txt = el('div', 'pf-txt');
       if (b.rest) {
         txt.appendChild(el('b', null, 'مراجعة سريعة'));
