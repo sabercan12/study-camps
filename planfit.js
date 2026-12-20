@@ -67,6 +67,7 @@
     document.head.appendChild(s);
   }
   function fmt(n) { return String(Math.round(n)); }
+  function qbankDone() { try { return JSON.parse(localStorage.getItem('sz.qbank.done.v1') || '{}') || {}; } catch (e) { return {}; } }
   function subjMap(id) {
     if (id === 'nursing') return 'fund';
     if (id === 'physiology') return 'physio';
@@ -100,20 +101,30 @@
       var wa = (typeof a.week === 'number') ? a.week : 99, wb = (typeof b.week === 'number') ? b.week : 99;
       return wa - wb;
     });
-    sorted.forEach(function (it, i) {
+    var keyFn = window.__szSumKey, doneFn = window.__szLecDone;
+    sorted.forEach(function (it) {
       var pages = (typeof it.pages === 'number') ? it.pages : null;
       var min = pages ? Math.max(MIN_ITEM, Math.round(pages * RATE_PAGE)) : null;
       if (min == null) return;
-      items.push({ kind: 'ملخص', name: it.ar || it.title, pages: pages, min: min, week: it.week });
+      var idx = sub.items.indexOf(it);
+      var key = '';
+      try { key = (keyFn && idx >= 0) ? (keyFn(sub.id, idx) || '') : ''; } catch (e) { key = ''; }
+      var done = false;
+      try { done = !!(key && doneFn && doneFn(key)); } catch (e) { done = false; }
+      items.push({ kind: 'ملخص', name: it.ar || it.title, pages: pages, min: min, week: it.week, done: done });
     });
 
     var qid = subjMap(sub.id);
     var qsub = ((d.qb && d.qb.subjects) || []).filter(function (s) { return s.id === qid; })[0];
     if (qsub) {
+      var dm = qbankDone(), dp = qsub.dp || '';
       (qsub.quizzes || []).forEach(function (z) {
         var n = (typeof z.i1 === 'number' && typeof z.i0 === 'number') ? (z.i1 - z.i0 + 1) : null;
         if (!n) return;
-        items.push({ kind: 'كويز', name: z.n, questions: n, min: Math.max(5, Math.round(n * RATE_Q)) });
+        var qs = (qsub.q || []).slice(z.i0, z.i1 + 1);
+        var solved = qs.filter(function (q) { return dm[dp + q.n]; }).length;
+        items.push({ kind: 'كويز', name: z.n, questions: n, solved: solved,
+          done: qs.length > 0 && solved >= qs.length, min: Math.max(5, Math.round(n * RATE_Q)) });
       });
     }
     var exsub = ((d.ex && d.ex.subjects) || []).filter(function (s) {
@@ -127,9 +138,11 @@
       });
     }
 
-    var total = items.reduce(function (a, b) { return a + b.min; }, 0);
+    var doneItems = items.filter(function (x) { return x.done; });
+    var leftItems = items.filter(function (x) { return !x.done; });
+    var total = leftItems.reduce(function (a, b) { return a + b.min; }, 0);
     var left = minutes, t = 0, blocks = [], skipped = [];
-    items.forEach(function (it) {
+    leftItems.forEach(function (it) {
       if (it.min <= left) {
         blocks.push({ from: t, to: t + it.min, it: it });
         t += it.min; left -= it.min;
@@ -138,7 +151,11 @@
       }
     });
     if (left >= 3) blocks.push({ from: t, to: t + left, rest: true });
-    return { blocks: blocks, skipped: skipped, total: total, minutes: minutes, count: items.length };
+    return { blocks: blocks, skipped: skipped, total: total, minutes: minutes,
+      count: leftItems.length, doneCount: doneItems.length, allCount: items.length,
+      doneNames: doneItems.map(function (x) { return x.name; }),
+      sumDone: doneItems.filter(function (x) { return x.kind === 'ملخص'; }).length,
+      sumAll: items.filter(function (x) { return x.kind === 'ملخص'; }).length };
   }
 
   function renderOut(host) {
@@ -146,8 +163,17 @@
     var sub = state.subj, minutes = state.minutes;
     if (!sub) { host.appendChild(el('div', 'pf-note', 'اختار المادة الأول.')); return; }
     var p = planFor(sub, minutes);
-    if (!p.count) {
+    if (!p.allCount) {
       host.appendChild(el('div', 'pf-empty', 'مفيش محاضرات مسجّلة للمادة دي في ملفاتك، فمش هقدر أعمل خطة صادقة عليها.'));
+      return;
+    }
+    if (p.doneCount) {
+      var head = p.sumAll ? ('خلصت ' + p.sumDone + ' من ' + p.sumAll + ' ملخصات') : ('خلصت ' + p.doneCount + ' من ' + p.allCount);
+      var doneLine = el('div', 'pf-note', head + ' · فاضل ' + p.count + ' حاجة' + (p.total ? (' ≈ ' + p.total + ' دقيقة') : ''));
+      host.appendChild(doneLine);
+    }
+    if (!p.count) {
+      host.appendChild(el('div', 'pf-empty', 'خلصت كل حاجة في ' + sub.name + ' 👏 — مفيش فاضل أعمل عليه خطة.'));
       return;
     }
     if (!p.blocks.length) {
@@ -156,7 +182,7 @@
         'الوقت ده مش كفاية ولا لحاجة واحدة في ' + sub.name + '. أصغر حاجة عندك: ' + smallest.kind + ' «' + smallest.name + '» ≈ ' + smallest.min + ' دقيقة.'));
       return;
     }
-    var sum = el('div', 'pf-sum', 'الخطة في ' + minutes + ' دقيقة · ' + sub.name);
+    var sum = el('div', 'pf-sum', 'الخطة في ' + minutes + ' دقيقة · ' + sub.name + (p.doneCount ? ' (من اللي فاضل)' : ''));
     host.appendChild(sum);
     p.blocks.forEach(function (b) {
       var row = el('div', 'pf-row');
