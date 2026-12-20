@@ -364,7 +364,7 @@
               save('sz.mot.exams.v1', mm);
               renderSheet();
               var card = document.getElementById('sz-mot-card');
-              if (card) card.dispatchEvent(new Event('sz-mot-refresh'));
+              if (card) card.remove();  /* motiv.js بيرجّعها بأرقام محدثة */
             };
             chips.appendChild(b);
           });
