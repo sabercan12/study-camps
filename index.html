@@ -5872,7 +5872,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     b.setAttribute('dir', 'rtl');
     b.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;margin:10px 0 4px';
     var host = anchor();
-    if (host === document.body) document.body.appendChild(b);
+    if (host === document.body) { document.body.appendChild(b); return b; }
+    /* الكروت بتتحط قبل فوتر التطبيق، عشان ما تسيبش فراغ بملء الشاشة تحتها */
+    var foot = host.querySelector ? host.querySelector('.file-closing') : null;
+    if (foot && foot.parentNode === host) host.insertBefore(b, foot);
     else host.appendChild(b);
     return b;
   }
@@ -5885,6 +5888,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function place() {
     var b = document.getElementById('sz-home-cards');
     if (!b) b = make();
+    /* لو الكروت اتعملت قبل ما التطبيق يرسم نفسه، بننقلها جوّه كارت التطبيق قبل الفوتر
+       عشان ما تفضلش سايبة فراغ بملء الشاشة بين الفوتر والكروت */
+    var card = document.querySelector('main.file-card') || document.querySelector('.file-card');
+    if (card && b.parentNode !== card) {
+      var ft = card.querySelector('.file-closing');
+      if (ft) card.insertBefore(b, ft); else card.appendChild(b);
+    }
     var els = [];
     IDS.forEach(function (id) { var e = document.getElementById(id); if (e) els.push(e); });
     if (!els.length) return;
@@ -6748,7 +6758,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./grade.js"></script>
 <script src="./explain.js?v=484"></script>
 <script src="./pairs.js?v=487"></script>
-<script src="./bored.js?v=490"></script>
+<script src="./bored.js?v=491"></script>
 <script>/* مراجعة بالصوت ووضع القفل اتشالوا من التطبيق: بنمسح مفاتيحهم بس، ومش بنلمس أي حاجة تانية */
 (function(){try{["camps3.audio.pos.v1","camps3.audio.rate.v1","camps3.audio.last.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})();
 </script>

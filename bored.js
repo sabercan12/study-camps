@@ -1,4 +1,4 @@
-/* ===== زهقان!!!!! — حاجات هو بيحطها لنفسه: صوت وفيديو =====
+/* ===== زهقان؟!👀 — حاجات هو بيحطها لنفسه: صوت وفيديو =====
    كل حاجة بتتخزن على الجهاز نفسه (localStorage)، ومفيش أي طلب شبكة هنا خالص. */
 (function () {
   'use strict';
@@ -100,7 +100,7 @@
     p = document.createElement('div');
     p.id = PANEL;
     p.setAttribute('dir', 'rtl');
-    p.innerHTML = '<div class="z-top"><button type="button" class="z-back" id="sz-z-close">\u2192 رجوع</button><strong>زهقان!!!!!</strong></div><div class="z-body" id="sz-z-body"></div>';
+    p.innerHTML = '<div class="z-top"><button type="button" class="z-back" id="sz-z-close">\u2192 رجوع</button><strong>زهقان؟!👀</strong></div><div class="z-body" id="sz-z-body"></div>';
     document.body.appendChild(p);
     p.querySelector('#sz-z-close').addEventListener('click', function () {
       p.classList.remove('is-open');
@@ -273,21 +273,34 @@
     b.appendChild(card);
   }
 
+  /* الزرار فوق في الهيدر، على الناحية التانية من جرس التنبيهات وزرار الوضع الليلي */
   function buildCard() {
-    var hb = window.__szHomeBox ? window.__szHomeBox() : null;
-    if (!hb) return;
-    var c = document.getElementById(CARD);
-    if (!c) {
-      c = document.createElement('button');
-      c.type = 'button';
-      c.id = CARD;
-      c.innerHTML = '<span class="a-ic">زهقان</span><span style="flex:1"><span class="a-t">زهقان!!!!!</span><span class="a-s"></span></span><span style="color:#7d9a8f;font-size:14px;line-height:1">\u2039</span>';
-      c.addEventListener('click', open);
+    var links = document.querySelector('.cp-top .sz-hdr-links');
+    if (!links) return;
+    var btn = document.getElementById('sz-bored-top');
+    if (!btn) {
+      var side = document.createElement('div');
+      side.className = 'sz-hdr-side';
+      side.id = 'sz-bored-side';
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'sz-bored-top';
+      btn.className = 'sz-hdr-btn';
+      btn.style.cssText = 'background:none;border:0;padding:0;cursor:pointer;font:inherit';
+      btn.setAttribute('aria-label', 'زهقان؟!');
+      var ic = document.createElement('span');
+      ic.className = 'sz-hdr-ic';
+      ic.textContent = '\uD83D\uDC40';
+      var lb = document.createElement('span');
+      lb.className = 'sz-hdr-lb';
+      lb.textContent = 'زهقان؟!';
+      btn.appendChild(ic); btn.appendChild(lb);
+      btn.addEventListener('click', open);
+      side.appendChild(btn);
+      links.appendChild(side);
+      return;
     }
-    if (c.parentNode !== hb) hb.appendChild(c);
-    var s = c.querySelector('.a-s');
-    var n = load().length + repo.items.length;
-    if (s) s.textContent = n ? (arNum(n) + ' حاجة انت حطيتها') : 'حط لنفسك أغاني وفيديوهات لما تزهق';
+    if (!links.contains(btn)) links.appendChild(btn.parentNode);
   }
 
   injectCSS();
