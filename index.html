@@ -234,6 +234,8 @@
         background:#eef7f2;color:#0f5132;font-size:11px;font-weight:700!important;flex:0 0 auto;direction:ltr}
       .sz-opt-t{flex:1;min-width:0;line-height:1.6}
       .sz-opt.is-right{background:#e8f5e9;border-color:#2fa36b}
+      .sz-opt.is-pick{background:#eef4f0;border-color:#8fb3a4;box-shadow:inset 0 0 0 1px #cfe5da}
+      .sz-opt.is-pick .sz-opt-l{background:#4a6572;color:#fff}
       .sz-opt.is-right .sz-opt-l{background:#2fa36b;color:#fff}
       .sz-opt.is-wrong{background:#fdeeee;border-color:#d98c8c;color:#8c2f2f}
       .sz-opt.is-wrong .sz-opt-l{background:#a33b3b;color:#fff}
@@ -1303,6 +1305,44 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           (s.q || []).forEach(function (q) { if (q.n === n) hit = q; });
           return hit;
         }
+        /* فهرس المادة في بنك الأسئلة مقابل فهرسها في جدول الامتحانات */
+        var EXAM_SI = { biochem: 0, physio: 1, micro: 3, ethics: 5, english: 6, fund: 4 };
+        function realMinutes(s) {
+          try {
+            var X = window.__szExams; if (!X) return null;
+            var i = EXAM_SI[s && s.id]; if (typeof i !== 'number') return null;
+            var t = (X.TIMES || {})[i]; if (!t || t.length < 2) return null;
+            var a = String(t[0]).split(':'), b = String(t[1]).split(':');
+            var m1 = Number(a[0]) * 60 + Number(a[1]), m2 = Number(b[0]) * 60 + Number(b[1]);
+            if (!(m1 > 0) || !(m2 > m1)) return null;
+            return m2 - m1;
+          } catch (e) { return null; }
+        }
+        function mockMinutes(s) { var r = realMinutes(s); return r ? Math.round(r / 2) : null; }
+        /* المحاضرة اللي السؤال جاي منها: من مدى كل كويز في بنك الأسئلة */
+        function lectureOf(s, n) {
+          var idx = -1;
+          (s.q || []).forEach(function (q, i) { if (q.n === n) idx = i; });
+          var name = '';
+          if (idx >= 0) (s.quizzes || []).forEach(function (z) {
+            if (name) return;
+            if (z.r && z.r.length) {
+              /* بعض المواد بتقسم المحاضرة على أكتر من مدى */
+              for (var i = 0; i < z.r.length; i++) {
+                var rg = z.r[i];
+                if (rg && typeof rg[0] === 'number' && idx >= rg[0] && idx <= rg[1]) { name = z.n; break; }
+              }
+              return;
+            }
+            if (typeof z.i0 === 'number' && typeof z.i1 === 'number' && idx >= z.i0 && idx <= z.i1) name = z.n;
+          });
+          return name || 'مش متحددة';
+        }
+        window.__szOpenMockExam = function (wantSi) {
+          try { show('bank'); } catch (e) {}
+          openMockExam();
+          if (typeof wantSi === 'number' && wantSi >= 0) { exPick = wantSi; render(); }
+        };
         function openMockExam() {
           level = 3;
           quiz = -1;
@@ -1394,17 +1434,21 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           var head = el('div', 'sz-q');
           head.appendChild(el('strong', 'sz-quiz-name', s.name));
           head.appendChild(el('p', 'sz-ex-meta', 'امتحان من ' + arNum(Math.min(n, 20)) + ' سؤال'));
-          head.appendChild(el('p', 'sz-ex-note', 'اختار وقت الامتحان:'));
-          var pick = el('div', 'sz-ex-pick');
-          [20, 30, 45].forEach(function (d) {
+          var real = realMinutes(s), half = mockMinutes(s);
+          if (half) {
+            head.appendChild(el('p', 'sz-ex-note', 'وقت الامتحان الحقيقي ' + arNum(real) + ' دقيقة، فالمحاكاة ' + arNum(half) + ' دقيقة — نص الوقت بالظبط.'));
+            var pick = el('div', 'sz-ex-pick');
             var btn = el('button', 'sz-ex-opt');
             btn.type = 'button';
-            btn.appendChild(el('span', null, arNum(d) + ' دقيقة'));
+            btn.id = 'sz-ex-start';
+            btn.appendChild(el('span', null, 'ابدأ المحاكاة — ' + arNum(half) + ' دقيقة'));
             btn.appendChild(el('span', 'sz-subj-go', '\u2039'));
-            btn.addEventListener('click', function () { if (n > 0) startExam(exPick, d); });
+            btn.addEventListener('click', function () { if (n > 0) startExam(exPick, half); });
             pick.appendChild(btn);
-          });
-          head.appendChild(pick);
+            head.appendChild(pick);
+          } else {
+            head.appendChild(el('p', 'sz-ex-note', 'مفيش وقت مسجّل لامتحان المادة دي في جدول الامتحانات، فمش هنخمّن وقت للمحاكاة.'));
+          }
           if (n === 0) head.appendChild(el('p', 'sz-ex-note', 'المادة دي مفيها ولا سؤال ليه إجابة على المنصة، فمينفعش نعمل منها امتحان.'));
           else if (n < 20) head.appendChild(el('p', 'sz-ex-note', 'المادة دي فيها ' + arNum(n) + ' سؤال بس ليه إجابة على المنصة، فهنجيب الـ ' + arNum(n) + ' كلهم مش 20.'));
           var acts = el('div', 'sz-ex-actions');
@@ -1441,7 +1485,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           var chosen = st.ans[q.n];
           var wrap = el('div', 'sz-opts');
           q.o.forEach(function (text, k) {
-            var btn = el('button', 'sz-opt' + (chosen === k ? ' is-right' : ''));
+            var btn = el('button', 'sz-opt' + (chosen === k ? ' is-pick' : ''));
             btn.type = 'button';
             btn.appendChild(el('span', 'sz-opt-l', LETTERS[k]));
             var ot = el('span', 'sz-opt-t', text);
@@ -1501,6 +1545,19 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
           var wrong = st.wrong || [];
           if (wrong.length) {
+            var byL = {}, order = [];
+            wrong.forEach(function (n) {
+              var L = lectureOf(s, n);
+              if (!byL[L]) { byL[L] = 0; order.push(L); }
+              byL[L]++;
+            });
+            var lb = el('div', 'sz-q');
+            lb.id = 'sz-ex-bylec';
+            lb.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء حسب المحاضرة'));
+            order.forEach(function (L) {
+              lb.appendChild(el('p', 'sz-ex-meta', L + ' — ' + arNum(byL[L]) + (byL[L] === 1 ? ' سؤال' : ' أسئلة')));
+            });
+            b.appendChild(lb);
             var head = el('div', 'sz-q');
             head.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء (' + arNum(wrong.length) + ')'));
             head.appendChild(el('p', 'sz-ex-note', 'دخلوا كلهم في كارت الأخطاء بتاع المادة.'));
@@ -4680,6 +4737,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var s1 = group(d.late, 'متأخر من أيام فاتت', 'late'); if (s1) b.appendChild(s1);
     b.appendChild(calendar(d));
 
+    var mockSec = el('div', 'sz-pl-sec');
+    mockSec.appendChild(el('h3', null, 'جرّب نفسك — امتحان محاكاة'));
+    mockSec.appendChild(el('p', 'sz-pl-meta', 'امتحان بالوقت بنص وقت الامتحان الحقيقي، من أسئلة المنصة نفسها، والغلط بيدخل بنك الأخطاء لوحده.'));
+    var mockBtn = el('button', null, 'ابدأ امتحان محاكاة');
+    mockBtn.id = 'sz-plan-mock';
+    mockBtn.type = 'button';
+    mockBtn.addEventListener('click', function () {
+      var pn2 = document.getElementById('sz-plan-panel');
+      if (pn2) pn2.classList.remove('is-open');
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+      if (window.__szOpenMockExam) window.__szOpenMockExam(mockSubject());
+    });
+    mockSec.appendChild(mockBtn);
+    b.appendChild(mockSec);
+
     var card = el('div', 'sz-pl-sec');
     var btn = el('button', null, 'شارك تقدمك');
     btn.id = 'sz-share-btn';
@@ -4688,6 +4760,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     card.appendChild(btn);
     card.appendChild(el('p', 'sz-pl-note', 'بيتعمل صورة فيها تقدمك وستريكك ولينك الانضمام، وتقدر تبعتها على واتساب. لو الشير مش متاح على جهازك، الصورة بتتنزّل.'));
     b.appendChild(card);
+  }
+
+  /* مادة بنك الأسئلة اللي تبدأ منها المحاكاة: لو نصيب النهاردة مادة واحدة، نبدأ بيها على طول */
+  var SUBJ2BANK = { 0: 0, 1: 1, 3: 2, 5: 3, 6: 4, 4: 5 };
+  function mockSubject() {
+    var d = data(), seen = {}, cnt2 = 0, only = -1;
+    (d.tod || []).concat(d.late || []).forEach(function (id) {
+      var L2 = LEC[id]; if (!L2) return;
+      var b2 = SUBJ2BANK[L2[0]]; if (typeof b2 !== 'number') return;
+      if (!seen[b2]) { seen[b2] = 1; cnt2++; only = b2; }
+    });
+    return cnt2 === 1 ? only : -1;
   }
 
   function open() {
@@ -6662,6 +6746,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./rank.js"></script>
 <script src="./plan24.js"></script>
 <script src="./grade.js"></script>
-<script src="./study.js?v=480"></script>
+<script src="./study.js?v=481"></script>
 </body>
 </html>
