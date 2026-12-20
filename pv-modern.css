@@ -1,0 +1,251 @@
+/* ============================================================
+   معاينة تحديث الشكل — طبقة فوق التطبيق الحالي
+   مفيش أي تغيير في التركيب: نفس العناصر، نفس التابات، نفس الترتيب.
+   بتشتغل في الوضعين (نهار/ليل) وبتتوقف لو الجهاز طالب تقليل الحركة.
+   ============================================================ */
+html[data-pv="1"]{
+  --pv-r-sm:14px; --pv-r:18px; --pv-r-lg:22px;
+  --pv-ease:cubic-bezier(.22,.61,.36,1);
+  --pv-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 10px 26px -14px rgba(0,0,0,.55);
+  --pv-ring:0 0 0 1px rgba(143,224,180,.10) inset;
+  -webkit-tap-highlight-color:transparent;
+  scroll-behavior:smooth;
+}
+html[data-pv="1"] body{
+  overscroll-behavior-y:contain;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- الخلفية: عمق هادي بدل اللون الواحد ---------- */
+html[data-pv="1"][data-sz-theme="dark"] body,
+html[data-pv="1"][data-sz-theme="dark"] .sab-bg{
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(63,191,133,.13), transparent 62%),
+    radial-gradient(90% 50% at 0% 0%, rgba(63,191,133,.07), transparent 55%),
+    #08120e !important;
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) body,
+html[data-pv="1"]:not([data-sz-theme="dark"]) .sab-bg{
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(15,81,50,.10), transparent 62%),
+    radial-gradient(90% 50% at 0% 0%, rgba(15,81,50,.05), transparent 55%),
+    #f4f9f6 !important;
+}
+html[data-pv="1"][data-sz-theme="dark"] .file-card{
+  background:transparent !important;
+}
+
+/* ---------- الخطوط: مقاسات ومسافات أوضح ---------- */
+html[data-pv="1"] #root .file-title,
+html[data-pv="1"] #root h1{
+  letter-spacing:-.2px;
+  line-height:1.35;
+}
+html[data-pv="1"] #root .file-intro,
+html[data-pv="1"] #root .cp-note,
+html[data-pv="1"] #root .cp-hero-s,
+html[data-pv="1"] #root .cp-meta{
+  line-height:1.95;
+  letter-spacing:.1px;
+}
+html[data-pv="1"][data-sz-theme="dark"] #root .file-intro,
+html[data-pv="1"][data-sz-theme="dark"] #root .cp-note,
+html[data-pv="1"][data-sz-theme="dark"] #root .cp-hero-s{
+  color:#a7c0b2 !important;
+}
+
+/* ---------- الهيدر: لمسة زجاج من غير ما يتحرك ---------- */
+html[data-pv="1"] #root .cp-top{
+  padding:4px 0 8px;
+  margin:-4px 0 0;
+}
+html[data-pv="1"] #root .cp-logo{
+  border-radius:15px;
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.65), var(--pv-ring);
+  transition:transform .35s var(--pv-ease);
+}
+html[data-pv="1"] #root .cp-logo:active{transform:scale(.96)}
+html[data-pv="1"] #root .sz-hdr-links > *{
+  transition:transform .2s var(--pv-ease), background .2s var(--pv-ease);
+}
+html[data-pv="1"] #root .sz-hdr-links > *:active{transform:scale(.94)}
+
+/* ---------- الهيرو ---------- */
+html[data-pv="1"] #root .cp-hero{
+  border-radius:var(--pv-r-lg);
+  padding:18px 18px 16px;
+  border:1px solid transparent;
+  background-image:linear-gradient(180deg, rgba(63,191,133,.10), rgba(63,191,133,.02));
+  box-shadow:var(--pv-shadow);
+  animation:pvRise .5s var(--pv-ease) both;
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root .cp-hero{
+  background-image:linear-gradient(180deg, rgba(15,81,50,.07), rgba(15,81,50,.015));
+  border-color:rgba(15,81,50,.10);
+}
+html[data-pv="1"] #root .cp-hero-n{
+  font-size:1.28em;
+  letter-spacing:-.3px;
+  line-height:1.4;
+}
+html[data-pv="1"] #root .cp-hero-l{
+  opacity:.85;
+  letter-spacing:.4px;
+}
+
+/* ---------- كارت الصلاة ---------- */
+html[data-pv="1"] #root .sz-prayer{
+  border-radius:var(--pv-r-lg);
+  background-image:linear-gradient(135deg,#0d5c39 0%,#1f8a5b 55%,#22a06a 100%);
+  box-shadow:0 12px 28px -16px rgba(31,138,91,.85), 0 1px 0 rgba(255,255,255,.14) inset;
+  transition:transform .22s var(--pv-ease), box-shadow .22s var(--pv-ease);
+  animation:pvRise .55s var(--pv-ease) both;
+  animation-delay:.03s;
+}
+html[data-pv="1"] #root .sz-prayer:active{
+  transform:scale(.985);
+  box-shadow:0 6px 16px -12px rgba(31,138,91,.9), 0 1px 0 rgba(255,255,255,.14) inset;
+}
+
+/* ---------- التابات: حبّة واحدة متحركة ---------- */
+html[data-pv="1"] #root .cp-tabs{
+  gap:6px;
+  padding:5px;
+  border-radius:16px;
+  background:rgba(127,127,127,.10);
+  border:1px solid rgba(127,127,127,.12);
+}
+html[data-pv="1"][data-sz-theme="dark"] #root .cp-tabs{
+  background:rgba(255,255,255,.045);
+  border-color:rgba(255,255,255,.07);
+}
+html[data-pv="1"] #root .cp-tabs button{
+  border:0 !important;
+  border-radius:12px !important;
+  padding:9px 10px;
+  font-weight:700;
+  letter-spacing:.1px;
+  background:transparent !important;
+  transition:background .22s var(--pv-ease), color .22s var(--pv-ease), transform .18s var(--pv-ease), box-shadow .22s var(--pv-ease);
+}
+html[data-pv="1"] #root .cp-tabs button.is-on{
+  background:linear-gradient(180deg, rgba(63,191,133,.26), rgba(63,191,133,.14)) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset, 0 6px 16px -12px rgba(63,191,133,.9);
+  color:#d8f7e6 !important;
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root .cp-tabs button.is-on{
+  background:linear-gradient(180deg,#ffffff,#eaf5ee) !important;
+  color:#0f5132 !important;
+  box-shadow:0 1px 2px rgba(15,81,50,.10), 0 6px 14px -10px rgba(15,81,50,.45);
+}
+html[data-pv="1"] #root .cp-tabs button:active{transform:scale(.975)}
+
+/* ---------- أيام الخطة ---------- */
+html[data-pv="1"] #root .cp-list li.cp-day{
+  border-radius:var(--pv-r);
+  border:1px solid rgba(127,127,127,.14);
+  box-shadow:var(--pv-shadow);
+  transition:transform .2s var(--pv-ease), border-color .2s var(--pv-ease), box-shadow .2s var(--pv-ease);
+  animation:pvRise .5s var(--pv-ease) both;
+}
+html[data-pv="1"][data-sz-theme="dark"] #root .cp-list li.cp-day{
+  border-color:rgba(143,224,180,.13);
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root .cp-list li.cp-day{
+  background:#fff;
+  border-color:#e4eee8;
+}
+html[data-pv="1"] #root .cp-list li.cp-day:active{transform:scale(.994)}
+html[data-pv="1"] #root .cp-list li.cp-day.is-today{
+  border-color:rgba(63,191,133,.55) !important;
+  box-shadow:0 0 0 1px rgba(63,191,133,.28), 0 14px 30px -18px rgba(63,191,133,.7);
+}
+html[data-pv="1"] #root .cp-dayhead{letter-spacing:.2px}
+
+/* ---------- صف الأقسام السريعة ---------- */
+html[data-pv="1"] #root .sz-secs{gap:10px}
+html[data-pv="1"] #root .sz-sec{
+  border-radius:var(--pv-r);
+  min-height:78px;
+  border:1px solid rgba(255,255,255,.10);
+  transition:transform .2s var(--pv-ease), box-shadow .25s var(--pv-ease), border-color .25s var(--pv-ease);
+}
+html[data-pv="1"][data-sz-theme="dark"] #root .sz-sec{
+  background:linear-gradient(160deg,#1b6a49 0%,#124532 100%) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 14px 26px -18px rgba(0,0,0,.9);
+  color:#eafff3 !important;
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root .sz-sec{
+  background:linear-gradient(180deg,#ffffff,#f6fbf8) !important;
+  border-color:#e3efe8;
+  box-shadow:0 1px 2px rgba(15,81,50,.06), 0 12px 24px -20px rgba(15,81,50,.5);
+}
+html[data-pv="1"] #root .sz-sec:active{transform:scale(.965)}
+html[data-pv="1"] #root #sz-find-bar{
+  border-radius:var(--pv-r);
+  border:1px solid rgba(127,127,127,.14);
+  transition:border-color .2s var(--pv-ease), box-shadow .2s var(--pv-ease);
+}
+html[data-pv="1"] #root #sz-find-bar:focus-within{
+  border-color:rgba(63,191,133,.5);
+  box-shadow:0 0 0 3px rgba(63,191,133,.14);
+}
+
+/* ---------- الزرارين الكبار: أذكار + المعسكرات ---------- */
+html[data-pv="1"] #root #sz-adhkar,
+html[data-pv="1"] #root #sz-camps-btn{
+  border-radius:var(--pv-r) !important;
+  box-shadow:var(--pv-shadow);
+  transition:transform .2s var(--pv-ease), box-shadow .25s var(--pv-ease), border-color .25s var(--pv-ease);
+}
+html[data-pv="1"][data-sz-theme="dark"] #root #sz-adhkar,
+html[data-pv="1"][data-sz-theme="dark"] #root #sz-camps-btn{
+  border-color:rgba(143,224,180,.13) !important;
+}
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root #sz-adhkar,
+html[data-pv="1"]:not([data-sz-theme="dark"]) #root #sz-camps-btn{
+  border-color:#e3efe8 !important;
+}
+html[data-pv="1"] #root #sz-adhkar:active,
+html[data-pv="1"] #root #sz-camps-btn:active{transform:scale(.985)}
+
+/* ---------- كروت الصفحة الرئيسية ---------- */
+html[data-pv="1"] #root #sz-home-cards > *{
+  border-radius:var(--pv-r) !important;
+  transition:transform .2s var(--pv-ease), box-shadow .2s var(--pv-ease), border-color .2s var(--pv-ease);
+  animation:pvRise .5s var(--pv-ease) both;
+}
+html[data-pv="1"] #root #sz-home-cards > *:active{transform:scale(.99)}
+html[data-pv="1"][data-sz-theme="dark"] #root #sz-home-cards > *{
+  border-color:rgba(143,224,180,.13) !important;
+  box-shadow:var(--pv-shadow);
+}
+
+/* ---------- الفوتر ---------- */
+html[data-pv="1"] #root .file-closing{
+  letter-spacing:.6px;
+  opacity:.8;
+}
+
+/* ---------- حركة الدخول ---------- */
+@keyframes pvRise{
+  from{opacity:0; transform:translateY(8px)}
+  to{opacity:1; transform:none}
+}
+html[data-pv="1"] #root .cp-list li.cp-day:nth-child(1){animation-delay:.02s}
+html[data-pv="1"] #root .cp-list li.cp-day:nth-child(2){animation-delay:.05s}
+html[data-pv="1"] #root .cp-list li.cp-day:nth-child(3){animation-delay:.08s}
+html[data-pv="1"] #root .cp-list li.cp-day:nth-child(4){animation-delay:.11s}
+html[data-pv="1"] #root .cp-list li.cp-day:nth-child(n+5){animation-delay:.14s}
+
+/* ---------- احترام تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce){
+  html[data-pv="1"] #root *,
+  html[data-pv="1"] #root *::before,
+  html[data-pv="1"] #root *::after{
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
