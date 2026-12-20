@@ -215,7 +215,7 @@
           }
           var au = el('audio');
           au.controls = true;
-          au.preload = 'none';
+          au.preload = 'metadata';
           au.style.cssText = 'width:100%';
           au.src = it.file;
           wrap2.appendChild(au);
