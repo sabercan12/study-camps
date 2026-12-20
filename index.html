@@ -3562,7 +3562,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     ta.setAttribute('placeholder', 'اكتب اللي في دماغك… ناقص إيه، أو عايز إيه، أو إيه اللي مش شغال.');
     wrap.appendChild(ta);
     var row = el('div', 'sz-fb-row');
-    row.appendChild(el('span', 'sz-fb-who', 'هتتبعت باسم: ' + v.name + (v.id ? ' \u00b7 ' + v.id : '')));
+    row.appendChild(el('span', 'sz-fb-who', 'هتتبعت باسم: ' + v.name));
     var send = el('button', 'sz-fb-send', 'ابعت');
     send.type = 'button';
     row.appendChild(send);
@@ -3592,7 +3592,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           subject: 'معسكرات المذاكرة — ملاحظات',
           from_name: 'معسكرات المذاكرة',
           'الاسم': v.name,
-          'الكود': (v && v.code) || '',
           'الرسالة': text,
           'الجهاز': device(),
           'كود الدولة': country(),
