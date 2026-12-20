@@ -78,8 +78,15 @@
     repo.state = 'loading';
     fetch(REPO_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       var list = (j && j.items) || [];
-      repo.items = list.filter(function (x) { return x && x.url; }).map(function (x, i) {
-        return { id: 'r' + i, title: String(x.title || 'بدون اسم'), url: fixUrl(x.url) || String(x.url), kind: x.type === 'video' ? 'video' : 'audio', from: 'repo' };
+      repo.items = list.filter(function (x) { return x && (x.url || x.file); }).map(function (x, i) {
+        return { id: 'r' + i, title: String(x.title || 'بدون اسم'),
+          url: x.url ? (fixUrl(x.url) || String(x.url)) : '',
+          file: x.file ? String(x.file) : '',
+          kind: x.type === 'video' ? 'video' : 'audio',
+          source: x.source ? String(x.source) : '',
+          length: x.length ? String(x.length) : '',
+          note: x.note ? String(x.note) : '',
+          from: 'repo' };
       });
       repo.state = 'ok';
     }).catch(function () { repo.state = 'err'; }).then(function () { render(); buildCard(); });
@@ -128,6 +135,34 @@
       b.appendChild(e);
     } else {
       all.forEach(function (it) {
+        if (it.from === 'repo' && it.file) {
+          var blk = el('div', 'z-item z-media');
+          var head2 = el('div');
+          head2.style.cssText = 'flex:1;text-align:right;min-width:0';
+          var kk = el('span', 'z-kind ' + (it.kind === 'video' ? 'video' : 'audio'), it.kind === 'video' ? 'فيديو' : 'صوت');
+          head2.appendChild(el('span', 't', it.title));
+          var meta = el('span', 'h', [it.source, it.length].filter(Boolean).join(' \u00b7 '));
+          head2.appendChild(meta);
+          blk.appendChild(head2);
+          blk.appendChild(kk);
+          var wrap2 = el('div');
+          wrap2.style.cssText = 'flex:0 0 100%;width:100%;margin-top:8px';
+          if (it.note) {
+            var nt = el('p', 'z-note', it.note);
+            nt.style.cssText = 'margin:0 0 8px;color:#4a6572;font-size:11.5px;line-height:1.7';
+            wrap2.appendChild(nt);
+          }
+          var au = el('audio');
+          au.controls = true;
+          au.preload = 'none';
+          au.style.cssText = 'width:100%';
+          au.src = it.file;
+          wrap2.appendChild(au);
+          blk.appendChild(wrap2);
+          blk.style.flexWrap = 'wrap';
+          b.appendChild(blk);
+          return;
+        }
         var row = el('div', 'z-item');
         var k = el('span', 'z-kind ' + (it.kind === 'video' ? 'video' : 'audio'), it.kind === 'video' ? 'فيديو' : 'صوت');
         row.appendChild(k);
