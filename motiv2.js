@@ -207,11 +207,11 @@
     'camps3.lecq.v1', 'camps3.lecq.mist.v1', 'camps3.numseen.v1', 'camps3.notices.seen.v1',
     'camps3.progsync.v1', 'sz.mot.v1', 'sz.mot2.v1', 'sz.mot.exams.v1', 'sz.theme.v1', 'sz.font.v1'];
   function b64enc(str) { try { return btoa(unescape(encodeURIComponent(str))); } catch (e) { return ''; } }
-  function arCount(n, one, two, many) {
+  function arCount(n, one, two, many, bare) {
     if (n === 1) return one;
     if (n === 2) return two;
     if (n >= 3 && n <= 10) return n + ' ' + many;
-    return n + ' ' + one;
+    return n + ' ' + bare;
   }
   function b64dec(str) { try { return decodeURIComponent(escape(atob(str))); } catch (e) { return ''; } }
   function exportProgress() {
@@ -471,7 +471,7 @@
             renderSheet();
             return;
           }
-          var lines = 'رجّعنا من حسابك: ' + arCount(added, 'محاضرة واحدة', 'محاضرتين', 'محاضرات') + ' و' + arCount(Math.max(qbn, curQ), 'سؤال واحد', 'سؤالين', 'أسئلة');
+          var lines = 'رجّعنا من حسابك: ' + arCount(added, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة') + ' و' + arCount(Math.max(qbn, curQ), 'سؤال واحد', 'سؤالين', 'أسئلة', 'سؤال');
           if (campName) lines += ' · المعسكر: ' + campName;
           toast('✅ ' + lines + '. اللي مش بيرجع: تفاصيل أسئلة البنك بالاسم، والسلسلة، وعلامات المعسكر.', 7000);
           var card = document.getElementById('sz-mot-card');
