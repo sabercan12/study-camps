@@ -430,6 +430,43 @@
       body.appendChild(th);
       body.appendChild(el('div', 'sub', 'الثيم بيغيّر لون الخلفية والكروت الأساسية، والنقاط اللي فتحته بتفضل معاك.'));
 
+      /* رجّع تقدمي من حسابي على السيرفر */
+      body.appendChild(el('h3', null, 'رجّع تقدمي من حسابي'));
+      body.appendChild(el('div', 'sub', 'لو الجهاز ده جديد، السيرفر عنده ملخص تقدمك اللي اتبعت من جهازك القديم. تقدر ترجّعه هنا.'));
+      var rs = el('button', 'cert', '⬇️ رجّع تقدمي من حسابي');
+      rs.type = 'button';
+      rs.onclick = function () {
+        var mem = null;
+        try { mem = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null') || JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); } catch (e) { mem = null; }
+        var code = mem && mem.code;
+        if (!code) { toast('سجّل دخولك بكودك الأول، وبعدها ارجع للزرار ده.', 4600); return; }
+        rs.disabled = true;
+        fetch('https://camps-auth.sabercamps-auth.workers.dev/progof', {
+          method: 'POST', mode: 'cors', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: code })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          rs.disabled = false;
+          if (!j || !j.ok) { toast('الكود مش متطابق مع حساب على السيرفر.', 4200); return; }
+          var p2 = j.prog;
+          if (!p2) { toast('مفيش تقدم محفوظ على الحساب ده لحد دلوقتي.', 4200); return; }
+          var done = js('camps2.done.v1', {}) || {}, added = 0;
+          (p2.done || []).forEach(function (k) { if (k && !done[k]) { done[k] = 1; added++; } });
+          save('camps2.done.v1', done);
+          var qbn = parseInt(p2.qb, 10) || 0;
+          var curQ = parseInt(js('sz.mot.qbrest.v1', 0), 10) || 0;
+          if (qbn > curQ) save('sz.mot.qbrest.v1', qbn);
+          var campName = p2.a || (p2.c && p2.c[0] && p2.c[0][0]) || '';
+          var lines = 'رجّعنا من حسابك: ' + added + ' محاضرة و' + Math.max(qbn, curQ) + ' سؤال';
+          if (campName) lines += ' · المعسكر: ' + campName;
+          toast('✅ ' + lines + '. اللي مش بيرجع: تفاصيل أسئلة البنك بالاسم، والسلسلة، وعلامات المعسكر.', 7000);
+          var card = document.getElementById('sz-mot-card');
+          if (card) card.remove();
+          renderSheet();
+        }).catch(function () { rs.disabled = false; toast('مش قادر أوصل للسيرفر دلوقتي. جرّب والنت شغال.', 4000); });
+      };
+      body.appendChild(rs);
+
       /* نقل التقدم لموقع تاني */
       body.appendChild(el('h3', null, 'نقل تقدمي'));
       body.appendChild(el('div', 'sub', 'التقدم محفوظ في المتصفح لوحده لكل موقع. لو فتحت التطبيق من عنوان تاني، اضغط هنا وأنقله معاك في ثانية.'));

@@ -87,6 +87,8 @@
     });
     var qm = js('sz.qbank.done.v1', {}) || {};
     Object.keys(qm).forEach(function (k) { if (qm[k] === 1 || qm[k] === true) qDone++; });
+    var qRest = parseInt(js('sz.mot.qbrest.v1', 0), 10) || 0;   /* عدد أسئلة رجع من الحساب */
+    if (qRest > qDone) qDone = qRest;
     var exDone = 0;
     try { var em = JSON.parse(localStorage.getItem('sz.mot.exams.v1') || '{}') || {}; exDone = Object.keys(em).filter(function (k) { return em[k]; }).length; } catch (e) { exDone = 0; }
     var xp = lecDone * XP_LEC + qDone * XP_Q + exDone * XP_EXAM;
