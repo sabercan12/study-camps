@@ -221,7 +221,7 @@
     var bestSeen = st.best || 0;
     if (c.streak > bestSeen) {
       st.best = c.streak; save(st);
-      if (c.streak >= 3 && st.cheer !== today) {
+      if (bestSeen > 0 && c.streak >= 3 && st.cheer !== today) {
         st.cheer = today; save(st);
         body.appendChild(el('div', 'mo-celebrate', '🎉 كسرت رقمك: ' + c.streak + ' أيام ورا بعض — أطول سلسلة عملتها لحد دلوقتي.'));
       }
