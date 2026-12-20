@@ -6265,6 +6265,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .c3-sum,html[data-sz-theme="dark"] .c3-day{background:#0f1d18;border-color:#1e3a30}
   html[data-sz-theme="dark"] .c3-dh strong{color:#a8e6c8}
   html[data-sz-theme="dark"] .c3-li{color:#e4f1e9}
+  /* المحاضرات في القايمة: اللي خلص فضل زي ما هو، واللي لسه عليه أحمر بينوّر ويطفي بهدوء */
+  .c3-li:not(.is-done) span{color:#b3261e}
+  .c3-li:not(.is-done) b{color:#b3261e}
+  .c3-li:not(.is-done) .c3-ck{border-color:#d98c8c;background:#fff6f6}
+  .c3-li:not(.is-done){animation:szLipulse 2.6s ease-in-out infinite}
+  @keyframes szLipulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .c3-li:not(.is-done) .c3-ck{animation:szCk 2.6s ease-in-out infinite}
+  @keyframes szCk{0%,100%{border-color:#d98c8c;box-shadow:0 0 0 0 rgba(179,38,30,.18)}50%{border-color:#f0b7b5;box-shadow:0 0 0 4px rgba(179,38,30,.10)}}
+  html[data-sz-theme="dark"] .c3-li:not(.is-done) span,html[data-sz-theme="dark"] .c3-li:not(.is-done) b{color:#ff8a80}
+  html[data-sz-theme="dark"] .c3-li:not(.is-done) .c3-ck{border-color:#e57373;background:#1d0f0f}
+  @keyframes szCkDark{0%,100%{border-color:#e57373;box-shadow:0 0 0 0 rgba(255,138,128,.18)}50%{border-color:#ff9d94;box-shadow:0 0 0 4px rgba(255,138,128,.12)}}
+  html[data-sz-theme="dark"] .c3-li:not(.is-done) .c3-ck{animation:szCkDark 2.6s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){
+    .c3-li:not(.is-done),.c3-li:not(.is-done) .c3-ck{animation:none}
+  }
   html[data-sz-theme="dark"] .c3-sum p,html[data-sz-theme="dark"] .c3-dh span,html[data-sz-theme="dark"] .c3-li i,html[data-sz-theme="dark"] .c3-rest{color:#a9c4b7}
 </style>
 <script>
@@ -6774,7 +6789,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./grade.js"></script>
 <script src="./explain.js?v=484"></script>
 <script src="./pairs.js?v=487"></script>
-<script src="./bored.js?v=495"></script>
+<script src="./bored.js?v=496"></script>
 <script>/* مراجعة بالصوت ووضع القفل اتشالوا من التطبيق: بنمسح مفاتيحهم بس، ومش بنلمس أي حاجة تانية */
 (function(){try{["camps3.audio.pos.v1","camps3.audio.rate.v1","camps3.audio.last.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})();
 </script>
