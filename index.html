@@ -478,7 +478,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             if (b === s2) return;
             try { localStorage.setItem(BKEY, s2); } catch (e) {}
             if (szDone) return;
-            /* الكاش بتاع المتصفح ممكن يرجّع الصفحة القديمة حتى بعد الريفريش،
+            /* التحديث القسري: الكاش بتاع المتصفح ممكن يرجّع الصفحة القديمة حتى بعد الريفريش،
                فبنمسح الكاشات ونشيل الـ service worker القديم وبنفتح بنداء جديد (?v=). */
             try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { try { caches.delete(k); } catch (e) {} }); }).catch(function () {}); } catch (e) {}
             var go = function () { try { location.replace(location.pathname + '?v=' + encodeURIComponent(s2)); } catch (e) { try { location.reload(); } catch (e2) {} } };
@@ -6662,6 +6662,5 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./rank.js"></script>
 <script src="./plan24.js"></script>
 <script src="./grade.js"></script>
-<script src="./vip.js?v=478"></script>
 </body>
 </html>
