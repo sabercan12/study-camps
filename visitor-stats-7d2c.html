@@ -39,7 +39,7 @@
 
   <div class="grid">
     <div class="card"><div class="k">إجمالي الفتحات</div><div class="v" id="total">—</div></div>
-    <div class="card"><div class="k">أجهزة مختلفة سجّلت</div><div class="v" id="people">—</div></div>
+    <div class="card"><div class="k">أجهزة فتحت التطبيق (كل جهاز مرة واحدة)</div><div class="v" id="people">—</div></div>
     <div class="card"><div class="k">موبايل</div><div class="v" id="phone">—</div></div>
     <div class="card"><div class="k">كمبيوتر / تابلت</div><div class="v" id="desktop">—</div></div>
   </div>
@@ -66,6 +66,7 @@
   function render(d){
     document.getElementById('total').textContent = d.visits || 0;
     document.getElementById('people').textContent = (d.people === null || d.people === undefined) ? '—' : d.people;
+    var note = document.getElementById('people-note'); if (note) note.textContent = (d.people === null || d.people === undefined) ? '' : 'أجهزة، مش أشخاص';
     var dev = d.byDevice || {};
     document.getElementById('phone').textContent = (dev.phone || 0) + (dev.tablet || 0);
     document.getElementById('desktop').textContent = dev.computer || 0;
@@ -88,14 +89,15 @@
       .catch(function(){ return 0; });
   }
   function boot(){
-    Promise.all([get('visits'), get('device-phone'), get('device-tablet'), get('device-computer'),
+    Promise.all([get('visits'), get('device-phone'), get('device-tablet'), get('device-computer'), get('devices'),
                  Promise.all(COUNTRIES.map(function(c){ return get('country-' + c[0]); }))])
       .then(function(r){
         var dev = { phone:r[1], tablet:r[2], computer:r[3] };
+        var devices = r[4];
         var byCountry = [];
-        COUNTRIES.forEach(function(c, i){ if (r[4][i]) byCountry.push([c[1] + ' (' + c[0] + ')', r[4][i]]); });
+        COUNTRIES.forEach(function(c, i){ if (r[5][i]) byCountry.push([c[1] + ' (' + c[0] + ')', r[5][i]]); });
         byCountry.sort(function(a,b){ return b[1]-a[1]; });
-        render({ visits:r[0], people:null, byDevice:dev, byCountry:byCountry });
+        render({ visits:r[0], people:devices, byDevice:dev, byCountry:byCountry });
       })
       .catch(fail);
   }
