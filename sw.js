@@ -1,10 +1,10 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v506';
+const CACHE = 'camps-v507';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
-  'assets/index-CNyg3Q7q-v24.js', 'assets/index-tAYXuxsf-v2.css',
+  'assets/index-CNyg3Q7q-v25.js', 'assets/index-tAYXuxsf-v2.css',
   'prayer/', 'prayer/index.html', 'prayer/assets/index-BHzAWVNM.js', 'prayer/assets/index-DY9vHPc5.css',
   'prayer/assets/ReadexPro-arabic-DiwT_uOQ.woff2', 'prayer/assets/ReadexPro-latin--ekFhJJC.woff2',
   'assets/fonts/tajawal-400-arabic.woff2',
