@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات فادني</title>
+<style>
+  :root{ --green:#0f5132; --soft:#a8e6c8; --bg:#0b1512; --card:#12241d; --line:#25463a; --ink:#dceee5; --muted:#9fb5ab; --red:#ff8a80; --amber:#ffd08a; --blue:#9fd0f0; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif;padding:14px 14px 44px}
+  .wrap{max-width:760px;margin:0 auto}
+  header{background:linear-gradient(160deg,#123026,#0f1d18);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+  header h1{margin:0;font-size:18px;color:var(--soft);font-weight:800}
+  header p{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px}
+  .card .k{font-size:11px;color:var(--muted);font-weight:700}
+  .card .v{font-size:25px;font-weight:800;color:var(--soft);margin-top:5px;line-height:1}
+  .card.total{grid-column:1/-1}
+  .card.total .v{font-size:32px}
+  h2{font-size:13.5px;margin:20px 2px 8px;color:var(--soft)}
+  .bar{height:7px;background:#0e201a;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--soft)}
+  .build{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 6px}
+  .build b{color:var(--soft)}
+  .note{margin-top:16px;font-size:11px;color:var(--muted);line-height:1.9;text-align:center}
+  .err{background:#2a1614;border:1px solid #5c2f2a;color:var(--red);border-radius:14px;padding:12px;font-size:12.5px;font-weight:700;margin-top:14px;display:none}
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f3f7f4; --card:#fff; --line:#d7e5dd; --ink:#122a22; --muted:#5b7b6f; --soft:#0f5132; }
+    header{background:#0f5132;border-color:#0f5132}
+    header h1{color:#fff}
+    header p{color:#dff0e7}
+    .bar{background:#e6efe9}
+    .bar i{background:#17505f}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>إحصائيات «فادني»</h1>
+    <p>سؤال الاستخدام اللي بيظهر لأول زيارة. الأرقام دي من ردود الطلبة الحقيقية بس — ردود التجربة مش محسوبة. الصفحة فيها أرقام بس: مفيش أسماء ولا أكواد ولا نصوص تعليقات.</p>
+  </header>
+  <div id="err" class="err">مش قادر أحمّل الأرقام دلوقتي. جرّب تحديث الصفحة.</div>
+  <div id="body"></div>
+  <div class="note" id="foot"></div>
+</div>
+<script>
+(function(){
+  var DATA = './assets/fb.json';
+  function el(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
+  function ar(n){ return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n||0); }
+  function when(iso){
+    if(!iso) return '';
+    try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(iso)); }catch(e){ return iso; }
+  }
+  fetch(DATA + '?nc=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+    .then(function(d){ render(d); })
+    .catch(function(){ document.getElementById('err').style.display='block'; });
+
+  function render(d){
+    var b = document.getElementById('body');
+    b.innerHTML = '';
+    var g = el('div','grid');
+    var t = el('div','card total');
+    t.appendChild(el('div','k','إجمالي الردود الحقيقية'));
+    t.appendChild(el('div','v',ar(d.total)));
+    g.appendChild(t);
+    var order = ['فادني','عادي','محتاج تطوير','مش فادني'];
+    order.forEach(function(k){
+      var c = el('div','card');
+      c.appendChild(el('div','k',k));
+      c.appendChild(el('div','v',ar((d.choices||{})[k]||0)));
+      g.appendChild(c);
+    });
+    var co = el('div','card');
+    co.appendChild(el('div','k','كتبوا تعليق بس'));
+    co.appendChild(el('div','v',ar(d.comment_only)));
+    g.appendChild(co);
+    var wr = el('div','card');
+    wr.appendChild(el('div','k','التعليقات المكتوبة'));
+    wr.appendChild(el('div','v',ar(d.written)));
+    g.appendChild(wr);
+    b.appendChild(g);
+
+    b.appendChild(el('h2',null,'الردود جاية من أنهي نسخة'));
+    var builds = d.builds || {}, keys = Object.keys(builds), max = 1;
+    keys.forEach(function(k){ if(builds[k] > max) max = builds[k]; });
+    keys.sort(function(a,b){ return builds[b]-builds[a]; });
+    keys.forEach(function(k){
+      var row = el('div','build');
+      row.appendChild(el('b',null,k));
+      row.appendChild(el('span',null,ar(builds[k]) + ' رد'));
+      var bar = el('div','bar');
+      var i = el('i');
+      i.style.width = Math.round(builds[k]/max*100) + '%';
+      bar.appendChild(i);
+      var wrap = el('div');
+      wrap.style.flex = '1';
+      wrap.appendChild(row);
+      wrap.appendChild(bar);
+      b.appendChild(wrap);
+    });
+
+    var f = document.getElementById('foot');
+    f.innerHTML = '';
+    f.appendChild(el('div',null,'آخر تحديث: ' + when(d.at)));
+    f.appendChild(el('div',null,'أحدث رد: ' + when(d.newest)));
+  }
+})();
+</script>
+</body>
+</html>
