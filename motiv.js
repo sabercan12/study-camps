@@ -19,9 +19,9 @@
     'html[data-sz-theme="dark"] #sz-mot-card .m-sub{color:#9db6a9}' +
     '#sz-mot-card .m-fire{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#0f5132;background:#e6f4ec;border-radius:9px;padding:4px 8px}' +
     'html[data-sz-theme="dark"] #sz-mot-card .m-fire{background:#1c3b2e;color:#8fe0b4}' +
-    '#sz-mot-card .m-bar{height:7px;border-radius:99px;background:#e6efe9;overflow:hidden}' +
-    'html[data-sz-theme="dark"] #sz-mot-card .m-bar{background:#1a3028}' +
-    '#sz-mot-card .m-bar i{display:block;height:100%;background:linear-gradient(90deg,#1e7a50,#3fbf85);border-radius:99px}' +
+    '#sz-mot-card .m-bar,#sz-mot .m-bar{height:7px;border-radius:99px;background:#e6efe9;overflow:hidden}' +
+    'html[data-sz-theme="dark"] #sz-mot-card .m-bar,html[data-sz-theme="dark"] #sz-mot .m-bar{background:#1a3028}' +
+    '#sz-mot-card .m-bar i,#sz-mot .m-bar i{display:block;height:100%;background:linear-gradient(90deg,#1e7a50,#3fbf85);border-radius:99px}' +
     '#sz-mot-card .m-chips{display:flex;flex-wrap:wrap;gap:5px}' +
     '#sz-mot-card .m-chip{font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 8px;background:#eef7f1;color:#0f5132}' +
     'html[data-sz-theme="dark"] #sz-mot-card .m-chip{background:#1c3b2e;color:#8fe0b4}' +
