@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-sz-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حركة 3D — تجربة</title>
+<style>
+  :root{
+    --g:#0f5132; --g2:#1d8a6b; --ink:#dceee5; --ink2:#9fb5ab;
+    --bg:#0b1512; --card:#12241d; --line:#25463a; --soft:#a8e6c8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;padding:14px 14px 60px}
+  h1{font-size:17px;margin:6px 0 2px;color:var(--soft)}
+  .lead{font-size:12px;color:var(--ink2);margin:0 0 16px;line-height:1.8}
+  section{margin:0 0 22px}
+  .h{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .n{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--g);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .h b{font-size:13.5px;color:var(--soft);font-weight:800}
+  .h span{font-size:11px;color:var(--ink2)}
+  .stage{position:relative;perspective:900px;perspective-origin:50% 40%;padding:6px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+  .card .t{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.5}
+  .card .s{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.6}
+  .card .ic{position:absolute;inset-inline-start:12px;inset-block-start:12px;width:30px;height:30px;border-radius:9px;background:#1b3229;color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .card .pad{padding-inline-start:42px}
+  /* 1) tilt + moving highlight */
+  .tilt{transition:transform .12s linear}
+  .tilt .shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;
+    background:radial-gradient(180px 120px at var(--mx,50%) var(--my,0%),rgba(168,230,200,.22),transparent 70%)}
+  .tilt.on .shine{opacity:1}
+  /* 2) flip */
+  .flip{height:118px;position:relative}
+  .flip .face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:13px 14px}
+  .flip .back{transform:rotateY(180deg);background:#123026}
+  .flip .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+  .flip.on .inner{transform:rotateY(180deg)}
+  .flip .hint{font-size:10.5px;color:var(--ink2);margin-top:6px}
+  /* 3) parallax */
+  .para{height:150px;position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#123026,#0e1d18)}
+  .para .ly{position:absolute;inset:0;will-change:transform;transition:transform .18s ease-out}
+  .para .l1{background:radial-gradient(120px 80px at 20% 20%,rgba(29,138,107,.35),transparent 70%)}
+  .para .l2{background:radial-gradient(160px 100px at 80% 70%,rgba(168,230,200,.16),transparent 70%)}
+  .para .l3{padding:14px}
+  .para .l3 .t{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .para .l3 .s{font-size:11.5px;color:var(--ink2);margin-top:4px}
+  /* 4) carousel ring */
+  .ring-stage{height:190px;position:relative;perspective:760px;display:flex;align-items:center;justify-content:center}
+  .ring{position:relative;width:150px;height:96px;transform-style:preserve-3d;transition:transform .5s ease}
+  .ring .rc{position:absolute;inset:0;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;font-weight:800;color:var(--soft);backface-visibility:hidden}
+  /* 5) press */
+  .press{border:0;background:transparent;padding:0;width:100%;text-align:right;font:inherit;color:inherit;perspective:600px}
+  .press .inner2{background:var(--g);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;transform-style:preserve-3d;transition:transform .09s ease,box-shadow .09s ease;box-shadow:0 8px 0 #083a24,0 14px 24px rgba(0,0,0,.35)}
+  .press:active .inner2,.press.on .inner2{transform:translateY(6px) rotateX(6deg) scale(.995);box-shadow:0 2px 0 #083a24,0 6px 12px rgba(0,0,0,.3)}
+  .press .b1{font-size:13.5px;font-weight:800;color:#fff}
+  .press .b2{font-size:11px;color:#cfe9dc;margin-top:2px}
+  .press .ico{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .foot{font-size:11px;color:var(--ink2);line-height:1.8;text-align:center;margin-top:8px}
+  @media (prefers-reduced-motion: reduce){
+    .tilt,.flip .inner,.para .ly,.ring,.press .inner2{transition:none!important;transform:none!important}
+    .tilt .shine{display:none}
+  }
+</style>
+</head>
+<body>
+<h1>حركة 3D — خمسة اختيارات</h1>
+<p class="lead">كل واحد على كروت حقيقية من التطبيق (أسماء محاضراتك وموادك وألوانك). جرّبهم على موبايلك وقولي رقم اللي يعجبك. اللي مش عاجبه مفيش حاجة هتتغير.</p>
+
+<section>
+  <div class="h"><span class="n">1</span><b>كروت بتميل مع حركة الإيد</b><span>· ميل + لمعة بتتحرك</span></div>
+  <div class="stage">
+    <div class="card tilt" id="t1">
+      <span class="ic">📄</span>
+      <div class="pad"><span class="t">Lecture 1 — Introduction to Nursing</span><span class="s">الأسبوع ٢ · ٥ صفحات · مقدمة في التمريض</span></div>
+      <div class="shine"></div>
+    </div>
+  </div>
+  <p class="foot">حرّك صباعك على الكارت</p>
+</section>
+
+<section>
+  <div class="h"><span class="n">2</span><b>كارت بيتقلب 3D</b><span>· قدام: اسم المحاضرة / ورا: بياناتها</span></div>
+  <div class="stage">
+    <div class="flip" id="t2">
+      <div class="inner">
+        <div class="face">
+          <span class="t">Asepsis and Infection Control</span>
+          <span class="s">الأسبوع ٣ · مكافحة العدوى</span>
+          <span class="hint">دوس يتقلب</span>
+        </div>
+        <div class="face back">
+          <span class="t">5 صفحات · ملف PDF</span>
+          <span class="s">INFECTION CONTROL Lec2 (1).pdf</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h"><span class="n">3</span><b>عمق في السكرول</b><span>· طبقات بتتحرك بسرعة مختلفة</span></div>
+  <div class="para" id="t3">
+    <div class="ly l1" data-k="18"></div>
+    <div class="ly l2" data-k="-12"></div>
+    <div class="ly l3">
+      <div class="t">خريطة المعسكر</div>
+      <div class="s">٧ مواد · كل مادة مسار محاضراتها</div>
+    </div>
+  </div>
+  <p class="foot">انزل بالصفحة وشوف الطبقات</p>
+</section>
+
+<section>
+  <div class="h"><span class="n">4</span><b>كاروسيل 3D للمواد</b><span>· حلقة بتلف</span></div>
+  <div class="ring-stage">
+    <div class="ring" id="t4">
+      <div class="rc" style="transform:rotateY(0deg) translateZ(150px)">أساسيات التمريض</div>
+      <div class="rc" style="transform:rotateY(60deg) translateZ(150px)">فسيولوجي</div>
+      <div class="rc" style="transform:rotateY(120deg) translateZ(150px)">مايكروبيولوجي</div>
+      <div class="rc" style="transform:rotateY(180deg) translateZ(150px)">أخلاقيات المهنة</div>
+      <div class="rc" style="transform:rotateY(240deg) translateZ(150px)">بيوكيمستري</div>
+      <div class="rc" style="transform:rotateY(300deg) translateZ(150px)">لغة إنجليزية</div>
+    </div>
+  </div>
+  <p class="foot">دوس على الحلقة تلف</p>
+</section>
+
+<section>
+  <div class="h"><span class="n">5</span><b>زرار بيضغط لتحت بعمق حقيقي</b><span>· 3D press</span></div>
+  <div class="stage">
+    <button class="press" id="t5" type="button">
+      <div class="inner2">
+        <span class="ico">▶</span>
+        <span style="flex:1">
+          <span class="b1">ابدأ جلسة مذاكرة</span>
+          <span class="b2">٢٥ دقيقة · مادة أخلاقيات المهنة</span>
+        </span>
+      </div>
+    </button>
+  </div>
+  <p class="foot">دوس واستمر ضاغط</p>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1) tilt */
+  var t1 = document.getElementById('t1');
+  function tilt(e){
+    var r = t1.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    var x = (p.clientX - r.left) / r.width, y = (p.clientY - r.top) / r.height;
+    var rx = (0.5 - y) * 14, ry = (x - 0.5) * 16;
+    if (!reduce) t1.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(6px)';
+    t1.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    t1.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    t1.classList.add('on');
+  }
+  function untilt(){ t1.style.transform = ''; t1.classList.remove('on'); }
+  t1.addEventListener('touchmove', tilt, { passive: true });
+  t1.addEventListener('touchstart', tilt, { passive: true });
+  t1.addEventListener('touchend', untilt);
+  t1.addEventListener('mousemove', tilt);
+  t1.addEventListener('mouseleave', untilt);
+
+  /* 2) flip */
+  var t2 = document.getElementById('t2');
+  t2.addEventListener('click', function(){ t2.classList.toggle('on'); });
+
+  /* 3) parallax on scroll */
+  var para = document.getElementById('t3'), lys = para.querySelectorAll('.ly');
+  function par(){
+    var r = para.getBoundingClientRect();
+    var mid = (r.top + r.height / 2) - window.innerHeight / 2;
+    var k = Math.max(-1, Math.min(1, mid / window.innerHeight));
+    for (var i = 0; i < lys.length; i++){
+      var f = parseFloat(lys[i].getAttribute('data-k') || '0');
+      if (!reduce) lys[i].style.transform = 'translate3d(0,' + (k * f).toFixed(1) + 'px,0)';
+    }
+  }
+  window.addEventListener('scroll', par, { passive: true });
+  par();
+
+  /* 4) ring */
+  var ring = document.getElementById('t4'), ang = 0;
+  ring.addEventListener('click', function(){
+    ang += 60;
+    if (!reduce) ring.style.transform = 'rotateY(' + ang + 'deg)';
+  });
+  if (!reduce) {
+    var auto = setInterval(function(){
+      if (!document.hidden && ring.getBoundingClientRect().top < window.innerHeight) {
+        ang += 0.35; ring.style.transform = 'rotateY(' + ang.toFixed(2) + 'deg)';
+      }
+    }, 40);
+  }
+
+  /* 5) press */
+  var t5 = document.getElementById('t5');
+  ['touchstart','mousedown'].forEach(function(ev){ t5.addEventListener(ev, function(){ t5.classList.add('on'); }, { passive: true }); });
+  ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(ev){ t5.addEventListener(ev, function(){ t5.classList.remove('on'); }); });
+})();
+</script>
+</body>
+</html>
