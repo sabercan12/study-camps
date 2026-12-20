@@ -469,21 +469,52 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         setInterval(szReload, 4000);
         /* فحص النسخة من السيرفر نفسه: لو رقم البناء اللي على السيرفر غير اللي التطبيق فتح بيه،
            بنعمل ريفريش مرة واحدة ونشيل العلم — فمهما كانت نسخة الكاش قديمة، أول فتحة بتحطّه على الجديد. */
-        var BKEY = 'camps3.build.v1';
+        /* النسخة اللي الكود ده جواها بالظبط، وبتتغير مع كل نشر.
+           المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
+           العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
+           فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
+        var SZ_BUILD = 'camps-v498';
+        window.__szBuild = SZ_BUILD;
+        var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
+        /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
+           بدل ما نسيبها صامتة على نسخة قديمة. مش بتظهر غير في الحالة دي. */
+        function szStuck() {
+          if (document.getElementById('sz-stuck') || !document.body) return;
+          var d = document.createElement('div');
+          d.id = 'sz-stuck';
+          d.setAttribute('dir', 'rtl');
+          d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1e2230;color:#fff;border-radius:14px;padding:12px 14px;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;justify-content:space-between';
+          var sp = document.createElement('span');
+          sp.textContent = 'فيه نسخة أحدث من التطبيق';
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = 'حدّث دلوقتي';
+          b.style.cssText = 'background:#4c7dff;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif';
+          b.onclick = function () {
+            try { sessionStorage.removeItem(RKEY); } catch (e) {}
+            try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { try { caches.delete(k); } catch (e) {} }); }); } catch (e) {}
+            try { location.replace(location.pathname + '?v=' + encodeURIComponent(SZ_BUILD) + '&r=' + Date.now()); } catch (e) { try { location.reload(); } catch (e2) {} }
+          };
+          d.appendChild(sp); d.appendChild(b);
+          document.body.appendChild(d);
+        }
+        window.__szStuck = szStuck;
         function szVersion() {
           fetch('version.json?nc=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
             var s2 = d && d.build ? String(d.build) : '';
             if (!s2) return;
-            var b = '';
-            try { b = localStorage.getItem(BKEY) || ''; } catch (e) {}
-            if (!b) { try { localStorage.setItem(BKEY, s2); } catch (e) {} return; }
-            if (b === s2) return;
             try { localStorage.setItem(BKEY, s2); } catch (e) {}
+            /* نفس بناء الصفحة الشغالة = محدّث: نسكت ونصفّر عدّاد المحاولات */
+            if (s2 === SZ_BUILD) { try { sessionStorage.removeItem(RKEY); } catch (e) {} return; }
             if (szDone) return;
-            /* التحديث القسري: الكاش بتاع المتصفح ممكن يرجّع الصفحة القديمة حتى بعد الريفريش،
-               فبنمسح الكاشات ونشيل الـ service worker القديم وبنفتح بنداء جديد (?v=). */
+            var tries = 0;
+            try { tries = parseInt(sessionStorage.getItem(RKEY) || '0', 10) || 0; } catch (e) {}
+            if (tries >= 3) { szStuck(); return; }
+            try { sessionStorage.setItem(RKEY, String(tries + 1)); } catch (e) {}
+            /* التحديث القسري: بنمسح الكاشات ونشيل الـ service worker القديم
+               وبنفتح بنداء جديد (?v=&r=) عشان نعدّي كاش المتصفح والشِل القديم. */
             try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { try { caches.delete(k); } catch (e) {} }); }).catch(function () {}); } catch (e) {}
-            var go = function () { try { location.replace(location.pathname + '?v=' + encodeURIComponent(s2)); } catch (e) { try { location.reload(); } catch (e2) {} } };
+            var go = function () { try { location.replace(location.pathname + '?v=' + encodeURIComponent(s2) + '&r=' + (tries + 1)); } catch (e) { try { location.reload(); } catch (e2) {} } };
             try {
               if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
                 navigator.serviceWorker.getRegistrations().then(function (rs) {
@@ -503,7 +534,16 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         var szReg = null;
         function szCheck() { if (szReg) { try { szReg.update(); } catch (e) {} } }
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { szReg = r; szCheck(); }).catch(function () {});
+          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) {
+            szReg = r;
+            szCheck();
+            /* عامل جديد اتركّب وهو مستني: بنقولّه خد الخدمة على طول */
+            try {
+              var take = function (w) { if (w) w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) { try { w.postMessage('sz-takeover'); } catch (e) {} } }); };
+              take(r.installing);
+              r.addEventListener('updatefound', function () { take(r.installing); });
+            } catch (e) {}
+          }).catch(function () {});
         });
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') szCheck(); });
         window.addEventListener('pageshow', function () { szCheck(); });
@@ -6804,9 +6844,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./rank.js"></script>
 <script src="./plan24.js"></script>
 <script src="./grade.js"></script>
-<script src="./explain.js?v=484"></script>
-<script src="./pairs.js?v=487"></script>
-<script src="./bored.js?v=497"></script>
+<script src="./explain.js?v=498"></script>
+<script src="./pairs.js?v=498"></script>
+<script src="./bored.js?v=498"></script>
 <script>/* مراجعة بالصوت ووضع القفل اتشالوا من التطبيق: بنمسح مفاتيحهم بس، ومش بنلمس أي حاجة تانية */
 (function(){try{["camps3.audio.pos.v1","camps3.audio.rate.v1","camps3.audio.last.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})();
 </script>

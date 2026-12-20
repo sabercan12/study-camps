@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v497';
+const CACHE = 'camps-v498';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -74,6 +74,8 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('message', event => {
   if (event.data === 'sz-topup') event.waitUntil(topUp());
+  /* الصفحة بتطلب من العامل الجديد ياخد الخدمة فورًا بدل ما يفضل مستني */
+  if (event.data === 'sz-takeover') event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
