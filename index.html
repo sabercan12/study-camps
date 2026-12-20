@@ -473,7 +473,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v498';
+        var SZ_BUILD = 'camps-v499';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -888,10 +888,36 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           render();
         }
 
+        /* سطر الملخص بياخد حالة المحاضرة اللي في المعسكر: خلصتها = أخضر، لسه = أحمر بينوّر.
+           السطر اللي مالوش محاضرة مطابقة مابيتغيّرش. */
+        function sumKeyOf(subId, i) {
+          try { return (window.__szSumKey && window.__szSumKey(subId, i)) || ''; } catch (e) { return ''; }
+        }
+        function paintSumRows(b, s) {
+          if (!b || !s) return;
+          var rows = b.querySelectorAll('.sz-sum-row[data-sum-i]');
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            var idx = parseInt(r.getAttribute('data-sum-i'), 10) || 0;
+            var k = sumKeyOf(s.id, idx);
+            r.classList.remove('is-done', 'is-todo');
+            if (!k) continue;
+            var dn = false;
+            try { dn = !!(window.__szLecDone && window.__szLecDone(k)); } catch (e) {}
+            r.classList.add(dn ? 'is-done' : 'is-todo');
+            /* الأيقونة نفسها: علامة ✓ مكان أيقونة الملف لما المحاضرة تكون خلصت،
+               وبترجع زي ما كانت لو العلامة اتشالت — نفس لغة خريطة المعسكر. */
+            var ic = r.querySelector('.sz-sum-ic');
+            if (ic) {
+              if (!ic.getAttribute('data-ic')) ic.setAttribute('data-ic', ic.textContent || '\u{1F4C4}');
+              ic.textContent = dn ? '\u2713' : ic.getAttribute('data-ic');
+            }
+          }
+        }
         function renderSumRows(b, s) {
           setTitle(s.name);
           var items = s.items || [];
-          items.forEach(function (it) {
+          items.forEach(function (it, ii) {
             var row = el('button', 'sz-sum-row');
             row.type = 'button';
             row.appendChild(el('span', 'sz-sum-ic', '\u{1F4C4}'));
@@ -914,9 +940,15 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             txt.appendChild(el('span', 'sz-sum-sub', bits.join(' \u00b7 ')));
             row.appendChild(txt);
             row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            row.setAttribute('data-sum-i', String(ii));
             row.addEventListener('click', function () { openSummary(it); });
             b.appendChild(row);
           });
+          /* لو قائمة محاضرات المعسكر لسه ماتحمّلتش، بنلوّن أول ما توصل */
+          paintSumRows(b, s);
+          if (window.__szLecEnsure && !(window.__szLecReady && window.__szLecReady())) {
+            window.__szLecEnsure(function () { if (openKey === 'notes' && level >= 1) { try { render(); } catch (e) {} } });
+          }
           /* المراجعة النهائية: كل محاضرات المادة في ملف واحد، تحت المحاضرات. */
           if (s.final && s.final.file) {
             var frow = el('button', 'sz-sum-row is-final');
@@ -4980,6 +5012,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.__szLecFiles = function (k) { return LECF[k] || []; };
   window.__szLecDone = function (k) { return lecDone(k); };
   window.__szLecReady = function () { return lecReady; };
+  /* ربط سطر الملخص بالمحاضرة اللي في المعسكر: نفس المفتاح اللي الخريطة بتستخدمه.
+     لو المادة أو المحاضرة مش موجودة، بيرجع فاضي والسطر بيفضل من غير لون. */
+  window.__szSumKey = function (subId, i) {
+    var si = SUBJIDX[subId];
+    if (si == null) return '';
+    var k = 'L' + si + '-' + (i + 1);
+    return LEC[k] ? k : '';
+  };
+  window.__szLecEnsure = function (cb) { if (lecReady) return cb(); loadLectures(cb); };
   loadLectures(function () {
     card();
     var pn = document.getElementById('sz-plan-panel');
@@ -5046,6 +5087,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     .szm-node:not(.is-done),.szm-node:not(.is-done) .szm-dot{animation:none}
   }
   html[data-sz-theme="dark"] .szm-bar,html[data-sz-theme="dark"] .szm-strip i{background:#1e3a30}
+  /* الملخصات: نفس لغة خريطة المعسكر — اللي خلصته أخضر، واللي لسه عليه أحمر بينوّر ويطفي بهدوء.
+     الملخص اللي مالوش محاضرة في المعسكر مابيتلوّنش خالص. */
+  .sz-sum-row.is-done .sz-sum-name{color:#7d9a8f;text-decoration:line-through}
+  .sz-sum-row.is-done .sz-sum-ic{background:#1d8a6b;color:#fff}
+  .sz-sum-row.is-todo .sz-sum-name{color:#b3261e}
+  .sz-sum-row.is-todo .sz-sum-sub{color:#b3564f}
+  .sz-sum-row.is-todo .sz-sum-ic{background:#fff8f8;color:#b3261e;box-shadow:inset 0 0 0 1.5px #d98c8c}
+  .sz-sum-row.is-todo{animation:szmPulse 2.6s ease-in-out infinite}
+  .sz-sum-row.is-todo .sz-sum-ic{animation:szmDot 2.6s ease-in-out infinite}
+  html[data-sz-theme="dark"] .sz-sum-row.is-done .sz-sum-name{color:#8fb3a6!important}
+  html[data-sz-theme="dark"] .sz-sum-row.is-done .sz-sum-ic{background:#1d8a6b!important;color:#fff!important}
+  html[data-sz-theme="dark"] .sz-sum-row.is-todo .sz-sum-name{color:#ff8a80!important}
+  html[data-sz-theme="dark"] .sz-sum-row.is-todo .sz-sum-sub{color:#ffb4ac!important}
+  html[data-sz-theme="dark"] .sz-sum-row.is-todo .sz-sum-ic{background:#1d0f0f!important;color:#ff8a80!important;box-shadow:inset 0 0 0 1.5px #e57373}
+  html[data-sz-theme="dark"] .sz-sum-row.is-todo .sz-sum-ic{animation:szmDotDark 2.6s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){
+    .sz-sum-row.is-todo,.sz-sum-row.is-todo .sz-sum-ic{animation:none}
+  }
 </style>
 <script>
 /* خريطة المعسكر: كل مادة مسار، وكل محاضرة نقطة عليه، والنقطة بتتلوّن لما تخلص. */
@@ -6844,9 +6903,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./rank.js"></script>
 <script src="./plan24.js"></script>
 <script src="./grade.js"></script>
-<script src="./explain.js?v=498"></script>
-<script src="./pairs.js?v=498"></script>
-<script src="./bored.js?v=498"></script>
+<script src="./explain.js?v=499"></script>
+<script src="./pairs.js?v=499"></script>
+<script src="./bored.js?v=499"></script>
 <script>/* مراجعة بالصوت ووضع القفل اتشالوا من التطبيق: بنمسح مفاتيحهم بس، ومش بنلمس أي حاجة تانية */
 (function(){try{["camps3.audio.pos.v1","camps3.audio.rate.v1","camps3.audio.last.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})();
 </script>
