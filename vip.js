@@ -123,8 +123,9 @@
 
   /* ===== التنسيقات ===== */
   var CSS = ''
-    + '#sz-vip-row{display:flex;gap:6px;margin:0 0 8px;direction:rtl}'
-    + '#sz-vip-row button{flex:1;min-height:40px;border:1px solid #cfe5da;background:#fff;border-radius:12px;font-family:inherit;font-weight:800;font-size:11.5px;color:#0f5132;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:4px 6px}'
+    + '#sz-vip-row{display:flex;gap:6px;margin:-14px 0 6px;direction:rtl}'
+    + '#sz-secs .sz-sec{min-height:48px!important;padding:8px 8px!important}'
+    + '#sz-vip-row button{flex:1;min-height:34px;border:1px solid #cfe5da;background:#fff;border-radius:12px;font-family:inherit;font-weight:800;font-size:11px;color:#0f5132;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:3px 5px}'
     + 'html[data-sz-theme="dark"] #sz-vip-row button{background:#12241d;border-color:#25463a;color:#a8e6c8}'
     + '#sz-vip-row button.is-on{background:linear-gradient(160deg,#f0d68a,#c8a24a);border-color:#c8a24a;color:#2a1e06}'
     /* لوحة ألوان أقوى في الوضع العادي: أخضر أغمق، تباين أوضح، بلاط بحدود واضحة */
