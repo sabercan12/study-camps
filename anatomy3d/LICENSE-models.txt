@@ -1,0 +1,40 @@
+3D models on this page — licence and provenance
+===============================================
+
+Files covered: models/skeleton.glb, models/heart.glb, models/respiratory.glb,
+models/digestive.glb, models/endocrine.glb, models/nervous.glb,
+models/models.json (part names and Arabic labels).
+
+Licence
+-------
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+You may copy, redistribute and adapt these model files, including
+commercially, provided you credit the sources below, link to the licence, say
+what you changed, and release your adaptation under the same licence.
+
+Attribution
+-----------
+- "Z-Anatomy — The libre 3D atlas of anatomy", CC BY-SA 4.0.
+  Gauthier Kervyn (design, 3D, anatomy) and Marcin Zielinski (Blender add-on).
+  https://github.com/Z-Anatomy/Models-of-human-anatomy
+- Z-Anatomy is derived from "BodyParts3D", (c) The Database Center for Life
+  Science, licensed under CC BY-SA 2.1 Japan.
+  https://dbarchive.dbcls.jp/en/bodyparts3d/download.html
+- Compressed glTF conversion used as the starting files: the anatomy-studio
+  adaptation of Z-Anatomy, CC BY-SA 4.0. https://jez237.com/demos/anatomy-studio/
+
+What was changed for this page
+------------------------------
+- Selected a subset of structures for six systems (skeletal, heart and great
+  vessels, respiratory, digestive, endocrine, central nervous system).
+- Simplified the geometry (meshoptimizer simplification), welded vertices,
+  quantized positions and normals.
+- Grouped fragmented source meshes into named parts, renamed nodes to part
+  identifiers, and added Arabic display names.
+- Left out the kidney model (its upstream licence is CC BY-NC) and the
+  genital system (only a male model is available upstream).
+
+The viewer code (index.html, app.js, style.css) is not part of the CC BY-SA
+licence for the models; it bundles three.js, which is MIT licensed.

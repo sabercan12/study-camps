@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<meta name="robots" content="noindex">
+<title>أناتومي 3D — نسخة تجريبية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>أناتومي 3D</h1>
+      <p>نسخة تجريبية · دوّر، كبّر، واضغط على أي جزء</p>
+    </div>
+  </div>
+</header>
+
+<nav id="picker" class="picker" aria-label="اختيار النموذج"></nav>
+
+<main class="main">
+  <div id="stage" class="stage">
+    <canvas id="c"></canvas>
+
+    <div id="hint" class="hint">اسحب للتدوير · إصبعين للتكبير والتحريك</div>
+
+    <div id="loader" class="loader">
+      <div class="bar"><i id="barfill"></i></div>
+      <span id="loadtext">بنجهّز النموذج…</span>
+    </div>
+
+    <div id="fallback" class="fallback" hidden></div>
+
+    <div id="tools" class="tools">
+      <button id="btn-spin" type="button">دوران</button>
+      <button id="btn-reset" type="button">ضبط</button>
+      <button id="btn-parts" type="button">الأجزاء</button>
+      <button id="btn-clear" type="button" hidden>إظهار الكل</button>
+    </div>
+  </div>
+</main>
+
+<section id="sheet" class="sheet" aria-live="polite">
+  <div class="grab" aria-hidden="true"></div>
+  <h2 id="part-ar">—</h2>
+  <p id="part-en">—</p>
+  <div class="sheet-actions">
+    <button id="btn-isolate" type="button">اعزل الجزء</button>
+    <button id="btn-close" type="button" class="ghost">قفل</button>
+  </div>
+</section>
+
+<section id="partsPanel" class="panel" hidden>
+  <div class="panel-head">
+    <h2>أجزاء النموذج</h2>
+    <button id="btn-parts-close" type="button" class="ghost">قفل</button>
+  </div>
+  <ul id="partsList" class="parts-list"></ul>
+</section>
+
+<section id="aboutPanel" class="panel" hidden>
+  <div class="panel-head">
+    <h2>مصادر النماذج والتراخيص</h2>
+    <button id="btn-about-close" type="button" class="ghost">قفل</button>
+  </div>
+  <div class="about-body">
+    <p>النماذج دي مبنية على أطلس <b>Z-Anatomy</b> مفتوح المصدر، ومشتقة من <b>BodyParts3D</b> (Database Center for Life Science).</p>
+    <ul>
+      <li>Z-Anatomy — The libre 3D atlas of anatomy — CC BY-SA 4.0 — <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">github.com/Z-Anatomy</a> — Gauthier Kervyn (تصميم ونماذج) و Marcin Zielinski (إضافة Blender).</li>
+      <li>BodyParts3D — The Database Center for Life Science — CC BY-SA 2.1 Japan — <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">dbarchive.biosciencedbc.jp</a></li>
+      <li>تحويل النماذج لصيغة glTF مضغوطة: نسخة <a href="https://jez237.com/demos/anatomy-studio/" target="_blank" rel="noopener">anatomy-studio</a> من Z-Anatomy (CC BY-SA 4.0).</li>
+      <li>النسخة اللي هنا: جزء من الأجزاء فقط، مخفّضة التفاصيل وبأسماء عربية وإنجليزية، ومنشورة تحت نفس الترخيص <b>CC BY-SA 4.0</b>.</li>
+    </ul>
+    <p class="warn">مش مستخدمين في النسخة دي: الكلية (نموذجها الأصلي CC BY-NC) ولا الجهاز التناسلي (المتاح منه نموذج ذكر فقط).</p>
+    <p class="fine">النماذج مرجع تعليمي مبسّط، مش بديل عن الشرائح ولا الأطلس الكامل.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <button id="btn-about" type="button">مصادر النماذج والتراخيص</button>
+  <span id="build" class="build">v1</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

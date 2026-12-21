@@ -1,0 +1,747 @@
+[
+ {
+  "id": "skeleton",
+  "ar": "الجهاز الهيكلي",
+  "en": "Musculoskeletal system",
+  "lecture": "L2-1",
+  "file": "skeleton.glb",
+  "bytes": 1274908,
+  "triangles": 141340,
+  "parts": [
+   {
+    "id": "frontal-bone",
+    "ar": "العظم الجبهي",
+    "en": "Frontal bone",
+    "meshes": 1,
+    "color": "#e9dfc9"
+   },
+   {
+    "id": "parietal-bone",
+    "ar": "العظم الجداري",
+    "en": "Parietal bone",
+    "meshes": 2,
+    "color": "#e4d9c2"
+   },
+   {
+    "id": "temporal-bone",
+    "ar": "العظم الصدغي",
+    "en": "Temporal bone",
+    "meshes": 2,
+    "color": "#ded2b9"
+   },
+   {
+    "id": "occipital-bone",
+    "ar": "العظم المؤخري (القذالي)",
+    "en": "Occipital bone",
+    "meshes": 1,
+    "color": "#d9ccb2"
+   },
+   {
+    "id": "sphenoid-bone",
+    "ar": "العظم الوتدي",
+    "en": "Sphenoid bone",
+    "meshes": 2,
+    "color": "#d4c6ac"
+   },
+   {
+    "id": "ethmoid-bone",
+    "ar": "العظم الغربالي",
+    "en": "Ethmoid bone",
+    "meshes": 7,
+    "color": "#cfc0a5"
+   },
+   {
+    "id": "maxilla",
+    "ar": "الفك العلوي",
+    "en": "Maxilla",
+    "meshes": 2,
+    "color": "#e6dbc4"
+   },
+   {
+    "id": "mandible",
+    "ar": "الفك السفلي",
+    "en": "Mandible",
+    "meshes": 1,
+    "color": "#e0d4bb"
+   },
+   {
+    "id": "other-bones-of-the-face-and-hyoid",
+    "ar": "عظام الوجه الأخرى والعظم اللامي",
+    "en": "Other bones of the face and hyoid",
+    "meshes": 12,
+    "color": "#d8cbb0"
+   },
+   {
+    "id": "cervical-vertebrae-c1-c7",
+    "ar": "الفقرات العنقية (C1–C7)",
+    "en": "Cervical vertebrae (C1–C7)",
+    "meshes": 7,
+    "color": "#e3d7bd"
+   },
+   {
+    "id": "thoracic-vertebrae-t1-t12",
+    "ar": "الفقرات الصدرية (T1–T12)",
+    "en": "Thoracic vertebrae (T1–T12)",
+    "meshes": 12,
+    "color": "#ddcfb3"
+   },
+   {
+    "id": "lumbar-vertebrae-l1-l5",
+    "ar": "الفقرات القطنية (L1–L5)",
+    "en": "Lumbar vertebrae (L1–L5)",
+    "meshes": 5,
+    "color": "#d6c7aa"
+   },
+   {
+    "id": "sacrum-and-coccyx",
+    "ar": "العجز والعصعص",
+    "en": "Sacrum and coccyx",
+    "meshes": 2,
+    "color": "#cfc0a2"
+   },
+   {
+    "id": "sternum",
+    "ar": "القص",
+    "en": "Sternum",
+    "meshes": 3,
+    "color": "#e7dcc5"
+   },
+   {
+    "id": "ribs-1-12",
+    "ar": "الضلوع (1–12)",
+    "en": "Ribs (1–12)",
+    "meshes": 24,
+    "color": "#e2d6bd"
+   },
+   {
+    "id": "costal-cartilages",
+    "ar": "الغضاريف الضلعية",
+    "en": "Costal cartilages",
+    "meshes": 20,
+    "color": "#c9d3d8"
+   },
+   {
+    "id": "clavicle",
+    "ar": "الترقوة",
+    "en": "Clavicle",
+    "meshes": 2,
+    "color": "#e8ddc6"
+   },
+   {
+    "id": "scapula",
+    "ar": "لوح الكتف",
+    "en": "Scapula",
+    "meshes": 2,
+    "color": "#e0d5bb"
+   },
+   {
+    "id": "humerus",
+    "ar": "عظم العضد",
+    "en": "Humerus",
+    "meshes": 2,
+    "color": "#eae0ca"
+   },
+   {
+    "id": "radius",
+    "ar": "الكعبرة",
+    "en": "Radius",
+    "meshes": 2,
+    "color": "#e5dac2"
+   },
+   {
+    "id": "ulna",
+    "ar": "الزند",
+    "en": "Ulna",
+    "meshes": 2,
+    "color": "#ded2b8"
+   },
+   {
+    "id": "carpal-bones-wrist",
+    "ar": "عظام الرسغ",
+    "en": "Carpal bones (wrist)",
+    "meshes": 16,
+    "color": "#d8cbaf"
+   },
+   {
+    "id": "metacarpal-bones",
+    "ar": "عظام المشط (اليد)",
+    "en": "Metacarpal bones",
+    "meshes": 10,
+    "color": "#d3c5a8"
+   },
+   {
+    "id": "phalanges-of-the-hand",
+    "ar": "سلاميات اليد",
+    "en": "Phalanges of the hand",
+    "meshes": 28,
+    "color": "#cebfa1"
+   },
+   {
+    "id": "hip-bone",
+    "ar": "عظم الورك",
+    "en": "Hip bone",
+    "meshes": 2,
+    "color": "#e1d5ba"
+   },
+   {
+    "id": "femur",
+    "ar": "عظم الفخذ",
+    "en": "Femur",
+    "meshes": 2,
+    "color": "#ece2cd"
+   },
+   {
+    "id": "patella",
+    "ar": "الرضفة",
+    "en": "Patella",
+    "meshes": 2,
+    "color": "#d7cab0"
+   },
+   {
+    "id": "tibia",
+    "ar": "الظنبوب",
+    "en": "Tibia",
+    "meshes": 2,
+    "color": "#e7dcc5"
+   },
+   {
+    "id": "fibula",
+    "ar": "الشظية",
+    "en": "Fibula",
+    "meshes": 2,
+    "color": "#e0d4ba"
+   },
+   {
+    "id": "tarsal-bones-ankle-and-heel",
+    "ar": "عظام الرصغ (الكاحل والعقب)",
+    "en": "Tarsal bones (ankle and heel)",
+    "meshes": 14,
+    "color": "#d5c8ac"
+   },
+   {
+    "id": "metatarsal-bones",
+    "ar": "عظام المشط (القدم)",
+    "en": "Metatarsal bones",
+    "meshes": 10,
+    "color": "#d0c2a4"
+   },
+   {
+    "id": "phalanges-of-the-foot",
+    "ar": "سلاميات القدم",
+    "en": "Phalanges of the foot",
+    "meshes": 28,
+    "color": "#cbbd9e"
+   }
+  ]
+ },
+ {
+  "id": "heart",
+  "ar": "الجهاز الدوري — القلب",
+  "en": "Cardiovascular system — heart",
+  "lecture": "L2-3",
+  "file": "heart.glb",
+  "bytes": 461876,
+  "triangles": 60489,
+  "parts": [
+   {
+    "id": "right-atrium",
+    "ar": "الأذين الأيمن",
+    "en": "Right atrium",
+    "meshes": 1,
+    "color": "#b8514a"
+   },
+   {
+    "id": "right-ventricle",
+    "ar": "البطين الأيمن",
+    "en": "Right ventricle",
+    "meshes": 4,
+    "color": "#a8403a"
+   },
+   {
+    "id": "left-atrium",
+    "ar": "الأذين الأيسر",
+    "en": "Left atrium",
+    "meshes": 1,
+    "color": "#c05a52"
+   },
+   {
+    "id": "left-ventricle",
+    "ar": "البطين الأيسر",
+    "en": "Left ventricle",
+    "meshes": 2,
+    "color": "#9d3a34"
+   },
+   {
+    "id": "aorta",
+    "ar": "الشريان الأبهري (الأورطى)",
+    "en": "Aorta",
+    "meshes": 2,
+    "color": "#cf6a55"
+   },
+   {
+    "id": "pulmonary-trunk",
+    "ar": "الجذع الرئوي",
+    "en": "Pulmonary trunk",
+    "meshes": 2,
+    "color": "#7f8fa6"
+   },
+   {
+    "id": "superior-vena-cava",
+    "ar": "الوريد الأجوف العلوي",
+    "en": "Superior vena cava",
+    "meshes": 1,
+    "color": "#4a6d8c"
+   },
+   {
+    "id": "inferior-vena-cava",
+    "ar": "الوريد الأجوف السفلي",
+    "en": "Inferior vena cava",
+    "meshes": 1,
+    "color": "#436380"
+   },
+   {
+    "id": "pulmonary-veins",
+    "ar": "الأوردة الرئوية",
+    "en": "Pulmonary veins",
+    "meshes": 4,
+    "color": "#b45a6b"
+   },
+   {
+    "id": "coronary-arteries",
+    "ar": "الشرايين التاجية",
+    "en": "Coronary arteries",
+    "meshes": 5,
+    "color": "#d4635a"
+   },
+   {
+    "id": "cardiac-veins",
+    "ar": "أوردة القلب",
+    "en": "Cardiac veins",
+    "meshes": 5,
+    "color": "#4f7fa8"
+   },
+   {
+    "id": "aortic-valve",
+    "ar": "الصمام الأبهري",
+    "en": "Aortic valve",
+    "meshes": 3,
+    "color": "#e0d3b0"
+   },
+   {
+    "id": "pulmonary-valve",
+    "ar": "الصمام الرئوي",
+    "en": "Pulmonary valve",
+    "meshes": 3,
+    "color": "#dccfae"
+   },
+   {
+    "id": "tricuspid-valve",
+    "ar": "الصمام ثلاثي الشرفات",
+    "en": "Tricuspid valve",
+    "meshes": 2,
+    "color": "#d8c9a6"
+   }
+  ]
+ },
+ {
+  "id": "respiratory",
+  "ar": "الجهاز التنفسي",
+  "en": "Respiratory system",
+  "lecture": "L2-4",
+  "file": "respiratory.glb",
+  "bytes": 336128,
+  "triangles": 49991,
+  "parts": [
+   {
+    "id": "trachea",
+    "ar": "القصبة الهوائية",
+    "en": "Trachea",
+    "meshes": 1,
+    "color": "#c9b79a"
+   },
+   {
+    "id": "bronchi-of-the-right-lung",
+    "ar": "قصبات الرئة اليمنى",
+    "en": "Bronchi of the right lung",
+    "meshes": 5,
+    "color": "#bda88b"
+   },
+   {
+    "id": "bronchi-of-the-left-lung",
+    "ar": "قصبات الرئة اليسرى",
+    "en": "Bronchi of the left lung",
+    "meshes": 3,
+    "color": "#b8a286"
+   },
+   {
+    "id": "superior-lobe-of-right-lung",
+    "ar": "الفص العلوي — الرئة اليمنى",
+    "en": "Superior lobe of right lung",
+    "meshes": 1,
+    "color": "#c98f8f"
+   },
+   {
+    "id": "middle-lobe-of-right-lung",
+    "ar": "الفص الأوسط — الرئة اليمنى",
+    "en": "Middle lobe of right lung",
+    "meshes": 1,
+    "color": "#c08181"
+   },
+   {
+    "id": "inferior-lobe-of-right-lung",
+    "ar": "الفص السفلي — الرئة اليمنى",
+    "en": "Inferior lobe of right lung",
+    "meshes": 1,
+    "color": "#b57676"
+   },
+   {
+    "id": "superior-lobe-of-left-lung",
+    "ar": "الفص العلوي — الرئة اليسرى",
+    "en": "Superior lobe of left lung",
+    "meshes": 1,
+    "color": "#cb9494"
+   },
+   {
+    "id": "inferior-lobe-of-left-lung",
+    "ar": "الفص السفلي — الرئة اليسرى",
+    "en": "Inferior lobe of left lung",
+    "meshes": 1,
+    "color": "#b97b7b"
+   },
+   {
+    "id": "epiglottis",
+    "ar": "لسان المزمار",
+    "en": "Epiglottis",
+    "meshes": 1,
+    "color": "#d6c3a5"
+   }
+  ]
+ },
+ {
+  "id": "digestive",
+  "ar": "الجهاز الهضمي",
+  "en": "Digestive system",
+  "lecture": "L2-2",
+  "file": "digestive.glb",
+  "bytes": 490260,
+  "triangles": 69983,
+  "parts": [
+   {
+    "id": "oesophagus",
+    "ar": "المريء",
+    "en": "Oesophagus",
+    "meshes": 1,
+    "color": "#c9a08a"
+   },
+   {
+    "id": "stomach",
+    "ar": "المعدة",
+    "en": "Stomach",
+    "meshes": 1,
+    "color": "#c47a6a"
+   },
+   {
+    "id": "duodenum",
+    "ar": "الاثنا عشر",
+    "en": "Duodenum",
+    "meshes": 1,
+    "color": "#d0917f"
+   },
+   {
+    "id": "jejunum",
+    "ar": "الصائم",
+    "en": "Jejunum",
+    "meshes": 1,
+    "color": "#d69b88"
+   },
+   {
+    "id": "ascending-colon",
+    "ar": "القولون الصاعد",
+    "en": "Ascending colon",
+    "meshes": 1,
+    "color": "#b98457"
+   },
+   {
+    "id": "transverse-colon",
+    "ar": "القولون المستعرض",
+    "en": "Transverse colon",
+    "meshes": 1,
+    "color": "#c08a5d"
+   },
+   {
+    "id": "descending-colon",
+    "ar": "القولون النازل",
+    "en": "Descending colon",
+    "meshes": 1,
+    "color": "#b07c50"
+   },
+   {
+    "id": "sigmoid-colon",
+    "ar": "القولون السيني",
+    "en": "Sigmoid colon",
+    "meshes": 1,
+    "color": "#a87549"
+   },
+   {
+    "id": "appendix",
+    "ar": "الزائدة الدودية",
+    "en": "Appendix",
+    "meshes": 1,
+    "color": "#c9a07f"
+   },
+   {
+    "id": "liver",
+    "ar": "الكبد",
+    "en": "Liver",
+    "meshes": 1,
+    "color": "#7d4a44"
+   },
+   {
+    "id": "gallbladder",
+    "ar": "المرارة",
+    "en": "Gallbladder",
+    "meshes": 1,
+    "color": "#6f8a4f"
+   },
+   {
+    "id": "pancreas",
+    "ar": "البنكرياس",
+    "en": "Pancreas",
+    "meshes": 1,
+    "color": "#d6b98a"
+   },
+   {
+    "id": "tongue",
+    "ar": "اللسان",
+    "en": "Tongue",
+    "meshes": 1,
+    "color": "#c2696a"
+   },
+   {
+    "id": "pharynx",
+    "ar": "البلعوم",
+    "en": "Pharynx",
+    "meshes": 3,
+    "color": "#c99a9a"
+   },
+   {
+    "id": "parotid-gland",
+    "ar": "الغدة النكفية",
+    "en": "Parotid gland",
+    "meshes": 2,
+    "color": "#c2a07a"
+   },
+   {
+    "id": "submandibular-gland",
+    "ar": "الغدة تحت الفكية",
+    "en": "Submandibular gland",
+    "meshes": 2,
+    "color": "#bb9974"
+   },
+   {
+    "id": "sublingual-gland",
+    "ar": "الغدة تحت اللسان",
+    "en": "Sublingual gland",
+    "meshes": 2,
+    "color": "#b4916c"
+   },
+   {
+    "id": "soft-palate-and-uvula",
+    "ar": "الحنك الرخو واللهاة",
+    "en": "Soft palate and uvula",
+    "meshes": 2,
+    "color": "#d3b39a"
+   }
+  ]
+ },
+ {
+  "id": "endocrine",
+  "ar": "الغدد الصماء",
+  "en": "Endocrine glands",
+  "lecture": "L2-7",
+  "file": "endocrine.glb",
+  "bytes": 85692,
+  "triangles": 10515,
+  "parts": [
+   {
+    "id": "thyroid-gland",
+    "ar": "الغدة الدرقية",
+    "en": "Thyroid gland",
+    "meshes": 1,
+    "color": "#b3555f"
+   },
+   {
+    "id": "suprarenal-adrenal-glands",
+    "ar": "الغدتان الكظريتان",
+    "en": "Suprarenal (adrenal) glands",
+    "meshes": 2,
+    "color": "#c9a04a"
+   },
+   {
+    "id": "pineal-gland",
+    "ar": "الغدة الصنوبرية",
+    "en": "Pineal gland",
+    "meshes": 1,
+    "color": "#b08fc0"
+   },
+   {
+    "id": "parathyroid-glands",
+    "ar": "الغدد جارات الدرقية",
+    "en": "Parathyroid glands",
+    "meshes": 4,
+    "color": "#c9b04a"
+   },
+   {
+    "id": "pituitary-gland-hypophysis",
+    "ar": "الغدة النخامية",
+    "en": "Pituitary gland (hypophysis)",
+    "meshes": 2,
+    "color": "#a98fc0"
+   }
+  ]
+ },
+ {
+  "id": "nervous",
+  "ar": "الجهاز العصبي",
+  "en": "Nervous system",
+  "lecture": "L2-8",
+  "file": "nervous.glb",
+  "bytes": 1277352,
+  "triangles": 163851,
+  "parts": [
+   {
+    "id": "frontal-lobe",
+    "ar": "الفص الجبهي",
+    "en": "Frontal lobe",
+    "meshes": 16,
+    "color": "#d9b7a6"
+   },
+   {
+    "id": "parietal-lobe",
+    "ar": "الفص الجداري",
+    "en": "Parietal lobe",
+    "meshes": 10,
+    "color": "#cfa896"
+   },
+   {
+    "id": "temporal-lobe",
+    "ar": "الفص الصدغي",
+    "en": "Temporal lobe",
+    "meshes": 16,
+    "color": "#c69a86"
+   },
+   {
+    "id": "occipital-lobe",
+    "ar": "الفص القذالي",
+    "en": "Occipital lobe",
+    "meshes": 10,
+    "color": "#bd8e7a"
+   },
+   {
+    "id": "limbic-lobe",
+    "ar": "الفص الحوفي",
+    "en": "Limbic lobe",
+    "meshes": 2,
+    "color": "#b98a9a"
+   },
+   {
+    "id": "hippocampus",
+    "ar": "الحصين",
+    "en": "Hippocampus",
+    "meshes": 2,
+    "color": "#a87f96"
+   },
+   {
+    "id": "corpus-callosum",
+    "ar": "الجسم الثفني",
+    "en": "Corpus callosum",
+    "meshes": 1,
+    "color": "#e3d6c4"
+   },
+   {
+    "id": "white-matter-of-the-cerebrum",
+    "ar": "المادة البيضاء للمخ",
+    "en": "White matter of the cerebrum",
+    "meshes": 2,
+    "color": "#efe7d8"
+   },
+   {
+    "id": "lateral-ventricle",
+    "ar": "البطين الجانبي",
+    "en": "Lateral ventricle",
+    "meshes": 2,
+    "color": "#6f8fa8"
+   },
+   {
+    "id": "third-ventricle",
+    "ar": "البطين الثالث",
+    "en": "Third ventricle",
+    "meshes": 1,
+    "color": "#6a8aa2"
+   },
+   {
+    "id": "fourth-ventricle",
+    "ar": "البطين الرابع",
+    "en": "Fourth ventricle",
+    "meshes": 1,
+    "color": "#65859c"
+   },
+   {
+    "id": "basal-ganglia",
+    "ar": "العقد القاعدية",
+    "en": "Basal ganglia",
+    "meshes": 8,
+    "color": "#9c7fa0"
+   },
+   {
+    "id": "thalamus",
+    "ar": "المهاد",
+    "en": "Thalamus",
+    "meshes": 2,
+    "color": "#b08fa0"
+   },
+   {
+    "id": "hypothalamus",
+    "ar": "تحت المهاد",
+    "en": "Hypothalamus",
+    "meshes": 1,
+    "color": "#a87f90"
+   },
+   {
+    "id": "cerebellum",
+    "ar": "المخيخ",
+    "en": "Cerebellum",
+    "meshes": 31,
+    "color": "#c98f7a"
+   },
+   {
+    "id": "pons",
+    "ar": "الجسر",
+    "en": "Pons",
+    "meshes": 2,
+    "color": "#bfa07f"
+   },
+   {
+    "id": "medulla-oblongata",
+    "ar": "النخاع المستطيل",
+    "en": "Medulla oblongata",
+    "meshes": 2,
+    "color": "#b0906f"
+   },
+   {
+    "id": "midbrain",
+    "ar": "الدماغ المتوسط",
+    "en": "Midbrain",
+    "meshes": 4,
+    "color": "#c2a186"
+   },
+   {
+    "id": "optic-chiasm-and-tract",
+    "ar": "التصالب البصري والسبيل البصري",
+    "en": "Optic chiasm and tract",
+    "meshes": 4,
+    "color": "#d8c9a8"
+   }
+  ]
+ }
+]

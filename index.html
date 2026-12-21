@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v526';
+        var SZ_BUILD = 'camps-v527';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -917,6 +917,19 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         }
         function renderSumRows(b, s) {
           setTitle(s.name);
+          if (s.first && s.first.file) {
+            var f0 = el('button', 'sz-sum-row is-final');
+            f0.type = 'button';
+            f0.id = 'sz-sum-first';
+            f0.appendChild(el('span', 'sz-sum-ic', '\u{1F9CA}'));
+            var f0t = el('div', 'sz-sum-txt');
+            f0t.appendChild(el('strong', 'sz-sum-name', s.first.title || '3D'));
+            if (s.first.sub) f0t.appendChild(el('span', 'sz-sum-sub', s.first.sub));
+            f0.appendChild(f0t);
+            f0.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            f0.addEventListener('click', function () { openOnepage(s.first); });
+            b.appendChild(f0);
+          }
           var items = s.items || [];
           items.forEach(function (it, ii) {
             var row = el('button', 'sz-sum-row');
