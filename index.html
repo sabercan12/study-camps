@@ -172,9 +172,6 @@
         border-radius:10px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
       .sz-sum-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 24px;background:#e9f0ec;
         -webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
-      .sz-sum-wm{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;display:none;
-        background-repeat:repeat;background-position:center top;opacity:.17}
-      .sz-sum-view.is-open .sz-sum-wm{display:block}
       .sz-sum-pages .sz-sum-page{-webkit-user-drag:none;user-drag:none}
       /* صفحة المادة الواحدة: بتفتح جوه التطبيق في إطار، مش في تاب جديد */
       .sz-sum-pages.is-frame{overflow:hidden;padding:0;background:#fff}
@@ -474,7 +471,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v536';
+        var SZ_BUILD = 'camps-v537';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1009,8 +1006,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           v.innerHTML = '<div class="sz-sum-view-top"><strong id="sz-sum-title"></strong>' +
             '<div class="sz-sum-actions"><a class="sz-sum-pdf" id="sz-sum-pdf" href="#" target="_blank" rel="noopener">PDF</a>' +
             '<button type="button" class="sz-sum-close" id="sz-sum-close">إغلاق \u2715</button></div></div>' +
-            '<div class="sz-sum-pages" id="sz-sum-pages"></div>' +
-            '<div class="sz-sum-wm" id="sz-sum-wm" aria-hidden="true"></div>';
+            '<div class="sz-sum-pages" id="sz-sum-pages"></div>';
           document.body.appendChild(v);
           v.querySelector('#sz-sum-close').addEventListener('click', function () { closeSummary(true); });
           /* داخل الملخصات: ممنوع النسخ والتحديد والقائمة اليمين */
@@ -1047,14 +1043,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           } catch (e) {}
           return '';
         }
-        function paintWm(v) {
-          var wm = v.querySelector('#sz-sum-wm');
-          if (!wm) return;
-          var nm = szWho(), cd = szWhoCode();
-          wm.style.backgroundImage = wmTile(cd ? (nm + ' \u00b7 ' + cd) : nm);
-          var top = v.querySelector('.sz-sum-view-top');
-          wm.style.top = Math.round(top ? top.getBoundingClientRect().height : 56) + 'px';
-        }
+        function paintWm(v) { /* اتشال خلاص: مفيش علامة مائية في أي عرض */ return; }
         function openSummary(it) {
           var v = sumView();
           document.getElementById('sz-sum-title').textContent = it.title;
