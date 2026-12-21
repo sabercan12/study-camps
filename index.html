@@ -473,7 +473,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v587';
+        var SZ_BUILD = 'camps-v588';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6510,21 +6510,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return { days: days, items: items, subs: subs, mixed: true };
       }
     }
-    /* توزيع مخلوط: كل يوم بياخد من كل المواد، والأعداد متساوية (10/10/10/10/10/9) */
+    /* توزيع مخلوط: كل يوم بياخد من كل المواد، والأعداد متساوية (10/10/10/10/10/9)،
+       وكل مادة بتفضل بترتيبها (المحاضرة 1 قبل 2) */
     var groups2 = idx.map(function (si) { return items.filter(function (it) { return it.si === si; }); });
     var order2 = groups2.map(function (g, k) { return k; }).sort(function (a, b) { return (groups2[b].length - groups2[a].length) || (a - b); });
-    var load2 = [], used2 = [];
+    var load2 = [], used2 = [], cnt = [];
     for (i = 0; i < total; i++) { load2.push(0); used2.push({}); }
+    for (i = 0; i < idx.length; i++) { cnt.push([]); for (var d3 = 0; d3 < total; d3++) cnt[i].push(0); }
     order2.forEach(function (k) {
-      groups2[k].forEach(function (it) {
+      for (var n2 = 0; n2 < groups2[k].length; n2++) {
         var bd = -1, bl = 0, bh = 0;
         for (var d2 = 0; d2 < total; d2++) {
           var has2 = used2[d2][k] || 0;
           if (bd < 0 || load2[d2] < bl || (load2[d2] === bl && ((has2 ? 1 : 0) < (bh ? 1 : 0) || ((has2 ? 1 : 0) === (bh ? 1 : 0) && has2 < bh)))) { bd = d2; bl = load2[d2]; bh = has2; }
         }
-        days[bd].list.push(it); load2[bd]++; used2[bd][k] = (used2[bd][k] || 0) + 1;
-      });
+        cnt[k][bd]++; load2[bd]++; used2[bd][k] = (used2[bd][k] || 0) + 1;
+      }
     });
+    var assigned2 = idx.map(function () { return 0; });
+    for (i = 0; i < total; i++) {
+      for (var k2 = 0; k2 < idx.length; k2++) {
+        var take2 = cnt[k2][i];
+        if (!take2) continue;
+        days[i].list = days[i].list.concat(groups2[k2].slice(assigned2[k2], assigned2[k2] + take2));
+        assigned2[k2] += take2;
+      }
+    }
     /* جوه اليوم الواحد: المواد بالتبادل بدل ما تيجي بلوكات ورا بعض */
     days.forEach(function (day) {
       var bySub = {}, seq = [];
