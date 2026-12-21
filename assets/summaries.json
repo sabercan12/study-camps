@@ -796,6 +796,93 @@
     "pages": 10,
     "kind": "onepage"
    }
+  },
+  {
+   "id": "anatomy",
+   "name": "شرح الأناتومي",
+   "code": "",
+   "items": [
+    {
+     "title": "1. الجهاز الهيكلي والعضلي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "63",
+     "file": "assets/anatomy/anatomy-l1-musculoskeletal.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l1-musculoskeletal/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "2. الجهاز الهضمي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "30",
+     "file": "assets/anatomy/anatomy-l2-digestive.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l2-digestive/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "3. الجهاز القلبي الوعائي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "38",
+     "file": "assets/anatomy/anatomy-l3-cardiovascular.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l3-cardiovascular/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "4. الجهاز التنفسي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "22",
+     "file": "assets/anatomy/anatomy-l4-respiratory.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l4-respiratory/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "5. الجهاز البولي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "16",
+     "file": "assets/anatomy/anatomy-l5-urinary.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l5-urinary/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "6. الجهاز التناسلي الأنثوي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "14",
+     "file": "assets/anatomy/anatomy-l6-genital-female.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l6-genital-female/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "7. جهاز الغدد الصماء",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "17",
+     "file": "assets/anatomy/anatomy-l7-endocrine.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l7-endocrine/",
+     "week": "",
+     "src": ""
+    },
+    {
+     "title": "8. الجهاز العصبي",
+     "ar": "شرح جملة بجملة · إنجليزي/عربي",
+     "pages": "21",
+     "file": "assets/anatomy/anatomy-l8-nervous.pdf",
+     "added": "2026-12-21",
+     "dir": "assets/summaries/anatomy-l8-nervous/",
+     "week": "",
+     "src": ""
+    }
+   ]
   }
  ]
 }

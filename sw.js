@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v524';
+const CACHE = 'camps-v525';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -37,6 +37,8 @@ function collect(o, out) {
   if (Array.isArray(o)) { o.forEach(v => collect(v, out)); return; }
   if (o && typeof o === 'object') { Object.keys(o).forEach(k => collect(o[k], out)); return; }
   if (typeof o !== 'string' || !/\.pdf$/i.test(o)) return;
+  /* شرح الأناتومي: ملفات كبيرة (17 ميجا وأكتر) — بتتفتح أونلاين عند الطلب، مش بتنزل مع التحميل الجماعي */
+  if (o.indexOf('assets/anatomy/') === 0) return;
   out.add(o.indexOf('/') >= 0 ? o : 'assets/summaries/' + o);
 }
 function fileList() {
