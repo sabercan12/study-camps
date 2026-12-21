@@ -1,0 +1,1761 @@
+{
+"skeleton": {
+"label": "Musculoskeletal lecture",
+"parts": {
+"frontal-bone": {
+"src": "Musculoskeletal lecture · page 26 of your file",
+"pairs": [
+{
+"en": "The frontal bone forms the front of the vault of the skull.",
+"ar": "العظم الجبهي هو اللي بيكوّن قدام قمة الجمجمة."
+},
+{
+"en": "In the view from above (norma verticalis) it appears with the two parietal bones and the occipital bone.",
+"ar": "من فوق بيبان مع الجداريين والقذالي، وده ترتيب المنظر العمودي."
+},
+{
+"en": "The coronal suture separates the frontal bone from the two parietal bones, and the sagittal suture separates the parietal bones from each other.",
+"ar": "الدروز هي اللي بتفصل العظام، وكل درز اسمه من اتجاهه."
+},
+{
+"en": "In the view from the front (norma frontalis) the frontal bone is above, with the maxillae below it and the orbits on either side.",
+"ar": "من قدام بيبان فوق الفك العلوي والحجاجين."
+},
+{
+"en": "The respiratory lecture adds that the frontal sinus lies in the frontal bone.",
+"ar": "الجيب الجبهي جواه، والمعلومة دي جاية من محاضرة التنفسي."
+}
+]
+},
+"parietal-bone": {
+"src": "Musculoskeletal lecture · page 26 of your file",
+"pairs": [
+{
+"en": "The two parietal bones form the roof of the skull on either side, and the sagittal suture runs between them.",
+"ar": "عظمتا الجدار هما سقف الجمجمة على الجانبين، وبينهم الدرز السهمي."
+},
+{
+"en": "In front, the coronal suture separates them from the frontal bone; behind, the lambdoid suture separates them from the occipital bone.",
+"ar": "كل ناحية ليها درز مختلف، فمتعتمدش على درز واحد."
+},
+{
+"en": "The meeting point of the coronal and sagittal sutures is the bregma, the site of the anterior fontanelle, which ossifies 18 months after birth.",
+"ar": "البريجما نقطة التقاء درزين، ومكان اليافوخ الأمامي، وبتتعظم بعد 18 شهر."
+},
+{
+"en": "In the view from behind (norma occipitalis) the parietal bones appear with the occipital bone and the lambdoid suture.",
+"ar": "من ورا بيظهروا مع القذالي، وده اللي بيربط المنظرين ببعض."
+}
+]
+},
+"temporal-bone": {
+"src": "Musculoskeletal lecture · page 27 of your file",
+"pairs": [
+{
+"en": "The temporal bone appears in the lateral view of the skull (norma lateralis).",
+"ar": "الصدغي من العظام اللي بتظهر من الجنب."
+},
+{
+"en": "The file lists three features for it: the zygomatic arch, the mastoid process and the external auditory meatus.",
+"ar": "التلات مميزات دول هما اللي بيتسألوا عليه."
+},
+{
+"en": "The temporal bone also takes part in the pterion, the point where four bones meet: parietal, frontal, sphenoid and part of the temporal, with the anterior branch of the middle meningeal artery beneath it.",
+"ar": "بيشارك في البتريون، والنقطة دي تحتها شريان مهم، عشان كده بتتذكر."
+}
+]
+},
+"occipital-bone": {
+"src": "Musculoskeletal lecture · page 27 of your file",
+"pairs": [
+{
+"en": "The occipital bone forms the back of the skull.",
+"ar": "القذالي هو عظم مؤخرة الرأس."
+},
+{
+"en": "In the view from behind (norma occipitalis) it appears with the structures related to it: the external occipital protuberance, the mastoid processes, the parietal bones and the lambdoid suture.",
+"ar": "من ورا بيبان مع النتوء القذالي والناتئين الخشائيين والدرز اللامي."
+},
+{
+"en": "The lambdoid suture separates the occipital bone from the parietal bones, and the meeting point of the lambdoid and sagittal sutures is the lambda, the site of the posterior fontanelle, which ossifies 3 months after birth.",
+"ar": "اللامبدا نقطة التقاء، ومكان اليافوخ الخلفي اللي بيتعظم بعد 3 شهور."
+}
+]
+},
+"sphenoid-bone": {
+"src": "Musculoskeletal lecture · page 27 of your file",
+"pairs": [
+{
+"en": "The sphenoid bone appears in the lateral view of the skull (norma lateralis), and it is one of the four bones that meet at the pterion.",
+"ar": "الوتدي بيظهر من الجنب، وبيشارك في البتريون."
+},
+{
+"en": "The respiratory lecture adds that the sphenoidal sinus occupies the body of the sphenoid bone, below the pituitary gland.",
+"ar": "الجيب الوتدي جوه جسمه، تحت الغدة النخامية."
+}
+]
+},
+"ethmoid-bone": {
+"src": "Musculoskeletal lecture · page 26 of your file",
+"pairs": [
+{
+"en": "The musculoskeletal lecture does not mention the ethmoid bone at all, neither in the views of the skull nor in its list of bones.",
+"ar": "محاضرة الهيكلي مش بتذكره خالص، لا في المناظر ولا في القايمة."
+},
+{
+"en": "The only thing in your material about it is in the respiratory lecture: the ethmoidal sinuses are three groups (anterior, middle and posterior) in the ethmoid bone, in the medial wall of the orbit.",
+"ar": "اللي عندك عنه في التنفسي: الجيوب الغربالية جواه في الجدار الإنسي للحجاج."
+},
+{
+"en": "That lecture does not describe the bone itself.",
+"ar": "ومحاضرة التنفسي مش بتوصف شكل العظم نفسه."
+}
+]
+},
+"maxilla": {
+"src": "Musculoskeletal lecture · page 27 of your file",
+"pairs": [
+{
+"en": "The two maxillae appear in the view from the front (norma frontalis) below the frontal bone, and they carry the upper teeth.",
+"ar": "الفك العلوي من قدام تحت الجبهي، وبحمل الأسنان العلوية."
+},
+{
+"en": "The respiratory lecture adds that the maxillary sinus, the largest air sinus, lies in the maxilla.",
+"ar": "الجيب الفكي هو أكبر الجيوب، ومكانه في عظم الفك العلوي."
+}
+]
+},
+"mandible": {
+"src": "Musculoskeletal lecture · page 27 of your file",
+"pairs": [
+{
+"en": "The mandible is the skeleton of the lower jaw, made of a body and two rami.",
+"ar": "الفك السفلي من جسم وفرعين، والفرع هو الجزء الطالع لفوق."
+},
+{
+"en": "The point where the ramus meets the body is the angle of the mandible, which matters in determining age and sex.",
+"ar": "الزاوية دي بتتغير مع العمر، وعشان كده بتستخدم في تحديد السن."
+},
+{
+"en": "The upper border of the body carries the teeth: 20 deciduous and 32 permanent.",
+"ar": "العددين مهمين: 20 لبني و32 دائم."
+},
+{
+"en": "It is the only movable bone of the skull, so its angle and direction change with age and are used in age determination.",
+"ar": "هو العظمة الوحيدة المتحركة، وده اللي بيفسر تغير شكله مع العمر."
+}
+]
+},
+"other-bones-of-the-face-and-hyoid": {
+"src": "Musculoskeletal lecture · pages 26-27 of your file",
+"pairs": [
+{
+"en": "This group covers the facial bones the file names without describing each one: the nasal bones and the anterior nasal opening in the middle of the frontal view, and the zygomatic bones on either side between the frontal and maxillary bones.",
+"ar": "الملف بيسمي العظام دي بمكانها بس من غير وصف لكل واحدة."
+},
+{
+"en": "The hyoid bone is placed by the file in the axial skeleton with the skull, mandible, sternum, ribs and vertebral column, without a description of its shape.",
+"ar": "اللامي محطوط في الهيكل المحوري، لكن من غير وصف لشكله."
+},
+{
+"en": "So the file identifies them by position only, and your lecture has no separate detail for any of them.",
+"ar": "فاللي عندك عنهم: مكانهم بس، ومفيش تفاصيل."
+}
+]
+},
+"cervical-vertebrae-c1-c7": {
+"src": "Musculoskeletal lecture · page 32 of your file",
+"pairs": [
+{
+"en": "There are seven separate cervical vertebrae (C1 to C7), the first group of separate vertebrae in the column: 7 cervical, 12 thoracic and 5 lumbar.",
+"ar": "سبع فقرات عنقية، ودي أول مجموعة منفصلة في العمود."
+},
+{
+"en": "The cervical convexity develops after birth, appearing at about 3 to 4 months when the child begins to hold the head up.",
+"ar": "التحدب العنقي مش موجود من الولادة، بيتكوّن لما الطفل يرفع رأسه."
+},
+{
+"en": "All the vertebrae share the same structure: a neural canal containing the spinal cord and the meninges, and a vertebral arch made of a pedicle and a lamina.",
+"ar": "كل الفقرات بتشترك في نفس التركيب، والثقبة هي اللي شايلة الحبل الشوكي."
+}
+]
+},
+"thoracic-vertebrae-t1-t12": {
+"src": "Musculoskeletal lecture · pages 24-32 of your file",
+"pairs": [
+{
+"en": "There are twelve separate thoracic vertebrae (T1 to T12).",
+"ar": "اتناشر فقرة صدرية."
+},
+{
+"en": "They are the posterior boundary of the thoracic cage: the cage is 12 thoracic vertebrae behind, the sternum in front, and 12 pairs of ribs with costal cartilages at the sides.",
+"ar": "وهي الحد الخلفي للقفص الصدري، فالقفص مش قدام وبس."
+},
+{
+"en": "The intervertebral discs are thickest in the cervical and lumbar regions, of even thickness in the thoracic region, and thinnest in the upper thoracic part.",
+"ar": "سمك الأقراص بيتغير حسب المنطقة، وده بيفسر توزيع الحمل."
+},
+{
+"en": "The trachea ends behind the sternal angle at the lower border of the fourth thoracic vertebra, T4.",
+"ar": "ونقطة انتهاء القصبة الهوائية عند T4، وده بيربط التنفسي بالهيكلي."
+}
+]
+},
+"lumbar-vertebrae-l1-l5": {
+"src": "Musculoskeletal lecture · page 32 of your file",
+"pairs": [
+{
+"en": "There are five separate lumbar vertebrae (L1 to L5), the last group of separate vertebrae before the fused ones.",
+"ar": "خمس فقرات قطنية، وهي آخر مجموعة منفصلة."
+},
+{
+"en": "The lumbar convexity develops after birth, appearing at about 12 to 18 months when the child begins to walk.",
+"ar": "التحدب القطني بيظهر لما الطفل يمشي، يعني مع الحركة."
+},
+{
+"en": "The file also mentions a lateral curve: a slight convexity to the right in right-handed individuals.",
+"ar": "الانحناء الجانبي البسيط عند أصحاب اليد اليمين مذكور في الملف."
+},
+{
+"en": "The intervertebral discs are thickest in the lumbar region, and they carry more load than anywhere else.",
+"ar": "الأقراص هنا أسمك، لأن المنطقة دي بتشيل أكتر حمل."
+}
+]
+},
+"sacrum-and-coccyx": {
+"src": "Musculoskeletal lecture · page 32 of your file",
+"pairs": [
+{
+"en": "The fused vertebrae at the end of the column: 5 sacral vertebrae form the sacrum, and 3 (plus or minus 1) coccygeal vertebrae form the coccyx.",
+"ar": "العجز من 5 فقرات ملتحمة، والعصعص من 3 تقريبًا."
+},
+{
+"en": "The sacrum takes part in the sacroiliac joint between the articular surfaces of the ilium and the sacrum, and the hip joint begins from the pelvis itself.",
+"ar": "العجز بيوصل العمود بالحوض عن طريق المفصل العجزي الحرقفي."
+},
+{
+"en": "In the spinal cord there are 5 sacral segments and 1 coccygeal, and each segment gives rise to a pair of spinal nerves.",
+"ar": "القطاعات بتطابق الفقرات: 5 عجزية و1 عصعصية، وكل قطاع بيطلع زوج أعصاب."
+}
+]
+},
+"sternum": {
+"src": "Musculoskeletal lecture · page 24 of your file",
+"pairs": [
+{
+"en": "The sternum is the front boundary of the thoracic cage.",
+"ar": "القص هو حد القفص من قدام."
+},
+{
+"en": "It has three parts: the manubrium, the body and the xiphoid process.",
+"ar": "تلات أجزاء، والزاوية القصية بين القبضة والجسم."
+},
+{
+"en": "It articulates with the two clavicles and with the costal cartilages of the upper seven ribs on both sides.",
+"ar": "بيفصل مع الترقوتين والغضاريف الضلعية للسبعة العلوية."
+},
+{
+"en": "The manubrium joins the body to form the sternal angle.",
+"ar": "الزاوية دي علامة سريرية بيدل منها على مستوى تراكيب جوه الصدر."
+},
+{
+"en": "The heart lies behind the sternum and the costal cartilages, extending from the second to the sixth costal cartilage.",
+"ar": "والقلب وراه، فإصابته بتمس القلب مباشرة."
+},
+{
+"en": "The costal cartilage and the xiphoid process are among the sites of hyaline cartilage in the file.",
+"ar": "الغضروف الضلعي والخنجري من أماكن الغضروف الزجاجي."
+}
+]
+},
+"ribs-1-12": {
+"src": "Musculoskeletal lecture · page 24 of your file",
+"pairs": [
+{
+"en": "There are 12 pairs of ribs, classified by their attachment to the sternum: the true ribs are the upper seven, connected to the sternum by costal cartilages; the false ribs are the lower five, not connected to the sternum directly; and the floating ribs are the last two (11 and 12), with free anterior ends.",
+"ar": "التقسيم حسب الاتصال بالقص: 7 حقيقية، و5 كاذبة، و2 سائبة."
+},
+{
+"en": "The ribs protect the heart and lungs, while the thoracic cage as a whole allows movement.",
+"ar": "الضلوع بتحمي وفي نفس الوقت بتسمح بالحركة، وده اللي بيميز القفص."
+},
+{
+"en": "The thoracic ribs attach to the thoracic vertebrae, which form the posterior boundary of the cage.",
+"ar": "من ورا بترتبط بالفقرات الصدرية، فالقفص بيقفل من الناحيتين."
+}
+]
+},
+"costal-cartilages": {
+"src": "Musculoskeletal lecture · pages 9-24 of your file",
+"pairs": [
+{
+"en": "The costal cartilages connect the upper seven ribs to the sternum, and they are what makes the true ribs connected to the sternum.",
+"ar": "هي اللي بتربط الضلوع السبعة بالقص، فمن غيرها مفيش اتصال."
+},
+{
+"en": "The file places the costal cartilage among the sites of hyaline cartilage, with the xiphoid process of the sternum, the laryngeal cartilages and the tracheal rings.",
+"ar": "ومن أماكن الغضروف الزجاجي مع الناتئ الخنجري وغضاريف الحنجرة."
+},
+{
+"en": "The properties of cartilage in the file: rubbery connective tissue, tough and resilient, with no blood vessels, nerves or lymphatics, nourished by diffusion from the perichondrium covering it, and its function is to resist friction and compression.",
+"ar": "خصائص الغضروف دي بتفسر ليه بيشفى ببطء ومش بيحس من جوه."
+}
+]
+},
+"clavicle": {
+"src": "Musculoskeletal lecture · page 13 of your file",
+"pairs": [
+{
+"en": "The clavicle is a transverse bone in the upper part of the front of the trunk, on either side of the sternum, and part of the shoulder girdle.",
+"ar": "الترقوة عظمة عرضية في أعلى مقدمة الجذع، على جنبي القص."
+},
+{
+"en": "Its joints: the sternoclavicular joint, synovial, between the medial end of the clavicle and the manubrium of the sternum; and the acromioclavicular joint, synovial, between the lateral end of the clavicle and the acromial process of the scapula.",
+"ar": "وهي جزء من حزام الكتف، فشغلها تربط الطرف العلوي بالجذع."
+},
+{
+"en": "It is the only bone connecting the upper limb to the trunk in front, and without it the shoulder would hang with no anterior support.",
+"ar": "المفصلين: قصي ترقوي من الداخل، وأخرمي ترقوي من الخارج."
+},
+{
+"en": "It is superficial, directly under the skin, so a fracture is easily felt.",
+"ar": "عشان كده هي العظمة الوحيدة اللي بتمنع الكتف من إنه يتعلق في الهوا."
+}
+]
+},
+"scapula": {
+"src": "Musculoskeletal lecture · page 13 of your file",
+"pairs": [
+{
+"en": "The scapula lies in the upper part of the back of the trunk, on either side of the vertebral column, and is part of the shoulder girdle.",
+"ar": "لوح الكتف على ضهر الجذع، على جنبي العمود الفقري."
+},
+{
+"en": "Its joints: the shoulder joint, a ball-and-socket synovial joint between the glenoid cavity of the scapula and the head of the humerus; and the acromioclavicular joint, a plane synovial joint between the acromial process and the lateral end of the clavicle.",
+"ar": "مفصل الكتف كروي وحقي، والمفصل الأخرمي الترقوي مستوي."
+},
+{
+"en": "The scapula is not attached to the trunk by other bones; it floats on muscles, which is what allows the shoulder its very wide range of movement.",
+"ar": "عايم على عضلات، وده اللي بيدي الكتف مدى حركة واسع."
+},
+{
+"en": "The file lists it among the flat bones, like the bones of the skull roof.",
+"ar": "ومن العظام المسطحة، زي عظام سقف الجمجمة."
+}
+]
+},
+"humerus": {
+"src": "Musculoskeletal lecture · page 14 of your file",
+"pairs": [
+{
+"en": "The humerus is the skeleton of the arm.",
+"ar": "العضد هو هيكل الذراع."
+},
+{
+"en": "Its joints: the shoulder joint, ball-and-socket between the head of the humerus and the glenoid cavity; and the elbow joint, synovial, between the lower end of the humerus (trochlea and capitulum) and the upper ends of the radius (head) and ulna (trochlear notch).",
+"ar": "ليه مفصلين: الكتف كروي وحقي مع لوح الكتف، والمرفق زليلي مع الكعبرة والزند."
+},
+{
+"en": "It is one of the long bones, and every long bone has an epiphysis, a diaphysis and an epiphyseal plate in the growing bone.",
+"ar": "ومن العظام الطويلة، فليه نهاية وجسم وقرص نمو في العظام النامية."
+}
+]
+},
+"radius": {
+"src": "Musculoskeletal lecture · page 14 of your file",
+"pairs": [
+{
+"en": "The radius is the lateral bone of the two forearm bones.",
+"ar": "الكعبرة هي العظمة الوحشية من عظمتي الساعد."
+},
+{
+"en": "Its joints: the elbow joint; the superior radioulnar joint, synovial, between the head of the radius and the upper end of the ulna; the wrist joint, synovial, between the lower end of the radius and the carpal bones; and the inferior radioulnar joint.",
+"ar": "بتشارك في أربع مفاصل، والمهم إنها بتعمل مفصل الرسغ."
+},
+{
+"en": "A note on the file's wording: it says the lower end of the radius forms the wrist joint and then that it forms the inferior radioulnar joint with the head of the ulna; that second wording is imprecise, and it is kept as written with the idea clarified.",
+"ar": "الملف صياغته مش دقيقة في الجزء التاني، فخد الفكرة مش الحرف."
+}
+]
+},
+"ulna": {
+"src": "Musculoskeletal lecture · page 14 of your file",
+"pairs": [
+{
+"en": "The ulna is the medial bone of the two forearm bones.",
+"ar": "الزند هو العظمة الإنسية من عظمتي الساعد."
+},
+{
+"en": "Its joints: the elbow joint (the trochlear notch is part of it), the superior radioulnar joint and the inferior radioulnar joint.",
+"ar": "الثلمة البكرية جزء من مفصل المرفق، وهي اللي بتستقبل بكرة العضد."
+},
+{
+"en": "The file says the inferior radioulnar joint is formed by the head of the ulna with the lower end of the radius.",
+"ar": "المفصل الكعبري الزندي السفلي من رأس الزند مع النهاية السفلى للكعبرة."
+}
+]
+},
+"carpal-bones-wrist": {
+"src": "Musculoskeletal lecture · page 15 of your file",
+"pairs": [
+{
+"en": "The carpus is 8 bones arranged in two rows, 4 in each row: a proximal row and a distal row.",
+"ar": "8 عظام في صفين، كل صف 4."
+},
+{
+"en": "The carpus is one of the short bones in the file's classification, like the tarsal bones of the foot.",
+"ar": "ومن العظام القصيرة، زي عظام الرصغ في القدم."
+},
+{
+"en": "Eight small bones rather than one large bone let the wrist move in different directions and absorb pressure from every side.",
+"ar": "تعددهم هو اللي بيسمح للرسغ يتحرك في اتجاهات مختلفة."
+},
+{
+"en": "The wrist joint is synovial, between the lower end of the radius and the carpal bones.",
+"ar": "ومفصل الرسغ بيوصل الكعبرة بعظام الرسغ."
+}
+]
+},
+"metacarpal-bones": {
+"src": "Musculoskeletal lecture · page 15 of your file",
+"pairs": [
+{
+"en": "The metacarpus is 5 bones forming the skeleton of the palm, and each bone has a base, a shaft and a head.",
+"ar": "5 عظام بيكوّنوا هيكل راحة الإيد، ولكل واحدة قاعدة وجسم ورأس."
+},
+{
+"en": "With the carpus (8) and the phalanges (14), one hand has 27 bones.",
+"ar": "المجموع 27 عظمة للإيد: 8 رسغ و5 مشط و14 سلاميات."
+}
+]
+},
+"phalanges-of-the-hand": {
+"src": "Musculoskeletal lecture · page 15 of your file",
+"pairs": [
+{
+"en": "The hand has 14 phalanges.",
+"ar": "الإيد فيها 14 سلامية."
+},
+{
+"en": "Each of the four medial fingers has 3 (proximal, middle and distal) with joints between them, and the thumb has 2 (proximal and distal) with one joint.",
+"ar": "كل صباع من الأربعة ليه 3 سلاميات، وبينهم مفاصل."
+},
+{
+"en": "The file's arithmetic: 4 fingers times 3 phalanges equals 12, plus 2 for the thumb equals 14.",
+"ar": "الحساب: 4×3 = 12، زائد 2 للإبهام = 14."
+},
+{
+"en": "The thumb has only 2 because it needs to be stronger and more stable, since it performs opposition with the other fingers, and that movement is the basis of a precise grip.",
+"ar": "الإبهام ليه 2 عشان يبقى أثبت، والثبات ده هو أساس المسك الدقيق."
+}
+]
+},
+"hip-bone": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The hip bone forms the pelvic girdle and is made of three parts: the ilium, the ischium and the pubis.",
+"ar": "عظمة الورك بتكوّن حزام الحوض، ومن الحرقفة والإسك والعانة."
+},
+{
+"en": "The three meet in a cup-shaped cavity, the acetabulum, and below it lies a large opening, the obturator foramen.",
+"ar": "التلاتة بيتقابلوا في الحق، وتحته الثقبة المسدودة."
+},
+{
+"en": "Its joints: the sacroiliac joint between the articular surfaces of the ilium and the sacrum; the symphysis pubis between the bodies of the two pubic bones; and the hip joint between the acetabulum and the head of the femur.",
+"ar": "تلات مفاصل: عجزي حرقفي، وارتفاق العانة، ومفصل الحوض."
+},
+{
+"en": "The acetabulum is the socket of the hip joint, and all the body's weight passes through that point.",
+"ar": "والحق هو تجويف المفصل، وكل وزن الجسم بيعدي من النقطة دي."
+}
+]
+},
+"femur": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The femur is the skeleton of the thigh, and it is the longest and strongest bone in the body.",
+"ar": "الفخذ هي هيكل الفخذ، وأطول وأقوى عظمة في الجسم."
+},
+{
+"en": "Its joints: the hip joint, ball-and-socket between the head of the femur and the acetabulum; and the knee joint, a bicondylar synovial joint between the condyles of the femur above, the condyles of the tibia below, and the patella in front.",
+"ar": "مفصل الحوض كروي وحقي، ومفصل الركبة ثنائي اللقمة."
+},
+{
+"en": "It is the longest and strongest because it carries the whole body weight and moves it, so it needs strength and length.",
+"ar": "وهي الأقوى لأنها هي اللي بتشيل وزن الجسم كله وتحركه."
+},
+{
+"en": "The femur is one of the long bones in the file's classification.",
+"ar": "ومن العظام الطويلة في تصنيف الملف."
+}
+]
+},
+"patella": {
+"src": "Musculoskeletal lecture · pages 12-19 of your file",
+"pairs": [
+{
+"en": "The patella is the largest sesamoid bone in the body.",
+"ar": "الصابونة أكبر عظمة سمسمية في الجسم."
+},
+{
+"en": "It is triangular and articulates with the condyles of the femur to form part of the knee joint.",
+"ar": "شكلها مثلث، وبتفصل مع لقمتا الفخذ لتكون جزء من الركبة."
+},
+{
+"en": "Sesamoid bones in the file are small nodules of bone buried in the tendons of some muscles near their attachment.",
+"ar": "العظام السمسمية مدفونة في الأوتار قرب ارتباط العضلة."
+},
+{
+"en": "The patella lies within the quadriceps tendon to improve the angle of pull and increase the force of knee extension.",
+"ar": "ومكانها جوه الوتر بيحسّن زاوية الشد ويزود قوة البسط."
+}
+]
+},
+"tibia": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The tibia is the medial bone of the two leg bones.",
+"ar": "الظنبوب هو العظمة الإنسية من عظمتي الساق."
+},
+{
+"en": "Its joints: the knee joint; the superior tibiofibular joint; the inferior tibiofibular joint; and the ankle joint, between the lower end of the leg and the medial malleolus with the talus.",
+"ar": "بتشارك في الركبة والمفصلين الظنبوبيين الشظويين والكاحل."
+},
+{
+"en": "A fracture of the tibia matters because it is the weight-bearing bone, while the fibula carries less of the load.",
+"ar": "الكسر فيه مؤثر لأنه هو اللي شايل الوزن، والشظية أخف في التحميل."
+}
+]
+},
+"fibula": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The fibula is the lateral bone of the two leg bones.",
+"ar": "الشظية هي العظمة الوحشية من عظمتي الساق."
+},
+{
+"en": "Its joints: the superior tibiofibular joint, synovial, between the head of the fibula and the lateral condyle of the tibia; the inferior tibiofibular joint, between the lateral malleolus and the lower end of the tibia; and the ankle joint, synovial, between the lateral malleolus and the talus.",
+"ar": "المفصلين الظنبوبيين الشظويين بيربطوها بالظنبوب من فوق ومن تحت."
+},
+{
+"en": "The two malleoli close the ankle joint from both sides.",
+"ar": "والكعبان بيقفلوا الكاحل من الناحيتين."
+}
+]
+},
+"tarsal-bones-ankle-and-heel": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The tarsus is 7 bones in two rows.",
+"ar": "الرصغ 7 عظام في صفين."
+},
+{
+"en": "The proximal row has two bones, the talus and the calcaneus, and the distal row has 5.",
+"ar": "الصف القريب فيه الكاحل والعقب، والبعيد فيه 5."
+},
+{
+"en": "The tarsus is one of the short bones in the file's classification, like the carpal bones of the hand.",
+"ar": "ومن العظام القصيرة، زي الرسغ في الإيد."
+},
+{
+"en": "Seven small bones give the foot the flexibility to walk on uneven ground.",
+"ar": "تعددهم هو اللي بيدي القدم مرونة على أرض غير مستوية."
+},
+{
+"en": "The talus is the bone that forms the ankle joint with the lower end of the leg.",
+"ar": "والكاحل هو اللي بيعمل مفصل الكاحل مع النهاية السفلى للساق."
+}
+]
+},
+"metatarsal-bones": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The metatarsus is the skeleton of the middle part of the foot: 5 bones, each with a base, a shaft and a head.",
+"ar": "5 عظام بيكوّنوا وسط القدم، ولكل واحدة قاعدة وجسم ورأس."
+},
+{
+"en": "The whole foot in the file: 7 tarsal bones, 5 metatarsals, and the phalanges of the toes.",
+"ar": "القدم كلها: 7 رصغ و5 مشط وسلاميات."
+}
+]
+},
+"phalanges-of-the-foot": {
+"src": "Musculoskeletal lecture · page 19 of your file",
+"pairs": [
+{
+"en": "The phalanges are the bones of the toes.",
+"ar": "السلاميات هي عظام الصوابع."
+},
+{
+"en": "Each toe has 3 phalanges (proximal, middle and distal), and the big toe has 2 (proximal and distal).",
+"ar": "كل صباع 3 سلاميات، والكبير 2 بس."
+},
+{
+"en": "It follows the same pattern as the hand in the file: 3 phalanges for the fingers and 2 for the thumb, because the thumb needs to be stronger and more stable.",
+"ar": "نفس نمط الإيد، لأن الإبهام محتاج يبقى أثبت."
+}
+]
+}
+}
+},
+"heart": {
+"label": "Cardiovascular lecture",
+"parts": {
+"right-atrium": {
+"src": "Cardiovascular lecture · page 70 of your file",
+"pairs": [
+{
+"en": "The right atrium receives deoxygenated blood from the body through the superior vena cava and the inferior vena cava.",
+"ar": "الأذين الأيمن أول محطة للدم الراجع من الجسم، وبيستقبله من الوريدين الأجوفين."
+},
+{
+"en": "It sends that blood to the right ventricle through the right atrioventricular orifice, which carries the tricuspid valve.",
+"ar": "بعدها الدم بيعدي على الصمام ثلاثي الشرفات، وهو اللي بيمنع رجوعه."
+},
+{
+"en": "The rule in the file: the atrium receives, the ventricle pumps.",
+"ar": "القاعدة دي بتحل أي سؤال: الأذين بيستقبل والبطين بيضخ، فمتعكسهمش."
+},
+{
+"en": "The sinoatrial node, the pacemaker, sits in the upper part of the right atrial wall, close to the opening of the superior vena cava.",
+"ar": "العقدة الجيبية هي اللي بتولّد النبض، ومكانها جنب فتحة الوريد الأجوف العلوي."
+}
+]
+},
+"right-ventricle": {
+"src": "Cardiovascular lecture · page 70 of your file",
+"pairs": [
+{
+"en": "The right ventricle pumps deoxygenated blood through the pulmonary valve into the pulmonary artery.",
+"ar": "البطين الأيمن بيبعت الدم غير المؤكسج للرئة عن طريق الصمام الرئوي."
+},
+{
+"en": "The pulmonary artery divides into two branches, one for each lung, so the blood can be oxygenated.",
+"ar": "فرعين عشان كل رئة تاخد نصيبها، وفي الرئة بياخد الدم أكسجين."
+},
+{
+"en": "The pulmonary circulation starts here: deoxygenated blood travels to the lungs, gas exchange happens there, and oxygenated blood returns to the left atrium through four pulmonary veins.",
+"ar": "الدورة الرئوية هي رحلة الدم من القلب للرئة ورجوعه، وتبدأ من هنا."
+}
+]
+},
+"left-atrium": {
+"src": "Cardiovascular lecture · page 70 of your file",
+"pairs": [
+{
+"en": "The left atrium receives oxygenated blood from the lungs through four pulmonary veins.",
+"ar": "الأذين الأيسر بيستقبل الدم اللي اتأكسج في الرئة عن طريق أربع أوردة رئوية."
+},
+{
+"en": "It sends that blood to the left ventricle through the left atrioventricular orifice, which carries the mitral valve.",
+"ar": "وبيعديه للبطين الأيسر عن طريق الصمام المترالي."
+}
+]
+},
+"left-ventricle": {
+"src": "Cardiovascular lecture · page 70 of your file",
+"pairs": [
+{
+"en": "The left ventricle pumps oxygenated blood to the body through the aortic valve into the aorta.",
+"ar": "البطين الأيسر هو اللي بيضخ الدم المؤكسج لكل الجسم عن طريق الأورطي."
+},
+{
+"en": "This is where the systemic circulation starts: left ventricle, aortic valve, aorta and its branches, then distribution to the upper and lower parts of the body.",
+"ar": "ده بداية الدورة الجهازية، والترتيب ده بيتسأل عليه كتير."
+},
+{
+"en": "If you know this order, any question about what comes next is answered.",
+"ar": "لو حفظت الترتيب، أي سؤال «إيه اللي بعد إيه» هيتحل لوحده."
+}
+]
+},
+"aorta": {
+"src": "Cardiovascular lecture · page 75 of your file",
+"pairs": [
+{
+"en": "The aorta is divided into three parts: the ascending aorta, which gives the right and left coronary arteries that supply the heart; the arch of the aorta, which gives three branches, the brachiocephalic artery, the left common carotid artery and the left subclavian artery; and the descending aorta, which continues in the abdomen as the abdominal aorta.",
+"ar": "الأورطي تلات أجزاء، وكل جزء بيدي فروع مختلفة، عشان كده بتتفصل بالاسم."
+},
+{
+"en": "Those branches supply the head, neck, brain and upper limbs.",
+"ar": "فروع القوس هي اللي بتوصل الدم للرأس والرقبة والمخ والطرفين العلويين."
+},
+{
+"en": "The brachiocephalic artery divides into the right subclavian and the right common carotid arteries.",
+"ar": "العضدي الرأسي بيتفرع لناحية يمين، عشان يغطي الرأس والذراع اليمين."
+},
+{
+"en": "The ascending aorta is the one that feeds the heart itself through the coronary arteries, and that is what separates feeding the heart from feeding the body.",
+"ar": "الفرق ده مهم: الصاعد بيغذي القلب نفسه، والباقي بيغذي الجسم."
+}
+]
+},
+"pulmonary-trunk": {
+"src": "Cardiovascular lecture · page 70 of your file",
+"pairs": [
+{
+"en": "The path in the file: right ventricle, through the pulmonary valve, to the pulmonary trunk, which divides into right and left pulmonary arteries, and the blood goes to the lungs to be oxygenated.",
+"ar": "ده مسار الدم بالترتيب من البطين الأيمن لحد الرئة."
+},
+{
+"en": "The file names the pulmonary trunk in the blood path and also describes the pulmonary artery when it describes the right ventricle; it does not separate them further.",
+"ar": "الملف بيستخدم الاسمين، فمتحاولش تفرّق بينهم أكتر من اللي هو قاله."
+},
+{
+"en": "The pulmonary artery is the exception in the file: arteries carry oxygenated blood from the heart to the body, except the pulmonary artery, which carries deoxygenated blood.",
+"ar": "القاعدة: كل الشرايين مؤكسجة إلا الرئوي، وكل الأوردة غير مؤكسجة إلا الرئوية."
+}
+]
+},
+"superior-vena-cava": {
+"src": "Cardiovascular lecture · pages 70-79 of your file",
+"pairs": [
+{
+"en": "The superior vena cava is formed by the union of the right and left brachiocephalic veins, and it ends in the right atrium.",
+"ar": "الأجوف العلوي بيجمع الدم الراجع من النص العلوي ويوصله للأذين الأيمن."
+},
+{
+"en": "The brachiocephalic veins themselves are formed by the union of the subclavian vein and the internal jugular vein.",
+"ar": "اتحاد وريدين هو اللي بيكوّنه، عشان كده اسمه العضدي الرأسي."
+},
+{
+"en": "The right atrium receives deoxygenated blood through the superior and inferior venae cavae, and the sinoatrial node lies close to the opening of the superior vena cava.",
+"ar": "العقدة الجيبية قريبة من الفتحة دي، وده اللي بيخلي مكانها مهم."
+}
+]
+},
+"inferior-vena-cava": {
+"src": "Cardiovascular lecture · pages 70-74 of your file",
+"pairs": [
+{
+"en": "The inferior vena cava returns venous blood from the body to the right atrium, together with the superior vena cava.",
+"ar": "الأجوف السفلي شغلته نفس شغل العلوي، بس للجزء السفلي من الجسم."
+},
+{
+"en": "In the portal circulation, venous blood from the stomach, spleen, pancreas and intestines collects in the portal vein, which enters the liver and passes through the liver sinusoids; it then collects in the hepatic veins, which drain into the inferior vena cava.",
+"ar": "الدورة البوابية هي رحلة الدم من الأمعاء للكبد قبل ما يرجع للقلب."
+},
+{
+"en": "The figure on page 74 labels the inferior vena cava with the abbreviation IVC.",
+"ar": "الاختصار IVC على الشكل هو نفس الوريد، فمتتلخبطش."
+}
+]
+},
+"pulmonary-veins": {
+"src": "Cardiovascular lecture · pages 70-79 of your file",
+"pairs": [
+{
+"en": "Oxygenated blood returns from the lungs through four pulmonary veins to the left atrium.",
+"ar": "الدم المؤكسج بيرجع من الرئة للأذين الأيسر عن طريق أربع أوردة."
+},
+{
+"en": "The file points out the exception: a vein carries blood from the periphery to the heart and usually carries deoxygenated blood, except the pulmonary veins, which carry oxygenated blood.",
+"ar": "الأوردة الرئوية هي الاستثناء الوحيد: وريد وبينقل دم مؤكسج."
+},
+{
+"en": "Do not confuse them with the pulmonary artery, which divides into two branches.",
+"ar": "الشريان الرئوي عكسها: بيطلع من القلب للرئة بدم غير مؤكسج."
+}
+]
+},
+"coronary-arteries": {
+"src": "Cardiovascular lecture · page 75 of your file",
+"pairs": [
+{
+"en": "The coronary arteries are branches of the ascending aorta: the right and left coronary arteries, and they supply the heart muscle itself.",
+"ar": "التاجية فروع من الأورطي الصاعد، وشغلتها تغذية عضلة القلب نفسها."
+},
+{
+"en": "The file states it as a rule: the ascending aorta feeds the heart itself through the coronary arteries, which separates feeding the heart from feeding the body.",
+"ar": "القاعدة دي بتفرّق بين تغذية القلب وتغذية باقي الجسم."
+},
+{
+"en": "If a coronary artery is blocked, the heart muscle itself is affected, because the coronary artery feeds it, not the blood inside the chambers.",
+"ar": "لو التاجي اتسد، العضلة بتتأثر، لأن الدم اللي جوه الحجرات مش بيوصلها."
+}
+]
+},
+"cardiac-veins": {
+"src": "Cardiovascular lecture · page 75 of your file",
+"pairs": [],
+"missing": true
+},
+"aortic-valve": {
+"src": "Cardiovascular lecture · pages 71-72 of your file",
+"pairs": [
+{
+"en": "The aortic valve is one of the two valves of the left side, with the mitral valve.",
+"ar": "الصمام الأورطي من صمامات الناحية اليسرى، ومعاه المترالي."
+},
+{
+"en": "The right side carries the tricuspid and pulmonary valves.",
+"ar": "الناحية اليمنى ليها صمامين تانيين، فكل ناحية ليها طقمها."
+},
+{
+"en": "Its place in the blood path: left ventricle, aortic valve, aorta and its branches, then the body.",
+"ar": "مكانه في المسار بعد البطين الأيسر وقبل الأورطي، عشان يمنع الرجوع."
+},
+{
+"en": "The rule in the file: the right half of the heart carries deoxygenated venous blood and the left half oxygenated blood, and the two are completely separated.",
+"ar": "القاعدة: الناحية اليمنى غير مؤكسجة واليسرى مؤكسجة، ومفيش خلط بينهم."
+}
+]
+},
+"pulmonary-valve": {
+"src": "Cardiovascular lecture · pages 71-72 of your file",
+"pairs": [
+{
+"en": "The pulmonary valve is one of the two valves of the right side, with the tricuspid valve.",
+"ar": "الصمام الرئوي من صمامات الناحية اليمنى، ومعاه ثلاثي الشرفات."
+},
+{
+"en": "Its place in the blood path: right ventricle, through the pulmonary valve, to the pulmonary trunk.",
+"ar": "مكانه بين البطين الأيمن والجذع الرئوي."
+},
+{
+"en": "The rule in the file: the right side carries deoxygenated blood and the left side oxygenated blood, and the two are completely separated.",
+"ar": "زي الناحية اليسرى: الدم بيمشي في اتجاه واحد، ومفيش خلط بين الناحيتين."
+}
+]
+},
+"tricuspid-valve": {
+"src": "Cardiovascular lecture · pages 70-71 of your file",
+"pairs": [
+{
+"en": "The tricuspid valve sits in the right atrioventricular orifice, between the right atrium and the right ventricle.",
+"ar": "ثلاثي الشرفات بين الأذين الأيمن والبطين الأيمن، في الفتحة الأذينية البطينية."
+},
+{
+"en": "Its path in the file: from the right atrium, through the tricuspid valve, to the right ventricle.",
+"ar": "ترتيبه في المسار: من الأذين للبطين."
+},
+{
+"en": "If the tricuspid valve is damaged, the backflow happens on the right side, and it shows as swelling in the body and abdomen.",
+"ar": "لو اتأذى، الدم بيرجع في الناحية اليمنى، وده بيبان كتورم."
+}
+]
+}
+}
+},
+"respiratory": {
+"label": "Respiratory lecture",
+"parts": {
+"trachea": {
+"src": "Respiratory lecture · page 85 of your file",
+"pairs": [
+{
+"en": "The trachea is a patent tube, 10 cm long, that transmits air from the larynx to the lungs.",
+"ar": "القصبة هي ممر الهوا من الحنجرة للرئة، وطولها 10 سم."
+},
+{
+"en": "It is made of 16 to 20 C-shaped cartilages, and it lies in the midline: its upper half is in the neck and its lower half in the thorax.",
+"ar": "الحلقات هي اللي بتحفظها مفتوحة، ومكانها في النص عشان الهوا يعدي مستوي."
+},
+{
+"en": "It ends in the thorax behind the sternal angle, at the lower border of the fourth thoracic vertebra (T4), by dividing into two bronchi.",
+"ar": "الأرقام اللي بتتسأل: 10 سم، و16-20 حلقة، والانتهاء عند T4."
+},
+{
+"en": "The C-shaped rings are open behind, so the tube stays open and does not collapse, while the open part lets the oesophagus behind it expand during swallowing.",
+"ar": "الفتحة اللي ورا هي اللي بتسمح للمريء يتوسع وقت البلع."
+},
+{
+"en": "The file places it in the order of the system: nose, then larynx, then trachea, then lungs.",
+"ar": "الترتيب ده هو مسار الهوا، فلو حفظته عرفت الاتجاه."
+}
+]
+},
+"bronchi-of-the-right-lung": {
+"src": "Respiratory lecture · page 85 of your file",
+"pairs": [
+{
+"en": "The lecture says the trachea ends at the lower border of T4 behind the sternal angle by dividing into two bronchi, one for each lung.",
+"ar": "نقطة الانقسام هي اللي بتحدد بداية الشعبتين."
+},
+{
+"en": "It does not name the two bronchi separately or describe the branching inside each lung; the figure shows a right and a left bronchus.",
+"ar": "الملف مبيدخلش في تفاصيل كل شعبة، فمتحفظش أكتر من اللي مكتوب."
+},
+{
+"en": "So what your lecture gives about the right bronchus: it is one of the two branches of the trachea at T4, and it carries air to the right lung.",
+"ar": "اللي عندك: الشعبة اليمنى واحدة من الاتنين وبتروح للرئة اليمين."
+}
+]
+},
+"bronchi-of-the-left-lung": {
+"src": "Respiratory lecture · page 85 of your file",
+"pairs": [
+{
+"en": "As with the right side: the lecture says the trachea divides into two bronchi at T4, one for each lung, and does not describe them in detail.",
+"ar": "نفس الكلام ينطبق على الناحية الشمال."
+},
+{
+"en": "So what you have about the left bronchus: it is the second branch of that division and carries air to the left lung.",
+"ar": "الشعبة الشمال هي التانية، وبتروح للرئة الشمال."
+},
+{
+"en": "The lecture says nothing more.",
+"ar": "مفيش تفاصيل زيادة عنها في المحاضرة."
+}
+]
+},
+"superior-lobe-of-right-lung": {
+"src": "Respiratory lecture · page 86 of your file",
+"pairs": [
+{
+"en": "The right lung has three lobes: superior, middle and inferior.",
+"ar": "اليمين تلات فصوص، وده أول فرق بينها وبين الشمال."
+},
+{
+"en": "The superior lobe is the uppermost one.",
+"ar": "الفص العلوي هو اللي فوق، وتحت منه المتوسط فالسفلي."
+},
+{
+"en": "In the comparison table the right lung is short and wide, weighs 625 g, has three lobes, two fissures (oblique and horizontal), 10 segments, and no cardiac notch.",
+"ar": "الجدول ده هو اللي بيتسأل: 3 فصوص وشقين و10 قطع، ومفيش حز قلبي."
+},
+{
+"en": "The file does not describe a separate function for each lobe; what it describes is the division into lobes and the fissures between them.",
+"ar": "يعني الملف بيقسم بس، ومبيقولش وظيفة لكل فص."
+}
+]
+},
+"middle-lobe-of-right-lung": {
+"src": "Respiratory lecture · page 86 of your file",
+"pairs": [
+{
+"en": "The middle lobe is the second lobe of the right lung, between the superior and the inferior.",
+"ar": "الفص المتوسط في النص بين العلوي والسفلي."
+},
+{
+"en": "The right lung is the only one with a middle lobe; the left has two lobes only.",
+"ar": "مفيش فص متوسط في الشمال، وده اللي بيميز اليمين."
+},
+{
+"en": "If something happens in the right lung, the middle lobe is the one with no counterpart in the other lung, so an injury there has no equivalent on the left.",
+"ar": "عشان كده إصابته ملهاش نظير في الرئة التانية."
+},
+{
+"en": "The file does not describe a special function for the middle lobe.",
+"ar": "ومفيش وظيفة خاصة ليه في المحاضرة."
+}
+]
+},
+"inferior-lobe-of-right-lung": {
+"src": "Respiratory lecture · page 86 of your file",
+"pairs": [
+{
+"en": "The inferior lobe is the last of the three lobes of the right lung, and the base of the lung lies under it.",
+"ar": "الفص السفلي هو الأخير، وتحته قاعدة الرئة."
+},
+{
+"en": "Each lung in the file is a half cone-shaped structure: an apex above and a base below.",
+"ar": "شكل الرئة نص مخروط: قمة فوق وقاعدة تحت."
+},
+{
+"en": "The file does not describe a separate function for each lobe; its division is numerical and anatomical.",
+"ar": "التقسيم عند الملف عددي وتشريحي، مش وظيفي."
+}
+]
+},
+"superior-lobe-of-left-lung": {
+"src": "Respiratory lecture · page 86 of your file",
+"pairs": [
+{
+"en": "The left lung has two lobes only: superior and inferior.",
+"ar": "الشمال فصين بس، وده الفرق الأساسي عن اليمين."
+},
+{
+"en": "The superior lobe is the upper one.",
+"ar": "الفص العلوي هو اللي فوق."
+},
+{
+"en": "In the comparison table the left lung is long and narrow, weighs 565 g, has two lobes, one oblique fissure, 8 segments, and has a cardiac notch.",
+"ar": "الشمال أطول وأضيق وأخف، وفيها حز قلبي و8 قطع."
+},
+{
+"en": "The reason in the file: the heart inclines to the left and takes space from the left lung, and the cardiac notch and that space explain why the left lung is longer, narrower and lighter and why it has fewer lobes.",
+"ar": "السبب إن القلب مايل ناحية الشمال، فخد مساحة منها."
+}
+]
+},
+"inferior-lobe-of-left-lung": {
+"src": "Respiratory lecture · page 86 of your file",
+"pairs": [
+{
+"en": "The inferior lobe is the second and last lobe of the left lung, and the base of the lung lies under it.",
+"ar": "الفص السفلي هو التاني والأخير في الشمال."
+},
+{
+"en": "The left lung is smaller than the right (565 g against 625 g) and has 8 segments, not 10.",
+"ar": "الوزن 565 مقابل 625، والقطع 8 مقابل 10."
+},
+{
+"en": "The file does not describe a special function for the inferior lobe.",
+"ar": "ومفيش وظيفة خاصة ليه في المحاضرة."
+}
+]
+},
+"epiglottis": {
+"src": "Respiratory lecture · page 85 of your file",
+"pairs": [
+{
+"en": "The epiglottis is one of the three single cartilages of the larynx, with the thyroid and the cricoid.",
+"ar": "لسان المزمار واحد من التلات غضاريف الفردية في الحنجرة."
+},
+{
+"en": "The file says the larynx is a tube of 9 cartilages: 3 single and 3 paired, with the paired ones not listed.",
+"ar": "الملف بيقول 9 غضاريف بس بيسمي 6، ففيه نقص في الملف نفسه."
+},
+{
+"en": "Its function in the file: the epiglottis closes the larynx during swallowing so food does not go down into the lung.",
+"ar": "وظيفته: بيسدّ الحنجرة وقت البلع عشان الأكل ما ينزلش للرئة."
+},
+{
+"en": "The musculoskeletal lecture places the epiglottis among the sites of yellow elastic fibrocartilage, with the tip of the nose, the auricle of the ear and the Eustachian tube.",
+"ar": "ومحاضرة الهيكلي بتحطه في الغضروف المرن الأصفر."
+}
+]
+}
+}
+},
+"digestive": {
+"label": "Digestive lecture",
+"parts": {
+"oesophagus": {
+"src": "Digestive lecture · page 64 of your file",
+"pairs": [
+{
+"en": "The oesophagus is a muscular tube about 25 cm long.",
+"ar": "المريء أنبوبة عضلية طولها 25 سم، ووظيفتها توصيل الأكل للمعدة."
+},
+{
+"en": "It begins in the neck as a continuation of the pharynx, descends through the neck, enters the thoracic cavity, passes through the diaphragm to reach the abdomen, and ends at the cardiac end of the stomach.",
+"ar": "بيعدي من الرقبة للصدر للبطن، فمساره طويل ومتشعب."
+},
+{
+"en": "Its parts: the cervical part is short, the thoracic part is long, and the abdominal part is very short.",
+"ar": "تلات أجزاء، والصدري هو الأطول لأنه أطول مسافة."
+},
+{
+"en": "Its wall is muscular so it pushes the bolus down by peristalsis rather than gravity, which is why you can swallow lying down or upside down.",
+"ar": "جداره العضلي هو اللي بيدفع اللقمة، وده اللي بيسمحلك تبلع وأنت نايم."
+}
+]
+},
+"stomach": {
+"src": "Digestive lecture · pages 64-65 of your file",
+"pairs": [
+{
+"en": "The stomach is the most dilated part of the digestive tract.",
+"ar": "المعدة أوسع جزء، لأنها كيس عضلي مش أنبوبة زي باقي القناة."
+},
+{
+"en": "Its site: the upper part of the abdominal cavity, behind the left lobe of the liver and the anterior abdominal wall, and in front of the left kidney, the pancreas and the spleen.",
+"ar": "مكانها محصور بين الكبد قدام والكلية والبنكرياس والطحال ورا."
+},
+{
+"en": "Its shape varies with posture and with whether it is empty or full, and it usually takes a J shape when empty.",
+"ar": "شكلها بيتغير لأنها بتتمدد وتصغر، وحرف J هو شكلها وهي فاضية."
+},
+{
+"en": "Its ends: the cardiac end, where the oesophagus ends, and the pyloric end, where the duodenum begins.",
+"ar": "النهايتين بيربطوها باللي قبلها وباللي بعدها."
+},
+{
+"en": "Its curvatures: the lesser curvature, the right border, and the greater curvature, the left border.",
+"ar": "الانحناء الصغير ناحية اليمين والكبير ناحية الشمال، زي ما الملف بيقول."
+},
+{
+"en": "Its parts: the cardiac part, which includes the fundus and the body, and the pyloric part, which includes the antrum, the canal (about an inch) and the pylorus, guarded by the pyloric sphincter.",
+"ar": "كل جزء ليه أجزاء جواه، والباب هو آخر حاجة قبل الأمعاء."
+},
+{
+"en": "The pyloric sphincter exists to release food into the intestine gradually, not in one push.",
+"ar": "العضلة دي هي اللي بتنظّم التفريغ، فلو ضاقت التفريغ بيتأخر."
+}
+]
+},
+"duodenum": {
+"src": "Digestive lecture · page 66 of your file",
+"pairs": [
+{
+"en": "The duodenum is the shortest and widest part of the small intestine.",
+"ar": "أقصر وأوسع جزء، عشان كده هو أول محطة بعد المعدة."
+},
+{
+"en": "It is C-shaped, its concavity faces left, and it contains the head of the pancreas.",
+"ar": "شكله C عشان يستوعب رأس البنكرياس جواه."
+},
+{
+"en": "The C shape lets it receive the head of the pancreas, which is why the pancreatic and biliary secretions empty into it directly.",
+"ar": "وده اللي بيخلي العصارات تصب فيه مباشرة بدل ما تلف حوالين."
+},
+{
+"en": "The hepatopancreatic duct opens on the posteromedial surface of the second part of the duodenum.",
+"ar": "فتحة القناة في الجزء التاني، ودي نقطة مهمة في الترتيب."
+}
+]
+},
+"jejunum": {
+"src": "Digestive lecture · page 66 of your file",
+"pairs": [
+{
+"en": "The jejunum lies above and to the left, and forms the proximal two-fifths of the total length of the small intestine.",
+"ar": "الصائم هو الخُمسين القريبين، يعني أول جزء من الطول الكلي."
+},
+{
+"en": "Its cavity is wide and its wall thick.",
+"ar": "التجويف الواسع والجدار السميك بيدلوا على شغل الامتصاص."
+},
+{
+"en": "The jejunum and ileum together are about 6 metres long, suspended from the posterior abdominal wall by a fold of peritoneum called the mesentery, and they move freely.",
+"ar": "الستة أمتار دول للصائم واللفائفي، ومتعلقين بمساريقا عشان يتحركوا."
+},
+{
+"en": "A note on the numbers: two-fifths and three-fifths are consistent (2/5 + 3/5 = 5/5), but the 6 metres refers to the jejunum and ileum only, not to the duodenum.",
+"ar": "الملف متسق في الكسور، بس الطول بيتكلم عن جزء مش الكل."
+}
+]
+},
+"ascending-colon": {
+"src": "Digestive lecture · pages 66-67 of your file",
+"pairs": [
+{
+"en": "The ascending colon is the part that rises from the caecum on the right side of the abdomen.",
+"ar": "الصاعد هو اللي بيطلع من الأعور على اليمين."
+},
+{
+"en": "The order of the large intestine in the file: caecum, appendix, ascending colon, right colic flexure, transverse colon, left colic flexure, descending colon, sigmoid colon, rectum, anal canal.",
+"ar": "الترتيب ده هو اللي بيتسأل عليه، فحفظه بالشكل مش بالأسماء بس."
+},
+{
+"en": "The whole large intestine carries its three marks: the taeniae coli, the appendices epiploicae and the sacculations.",
+"ar": "التلات علامات دي بتفرّق القولون عن أي جزء تاني."
+}
+]
+},
+"transverse-colon": {
+"src": "Digestive lecture · pages 66-67 of your file",
+"pairs": [
+{
+"en": "The transverse colon crosses the abdomen between the right colic flexure and the left colic flexure.",
+"ar": "المستعرض هو الجزء اللي بيعبر البطن من اليمين للشمال."
+},
+{
+"en": "The two flexures are the points where the direction of the colon changes, and the order follows the shape of the bowel: up on the right (ascending), across (transverse), down on the left.",
+"ar": "الثنيتين هما نقاط تغيير الاتجاه، فمنهم تعرف إنت في أنهي جزء."
+}
+]
+},
+"descending-colon": {
+"src": "Digestive lecture · page 66 of your file",
+"pairs": [
+{
+"en": "The descending colon runs down the left side of the abdomen from the left colic flexure to the sigmoid colon.",
+"ar": "النازل هو اللي بينزل على شمال البطن."
+},
+{
+"en": "The large intestine is about 1.5 metres long, its cavity is wider than the small intestine, and it carries three marks: the taeniae coli, the appendices epiploicae and the sacculations.",
+"ar": "الطول والتجويف والعلامات التلاتة هي اللي بتميز الأمعاء الغليظة."
+}
+]
+},
+"sigmoid-colon": {
+"src": "Digestive lecture · page 67 of your file",
+"pairs": [
+{
+"en": "The sigmoid (pelvic) colon comes after the descending colon and before the rectum.",
+"ar": "السيني بين النازل والمستقيم، وآخر جزء متحرك قبل المستقيم."
+},
+{
+"en": "After it come the rectum and then the anal canal, which opens to the outside through the anus.",
+"ar": "بعد كده المستقيم فالقناة الشرجية اللي بتفتح للخارج."
+},
+{
+"en": "The file says the appendices epiploicae, taeniae and sacculations are absent in the rectum and the appendix, which gives each of them a different shape and feel.",
+"ar": "غياب العلامات دي هو اللي بيدي المستقيم والزائدة شكل مختلف."
+}
+]
+},
+"appendix": {
+"src": "Digestive lecture · page 67 of your file",
+"pairs": [
+{
+"en": "The vermiform appendix varies in length and position, and it opens into the caecum below the opening of the ileum.",
+"ar": "الزائدة بتفتح في الأعور تحت فتحة اللفائفي، ومكانها بيتغير من شخص للتاني."
+},
+{
+"en": "The file says the three marks of the large intestine (taeniae coli, appendices epiploicae and sacculations) are absent in the appendix and the rectum.",
+"ar": "العلامات التلاتة مش موجودة فيها، فشكلها وملمسها مختلف."
+},
+{
+"en": "The caecum itself lies in the lower right abdomen, its lower end is blind, it is continuous with the ascending colon, and it receives the openings of the ileum and the appendix.",
+"ar": "الأعور نهايته مسدودة، وبيستقبل اللفائفي والزائدة."
+}
+]
+},
+"liver": {
+"src": "Digestive lecture · page 68 of your file",
+"pairs": [
+{
+"en": "The liver is a large wedge-shaped organ weighing about 1.5 kg.",
+"ar": "الكبد عضو كبير ووزنه 1.5 كجم، وده اللي بيخليه أكبر غدة في الجسم."
+},
+{
+"en": "It lies in the upper right part of the abdominal cavity, directly under the diaphragm.",
+"ar": "مكانه تحت الحجاب الحاجز على اليمين، فبيتحرك مع النفس."
+},
+{
+"en": "It is made of a large right lobe and a smaller left lobe.",
+"ar": "فص كبير يمين وفص أصغر شمال، والتقسيم ده هو اللي بيتسأل عليه."
+},
+{
+"en": "Its inferior surface has the porta hepatis, where the hepatic artery and the portal vein enter and the common hepatic duct leaves, and it has a fossa that holds the gallbladder.",
+"ar": "سرة الكبد هي الباب اللي منه بيدخل الدم وتخرج القناة."
+},
+{
+"en": "The liver secretes bile through the right and left hepatic ducts, which unite to form the common hepatic duct.",
+"ar": "القناتين بيتحدوا ويكوّنوا القناة المشتركة، ودي أول خط في الجهاز الصفراوي."
+}
+]
+},
+"gallbladder": {
+"src": "Digestive lecture · page 68 of your file",
+"pairs": [
+{
+"en": "The gallbladder is a piriform sac lying in the fossa on the inferior surface of the right lobe of the liver.",
+"ar": "المرارة قاعدها في حفرة على السطح السفلي للفص اليمين."
+},
+{
+"en": "It stores and concentrates the bile secreted by the liver.",
+"ar": "بتخزن الصفرا وتركّزها، يعني بتقلل حجمها وتزود قوتها."
+},
+{
+"en": "Bile leaves it through the cystic duct, which joins the common hepatic duct to form the bile duct.",
+"ar": "خروجها عن طريق القناة المرارية اللي بتتحد مع الكبدية المشتركة."
+},
+{
+"en": "It exists because the liver secretes bile continuously while the body needs large amounts only during a meal, so storing and concentrating it provides ready bile.",
+"ar": "السبب إن الكبد بيفرز على طول والجسم محتاج وقت الأكل بس."
+}
+]
+},
+"pancreas": {
+"src": "Digestive lecture · pages 68-69 of your file",
+"pairs": [
+{
+"en": "The pancreas is a soft, lobulated gland about 12 to 15 cm long.",
+"ar": "غدة طرية مفصصة، وده اللي بيديها شكلها المميز."
+},
+{
+"en": "It lies transversely on the posterior abdominal wall, extending from the duodenum on the right to the spleen on the left, behind the stomach and resting on the left kidney.",
+"ar": "ممتدة عرضيًا من الاثنا عشر للطحال، ورا المعدة."
+},
+{
+"en": "Its parts: head, neck, body and tail.",
+"ar": "رأس وعنق وجسم وذيل، والرأس هو اللي جوه الاثنا عشر."
+},
+{
+"en": "Its endocrine function: it secretes insulin, which lowers blood glucose, and glucagon, which raises it.",
+"ar": "الوظيفة الصماء: هرمونات في الدم بتنظم السكر."
+},
+{
+"en": "Its exocrine function: it produces pancreatic juice with digestive enzymes, released through the pancreatic duct, which joins the bile duct and opens into the duodenum.",
+"ar": "الوظيفة الخارجية: إنزيمات بتوصل للأمعاء عن طريق قناة."
+},
+{
+"en": "The file calls it the only gland in the lecture with two functions: endocrine (hormones into the blood) and exocrine (enzymes into the intestine).",
+"ar": "عشان كده أي سؤال عنه لازم يذكر الوظيفتين."
+}
+]
+},
+"tongue": {
+"src": "Digestive lecture · page 60 of your file",
+"pairs": [
+{
+"en": "The tongue is a muscular organ covered by mucous membrane, made of a tip, a root and a body.",
+"ar": "اللسان عضو عضلي، وده اللي بيخليه يتحرك في كل اتجاه."
+},
+{
+"en": "Its dorsal surface is divided by a V-shaped sulcus terminalis into two parts: the anterior third (oral part), facing upwards, in the oral cavity, rough with lingual papillae; and the posterior third (pharyngeal part), facing backwards, in the oropharynx, smooth and containing the lingual tonsil.",
+"ar": "الميزاب بيقسمه لتلت خشن قدام وتلت أملس ورا."
+},
+{
+"en": "Its ventral surface is smooth and attached to the floor of the mouth by a mucosal fold, the frenulum linguae.",
+"ar": "السطح البطني مربوط بأرضية الفم باللجام."
+},
+{
+"en": "Its muscles: the intrinsic muscles form most of the tongue and change its shape and move its tip and edges, while the extrinsic muscles move the tongue in all directions.",
+"ar": "الداخلية بتغيّر الشكل والخارجية بتحرّكه."
+},
+{
+"en": "Its four functions in the file: chewing, speech, taste and swallowing.",
+"ar": "أربع وظايف، وكلهم بيتسألوا مع بعض."
+}
+]
+},
+"pharynx": {
+"src": "Digestive lecture · page 63 of your file",
+"pairs": [
+{
+"en": "The pharynx is a funnel-shaped muscular tube about 5 inches long.",
+"ar": "البلعوم أنبوبة عضلية قمعية، وده اللي بيخليه ممر مشترك."
+},
+{
+"en": "It lies behind the nasal cavity, the oral cavity and the larynx, in front of the first six cervical vertebrae.",
+"ar": "مكانه ورا الأنف والفم والحنجرة، وقدام أول ست فقرات."
+},
+{
+"en": "It has three parts: the nasopharynx, behind the nasal cavity and above the soft palate, an air passage only, with the pharyngeal tonsil in its upper part and the opening of the Eustachian tube visible in its lower part; the oropharynx, behind the oral cavity and below the soft palate, a passage for food and air together, with the palatine tonsil in its lateral wall; and the laryngopharynx, behind the larynx, a passage for food only.",
+"ar": "كل جزء ليه شغل: الأنفي هوا، والفموي الاتنين، والحنجري أكل."
+},
+{
+"en": "The pharynx must be a shared passage because air and food enter through the same opening.",
+"ar": "المدخل واحد للهوا والأكل، فالممر لازم يكون مشترك."
+}
+]
+},
+"parotid-gland": {
+"src": "Digestive lecture · page 62 of your file",
+"pairs": [
+{
+"en": "The parotid gland is the largest salivary gland.",
+"ar": "النكفية أكبر غدة لعابية، وده اللي بيميزها عن التانيتين."
+},
+{
+"en": "It is wedge-shaped and lies in the depression between the mandible and the sternocleidomastoid muscle, below the external auditory meatus.",
+"ar": "مكانها بين الفك والعضلة القصية الترقوية تحت الصماخ."
+},
+{
+"en": "Its horizontal duct crosses the cheek and opens into the vestibule of the mouth opposite the upper second molar.",
+"ar": "قناتها بتخترق الخد، وفتحتها مقابل الضرس التاني العلوي."
+},
+{
+"en": "Because the parotid duct opens into the vestibule rather than the floor of the mouth, saliva comes out beside the teeth directly.",
+"ar": "عشان كده اللعاب بيخرج جانب الأسنان مش من أرضية الفم."
+}
+]
+},
+"submandibular-gland": {
+"src": "Digestive lecture · page 62 of your file",
+"pairs": [
+{
+"en": "The submandibular gland is about half the size of the parotid.",
+"ar": "حجمها نص النكفية، فمكانها وحجمها بيفرقوها عنها."
+},
+{
+"en": "It lies deep and below the mandible.",
+"ar": "عميقة وتحت الفك السفلي."
+},
+{
+"en": "Its duct opens on the floor of the mouth at the sublingual papilla, next to the frenulum of the tongue.",
+"ar": "قناتها بتفتح جنب لجام اللسان في أرضية الفم."
+}
+]
+},
+"sublingual-gland": {
+"src": "Digestive lecture · page 62 of your file",
+"pairs": [
+{
+"en": "The sublingual gland is the smallest salivary gland.",
+"ar": "أصغر الغدد اللعابية التلاتة."
+},
+{
+"en": "It lies under the mucous membrane of the floor of the mouth and forms the sublingual fold.",
+"ar": "تحت غشاء أرضية الفم، وبتكوّن الثنية تحت اللسانية."
+},
+{
+"en": "It has 12 to 15 small ducts opening into the sublingual fold, and some of them join the submandibular duct.",
+"ar": "قنواتها كتير وصغيرة، وبعضها بينضم لقناة تحت الفك."
+}
+]
+},
+"soft-palate-and-uvula": {
+"src": "Digestive lecture · page 59 of your file",
+"pairs": [
+{
+"en": "The file names the hard and soft palate as the roof of the oral cavity: above, the roof is the hard and soft palate.",
+"ar": "الملف بيحط الحنك الصلب واللين كسقف الفم."
+},
+{
+"en": "The uvula is not mentioned in the lecture at all, and there is no description of the shape of the soft palate or its parts.",
+"ar": "اللهاة مش مذكورة خالص، ولا فيه وصف لشكل الحنك اللين."
+},
+{
+"en": "This structure is drawn in the model; what your digestive lecture gives about it is that it forms the roof of the mouth.",
+"ar": "اللي عندك في محاضرتك: إنه سقف تجويف الفم، وبس."
+}
+]
+}
+}
+},
+"endocrine": {
+"label": "Endocrine lecture",
+"parts": {
+"thyroid-gland": {
+"src": "Endocrine lecture · page 99 of your file",
+"pairs": [
+{
+"en": "The thyroid gland is butterfly-shaped and lies in front of the lower larynx and the upper trachea.",
+"ar": "شكلها فراشة ومكانها على الممر الهوائي، وده اللي بيفسر حركتها."
+},
+{
+"en": "It is made of two pyramidal lobes joined by an isthmus, and it moves with laryngeal movement during swallowing.",
+"ar": "فصين وبرزخ، وبتتحرك مع الحنجرة وقت البلع."
+},
+{
+"en": "It secretes the hormone thyroxine.",
+"ar": "هرمونها الوحيد اللي الملف بيسميه هو الثيروكسين."
+},
+{
+"en": "The file names one hormone for the thyroid and no other.",
+"ar": "الملف مبيذكرش هرمون تاني، فمتحفظش غيره."
+},
+{
+"en": "The file states that it moves with the larynx during swallowing but gives no reason and says nothing about what moves it.",
+"ar": "الملف وصف الحركة من غير تفسير، فمنضيفش تفسير من عندنا."
+}
+]
+},
+"suprarenal-adrenal-glands": {
+"src": "Endocrine lecture · page 99 of your file",
+"pairs": [
+{
+"en": "The suprarenal (adrenal) glands sit on the upper poles of the kidneys.",
+"ar": "مكانهم فوق الكليتين، وده أصل اسمهم فوق الكلوية."
+},
+{
+"en": "Each gland has two parts: the cortex, which secretes cortisone and aldosterone, and the medulla, which secretes adrenaline and noradrenaline.",
+"ar": "قشرة ولب، وكل جزء ليه هرموناته، فمتعاملهمش كوحدة واحدة."
+},
+{
+"en": "The file writes the hormone name as \"cortisone\" and gives no detail on the function of any of them.",
+"ar": "الاسم مكتوب cortisone بالحرف، والملف مش بيشرح وظيفة أي هرمون."
+},
+{
+"en": "The urinary lecture drew the adrenal gland above the kidney without naming it in the text; here the gland has a place and functions.",
+"ar": "المحاضرة دي كملت اللي محاضرة البولي سيبته: الغدة ليها نص ووظايف."
+}
+]
+},
+"pineal-gland": {
+"src": "Endocrine lecture · page 99 of your file",
+"pairs": [],
+"missing": true
+},
+"parathyroid-glands": {
+"src": "Endocrine lecture · page 99 of your file",
+"pairs": [
+{
+"en": "The parathyroid glands are four small yellowish glands embedded in the posterior surface of the thyroid.",
+"ar": "أربع غدد صغيرة ملزوقة في السطح الخلفي للدرقية."
+},
+{
+"en": "They secrete parathyroid hormone (PTH) and regulate calcium and phosphorus metabolism.",
+"ar": "وظيفتها تنظيم الكالسيوم والفوسفور عن طريق هرمونها."
+},
+{
+"en": "Being embedded in the posterior surface of the thyroid means they sit inside or behind the gland itself, not as separate glands elsewhere.",
+"ar": "مكانهم جوه أو ورا الدرقية، فمش غدة منفصلة في مكان تاني."
+}
+]
+},
+"pituitary-gland-hypophysis": {
+"src": "Endocrine lecture · page 99 of your file",
+"pairs": [
+{
+"en": "The pituitary gland is a small gland, about half a gram, lying in a special fossa at the base of the skull beneath the brain.",
+"ar": "غدة نص جرام في حفرة في قاعدة الجمجمة تحت المخ."
+},
+{
+"en": "It secretes multiple hormones that control the other endocrine glands.",
+"ar": "شغلتها إنها بتتحكم في الغدد التانية، مش تنفذ بنفسها."
+},
+{
+"en": "The hormones the file names: thyroid-stimulating hormone (TSH), adrenocorticotropic hormone (ACTH), prolactin and growth hormone.",
+"ar": "الملف بيسمي أربع هرمونات: TSH و ACTH والبرولاكتين وهرمون النمو."
+},
+{
+"en": "The file names the hormones without their functions, and does not say which gland prolactin and growth hormone control; all it establishes is that the pituitary controls other glands.",
+"ar": "الأسماء بس من غير وظايف، فمنضيفش وظايف من برّه الملف."
+}
+]
+}
+}
+},
+"nervous": {
+"label": "Nervous system lecture",
+"parts": {
+"frontal-lobe": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The frontal lobe lies in front of the central sulcus.",
+"ar": "الفص الجبهي هو اللي قدام التلم المركزي، والتلم ده هو الحد اللي بيحدده."
+},
+{
+"en": "It contains the motor area (Area 4), which controls movement of the opposite side of the body.",
+"ar": "فيه المنطقة الحركية، ورقم 4 هو اللي بيتسأل عليه."
+},
+{
+"en": "It contains Broca's area (Area 44), the motor speech area, usually located in the left hemisphere of right-handed individuals.",
+"ar": "منطقة الكلام الحركي جواه، ووجودها في النص الأيسر عند أصحاب اليد اليمين معلومة بتتسأل."
+},
+{
+"en": "The file divides each cerebral hemisphere into four lobes, and each lobe is placed in relation to a named sulcus, so you identify the lobe by its position, not by its name alone.",
+"ar": "كل فص بيتعرف من مكانه بالنسبة لتلم، مش من اسمه بس."
+}
+]
+},
+"parietal-lobe": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The parietal lobe lies behind the central sulcus.",
+"ar": "الجداري هو اللي ورا التلم المركزي، مقابل للجبهي."
+},
+{
+"en": "It contains the main sensory area (Areas 3, 1, 2), which receives sensory input from the opposite side of the body.",
+"ar": "المنطقة الحسية أرقامها 3 و1 و2، وبتستقبل الإحساس من الناحية المقابلة."
+},
+{
+"en": "The motor and sensory areas both work on the opposite side of the body: the right hemisphere controls the left side and the reverse.",
+"ar": "التقاطع ده معناه إن نص المخ بيخدم نص الجسم المقابل."
+}
+]
+},
+"temporal-lobe": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The temporal lobe lies below the lateral sulcus.",
+"ar": "الصدغي تحت التلم الجانبي، والتلم ده هو الحد بتاعه."
+},
+{
+"en": "It contains the auditory area (Areas 41, 42), responsible for hearing.",
+"ar": "المنطقة السمعية 41 و42، ووظيفتها السمع."
+},
+{
+"en": "The occipital lobe lies behind the parietal and temporal lobes, so the temporal lobe sits between them.",
+"ar": "القذالي ورا الجداري والصدغي، فالصدغي في النص بينهم."
+}
+]
+},
+"occipital-lobe": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The occipital lobe lies behind the parietal and temporal lobes.",
+"ar": "القذالي هو آخر فص من ورا."
+},
+{
+"en": "It contains the visual area (Areas 17, 18, 19), responsible for vision.",
+"ar": "المنطقة البصرية 17 و18 و19، ووظيفتها الإبصار."
+},
+{
+"en": "The figure on page 107 carries extra areas (prefrontal association, gustatory, olfactory and sensory association), and the text names none of them, so the list to study is the one in the text.",
+"ar": "الشكل فيه مناطق زيادة مش في النص، فالقايمة اللي تذاكرها هي بتاعة النص."
+}
+]
+},
+"limbic-lobe": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [],
+"missing": true
+},
+"hippocampus": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [],
+"missing": true
+},
+"corpus-callosum": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [],
+"missing": true
+},
+"white-matter-of-the-cerebrum": {
+"src": "Nervous system lecture · page 106 of your file",
+"pairs": [],
+"missing": true
+},
+"lateral-ventricle": {
+"src": "Nervous system lecture · page 109 of your file",
+"pairs": [
+{
+"en": "There are two lateral ventricles, one in each cerebral hemisphere.",
+"ar": "بطين في كل نصف، يعني تجويفين جانبين."
+},
+{
+"en": "They are among the wide cavities called the ventricles.",
+"ar": "التجاويف الواسعة اسمها بطينات، ودي أولهم."
+},
+{
+"en": "These cavities are fluid-filled, and the file says they help protect and nourish neural tissues.",
+"ar": "السائل اللي جواها بيحمي ويغذي الأنسجة العصبية."
+},
+{
+"en": "The count in the file: two lateral ventricles, a third and a fourth, so four wide cavities, plus two narrow central canals.",
+"ar": "العدد الكلي: أربع تجاويف واسعة وقناتين ضيقتين."
+}
+]
+},
+"third-ventricle": {
+"src": "Nervous system lecture · page 109 of your file",
+"pairs": [
+{
+"en": "The third ventricle lies in the diencephalon.",
+"ar": "مكانه في الدماغ البيني، فمكانه بيتبع الجزء اللي جواه."
+},
+{
+"en": "It is one of the ventricles, the wide fluid-filled cavities, with the two lateral ventricles and the fourth.",
+"ar": "هو واحد من التجاويف الواسعة اللي فيها سائل."
+},
+{
+"en": "The position of each cavity follows the part it lies in: the third in the diencephalon and the fourth in the hindbrain.",
+"ar": "القاعدة: كل تجويف في الجزء اللي بيحويه."
+}
+]
+},
+"fourth-ventricle": {
+"src": "Nervous system lecture · page 109 of your file",
+"pairs": [
+{
+"en": "The fourth ventricle lies in the hindbrain, with the pons, medulla oblongata and cerebellum.",
+"ar": "الرابع في المخ الخلفي، مع الجسر والنخاع والمخيخ."
+},
+{
+"en": "It is the last of the wide ventricles, followed by the narrow central canals: the central canal of the midbrain (the aqueduct of Sylvius) and the central canal of the spinal cord and the lower half of the medulla.",
+"ar": "آخر البطينات الواسعة، وبعده القنوات الضيقة زي قناة سيلفيوس."
+},
+{
+"en": "The fluid in these cavities is the same fluid that circulates in the subarachnoid space.",
+"ar": "نفس السائل بيدور في التجاويف والفراغ تحت العنكبوتية."
+}
+]
+},
+"basal-ganglia": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [],
+"missing": true
+},
+"thalamus": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The thalamus is one of the parts of the diencephalon, and with the hypothalamus it is among its most notable parts.",
+"ar": "الثلاموس من أجزاء الدماغ البيني، ومن أشهرهم مع الوطاء."
+},
+{
+"en": "The diencephalon consists of five parts, but the file names only two of them, the thalamus and the hypothalamus, and calls them the most notable; the other three are not mentioned at all.",
+"ar": "الملف بيقول خمسة أجزاء وبيسمي اتنين بس، فالباقي مش مطلوب منك."
+},
+{
+"en": "The diencephalon itself is part of the forebrain, with the two cerebral hemispheres.",
+"ar": "الدماغ البيني نفسه جزء من المخ الأمامي."
+}
+]
+},
+"hypothalamus": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The hypothalamus is one of the five parts of the diencephalon, and with the thalamus it is among its most notable parts.",
+"ar": "الوطاء من الخمسة، ومع الثلاموس أشهرهم."
+},
+{
+"en": "The file says the diencephalon has five parts but names only two, so there is no further detail on the hypothalamus in the lecture.",
+"ar": "مفيش تفاصيل عنه في المحاضرة، الاسم بس."
+},
+{
+"en": "The hypothalamus was drawn in the endocrine figure in lecture 7 without being named in that text; here it is named as part of the diencephalon.",
+"ar": "كان مرسوم في شكل الغدد الصماء، وهنا بقى مذكور بالاسم."
+}
+]
+},
+"cerebellum": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The cerebellum is part of the hindbrain, with the pons and the medulla oblongata.",
+"ar": "المخيخ من المخ الخلفي، ومعاه الجسر والنخاع."
+},
+{
+"en": "The file makes clear that the cerebellum is in the hindbrain only and is not part of the brain stem in its list.",
+"ar": "مهم: المخيخ مش من جذع المخ في قايمة الملف."
+},
+{
+"en": "The brain stem consists of three parts in order: midbrain, pons, medulla oblongata.",
+"ar": "جذع المخ تلاتة بالترتيب: متوسط فجسر فنخاع."
+},
+{
+"en": "The lecture does not describe the function of the cerebellum; it is named as part of the division only.",
+"ar": "وظيفته مش مذكورة، فهو مذكور كجزء من التقسيم بس."
+}
+]
+},
+"pons": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [
+{
+"en": "The pons is the second part of the brain stem in the order the file gives: midbrain, then pons, then medulla oblongata.",
+"ar": "الجسر هو التاني في الجذع، بين المتوسط والنخاع."
+},
+{
+"en": "The pons is also part of the hindbrain, with the medulla oblongata and the cerebellum.",
+"ar": "وهو كمان من المخ الخلفي مع النخاع والمخيخ."
+},
+{
+"en": "The file connects them: the brain stem contains the pons and the medulla, and both are among the places it lists as attachment sites of the cranial nerves.",
+"ar": "الجسر والنخاع من أماكن اتصال الأعصاب القحفية، فإصابتهم بتمس أعصاب كتير."
+}
+]
+},
+"medulla-oblongata": {
+"src": "Nervous system lecture · pages 107-109 of your file",
+"pairs": [
+{
+"en": "The medulla oblongata is the third and last part of the brain stem, and part of the hindbrain with the pons and the cerebellum.",
+"ar": "النخاع المستطيل آخر جزء في الجذع، وقبل الحبل الشوكي."
+},
+{
+"en": "The central canal of the lower half of the medulla is one of the narrow cavities of the central nervous system, with the central canal of the spinal cord.",
+"ar": "قناته المركزية من التجاويف الضيقة، ومعاها قناة الحبل الشوكي."
+},
+{
+"en": "The brain stem contains the pons and the medulla, and both are listed as attachment sites of the cranial nerves.",
+"ar": "ومن أماكن اتصال الأعصاب القحفية زي الجسر."
+}
+]
+},
+"midbrain": {
+"src": "Nervous system lecture · pages 107-109 of your file",
+"pairs": [
+{
+"en": "The midbrain is named as a part on its own in the large division of the brain, and it is also the first part of the brain stem (midbrain, then pons, then medulla oblongata).",
+"ar": "المتوسط مذكور مرتين: جزء لوحده، وأول جزء في الجذع."
+},
+{
+"en": "So it is a part in the division and a part of the stem at the same time; that is not a contradiction, the same part is counted from two sides.",
+"ar": "ده مش تعارض، هو نفس الجزء بيتعدّ من ناحيتين."
+},
+{
+"en": "It contains the central canal of the midbrain, also called the aqueduct of Sylvius, one of the narrow cavities.",
+"ar": "فيه قناة سيلفيوس، وهي من التجاويف الضيقة."
+}
+]
+},
+"optic-chiasm-and-tract": {
+"src": "Nervous system lecture · page 107 of your file",
+"pairs": [],
+"missing": true
+}
+}
+}
+}

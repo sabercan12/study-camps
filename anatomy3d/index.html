@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e12">
 <meta name="robots" content="noindex">
-<title>أناتومي 3D</title>
+<title>أناتومي 3D — نسخة تجريبية</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="info.css">
 <style>
 body.embed-hide .top{display:none}
 </style>
@@ -19,7 +20,7 @@ body.embed-hide .top{display:none}
     <span class="logo" aria-hidden="true"></span>
     <div class="brand-text">
       <h1>أناتومي 3D</h1>
-      <p>دوّر، كبّر، واضغط على أي جزء تشوف اسمه بالعربي والإنجليزي</p>
+      <p>نسخة تجريبية · دوّر، كبّر، واضغط على أي جزء: جملة جملة، بالإنجليزي وتوضيح بالمصري</p>
     </div>
   </div>
 </header>
@@ -52,6 +53,7 @@ body.embed-hide .top{display:none}
   <div class="grab" aria-hidden="true"></div>
   <h2 id="part-ar">—</h2>
   <p id="part-en">—</p>
+  <div id="info" class="info" hidden></div>
   <div class="sheet-actions">
     <button id="btn-isolate" type="button">اعزل الجزء</button>
     <button id="btn-close" type="button" class="ghost">قفل</button>
@@ -79,6 +81,7 @@ body.embed-hide .top{display:none}
       <li>تحويل النماذج لصيغة glTF مضغوطة: نسخة <a href="https://jez237.com/demos/anatomy-studio/" target="_blank" rel="noopener">anatomy-studio</a> من Z-Anatomy (CC BY-SA 4.0).</li>
       <li>النسخة اللي هنا: جزء من الأجزاء فقط، مخفّضة التفاصيل وبأسماء عربية وإنجليزية، ومنشورة تحت نفس الترخيص <b>CC BY-SA 4.0</b>.</li>
     </ul>
+    <p>الكلام اللي بيظهر لما تدوس على أي جزء مأخوذ من محاضرات ملفك الثمانية زي ما هي. ولو الجزء مش مذكور في محاضراتك، الشيت بيقول كده صريح بدل ما يكمّل من برّه الملف.</p>
     <p class="warn">مش مستخدمين في النسخة دي: الكلية (نموذجها الأصلي CC BY-NC) ولا الجهاز التناسلي (المتاح منه نموذج ذكر فقط).</p>
     <p class="fine">النماذج مرجع تعليمي مبسّط، مش بديل عن الشرائح ولا الأطلس الكامل.</p>
   </div>
@@ -86,9 +89,10 @@ body.embed-hide .top{display:none}
 
 <footer class="foot">
   <button id="btn-about" type="button">مصادر النماذج والتراخيص</button>
-  <span id="build" class="build">v1</span>
+  <span id="build" class="build">v4</span>
 </footer>
 
 <script type="module" src="app.js"></script>
+<script type="module" src="info.js"></script>
 </body>
 </html>

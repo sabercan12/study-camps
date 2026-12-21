@@ -1,0 +1,20 @@
+/* شيت الجزء: جملة إنجليزي + توضيح بالمصري تحت كل جملة */
+.sheet.up{max-height:min(66vh,580px);display:flex;flex-direction:column}
+.sheet h2,.sheet #part-en{flex:0 0 auto}
+.info{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  margin:2px 0 12px;padding-inline-end:2px;overscroll-behavior:contain}
+.info p{margin:0}
+.info .src{margin:0 0 12px;font-size:11.5px;line-height:1.6;color:var(--ink-3);
+  display:flex;align-items:center;gap:6px;direction:ltr;text-align:left}
+.info .src::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.info .badge{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:#e9c98b;
+  background:rgba(231,182,92,.08);border:1px solid rgba(231,182,92,.28);border-radius:12px;
+  padding:9px 11px;text-align:right}
+.info .badge b{display:block;direction:ltr;text-align:left;font-weight:500;color:#f0d9a8}
+.info .pair{display:flex;gap:8px;margin:0 0 14px;align-items:flex-start}
+.info .pair .n{flex:0 0 auto;width:18px;height:18px;border-radius:6px;margin-top:2px;
+  background:rgba(231,182,92,.14);color:var(--accent);font-size:10.5px;line-height:18px;text-align:center}
+.info .pair-body{flex:1 1 auto;min-width:0}
+.info .pair .en{direction:ltr;text-align:left;font-size:14px;line-height:1.6;color:#e8eef5;margin:0 0 5px}
+.info .pair .ar{direction:rtl;text-align:right;font-size:13.5px;line-height:1.85;color:#b7c2cf;margin:0}
+.sheet-actions{flex:0 0 auto}
