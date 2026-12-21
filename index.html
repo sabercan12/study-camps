@@ -250,6 +250,7 @@
       .sz-quiz-note{display:block;margin:4px 0 0;font-size:12px;line-height:1.6;color:#0f5132;opacity:.85}
       .sz-q-note{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f1f7f3;border:1px solid #cfe3d6;font-size:12px;line-height:1.7;color:#14532d}
       .sz-qbank-pdfs a.sz-sum-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:12px;background:#0f5132;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:0}
+      .sz-q-why bdi{unicode-bidi:isolate}
       .sz-q-why.is-wrong{background:#fff6f5;border-color:#f0cfcb;color:#7a2b23}
       .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       body.sz-sec-open{overflow:hidden}
@@ -472,7 +473,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v538';
+        var SZ_BUILD = 'camps-v539';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1043,6 +1044,11 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             if (s2 && s2.code) return s2.code;
           } catch (e) {}
           return '';
+        }
+        function szBidi(txt) {
+          var s = String(txt == null ? '' : txt);
+          s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return s.replace(/([A-Za-z][A-Za-z0-9'\u2019\-]*(?:[ ,.;:()\/&+\-]+[A-Za-z0-9'\u2019\-]+)*)/g, '<bdi dir="ltr">$1</bdi>');
         }
         function paintWm(v) { /* اتشال خلاص: مفيش علامة مائية في أي عرض */ return; }
         function openSummary(it) {
@@ -1666,13 +1672,13 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               if (typeof his === 'number' && his !== q.a && q.wo && q.wo[his]) {
                 var wp2 = el('div', 'sz-q-why is-wrong');
                 wp2.setAttribute('dir', 'rtl');
-                wp2.textContent = 'ليه اختيارك غلط: ' + q.wo[his];
+                wp2.innerHTML = szBidi('ليه اختيارك غلط: ' + q.wo[his]);
                 c.appendChild(wp2);
               }
               if (q.why) {
                 var why = el('div', 'sz-q-why' + (String(q.why).indexOf('مش موجود في الشرح') === 0 ? ' is-none' : ''));
                 why.setAttribute('dir', 'rtl');
-                why.textContent = q.why;
+                why.innerHTML = szBidi(q.why);
                 c.appendChild(why);
               }
               b.appendChild(c);
@@ -1782,13 +1788,13 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               if (!right && q.wo && q.wo[i]) {
                 var wp = el('div', 'sz-q-why is-wrong');
                 wp.setAttribute('dir', 'rtl');
-                wp.textContent = 'ليه اختيارك غلط: ' + q.wo[i];
+                wp.innerHTML = szBidi('ليه اختيارك غلط: ' + q.wo[i]);
                 card.appendChild(wp);
               }
               if (q.why) {
                 var why = el('div', 'sz-q-why' + (String(q.why).indexOf('مش موجود في الشرح') === 0 ? ' is-none' : ''));
                 why.setAttribute('dir', 'rtl');
-                why.textContent = q.why;
+                why.innerHTML = szBidi(q.why);
                 card.appendChild(why);
               }
               if (right && quiz === -2) {
@@ -5447,7 +5453,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (q.why) {
         var why = el('div', 'sz-q-why');
         why.setAttribute('dir', 'rtl');
-        why.textContent = q.why;
+        why.innerHTML = szBidi(q.why);
         c.appendChild(why);
       }
       if (refresh) refresh();
