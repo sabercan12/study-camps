@@ -473,7 +473,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v585';
+        var SZ_BUILD = 'camps-v586';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6510,12 +6510,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return { days: days, items: items, subs: subs, mixed: true };
       }
     }
-    var at = 0;
-    for (i = 0; i < total && at < items.length; i++) {
-      var take = Math.ceil((items.length - at) / (total - i));
-      for (var j = 0; j < take && at < items.length; j++) days[i].list.push(items[at++]);
-    }
-    return { days: days, items: items, subs: subs };
+    /* توزيع مخلوط: كل يوم بياخد من كل المواد، والأعداد متساوية (10/10/10/10/10/9) */
+    var groups2 = idx.map(function (si) { return items.filter(function (it) { return it.si === si; }); });
+    var order2 = groups2.map(function (g, k) { return k; }).sort(function (a, b) { return (groups2[b].length - groups2[a].length) || (a - b); });
+    var load2 = [], used2 = [];
+    for (i = 0; i < total; i++) { load2.push(0); used2.push({}); }
+    order2.forEach(function (k) {
+      groups2[k].forEach(function (it) {
+        var bd = -1, bl = 0, bh = 0;
+        for (var d2 = 0; d2 < total; d2++) {
+          var has2 = used2[d2][k] || 0;
+          if (bd < 0 || load2[d2] < bl || (load2[d2] === bl && ((has2 ? 1 : 0) < (bh ? 1 : 0) || ((has2 ? 1 : 0) === (bh ? 1 : 0) && has2 < bh)))) { bd = d2; bl = load2[d2]; bh = has2; }
+        }
+        days[bd].list.push(it); load2[bd]++; used2[bd][k] = (used2[bd][k] || 0) + 1;
+      });
+    });
+    /* جوه اليوم الواحد: المواد بالتبادل بدل ما تيجي بلوكات ورا بعض */
+    days.forEach(function (day) {
+      var bySub = {}, seq = [];
+      day.list.forEach(function (it) { if (!bySub[it.si]) { bySub[it.si] = []; seq.push(it.si); } bySub[it.si].push(it); });
+      var out = [], more = true;
+      while (more) {
+        more = false;
+        seq.forEach(function (si) { if (bySub[si].length) { out.push(bySub[si].shift()); more = true; } });
+      }
+      day.list = out;
+    });
+    return { days: days, items: items, subs: subs, mixed: true };
   }
   var DONEKEY = 'camps2.done.v1';
   function doneAll() { return js(DONEKEY) || {}; }
