@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v525';
+        var SZ_BUILD = 'camps-v526';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -871,7 +871,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             var n = s.items.length;
             txt.appendChild(el('span', 'sz-subj-sub',
-              (s.code ? s.code + ' \u00b7 ' : '') + arNum(n) + (n === 1 ? ' ملخص' : ' ملخصات')));
+              (s.code ? s.code + ' \u00b7 ' : '') + (s.unit ? arNum(n) + ' ' + s.unit : arNum(n) + (n === 1 ? ' ملخص' : ' ملخصات'))));
             top.appendChild(txt);
             top.appendChild(el('span', 'sz-subj-go', '\u2039'));
             card.appendChild(top);
