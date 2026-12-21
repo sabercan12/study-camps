@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v534';
+        var SZ_BUILD = 'camps-v535';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6902,7 +6902,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     visitN = n;
     return n;
   }
-  function shouldShow() { return visits() >= 2 && !answered(); }
+  var USE = 'camps3.fbq.use.v1';
+  var useLast = null;
+  function usedMs() { return parseInt(ls(USE) || '0', 10) || 0; }
+  function addUse() {
+    var now = Date.now();
+    var vis = (document.visibilityState !== 'hidden');
+    if (vis && useLast && (now - useLast) < 15000) lss(USE, String(usedMs() + (now - useLast)));
+    useLast = vis ? now : null;
+  }
+  try {
+    document.addEventListener('visibilitychange', addUse);
+    setInterval(addUse, 4000);
+    addUse();
+  } catch (e) {}
+  function shouldShow() { return usedMs() >= 300000 && !answered(); }
 
   function start() {
     flush();
