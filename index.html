@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v601';
+        var SZ_BUILD = 'camps-v602';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1157,7 +1157,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           loadState = 'loading';
           fetch(DATA_URL, { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-            .then(function (j) { data = j; loadState = 'ok'; var f = pending; pending = null; cb(); if (f && f !== cb) f(); })
+            .then(function (j) { data = j; loadState = 'ok'; loadModels(function () {}); var f = pending; pending = null; cb(); if (f && f !== cb) f(); })
             .catch(function () { loadState = 'error'; var f = pending; pending = null; cb(); if (f && f !== cb) f(); });
         }
 
@@ -1174,7 +1174,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             loadData(function () { if (openKey === 'bank') renderBank(); });
             return;
           }
-          if (level === 3) renderExamView(b);
+          if (level === 4) renderModel(b);
+          else if (level === 3) renderExamView(b);
           else if (level === 2) renderQuiz(b);
           else if (level === 1) renderQuizList(b);
           else renderBankHome(b);
@@ -1257,6 +1258,128 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           try { history.pushState({ szSec: 'bank', level: 2, quiz: i, si: si }, '', '#/bank/s' + si + '/q' + i); } catch (e) {}
           render();
         }
+        var MODELS = null, MODELS_STATE = 0, modelIdx = -1;
+        function loadModels(cb) {
+          if (MODELS_STATE === 2) return cb && cb();
+          if (MODELS_STATE === 1) { if (cb) setTimeout(function () { cb(); }, 200); return; }
+          MODELS_STATE = 1;
+          fetch('assets/models.json', { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (j) { MODELS = (j && j.models) || []; MODELS_STATE = 2; if (cb) cb(); })
+            .catch(function () { MODELS = []; MODELS_STATE = 2; if (cb) cb(); });
+        }
+        function openModel(k) {
+          level = 4; modelIdx = k;
+          try { history.pushState({ szSec: 'bank', level: 4, model: k, si: si }, '', '#/bank/s' + si + '/m' + k); } catch (e) {}
+          render();
+        }
+        function modelHead(b, txt, sub) {
+          var h = el('div', 'sz-quiz');
+          h.appendChild(el('strong', 'sz-quiz-name', txt));
+          if (sub) h.appendChild(el('span', 'sz-quiz-count', sub));
+          b.appendChild(h);
+          return h;
+        }
+        function modelMcqCard(q, num) {
+          var card = el('div', 'sz-q');
+          var head = el('div', 'sz-q-head');
+          head.appendChild(el('span', 'sz-q-n', arNum(num)));
+          head.appendChild(el('span', 'sz-ex-meta', '١ درجة'));
+          card.appendChild(head);
+          var t = el('p', 'sz-q-t', q.t);
+          t.setAttribute('dir', 'ltr');
+          card.appendChild(t);
+          var opts = el('div', 'sz-opts');
+          var why = null;
+          var chosen = -1;
+          q.o.forEach(function (txt, i) {
+            var row = el('button', 'sz-opt');
+            row.type = 'button';
+            row.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
+            var rt = el('span', 'sz-opt-t', txt);
+            rt.setAttribute('dir', 'ltr');
+            row.appendChild(rt);
+            row.addEventListener('click', function () {
+              if (chosen >= 0) return;
+              chosen = i;
+              var ok = i === q.a;
+              row.classList.add(ok ? 'is-ok' : 'is-no');
+              if (!ok) { var right = opts.children[q.a]; if (right) right.classList.add('is-ok'); }
+              if (why) {
+                var line = el('div', 'sz-q-ans');
+                line.appendChild(el('span', 'sz-q-ans-l' + (ok ? ' is-ok' : ' is-no'), ok ? '\u2713 صح' : '\u2717 غلط'));
+                var val = el('span', 'sz-q-ans-v', 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+                val.setAttribute('dir', 'rtl');
+                line.appendChild(val);
+                why.appendChild(line);
+                if (q.wo && q.wo[i]) { var wl = el('div', 'sz-q-why', q.wo[i]); wl.setAttribute('dir', 'rtl'); why.appendChild(wl); }
+                if (q.why) { var w2 = el('div', 'sz-q-why', q.why); w2.setAttribute('dir', 'rtl'); why.appendChild(w2); }
+                why.hidden = false;
+              }
+            });
+            opts.appendChild(row);
+          });
+          card.appendChild(opts);
+          why = el('div', null); why.hidden = true; card.appendChild(why);
+          return card;
+        }
+        function renderModel(b) {
+          var mo = MODELS && MODELS[modelIdx];
+          setTitle(mo ? mo.title : 'نموذج');
+          if (!mo) { b.appendChild(emptyCard('\u2753', 'النموذج مش موجود', 'ارجع وافتح النموذج تاني.')); return; }
+          var head = el('div', 'sz-quiz');
+          head.appendChild(el('strong', 'sz-quiz-name', mo.title));
+          head.appendChild(el('span', 'sz-quiz-count', arNum(mo.total) + ' درجة'));
+          head.appendChild(el('span', 'sz-mist-sub', '٦٠٪ موضوعي (MCQ & Matching) · ٤٠٪ مقالي (Enumerate · Scientific term · Compare)'));
+          b.appendChild(head);
+          (mo.sections || []).forEach(function (sec) {
+            modelHead(b, sec.name, arNum(sec.marks) + ' درجة');
+            if (sec.mcq) {
+              modelHead(b, 'اختيار من متعدد', arNum(sec.mcq.marks) + ' درجة · ' + arNum(sec.mcq.items.length) + ' سؤال');
+              sec.mcq.items.forEach(function (q, i) { b.appendChild(modelMcqCard(q, i + 1)); });
+            }
+            if (sec.matching) {
+              modelHead(b, 'Matching', arNum(sec.matching.marks) + ' درجة');
+              var wrap = el('div', 'sz-q');
+              wrap.appendChild(el('p', 'sz-ex-note', 'وصّل المصطلح بمعناه الصح.'));
+              var rowsBox = el('div', null); rowsBox.hidden = true;
+              sec.matching.items.forEach(function (it, i) {
+                var line = el('p', 'sz-ex-meta', arNum(i + 1) + '. ' + it.q + '  \u2190  ' + it.a);
+                line.setAttribute('dir', 'ltr');
+                rowsBox.appendChild(line);
+              });
+              var btn = el('button', 'sz-ex-btn', 'أظهر الإجابات');
+              btn.type = 'button';
+              btn.addEventListener('click', function () { rowsBox.hidden = !rowsBox.hidden; btn.textContent = rowsBox.hidden ? 'أظهر الإجابات' : 'اخفِ الإجابات'; });
+              wrap.appendChild(btn); wrap.appendChild(rowsBox);
+              b.appendChild(wrap);
+            }
+            if (sec.essays) {
+              modelHead(b, 'أسئلة مقالية', arNum(sec.marks) + ' درجة');
+              sec.essays.forEach(function (e, i) {
+                var card = el('div', 'sz-q');
+                var h = el('div', 'sz-q-head');
+                h.appendChild(el('span', 'sz-q-n', arNum(i + 1)));
+                h.appendChild(el('span', 'sz-ex-meta', e.type + ' \u00b7 ' + arNum(e.marks) + ' درجة'));
+                card.appendChild(h);
+                var t = el('p', 'sz-q-t', e.q);
+                t.setAttribute('dir', 'ltr');
+                card.appendChild(t);
+                var note = el('div', 'sz-q-na'); note.hidden = true;
+                note.setAttribute('dir', 'rtl');
+                note.appendChild(el('div', null, 'الإجابة النموذجية:'));
+                var body = el('div', null, e.ans);
+                body.setAttribute('dir', 'ltr'); body.style.textAlign = 'left';
+                note.appendChild(body);
+                var btn2 = el('button', 'sz-ex-btn', 'أظهر الإجابة النموذجية');
+                btn2.type = 'button';
+                btn2.addEventListener('click', function () { note.hidden = !note.hidden; btn2.textContent = note.hidden ? 'أظهر الإجابة النموذجية' : 'اخفِ الإجابة'; });
+                card.appendChild(btn2); card.appendChild(note);
+                b.appendChild(card);
+              });
+            }
+          });
+        }
         /* فتح كويز محاضرة من بره القسم: زرار "امتحن نفسك" جوه الملخص. */
         window.__szLecQuiz = function (subjectId, quizIndex) {
           loadData(function () {
@@ -1326,6 +1449,29 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               pl.appendChild(a);
             });
             b.appendChild(pl);
+          }
+          if (MODELS && MODELS.length) {
+            var mine = MODELS.filter(function (m) { return !m.subject || m.subject === subj().id; });
+            if (mine.length) {
+              var mh2 = el('div', 'sz-quiz');
+              mh2.appendChild(el('strong', 'sz-quiz-name', '\uD83D\uDCDD نماذج امتحانات شاملة'));
+              mh2.appendChild(el('span', 'sz-quiz-count', arNum(mine.length)));
+              mh2.appendChild(el('span', 'sz-mist-sub', 'كل نموذج ١٠٠ درجة: ٦٠ موضوعي + ٤٠ مقالي'));
+              b.appendChild(mh2);
+              var mlist = el('div', 'sz-quizlist');
+              mine.forEach(function (mo, k) {
+                var row = el('button', 'sz-quiz');
+                row.type = 'button';
+                var h = el('div', 'sz-quiz-head');
+                h.appendChild(el('strong', 'sz-quiz-name', mo.title));
+                h.appendChild(el('span', 'sz-quiz-count', arNum(mo.total)));
+                row.appendChild(h);
+                row.appendChild(el('span', 'sz-quiz-prog-t', '٦٠ موضوعي · ٤٠ مقالي · افتح النموذج'));
+                row.addEventListener('click', function () { openModel(k); });
+                mlist.appendChild(row);
+              });
+              b.appendChild(mlist);
+            }
           }
           var list = el('div', 'sz-quizlist');
           qs.forEach(function (q, i) {
