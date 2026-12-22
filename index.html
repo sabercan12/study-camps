@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v614';
+        var SZ_BUILD = 'camps-v615';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1334,25 +1334,57 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           b.appendChild(head);
           (mo.sections || []).forEach(function (sec) {
             modelHead(b, sec.name, arNum(sec.marks) + ' درجة');
-            if (sec.mcq) {
-              modelHead(b, 'اختيار من متعدد', arNum(sec.mcq.marks) + ' درجة · ' + arNum(sec.mcq.items.length) + ' سؤال');
-              sec.mcq.items.forEach(function (q, i) { b.appendChild(modelMcqCard(q, i + 1)); });
-            }
-            if (sec.matching) {
-              modelHead(b, 'Matching', arNum(sec.matching.marks) + ' درجة');
-              var wrap = el('div', 'sz-q');
-              wrap.appendChild(el('p', 'sz-ex-note', 'وصّل المصطلح بمعناه الصح.'));
-              var rowsBox = el('div', null); rowsBox.hidden = true;
+                        if (sec.matching) {
+              var mw = el('div', 'sz-q');
+              mw.id = 'sz-model-matching';
+              var mh = el('div', 'sz-quiz-head');
+              mh.appendChild(el('strong', 'sz-quiz-name', '\uD83D\uDD17 التوصيل (Matching)'));
+              mh.appendChild(el('span', 'sz-quiz-count', arNum(sec.matching.marks) + ' درجة'));
+              mw.appendChild(mh);
+              mw.appendChild(el('p', 'sz-ex-note', 'العمود الأول: المصطلحات بالأرقام. العمود التاني: التعريفات بالحروف. وصّل كل رقم بالحرف اللي يقابله.'));
+              var grid = el('div', null);
+              grid.style.display = 'grid';
+              grid.style.gridTemplateColumns = '1fr 1fr';
+              grid.style.gap = '10px';
+              grid.style.alignItems = 'start';
+              var colA = el('div', null), colB = el('div', null);
+              colA.appendChild(el('p', 'sz-ex-note', 'المصطلحات'));
+              colB.appendChild(el('p', 'sz-ex-note', 'التعريفات'));
+              var LET = ['A','B','C','D','E','F','G','H','I','J'];
+              var ord = sec.matching.defOrder || sec.matching.items.map(function (_, i) { return i; });
               sec.matching.items.forEach(function (it, i) {
-                var line = el('p', 'sz-ex-meta', arNum(i + 1) + '. ' + it.q + '  \u2190  ' + it.a);
-                line.setAttribute('dir', 'ltr');
-                rowsBox.appendChild(line);
+                var pa = el('p', 'sz-ex-meta', arNum(i + 1) + '. ' + it.q);
+                pa.setAttribute('dir', 'ltr'); pa.style.textAlign = 'left';
+                colA.appendChild(pa);
               });
-              var btn = el('button', 'sz-ex-btn', 'أظهر الإجابات');
+              ord.forEach(function (di, k) {
+                var it = sec.matching.items[di];
+                var pb = el('p', 'sz-ex-meta', LET[k] + '. ' + it.a);
+                pb.setAttribute('dir', 'ltr'); pb.style.textAlign = 'left';
+                colB.appendChild(pb);
+              });
+              grid.appendChild(colA); grid.appendChild(colB);
+              mw.appendChild(grid);
+              var key = el('div', null); key.hidden = true;
+              var pairs = ord.map(function (di, k) { return arNum(di + 1) + ' \u2190 ' + LET[k]; }).join('   \u00b7   ');
+              var kp = el('p', 'sz-q-ans-v', 'الإجابة: ' + pairs);
+              kp.setAttribute('dir', 'rtl');
+              key.appendChild(kp);
+              var btn = el('button', 'sz-ex-btn', 'أظهر إجابة التوصيل');
               btn.type = 'button';
-              btn.addEventListener('click', function () { rowsBox.hidden = !rowsBox.hidden; btn.textContent = rowsBox.hidden ? 'أظهر الإجابات' : 'اخفِ الإجابات'; });
-              wrap.appendChild(btn); wrap.appendChild(rowsBox);
-              b.appendChild(wrap);
+              btn.addEventListener('click', function () { key.hidden = !key.hidden; btn.textContent = key.hidden ? 'أظهر إجابة التوصيل' : 'اخفِ الإجابة'; });
+              mw.appendChild(btn); mw.appendChild(key);
+              b.appendChild(mw);
+            }
+            if (sec.mcq) {
+              var mc = el('div', 'sz-q');
+              mc.id = 'sz-model-mcq';
+              var mch = el('div', 'sz-quiz-head');
+              mch.appendChild(el('strong', 'sz-quiz-name', '\u270D\uFE0F اختيار من متعدد (MCQ)'));
+              mch.appendChild(el('span', 'sz-quiz-count', arNum(sec.mcq.marks) + ' درجة \u00b7 ' + arNum(sec.mcq.items.length) + ' سؤال'));
+              mc.appendChild(mch);
+              b.appendChild(mc);
+              sec.mcq.items.forEach(function (q, i) { b.appendChild(modelMcqCard(q, i + 1)); });
             }
             if (sec.essays) {
               modelHead(b, 'أسئلة مقالية', arNum(sec.marks) + ' درجة');
