@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v615';
+        var SZ_BUILD = 'camps-v616';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1330,7 +1330,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           var head = el('div', 'sz-quiz');
           head.appendChild(el('strong', 'sz-quiz-name', mo.title));
           head.appendChild(el('span', 'sz-quiz-count', arNum(mo.total) + ' درجة'));
-          head.appendChild(el('span', 'sz-mist-sub', '٦٠٪ موضوعي = ٤٨ درجة · ٤٠٪ مقالي = ٣٢ درجة'));
+          head.appendChild(el('span', 'sz-mist-sub', '٦٠٪ موضوعي = ٤٨ درجة (٤٨ اختيار من متعدد) · ٤٠٪ مقالي = ٣٢ درجة'));
           b.appendChild(head);
           (mo.sections || []).forEach(function (sec) {
             modelHead(b, sec.name, arNum(sec.marks) + ' درجة');
@@ -1498,7 +1498,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
                 h.appendChild(el('strong', 'sz-quiz-name', mo.title));
                 h.appendChild(el('span', 'sz-quiz-count', arNum(mo.total)));
                 row.appendChild(h);
-                row.appendChild(el('span', 'sz-quiz-prog-t', '٤٨ موضوعي · ٣٢ مقالي · افتح النموذج'));
+                row.appendChild(el('span', 'sz-quiz-prog-t', '٤٨ اختيار من متعدد · ٣٢ مقالي · افتح النموذج'));
                 row.addEventListener('click', function () { openModel(k); });
                 mlist.appendChild(row);
               });
@@ -2199,7 +2199,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           if ((s.subject === 'micro' || s.id === 'micro') && MODELS && MODELS.length) {
             var mh = el('div', 'sz-quiz');
             mh.appendChild(el('strong', 'sz-quiz-name', '\uD83D\uDCDD نماذج شاملة (١٠)'));
-            mh.appendChild(el('span', 'sz-mist-sub', 'كل نموذج ٨٠ درجة: ٤٨ موضوعي + ٣٢ مقالي'));
+            mh.appendChild(el('span', 'sz-mist-sub', 'كل نموذج ٨٠ درجة: ٤٨ اختيار من متعدد + ٣٢ مقالي'));
             b.appendChild(mh);
             MODELS.forEach(function (mo, k) {
               var row = el('button', 'sz-sum-row');
