@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v610';
+        var SZ_BUILD = 'camps-v611';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2182,7 +2182,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               txt.appendChild(el('span', 'sz-sum-sub', arNum(mo.total) + ' درجة \u00b7 ' + bits2.join(' \u00b7 ')));
               row.appendChild(txt);
               row.appendChild(el('span', 'sz-sum-go', '\u2039'));
-              row.addEventListener('click', function () { exModel = k; render(); });
+              row.addEventListener('click', function () { exModel = k; modelIdx = k; render(); });
               b.appendChild(row);
             });
           }
