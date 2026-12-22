@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v609';
+        var SZ_BUILD = 'camps-v610';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2029,7 +2029,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
         /* امتحانات: خمس مواد، عشر ورقات لكل مادة، أربع أجزاء والإجابات في آخر الورقة. */
         var EX_URL = './assets/exams.json';
-        var exData = null, exState = 'idle', exPending = null, exEi = -1;
+        var exData = null, exState = 'idle', exPending = null, exEi = -1, exModel = -1;
         var AR_LETTERS = ['\u0623', '\u0628', '\u062c', '\u062f', '\u0647\u0640', '\u0648'];
 
         function loadEx(cb) {
@@ -2062,8 +2062,10 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             b.classList.add('is-center');
             b.appendChild(el('p', 'sz-load', 'بنجهّز الامتحانات…'));
             loadEx(function () { if (openKey === 'exams') renderExams(); });
+            loadModels(function () { if (openKey === 'exams' && exData) renderExams(); });
             return;
           }
+          if (MODELS_STATE === 0) { loadModels(function () { if (openKey === 'exams') renderExams(); }); }
           var subs = exSubjects();
           if (!subs.length) {
             setTitle('امتحانات');
@@ -2071,6 +2073,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             b.appendChild(emptyCard('\u{1F4C3}', 'لسه مفيش امتحانات', 'القسم لسه فاضي.'));
             return;
           }
+          if (exModel >= 0) { renderModel(b); return; }
           if (level >= 2 && subs[si] && subs[si].exams[exEi]) { renderExamPaper(b, subs[si], subs[si].exams[exEi]); return; }
           if (level >= 1 && subs[si]) { renderExamList(b, subs[si]); return; }
           setTitle('امتحانات');
@@ -2104,6 +2107,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           level = 1;
           si = i || 0;
           exEi = -1;
+          exModel = -1;
           var subs = exSubjects();
           setTitle(subs[si] ? subs[si].name : 'امتحانات');
           try { history.pushState({ szSec: 'exams', level: 1, si: si, exam: -1 }, '', '#/exams/s' + si); } catch (e) {}
@@ -2112,6 +2116,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         function openExam(i) {
           level = 2;
           exEi = i;
+          exModel = -1;
           var subs = exSubjects();
           setTitle(subs[si].exams[exEi] ? subs[si].exams[exEi].title : 'امتحان');
           try { history.pushState({ szSec: 'exams', level: 2, si: si, exam: exEi }, '', '#/exams/s' + si + '/e' + exEi); } catch (e) {}
@@ -2157,6 +2162,30 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             row.addEventListener('click', function () { openExam(i); });
             b.appendChild(row);
           });
+          if ((s.subject === 'micro' || s.id === 'micro') && MODELS && MODELS.length) {
+            var mh = el('div', 'sz-quiz');
+            mh.appendChild(el('strong', 'sz-quiz-name', '\uD83D\uDCDD نماذج شاملة (١٠)'));
+            mh.appendChild(el('span', 'sz-mist-sub', 'كل نموذج ٨٠ درجة: ٤٨ موضوعي + ٣٢ مقالي'));
+            b.appendChild(mh);
+            MODELS.forEach(function (mo, k) {
+              var row = el('button', 'sz-sum-row');
+              row.type = 'button';
+              row.appendChild(el('span', 'sz-sum-ic', '\uD83D\uDCDD'));
+              var txt = el('div', 'sz-sum-txt');
+              txt.appendChild(el('strong', 'sz-sum-name', mo.title));
+              var sec0 = (mo.sections || [])[0] || {};
+              var ess = (mo.sections || [])[1] || {};
+              var bits2 = [];
+              if (sec0.mcq) bits2.push(arNum(sec0.mcq.items.length) + ' اختيار من متعدد');
+              if (sec0.matching) bits2.push(arNum(sec0.matching.items.length) + ' توصيل');
+              if (ess.essays) bits2.push(arNum(ess.essays.length) + ' مقالي');
+              txt.appendChild(el('span', 'sz-sum-sub', arNum(mo.total) + ' درجة \u00b7 ' + bits2.join(' \u00b7 ')));
+              row.appendChild(txt);
+              row.appendChild(el('span', 'sz-sum-go', '\u2039'));
+              row.addEventListener('click', function () { exModel = k; render(); });
+              b.appendChild(row);
+            });
+          }
         }
         function renderExamPaper(b, s, e) {
           setTitle(e.title);
