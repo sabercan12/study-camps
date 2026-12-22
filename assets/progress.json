@@ -1,7 +1,7 @@
 {
  "by_id": {
   "112d010609b283982cfad6c351414d84": {
-   "ts": "2026-12-21T22:18:25.256Z",
+   "ts": "2026-12-22T06:32:23.826Z",
    "c": [
     [
      "معسكر المذاكرة",
@@ -10,45 +10,8 @@
     ]
    ],
    "a": "معسكر المذاكرة",
-   "done": [
-    "1CvStWEEhOiVALksJrrBM-iU2uFDus8ef",
-    "L0-1",
-    "16P8XzIzWyDfJdDOVFLi0ZWgCge9o5pok",
-    "L0-2",
-    "11n0eA3g2HQkZGCeUVkk9TQ3iu6U_muHT",
-    "L1-1",
-    "1PI8QWuiccB7noFaTxaOmvEEhVsveEvs_",
-    "L1-2",
-    "1boEFeXuV2cp4x3I5dJwgZnRpCq3jmTcE",
-    "L1-3",
-    "1H4SYQhxMND7pf99hU5ikKhoS-bq_xrb2",
-    "L5-1",
-    "1MEz0gAValqTHpLyGqYQ75xhxzF6vdjb3",
-    "L5-2",
-    "1m2MsZ5u9rShoOpqx838LluPh0bXI8EnR",
-    "L5-3",
-    "1h5Lyw7i2jnuGp4kJQm0i1scC3zvt7IgC",
-    "L5-4",
-    "1B895mOp-lddFFbwrwozsnfJe-suY-2tF",
-    "L5-5",
-    "1o3nXgJYswqYldc1omTLVE4WGFrUUs9U4",
-    "1wKVe-KbqrSO2aL0XAXaKoDl90faBQfeQ",
-    "L5-6",
-    "1ylXB45tnzkmbZI6xdZJGalJmXR-gE_-h",
-    "L1-4",
-    "1jlOVUwA_0Ewx5Ox8Zi2oLB_plVXMum2c",
-    "L1-5",
-    "1AJVV44A12QXvpTOV7kuj6EUs_Rh5zmyj",
-    "L1-6",
-    "18s4qAxmX5v_OwFOjh_vepybUYNdjpRB7",
-    "L4-1",
-    "1tK66dW64vLH5lhFOG0xW9annALhxqocP",
-    "L4-2",
-    "1OEh-JrJ7LgjVkr6WdA-3CLKUzeuZ9qdO",
-    "1R44597cKPuKXFCNGB2bjKz4eviwzSTTm",
-    "L4-3"
-   ],
-   "qb": 13,
+   "done": [],
+   "qb": 0,
    "t": 0
   },
   "2458824d0373ba183abd50eec6ef4132": {
@@ -159,7 +122,7 @@
    "dev": "d4sp56x1z5z"
   },
   "cf59d72092f10ae9d1835b7a25b39d1c": {
-   "ts": "2026-12-21T21:23:32.705Z",
+   "ts": "2026-12-22T10:24:12.458Z",
    "c": [
     [
      "معسكر المذاكرة",
@@ -478,6 +441,7 @@
    "dev": "dgc4zjnahon"
   },
   "86701bc43bff31ad650a452dec381a1d": {
+   "ts": "2026-12-22T10:28:29.347Z",
    "c": [
     [
      "معسكر المذاكرة",
@@ -485,11 +449,10 @@
      0
     ]
    ],
+   "a": "معسكر المذاكرة",
    "done": [],
    "qb": 0,
-   "t": 0,
-   "ts": "2026-12-18T08:34:46.040Z",
-   "dev": "dbe5r5yfrtk"
+   "t": 0
   },
   "f74eaf1bebdd45075e6a5c7236a83982": {
    "ts": "2026-12-21T21:40:56.556Z",
@@ -639,7 +602,7 @@
    "t": 82
   },
   "f4c4c3388cbcc4dbbcefccbb6e7de25b": {
-   "ts": "2026-12-21T20:03:11.257Z",
+   "ts": "2026-12-22T10:52:03.857Z",
    "c": [
     [
      "معسكر المذاكرة",
@@ -649,7 +612,7 @@
    ],
    "a": "معسكر المذاكرة",
    "done": [],
-   "qb": 3,
+   "qb": 10,
    "t": 0
   },
   "405e244312bccd14a3db388c79aa53f2": {
