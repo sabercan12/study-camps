@@ -473,7 +473,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            المقارنة بتبقى بين السيرفر وبين الصفحة الشغالة نفسها — مش بعلم محفوظ في المتصفح.
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
-        var SZ_BUILD = 'camps-v591';
+        try { window.__szBorn = Date.now(); } catch (e) {}
+        var SZ_BUILD = 'camps-v592';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -492,7 +493,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           b.style.cssText = 'background:#4c7dff;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif';
           b.onclick = function () {
             try { sessionStorage.removeItem(RKEY); } catch (e) {}
-            try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { try { caches.delete(k); } catch (e) {} }); }); } catch (e) {}
+            try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k === 'camps-files-v1') return; try { caches.delete(k); } catch (e) {} }); }); } catch (e) {}
+            try { sessionStorage.removeItem(RKEY); } catch (e) {}
             try { location.replace(location.pathname + '?v=' + encodeURIComponent(SZ_BUILD) + '&r=' + Date.now()); } catch (e) { try { location.reload(); } catch (e2) {} }
           };
           d.appendChild(sp); d.appendChild(b);
@@ -509,11 +511,17 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             if (szDone) return;
             var tries = 0;
             try { tries = parseInt(sessionStorage.getItem(RKEY) || '0', 10) || 0; } catch (e) {}
-            if (tries >= 3) { szStuck(); return; }
+            /* محاولة ريفريش واحدة بس، وبعدها الشريط بس. الريفريش المتكرر كان
+               بيخلي الشاشة تلف ومتفتحش، وكان بيمسح الملفات اللي الطالب نزّلها. */
+            if (tries >= 1) { szStuck(); return; }
+            try {
+              var busy = !!document.getElementById('sz-visitor-modal') || !!document.querySelector('.sz-panel.is-open') || !!document.querySelector('#sz-c3.is-open');
+              var young = (Date.now() - (window.__szBorn || 0)) < 8000;
+              if (busy || !young) { szStuck(); return; }
+            } catch (e) {}
             try { sessionStorage.setItem(RKEY, String(tries + 1)); } catch (e) {}
-            /* التحديث القسري: بنمسح الكاشات ونشيل الـ service worker القديم
-               وبنفتح بنداء جديد (?v=&r=) عشان نعدّي كاش المتصفح والشِل القديم. */
-            try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { try { caches.delete(k); } catch (e) {} }); }).catch(function () {}); } catch (e) {}
+            /* بنشيل كاش الشِل بس، والملفات (camps-files-v1) بتفضل زي ما هي */
+            try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k === 'camps-files-v1') return; try { caches.delete(k); } catch (e) {} }); }).catch(function () {}); } catch (e) {}
             var go = function () { try { location.replace(location.pathname + '?v=' + encodeURIComponent(s2) + '&r=' + (tries + 1)); } catch (e) { try { location.reload(); } catch (e2) {} } };
             try {
               if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
@@ -6270,8 +6278,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { build(); } catch (e) {}
     if (!window.__szSugOpen) { var n = 0, iv = setInterval(function () { n++; try { build(); } catch (e) {} if (window.__szSugOpen || n > 40) clearInterval(iv); }, 250); }
   })();
-  [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(place, ms); });
-  setInterval(place, 2000);
+  [700, 1600, 3200, 6000].forEach(function (ms) { setTimeout(function () { try { place(); } catch (e) {} }, ms); });
+  setInterval(function () { try { place(); } catch (e) {} }, 2000);
 })();
 </script>
 
