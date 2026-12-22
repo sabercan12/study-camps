@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v592';
+        var SZ_BUILD = 'camps-v593';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -558,7 +558,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         window.addEventListener('focus', function () { szCheck(); });
         setTimeout(szCheck, 3000);
         setInterval(function () { if (document.visibilityState === 'visible') szCheck(); }, 300000);
-        navigator.serviceWorker.ready.then(function (r) { szReg = szReg || r; try { if (r.active) r.active.postMessage('sz-topup'); } catch (e) {} }).catch(function () {});
+        navigator.serviceWorker.ready.then(function (r) { szReg = szReg || r; try { if (r.active) r.active.postMessage('sz-files-count'); } catch (e) {} }).catch(function () {});
       }
     </script>
     <script>
@@ -6631,6 +6631,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (ev && ev.target && ev.target.closest && ev.target.closest('.c3-ck')) return;
           toggleIt(ev);
         });
+        try { li.setAttribute('data-k', it.key); } catch (e) {}
         li.appendChild(ck);
         return li;
       }
@@ -7014,5 +7015,138 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="motiv2.js?v=520" defer></script>
 <script src="signin.js?v=520" defer></script>
 <script src="install.js?v=522" defer></script>
+
+<style id="sz-dl-css">
+.sz-dl-line{margin:8px 0 0;padding:7px 12px;border-radius:12px;background:#eef7f2;border:1px solid #cfe7da;color:#0f5132;
+  font:600 12px/1.6 Tajawal,system-ui,sans-serif;text-align:center}
+html[data-sz-theme="dark"] .sz-dl-line{background:#16241d;border-color:#2c463a;color:#bfe6d3}
+.sz-dl-line.is-live{background:#fff6e2;border-color:#f0d9a8;color:#7a5a12}
+html[data-sz-theme="dark"] .sz-dl-line.is-live{background:#2a2416;border-color:#4a3f22;color:#e8d8a8}
+.sz-off-chip{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:#e7f6ee;border:1px solid #bfe3d1;
+  color:#12674a;font:700 10px/1.7 Tajawal,system-ui,sans-serif;vertical-align:middle}
+html[data-sz-theme="dark"] .sz-off-chip{background:#16281f;border-color:#2d4a3c;color:#a9dcc4}
+</style>
+
+<script>
+/* ==== حالة الملفات على الجهاز: بينزّل إيه دلوقتي، وفاضل كام، وإيه المتاح أوفلاين ==== */
+(function () {
+  var FILES = 'camps-files-v1', TOTAL = 0, SAVED = -1, DL = null, LIST = [], ticks = 0;
+  function urls() {
+    var out = {}, i, k, fs;
+    try {
+      for (k in (window.__szLec || {})) {
+        fs = (window.__szLecFiles && window.__szLecFiles(k)) || [];
+        for (i = 0; i < fs.length; i++) if (/\.pdf$/i.test(fs[i])) out[fs[i]] = 1;
+      }
+    } catch (e) {}
+    return Object.keys(out);
+  }
+  var REMOTE = null;
+  function askSW() {
+    try {
+      if (!navigator.serviceWorker) return;
+      var sw = navigator.serviceWorker.controller;
+      if (sw) { sw.postMessage('sz-files-count'); return; }
+      navigator.serviceWorker.ready.then(function (r) { try { if (r.active) r.active.postMessage('sz-files-count'); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
+  }
+  function arNum(n) { try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); } catch (e) { return String(n); } }
+  function shortName(u) {
+    try {
+      var n = decodeURIComponent(String(u).split('/').pop() || '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
+      return n.length > 34 ? n.slice(0, 34) + '…' : n;
+    } catch (e) { return 'ملف'; }
+  }
+  function text() {
+    if (DL) return '\u2B07\uFE0F \u0628\u064A\u0646\u0632\u0651\u0644: ' + shortName(DL) + (TOTAL ? ' \u00B7 \u0641\u0627\u0636\u0644 ' + arNum(Math.max(0, TOTAL - Math.max(SAVED, 0))) + ' \u0645\u0646 ' + arNum(TOTAL) : '');
+    if (SAVED < 0) return '';
+    if (!TOTAL) return '';
+    if (SAVED >= TOTAL) return '\u2705 \u0643\u0644 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 (' + arNum(TOTAL) + ')';
+    return '\u2B07\uFE0F ' + arNum(SAVED) + ' \u0645\u0646 ' + arNum(TOTAL) + ' \u0645\u062D\u0627\u0636\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u2014 \u0627\u0644\u0628\u0627\u0642\u064A \u0628\u064A\u0646\u0632\u0644 \u0644\u0645\u0627 \u062A\u0641\u062A\u062D\u0647';
+  }
+  function paintLine() {
+    var t = text();
+    var hosts = [];
+    var card = document.getElementById('sz-camp2-card');
+    if (card) hosts.push(card);
+    var sum = document.querySelector('#sz-c3 .c3-sum');
+    if (sum) hosts.push(sum);
+    hosts.forEach(function (host) {
+      var line = host.querySelector('.sz-dl-line');
+      if (!t) { if (line) line.remove(); return; }
+      if (!line) {
+        line = document.createElement('div');
+        line.className = 'sz-dl-line';
+        line.setAttribute('dir', 'rtl');
+        if (host.id === 'sz-camp2-card') host.appendChild(line); else host.appendChild(line);
+      }
+      if (line.textContent !== t) line.textContent = t;
+      line.classList.toggle('is-live', !!DL);
+    });
+  }
+  function paintBadges() {
+    var p = document.getElementById('sz-c3');
+    if (!p || !p.classList.contains('is-open')) return;
+    var lis = p.querySelectorAll('.c3-li[data-k]');
+    if (!lis.length || !window.caches) return;
+    caches.open(FILES).then(function (c) {
+      lis.forEach(function (li) {
+        if (li.getAttribute('data-badge') === '1') return;
+        var k = li.getAttribute('data-k');
+        var fs = (window.__szLecFiles && window.__szLecFiles(k)) || [];
+        if (!fs.length) return;
+        Promise.all(fs.map(function (u) { return c.match(u, { ignoreSearch: true }).then(function (h) { return !!h; }); }))
+          .then(function (hits) {
+            li.setAttribute('data-badge', '1');
+            if (hits.every(Boolean)) {
+              var chip = document.createElement('span');
+              chip.className = 'sz-off-chip';
+              chip.textContent = '\u0645\u062A\u0627\u062D \u0623\u0648\u0641\u0644\u0627\u064A\u0646';
+              li.appendChild(chip);
+            }
+          }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  function recount() {
+    if (!window.caches) return;
+    askSW();
+    var list = LIST.length ? LIST : urls();
+    if (!list.length) return;
+    LIST = list; TOTAL = list.length;
+    caches.open(FILES).then(function (c) {
+      return Promise.all(list.map(function (u) { return c.match(u, { ignoreSearch: true }).then(function (h) { return !!h; }); }));
+    }).then(function (hits) {
+      SAVED = hits.filter(Boolean).length;
+      paintLine(); paintBadges();
+    }).catch(function () {});
+  }
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener('message', function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'sz-files' && typeof d.total === 'number') { TOTAL = d.total; SAVED = d.saved; paintLine(); paintBadges(); }
+      if (d.type === 'sz-dl') {
+        if (d.state === 'start') { DL = d.url; paintLine(); }
+        else { if (DL === d.url) DL = null; setTimeout(function () { askSW(); recount(); }, 500); }
+      }
+    });
+  }
+  try {
+    var pend = 0;
+    var mo = new MutationObserver(function () { if (pend) return; pend = 1; setTimeout(function () { pend = 0; paintLine(); paintBadges(); }, 60); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(function () {
+    ticks++;
+    var list = urls();
+    if (list.length && !LIST.length) LIST = list;
+    if (ticks % 4 === 1) recount(); else paintLine();
+  }, 2500);
+  [200, 700, 1500, 3000, 6000, 10000].forEach(function (ms) { setTimeout(recount, ms); });
+  window.addEventListener('load', function () { [400, 1200, 3000].forEach(function (ms) { setTimeout(recount, ms); }); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(recount, 800); });
+  window.__szOffline = { refresh: recount, state: function () { return { total: TOTAL, saved: SAVED, dl: DL }; } };
+})();
+</script>
 </body>
 </html>

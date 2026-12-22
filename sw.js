@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v592';
+const CACHE = 'camps-v593';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json',
   'assets/summaries.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -42,10 +42,15 @@ function collect(o, out) {
   out.add(o.indexOf('/') >= 0 ? o : 'assets/summaries/' + o);
 }
 function fileList() {
-  return Promise.all([readJSON('assets/summaries.json'), readJSON('assets/qbank.json')]).then(([s, q]) => {
-    const out = new Set();
-    collect(s, out); collect(q, out);
-    return Array.from(out);
+  /* القايمة بقت من assets/files.json: الملفات اللي موجودة فعلًا بس،
+     عشان العدّ ما يعدّش حاجات مش موجودة وما ينزّلش حاجة عبث */
+  return readJSON('assets/files.json').then(j => {
+    if (j && Array.isArray(j.files) && j.files.length) return j.files;
+    return Promise.all([readJSON('assets/summaries.json'), readJSON('assets/qbank.json')]).then(([s, q]) => {
+      const out = new Set();
+      collect(s, out); collect(q, out);
+      return Array.from(out);
+    });
   });
 }
 function topUp() {
@@ -71,11 +76,19 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FILES && /^camps-/.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
-      .then(() => topUp())
   );
 });
+function tell(msg) {
+  return self.clients.matchAll({ includeUncontrolled: true }).then(cs => cs.forEach(c => { try { c.postMessage(msg); } catch (e) {} }));
+}
 self.addEventListener('message', event => {
-  if (event.data === 'sz-topup') event.waitUntil(topUp());
+  /* التحميل الجماعي اتشال: الملف بينزل لما الطالب يفتحه بس */
+  if (event.data === 'sz-files-count') {
+    event.waitUntil(fileList().then(list => caches.open(FILES).then(c =>
+      Promise.all(list.map(u => c.match(u, { ignoreSearch: true }).then(h => !!h)))
+        .then(hits => tell({ type: 'sz-files', total: list.length, saved: hits.filter(Boolean).length }))
+    )).catch(() => {}));
+  }
   /* الصفحة بتطلب من العامل الجديد ياخد الخدمة فورًا بدل ما يفضل مستني */
   if (event.data === 'sz-takeover') event.waitUntil(self.skipWaiting());
 });
@@ -138,14 +151,24 @@ self.addEventListener('fetch', event => {
       if (hit) {
         // الملفات بتتحدث في الخلفية لما يكون فيه نت، والقديم بيفضل شغال أوفلاين
         if (/\.pdf$/i.test(url.pathname)) {
+          tell({ type: 'sz-dl', state: 'start', url: event.request.url });
           fetch(new Request(event.request.url, { cache: 'reload' })).then(r => {
-            if (r && r.ok) caches.open(FILES).then(c => c.put(event.request, r.clone()));
-          }).catch(() => {});
+            if (r && r.ok) caches.open(FILES).then(c => c.put(event.request, r.clone())).then(() => tell({ type: 'sz-dl', state: 'done', url: event.request.url }));
+          }).catch(() => { tell({ type: 'sz-dl', state: 'fail', url: event.request.url }); });
         }
         return hit;
       }
+      const isPdf = /\.pdf$/i.test(url.pathname);
+      if (isPdf) tell({ type: 'sz-dl', state: 'start', url: event.request.url });
       return fetch(event.request).then(response => {
-        if (response.ok) { const copy = response.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); }
+        if (response.ok) {
+          const copy = response.clone();
+          return caches.open(FILES).then(c => c.put(event.request, copy)).then(() => {
+            if (isPdf) tell({ type: 'sz-dl', state: 'done', url: event.request.url });
+            return response;
+          }).catch(() => response);
+        }
+        if (isPdf) tell({ type: 'sz-dl', state: 'done', url: event.request.url });
         return response;
       });
     })
