@@ -130,6 +130,32 @@
       .catch(function () { return null; });
   }
 
+  /* أمثلة للكلمات العادية: قاموس إنجليزي مجاني، وكل مثال بيتترجم لعربي */
+  function dictExamples(word) {
+    var u = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word.trim());
+    return jget(u, { timeout: 10000 }).then(function (d) {
+      if (!Array.isArray(d)) return [];
+      var out = [], seen = {};
+      d.slice(0, 2).forEach(function (entry) {
+        (entry.meanings || []).forEach(function (m) {
+          (m.definitions || []).forEach(function (def) {
+            var ex = def && def.example ? String(def.example).trim() : '';
+            if (!ex || seen[ex] || ex.length < 8) return;
+            seen[ex] = 1;
+            out.push(ex);
+          });
+        });
+      });
+      return out.slice(0, 3);
+    }).catch(function () { return []; });
+  }
+  function translateExamples(list) {
+    return Promise.all(list.map(function (e) {
+      return googleTranslate(e).then(function (g) { return { e: e, a: (g && g.translation) || '' }; })
+        .catch(function () { return { e: e, a: '' }; });
+    }));
+  }
+
   var book = null, bookState = 0;
   function loadBook() {
     if (bookState === 2) return Promise.resolve(book);
@@ -270,7 +296,7 @@
 
     if (d.examples && d.examples.length) {
       var c4 = el('div', 't-card');
-      c4.appendChild(el('p', 't-h', 'أمثلة من كتابك'));
+      c4.appendChild(el('p', 't-h', d.examplesFrom === 'dict' ? 'أمثلة' : 'أمثلة من كتابك'));
       d.examples.forEach(function (p) {
         var box = el('div', 't-ex');
         box.appendChild(el('p', 'e', p.e));
@@ -328,9 +354,10 @@
     jobs.push(term ? aiTranslate(q).catch(function () { return null; }) : Promise.resolve(null));
     jobs.push(term ? wikiMeaning(q).catch(function () { return null; }) : Promise.resolve(null));
     jobs.push(loadBook().catch(function () { return []; }));
+    jobs.push(term ? dictExamples(q).catch(function () { return []; }) : Promise.resolve([]));
 
     Promise.all(jobs).then(function (res) {
-      var g = res[0], ai = res[1], wiki = res[2];
+      var g = res[0], ai = res[1], wiki = res[2], dictEx = res[4] || [];
       var answer = '', alts = [], meaning = null;
       var aiTerm = '', aiMeaning = '';
       if (term) {
@@ -360,11 +387,23 @@
         alts: alts,
         senses: g && g.senses ? g.senses : [],
         meaning: meaning,
-        examples: term ? bookExamples(q) : []
+        examples: term ? bookExamples(q) : [],
+        examplesFrom: 'book'
       };
-      st.data = data; st.busy = false;
-      cachePut(key, { data: data });
-      render();
+      function finish() {
+        st.data = data; st.busy = false;
+        cachePut(key, { data: data });
+        render();
+      }
+      if (term && (!data.examples || !data.examples.length) && dictEx.length) {
+        translateExamples(dictEx).then(function (ex) {
+          data.examples = ex.filter(function (x) { return x.a; });
+          data.examplesFrom = 'dict';
+          finish();
+        }).catch(function () { finish(); });
+        return;
+      }
+      finish();
     });
   }
 
