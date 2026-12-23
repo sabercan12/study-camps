@@ -440,6 +440,60 @@ html[data-sz-theme] .file-closing{color:var(--g-ink2)!important}
 html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(2){color:#d8f6ea!important}
 html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 </style>
+<style id="sz-aurora-css">
+/* ===== خلفية متحركة هادية (معاينة) ===== */
+:root[data-sz-theme]{
+  --g-base: linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+  --g-blob1:#a9f0cd; --g-blob2:#bcd8ff; --g-blob3:#dfe0ff;
+  --g-dot: rgba(18,111,82,.30);
+  background-image:var(--g-base);
+  background-attachment:fixed; background-size:cover; background-position:center;
+}
+:root[data-sz-theme="dark"]{
+  --g-base: linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+  --g-blob1:#1f7a5a; --g-blob2:#2a4d8f; --g-blob3:#573a86;
+  --g-dot: rgba(210,255,235,.40);
+}
+:root[data-sz-theme] body{background:transparent!important}
+:root[data-sz-theme] .sab-bg{background:transparent!important}
+:root[data-sz-theme] .sab-bg::before{
+  content:''; position:fixed; inset:-12%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(58% 38% at 12% 4%, var(--g-blob1) 0%, rgba(0,0,0,0) 62%),
+    radial-gradient(52% 34% at 92% 12%, var(--g-blob2) 0%, rgba(0,0,0,0) 64%),
+    radial-gradient(60% 40% at 76% 92%, var(--g-blob3) 0%, rgba(0,0,0,0) 66%);
+  transform:translateZ(0);
+  animation:sz-aur-breathe 78s ease-in-out infinite alternate;
+  will-change:transform;
+}
+:root[data-sz-theme] .sab-bg::after{
+  content:''; position:fixed; top:0; left:0; width:2px; height:2px; border-radius:50%;
+  background:var(--g-dot); z-index:-1; pointer-events:none;
+  box-shadow:
+    7vw 21vh 0 0 var(--g-dot), 23vw 67vh 0 0 var(--g-dot), 37vw 11vh 0 0 var(--g-dot),
+    51vw 43vh 0 0 var(--g-dot), 65vw 81vh 0 0 var(--g-dot), 77vw 29vh 0 0 var(--g-dot),
+    88vw 57vh 0 0 var(--g-dot), 15vw 91vh 0 0 var(--g-dot), 43vw 87vh 0 0 var(--g-dot),
+    71vw 5vh 0 0 var(--g-dot), 93vw 87vh 0 0 var(--g-dot), 3vw 51vh 0 0 var(--g-dot),
+    29vw 33vh 0 0 var(--g-dot), 59vw 61vh 0 0 var(--g-dot);
+  transform:translateZ(0);
+  animation:sz-aur-float 58s linear infinite;
+  will-change:transform;
+}
+@keyframes sz-aur-breathe{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(2.4%,-1.7%,0) scale(1.07) rotate(2.4deg)}
+  100%{transform:translate3d(-1.9%,1.9%,0) scale(1.03) rotate(-1.9deg)}
+}
+@keyframes sz-aur-float{
+  0%{transform:translate3d(0,7vh,0);opacity:.5}
+  45%{opacity:.95}
+  100%{transform:translate3d(-1.6vw,-7vh,0);opacity:.5}
+}
+@media (prefers-reduced-motion: reduce){
+  :root[data-sz-theme] .sab-bg::before,
+  :root[data-sz-theme] .sab-bg::after{animation:none!important}
+}
+</style>
 </head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
@@ -474,7 +528,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v646';
+        var SZ_BUILD = 'camps-v647';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
