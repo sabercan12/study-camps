@@ -98,36 +98,38 @@
     var h = card.querySelector('h3');
     h.textContent = '';
     h.appendChild(document.createTextNode('الامتحانات الجاية'));
-    var note = el('span', null, dated.length ? 'باقي على أول امتحان' : 'لسه مفيش تواريخ');
+    var note = el('span', null, dated.length ? 'الامتحان الجاي' : 'لسه مفيش تواريخ');
     h.appendChild(note);
 
     if (!dated.length) {
       card.appendChild(el('div', 'sz-ex-none', 'مفيش مواعيد مضافة لحد دلوقتي. أول ما تنزل المواعيد هتظهر هنا لوحدها.'));
       return;
     }
+    /* الامتحان الجاي بس هو اللي بيتعرض. أول ما يعدّي، اللي بعده بياخد مكانه لوحده. */
     var last = null;
-    dated.forEach(function (e) {
-      var ms = examTime(e) - now;
-      var s = split(ms);
+    dated.forEach(function (e) { if (!last || examTime(e) > examTime(last)) last = e; });
+    var next = null;
+    for (var i = 0; i < dated.length; i++) {
+      if (examTime(dated[i]) - now > 0) { next = dated[i]; break; }
+    }
+    if (!next) {
+      card.appendChild(el('div', 'sz-ex-none', 'خلصت كل الامتحانات. ربنا يوفقك في النتيجة.'));
+    } else {
+      var msN = examTime(next) - now;
+      var sN = split(msN);
       var row = el('div', 'sz-ex-row');
       var left = el('div');
-      left.appendChild(el('div', 'sz-ex-name', e.title || e.key));
-      left.appendChild(el('div', 'sz-ex-when', dateLabel(e)));
+      left.appendChild(el('div', 'sz-ex-name', next.title || next.key));
+      left.appendChild(el('div', 'sz-ex-when', dateLabel(next)));
       row.appendChild(left);
       var num = el('div', 'sz-ex-num');
-      if (ms <= 0) {
-        var done = el('b', null, 'خلص');
-        num.appendChild(done);
-      } else {
-        var b = el('b', s.d === 0 ? 'is-close' : '', arNum(s.d));
-        num.appendChild(b);
-        num.appendChild(el('i', null, s.d === 0 ? ('يوم · ' + arNum(s.h) + ' ساعة') : 'يوم'));
-        if (s.d > 0 && s.h > 0) num.appendChild(el('i', null, arNum(s.h) + ' س'));
-      }
+      var b = el('b', sN.d === 0 ? 'is-close' : '', arNum(sN.d));
+      num.appendChild(b);
+      num.appendChild(el('i', null, sN.d === 0 ? ('يوم · ' + arNum(sN.h) + ' ساعة') : 'يوم'));
+      if (sN.d > 0 && sN.h > 0) num.appendChild(el('i', null, arNum(sN.h) + ' س'));
       row.appendChild(num);
       card.appendChild(row);
-      if (!last || examTime(e) > examTime(last)) last = e;
-    });
+    }
     if (last && dated.length > 1) {
       var msL = examTime(last) - now;
       var sL = split(msL);
