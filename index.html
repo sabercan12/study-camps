@@ -474,7 +474,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v622';
+        var SZ_BUILD = 'camps-v623';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1205,7 +1205,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             card.type = 'button';
             card.id = 'sz-subj-' + i;
             var top = el('div', 'sz-subj-top');
-            top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
+            top.appendChild(el('span', 'sz-subj-ic', s.id === 'anat' ? '\u{1F9B4}' : s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
             var txt = el('div', 'sz-subj-txt');
             txt.appendChild(el('strong', 'sz-subj-name', s.name));
             txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(s.quizzes.length) + ' كويز \u00b7 ' + arNum(total) + ' سؤال'));
@@ -1222,11 +1222,12 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             bar.appendChild(fill);
             prog.appendChild(bar);
             card.appendChild(prog);
-            var mcq = 0, tf = 0, ess = 0;
+            var mcq = 0, tf = 0, ess = 0, blank = 0;
             if (s.mix && s.mix.length === 3) { mcq = s.mix[0]; tf = s.mix[1]; ess = s.mix[2]; }
-            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else ess++; });
+            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else if (q.k === 'blank') blank++; else ess++; });
             var bits = [arNum(mcq) + ' اختيار من متعدد'];
             if (tf) bits.push(arNum(tf) + ' صح / خطأ');
+            if (blank) bits.push(arNum(blank) + ' أكمل الفراغ');
             if (ess) bits.push(arNum(ess) + ' مقالي');
             card.appendChild(el('span', 'sz-subj-mix', bits.join(' \u00b7 ')));
             card.addEventListener('click', function () { openQuizList(i); });
@@ -1690,7 +1691,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               card.type = 'button';
               card.id = 'sz-ex-sub-' + i;
               var top = el('div', 'sz-subj-top');
-              top.appendChild(el('span', 'sz-subj-ic', s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
+              top.appendChild(el('span', 'sz-subj-ic', s.id === 'anat' ? '\u{1F9B4}' : s.id === 'micro' ? '\u{1F9A0}' : s.id === 'ethics' ? '\u2696\uFE0F' : s.id === 'english' ? '\u{1F4D8}' : s.id === 'physio' ? '\u{1FAC0}' : s.id === 'fund' ? '\u{1FA7A}' : '\u{1F9EA}'));
               var txt = el('div', 'sz-subj-txt');
               txt.appendChild(el('strong', 'sz-subj-name', s.name));
               txt.appendChild(el('span', 'sz-subj-sub', s.code + ' \u00b7 ' + arNum(n) + ' سؤال ليه إجابة'));
@@ -1917,6 +1918,43 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           t.setAttribute('dir', 'ltr');
           card.appendChild(t);
           if (q.note) { var qnote = el('div', 'sz-q-note', q.note); qnote.setAttribute('dir', 'rtl'); card.appendChild(qnote); }
+
+          if (q.nc) {
+            if (q.o && q.o.length) {
+              var ncWrap = el('div', 'sz-opts');
+              q.o.forEach(function (text, i) {
+                var nrow = el('div', 'sz-opt is-locked');
+                nrow.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
+                var nrt = el('span', 'sz-opt-t', text);
+                nrt.setAttribute('dir', 'ltr');
+                nrow.appendChild(nrt);
+                ncWrap.appendChild(nrow);
+              });
+              card.appendChild(ncWrap);
+            }
+            var ncNote = el('div', 'sz-q-na is-none', 'مش في المحاضرة');
+            ncNote.setAttribute('dir', 'rtl');
+            card.appendChild(ncNote);
+            return card;
+          }
+
+          if (q.k === 'blank') {
+            var bNote = el('div', 'sz-q-na');
+            bNote.setAttribute('dir', 'rtl');
+            bNote.appendChild(el('div', null, 'الإجابة:'));
+            var bAns = el('div', null, q.ans);
+            bAns.setAttribute('dir', 'ltr');
+            bAns.style.textAlign = 'left';
+            bNote.appendChild(bAns);
+            card.appendChild(bNote);
+            if (q.why) {
+              var bWhy = el('div', 'sz-q-why');
+              bWhy.setAttribute('dir', 'rtl');
+              bWhy.innerHTML = szBidi(q.why);
+              card.appendChild(bWhy);
+            }
+            return card;
+          }
 
           if (q.k === 'ess') {
             var note = el('div', 'sz-q-na');
