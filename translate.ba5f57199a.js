@@ -32,6 +32,7 @@
     '#' + PANEL + ' .t-qrow{display:flex;align-items:center;gap:8px;margin:0 0 6px}',
     '#' + PANEL + ' .t-say{border:1px solid #bfdccd;background:#e3f2ea;color:#0f5132;border-radius:999px;padding:6px 10px;font:inherit;font-size:.95em;cursor:pointer;line-height:1}',
     '#' + PANEL + ' .t-say:active{transform:scale(.96)}',
+    '#' + PANEL + ' .t-say svg{display:block}',
     'html[data-sz-theme="dark"] #' + PANEL + ' .t-say{background:#16261f;border-color:#1d3a30;color:#dff3e8}',
     '#' + PANEL + ' .t-sub{color:#4a6572;font-size:.82em;margin:6px 0 0}',
     '#' + PANEL + ' .t-h{font-weight:700;font-size:.95em;margin:0 0 8px;display:flex;align-items:center;gap:6px}',
@@ -255,9 +256,11 @@
     } catch (e) {}
     return 'none';
   }
-  function speakBtn(text, lang, label) {
-    var b = el('button', 't-say', label || '\uD83D\uDD0A');
+  var SPK_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>';
+  function speakBtn(text, lang) {
+    var b = el('button', 't-say');
     b.type = 'button';
+    b.innerHTML = SPK_SVG;
     b.setAttribute('aria-label', (lang === 'ar' ? '\u0627\u0633\u0645\u0639 \u0628\u0627\u0644\u0639\u0631\u0628\u064a' : '\u0627\u0633\u0645\u0639 \u0628\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a'));
     b.addEventListener('click', function () { speak(text, lang); });
     return b;
