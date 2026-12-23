@@ -105,12 +105,9 @@
     var box = window.__szHomeBox ? window.__szHomeBox() : null;
     var host = box || document.getElementById('sz-secs');
     if (!host) return;
-    /* الكارت بيتحط فوق صف الأقسام على طول، مش في آخر الصفحة تحت، عشان يبان من غير ما ينزل لتحت */
-    if (host.id === 'sz-secs' && host.parentNode) host.parentNode.insertBefore(card, host);
-    else {
-      var row = host.querySelector ? host.querySelector('#sz-secs') : null;
-      if (row) host.insertBefore(card, row); else host.appendChild(card);
-    }
+    /* الكارت بيتحط أول كارت في الرئيسية، عشان يبان من غير ما ينزل لتحت خالص */
+    if (host.firstChild) host.insertBefore(card, host.firstChild);
+    else host.appendChild(card);
     shown = true;
   }
 
