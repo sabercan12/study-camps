@@ -28,6 +28,11 @@
     '#' + PANEL + ' .t-card{background:#fff;border:1px solid #cfe5da;border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 6px 18px rgba(15,81,50,.06)}',
     '#' + PANEL + ' .t-q{color:#4a6572;font-size:.9em;margin:0 0 6px;direction:ltr;text-align:right;unicode-bidi:isolate}',
     '#' + PANEL + ' .t-ans{font-size:1.18em;font-weight:700;line-height:1.7;margin:0}',
+    '#' + PANEL + ' .t-ansrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
+    '#' + PANEL + ' .t-qrow{display:flex;align-items:center;gap:8px;margin:0 0 6px}',
+    '#' + PANEL + ' .t-say{border:1px solid #bfdccd;background:#e3f2ea;color:#0f5132;border-radius:999px;padding:6px 10px;font:inherit;font-size:.95em;cursor:pointer;line-height:1}',
+    '#' + PANEL + ' .t-say:active{transform:scale(.96)}',
+    'html[data-sz-theme="dark"] #' + PANEL + ' .t-say{background:#16261f;border-color:#1d3a30;color:#dff3e8}',
     '#' + PANEL + ' .t-sub{color:#4a6572;font-size:.82em;margin:6px 0 0}',
     '#' + PANEL + ' .t-h{font-weight:700;font-size:.95em;margin:0 0 8px;display:flex;align-items:center;gap:6px}',
     '#' + PANEL + ' .t-mean{display:flex;flex-wrap:wrap;gap:8px;margin:0}',
@@ -211,6 +216,53 @@
     return OVERRIDES[k] || '';
   }
 
+  /* ---------- النطق ---------- */
+  var speakAudio = null;
+  function pickVoice(lang) {
+    try {
+      var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < vs.length; i++) {
+        var l = (vs[i].lang || '').toLowerCase();
+        if (l.indexOf(lang) === 0) return vs[i];
+      }
+    } catch (e) {}
+    return null;
+  }
+  function ttsUrl(text, lang) {
+    return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&ttsspeed=0.9&tl=' + lang + '&q=' + encodeURIComponent(text);
+  }
+  function speak(text, lang) {
+    var t = String(text || '').trim();
+    if (!t) return;
+    lang = lang || 'en';
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (speakAudio) { speakAudio.pause(); speakAudio = null; } } catch (e) {}
+    var v = pickVoice(lang);
+    if (v && window.speechSynthesis) {
+      try {
+        var u = new SpeechSynthesisUtterance(t);
+        u.voice = v;
+        u.lang = v.lang;
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+        return 'tts';
+      } catch (e) {}
+    }
+    try {
+      speakAudio = new Audio(ttsUrl(t, lang));
+      speakAudio.play();
+      return 'audio';
+    } catch (e) {}
+    return 'none';
+  }
+  function speakBtn(text, lang, label) {
+    var b = el('button', 't-say', label || '\uD83D\uDD0A');
+    b.type = 'button';
+    b.setAttribute('aria-label', (lang === 'ar' ? '\u0627\u0633\u0645\u0639 \u0628\u0627\u0644\u0639\u0631\u0628\u064a' : '\u0627\u0633\u0645\u0639 \u0628\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a'));
+    b.addEventListener('click', function () { speak(text, lang); });
+    return b;
+  }
+
   /* ---------- view ---------- */
   var st = { q: '', busy: false, data: null, err: '' };
 
@@ -261,8 +313,14 @@
     if (!d) return;
 
     var card = el('div', 't-card');
-    card.appendChild(el('p', 't-q', d.q));
-    card.appendChild(el('p', 't-ans', d.answer || '—'));
+    var qrow = el('div', 't-qrow');
+    qrow.appendChild(el('span', 't-q', d.q));
+    qrow.appendChild(speakBtn(d.q, 'en'));
+    card.appendChild(qrow);
+    var ansrow = el('div', 't-ansrow');
+    ansrow.appendChild(el('span', 't-ans', d.answer || '—'));
+    if (d.answer) ansrow.appendChild(speakBtn(d.answer, 'ar'));
+    card.appendChild(ansrow);
     if (d.fromCache) card.appendChild(el('p', 't-sub', 'من المحفوظ على الجهاز'));
     if (d.alts && d.alts.length) {
       card.appendChild(el('p', 't-sub', 'كمان: ' + d.alts.join(' · ')));
