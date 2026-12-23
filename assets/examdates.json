@@ -1,0 +1,13 @@
+{
+ "updated": "2026-12-24",
+ "note": "التواريخ هنا بس. أي تعديل في مواعيد الامتحانات بيتعمل في الملف ده لوحده، والباقي في التطبيق بيقرأ منه.",
+ "exams": [
+  { "key": "ethics", "title": "الأخلاقيات", "date": "2026-12-26", "time": "09:00" },
+  { "key": "nursing", "title": "أساسيات التمريض", "date": null, "time": null },
+  { "key": "micro", "title": "مايكروبيولوجي", "date": null, "time": null },
+  { "key": "physio", "title": "الفسيولوجي", "date": null, "time": null },
+  { "key": "english", "title": "الإنجليزي", "date": null, "time": null },
+  { "key": "biochem", "title": "البايوكيمستري", "date": null, "time": null },
+  { "key": "anatomy", "title": "الأناتومي", "date": null, "time": null }
+ ]
+}
