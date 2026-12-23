@@ -97,10 +97,10 @@
 
   function place() {
     if (shown) {
-      /* لو الكارت اتحط قبل ما صف الأقسام يظهر، بيتنقل مكانه الصح أول ما يظهر */
+      /* لو الكارت اتحط قبل ما الهيرو يظهر، بيتنقل تحت الهيرو على طول أول ما يظهر */
       var c0 = document.getElementById('sz-install-card');
-      var s0 = document.getElementById('sz-secs');
-      if (c0 && s0 && s0.parentNode && c0.nextSibling !== s0) s0.parentNode.insertBefore(c0, s0);
+      var t0 = document.querySelector('main.file-card > .cp-top');
+      if (c0 && t0 && t0.parentNode && c0.previousSibling !== t0) t0.parentNode.insertBefore(c0, t0.nextSibling);
       return;
     }
     if (ss(DISMISS) || ls(DONE)) return;
@@ -111,10 +111,11 @@
     var box = window.__szHomeBox ? window.__szHomeBox() : null;
     var host = box || document.getElementById('sz-secs');
     if (!host) return;
-    /* الكارت بيتحط فوق صف الأقسام على طول، عشان يبان من غير ما ينزل لتحت.
-       #sz-secs مش جوه #sz-home-cards، فهو بيتجاب من الصفحة نفسها. */
+    /* الكارت بيتحط تحت الهيرو على طول — أول حاجة تحت العنوان — عشان يبان من غير ما ينزل لتحت */
+    var top = document.querySelector('main.file-card > .cp-top');
     var secs = document.getElementById('sz-secs');
-    if (secs && secs.parentNode) secs.parentNode.insertBefore(card, secs);
+    if (top && top.parentNode) top.parentNode.insertBefore(card, top.nextSibling);
+    else if (secs && secs.parentNode) secs.parentNode.insertBefore(card, secs);
     else if (host.firstChild) host.insertBefore(card, host.firstChild);
     else host.appendChild(card);
     shown = true;
