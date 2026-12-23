@@ -105,8 +105,11 @@
     var box = window.__szHomeBox ? window.__szHomeBox() : null;
     var host = box || document.getElementById('sz-secs');
     if (!host) return;
-    /* الكارت بيتحط أول كارت في الرئيسية، عشان يبان من غير ما ينزل لتحت خالص */
-    if (host.firstChild) host.insertBefore(card, host.firstChild);
+    /* الكارت بيتحط فوق صف الأقسام على طول، عشان يبان من غير ما ينزل لتحت.
+       #sz-secs مش جوه #sz-home-cards، فهو بيتجاب من الصفحة نفسها. */
+    var secs = document.getElementById('sz-secs');
+    if (secs && secs.parentNode) secs.parentNode.insertBefore(card, secs);
+    else if (host.firstChild) host.insertBefore(card, host.firstChild);
     else host.appendChild(card);
     shown = true;
   }
