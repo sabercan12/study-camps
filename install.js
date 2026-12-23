@@ -2,7 +2,7 @@
    وبيختفي خالص لو اتداس «مش دلوقتي» أو لو التطبيق متثبت أصلاً.
    على أندرويد/كروم بيستخدم نافذة التثبيت الرسمية، وعلى آيفون بيعرض الخطوات. */
 (function () {
-  var DISMISS = 'sz.install.dismiss.v1', DONE = 'sz.install.done.v1';
+  var DISMISS = 'sz.install.dismiss.v2', DONE = 'sz.install.done.v1';
   var deferred = null, shown = false;
 
   var CSS = '' +
@@ -30,6 +30,10 @@
     (document.head || document.documentElement).appendChild(s);
   }
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* «مش دلوقتي» بيسكت الكارت للجلسة دي بس. التطبيق لو ماتثبتش، الكارت بيرجع في أول فتحة
+     بعدها — عشان لو اتقفل مرة بالغلط ما يبقاش خلاص مفيش طريق للتثبيت من جوه التطبيق. */
+  function ss(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function setSs(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function standalone() {
     try {
@@ -48,7 +52,7 @@
     if (c && c.parentNode) c.parentNode.removeChild(c);
     shown = false;
   }
-  function dismiss() { setLs(DISMISS, '1'); kill(); }
+  function dismiss() { setSs(DISMISS, '1'); kill(); }
 
   function build() {
     var c = document.createElement('div');
@@ -93,7 +97,7 @@
 
   function place() {
     if (shown) return;
-    if (ls(DISMISS) || ls(DONE)) return;
+    if (ss(DISMISS) || ls(DONE)) return;
     if (standalone()) return;
     if (!deferred && !isIos()) return;
     var card = build();
