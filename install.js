@@ -96,7 +96,13 @@
   }
 
   function place() {
-    if (shown) return;
+    if (shown) {
+      /* لو الكارت اتحط قبل ما صف الأقسام يظهر، بيتنقل مكانه الصح أول ما يظهر */
+      var c0 = document.getElementById('sz-install-card');
+      var s0 = document.getElementById('sz-secs');
+      if (c0 && s0 && s0.parentNode && c0.nextSibling !== s0) s0.parentNode.insertBefore(c0, s0);
+      return;
+    }
     if (ss(DISMISS) || ls(DONE)) return;
     if (standalone()) return;
     if (!deferred && !isIos()) return;
