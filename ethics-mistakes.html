@@ -34,7 +34,7 @@ html,body{margin:0;padding:0}
 body{font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);background-attachment:fixed;
   background-size:cover;color:var(--ink);-webkit-font-smoothing:antialiased;
   padding:16px 12px calc(28px + env(safe-area-inset-bottom));min-height:100vh}
-.head{padding:4px 4px 12px}
+.head{padding:4px 4px 10px}
 .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--ink2);margin:0 0 6px}
 h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
 .sub{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.6}
@@ -42,7 +42,13 @@ h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
   background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .count b{font-size:20px;color:var(--accent);font-weight:800}
 .count span{font-size:12.5px;color:var(--ink2)}
-.note{margin:8px 2px 14px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.bar{display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.test{flex:1 1 auto;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font-family:inherit;font-size:14px;font-weight:800;padding:12px 14px;cursor:pointer}
+.test.is-on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
+.filt{flex:0 0 auto;max-width:52%;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;padding:12px 10px;cursor:pointer}
+.note{margin:8px 2px 12px;font-size:11.5px;color:var(--ink3);line-height:1.6}
 .grp{margin:0 0 16px}
 .grp h2{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 2px;color:var(--ink)}
 .grp h2 i{font-style:normal;color:var(--ink3);font-weight:700;font-size:12px}
@@ -68,6 +74,8 @@ html[data-sz-theme="dark"] li.is-pick .lt{color:#ffd98a}
 .pk{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5b00;background:rgba(255,217,138,.45);border-radius:7px;padding:1px 7px;margin-right:auto}
 html[data-sz-theme="dark"] .pk{color:#0a1a14;background:#ffd98a}
 li .tx[dir=ltr]{text-align:left}
+li.pick-btn{cursor:pointer;border-color:var(--line);color:var(--ink)}
+li.pick-btn:hover{border-color:var(--accent)}
 .why{font-size:12.5px;line-height:1.75;color:var(--ink2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:6px 0 0}
 .why b{color:var(--accent)}
 .wlist{margin:6px 0 0;padding:0 14px 0 0}
@@ -80,14 +88,27 @@ li .tx[dir=ltr]{text-align:left}
 .empty p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0 0 14px}
 .go{display:inline-block;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
   font-family:inherit;font-size:14px;font-weight:800;padding:11px 18px;cursor:pointer}
+.go.ghost{background:var(--accent-soft);color:var(--accent);margin-right:8px}
 .load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;
+  color:var(--ink2);margin:0 2px 8px}
+.qbar b{color:var(--accent)}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 16px;text-align:center;margin:6px 0 0}
+.summary .big{font-size:34px;line-height:1;margin-bottom:10px}
+.summary strong{display:block;font-size:16px;margin-bottom:8px}
+.summary p{font-size:13.5px;color:var(--ink2);line-height:1.8;margin:0 0 14px}
 </style></head>
 <body>
 <div class="head">
   <p class="eyebrow">NUR111 · أخلاقيات المهنة والتشريعات</p>
   <h1>بنك الأخطاء</h1>
   <p class="sub">كل سؤال غلطت فيه، مع الإجابة الصح وليه، مجمّعين بالمحاضرة.</p>
-  <div class="count"><b id="cnt">—</b><span>سؤال غلط</span></div>
+  <div class="count"><b id="cnt">—</b><span id="cnt-lbl">سؤال غلط</span></div>
+  <div class="bar">
+    <button type="button" class="test" id="test-btn">اختبرني</button>
+    <select class="filt" id="filt"><option value="all">كل المحاضرات</option></select>
+  </div>
 </div>
 <p class="note">دي أخطاؤك على الجهاز ده — بتتسجل من كويزات البنك وأسئلة المحاضرات على نفس المتصفح.</p>
 <div id="out"><p class="load">بيحمّل…</p></div>
@@ -95,36 +116,51 @@ li .tx[dir=ltr]{text-align:left}
 (function(){
   var AR=['أ','ب','ج','د','هـ','و'];
   var SID='ethics';
-  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}}
+  var KBANK='sz.qbank.done.v1', KPICK='sz.qbank.pick.v1', KLEC='camps3.lecq.mist.v1';
+  var ALL=[], FILT='all', MODE='list', QUEUE=[], QI=0, DONE=0, FIXED=0, CUR=null;
+
+  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:null}catch(e){return null}}
+  function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
-  function card(q,lecture,idx,pick){
+  function lectOf(n){return String(n||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+
+  function card(q,idx,pick,opts){
+    opts=opts||{};
     var c=el('div','c');
-    var n=el('span','qn','سؤال '+arNum(idx));
-    c.appendChild(n);
+    c.appendChild(el('span','qn',opts.label||('سؤال '+arNum(idx))));
     var t=el('p','qt',q.t);t.setAttribute('dir','ltr');c.appendChild(t);
     var ul=el('ul');
     var pk=(typeof pick==='number')?pick:null;
+    var answered=!!opts.answered;
     (q.o||[]).forEach(function(op,i){
-      var isPick=(pk!==null&&i===pk&&i!==q.a);
-      var li=el('li',i===q.a?'ok':(isPick?'wr is-pick':'wr'));
+      var li;
+      if(!answered && opts.clickable){
+        li=el('li','pick-btn');
+        li.addEventListener('click',function(){ if(opts.onPick) opts.onPick(i); });
+      }else{
+        var isPick=(pk!==null&&i===pk&&i!==q.a);
+        li=el('li',i===q.a?'ok':(isPick?'wr is-pick':'wr'));
+        if(isPick) li.appendChild(el('span','pk','اختيارك'));
+      }
       li.appendChild(el('span','lt',AR[i]||String(i+1)));
       var tx=el('span','tx',op);tx.setAttribute('dir','ltr');li.appendChild(tx);
-      if(isPick) li.appendChild(el('span','pk','اختيارك'));
       ul.appendChild(li);
     });
     c.appendChild(ul);
-    if(q.why){var w=el('p','why');var b=el('b',null,'ليه صح: ');w.appendChild(b);w.appendChild(document.createTextNode(q.why));c.appendChild(w);}
-    var wo=(q.wo||[]).filter(function(x,i){return i!==q.a&&x&&String(x).trim()});
-    if(wo.length){var wl=el('ul','wlist');wo.forEach(function(x){wl.appendChild(el('li',null,x))});c.appendChild(wl);}
+    if(answered||opts.reveal){
+      if(q.why){var w=el('p','why');var b=el('b',null,(q.o&&q.o.length===2&&q.a===1)?'ليه غلط: ':'ليه صح: ');w.appendChild(b);w.appendChild(document.createTextNode(String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/,'')));c.appendChild(w);}
+      var wo=(q.wo||[]).filter(function(x,i){return i!==q.a&&x&&String(x).trim()});
+      if(wo.length){var wl=el('ul','wlist');wo.forEach(function(x){wl.appendChild(el('li',null,x))});c.appendChild(wl);}
+    }
     return c;
   }
-  function emptyState(box){
+
+  function emptyState(box,msg,strongTxt){
     var e=el('div','empty');
     e.appendChild(el('div','big','\u2705'));
-    e.appendChild(el('strong',null,'لسه مفيش أخطاء مسجلة'));
-    var p=el('p',null,'أول ما تحل أسئلة الأخلاقيات في التطبيق، كل سؤال تغلط فيه هيتجمع هنا مع الإجابة الصح والشرح.');
-    e.appendChild(p);
+    e.appendChild(el('strong',null,strongTxt||'لسه مفيش أخطاء مسجلة'));
+    e.appendChild(el('p',null,msg||'أول ما تحل أسئلة الأخلاقيات في التطبيق، كل سؤال تغلط فيه هيتجمع هنا مع الإجابة الصح والشرح.'));
     var btn=el('button','go','افتح كويز الأخلاقيات');
     btn.type='button';
     btn.addEventListener('click',function(){
@@ -133,44 +169,199 @@ li .tx[dir=ltr]{text-align:left}
     e.appendChild(btn);
     box.appendChild(e);
   }
-  function render(){
+
+  function visible(){
+    if(FILT==='all') return ALL.slice();
+    return ALL.filter(function(x){return x.lec===FILT});
+  }
+
+  function updateHead(){
+    var n=ALL.length;
+    document.getElementById('cnt').textContent=arNum(n);
+    document.getElementById('cnt-lbl').textContent = (MODE==='quiz') ? 'فاضل' : 'سؤال غلط';
+  }
+
+  function buildFilter(){
+    var s=document.getElementById('filt');
+    if(!s) return;
+    var cur=FILT;
+    s.innerHTML='';
+    var o0=document.createElement('option');o0.value='all';o0.textContent='كل المحاضرات';s.appendChild(o0);
+    var seen={},list=[];
+    ALL.forEach(function(x){ if(!seen[x.lec]){seen[x.lec]=1;list.push(x.lec)} });
+    list.sort(function(a,b){
+      var ma=/المحاضرة\s*([٠-٩0-9]+)/.exec(a),mb=/المحاضرة\s*([٠-٩0-9]+)/.exec(b);
+      var na=ma?parseInt(lectOf(ma[1]),10):999, nb=mb?parseInt(lectOf(mb[1]),10):999;
+      return na-nb;
+    });
+    list.forEach(function(l){
+      var o=document.createElement('option');o.value=l;
+      o.textContent=l.replace('المحاضرة ','م ').slice(0,40);
+      s.appendChild(o);
+    });
+    s.value=(cur==='all'||seen[cur])?cur:'all';
+    FILT=s.value;
+    s.onchange=function(){ FILT=s.value; if(MODE==='quiz'){startQuiz();} else {renderList();} };
+  }
+
+  function renderList(){
+    MODE='list';
+    updateHead();
+    document.getElementById('test-btn').textContent='اختبرني';
+    document.getElementById('test-btn').classList.remove('is-on');
     var out=document.getElementById('out');
     out.innerHTML='';
-    var bankDone=rd('sz.qbank.done.v1')||{};
-    var lecMist=rd('camps3.lecq.mist.v1')||{};
+    var items=visible();
+    if(!ALL.length){
+      emptyState(out);
+      return;
+    }
+    if(!items.length){
+      emptyState(out,'مفيش أخطاء في المحاضرة دي. اختار «كل المحاضرات» تشوف الباقي.','مفيش أخطاء هنا');
+      return;
+    }
+    var groups={},order=[];
+    items.forEach(function(it){
+      if(!groups[it.lec]){groups[it.lec]=[];order.push(it.lec)}
+      groups[it.lec].push(it);
+    });
+    order.sort(function(a,b){
+      var ma=/المحاضرة\s*([٠-٩0-9]+)/.exec(a),mb=/المحاضرة\s*([٠-٩0-9]+)/.exec(b);
+      var na=ma?parseInt(lectOf(ma[1]),10):999, nb=mb?parseInt(lectOf(mb[1]),10):999;
+      return na-nb;
+    });
+    order.forEach(function(lec){
+      var g=el('div','grp');
+      var h=el('h2');h.appendChild(document.createTextNode(lec+' '));h.appendChild(el('i',null,'('+arNum(groups[lec].length)+')'));
+      g.appendChild(h);
+      groups[lec].forEach(function(it,i){ g.appendChild(card(it.q,i+1,it.pick,{answered:true})); });
+      out.appendChild(g);
+    });
+  }
+
+  function startQuiz(){
+    MODE='quiz';
+    var items=visible();
+    QUEUE=items.slice();
+    for(var i=QUEUE.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QUEUE[i];QUEUE[i]=QUEUE[j];QUEUE[j]=t;}
+    QI=0;DONE=0;FIXED=0;CUR=null;
+    var b=document.getElementById('test-btn');
+    b.textContent='رجوع للقايمة'; b.classList.add('is-on');
+    updateHead();
+    if(!QUEUE.length){ renderList(); return; }
+    renderQuizStep();
+  }
+
+  function renderQuizStep(){
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    updateHead();
+    if(QI>=QUEUE.length){ renderSummary(); return; }
+    var it=QUEUE[QI];
+    CUR=it;
+    var bar=el('div','qbar');
+    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
+    bar.appendChild(el('b',null,it.lec.replace('المحاضرة ','م ').slice(0,26)));
+    out.appendChild(bar);
+    var c=card(it.q,QI+1,null,{clickable:true,label:'اختار الإجابة',onPick:function(i){ answer(it,i); }});
+    out.appendChild(c);
+  }
+
+  function answer(it,pick){
+    var right = pick===it.q.a;
+    DONE++;
+    if(right){
+      FIXED++;
+      removeFromBank(it);
+    }
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    var bar=el('div','qbar');
+    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
+    bar.appendChild(el('b',null, right?'\u2713 صح':'\u2717 غلط'));
+    out.appendChild(bar);
+    out.appendChild(card(it.q,QI+1,pick,{answered:true,label:'اختار الإجابة'}));
+    var next=el('button','go', QI+1>=QUEUE.length?'خلصت':'السؤال اللي بعده');
+    next.type='button';
+    next.style.marginTop='10px';
+    next.addEventListener('click',function(){ QI++; renderQuizStep(); });
+    out.appendChild(next);
+    updateHead();
+  }
+
+  function renderSummary(){
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    var s=el('div','summary');
+    s.appendChild(el('div','big','\u{1F389}'));
+    s.appendChild(el('strong',null,'خلصت الجلسة'));
+    var p=el('p',null,'خلصت '+arNum(DONE)+' من '+arNum(QUEUE.length)+'، وصحّحت '+arNum(FIXED)+'.');
+    s.appendChild(p);
+    if(ALL.length) s.appendChild(el('p',null,'فاضل في البنك '+arNum(ALL.length)+' سؤال.'));
+    var again=el('button','go','جلسة تانية');
+    again.type='button';
+    again.addEventListener('click',function(){ startQuiz(); });
+    var back=el('button','go ghost','رجوع للقايمة');
+    back.type='button';
+    back.addEventListener('click',function(){ renderList(); });
+    s.appendChild(back);s.appendChild(again);
+    out.appendChild(s);
+    updateHead();
+  }
+
+  function removeFromBank(it){
+    try{
+      if(it.src==='bank'){
+        var m=rd(KBANK)||{};
+        if(m[it.key]!==undefined){ delete m[it.key]; wr(KBANK,m); }
+        var p=rd(KPICK)||{};
+        if(p[it.key]!==undefined){ delete p[it.key]; wr(KPICK,p); }
+      }else if(it.src==='lec'){
+        var lm=rd(KLEC)||{};
+        var arr=lm[it.storeKey];
+        if(Array.isArray(arr)){
+          lm[it.storeKey]=arr.filter(function(x){ return String(x.t||'').trim()!==String(it.q.t||'').trim(); });
+          if(!lm[it.storeKey].length) delete lm[it.storeKey];
+          wr(KLEC,lm);
+        }
+      }
+      ALL=ALL.filter(function(x){ return x!==it; });
+    }catch(e){}
+  }
+
+  function load(){
+    var out=document.getElementById('out');
+    out.innerHTML='<p class="load">بيحمّل…</p>';
+    var bankDone=rd(KBANK)||{};
+    var picks=rd(KPICK)||{};
+    var lecMist=rd(KLEC)||{};
     Promise.all([
       fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
       fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
     ]).then(function(res){
       var qb=res[0],lq=res[1];
       var subj=null;
-      if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
-      var groups={},order=[],total=0;
-      var picks=rd('sz.qbank.pick.v1')||{};
-      function push(lec,q,pick){
-        if(!groups[lec]){groups[lec]=[];order.push(lec)}
-        groups[lec].push({q:q,pick:(typeof pick==='number')?pick:null});
-      }
-      if(subj&&subj.q){
-        var dp=subj.dp||'';
-        var quizzes=subj.quizzes||[];
-        subj.q.forEach(function(q,idx){
-          if(bankDone[dp+q.n]!=='w')return;
-          var lec='أسئلة البنك';
-          for(var j=0;j<quizzes.length;j++){
-            var rs=quizzes[j].r||[];
-            for(var k=0;k<rs.length;k++){ if(idx>=rs[k][0]&&idx<=rs[k][1]){lec=quizzes[j].n;break} }
-            if(lec!=='أسئلة البنك')break;
-          }
-          push(lec,q,picks[dp+q.n]);
-        });
-      }
-      var lmAll=[];
-      Object.keys(lecMist||{}).forEach(function(k){
-        var isEth = k === SID || k.toLowerCase().indexOf('ethics') >= 0;
-        if(isEth && Array.isArray(lecMist[k])) lmAll = lmAll.concat(lecMist[k]);
-      });
-      if(lmAll.length){
+      try{
+        if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
+      }catch(e){}
+      ALL=[];
+      try{
+        if(subj&&Array.isArray(subj.q)){
+          var dp=subj.dp||'';
+          var quizzes=subj.quizzes||[];
+          subj.q.forEach(function(q,idx){
+            if(bankDone[dp+q.n]!=='w')return;
+            var lec='أسئلة البنك';
+            for(var j=0;j<quizzes.length;j++){
+              var rs=quizzes[j].r||[];
+              for(var k=0;k<rs.length;k++){ if(idx>=rs[k][0]&&idx<=rs[k][1]){lec=quizzes[j].n;break} }
+              if(lec!=='أسئلة البنك')break;
+            }
+            ALL.push({q:q,lec:lec,pick:(typeof picks[dp+q.n]==='number')?picks[dp+q.n]:null,src:'bank',key:dp+q.n});
+          });
+        }
+      }catch(e){}
+      try{
         var byText={};
         if(lq&&lq.lectures){
           Object.keys(lq.lectures).forEach(function(k){
@@ -179,27 +370,27 @@ li .tx[dir=ltr]{text-align:left}
             (L.q||[]).forEach(function(q){ if(q&&q.t) byText[String(q.t).trim()]=L.title||k; });
           });
         }
-        lmAll.forEach(function(q){ push(byText[String(q.t||'').trim()]||'أسئلة المحاضرات',q,(typeof q.pick==='number')?q.pick:null); });
-      }
-      total=order.reduce(function(a,k){return a+groups[k].length},0);
-      document.getElementById('cnt').textContent=arNum(total);
-      if(!total){emptyState(out);return;}
-      order.sort(function(a,b){
-        var ma=/المحاضرة\s*([٠-٩0-9]+)/.exec(a),mb=/المحاضرة\s*([٠-٩0-9]+)/.exec(b);
-        var na=ma?parseInt(ma[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):999;
-        var nb=mb?parseInt(mb[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):999;
-        return na-nb;
-      });
-      order.forEach(function(lec){
-        var g=el('div','grp');
-        var h=el('h2');h.appendChild(document.createTextNode(lec+' '));h.appendChild(el('i',null,'('+arNum(groups[lec].length)+')'));
-        g.appendChild(h);
-        groups[lec].forEach(function(it,i){ g.appendChild(card(it.q,lec,i+1,it.pick)); });
-        out.appendChild(g);
-      });
+        Object.keys(lecMist||{}).forEach(function(sk){
+          var isEth = sk===SID || String(sk).toLowerCase().indexOf('ethics')>=0;
+          if(!isEth||!Array.isArray(lecMist[sk]))return;
+          lecMist[sk].forEach(function(q){
+            if(!q||!q.t)return;
+            ALL.push({q:q,lec:byText[String(q.t).trim()]||'أسئلة المحاضرات',pick:(typeof q.pick==='number')?q.pick:null,src:'lec',storeKey:sk});
+          });
+        });
+      }catch(e){}
+      buildFilter();
+      renderList();
+    }).catch(function(){
+      document.getElementById('out').innerHTML='';
+      emptyState(document.getElementById('out'),'مش قادر أحمّل بيانات الأسئلة دلوقتي. اقفل الصفحة وافتحها تاني.','مش قادر أحمّل');
     });
   }
-  render();
+
+  document.getElementById('test-btn').addEventListener('click',function(){
+    if(MODE==='quiz'){ renderList(); } else { startQuiz(); }
+  });
+  load();
 })();
 </script>
 </body></html>

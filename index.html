@@ -256,6 +256,12 @@
       .sz-q-why bdi{unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:bottom}
       .sz-q-why.is-wrong{background:#fff6f5;border-color:#f0cfcb;color:#7a2b23}
       .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
+      /* «ليه؟»: زرار بيفتح ويقفل شرح الإجابة — عرض لنص موجود بس */
+      .sz-q-whybtn{display:inline-flex;align-items:center;gap:6px;margin:2px 0 0;border:1px solid #cfe5da;
+        background:#f4fbf7;color:#0f5132;font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;
+        padding:7px 12px;cursor:pointer}
+      html[data-sz-theme="dark"] .sz-q-whybtn{background:rgba(126,226,184,.12);border-color:rgba(255,255,255,.18);color:#eaf7f0}
+      .sz-q-whypanel{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}
       body.sz-sec-open{overflow:hidden}
     </style>
   <style id="sz-glass-skin">
@@ -532,7 +538,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v661';
+        var SZ_BUILD = 'camps-v662';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -985,6 +991,39 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         }
         function renderSumRows(b, s) {
           setTitle(s.name);
+          /* ليلة الامتحان: شاشة واحدة بثلاث خطوات (ملخص، اللي غلطت فيه، كويز المادة).
+             بتفتح جوه التطبيق زي صفحة واحدة، وكل حاجة على الجهاز. */
+          if (s && s.id) {
+            var enRow = el('button', 'sz-sum-row is-final');
+            enRow.type = 'button';
+            enRow.id = 'sz-sum-examnight';
+            enRow.appendChild(el('span', 'sz-sum-ic', '\u{1F319}'));
+            var etxt = el('div', 'sz-sum-txt');
+            etxt.appendChild(el('strong', 'sz-sum-name', 'ليلة الامتحان'));
+            etxt.appendChild(el('span', 'sz-sum-sub', '٣ خطوات: الملخص، اللي غلطت فيه، وكويز المادة كامل'));
+            enRow.appendChild(etxt);
+            enRow.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            enRow.addEventListener('click', function () {
+              openOnepage({ file: './exam-night.html?s=' + encodeURIComponent(s.id), title: 'ليلة الامتحان · ' + (s.name || '') });
+            });
+            b.appendChild(enRow);
+          }
+          /* أهم ٥٠ سؤال: كويز جاهز لمادة الأخلاقيات بس، جوه التطبيق. */
+          if (s && s.id === 'ethics') {
+            var t50 = el('button', 'sz-sum-row is-final');
+            t50.type = 'button';
+            t50.id = 'sz-sum-top50';
+            t50.appendChild(el('span', 'sz-sum-ic', '\u{1F525}'));
+            var ttxt = el('div', 'sz-sum-txt');
+            ttxt.appendChild(el('strong', 'sz-sum-name', 'أهم ٥٠ سؤال'));
+            ttxt.appendChild(el('span', 'sz-sum-sub', '٣٠ اختياري · ١٢ صح وغلط · ٨ مقالي · بشرح كامل'));
+            t50.appendChild(ttxt);
+            t50.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            t50.addEventListener('click', function () {
+              openOnepage({ file: './ethics-top50.html', title: 'أهم ٥٠ سؤال · ' + (s.name || '') });
+            });
+            b.appendChild(t50);
+          }
           if (s.first && s.first.file) {
             var f0 = el('button', 'sz-sum-row is-final');
             f0.type = 'button';
@@ -2106,17 +2145,52 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               val.setAttribute('dir', 'rtl');
               line.appendChild(val);
               card.appendChild(line);
-              if (!right && q.wo && q.wo[i]) {
-                var wp = el('div', 'sz-q-why is-wrong');
-                wp.setAttribute('dir', 'rtl');
-                wp.innerHTML = szBidi('ليه اختيارك غلط: ' + q.wo[i]);
-                card.appendChild(wp);
-              }
-              if (q.why) {
-                var why = el('div', 'sz-q-why' + (String(q.why).indexOf('مش موجود في الشرح') === 0 ? ' is-none' : ''));
-                why.setAttribute('dir', 'rtl');
-                why.innerHTML = szBidi(q.why);
-                card.appendChild(why);
+              /* «ليه؟»: زرار بيفتح ويقفل الإجابة الصح + سببها + سبب كل اختيار غلط.
+                 عرض لنص موجود في البنك، مفيش أي لمسة لمنطق التصحيح أو الحفظ،
+                 ولو السؤال مالوش أي شرح مابيظهرش الزرار خالص. */
+              try {
+                var hasWhy = !!(q.why && String(q.why).trim());
+                var wrongNotes = [];
+                (q.o || []).forEach(function (_, wi) {
+                  if (wi !== q.a && q.wo && q.wo[wi] && String(q.wo[wi]).trim()) wrongNotes.push({ i: wi, t: q.wo[wi] });
+                });
+                if (hasWhy || wrongNotes.length) {
+                  var wb = el('button', 'sz-q-whybtn', '\u{1F4A1} ليه؟');
+                  wb.type = 'button';
+                  var wpn = el('div', 'sz-q-whypanel');
+                  wpn.setAttribute('dir', 'rtl');
+                  wpn.style.display = 'none';
+                  if (hasWhy) {
+                    var wl2 = el('div', 'sz-q-why');
+                    wl2.innerHTML = szBidi('ليه صح: ' + String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
+                    wpn.appendChild(wl2);
+                  }
+                  wrongNotes.forEach(function (wn) {
+                    var x2 = el('div', 'sz-q-why is-wrong');
+                    x2.innerHTML = szBidi('ليه ' + LETTERS[wn.i] + ' غلط: ' + String(wn.t).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
+                    wpn.appendChild(x2);
+                  });
+                  wb.addEventListener('click', function () {
+                    var open = wpn.style.display !== 'none';
+                    wpn.style.display = open ? 'none' : 'block';
+                    wb.textContent = open ? '\u{1F4A1} ليه؟' : '\u{1F4A1} إخفاء الشرح';
+                  });
+                  card.appendChild(wb);
+                  card.appendChild(wpn);
+                }
+              } catch (eWhy) {
+                if (!right && q.wo && q.wo[i]) {
+                  var wp = el('div', 'sz-q-why is-wrong');
+                  wp.setAttribute('dir', 'rtl');
+                  wp.innerHTML = szBidi('ليه اختيارك غلط: ' + q.wo[i]);
+                  card.appendChild(wp);
+                }
+                if (q.why) {
+                  var why = el('div', 'sz-q-why');
+                  why.setAttribute('dir', 'rtl');
+                  why.innerHTML = szBidi(q.why);
+                  card.appendChild(why);
+                }
               }
               if (right && quiz === -2) {
                 setTimeout(function () {

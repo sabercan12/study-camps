@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sz-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ليلة الامتحان</title>
+<style>
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[data-sz-theme]{
+  --ink:#0d2b21; --ink2:rgba(13,43,33,.66); --ink3:rgba(13,43,33,.5);
+  --card:rgba(255,255,255,.66); --line:rgba(255,255,255,.85);
+  --shadow:0 14px 30px rgba(15,61,45,.13), inset 0 1px 0 rgba(255,255,255,.75);
+  --accent:#126f52; --accent-ink:#fff; --accent-soft:rgba(18,111,82,.10);
+  --good:#0f7a4d; --good-bg:rgba(15,122,77,.12); --bad:#a3382f; --bad-bg:rgba(163,56,47,.09);
+  --page:radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+         radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+         linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --ink:#eaf7f0; --ink2:rgba(234,247,240,.70); --ink3:rgba(234,247,240,.52);
+  --card:rgba(255,255,255,.075); --line:rgba(255,255,255,.18);
+  --shadow:0 20px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#7ee2b8; --accent-ink:#06251a; --accent-soft:rgba(126,226,184,.12);
+  --good:#7ee2b8; --good-bg:rgba(126,226,184,.14); --bad:#ffb4a8; --bad-bg:rgba(255,180,168,.12);
+  --page:linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+html,body{margin:0;padding:0}
+body{font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);background-attachment:fixed;
+  background-size:cover;color:var(--ink);-webkit-font-smoothing:antialiased;padding:16px 12px calc(28px + env(safe-area-inset-bottom));min-height:100vh}
+.head{padding:4px 4px 10px}
+.eyebrow{font-size:11.5px;font-weight:700;color:var(--ink2);margin:0 0 6px}
+h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
+.sub{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.6}
+.steps{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);padding:13px;cursor:pointer;text-align:right;font-family:inherit;color:var(--ink)}
+.step .n{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.step .tx{flex:1 1 auto;min-width:0}
+.step strong{display:block;font-size:14.5px;margin-bottom:3px}
+.step span{font-size:12px;color:var(--ink2);line-height:1.55}
+.step .go2{flex:0 0 auto;color:var(--ink3);font-weight:800}
+.prog{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 12px}
+.prog .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.prog .row b{color:var(--accent)}
+.track{height:8px;border-radius:8px;background:var(--accent-soft);overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;border-radius:8px;transition:width .25s}
+.note{margin:8px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 13px 11px;margin:12px 0 0}
+.qn{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:2px 8px;margin-bottom:7px}
+.qt{font-size:14px;line-height:1.55;margin:0 0 9px;font-weight:700;color:var(--ink)}
+.qt[dir=ltr]{text-align:left;font-weight:600}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;padding:7px 9px;border-radius:10px;margin:0 0 5px;border:1px solid transparent;color:var(--ink2)}
+li .lt{flex:0 0 auto;font-weight:800;color:var(--ink3);font-size:12px;min-width:14px}
+li.ok{background:var(--good-bg);border-color:var(--good-bg);color:var(--ink);font-weight:700}
+li.ok .lt{color:var(--good)}
+li.wr{background:var(--bad-bg);border-color:var(--bad-bg)}
+li.wr .lt{color:var(--bad)}
+li.is-pick{background:rgba(201,138,0,.14);border-color:rgba(201,138,0,.35)}
+li.is-pick .lt{color:#b07a00}
+html[data-sz-theme="dark"] li.is-pick{background:rgba(255,217,138,.13);border-color:rgba(255,217,138,.34)}
+html[data-sz-theme="dark"] li.is-pick .lt{color:#ffd98a}
+.pk{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5b00;background:rgba(255,217,138,.45);border-radius:7px;padding:1px 7px;margin-right:auto}
+html[data-sz-theme="dark"] .pk{color:#0a1a14;background:#ffd98a}
+li .tx[dir=ltr]{text-align:left}
+li.pick-btn{cursor:pointer;border-color:var(--line);color:var(--ink)}
+.why{font-size:12.5px;line-height:1.75;color:var(--ink2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.why b{color:var(--accent)}
+.wlist{margin:6px 0 0;padding:0 14px 0 0}
+.wlist li{background:transparent;border:0;padding:3px 0;font-size:12.5px;color:var(--ink2);margin:0}
+.wlist li:before{content:"•";color:var(--bad);margin-left:6px;font-weight:800}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink2);margin:0 2px 8px}
+.qbar b{color:var(--accent)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;
+  font-size:14px;font-weight:800;padding:12px 16px;cursor:pointer;margin-top:10px}
+.btn.ghost{background:var(--accent-soft);color:var(--accent);margin-right:8px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 16px;text-align:center;margin:12px 0 0}
+.empty .big{font-size:32px;line-height:1;margin-bottom:8px}
+.empty strong{display:block;font-size:15.5px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0 0 12px}
+.frame{width:100%;height:70vh;border:0;border-radius:16px;background:#fff;margin:12px 0 0}
+html[data-sz-theme="dark"] .frame{background:#0a1a14}
+.load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
+</style></head>
+<body>
+<div class="head">
+  <p class="eyebrow" id="eyebrow">ليلة الامتحان</p>
+  <h1 id="title">ليلة الامتحان</h1>
+  <p class="sub" id="sub">٣ خطوات بالترتيب: الملخص، وبعدين اللي غلطت فيه، وبعدين الكويز كامل.</p>
+</div>
+<div class="steps">
+  <button type="button" class="step" id="s1"><span class="n">١</span><span class="tx"><strong id="s1t">ملخص المادة في صفحة واحدة</strong><span id="s1s">نفس صفحة المراجعة</span></span><span class="go2">‹</span></button>
+  <button type="button" class="step" id="s2"><span class="n">٢</span><span class="tx"><strong>اختبرني على اللي غلطت فيه</strong><span id="s2s">سؤال واحد في الشاشة</span></span><span class="go2">‹</span></button>
+  <button type="button" class="step" id="s3"><span class="n">٣</span><span class="tx"><strong>كويز المادة كامل</strong><span>كل أسئلة المادة في بنك الأسئلة</span></span><span class="go2">‹</span></button>
+</div>
+<div class="prog">
+  <div class="row"><span>فاضل في بنك الأخطاء: <b id="p-miss">—</b> سؤال</span><span>المحاضرات: <b id="p-lec">—</b></span></div>
+  <div class="track"><div class="fill" id="p-fill"></div></div>
+</div>
+<p class="note">كل ده على الجهاز ده — بيشتغل من غير نت، ومفيش أي حاجة بتتبعت للسيرفر.</p>
+<div id="out"></div>
+<script>
+(function(){
+  var AR=['أ','ب','ج','د','هـ','و'];
+  var KBANK='sz.qbank.done.v1', KPICK='sz.qbank.pick.v1', KLEC='camps3.lecq.mist.v1', KLECDONE='camps2.done.v1';
+  var SID='', SUBJ=null, SUMS=null, QB=null, LQ=null, ALL=[], QI=0, DONE=0, FIXED=0, QUEUE=[];
+  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:null}catch(e){return null}}
+  function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function topNav(hash){ try{ (window.top||window).location.href='./index.html'+hash; }catch(e){ location.href='./index.html'+hash; } }
+  var QID={nursing:'fund',physiology:'physio',anatomy:'anat',micro:'micro',ethics:'ethics',english:'english',biochem:'biochem'};
+  function qid(){ return QID[SID]||SID; }
+  function subj(){ for(var i=0;i<(SUMS&&SUMS.subjects||[]).length;i++){ if(SUMS.subjects[i].id===SID) return SUMS.subjects[i]; } return null; }
+
+  function setProgress(){
+    var miss=ALL.length;
+    var el1=document.getElementById('p-miss'); if(el1) el1.textContent=arNum(miss);
+    var s=subj(); var items=(s&&s.items)||[]; var total=items.length, done=0;
+    var dm=rd(KLECDONE)||{};
+    items.forEach(function(it){
+      var keys=[it.file].concat((it.dir?[]:[]));
+      var hit=false;
+      Object.keys(dm).forEach(function(k){ if(!hit && (k===it.file || (it.file && k.indexOf(it.file.replace(/^assets\//,''))>=0))) hit=true; });
+      if(hit) done++;
+    });
+    var el2=document.getElementById('p-lec'); if(el2) el2.textContent=arNum(done)+' من '+arNum(total);
+    var f=document.getElementById('p-fill'); if(f) f.style.width=(total?Math.round(done*100/total):0)+'%';
+  }
+
+  function loadMistakes(){
+    ALL=[];
+    var bankDone=rd(KBANK)||{}, picks=rd(KPICK)||{}, lecMist=rd(KLEC)||{};
+    try{
+      var q=QB&&QB.subjects?QB.subjects.filter(function(x){return x.id===qid()})[0]:null;
+      if(q&&Array.isArray(q.q)){
+        var dp=q.dp||'', quizzes=q.quizzes||[];
+        q.q.forEach(function(it,idx){
+          if(bankDone[dp+it.n]!=='w')return;
+          var lec='أسئلة البنك';
+          for(var j=0;j<quizzes.length;j++){
+            var rs=quizzes[j].r||[];
+            for(var k=0;k<rs.length;k++){ if(idx>=rs[k][0]&&idx<=rs[k][1]){lec=quizzes[j].n;break} }
+            if(lec!=='أسئلة البنك')break;
+          }
+          ALL.push({q:it,lec:lec,pick:(typeof picks[dp+it.n]==='number')?picks[dp+it.n]:null,src:'bank',key:dp+it.n});
+        });
+      }
+    }catch(e){}
+    try{
+      var s=subj(), mine={};
+      ((s&&s.items)||[]).forEach(function(it){ if(it.file) mine[it.file]=1; });
+      var byText={};
+      if(LQ&&LQ.lectures){
+        Object.keys(LQ.lectures).forEach(function(k){
+          if(!mine[k])return;
+          var L=LQ.lectures[k]||{};
+          (L.q||[]).forEach(function(q){ if(q&&q.t) byText[String(q.t).trim()]=L.title||k; });
+        });
+      }
+      Object.keys(lecMist||{}).forEach(function(sk){
+        if(!mine[sk]||!Array.isArray(lecMist[sk]))return;
+        lecMist[sk].forEach(function(q){
+          if(!q||!q.t)return;
+          ALL.push({q:q,lec:byText[String(q.t).trim()]||'أسئلة المحاضرات',pick:(typeof q.pick==='number')?q.pick:null,src:'lec',storeKey:sk});
+        });
+      });
+    }catch(e){}
+    setProgress();
+  }
+
+  function removeFromBank(it){
+    try{
+      if(it.src==='bank'){
+        var m=rd(KBANK)||{}; if(m[it.key]!==undefined){delete m[it.key];wr(KBANK,m);}
+        var p=rd(KPICK)||{}; if(p[it.key]!==undefined){delete p[it.key];wr(KPICK,p);}
+      }else{
+        var lm=rd(KLEC)||{}, arr=lm[it.storeKey];
+        if(Array.isArray(arr)){
+          lm[it.storeKey]=arr.filter(function(x){return String(x.t||'').trim()!==String(it.q.t||'').trim()});
+          if(!lm[it.storeKey].length) delete lm[it.storeKey];
+          wr(KLEC,lm);
+        }
+      }
+      ALL=ALL.filter(function(x){return x!==it});
+    }catch(e){}
+  }
+
+  function card(q,label,pick,o){
+    o=o||{};
+    var c=el('div','c');
+    c.appendChild(el('span','qn',label||''));
+    var t=el('p','qt',q.t);t.setAttribute('dir','ltr');c.appendChild(t);
+    var ul=el('ul'); var pk=(typeof pick==='number')?pick:null;
+    (q.o||[]).forEach(function(op,i){
+      var li;
+      if(o.clickable){ li=el('li','pick-btn'); li.addEventListener('click',function(){ if(o.onPick) o.onPick(i); }); }
+      else{
+        var isPick=(pk!==null&&i===pk&&i!==q.a);
+        li=el('li',i===q.a?'ok':(isPick?'wr is-pick':'wr'));
+        if(isPick) li.appendChild(el('span','pk','اختيارك'));
+      }
+      li.appendChild(el('span','lt',AR[i]||String(i+1)));
+      var tx=el('span','tx',op);tx.setAttribute('dir','ltr');li.appendChild(tx);
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    if(o.reveal){
+      if(q.why){var w=el('p','why');var b=el('b',null,(q.o&&q.o.length===2&&q.a===1)?'ليه غلط: ':'ليه صح: ');w.appendChild(b);w.appendChild(document.createTextNode(String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/,'')));c.appendChild(w);}
+      var wo=(q.wo||[]).filter(function(x,i){return i!==q.a&&x&&String(x).trim()});
+      if(wo.length){var wl=el('ul','wlist');wo.forEach(function(x){wl.appendChild(el('li',null,x))});c.appendChild(wl);}
+    }
+    return c;
+  }
+
+  function startQuiz(){
+    QUEUE=ALL.slice();
+    for(var i=QUEUE.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QUEUE[i];QUEUE[i]=QUEUE[j];QUEUE[j]=t;}
+    QI=0;DONE=0;FIXED=0;
+    if(!QUEUE.length){ noMistakes(); return; }
+    step();
+  }
+
+  function noMistakes(){
+    var out=document.getElementById('out'); out.innerHTML='';
+    var e=el('div','empty');
+    e.appendChild(el('div','big','\u2705'));
+    e.appendChild(el('strong',null,'مفيش أخطاء مسجلة في المادة دي'));
+    e.appendChild(el('p',null,'أول ما تحل أسئلة المادة وتغلط، كل سؤال هيتجمع هنا مع الإجابة الصح والشرح.'));
+    var b=el('button','btn','افتح كويز المادة'); b.type='button';
+    b.addEventListener('click',function(){ topNav('#/bank/s'+bankIdx()); });
+    e.appendChild(b);
+    out.appendChild(e);
+  }
+
+  function bankIdx(){
+    try{ for(var i=0;i<(QB&&QB.subjects||[]).length;i++){ if(QB.subjects[i].id===qid()) return i; } }catch(e){}
+    return 0;
+  }
+
+  function step(){
+    var out=document.getElementById('out'); out.innerHTML='';
+    if(QI>=QUEUE.length){ summary(); return; }
+    var it=QUEUE[QI];
+    var bar=el('div','qbar');
+    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
+    bar.appendChild(el('b',null,String(it.lec||'').slice(0,26)));
+    out.appendChild(bar);
+    out.appendChild(card(it.q,'اختار الإجابة',null,{clickable:true,onPick:function(i){ answer(it,i); }}));
+  }
+
+  function answer(it,pick){
+    var right=(pick===it.q.a);
+    DONE++;
+    if(right){ FIXED++; removeFromBank(it); }
+    var out=document.getElementById('out'); out.innerHTML='';
+    var bar=el('div','qbar');
+    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
+    bar.appendChild(el('b',null,right?'\u2713 صح':'\u2717 غلط'));
+    out.appendChild(bar);
+    out.appendChild(card(it.q,'اختار الإجابة',pick,{reveal:true}));
+    var b=el('button','btn',QI+1>=QUEUE.length?'خلصت':'السؤال اللي بعده');
+    b.type='button'; b.addEventListener('click',function(){ QI++; step(); });
+    out.appendChild(b);
+    setProgress();
+  }
+
+  function summary(){
+    var out=document.getElementById('out'); out.innerHTML='';
+    var s=el('div','empty');
+    s.appendChild(el('div','big','\u{1F389}'));
+    s.appendChild(el('strong',null,'خلصت الجلسة'));
+    s.appendChild(el('p',null,'خلصت '+arNum(DONE)+' من '+arNum(QUEUE.length)+'، وصحّحت '+arNum(FIXED)+'.'));
+    var again=el('button','btn','جلسة تانية'); again.type='button';
+    again.addEventListener('click',function(){ startQuiz(); });
+    var back=el('button','btn ghost','رجوع للخطوات'); back.type='button';
+    back.addEventListener('click',function(){ document.getElementById('out').innerHTML=''; });
+    s.appendChild(back); s.appendChild(again);
+    out.appendChild(s);
+  }
+
+  function wire(){
+    document.getElementById('s1').addEventListener('click',function(){
+      var s=subj(); if(!s||!s.onepage||!s.onepage.file) return;
+      var out=document.getElementById('out'); out.innerHTML='';
+      var f=document.createElement('iframe');
+      f.className='frame'; f.src=s.onepage.file; f.setAttribute('title',s.onepage.title||'ملخص');
+      out.appendChild(f);
+      try{ f.addEventListener('load',function(){ try{ f.contentDocument.documentElement.setAttribute('data-sz-theme', document.documentElement.getAttribute('data-sz-theme')||'light'); }catch(e){} }); }catch(e){}
+    });
+    document.getElementById('s2').addEventListener('click',function(){ startQuiz(); });
+    document.getElementById('s3').addEventListener('click',function(){ topNav('#/bank/s'+bankIdx()); });
+  }
+
+  function boot(){
+    var m=/[?&]s=([a-z0-9_-]+)/i.exec(location.search||'');
+    SID=(m?m[1]:'ethics')||'ethics';
+    Promise.all([
+      fetch('./assets/summaries.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+    ]).then(function(res){
+      try{
+      SUMS=res[0];QB=res[1];LQ=res[2];
+      var s=subj();
+      document.getElementById('title').textContent='ليلة الامتحان — '+((s&&s.name)||'');
+      document.getElementById('eyebrow').textContent=(s&&s.code?s.code+' · ':'')+((s&&s.name)||'');
+      document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
+      document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
+      loadMistakes();
+      wire();
+      document.getElementById('out').innerHTML='';
+      setProgress();
+      }catch(e){ window.__szbootErr=(e&&e.message)+' | '+(e&&e.stack||'').split('\n').slice(0,3).join(' << '); throw e; }
+    }).catch(function(){
+      document.getElementById('out').innerHTML='<p class="load">مش قادر أحمّل بيانات المادة دلوقتي. اقفل وافتح تاني.</p>';
+    });
+  }
+  boot();
+})();
+</script>
+</body></html>
