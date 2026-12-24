@@ -1,7 +1,10 @@
-/* Local preview only. It does not publish or change service-side data. */
+/* Study Zone account and event bridge for camps-v654. */
 (function(){
-  var MK='camps3.member.v1',VK='camps3.visitor.v1',DK='camps2.done.v1';
+  var AUTH='https://camps-auth.sabercamps-auth.workers.dev';
+  var BUILD='camps-v654';
+  var MK='camps3.member.v1',VK='camps3.visitor.v1',DK='camps2.done.v1',DEV='camps3.devid2.v1';
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function user(){var v=read(VK);if(!v||!v.name)v=read(MK);return v&&v.name?v:null}
   function doneMap(){var d=read(DK);return d&&typeof d==='object'?d:{}}
   function progress(){
@@ -11,54 +14,154 @@
   }
   function levelText(){var x=document.getElementById('sz-mot-card');if(!x)return '—';var t=(x.innerText||'').replace(/\s+/g,' '),m=t.match(/مستوى\s*([\d٠-٩]+)/);return m?m[1]:'—'}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  var sheet=null,card=null;
-  function close(){if(sheet)sheet.classList.remove('is-open');document.documentElement.style.overflow=''}
+  function devId(){var v='';try{v=localStorage.getItem(DEV)||''}catch(e){}if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(DEV,v)}catch(e){}}return String(v).slice(0,64)}
+  function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+  function sendEvent(kind,extra){
+    var body={kind:kind,device:devId(),build:String(window.__szBuild||BUILD)},k;
+    extra=extra||{};for(k in extra)if(Object.prototype.hasOwnProperty.call(extra,k))body[k]=extra[k];
+    try{var p=fetch(AUTH+'/ev',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  function recordVisit(){
+    var now=new Date(),day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),key='camps3.ev.visit.'+day,seen=false;
+    try{seen=localStorage.getItem(key)==='1';if(!seen)localStorage.setItem(key,'1')}catch(e){}
+    if(!seen)sendEvent('visit');
+  }
+  var sheet=null,card=null,accountMode='home';
+  var registerValues={name:'',phone:'',telegram:'',email:''},registerCode='',registerNeedsCode=false,registerBusy=false,registerNotice='',registerTaken=null;
+  var loginValues={type:'phone',value:''},loginBusy=false,loginNotice='';
+  var accountInfo=null,accountLoading='',accountError='',accountRequested='';
+  function close(){if(sheet)sheet.classList.remove('is-open');accountMode='home';document.documentElement.style.overflow=''}
   function make(){
     if(sheet)return sheet;
     sheet=el('div');sheet.id='sz-account-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','حسابي');
-    card=el('section','sz-account-card');card.setAttribute('dir','rtl');
-    sheet.appendChild(card);sheet.addEventListener('click',function(e){if(e.target===sheet)close()});document.body.appendChild(sheet);return sheet;
+    card=el('section','sz-account-card');card.setAttribute('dir','rtl');sheet.appendChild(card);
+    sheet.addEventListener('click',function(e){if(e.target===sheet)close()});document.body.appendChild(sheet);return sheet;
+  }
+  function typeLabel(type){return type==='phone'?'رقم التليفون':type==='telegram'?'يوزر التليجرام':type==='email'?'البريد الإلكتروني':'وسيلة التواصل'}
+  function message(box,text,kind){box.textContent=text||'';box.className='sz-account-register-msg'+(text?' is-on':'')+(kind==='info'?' is-info':'')}
+  function saveLogin(j){
+    if(!j||!j.id||!j.name)throw new Error('missing account fields');
+    var rec={id:String(j.id),name:String(j.name),account:true,ts:Date.now()};save(MK,rec);save(VK,rec);accountInfo=null;accountError='';accountRequested='';
+  }
+  function showTitle(title){
+    card.innerHTML='';var top=el('div','sz-account-top');
+    if(accountMode!=='home'){var back=el('button','sz-account-back','رجوع');back.type='button';back.addEventListener('click',function(){accountMode='home';render()});top.appendChild(back)}else top.appendChild(el('span','sz-account-top-spacer'));
+    top.appendChild(el('strong',null,title));var x=el('button','sz-account-close','×');x.type='button';x.setAttribute('aria-label','إغلاق');x.addEventListener('click',close);top.appendChild(x);card.appendChild(top);
+  }
+  function regSet(kind,extra){registerNotice=kind||'';registerTaken=extra||null;renderRegister()}
+  function badMediumMessage(j,mediums){
+    var type=j&&(j.type||(j.medium&&j.medium.type)||(j.badmedium&&j.badmedium.type));
+    if(!type&&mediums.length===1)type=mediums[0].type;
+    return type==='phone'?'phone':type==='email'?'email':type==='telegram'?'telegram':'badmedium';
+  }
+  function renderRegister(){
+    showTitle('تسجيل حساب جديد');card.appendChild(el('p','sz-account-register-hint','اكتب اسمك ووسيلة تواصل واحدة على الأقل. التسجيل من غير كود تأكيد، إلا لو السيرفر طلب الكود.'));
+    var nameLabel=el('label','sz-account-register-label','الاسم');nameLabel.setAttribute('for','sz-register-name');card.appendChild(nameLabel);
+    var nameInput=el('input','sz-account-register-input');nameInput.id='sz-register-name';nameInput.type='text';nameInput.autocomplete='name';nameInput.placeholder='اكتب اسمك';nameInput.value=registerValues.name;card.appendChild(nameInput);
+    var fields={};
+    [{id:'phone',label:'رقم التليفون',type:'tel',placeholder:'رقمك بكود الدولة',autocomplete:'tel',inputMode:'tel'},{id:'telegram',label:'يوزر تليجرام',type:'text',placeholder:'@username',autocomplete:'off',inputMode:'text'},{id:'email',label:'البريد الإلكتروني',type:'email',placeholder:'name@example.com',autocomplete:'email',inputMode:'email'}].forEach(function(m){
+      var label=el('label','sz-account-register-label',m.label);label.setAttribute('for','sz-register-'+m.id);card.appendChild(label);
+      var field=el('input','sz-account-register-input');field.id='sz-register-'+m.id;field.type=m.type;field.autocomplete=m.autocomplete;field.inputMode=m.inputMode;field.placeholder=m.placeholder;field.value=registerValues[m.id]||'';field.dir='ltr';field.style.direction='ltr';field.style.textAlign='left';
+      field.addEventListener('input',function(){registerValues[m.id]=field.value;if(registerNotice)registerNotice='';});fields[m.id]=field;card.appendChild(field);
+    });
+    var codeInput=null;
+    if(registerNeedsCode){var cl=el('label','sz-account-register-label','كود التأكيد المطلوب');cl.setAttribute('for','sz-register-code');card.appendChild(cl);codeInput=el('input','sz-account-register-input');codeInput.id='sz-register-code';codeInput.type='text';codeInput.autocomplete='one-time-code';codeInput.placeholder='اكتب الكود';codeInput.value=registerCode;codeInput.addEventListener('input',function(){registerCode=codeInput.value});card.appendChild(codeInput)}
+    var msg=el('div','sz-account-register-msg');msg.id='sz-account-register-msg';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');card.appendChild(msg);
+    if(registerNotice==='duplicate'){
+      var detail=registerTaken&&registerTaken.masked?' ('+registerTaken.masked+')':'';var row=el('div','sz-account-taken-actions');msg.textContent='الوسيلة دي متسجلة بالفعل'+detail;msg.className='sz-account-register-msg is-on sz-account-taken-msg';row.appendChild(msg);
+      var login=el('button','sz-account-login','دخول بحسابك');login.type='button';login.addEventListener('click',function(){loginValues.type=registerTaken&&registerTaken.type||'phone';loginValues.value=registerTaken&&registerTaken.type?String(registerValues[registerTaken.type]||'').trim():'';loginNotice='';accountMode='login';render()});row.appendChild(login);card.appendChild(row);
+    }else if(registerNotice==='badname')message(msg,'اكتب اسمك زي ما هو مطلوب.');
+    else if(registerNotice==='phone')message(msg,'راجع الرقم.');
+    else if(registerNotice==='email')message(msg,'راجع الإيميل.');
+    else if(registerNotice==='telegram')message(msg,'راجع يوزر التليجرام.');
+    else if(registerNotice==='badmedium')message(msg,'راجع وسائل التواصل المدخلة.');
+    else if(registerNotice==='contact')message(msg,'اكتب وسيلة تواصل واحدة على الأقل.');
+    else if(registerNotice==='need_code')message(msg,'اكتب كود التأكيد اللي وصلك ثم أعد التسجيل.');
+    else if(registerNotice==='code_mismatch')message(msg,'الكود مش مطابق، راجعه وجرب تاني.');
+    else if(registerNotice==='network')message(msg,'مش قادر أوصل للسيرفر دلوقتي. بياناتك لسه مش متسجلة، جرب تاني.');
+    else if(registerNotice==='busy')message(msg,'بنسجل الحساب…','info');
+    var submit=el('button','sz-account-register-submit',registerBusy?'جاري التسجيل…':'تسجيل حساب جديد');submit.type='button';submit.disabled=registerBusy;submit.addEventListener('click',function(){
+      if(registerBusy)return;
+      var n=String(nameInput.value||'').trim(),raw={phone:String(registerValues.phone||'').trim(),telegram:String(registerValues.telegram||'').trim(),email:String(registerValues.email||'').trim()};registerValues.name=nameInput.value;
+      var mediums=[];['phone','telegram','email'].forEach(function(t){if(raw[t])mediums.push({type:t,value:raw[t]})});
+      if(n.length<2){registerNotice='badname';renderRegister();document.getElementById('sz-register-name').focus();return}
+      if(!mediums.length){registerNotice='contact';renderRegister();document.getElementById('sz-register-phone').focus();return}
+      if(raw.phone){var digits=raw.phone.replace(/\D/g,'');if(!/^\+?[0-9\s().-]+$/.test(raw.phone)||digits.length<7||digits.length>15){registerNotice='phone';renderRegister();document.getElementById('sz-register-phone').focus();return}}
+      if(raw.email){var emailField=document.getElementById('sz-register-email');if(!emailField.checkValidity()){registerNotice='email';renderRegister();document.getElementById('sz-register-email').focus();return}}
+      if(raw.telegram&&!/^[A-Za-z0-9_]{5,}$/.test(raw.telegram.replace(/^@/,''))){registerNotice='telegram';renderRegister();document.getElementById('sz-register-telegram').focus();return}
+      if(registerNeedsCode&&!String(registerCode||'').trim()){registerNotice='need_code';renderRegister();document.getElementById('sz-register-code').focus();return}
+      var payload={name:n,mediums:mediums,device:devId()};if(registerNeedsCode)payload.code=String(registerCode||'').trim();
+      registerBusy=true;registerNotice='busy';renderRegister();
+      post('/acct/reg',payload).then(function(j){
+        registerBusy=false;
+        if(j&&j.ok){try{saveLogin(j)}catch(e){registerNotice='network';renderRegister();return}registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerNotice='';registerTaken=null;accountMode='home';render();return}
+        var reason=j&&j.reason||'';
+        if(reason==='taken'){registerNotice='duplicate';registerTaken=j.taken||null}
+        else if(reason==='badname')registerNotice='badname';
+        else if(reason==='badmedium')registerNotice=badMediumMessage(j,mediums);
+        else if(reason==='need_code'){registerNeedsCode=true;registerNotice='need_code'}
+        else if(reason==='code_mismatch'){registerNeedsCode=true;registerNotice='code_mismatch'}
+        else registerNotice='network';
+        renderRegister();
+      }).catch(function(){registerBusy=false;registerNotice='network';renderRegister()});
+    });
+    card.appendChild(submit);card.appendChild(el('p','sz-account-preview-note','بإتمام التسجيل، هتتبعت وسائل التواصل اللي كتبتها للسيرفر.'));
+    nameInput.addEventListener('input',function(){registerValues.name=nameInput.value;if(registerNotice)registerNotice=''});
+  }
+  function renderLogin(){
+    showTitle('دخول بحسابك');card.appendChild(el('p','sz-account-register-hint','اختار وسيلة مسجلة في حسابك واكتب بياناتها.'));
+    var label=el('label','sz-account-register-label','وسيلة التواصل');label.setAttribute('for','sz-login-type');card.appendChild(label);
+    var sel=el('select','sz-account-register-input');sel.id='sz-login-type';[['phone','رقم التليفون'],['telegram','يوزر تليجرام'],['email','البريد الإلكتروني']].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];sel.appendChild(o)});sel.value=loginValues.type;card.appendChild(sel);
+    var valueLabel=el('label','sz-account-register-label','بيانات التواصل');valueLabel.setAttribute('for','sz-login-value');card.appendChild(valueLabel);
+    var input=el('input','sz-account-register-input');input.id='sz-login-value';input.type=loginValues.type==='email'?'email':'text';input.autocomplete=loginValues.type==='email'?'email':'off';input.inputMode=loginValues.type==='phone'?'tel':loginValues.type==='email'?'email':'text';input.placeholder=loginValues.type==='phone'?'رقمك بكود الدولة':loginValues.type==='telegram'?'@username':'name@example.com';input.value=loginValues.value||'';input.dir='ltr';input.style.direction='ltr';input.style.textAlign='left';card.appendChild(input);
+    sel.addEventListener('change',function(){loginValues.type=sel.value;loginValues.value=input.value;renderLogin()});input.addEventListener('input',function(){loginValues.value=input.value;if(loginNotice)loginNotice=''});
+    var msg=el('div','sz-account-register-msg');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');card.appendChild(msg);
+    if(loginNotice==='notfound')message(msg,'مش لاقي حساب بالوسيلة دي. راجع البيانات أو سجّل حساب جديد.');else if(loginNotice==='lock')message(msg,'في محاولات دخول كتير. حاول تاني بعد شوية.');else if(loginNotice==='network')message(msg,'مش قادر أوصل للسيرفر دلوقتي. جرب تاني.');else if(loginNotice==='busy')message(msg,'بنتأكد من الحساب…','info');
+    var go=el('button','sz-account-register-submit',loginBusy?'جاري الدخول…':'دخول');go.type='button';go.disabled=loginBusy;go.addEventListener('click',function(){
+      if(loginBusy)return;var val=String(input.value||'').trim();if(!val){loginNotice='notfound';renderLogin();document.getElementById('sz-login-value').focus();return}
+      loginValues={type:sel.value,value:val};loginBusy=true;loginNotice='busy';renderLogin();
+      post('/acct/login',{medium:{type:loginValues.type,value:loginValues.value},device:devId()}).then(function(j){loginBusy=false;if(j&&j.ok){try{saveLogin(j)}catch(e){loginNotice='network';renderLogin();return}loginNotice='';accountMode='home';render();return}loginNotice=j&&j.reason==='lock'?'lock':j&&j.reason==='notfound'?'notfound':'network';renderLogin()}).catch(function(){loginBusy=false;loginNotice='network';renderLogin()});
+    });card.appendChild(go);
+  }
+  function getAccount(id,force){
+    if(!id||accountLoading===id)return;if(!force&&accountInfo&&String(accountInfo.id)===String(id))return;if(!force&&accountRequested===id&&accountError)return;
+    accountLoading=id;accountRequested=id;accountError='';
+    post('/acct/get',{id:id}).then(function(j){accountLoading='';if(j&&j.ok&&j.account){accountInfo=j.account;accountError=''}else{accountError=id}if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()}).catch(function(){accountLoading='';accountError=id;if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()});
+  }
+  function renderRemoteAccount(u){
+    var info=accountInfo&&String(accountInfo.id)===String(u.id)?accountInfo:null;
+    if(accountLoading===String(u.id)){card.appendChild(el('p','sz-account-register-hint','بنجلب بيانات حسابك…'));return}
+    if(!info){card.appendChild(el('p','sz-account-register-hint','تعذر تحميل بيانات الحساب من السيرفر. جرّب تحديث البيانات.'));var retry=el('button','sz-account-map','تحديث البيانات');retry.type='button';retry.addEventListener('click',function(){getAccount(u.id,true);render()});card.appendChild(retry);return}
+    var mids=Array.isArray(info.mediums)?info.mediums:[];if(mids.length){var mb=el('div','sz-account-subject');mb.appendChild(el('strong',null,'وسائل التواصل'));mids.forEach(function(m){mb.appendChild(el('div','sz-account-id',typeLabel(m&&m.type)+(m&&m.masked?' · '+m.masked:'')))});card.appendChild(mb)}
+    var p=info.progress||{},done=Number(p.done)||0,total=Number(p.total)||0,linked=p.linked;
+    var stats=el('div','sz-account-grid');var a=el('div','sz-account-stat');a.appendChild(el('small',null,'إنجازات المحاضرات'));a.appendChild(el('b',null,done+' / '+total));a.querySelector('b').setAttribute('dir','ltr');stats.appendChild(a);var b=el('div','sz-account-stat');b.appendChild(el('small',null,'المحاضرات المرتبطة'));b.appendChild(el('b',null,linked==null?'—':String(linked)));stats.appendChild(b);card.appendChild(stats);
+    var prog=el('div','sz-account-progress');var h=el('div','sz-account-progress-head');h.appendChild(el('strong',null,'تقدمك في كل المواد'));var cnt=el('span','sz-account-count',done+' / '+total);cnt.setAttribute('dir','ltr');h.appendChild(cnt);prog.appendChild(h);var tr=el('div','sz-account-track'),fill=el('i');fill.style.width=(total?Math.max(0,Math.min(100,Math.round(done/total*100))):0)+'%';tr.appendChild(fill);prog.appendChild(tr);card.appendChild(prog);
+    var rows=Array.isArray(p.by_subject)?p.by_subject:[];if(!Array.isArray(p.by_subject)&&p.by_subject&&typeof p.by_subject==='object')Object.keys(p.by_subject).forEach(function(k){var x=p.by_subject[k];if(x&&typeof x==='object')rows.push(Object.assign({name:k},x))});
+    if(rows.length){var box=el('div','sz-account-subjects');rows.forEach(function(s){var name=s.name||s.subject||s.title||'مادة',d=Number(s.done)||0,t=Number(s.total)||0,row=el('div','sz-account-subject'),head=el('div','sz-account-subhead');head.appendChild(el('strong',null,String(name)));var count=el('span','sz-account-count',d+' / '+t);count.setAttribute('dir','ltr');head.appendChild(count);row.appendChild(head);var track=el('div','sz-account-subtrack'),f=el('i');f.style.width=(t?Math.max(0,Math.min(100,Math.round(d/t*100))):0)+'%';track.appendChild(f);row.appendChild(track);box.appendChild(row)});card.appendChild(box)}
+    var refresh=el('button','sz-account-map','تحديث البيانات');refresh.type='button';refresh.addEventListener('click',function(){accountInfo=null;getAccount(u.id,true);render()});card.appendChild(refresh);
   }
   function render(){
     if(!card)return;
-    var p=progress(),u=user(),pc=p.all?Math.round(p.done/p.all*100):0;
-    card.innerHTML='';
-    var top=el('div','sz-account-top');top.appendChild(el('strong',null,'حسابي'));
-    var x=el('button','sz-account-close','×');x.type='button';x.setAttribute('aria-label','إغلاق');x.addEventListener('click',close);top.appendChild(x);card.appendChild(top);
-    var st=el('div','sz-account-status'+(u?' is-in':''));st.appendChild(el('span','sz-account-dot'));
-    var txt=el('div');txt.appendChild(el('strong',null,u?'مسجل دخول':'مش مسجل دخول'));
-    if(u){var ids=el('span','sz-account-id');ids.textContent=(u.name||'')+' · الكود '+(u.code||'—');txt.appendChild(ids)}
-    else txt.appendChild(el('span','sz-account-id','ادخل باسمك وكودك من هنا عشان تفتح حسابك.'));
-    st.appendChild(txt);card.appendChild(st);
-    if(!u){var login=el('button','sz-account-login','دخول بحسابك');login.type='button';login.addEventListener('click',function(){close();if(window.__szOpenSignin)window.__szOpenSignin();else setTimeout(function(){if(window.__szOpenSignin)window.__szOpenSignin()},300)});card.appendChild(login)}
-    var grid=el('div','sz-account-grid');
-    var a=el('div','sz-account-stat');a.appendChild(el('small',null,'إنجازات المحاضرات'));a.appendChild(el('b',null,String(p.done)));grid.appendChild(a);
-    var b=el('div','sz-account-stat');b.appendChild(el('small',null,'المستوى'));b.appendChild(el('b',null,levelText()));grid.appendChild(b);card.appendChild(grid);
-    var prog=el('div','sz-account-progress');var h=el('div','sz-account-progress-head');h.appendChild(el('strong',null,'تقدمك في كل المواد'));var count=el('span','sz-account-count',p.done+' / '+p.all);count.setAttribute('dir','ltr');h.appendChild(count);prog.appendChild(h);
-    var track=el('div','sz-account-track'),fill=el('i');fill.style.width=pc+'%';track.appendChild(fill);prog.appendChild(track);card.appendChild(prog);
-    var subjects=el('div','sz-account-subjects');
-    p.by.forEach(function(s){var row=el('div','sz-account-subject'),head=el('div','sz-account-subhead');head.appendChild(el('strong',null,s.name));var cnt=el('span','sz-account-count',s.done+' / '+s.all);cnt.setAttribute('dir','ltr');head.appendChild(cnt);row.appendChild(head);var tr=el('div','sz-account-subtrack'),f=el('i');f.style.width=(s.all?Math.round(s.done/s.all*100):0)+'%';tr.appendChild(f);row.appendChild(tr);subjects.appendChild(row)});
-    if(!p.by.length)subjects.appendChild(el('div','sz-account-subject','جاري تحميل المواد والتقدم…'));
-    card.appendChild(subjects);
-    var map=el('button','sz-account-map','خريطة تقدمي ومكافآتي');map.type='button';map.addEventListener('click',function(){close();if(window.__szMapOpen)window.__szMapOpen()});card.appendChild(map);
+    if(accountMode==='register'){renderRegister();return}if(accountMode==='login'){renderLogin();return}
+    showTitle('حسابي');var u=user(),st=el('div','sz-account-status'+(u?' is-in':''));st.appendChild(el('span','sz-account-dot'));var txt=el('div');txt.appendChild(el('strong',null,u?'مسجل دخول':'مش مسجل دخول'));txt.appendChild(el('span','sz-account-id',u?(u.name||''):'سجّل حسابك أو ادخل بوسيلة التواصل.'));st.appendChild(txt);card.appendChild(st);
+    if(u&&u.id){if(!accountInfo||String(accountInfo.id)!==String(u.id))getAccount(u.id,false);renderRemoteAccount(u);return}
+    if(u&&!u.id){card.appendChild(el('p','sz-account-register-hint','الدخول القديم متاح على الجهاز ده. ادخل بوسيلة التواصل عشان تفتح بيانات حسابك على السيرفر.'))}
+    var actions=el('div','sz-account-actions');var login=el('button','sz-account-login','دخول بحسابك');login.type='button';login.addEventListener('click',function(){loginValues={type:'phone',value:''};loginNotice='';accountMode='login';render()});actions.appendChild(login);var register=el('button','sz-account-register','تسجيل حساب جديد');register.type='button';register.addEventListener('click',function(){registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerNotice='';registerTaken=null;accountMode='register';render()});actions.appendChild(register);card.appendChild(actions);
   }
   function mount(){
-    var host=document.querySelector('#sz-hdr-theme .sz-hdr-side');if(!host)return;
-    var b=document.getElementById('sz-account-tab');
+    var host=document.querySelector('#sz-hdr-theme .sz-hdr-side');if(!host)return;var b=document.getElementById('sz-account-tab');
     if(!b){b=document.createElement('button');b.type='button';b.id='sz-account-tab';b.className='sz-hdr-btn sz-account-nav';b.setAttribute('aria-label','حسابي');b.innerHTML='<span class="sz-hdr-ic" aria-hidden="true">👤</span><span class="sz-hdr-lb">حسابي</span>';b.addEventListener('click',function(){make();render();sheet.classList.add('is-open');document.documentElement.style.overflow='hidden'});host.appendChild(b)}else if(b.parentNode!==host)host.appendChild(b);
-    var hidden=['sz-camp2-card','sz-camps','szc-inline','sz-grade-card','sz-planfit-card','sz-explain-card','sz-pairs-card','sz-mot-card','sz-mot2-card','sz-signin-card'];
-    hidden.forEach(function(id){var e=document.getElementById(id);if(e)e.classList.add('sz-preview-hidden')});
+    ['sz-camp2-card','sz-camps','szc-inline','sz-grade-card','sz-planfit-card','sz-explain-card','sz-pairs-card','sz-mot-card','sz-mot2-card','sz-signin-card'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.add('sz-preview-hidden')});
   }
   function syncDoneButtons(){
-    var rows=document.querySelectorAll('#root .sab-camp-list li');
-    rows.forEach(function(row){
-      var inp=row.querySelector('.sab-camp-check input[type="checkbox"]');if(!inp)return;
-      var b=row.querySelector('.sz-lecture-done');
-      if(!b){b=el('button','sz-lecture-done');b.type='button';b.setAttribute('aria-label','تبديل علامة إتمام المحاضرة');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var input=row.querySelector('.sab-camp-check input[type="checkbox"]');if(input)input.click();setTimeout(function(){syncDoneButtons();if(sheet&&sheet.classList.contains('is-open'))render()},120)});row.appendChild(b)}
-      var on=!!inp.checked||row.classList.contains('is-done');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));var label=on?'✓ خلصت':'خلصت';if(b.textContent!==label)b.textContent=label;
-    });
+    document.querySelectorAll('#root .sab-camp-list li').forEach(function(row){var inp=row.querySelector('.sab-camp-check input[type="checkbox"]');if(!inp)return;var b=row.querySelector('.sz-lecture-done');if(!b){b=el('button','sz-lecture-done');b.type='button';b.setAttribute('aria-label','تبديل علامة إتمام المحاضرة');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var input=row.querySelector('.sab-camp-check input[type="checkbox"]');if(input)input.click();setTimeout(function(){syncDoneButtons();if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()},120)});row.appendChild(b)}var on=!!inp.checked||row.classList.contains('is-done');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));var label=on?'✓ خلصت':'خلصت';if(b.textContent!==label)b.textContent=label});
   }
-  document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('.sab-camp-check input'))setTimeout(function(){syncDoneButtons();if(sheet&&sheet.classList.contains('is-open'))render()},100)});
+  document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('.sab-camp-check input'))setTimeout(function(){syncDoneButtons();if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()},100)});
+  document.addEventListener('click',function(e){
+    var target=e.target&&e.target.closest?e.target:null;if(!target)return;
+    var lecture=target.closest('.sz-sum-row[data-sum-i]');if(lecture&&!lecture.classList.contains('is-final')){var i=parseInt(lecture.getAttribute('data-sum-i'),10),title=document.getElementById('sz-sum-title'),subject=title&&String(title.textContent||'').trim();if(subject&&isFinite(i)&&i>=0)sendEvent('lec',{subject:subject,n:i+1})}
+    var option=target.closest('.sz-q .sz-opt');if(option){var q=option.closest('.sz-q');if(q&&!q.getAttribute('data-answered')&&!q.getAttribute('data-sz-q-sent')){q.setAttribute('data-sz-q-sent','1');sendEvent('q',{n:1})}}
+  },true);
   try{new MutationObserver(function(){mount();syncDoneButtons()}).observe(document.documentElement,{subtree:true,childList:true})}catch(e){}
-  mount();syncDoneButtons();setInterval(function(){mount();syncDoneButtons();if(sheet&&sheet.classList.contains('is-open'))render()},900);
+  mount();syncDoneButtons();recordVisit();setInterval(function(){mount();syncDoneButtons();if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()},900);
 })();

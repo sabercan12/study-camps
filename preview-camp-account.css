@@ -65,3 +65,37 @@ html[data-sz-theme="dark"] .sz-account-subhead span{color:#9fbdb0}
 html[data-sz-theme="dark"] .sz-account-subtrack{background:#263b31}
 .sz-account-subtrack i{display:block;height:100%;border-radius:99px;background:#35a877}
 @media(max-width:420px){#sz-hdr-theme .sz-hdr-side{gap:3px!important}.sz-account-nav{width:32px!important;min-width:32px!important}.sz-account-nav .sz-hdr-ic{width:30px!important;height:30px!important;font-size:14px!important}.sz-account-nav .sz-hdr-lb{font-size:7px!important}}
+.sz-account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sz-account-actions .sz-account-login,.sz-account-actions .sz-account-register{margin:0;min-height:48px;padding:8px 9px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.sz-account-actions .sz-account-register{border:1px solid #1d8a6b;background:transparent;color:#0f5132}
+html[data-sz-theme="dark"] .sz-account-actions .sz-account-register{border-color:#63c99e;background:rgba(126,226,184,.06);color:#b8f0d4}
+.sz-account-actions button:focus-visible,.sz-account-method:focus-visible,.sz-account-back:focus-visible,.sz-account-register-submit:focus-visible{outline:3px solid #e0a83a;outline-offset:2px}
+.sz-account-back{min-height:38px;padding:7px 10px;border:1px solid #cfe5da;border-radius:10px;background:#fff;color:#0f5132;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer}
+html[data-sz-theme="dark"] .sz-account-back{background:#12271d;border-color:#315441;color:#c6f4df}
+.sz-account-register-hint{margin:0 0 12px;color:#587368;font-size:12px;line-height:1.7}
+html[data-sz-theme="dark"] .sz-account-register-hint{color:#9fbdb0}
+.sz-account-register-label{display:block;margin:0 0 5px;font-size:12px;font-weight:800;color:#0f5132}
+html[data-sz-theme="dark"] .sz-account-register-label{color:#a8e6c8}
+.sz-account-register-input{box-sizing:border-box;width:100%;min-height:46px;margin:0 0 11px;padding:10px 12px;border:1px solid #cfe1d7;border-radius:12px;background:#fff;color:#15352c;font:inherit;font-size:14px;direction:rtl}
+html[data-sz-theme="dark"] .sz-account-register-input{background:#08130f;border-color:#2b4a3c;color:#eaf7f0}
+.sz-account-register-input:focus{outline:2px solid #1d8a6b;outline-offset:1px}
+.sz-account-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 11px}
+.sz-account-method{min-height:42px;padding:6px 4px;border:1px solid #cfe1d7;border-radius:11px;background:#fff;color:#315246;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.25;cursor:pointer}
+.sz-account-method.is-on{border-color:transparent;background:#0f5132;color:#fff;box-shadow:0 4px 10px rgba(15,81,50,.16)}
+html[data-sz-theme="dark"] .sz-account-method{background:#101f18;border-color:#315441;color:#bad7c9}
+html[data-sz-theme="dark"] .sz-account-method.is-on{background:#7ee2b8;color:#06251a}
+.sz-account-register-msg{display:none;margin:0 0 10px;padding:9px 11px;border:1px solid transparent;border-radius:11px;font-size:12px;line-height:1.6}
+.sz-account-register-msg.is-on{display:block;border-color:#e2b6b2;background:#fff5f4;color:#a52820}
+.sz-account-register-msg.is-info{border-color:#9fcdb7;background:#edf8f1;color:#0f5132}
+html[data-sz-theme="dark"] .sz-account-register-msg.is-on{border-color:#79403b;background:#281614;color:#ffb4ac}
+html[data-sz-theme="dark"] .sz-account-register-msg.is-info{border-color:#315d48;background:#11251b;color:#b8f0d4}
+.sz-account-register-submit{width:100%;min-height:46px;border:0;border-radius:12px;background:#0f5132;color:#fff;font-family:inherit;font-size:13px;font-weight:800;line-height:1.3;cursor:pointer}
+html[data-sz-theme="dark"] .sz-account-register-submit{background:#7ee2b8;color:#06251a}
+.sz-account-preview-note{margin:8px 0 0;color:#7d9188;font-size:10.5px;line-height:1.5;text-align:center}
+html[data-sz-theme="dark"] .sz-account-preview-note{color:#7f9a8c}
+.sz-account-top-spacer{width:34px;height:34px;flex:0 0 34px}
+.sz-account-taken-actions{display:flex;gap:8px;margin:0 0 10px}
+.sz-account-taken-actions .sz-account-login{margin:0;min-height:42px}
+.sz-account-register-submit:disabled{opacity:.65;cursor:wait}
+.sz-account-taken-actions .sz-account-taken-msg{display:block;flex:1;min-width:0;margin:0;padding:8px;overflow-wrap:anywhere}
+.sz-account-taken-actions .sz-account-login{width:auto;flex:0 0 auto;min-width:106px;padding:8px;line-height:1.3}

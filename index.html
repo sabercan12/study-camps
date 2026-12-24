@@ -528,7 +528,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v653';
+        var SZ_BUILD = 'camps-v654';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7481,6 +7481,15 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
     <style id="sz-group-invite-css">
       .sz-whatsapp-card,.sz-group-return-note{box-sizing:border-box;border:1px solid #cfe5da;border-radius:16px;background:linear-gradient(140deg,#f2fbf6,#fff);color:#0f5132;box-shadow:0 2px 10px rgba(15,81,50,.08)}
       .sz-whatsapp-card{margin:8px 0;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+      #sz-group-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;margin:8px 0}
+      #sz-group-links>.sz-whatsapp-card{min-width:0;margin:0;padding:8px;gap:6px}
+      #sz-group-links .sz-whatsapp-head{align-items:flex-start;gap:6px}
+      #sz-group-links .sz-whatsapp-icon{flex-basis:28px;width:28px;height:28px}
+      #sz-group-links .sz-whatsapp-title{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+      #sz-group-links .sz-whatsapp-sub{font-size:10.5px;line-height:1.4;overflow-wrap:anywhere}
+      #sz-group-links .sz-whatsapp-actions{flex-direction:column;align-items:stretch;gap:2px}
+      #sz-group-links .sz-whatsapp-join{flex:1 1 auto;width:100%;max-width:none;min-height:36px;padding:6px 5px;font-size:11px;white-space:normal}
+      #sz-group-links .sz-whatsapp-qr{min-height:24px;padding:2px 4px;font-size:10px;text-align:center}
       .sz-whatsapp-head{display:flex;align-items:center;gap:7px}
       .sz-whatsapp-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#e4f5eb;color:#0f5132;font-size:16px}
       .sz-whatsapp-icon svg{display:block;width:17px;height:17px}
@@ -7504,6 +7513,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
     <script id="sz-group-invite">
       (function(){
         var INVITE='https://chat.whatsapp.com/KbqrWzXuQX0Hmo3SdaDfMH?s=cl&p=a&iam=2';
+        var TG_LINK='https://t.me/nurse_onee1';
         var COUNT='sz.group-return.visits.v1',SESSION='sz.group-return.session.v1',SHOWN='sz.group-return.shown.v1',DISMISSED='sz.group-return.dismissed.v1';
         var visit=0,mayShowNote=false,noteWasShown=false;
         try{
@@ -7540,6 +7550,15 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
           actions.appendChild(externalLink('انضم للجروب','sz-whatsapp-join','انضم لجروب واتساب Nursing NVU'));
           var qr=document.createElement('a');qr.className='sz-whatsapp-qr';qr.href='group-qr.html';qr.textContent='كود QR للطباعة';actions.appendChild(qr);card.appendChild(actions);return card;
         }
+        function makeTelegramCard(){
+          var card=document.createElement('section');card.id='sz-telegram-card';card.className='sz-whatsapp-card';card.setAttribute('dir','rtl');card.setAttribute('aria-label','قناة التليجرام');
+          var head=document.createElement('div');head.className='sz-whatsapp-head';
+          var icon=document.createElement('span');icon.className='sz-whatsapp-icon';icon.setAttribute('aria-hidden','true');icon.textContent='✈️';
+          var copy=document.createElement('div');var title=document.createElement('strong');title.className='sz-whatsapp-title';title.textContent='قناة التليجرام';
+          var sub=document.createElement('p');sub.className='sz-whatsapp-sub';sub.textContent='تسجيلات المحاضرات';copy.appendChild(title);copy.appendChild(sub);head.appendChild(icon);head.appendChild(copy);card.appendChild(head);
+          var actions=document.createElement('div');actions.className='sz-whatsapp-actions';
+          var link=document.createElement('a');link.className='sz-whatsapp-join';link.href=TG_LINK;link.target='_blank';link.rel='noopener noreferrer';link.textContent='افتح القناة';link.setAttribute('aria-label','افتح قناة تليجرام للتسجيلات');actions.appendChild(link);card.appendChild(actions);return card;
+        }
         function render(){
           var anchor=document.getElementById('sz-exam-count');if(!anchor)return;
           var note=document.getElementById('sz-group-return-note');
@@ -7547,15 +7566,20 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
             try{if(localStorage.getItem(SHOWN)||localStorage.getItem(DISMISSED))mayShowNote=false;}catch(e){mayShowNote=false;}
             if(mayShowNote){note=makeNote();anchor.insertAdjacentElement('afterend',note);noteWasShown=true;try{localStorage.setItem(SHOWN,'1');}catch(e){}}
           }
-          if(!document.getElementById('sz-whatsapp-card')){
-            var after=document.getElementById('sz-group-return-note')||anchor;after.insertAdjacentElement('afterend',makeCard());
-          }
+          var box=document.getElementById('sz-group-links');
+          if(!box){box=document.createElement('div');box.id='sz-group-links';box.setAttribute('dir','rtl');}
+          var wa=document.getElementById('sz-whatsapp-card');if(!wa)wa=makeCard();
+          var tg=document.getElementById('sz-telegram-card');if(!tg)tg=makeTelegramCard();
+          if(wa.parentNode!==box)box.appendChild(wa);
+          if(tg.parentNode!==box)box.appendChild(tg);
+          var after=document.getElementById('sz-group-return-note')||anchor;
+          if(box.parentNode!==after.parentNode||box.previousElementSibling!==after)after.insertAdjacentElement('afterend',box);
         }
         render();
         if(document.body)new MutationObserver(render).observe(document.body,{childList:true,subtree:true});
       })();
     </script>
-    <link rel="stylesheet" href="./preview-camp-account.css?v=653">
-    <script src="./preview-camp-account.js?v=653" defer></script>
+    <link rel="stylesheet" href="./preview-camp-account.css?v=654">
+    <script src="./preview-camp-account.js?v=654" defer></script>
   </body>
 </html>
