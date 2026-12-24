@@ -3094,21 +3094,20 @@
         ]
        },
        {
-        "ref": 43,
-        "t": "Beta-lactam antibiotics (e.g., Penicillins) inhibit cell wall synthesis by targeting which enzyme responsible for cross-linking tetrapeptides?",
+        "t": "The Widal test in typhoid fever detects:",
         "o": [
-         "Transpeptidase",
-         "Ligase",
-         "Transglycosylase",
-         "MurA"
+         "Antibodies that start appearing in the patient's serum in the 2nd week",
+         "Bacterial DNA in the first 24 hours",
+         "The capsule of Salmonella",
+         "Lactose fermentation"
         ],
         "a": 0,
-        "why": "ليه صح: beta-lactam(زي penicillins) بتمنع transpeptidase، وهو النزيم اللي بيعمل cross-linking للـ tetrapeptide chains. ليه الباقي غلط: • B: ligase بيوصل D-alanine بـ NAM • C: transglycosylase بيعمل polymer من NAG and NAM وبيتأثر بـ vancomycin • D: MurA بيتأثر بـ fosfomycin",
+        "why": "محاضرة ٧: اختبار Widal بيقيس الأجسام المضادة اللي بتبدأ تظهر في سيرم المريض من الأسبوع التاني.",
         "wo": [
          "",
-         "الليجيز مش إنزيم الربط المتصالب.",
-         "الترانسجليكوزيلاز بيربط الوحدات السكرية.",
-         "مورA خطوة أبكر في بناء الجدار."
+         "مش اختبار DNA.",
+         "مش بيكشف الكبسولة.",
+         "تخمير اللاكتوز على ماكونكي مش Widal."
         ]
        },
        {
@@ -3822,21 +3821,20 @@
         ]
        },
        {
-        "ref": 43,
-        "t": "Beta-lactam antibiotics (e.g., Penicillins) inhibit cell wall synthesis by targeting which enzyme responsible for cross-linking tetrapeptides?",
+        "t": "The TAB vaccine against typhoid contains:",
         "o": [
-         "Transpeptidase",
-         "Ligase",
-         "Transglycosylase",
-         "MurA"
+         "Heat-killed Typhi plus paratyphi A and B",
+         "Live attenuated Typhi only",
+         "Capsular polysaccharide of Klebsiella",
+         "Toxoid of Bordetella"
         ],
         "a": 0,
-        "why": "ليه صح: beta-lactam(زي penicillins) بتمنع transpeptidase، وهو النزيم اللي بيعمل cross-linking للـ tetrapeptide chains. ليه الباقي غلط: • B: ligase بيوصل D-alanine بـ NAM • C: transglycosylase بيعمل polymer من NAG and NAM وبيتأثر بـ vancomycin • D: MurA بيتأثر بـ fosfomycin",
+        "why": "محاضرة ٧: تطعيم TAB بيتكون من Typhi مقتولة بالحرارة مع paratyphi A و B.",
         "wo": [
          "",
-         "الليجيز مش إنزيم الربط المتصالب.",
-         "الترانسجليكوزيلاز بيربط الوحدات السكرية.",
-         "مورA خطوة أبكر في بناء الجدار."
+         "مش حي ولا Typhi لوحده.",
+         "مش كبسولة Klebsiella.",
+         "مش توكسويد بورديتيلا."
         ]
        },
        {
@@ -3876,21 +3874,20 @@
         ]
        },
        {
-        "ref": 105,
-        "t": "A glycocalyx that is organized and firmly attached to the bacterial cell wall is called a:",
+        "t": "Neisseria spp. are best described morphologically as:",
         "o": [
-         "Fimbria",
-         "Slime layer",
-         "Flagellum",
-         "Capsule"
+         "Gram-negative diplococci, kidney-shaped",
+         "Gram-positive cocci in chains",
+         "Gram-negative bacilli",
+         "Acid-fast bacilli"
         ],
-        "a": 3,
-        "why": "ليه صح: glycocalyx اللي organized and capsule = firmly attached. ليه الباقي غلط: • A: fimbria زائدة ل لتصاق • B: slime layer هي loose • C: flagellum للحركة",
+        "a": 0,
+        "why": "محاضرة ٧: الـ Neisseria كوكسات سالبة الجرام (diplococci) ووصفها إنها kidney-shaped.",
         "wo": [
-         "الفيمبريا للالتصاق.",
-         "الطبقة المخاطية غير منظمة.",
-         "الفلاجيلوم للحركة.",
-         ""
+         "",
+         "الوصف ده للـ Streptococci موجبة الجرام.",
+         "الـ Neisseria كوكسات مش عصيات.",
+         "ده وصف Mycobacteria."
         ]
        },
        {
@@ -3930,21 +3927,20 @@
         ]
        },
        {
-        "ref": 108,
-        "t": "According to the lecture, capsulated bacterial cells tend to form which type of colony?",
+        "t": "Which condition is caused by Neisseria gonorrhoeae in the newborn?",
         "o": [
-         "Smooth colonies (S)",
-         "Rough colonies (R)",
-         "Colorless colonies only",
-         "Colonies without any growth"
+         "Ophthalmia neonatorum (neonatal conjunctivitis)",
+         "Meningitis",
+         "Whooping cough",
+         "Typhoid fever"
         ],
         "a": 0,
-        "why": "ليه صح: الخ يا اللي عندها capsule بتعمل مستعمرات smooth)S)، واللي من غير كابسولة بتعمل rough)R.) ليه الباقي غلط: • B: rough هي بتاعة غير المكبسلة • C: لون المستعمرة مش هو المقياس هنا • D: مفيش نمو خالص مش معنى الكابسولة",
+        "why": "محاضرة ٧: الـ gonococci بتسبب gonorrhea و neonatal conjunctivitis (ophthalmia neonatorum) للطفل اللي بيتولد من أم مصابة.",
         "wo": [
          "",
-         "الخشنة بتبقى بدون كبسولة.",
-         "العديمة اللون مش الوصف.",
-         "بدون نمو غلط."
+         "الالتهاب السحائي ده N. meningitidis.",
+         "السعال الديكي ده Bordetella.",
+         "التيفود ده Salmonella."
         ]
        },
        {
@@ -3984,21 +3980,20 @@
         ]
        },
        {
-        "ref": 111,
-        "t": "Movement of a bacterium toward or away from a chemical stimulus is called:",
+        "t": "Brucellosis (Malta fever) is transmitted mainly by:",
         "o": [
-         "Conjugation",
-         "Chemotaxis",
-         "Phototaxis",
-         "Budding"
+         "Drinking unpasteurized milk or milk products, contact with infected animals, or inhaling aerosolized bacteria",
+         "Sexual contact",
+         "Contaminated catheters",
+         "Tick bites"
         ],
-        "a": 1,
-        "why": "ليه صح: الحركة ناحية أو بعيد عن مادة كيميائية = chemotaxis. ليه الباقي غلط: • A: conjugation نقل DNA • C: phototaxis للضوء • D: budding تكاثر الخمائر",
+        "a": 0,
+        "why": "محاضرة ٧: البروسيلا بتنتقل بشرب لبن غير مبستر أو منتجاته، أو ملامسة الحيوان المصاب زي الفلاحين، أو استنشاق رذاذ بكتيري، وبتسبب حمى متموجة.",
         "wo": [
-         "الاقتران نقل جينات.",
          "",
-         "الفوتوتاكسيس للضوء.",
-         "التبرعم تكاثر."
+         "الاتصال الجنسي مش طريقها.",
+         "القسطرة مش طريقها.",
+         "مفيش نقل بالقراد."
         ]
        },
        {
@@ -4551,21 +4546,20 @@
         ]
        },
        {
-        "ref": 43,
-        "t": "Beta-lactam antibiotics (e.g., Penicillins) inhibit cell wall synthesis by targeting which enzyme responsible for cross-linking tetrapeptides?",
+        "t": "Shigella is transmitted by the fecal-oral route, summarized as the 4 Fs:",
         "o": [
-         "Transpeptidase",
-         "Ligase",
-         "Transglycosylase",
-         "MurA"
+         "Feces, Flies, Fingers, Food",
+         "Fever, Fatigue, Flatus, Fluid",
+         "Fomites, Fungi, Flagella, Feces",
+         "Food, Fluids, Fever, Feces"
         ],
         "a": 0,
-        "why": "ليه صح: beta-lactam(زي penicillins) بتمنع transpeptidase، وهو النزيم اللي بيعمل cross-linking للـ tetrapeptide chains. ليه الباقي غلط: • B: ligase بيوصل D-alanine بـ NAM • C: transglycosylase بيعمل polymer من NAG and NAM وبيتأثر بـ vancomycin • D: MurA بيتأثر بـ fosfomycin",
+        "why": "محاضرة ٧: الـ 4F هي Feces و Flies و Fingers و Food.",
         "wo": [
          "",
-         "الليجيز مش إنزيم الربط المتصالب.",
-         "الترانسجليكوزيلاز بيربط الوحدات السكرية.",
-         "مورA خطوة أبكر في بناء الجدار."
+         "دي أعراض مش طرق نقل.",
+         "الـ flagella مش من الأربعة.",
+         "مش الترتيب المذكور في المحاضرة."
         ]
        },
        {
@@ -4605,21 +4599,20 @@
         ]
        },
        {
-        "ref": 105,
-        "t": "A glycocalyx that is organized and firmly attached to the bacterial cell wall is called a:",
+        "t": "Neisseria gonorrhoeae is transmitted by:",
         "o": [
-         "Fimbria",
-         "Slime layer",
-         "Flagellum",
-         "Capsule"
+         "Sexual intercourse and during birth from the infected mother's birth canal",
+         "Respiratory droplets only",
+         "Contaminated food and water",
+         "Tick bites"
         ],
-        "a": 3,
-        "why": "ليه صح: glycocalyx اللي organized and capsule = firmly attached. ليه الباقي غلط: • A: fimbria زائدة ل لتصاق • B: slime layer هي loose • C: flagellum للحركة",
+        "a": 0,
+        "why": "محاضرة ٧: الـ gonorrhea بتنتقل بالاتصال الجنسي وأثناء الولادة من قناة الولادة المصابة.",
         "wo": [
-         "الفيمبريا للالتصاق.",
-         "الطبقة المخاطية غير منظمة.",
-         "الفلاجيلوم للحركة.",
-         ""
+         "",
+         "الـ droplets دي طريقة N. meningitidis.",
+         "مش عن طريق الأكل والشرب.",
+         "مفيش نقل بالقراد."
         ]
        },
        {
@@ -4659,21 +4652,20 @@
         ]
        },
        {
-        "ref": 108,
-        "t": "According to the lecture, capsulated bacterial cells tend to form which type of colony?",
+        "t": "Neisseria meningitidis is transmitted by:",
         "o": [
-         "Smooth colonies (S)",
-         "Rough colonies (R)",
-         "Colorless colonies only",
-         "Colonies without any growth"
+         "Respiratory droplets",
+         "Sexual contact",
+         "Unpasteurized milk",
+         "Contaminated catheters"
         ],
         "a": 0,
-        "why": "ليه صح: الخ يا اللي عندها capsule بتعمل مستعمرات smooth)S)، واللي من غير كابسولة بتعمل rough)R.) ليه الباقي غلط: • B: rough هي بتاعة غير المكبسلة • C: لون المستعمرة مش هو المقياس هنا • D: مفيش نمو خالص مش معنى الكابسولة",
+        "why": "محاضرة ٧: الـ meningiococci بتنتقل بالـ respiratory droplets وبتسبب meningitis.",
         "wo": [
          "",
-         "الخشنة بتبقى بدون كبسولة.",
-         "العديمة اللون مش الوصف.",
-         "بدون نمو غلط."
+         "الاتصال الجنسي طريقة gonorrhoeae.",
+         "اللبن غير المبستر طريقة Brucella.",
+         "القسطرة طريقة Proteus و Klebsiella."
         ]
        },
        {
@@ -4713,21 +4705,20 @@
         ]
        },
        {
-        "ref": 111,
-        "t": "Movement of a bacterium toward or away from a chemical stimulus is called:",
+        "t": "Laboratory diagnosis of pulmonary tuberculosis in the lecture relies on:",
         "o": [
-         "Conjugation",
-         "Chemotaxis",
-         "Phototaxis",
-         "Budding"
+         "Ziehl-Neelsen stained smear and culture on Lowenstein-Jensen medium from 3 morning sputum samples",
+         "Widal test on serum",
+         "MacConkey lactose fermentation",
+         "Urease breath testing"
         ],
-        "a": 1,
-        "why": "ليه صح: الحركة ناحية أو بعيد عن مادة كيميائية = chemotaxis. ليه الباقي غلط: • A: conjugation نقل DNA • C: phototaxis للضوء • D: budding تكاثر الخمائر",
+        "a": 0,
+        "why": "محاضرة ٧: التشخيص الميكروسكوبي بصبغة Ziehl-Neelsen والزرع على Lowenstein-Jensen بعد تجميع 3 عينات بلغم صباحية، والوقاية BCG.",
         "wo": [
-         "الاقتران نقل جينات.",
          "",
-         "الفوتوتاكسيس للضوء.",
-         "التبرعم تكاثر."
+         "Widal للتيفود.",
+         "ماكونكي للـ Enterobacteriaceae.",
+         "اليوريز لجرثومة المعدة."
         ]
        },
        {
@@ -4857,21 +4848,20 @@
         ]
        },
        {
-        "ref": 119,
-        "t": "According to the lecture, which antibiotic inhibits the bacterial lipid carrier involved in moving NAG and NAM outside the cell membrane?",
+        "t": "Prophylaxis against Neisseria meningitidis is:",
         "o": [
-         "Penicillin",
-         "Fosfomycin",
-         "Vancomycin",
-         "Bacitracin"
+         "Capsular polysaccharide vaccine",
+         "No vaccine available",
+         "BCG vaccine",
+         "DPT vaccine"
         ],
-        "a": 3,
-        "why": "ليه صح: حسب المحاضرة، lipid carrier اللي بينقل NAG and NAM بره الغشاء بيتأثر بـ bacitracin. ليه الباقي غلط: • A: penicillin بتوقف transpeptidase • B: fosfomycin بتوقف MurA • C: vancomycin بتوقف transglycosylase",
+        "a": 0,
+        "why": "محاضرة ٧: للـ meningiococci فيه capsular polysaccharide vaccine، أما gonorrhoeae فمفيش ليها تطعيم.",
         "wo": [
-         "البنسلين بيمنع الربط المتصالب.",
-         "الفوسفوميسين خطوة أبكر.",
-         "الفانكومايسين بيرتبط بالسلائف.",
-         ""
+         "",
+         "ده حال الـ gonorrhoeae مش الـ meningitidis.",
+         "BCG للسل.",
+         "DPT للسعال الديكي."
         ]
        },
        {
@@ -5586,21 +5576,20 @@
         ]
        },
        {
-        "ref": 119,
-        "t": "According to the lecture, which antibiotic inhibits the bacterial lipid carrier involved in moving NAG and NAM outside the cell membrane?",
+        "t": "Enterobacteriaceae are classified on MacConkey's medium according to:",
         "o": [
-         "Penicillin",
-         "Fosfomycin",
-         "Vancomycin",
-         "Bacitracin"
+         "Lactose fermentation",
+         "Catalase production",
+         "Motility at 37 C",
+         "Urease activity"
         ],
-        "a": 3,
-        "why": "ليه صح: حسب المحاضرة، lipid carrier اللي بينقل NAG and NAM بره الغشاء بيتأثر بـ bacitracin. ليه الباقي غلط: • A: penicillin بتوقف transpeptidase • B: fosfomycin بتوقف MurA • C: vancomycin بتوقف transglycosylase",
+        "a": 0,
+        "why": "محاضرة ٧: تصنيف الـ Enterobacteriaceae على MacConkey بيتم حسب تخمير اللاكتوز.",
         "wo": [
-         "البنسلين بيمنع الربط المتصالب.",
-         "الفوسفوميسين خطوة أبكر.",
-         "الفانكومايسين بيرتبط بالسلائف.",
-         ""
+         "",
+         "الكاتاليز مش أساس التصنيف هنا.",
+         "الحركة مش أساس التصنيف على ماكونكي.",
+         "اليوريز صفة مهمة لـ H. pylori مش للتصنيف ده."
         ]
        },
        {
@@ -5730,39 +5719,37 @@
         ]
        },
        {
-        "ref": 175,
-        "t": "Metachromatic (Volutin) granules serve as a reserve for:",
+        "t": "Koll's vaccine against cholera is:",
         "o": [
-         "Inorganic phosphate",
-         "Lipids",
-         "Glycogen",
-         "Starch"
+         "A killed bacterial vaccine",
+         "A live attenuated vaccine",
+         "A toxoid",
+         "A capsular polysaccharide vaccine"
         ],
         "a": 0,
-        "why": "ليه صح: metachromatic (volutin) granules مخزن للـ inorganic phosphate، ومميزة في Corynebacterium diphtheriae وبتساعد في التشخيص. ليه الباقي غلط: • B: lipid inclusions مخزنها β-hydroxybutyric acid • C: glycogen granules مخزن كربوهيدرات • D: starch granules مخزن نشا",
+        "why": "محاضرة ٧: تطعيم Koll's بيتكون من بكتيريا مقتولة.",
         "wo": [
          "",
-         "الدهون مش محتواها.",
-         "الجليكوجين مخزن كربوهيدرات.",
-         "النشا مش في البكتيريا."
+         "مش حي.",
+         "مش توكسويد.",
+         "مش كبسولة عديد سكاريد."
         ]
        },
        {
-        "ref": 176,
-        "t": "Metachromatic granules are characteristic of which organism?",
+        "t": "Prophylaxis against Haemophilus influenzae is:",
         "o": [
-         "Mycobacterium tuberculosis",
-         "Escherichia coli",
-         "Vibrio cholerae",
-         "Corynebacterium diphtheriae"
+         "Capsular polysaccharide vaccine",
+         "DPT vaccine",
+         "BCG vaccine",
+         "No vaccine available"
         ],
-        "a": 3,
-        "why": "ليه صح: metachromatic granules صفة مميزة لـ Corynebacterium diphtheriae، وبتساعد في تشخيصه. ليه الباقي غلط: • A: M. tuberculosis بيتشخص بـ Ziehl-Neelsen • B: E. coli ملهاش الصفة دي • C: Vibrio cholerae بيتشخص بطرق تانية",
+        "a": 0,
+        "why": "محاضرة ٧: التطعيم ضد المستدمية النزلية كبسولة عديد السكاريد.",
         "wo": [
-         "الميكوباكتيريوم مش صاحبها.",
-         "الإشيريشيا كولاي مش صاحبها.",
-         "الكوليرا مش صاحبها.",
-         ""
+         "",
+         "DPT للسعال الديكي.",
+         "BCG للسل.",
+         "فيه تطعيم فعلاً."
         ]
        },
        {
@@ -6459,39 +6446,37 @@
         ]
        },
        {
-        "ref": 175,
-        "t": "Metachromatic (Volutin) granules serve as a reserve for:",
+        "t": "Haemophilus influenzae commonly causes which group of infections in children?",
         "o": [
-         "Inorganic phosphate",
-         "Lipids",
-         "Glycogen",
-         "Starch"
+         "Sinusitis, otitis media, meningitis and respiratory tract infections",
+         "Typhoid and paratyphoid fever",
+         "Gastritis and peptic ulcer",
+         "Whooping cough and brucellosis"
         ],
         "a": 0,
-        "why": "ليه صح: metachromatic (volutin) granules مخزن للـ inorganic phosphate، ومميزة في Corynebacterium diphtheriae وبتساعد في التشخيص. ليه الباقي غلط: • B: lipid inclusions مخزنها β-hydroxybutyric acid • C: glycogen granules مخزن كربوهيدرات • D: starch granules مخزن نشا",
+        "why": "محاضرة ٧: المستدمية النزلية بتسبب sinusitis وotitis media والتهاب سحائي في الأطفال وعدوى الجهاز التنفسي، وكثير منها عدوى بكتيرية ثانوية للإنفلونزا.",
         "wo": [
          "",
-         "الدهون مش محتواها.",
-         "الجليكوجين مخزن كربوهيدرات.",
-         "النشا مش في البكتيريا."
+         "التيفود للسالمونيلا.",
+         "جرثومة المعدة H. pylori.",
+         "السعال الديكي للبورديتيلا والبروسيلا حمى مالطا."
         ]
        },
        {
-        "ref": 176,
-        "t": "Metachromatic granules are characteristic of which organism?",
+        "t": "Whooping cough is caused by:",
         "o": [
-         "Mycobacterium tuberculosis",
-         "Escherichia coli",
-         "Vibrio cholerae",
-         "Corynebacterium diphtheriae"
+         "Bordetella pertussis, prevented by the DPT vaccine",
+         "Haemophilus influenzae, prevented by capsular polysaccharide",
+         "Brucella abortus, prevented by animal vaccination",
+         "Vibrio cholerae, prevented by Koll's vaccine"
         ],
-        "a": 3,
-        "why": "ليه صح: metachromatic granules صفة مميزة لـ Corynebacterium diphtheriae، وبتساعد في تشخيصه. ليه الباقي غلط: • A: M. tuberculosis بيتشخص بـ Ziehl-Neelsen • B: E. coli ملهاش الصفة دي • C: Vibrio cholerae بيتشخص بطرق تانية",
+        "a": 0,
+        "why": "محاضرة ٧: السعال الديكي سببه Bordetella pertussis، والوقاية بـ DPT اللي فيه بورديتيلا مقتولة.",
         "wo": [
-         "الميكوباكتيريوم مش صاحبها.",
-         "الإشيريشيا كولاي مش صاحبها.",
-         "الكوليرا مش صاحبها.",
-         ""
+         "",
+         "المستدمية مش سبب السعال الديكي.",
+         "البروسيلا بتسبب حمى مالطا.",
+         "الكوليرا بتسبب إسهال مائي."
         ]
        },
        {
@@ -6513,57 +6498,54 @@
         ]
        },
        {
-        "ref": 178,
-        "t": "By which process do bacterial cells divide?",
+        "t": "Bacillary dysentery caused by Shigella is characterized by:",
         "o": [
-         "Meiosis",
-         "Budding",
-         "Mitosis",
-         "Binary fission"
+         "Diarrhea with blood and mucus plus painful abdominal cramps",
+         "Rice-water stool without blood",
+         "Whooping cough with cyanosis",
+         "Blue-green pus in burns"
         ],
-        "a": 3,
-        "why": "ليه صح: البكتيريا بتنقسم بـ binary fission. ليه الباقي غلط: • A: meiosis في التكاثر الجنسي • B: budding في الخمائر • C: mitosis في eukaryotes",
+        "a": 0,
+        "why": "محاضرة ٧: الشيجيلا بتسبب bacillary dysentery: إسهال مع دم ومخاط وتقلصات مؤلمة.",
         "wo": [
-         "الميوزيس في الحقيقيات التناسلية.",
-         "التبرعم في الخمائر.",
-         "الميتوزيس في الحقيقيات.",
-         ""
+         "",
+         "الإسهال اللي زي ماء الرز ده الكوليرا.",
+         "السعال الديكي ده Bordetella.",
+         "الصديد الأزرق المخضر ده Pseudomonas."
         ]
        },
        {
-        "ref": 179,
-        "t": "In which growth phase are bacteria actively dividing and doubling in number?",
+        "t": "Vibrio cholerae is described as:",
         "o": [
-         "Stationary phase",
-         "Decline (death) phase",
-         "Lag phase",
-         "Log (exponential) phase"
+         "Gram-negative, comma-shaped, motile rods",
+         "Gram-positive cocci in chains",
+         "Spiral motile rods",
+         "Acid-fast bacilli"
         ],
-        "a": 3,
-        "why": "ليه صح: في log (exponential) phase الخ يا بتتقسم بسرعة والعدد بيتضاعف والمنحنى بيطلع خط مستقيم لوغاريتمي. ليه الباقي غلط: • A: stationary معدل النمو = معدل الموت • B: decline الموت أكتر من النمو • C: lag مفيش انقسام، بس تكّيف",
+        "a": 0,
+        "why": "محاضرة ٧: الكوليرا عصيات سالبة الجرام على شكل فاصلة (comma-shaped) ومتحركة.",
         "wo": [
-         "السكونية نمو متوازن.",
-         "الموت نقص أعداد.",
-         "اللاج تأقلم بدون انقسام.",
-         ""
+         "",
+         "السلاسل دي Streptococci.",
+         "الحلزوني ده H. pylori.",
+         "المقاوم للأحماض ده Mycobacterium."
         ]
        },
        {
-        "ref": 180,
-        "t": "In the stationary phase of bacterial growth:",
+        "t": "H. pylori survives gastric acidity mainly because:",
         "o": [
-         "The cell division rate is higher than the death rate",
-         "No bacteria are dying",
-         "Cells adapt without any division",
-         "The reproductive rate equals the death rate"
+         "It has high urease activity, and the released NH3 neutralizes gastric acid",
+         "It forms heat-resistant endospores",
+         "It has a thick polysaccharide capsule",
+         "It grows only at 25 C"
         ],
-        "a": 3,
-        "why": "ليه صح: في stationary phase العناصر الغذائية بتقل و waste بيزيد، فمعدل النقسام يساوي معدل الموت. ليه الباقي غلط: • A: لو النقسام أعلى يبقى log phase • B: فيه موت مستمر • C: التكّيف بدون انقسام ده lag",
+        "a": 0,
+        "why": "محاضرة ٧: نشاط اليوريز العالي بيفرّز NH3 اللي بيعادل حموضة المعدة، ومعاه تأثير وقائي للطبقة المخاطية.",
         "wo": [
-         "معدل الانقسام أعلى في اللوج.",
-         "فيه موت في السكونية.",
-         "التأقلم في اللاج مش السكونية.",
-         ""
+         "",
+         "مش بالـ endospores.",
+         "الكبسولة السميكة صفة Klebsiella.",
+         "درجة الحرارة مش سبب النجاة من الحمض."
         ]
        },
        {
@@ -6603,39 +6585,37 @@
         ]
        },
        {
-        "ref": 183,
-        "t": "Bacteria that can grow specifically in high concentrations of NaCl (salt) are called:",
+        "t": "Which group of Enterobacteriaceae is lactose fermenting?",
         "o": [
-         "Psychrophilic",
-         "Osmophilic",
-         "Halophilic",
-         "Thermophilic"
+         "E. coli, Klebsiella and Enterobacter",
+         "Salmonella, Shigella and Proteus",
+         "Neisseria and Haemophilus",
+         "Vibrio and Bordetella"
         ],
-        "a": 2,
-        "why": "ليه صح: Halophilic = بكتيريا بتنمو في تركيزات عالية من NaCl. ليه الباقي غلط: • A: psychrophilic للحرارة المنخفضة • B: osmophilic لضغط أسموزي عالي بصفة عامة • D: thermophilic للحرارة العالية",
+        "a": 0,
+        "why": "محاضرة ٧: الـ lactose fermenters هم E. coli و Klebsiella و Enterobacter.",
         "wo": [
-         "السايكروفيلية للحرارة المنخفضة.",
-         "الأوزموفيلية تركيز سكر عالي.",
          "",
-         "الثيرموفيلية للحرارة العالية."
+         "دول non-lactose fermenters.",
+         "دول مش من الـ Enterobacteriaceae.",
+         "دول جراثيم تانية خالص."
         ]
        },
        {
-        "ref": 184,
-        "t": "Bacteria that grow best in moderate temperatures between 10 oC and 42 oC are called:",
+        "t": "Escherichia coli is best described as:",
         "o": [
-         "Mesophilic",
-         "Thermophilic",
-         "Psychrophilic",
-         "Halophilic"
+         "Gram-negative rods that are normal intestinal flora, with some strains causing gastroenteritis",
+         "Gram-positive cocci causing meningitis",
+         "An acid-fast bacillus",
+         "A spiral organism causing gastritis"
         ],
         "a": 0,
-        "why": "ليه صح: Mesophilic = بتنمو في حرارة معتدلة 10 - 42 ° C. ليه الباقي غلط: • B: thermophilic 45-65°C • C: psychrophilic 0-18°C • D: halophilic للملوحة",
+        "why": "محاضرة ٧: E. coli عصيات سالبة الجرام، جزء من الفلورا الطبيعية في الأمعاء، وبعض السلالات بتسبب gastroenteritis.",
         "wo": [
          "",
-         "الثيرموفيلية حرارة عالية.",
-         "السايكروفيلية حرارة منخفضة.",
-         "الهالوفيلية ملح عالي."
+         "ده وصف Neisseria.",
+         "ده وصف Mycobacteria.",
+         "ده وصف H. pylori."
         ]
        },
        {
@@ -7243,57 +7223,54 @@
         ]
        },
        {
-        "ref": 178,
-        "t": "By which process do bacterial cells divide?",
+        "t": "Proteus infections are commonly associated with:",
         "o": [
-         "Meiosis",
-         "Budding",
-         "Mitosis",
-         "Binary fission"
+         "Contaminated catheters causing nosocomial urinary tract infections",
+         "Respiratory droplets causing meningitis",
+         "Unpasteurized milk causing Malta fever",
+         "Tick bites causing relapsing fever"
         ],
-        "a": 3,
-        "why": "ليه صح: البكتيريا بتنقسم بـ binary fission. ليه الباقي غلط: • A: meiosis في التكاثر الجنسي • B: budding في الخمائر • C: mitosis في eukaryotes",
+        "a": 0,
+        "why": "محاضرة ٧: Proteus بيجي من الفم-شرجي ومن الأدوات الطبية الملوثة زي القسطرة، وبيسبب عدوى مكتسبة في المستشفى وUTI مرتبط بالقسطرة.",
         "wo": [
-         "الميوزيس في الحقيقيات التناسلية.",
-         "التبرعم في الخمائر.",
-         "الميتوزيس في الحقيقيات.",
-         ""
+         "",
+         "ده وصف Neisseria meningitidis.",
+         "ده وصف Brucella.",
+         "مفيش نقل بالقراد هنا."
         ]
        },
        {
-        "ref": 179,
-        "t": "In which growth phase are bacteria actively dividing and doubling in number?",
+        "t": "The characteristic stool of cholera and its main complication are:",
         "o": [
-         "Stationary phase",
-         "Decline (death) phase",
-         "Lag phase",
-         "Log (exponential) phase"
+         "Rice-water stool, with rapid loss of water and electrolytes leading to shock and renal failure",
+         "Bloody mucus stool, leading to anemia",
+         "Blue-green pus, leading to sepsis",
+         "Dry cough, leading to pneumonia"
         ],
-        "a": 3,
-        "why": "ليه صح: في log (exponential) phase الخ يا بتتقسم بسرعة والعدد بيتضاعف والمنحنى بيطلع خط مستقيم لوغاريتمي. ليه الباقي غلط: • A: stationary معدل النمو = معدل الموت • B: decline الموت أكتر من النمو • C: lag مفيش انقسام، بس تكّيف",
+        "a": 0,
+        "why": "محاضرة ٧: إسهال مائي «rice water stool» مع مخاط، والخطر هو الفقد السريع للماء والأملاح → صدمة وفشل كلوي.",
         "wo": [
-         "السكونية نمو متوازن.",
-         "الموت نقص أعداد.",
-         "اللاج تأقلم بدون انقسام.",
-         ""
+         "",
+         "الدم والمخاط للشيجيلا.",
+         "الصديد الأزرق لـ Pseudomonas.",
+         "الكحة الجافة مش من الكوليرا."
         ]
        },
        {
-        "ref": 180,
-        "t": "In the stationary phase of bacterial growth:",
+        "t": "The clinical consequence of H. pylori infection is:",
         "o": [
-         "The cell division rate is higher than the death rate",
-         "No bacteria are dying",
-         "Cells adapt without any division",
-         "The reproductive rate equals the death rate"
+         "Gastritis and peptic ulcer with a risk of carcinoma",
+         "Typhoid fever",
+         "Bacillary dysentery",
+         "Neonatal conjunctivitis"
         ],
-        "a": 3,
-        "why": "ليه صح: في stationary phase العناصر الغذائية بتقل و waste بيزيد، فمعدل النقسام يساوي معدل الموت. ليه الباقي غلط: • A: لو النقسام أعلى يبقى log phase • B: فيه موت مستمر • C: التكّيف بدون انقسام ده lag",
+        "a": 0,
+        "why": "محاضرة ٧: جرثومة المعدة بتسبب gastritis وpeptic ulcer وبتزود خطر carcinoma.",
         "wo": [
-         "معدل الانقسام أعلى في اللوج.",
-         "فيه موت في السكونية.",
-         "التأقلم في اللاج مش السكونية.",
-         ""
+         "",
+         "التيفود للسالمونيلا.",
+         "الزحار للشيجيلا.",
+         "التهاب الملتحمة للمكورات البنية."
         ]
        },
        {
@@ -7333,39 +7310,37 @@
         ]
        },
        {
-        "ref": 183,
-        "t": "Bacteria that can grow specifically in high concentrations of NaCl (salt) are called:",
+        "t": "Which organism is a non-lactose fermenter that causes typhoid fever?",
         "o": [
-         "Psychrophilic",
-         "Osmophilic",
-         "Halophilic",
-         "Thermophilic"
+         "Salmonella typhi",
+         "E. coli",
+         "Klebsiella",
+         "Enterobacter"
         ],
-        "a": 2,
-        "why": "ليه صح: Halophilic = بكتيريا بتنمو في تركيزات عالية من NaCl. ليه الباقي غلط: • A: psychrophilic للحرارة المنخفضة • B: osmophilic لضغط أسموزي عالي بصفة عامة • D: thermophilic للحرارة العالية",
+        "a": 0,
+        "why": "محاضرة ٧: Salmonella typhi من الـ non-lactose fermenters وبتسبب حمى التيفود.",
         "wo": [
-         "السايكروفيلية للحرارة المنخفضة.",
-         "الأوزموفيلية تركيز سكر عالي.",
          "",
-         "الثيرموفيلية للحرارة العالية."
+         "E. coli بتخمّر اللاكتوز.",
+         "Klebsiella بتخمّر اللاكتوز.",
+         "Enterobacter بتخمّر اللاكتوز."
         ]
        },
        {
-        "ref": 184,
-        "t": "Bacteria that grow best in moderate temperatures between 10 oC and 42 oC are called:",
+        "t": "A key virulence structure of Klebsiella is:",
         "o": [
-         "Mesophilic",
-         "Thermophilic",
-         "Psychrophilic",
-         "Halophilic"
+         "A thick protective polysaccharide capsule",
+         "A comma shape with a single flagellum",
+         "Acid-fast mycolic acid in the wall",
+         "An endospore"
         ],
         "a": 0,
-        "why": "ليه صح: Mesophilic = بتنمو في حرارة معتدلة 10 - 42 ° C. ليه الباقي غلط: • B: thermophilic 45-65°C • C: psychrophilic 0-18°C • D: halophilic للملوحة",
+        "why": "محاضرة ٧: Klebsiella عصيات سالبة الجرام مغطاة بـ thick protective polysaccharide capsule.",
         "wo": [
          "",
-         "الثيرموفيلية حرارة عالية.",
-         "السايكروفيلية حرارة منخفضة.",
-         "الهالوفيلية ملح عالي."
+         "الشكل الكومي ده Vibrio.",
+         "mycolic acid في Mycobacteria.",
+         "endospores في Clostridium و Bacillus."
         ]
        },
        {
@@ -7477,21 +7452,20 @@
         ]
        },
        {
-        "ref": 131,
-        "t": "Basophils in connective tissue are commonly referred to as:",
+        "t": "Klebsiella is a common cause of which catheter-related infection?",
         "o": [
-         "Dendritic cells",
-         "Mast cells",
-         "Microphages",
-         "Macrophages"
+         "Urinary tract infection",
+         "Meningitis in newborns only",
+         "Whooping cough",
+         "Rice-water diarrhea"
         ],
-        "a": 1,
-        "why": "ليه صح: basophils الموجودة في النسيج الضام اسمها mast cells، وبتفرز histamine. ليه الباقي غلط: • A: dendritic cells بتعرض antigens • neutrophils = C: microphages • D: macrophages من monocytes",
+        "a": 0,
+        "why": "محاضرة ٧: Klebsiella بتسبب pneumonia وbacteremia وwound infections وcatheter-associated UTI، وهي من مسببات العدوى المرتبطة بالرعاية الصحية.",
         "wo": [
-         "الخلايا المتغصنة تعرض المستضد.",
          "",
-         "الميكروفاج خلايا بلعمية صغيرة.",
-         "الماكروفاج خلية بلعمية كبيرة."
+         "الالتهاب السحائي هنا مش القسطرة.",
+         "السعال الديكي مش Klebsiella.",
+         "الإسهال المائي ده Vibrio cholerae."
         ]
        },
        {
@@ -8206,21 +8180,20 @@
         ]
        },
        {
-        "ref": 131,
-        "t": "Basophils in connective tissue are commonly referred to as:",
+        "t": "Salmonella typhi is transmitted mainly by:",
         "o": [
-         "Dendritic cells",
-         "Mast cells",
-         "Microphages",
-         "Macrophages"
+         "Ingestion of food or drink contaminated with urine or stool of a case or carrier",
+         "Inhalation of droplet nuclei",
+         "Sexual contact",
+         "Contact with infected animals' wool"
         ],
-        "a": 1,
-        "why": "ليه صح: basophils الموجودة في النسيج الضام اسمها mast cells، وبتفرز histamine. ليه الباقي غلط: • A: dendritic cells بتعرض antigens • neutrophils = C: microphages • D: macrophages من monocytes",
+        "a": 0,
+        "why": "محاضرة ٧: انتقال السالمونيلا ببلع أكل أو شرب ملوث ببول أو براز الحالة أو الحامل للميكروب.",
         "wo": [
-         "الخلايا المتغصنة تعرض المستضد.",
          "",
-         "الميكروفاج خلايا بلعمية صغيرة.",
-         "الماكروفاج خلية بلعمية كبيرة."
+         "الـ droplet nuclei طريقة السل.",
+         "الاتصال الجنسي طريقة gonorrhoeae.",
+         "الاتصال بالحيوان طريقة Brucella."
         ]
        },
        {
@@ -8296,21 +8269,20 @@
         ]
        },
        {
-        "ref": 136,
-        "t": "Helper T-cells express which cluster of differentiation (CD) marker on their surface?",
+        "t": "Pseudomonas aeruginosa is an important nosocomial pathogen because it:",
         "o": [
-         "CD4+",
-         "CD8+",
-         "CD3+",
-         "CD19+"
+         "Is highly resistant to antiseptics, disinfectants and antibiotics, and can grow in commercial distilled water",
+         "Is an obligate intracellular parasite",
+         "Forms endospores that survive boiling",
+         "Is always lactose fermenting"
         ],
         "a": 0,
-        "why": "ليه صح: Helper T-cells بتحمل CD4 +، و cytotoxic T-cells بتحمل CD8.+ ليه الباقي غلط: • B: CD8 + للـ cytotoxic T • C: CD3 + موجود على كل T cells كُمعّرف عام • D: CD19 + للـ B cells",
+        "why": "محاضرة ٧: مقاومتها عالية للمطهرات والمعقمات والمضادات، وبتقدر تنمو في الماء المقطر التجاري، وده اللي بيخليها ممرض مستشفيات مهم.",
         "wo": [
          "",
-         "CD8 على التائية القاتلة.",
-         "CD3 علامة عامة على التائيات.",
-         "CD19 علامة على البائيات."
+         "مش طفيل داخل خلوي إجباري.",
+         "مش معروفة بالـ endospores.",
+         "تخمير اللاكتوز مش صفتها المميزة هنا."
         ]
        },
        {
@@ -8350,21 +8322,20 @@
         ]
        },
        {
-        "ref": 139,
-        "t": "Humoral immunity is primarily mediated by:",
+        "t": "Helicobacter pylori morphology is:",
         "o": [
-         "Macrophages alone",
-         "Cytotoxic T-cells",
-         "Natural Killer cells",
-         "Antibodies secreted by plasma cells"
+         "Gram-negative, spiral-shaped, motile rods",
+         "Gram-positive cocci in clusters",
+         "Comma-shaped rods",
+         "Acid-fast bacilli"
         ],
-        "a": 3,
-        "why": "ليه صح: Humoral immunity بتتنفذ بـ antibodies اللي بتفرزها plasma cells، وبتشتغل ضد الميكروبات خارج الخ يا و toxins. ليه الباقي غلط: • A: macrophages بتعمل phagocytosis مش humoral • B: cytotoxic T دي cellular immunity • C: NK cells مناعة طبيعية",
+        "a": 0,
+        "why": "محاضرة ٧: H. pylori عصيات سالبة الجرام حلزونية الشكل ومتحركة.",
         "wo": [
-         "الماكروفاج جزء من الطبيعية.",
-         "التائية القاتلة خلوية.",
-         "NK خلايا طبيعية.",
-         ""
+         "",
+         "الكوكسات العنقودية دي Staphylococci.",
+         "الشكل الكومي ده Vibrio cholerae.",
+         "العصيات المقاومة للأحماض دي Mycobacteria."
         ]
        },
        {
@@ -8440,21 +8411,20 @@
         ]
        },
        {
-        "ref": 144,
-        "t": "Cell-mediated immunity is mainly directed against:",
+        "t": "Pseudomonas aeruginosa wound and burn infections are characteristically associated with:",
         "o": [
-         "Ingested food antigens",
-         "Extracellular bacterial toxins",
-         "Intracellular infectious agents (e.g., TB, Viruses)",
-         "Free floating viruses in blood"
+         "Blue-green pus",
+         "Rice-water discharge",
+         "Bloody dysentery",
+         "A whooping cough"
         ],
-        "a": 2,
-        "why": "ليه صح: Cell-mediated immunity موّجهة أساسًا ضد intracellular agents زي السل والفيروسات، ن الجسام المضادة ما بتوصلش جّوه الخلية. ليه الباقي غلط: • A: antigens الكل بتتعامل معاها مناعة تانية • B: toxins خارج الخلية دي شغل الجسام المضادة • D: الفيروسات الحرة في الدم بتتعامل معاها الجسام المضادة كمان",
+        "a": 0,
+        "why": "محاضرة ٧: Pseudomonas بتسبب wound and burn infections بصديد أزرق مخضر (blue green pus).",
         "wo": [
-         "أنتيجينات الأكل مش هدفها الأساسي.",
-         "سموم البكتيريا خارج الخلية للخلطية.",
          "",
-         "الفيروسات الحرة في الدم للخلطية."
+         "ماء الرز للكوليرا.",
+         "الزحار الدموي للشيجيلا.",
+         "السعال الديكي للبورديتيلا."
         ]
        },
        {
