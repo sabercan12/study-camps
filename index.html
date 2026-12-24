@@ -102,7 +102,9 @@
         .cp-top .file-header > p.sz-credit:not(#sab-x){padding:6px 14px;font-size:.88em;margin:8px 0 0;letter-spacing:.02em;white-space:nowrap;line-height:1.9}
       }
       /* كروت الأقسام الجديدة (بنك الأسئلة / ملخصاتي): اتنين جنب بعض، أنضف وأصغر من صف الصلاة. */
-      .sz-secs{display:flex;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
+      .sz-secs{display:flex;flex-wrap:wrap;gap:10px;box-sizing:border-box;width:100%;margin:0 0 12px}
+      .sz-secs-row{display:flex;gap:10px;flex:1 1 100%;width:100%;box-sizing:border-box}
+      .sz-secs-row .sz-sec{flex:1 1 0}
       .sz-sec{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;
         min-height:56px;padding:12px 8px;border-radius:14px;border:0;background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);
         color:#fff;font:inherit;font-family:SabKufi,SabNaskh,sans-serif;font-weight:700;font-size:1em;line-height:1.3;
@@ -563,7 +565,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v665';
+        var SZ_BUILD = 'camps-v666';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2767,18 +2769,57 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             wrap.id = 'sz-secs';
             wrap.className = 'sz-secs';
           }
+          /* الأزرار في ٣ صفوف: ليالي الامتحانات لوحدها، وتحتها بنك الأسئلة + امتحانات،
+             وتحتها ملخصاتي + الترجمة (الترجمة بتتضاف من سكربت الترجمة في نفس الصف). */
+          var ROW_OF = { nights: 0, bank: 1, exams: 1, notes: 2 };
+          var rowRefs = {};
+          function rowFor(i) {
+            if (rowRefs[i]) return rowRefs[i];
+            var r = wrap.querySelector('.sz-secs-row[data-row="' + i + '"]');
+            if (!r) {
+              r = document.createElement('div');
+              r.className = 'sz-secs-row';
+              r.setAttribute('data-row', String(i));
+              r.id = 'sz-secs-row-' + i;
+              wrap.appendChild(r);
+            }
+            rowRefs[i] = r;
+            return r;
+          }
           SECTIONS.forEach(function (s) {
             var id = 'sz-sec-' + s.key;
-            if (document.getElementById(id)) return;
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = id;
-            btn.className = 'sz-sec';
-            btn.appendChild(el('span', 'sz-sec-row-ic', s.icon));
-            btn.appendChild(el('strong', null, s.title));
-            btn.addEventListener('click', function () { show(s.key); });
-            wrap.appendChild(btn);
+            var btn = document.getElementById(id);
+            if (!btn) {
+              btn = document.createElement('button');
+              btn.type = 'button';
+              btn.id = id;
+              btn.className = 'sz-sec';
+              btn.appendChild(el('span', 'sz-sec-row-ic', s.icon));
+              btn.appendChild(el('strong', null, s.title));
+              btn.addEventListener('click', function () { show(s.key); });
+            }
+            var row = rowFor(ROW_OF[s.key] == null ? 2 : ROW_OF[s.key]);
+            if (btn.parentElement !== row) row.appendChild(btn);
           });
+          /* أي زر اتضاف من بره (سكربت الترجمة) يترحّل لصف ملخصاتي */
+          Array.prototype.slice.call(wrap.querySelectorAll('.sz-sec')).forEach(function (b) {
+            if (!b.parentElement || !b.parentElement.classList.contains('sz-secs-row')) rowFor(2).appendChild(b);
+          });
+          /* ترتيب الصفوف: ليالي (٠) ثم بنك+امتحانات (١) ثم ملخصاتي+الترجمة (٢).
+             كل ده بدون أي تغيير في الـDOM لو الترتيب صح، عشان مفيش لوب إعادة رسم. */
+          var seen = {};
+          Array.prototype.slice.call(wrap.querySelectorAll('.sz-secs-row')).forEach(function (r) {
+            var k = r.getAttribute('data-row');
+            if (seen[k]) { while (r.firstChild) seen[k].appendChild(r.firstChild); r.parentNode.removeChild(r); }
+            else seen[k] = r;
+          });
+          var fb = document.getElementById('sz-find-bar');
+          var desired = [fb, rowRefs[0], rowRefs[1], rowRefs[2]].filter(function (n) {
+            return n && n.parentNode === wrap;
+          });
+          var cur = Array.prototype.slice.call(wrap.children);
+          var same = cur.length === desired.length && desired.every(function (n, i) { return cur[i] === n; });
+          if (!same) desired.forEach(function (n) { wrap.appendChild(n); });
           if (anchor.nextSibling !== wrap) anchor.parentElement.insertBefore(wrap, anchor.nextSibling);
           if (tabs && wrap.nextSibling !== tabs) wrap.parentElement.insertBefore(tabs, wrap.nextSibling);
         }

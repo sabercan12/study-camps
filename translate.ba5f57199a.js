@@ -478,7 +478,7 @@
   }
 
   function addButton() {
-    var row = document.querySelector('.sz-secs');
+    var row = document.querySelector('#sz-secs-row-2') || document.querySelector('.sz-secs');
     if (!row || document.getElementById('sz-sec-tr')) return;
     var b = el('button', 'sz-sec');
     b.type = 'button';
