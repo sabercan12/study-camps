@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v655';
+const CACHE = 'camps-v656';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -127,8 +127,16 @@ self.addEventListener('fetch', event => {
     // أي حاجة تانية بتتفتح (PDF أو صفحة لوحدها): بتتحفظ بنفس اللينك، وأوفلاين بترجع من الكاش
     event.respondWith(
       fetch(new Request(event.request.url, { cache: 'no-cache' })).then(response => {
-        if (response.ok) { const copy = response.clone(); caches.open(FILES).then(c => c.put(event.request, copy)); }
-        return response;
+        /* بعض الاستضافات (زي Cloudflare Pages) بتحوّل privacy.html لـ/privacy بـ308.
+           الرد المتابَع (redirected) لو رجع للتنقّل نفسه المتصفح بيرفضه، فبنلفّه في رد جديد
+           بنفس المحتوى والهيدرز من غير علامة الـredirect. */
+        let out = response;
+        if (response.redirected) {
+          try { out = new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers }); }
+          catch (e) { out = response; }
+        }
+        if (out.ok) { const copy = out.clone(); caches.open(FILES).then(c => c.put(event.request, copy)).catch(() => {}); }
+        return out;
       }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html', { ignoreSearch: true })))
     );
     return;
