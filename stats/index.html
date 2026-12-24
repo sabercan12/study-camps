@@ -74,21 +74,6 @@ button:disabled{opacity:.6}
     </div>
   </div>
 
-  <div id="setup" class="gate hidden">
-    <div class="card">
-      <h1>إعداد كلمة السر</h1>
-      <div class="sub">الصفحة دي مؤقتة: بتحسب بصمة كلمة السر على جهازك وبتطبعها على الشاشة. مفيش أي حاجة بتتبعت لأي سيرفر.</div>
-      <label for="spw">كلمة السر الجديدة</label>
-      <input id="spw" type="password" autocomplete="new-password" placeholder="••••••••">
-      <div class="err" id="setupErr"></div>
-      <button id="setupBtn" style="width:100%">احسب البصمة</button>
-      <div id="setupOut" class="hidden" style="margin-top:12px">
-        <div class="sub">البصمة (SHA-256):</div>
-        <textarea id="setupHash" readonly rows="3" style="width:100%;font:600 12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left"></textarea>
-      </div>
-    </div>
-  </div>
-
   <div id="app" class="hidden">
     <h1>إحصائيات المعسكرات</h1>
     <div class="sub" id="stamp"></div>
@@ -342,23 +327,6 @@ button:disabled{opacity:.6}
     });
   });
 
-  if (qs.get('setup') === '1') {
-    document.getElementById('gate').classList.add('hidden');
-    document.getElementById('setup').classList.remove('hidden');
-    document.getElementById('setupBtn').addEventListener('click', function(){
-      var v = document.getElementById('spw').value.trim();
-      var err = document.getElementById('setupErr');
-      err.textContent = '';
-      if (!v) { err.textContent = 'اكتب كلمة السر.'; return; }
-      var enc = new TextEncoder().encode(v);
-      crypto.subtle.digest('SHA-256', enc).then(function(buf){
-        var hex = [].slice.call(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
-        document.getElementById('setupHash').value = hex;
-        document.getElementById('setupOut').classList.remove('hidden');
-      }).catch(function(){ err.textContent = 'المتصفح مش قادر يحسب، جرّب متصفح تاني.'; });
-    });
-    return;
-  }
   if (tok()) { showApp(); load(); } else { showGate(''); }
 })();
 </script>
