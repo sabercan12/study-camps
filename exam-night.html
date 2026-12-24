@@ -97,7 +97,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   <button type="button" class="step" id="s3"><span class="n">٣</span><span class="tx"><strong>كويز المادة كامل</strong><span>كل أسئلة المادة في بنك الأسئلة</span></span><span class="go2">‹</span></button>
 </div>
 <div class="prog">
-  <div class="row"><span>فاضل في بنك الأخطاء: <b id="p-miss">—</b> سؤال</span><span>المحاضرات: <b id="p-lec">—</b></span></div>
+  <div class="row"><span>فاضل في بنك الأخطاء: <b id="p-miss">—</b><span id="p-miss-u"> سؤال</span></span><span>المحاضرات: <b id="p-lec">—</b></span></div>
   <div class="track"><div class="fill" id="p-fill"></div></div>
 </div>
 <p class="note">كل ده على الجهاز ده — بيشتغل من غير نت، ومفيش أي حاجة بتتبعت للسيرفر.</p>
@@ -119,6 +119,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   function setProgress(){
     var miss=ALL.length;
     var el1=document.getElementById('p-miss'); if(el1) el1.textContent=arNum(miss);
+    var eu=document.getElementById('p-miss-u');
+    if(eu) eu.textContent=(miss===1?' سؤال':(miss===2?' سؤالين':' أسئلة'));
     var s=subj(); var items=(s&&s.items)||[]; var total=items.length, done=0;
     var dm=rd(KLECDONE)||{};
     items.forEach(function(it){
@@ -306,7 +308,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       try{
       SUMS=res[0];QB=res[1];LQ=res[2];
       var s=subj();
-      document.getElementById('title').textContent='ليلة الامتحان — '+((s&&s.name)||'');
+      document.getElementById('title').textContent='ليلة الامتحان: '+((s&&s.name)||'');
       document.getElementById('eyebrow').textContent=(s&&s.code?s.code+' · ':'')+((s&&s.name)||'');
       document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
       document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
