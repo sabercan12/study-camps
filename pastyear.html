@@ -134,6 +134,16 @@ li.pick-btn:hover{border-color:var(--accent)}
 .shorta .shlb{color:var(--accent);font-size:12px;display:block;margin-bottom:3px}
 .shortline{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:13px;font-weight:600;line-height:1.45}
 .akey{display:inline-block;font-size:12px;font-weight:800;border-radius:9px;padding:5px 10px;margin:8px 0 0}
+.akey.wait{color:var(--ink2);background:var(--soft);font-weight:700}
+.akey.bad{color:#b3261e;background:#fdecea}
+html[data-sz-theme="dark"] .akey.bad{color:#ffb4ab;background:#3b1512}
+.c li.bad{border-color:#b3261e;background:#fdecea}
+html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
+.tfrow{display:flex;gap:8px;margin-top:8px}
+.tfbtn{flex:1 1 0;font-family:inherit;font-size:13.5px;font-weight:800;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tfbtn.ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.tfbtn.bad{border-color:#b3261e;background:#fdecea;color:#b3261e}
+.showans{font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--accent);margin-top:8px;cursor:pointer}
 .akey.ok{color:var(--good);background:var(--good-bg)}
 .akey.none{color:var(--bad);background:var(--bad-bg)}
 .akey b{font-weight:800}
@@ -151,7 +161,14 @@ li.pick-btn:hover{border-color:var(--accent)}
 <script>
 (function(){
   var AR=['أ','ب','ج','د'];
-  var D=null, SEC='mcq';
+  var SKEY='sz.pastyear.v1';
+  function rdS(){try{var v=JSON.parse(localStorage.getItem(SKEY)||'null');return (v&&typeof v==='object')?v:{}}catch(e){return {}}}
+  function wrS(o){try{localStorage.setItem(SKEY,JSON.stringify(o));return true}catch(e){return false}}
+  var ST=rdS();
+  function sKey(sid,sec,i){return sid+'|'+sec+'|'+i}
+  function got(sid,sec,i){var v=ST[sKey(sid,sec,i)];return v||null}
+  function put(sid,sec,i,v){ST[sKey(sid,sec,i)]=v;wrS(ST)}
+  var D=null, SEC='mcq', SID='';
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
   function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
@@ -170,46 +187,98 @@ li.pick-btn:hover{border-color:var(--accent)}
   }
 
   function mcqCard(q){
-    var c=el('div','c'+(q.a!=null?' answered':''));
+    var key=sKey(SID,'mcq',q.i);
+    var prev=got(SID,'mcq',q.i);
+    var c=el('div','c');
     c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
     var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
     var ul=el('ul');
-    q.o.forEach(function(op,i){
-      var li=el('li', q.a===i?'ok':'');
-      li.appendChild(el('span','lt',AR[i]));
-      var tx=el('span','tx',op); tx.setAttribute('dir','ltr'); li.appendChild(tx);
-      ul.appendChild(li);
-    });
-    c.appendChild(ul);
-    if(q.a!=null){
-      var k=el('div','akey ok');
-      k.innerHTML='<b>الإجابة الصح: <bdi>'+AR[q.a]+'</bdi></b>';
-      c.appendChild(k);
-    } else {
-      c.appendChild(el('div','akey none','إجابة غير مسجّلة في الملف'));
+    var revealed=!!prev;
+    function paint(pick){
+      ul.innerHTML='';
+      q.o.forEach(function(op,i){
+        var li=el('li');
+        if(revealed){
+          if(i===q.a) li.className='ok';
+          if(pick===i && pick!==q.a) li.className='bad';
+        }
+        li.appendChild(el('span','lt',AR[i]));
+        var tx=el('span','tx',op); tx.setAttribute('dir','ltr'); li.appendChild(tx);
+        if(!revealed){
+          li.addEventListener('click',function(){ put(SID,'mcq',q.i,{p:i}); revealed=true; paint(i); paintKey(); });
+        }
+        ul.appendChild(li);
+      });
     }
+    paint(prev?prev.p:null);
+    c.appendChild(ul);
+    var k=el('div','akey');
+    function paintKey(){
+      if(!revealed){
+        k.className='akey wait';
+        k.innerHTML='اختار إجابتك الأول';
+      } else {
+        var pick=got(SID,'mcq',q.i);
+        var p=pick?pick.p:null;
+        if(p==null){ k.className='akey ok'; k.innerHTML='<b>الإجابة الصح: <bdi>'+AR[q.a]+'</bdi></b>'; }
+        else if(p===q.a){ k.className='akey ok'; k.innerHTML='<b>صح ✔ — الإجابة الصح: <bdi>'+AR[q.a]+'</bdi></b>'; }
+        else { k.className='akey bad'; k.innerHTML='<b>غلط ✘ — الإجابة الصح: <bdi>'+AR[q.a]+'</bdi></b>'; }
+      }
+    }
+    paintKey();
+    c.appendChild(k);
     return c;
   }
 
   function tfCard(q){
+    var prev=got(SID,'tf',q.i);
+    var revealed=!!prev;
     var c=el('div','c');
     c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
     var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
-    var k=el('div','akey ok');
-    k.innerHTML='<b>الإجابة: '+(q.a===1?'صح':'غلط')+'</b>';
+    var row=el('div','tfrow');
+    function paint(){
+      row.innerHTML='';
+      [['صح',1],['غلط',0]].forEach(function(pair){
+        var b=el('button','tfbtn',pair[0]); b.type='button';
+        if(revealed){
+          if(pair[1]===q.a) b.className='tfbtn ok';
+          var pv=got(SID,'tf',q.i);
+          if(pv && pv.p===pair[1] && pair[1]!==q.a) b.className='tfbtn bad';
+          b.disabled=true;
+        } else {
+          b.addEventListener('click',function(){ put(SID,'tf',q.i,{p:pair[1]}); revealed=true; paint(); paintKey(); });
+        }
+        row.appendChild(b);
+      });
+    }
+    var k=el('div','akey');
+    function paintKey(){
+      if(!revealed){ k.className='akey wait'; k.innerHTML='اختار صح أو غلط'; return; }
+      var pv=got(SID,'tf',q.i); var p=pv?pv.p:null;
+      if(p===q.a){ k.className='akey ok'; k.innerHTML='<b>صح ✔ — الإجابة: '+(q.a===1?'صح':'غلط')+'</b>'; }
+      else { k.className='akey bad'; k.innerHTML='<b>غلط ✘ — الإجابة: '+(q.a===1?'صح':'غلط')+'</b>'; }
+    }
+    paint(); paintKey();
+    c.appendChild(row);
     c.appendChild(k);
     return c;
   }
 
   function shortCard(q){
+    var prev=got(SID,'short',q.i);
+    var revealed=!!prev;
     var c=el('div','c');
     c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
     var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
-    var a=el('div','shorta');
+    var a=el('div','shorta'); a.style.display=revealed?'block':'none';
     a.appendChild(el('b','shlb','الإجابة:'));
     var lines=(q.a&&q.a.length)?q.a:[q.a||''];
     lines.forEach(function(x){ var d=el('div','shline',x); d.style.direction='ltr'; d.style.textAlign='left'; a.appendChild(d); });
-    c.appendChild(a);
+    var btn=el('button','showans','شوف الإجابة'); btn.type='button';
+    btn.style.display=revealed?'none':'inline-block';
+    btn.addEventListener('click',function(){ put(SID,'short',q.i,{r:1}); btn.style.display='none'; a.style.display='block'; });
+    c.appendChild(btn); c.appendChild(a);
     return c;
   }
 
@@ -242,7 +311,7 @@ li.pick-btn:hover{border-color:var(--accent)}
   }
 
   function boot(){
-    var sid=qs('s')||'ethics';
+    var sid=qs('s')||'ethics'; SID=sid;
     fetch('./assets/pastyear-'+sid+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
       D=d;
       document.getElementById('eyebrow').textContent=d.title||'';
