@@ -118,6 +118,31 @@
         color:#0f5132;font:inherit;font-weight:700;cursor:pointer}
       .sz-panel-title{font-size:20px;font-weight:700}
 
+      .sz-night-main{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+      .sz-night-badge{flex:0 0 auto;font-size:12px;font-weight:800;color:#0f5132;background:#e6f4ec;border-radius:9px;padding:4px 9px;white-space:nowrap}
+      .sz-night-badge.is-now{color:#8a2b1f;background:#fde8e4}
+      html[data-sz-theme="dark"] .sz-night-badge{color:#8fe0b4;background:rgba(126,226,184,.14)}
+      html[data-sz-theme="dark"] .sz-night-badge.is-now{color:#ffb4a8;background:rgba(255,180,168,.14)}
+      .sz-night-extra{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:9px 11px;border-radius:12px;border:1px solid #cfe5da;background:#f2fbf6;color:#0f5132;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:right}
+      html[data-sz-theme="dark"] .sz-night-extra{border-color:rgba(255,255,255,.18);background:rgba(126,226,184,.10);color:#8fe0b4}
+      .sz-night-act{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1px solid #cfe5da;background:#f2fbf6;color:#0f5132;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-align:right}
+      .sz-night-act.is-main{background:#126f52;border-color:#126f52;color:#fff}
+      .sz-night-act .sz-night-act-ic{flex:0 0 auto;font-size:15px;line-height:1}
+      .sz-night-act strong{flex:1 1 auto}
+      .sz-night-act .sz-night-act-go{flex:0 0 auto;opacity:.7}
+      html[data-sz-theme="dark"] .sz-night-act{border-color:rgba(255,255,255,.18);background:rgba(126,226,184,.10);color:#8fe0b4}
+      html[data-sz-theme="dark"] .sz-night-act.is-main{background:#126f52;border-color:#126f52;color:#eaf7f0}
+      .sz-py-head{font-size:13px;font-weight:800;color:var(--ink2);margin:20px 2px 9px;display:flex;align-items:center;gap:7px}
+      .sz-py-card{display:flex;align-items:center;gap:10px;width:100%;padding:13px 13px;border-radius:16px;border:1px solid #cfe5da;background:#f2fbf6;color:#0f5132;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:right;margin:0 0 9px}
+      .sz-py-card .ic{flex:0 0 auto;font-size:17px}
+      .sz-py-card .tx{flex:1 1 auto;min-width:0}
+      .sz-py-card .tx b{display:block;font-size:14px;font-weight:800}
+      .sz-py-card .tx i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:rgba(15,81,50,.7);margin-top:3px}
+      .sz-py-card .go{flex:0 0 auto;font-size:16px;font-weight:800;color:#0f5132;opacity:.7}
+      html[data-sz-theme="dark"] .sz-py-card{border-color:rgba(255,255,255,.18);background:rgba(126,226,184,.10);color:#8fe0b4}
+      html[data-sz-theme="dark"] .sz-py-card .tx i{color:rgba(143,224,180,.75)}
+      html[data-sz-theme="dark"] .sz-py-card .go{color:#8fe0b4}
+
       .sz-sec-empty{width:100%;max-width:420px;padding:24px 18px;border-radius:18px;background:#fff;border:1px dashed #b7dcc8;
         display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
       .sz-sec-ic{font-size:34px;line-height:1}
@@ -538,7 +563,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v664';
+        var SZ_BUILD = 'camps-v665';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -771,7 +796,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         var SECTIONS = [
           { key: 'bank', icon: '\u2753', title: 'بنك الأسئلة' },
           { key: 'notes', icon: '\u{1F4DD}', title: 'ملخصاتي' },
-          { key: 'exams', icon: '\u{1F4C3}', title: 'امتحانات' }
+          { key: 'exams', icon: '\u{1F4C3}', title: 'امتحانات' },
+          { key: 'nights', icon: '\u{1F319}', title: 'ليالي الامتحانات' }
         ];
         var DONE_KEY = 'sz.qbank.done.v1';
         var DATA_URL = './assets/qbank.json';
@@ -883,6 +909,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
         function render() {
           if (openKey === 'notes') { renderNotes(); return; }
+          if (openKey === 'nights') { renderNights(); return; }
           if (openKey === 'bank') renderBank();
           if (openKey === 'exams') renderExams();
         }
@@ -961,6 +988,169 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           setTitle(subs[sumSi] ? subs[sumSi].name : 'ملخصاتي');
           try { history.pushState({ szSec: 'notes', level: 1, si: sumSi }, '', '#/notes/s' + sumSi); } catch (e) {}
           render();
+        }
+
+        /* ليالي الامتحانات: كارت لكل مادة، الأقرب في الامتحان الأول (من examdates.json).
+           الكارت بيفتح «أهم ٥٠ سؤال» بتاع المادة لو موجود، وإلا بيفتح شاشة ليلة الامتحان. */
+        var EXD_URL = './assets/examdates.json';
+        var exdData = null, exdState = 'idle', exdPending = null;
+        var NIGHT_MAP = { ethics: 'ethics', fundamentals: 'nursing', anatomy: 'anatomy', micro: 'micro', english: 'english', physiology: 'physiology', biochem: 'biochem' };
+        var TOP50 = { ethics: './ethics-top50.html', nursing: './top50.html?s=fund' };
+        var PASTYEAR = []; /* القسم لسه مستني موافقة قبل النشر */
+        var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        var AR_WDAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+
+        function loadExamDates(cb) {
+          if (exdData) return cb();
+          if (exdState === 'loading') { exdPending = cb; return; }
+          exdState = 'loading';
+          fetch(EXD_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (j) { exdData = j; exdState = 'ok'; var f = exdPending; exdPending = null; cb(); if (f && f !== cb) f(); })
+            .catch(function () { exdState = 'error'; var f = exdPending; exdPending = null; cb(); if (f && f !== cb) f(); });
+        }
+        function ymdCairo() {
+          try {
+            var s2 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s2);
+            if (m) return { y: +m[1], m: +m[2] - 1, d: +m[3] };
+          } catch (e) {}
+          var n = new Date();
+          return { y: n.getFullYear(), m: n.getMonth(), d: n.getDate() };
+        }
+        function parseYMD(ds) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ds || ''));
+          if (!m) return null;
+          return { y: +m[1], m: +m[2] - 1, d: +m[3] };
+        }
+        function daysTo(ds) {
+          var p = parseYMD(ds);
+          if (!p) return null;
+          var t = ymdCairo();
+          return Math.round((Date.UTC(p.y, p.m, p.d) - Date.UTC(t.y, t.m, t.d)) / 86400000);
+        }
+        function dayWord(n) {
+          if (n === null) return '';
+          if (n === 0) return 'النهاردة';
+          if (n === 1) return 'بكرة';
+          if (n === 2) return 'بعد يومين';
+          if (n > 2) return 'باقي ' + arNum(n) + (n <= 10 ? ' أيام' : ' يوم');
+          return 'عدّى';
+        }
+        function dateWord(ds) {
+          var p = parseYMD(ds);
+          if (!p) return '';
+          var wd = AR_WDAYS[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()];
+          return wd + ' ' + arNum(p.d) + ' ' + AR_MONTHS[p.m];
+        }
+        function timeWord(t) {
+          var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ''));
+          if (!m) return '';
+          var h = +m[1], mm = +m[2], ap = h >= 12 ? 'م' : 'ص';
+          var h12 = h % 12; if (!h12) h12 = 12;
+          var mmTxt = arNum(mm); if (mm < 10) mmTxt = '0' + mmTxt;
+          return arNum(h12) + ':' + mmTxt + ' ' + ap;
+        }
+
+        function renderNights() {
+          var b = clearBody();
+          setTitle('ليالي الامتحانات');
+          if (exdState === 'error') {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F319}', 'مش قادر أحمّل مواعيد الامتحانات', 'افتح النت مرة واحدة وجرب تاني، أو اقفل التطبيق وافتحه.'));
+            return;
+          }
+          if (!exdData) {
+            b.classList.add('is-center');
+            b.appendChild(el('p', 'sz-load', 'بنجهّز ليالي الامتحانات…'));
+            loadExamDates(function () { if (openKey === 'nights') renderNights(); });
+            return;
+          }
+          var subs = sumSubjects();
+          var bySid = {};
+          subs.forEach(function (s) { if (s && s.id) bySid[s.id] = s; });
+          var list = [];
+          ((exdData && exdData.exams) || []).forEach(function (x) {
+            var sid = NIGHT_MAP[x.key] || x.key;
+            var sub = bySid[sid] || null;
+            list.push({ key: x.key, sid: sid, title: (sub && sub.name) || x.title || x.key, date: x.date || '', time: x.time || '', left: daysTo(x.date) });
+          });
+          subs.forEach(function (s) {
+            var has = list.some(function (i) { return i.sid === s.id; });
+            if (!has) list.push({ key: s.id, sid: s.id, title: s.name, date: '', time: '', left: null });
+          });
+          list.sort(function (a, c) {
+            var an = a.left === null ? 9999 : a.left, cn = c.left === null ? 9999 : c.left;
+            if (an !== cn) return an - cn;
+            return String(a.title).localeCompare(String(c.title), 'ar');
+          });
+          if (!list.length) {
+            b.classList.add('is-center');
+            b.appendChild(emptyCard('\u{1F319}', 'لسه مفيش مواعيد', 'أول ما تنزل مواعيد الامتحانات هتلاقيها هنا.'));
+            return;
+          }
+          list.forEach(function (it) {
+            var card = el('div', 'sz-subj');
+            card.id = 'sz-night-' + it.key;
+            var top = el('div', 'sz-subj-top');
+            top.appendChild(el('span', 'sz-subj-ic', '\u{1F319}'));
+            var txt = el('div', 'sz-subj-txt');
+            txt.appendChild(el('strong', 'sz-subj-name', it.title));
+            var bits = [];
+            if (it.date) bits.push('الامتحان: ' + dateWord(it.date));
+            if (it.time) bits.push(timeWord(it.time));
+            txt.appendChild(el('span', 'sz-subj-sub', bits.length ? bits.join(' \u00b7 ') : 'التاريخ لسه مش منزل'));
+            top.appendChild(txt);
+            if (it.left !== null) {
+              var badge = el('span', 'sz-night-badge' + (it.left <= 1 ? ' is-now' : ''));
+              badge.textContent = dayWord(it.left);
+              top.appendChild(badge);
+            }
+            card.appendChild(top);
+            /* كل مادة ليها سطر واضح: أهم ٥٠ (لو موجود) و/أو ليلة الامتحان */
+            var t50 = TOP50[it.sid] || '';
+            if (t50) {
+              var a1 = el('button', 'sz-night-act is-main');
+              a1.type = 'button';
+              a1.appendChild(el('span', 'sz-night-act-ic', '\u{1F525}'));
+              a1.appendChild(el('strong', null, 'أهم ٥٠ سؤال'));
+              a1.appendChild(el('span', 'sz-night-act-go', '\u2039'));
+              a1.addEventListener('click', function () {
+                openOnepage({ file: t50, title: 'أهم ٥٠ سؤال \u00b7 ' + it.title });
+              });
+              card.appendChild(a1);
+            }
+            var a2 = el('button', 'sz-night-act' + (t50 ? '' : ' is-main'));
+            a2.type = 'button';
+            a2.appendChild(el('span', 'sz-night-act-ic', '\u{1F319}'));
+            a2.appendChild(el('strong', null, 'ليلة الامتحان'));
+            a2.appendChild(el('span', 'sz-night-act-go', '\u2039'));
+            a2.addEventListener('click', function () {
+              openOnepage({ file: './exam-night.html?s=' + encodeURIComponent(it.sid), title: 'ليلة الامتحان \u00b7 ' + it.title });
+            });
+            card.appendChild(a2);
+            b.appendChild(card);
+          });
+          /* بنك أسئلة السنة اللي فاتت: قسم منفصل تحت كروت المواد، مش جوه أهم ٥٠
+             ومش مخلوط بالبنك العادي. كل مادة ليها ملف أسئلتها ونفس الصفحة بتقراه. */
+          if (PASTYEAR.length) {
+            b.appendChild(el('p', 'sz-py-head', '\u{1F4DA} بنك أسئلة السنة اللي فاتت'));
+            PASTYEAR.forEach(function (p) {
+              var pc = el('button', 'sz-py-card');
+              pc.type = 'button';
+              pc.id = 'sz-py-' + p.sid;
+              pc.appendChild(el('span', 'ic', '\u{1F4DA}'));
+              var ptx = el('span', 'tx');
+              ptx.appendChild(el('b', null, p.title));
+              ptx.appendChild(el('i', null, p.sub));
+              pc.appendChild(ptx);
+              pc.appendChild(el('span', 'go', '\u2039'));
+              pc.addEventListener('click', function () {
+                openOnepage({ file: './pastyear.html?s=' + p.sid, title: 'بنك أسئلة السنة اللي فاتت \u00b7 ' + p.title });
+              });
+              b.appendChild(pc);
+            });
+          }
         }
 
         /* سطر الملخص بياخد حالة المحاضرة اللي في المعسكر: خلصتها = أخضر، لسه = أحمر بينوّر.

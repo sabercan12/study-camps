@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sz-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>بنك أسئلة السنة اللي فاتت</title>
+<style>
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-500-arabic.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[data-sz-theme]{
+  --ink:#0d2b21; --ink2:rgba(13,43,33,.66); --ink3:rgba(13,43,33,.5);
+  --card:rgba(255,255,255,.66); --line:rgba(255,255,255,.85);
+  --shadow:0 14px 30px rgba(15,61,45,.13), inset 0 1px 0 rgba(255,255,255,.75);
+  --accent:#126f52; --accent-ink:#fff; --accent-soft:rgba(18,111,82,.10);
+  --good:#0f7a4d; --good-bg:rgba(15,122,77,.12);
+  --bad:#a3382f; --bad-bg:rgba(163,56,47,.09);
+  --page:radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+         radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+         radial-gradient(60% 40% at 76% 92%, #dfe0ff 0%, rgba(223,224,255,0) 66%),
+         linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --ink:#eaf7f0; --ink2:rgba(234,247,240,.70); --ink3:rgba(234,247,240,.52);
+  --card:rgba(255,255,255,.075); --line:rgba(255,255,255,.18);
+  --shadow:0 20px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#7ee2b8; --accent-ink:#06251a; --accent-soft:rgba(126,226,184,.12);
+  --good:#7ee2b8; --good-bg:rgba(126,226,184,.14);
+  --bad:#ffb4a8; --bad-bg:rgba(255,180,168,.12);
+  --page:linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+html,body{margin:0;padding:0}
+body{font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);background-attachment:fixed;
+  background-size:cover;color:var(--ink);-webkit-font-smoothing:antialiased;
+  padding:16px 12px calc(28px + env(safe-area-inset-bottom));min-height:100vh}
+.head{padding:4px 4px 10px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--ink2);margin:0 0 6px}
+h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
+.sub{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.6}
+.count{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.count b{font-size:20px;color:var(--accent);font-weight:800}
+.count span{font-size:12.5px;color:var(--ink2)}
+.bar{display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.test{flex:1 1 auto;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font-family:inherit;font-size:14px;font-weight:800;padding:12px 14px;cursor:pointer}
+.test.is-on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
+.filt{flex:0 0 auto;max-width:52%;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;padding:12px 10px;cursor:pointer}
+.note{margin:8px 2px 12px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.grp{margin:0 0 16px}
+.grp h2{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 2px;color:var(--ink)}
+.grp h2 i{font-style:normal;color:var(--ink3);font-weight:700;font-size:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  padding:13px 13px 11px;margin:0 0 10px}
+.qn{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border-radius:8px;padding:2px 8px;margin-bottom:7px}
+.qt{font-size:14px;line-height:1.55;margin:0 0 9px;font-weight:700;color:var(--ink)}
+.qt[dir=ltr]{text-align:left;font-weight:600}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;padding:7px 9px;border-radius:10px;
+  margin:0 0 5px;border:1px solid transparent;color:var(--ink2)}
+li .lt{flex:0 0 auto;font-weight:800;color:var(--ink3);font-size:12px;min-width:14px}
+li.ok{background:var(--good-bg);border-color:var(--good-bg);color:var(--ink);font-weight:700}
+li.ok .lt{color:var(--good)}
+li.wr{background:var(--bad-bg);border-color:var(--bad-bg)}
+li.wr .lt{color:var(--bad)}
+li.is-pick{background:rgba(201,138,0,.14);border-color:rgba(201,138,0,.35)}
+li.is-pick .lt{color:#b07a00}
+html[data-sz-theme="dark"] li.is-pick{background:rgba(255,217,138,.13);border-color:rgba(255,217,138,.34)}
+html[data-sz-theme="dark"] li.is-pick .lt{color:#ffd98a}
+.pk{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5b00;background:rgba(255,217,138,.45);border-radius:7px;padding:1px 7px;margin-right:auto}
+html[data-sz-theme="dark"] .pk{color:#0a1a14;background:#ffd98a}
+li .tx[dir=ltr]{text-align:left}
+li.pick-btn{cursor:pointer;border-color:var(--line);color:var(--ink)}
+li.pick-btn:hover{border-color:var(--accent)}
+.why{font-size:12.5px;line-height:1.75;color:var(--ink2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.why b{color:var(--accent)}
+.wlist{margin:6px 0 0;padding:0 14px 0 0}
+.wlist li{background:transparent;border:0;padding:3px 0;font-size:12.5px;color:var(--ink2);margin:0}
+.wlist li:before{content:"•";color:var(--bad);margin-left:6px;font-weight:800}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 16px;text-align:center;margin:12px 0 0}
+.empty .big{font-size:34px;line-height:1;margin-bottom:10px}
+.empty strong{display:block;font-size:16px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0 0 14px}
+.go{display:inline-block;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font-family:inherit;font-size:14px;font-weight:800;padding:11px 18px;cursor:pointer}
+.go.ghost{background:var(--accent-soft);color:var(--accent);margin-right:8px}
+.load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;
+  color:var(--ink2);margin:0 2px 8px}
+.qbar b{color:var(--accent)}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 16px;text-align:center;margin:6px 0 0}
+.summary .big{font-size:34px;line-height:1;margin-bottom:10px}
+.summary strong{display:block;font-size:16px;margin-bottom:8px}
+.summary p{font-size:13.5px;color:var(--ink2);line-height:1.8;margin:0 0 14px}
+.track{height:8px;border-radius:8px;background:var(--accent-soft);overflow:hidden;margin:10px 0 0}
+.track .fill{height:100%;width:0;border-radius:8px;background:var(--accent);transition:width .25s}
+.kind{display:inline-block;font-size:10.5px;font-weight:800;color:var(--ink3);background:var(--accent-soft);
+  border-radius:7px;padding:2px 7px;margin-inline-start:6px}
+.whybtn{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;border:1px solid var(--accent-soft);
+  background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;
+  border-radius:10px;padding:7px 11px;cursor:pointer}
+.whypanel{display:none;margin:8px 0 0}
+.whypanel.is-open{display:block}
+.whypanel .wlist li{display:block;line-height:1.8}
+.whypanel .why{display:block}
+.whypanel .why b{display:inline}
+.ess-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ess-actions button{font-family:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ess-actions button.is-on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.ans{font-size:12.5px;line-height:1.85;color:var(--ink2);background:var(--accent-soft);border-radius:12px;
+  padding:10px 12px;margin:8px 0 0;white-space:pre-line;display:none}
+.ans.is-open{display:block}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-family:inherit;
+  font-size:12.5px;font-weight:800;padding:9px 13px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.chip.is-on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.qt[dir=ltr],.dt[dir=ltr],.li-t[dir=ltr],.lt2[dir=ltr]{text-align:left;direction:ltr}
+.dt{font-size:14.5px;font-weight:800;margin:0 0 6px;color:var(--ink);direction:ltr}
+.dd{font-size:13.5px;line-height:1.7;color:var(--ink2);margin:0;direction:ltr}
+.listcard h3{font-size:14px;font-weight:800;margin:0 0 8px;direction:ltr;text-align:left}
+.listcard ol{margin:0;padding:0 18px 0 0}
+.listcard li{display:list-item;background:transparent;border:0;padding:3px 0;margin:0;font-size:13px;
+  line-height:1.6;color:var(--ink2);direction:ltr;text-align:left;list-style:decimal}
+.akey{display:inline-block;font-size:12px;font-weight:800;border-radius:9px;padding:5px 10px;margin:8px 0 0}
+.akey.ok{color:var(--good);background:var(--good-bg)}
+.akey.none{color:var(--bad);background:var(--bad-bg)}
+.akey b{font-weight:800}
+.c.answered li.ok{border-color:var(--good-bg)}
+.c li .tx{flex:1 1 auto;min-width:0;text-align:left;direction:ltr}
+.c li .lt{order:-1}
+</style><body>
+<div class="head">
+  <p class="eyebrow" id="eyebrow">بنك أسئلة السنة اللي فاتت</p>
+  <h1 id="ttl">بنك أسئلة السنة اللي فاتت</h1>
+  <p class="sub" id="sub">النص الإنجليزي زي ما هو في الملفات، من غير أي إضافة.</p>
+</div>
+<div class="chips" id="chips"></div>
+<div id="out"><p class="load">بنجهّز الأسئلة…</p></div>
+<script>
+(function(){
+  var AR=['أ','ب','ج','د'];
+  var D=null, SEC='mcq';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
+  function cards(){return document.getElementById('out')}
+
+  function renderChips(){
+    var box=document.getElementById('chips'); box.innerHTML='';
+    var defs=[['mcq','اختياري',D.counts.mcq],['tf','صح وغلط',D.counts.tf],['defs','تعريفات',D.counts.defs],['lists','قوايم',D.counts.lists]];
+    defs.forEach(function(d){
+      if(!d[2]) return;
+      var b=el('button','chip'+(SEC===d[0]?' is-on':''),d[1]+' · '+arNum(d[2]));
+      b.type='button';
+      b.addEventListener('click',function(){SEC=d[0];renderChips();render()});
+      box.appendChild(b);
+    });
+  }
+
+  function mcqCard(q){
+    var c=el('div','c'+(q.a!=null?' answered':''));
+    c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
+    var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
+    var ul=el('ul');
+    q.o.forEach(function(op,i){
+      var li=el('li', q.a===i?'ok':'');
+      li.appendChild(el('span','lt',AR[i]));
+      var tx=el('span','tx',op); tx.setAttribute('dir','ltr'); li.appendChild(tx);
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    if(q.a!=null){
+      var k=el('div','akey ok');
+      k.innerHTML='<b>الإجابة الصح: <bdi>'+String.fromCharCode(97+q.a)+'</bdi></b>';
+      c.appendChild(k);
+    } else {
+      c.appendChild(el('div','akey none','إجابة غير مسجّلة في الملف'));
+    }
+    return c;
+  }
+
+  function tfCard(q){
+    var c=el('div','c');
+    c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
+    var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
+    var k=el('div','akey ok');
+    k.innerHTML='<b>الإجابة: '+(q.a===1?'صح':'غلط')+'</b>';
+    c.appendChild(k);
+    return c;
+  }
+
+  function defCard(d){
+    var c=el('div','c');
+    c.appendChild(el('span','qn','تعريف '+arNum(d.n)));
+    var t=el('p','dt',d.t); c.appendChild(t);
+    var p=el('p','dd',d.d); c.appendChild(p);
+    return c;
+  }
+
+  function listCard(L){
+    var c=el('div','c listcard');
+    c.appendChild(el('span','qn','قايمة '+arNum(L.n)));
+    var h=el('h3',null,L.t); c.appendChild(h);
+    var ol=el('ol');
+    L.items.forEach(function(x){ ol.appendChild(el('li',null,x)); });
+    c.appendChild(ol);
+    return c;
+  }
+
+  function render(){
+    var out=cards(); out.innerHTML='';
+    if(SEC==='mcq') D.mcq.forEach(function(q){out.appendChild(mcqCard(q))});
+    else if(SEC==='tf') D.tf.forEach(function(q){out.appendChild(tfCard(q))});
+    else if(SEC==='defs') D.defs.forEach(function(d){out.appendChild(defCard(d))});
+    else D.lists.forEach(function(L){out.appendChild(listCard(L))});
+    window.scrollTo(0,0);
+  }
+
+  function boot(){
+    var sid=qs('s')||'ethics';
+    fetch('./assets/pastyear-'+sid+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+      D=d;
+      document.getElementById('eyebrow').textContent=d.title||'';
+      document.getElementById('ttl').textContent='بنك أسئلة السنة اللي فاتت';
+      var parts=[];
+      if(d.counts.mcq) parts.push(arNum(d.counts.mcq)+' اختياري');
+      if(d.counts.tf) parts.push(arNum(d.counts.tf)+' صح وغلط');
+      if(d.counts.defs) parts.push(arNum(d.counts.defs)+' تعريف');
+      if(d.counts.lists) parts.push(arNum(d.counts.lists)+' قايمة');
+      document.getElementById('sub').textContent=parts.join(' · ')+' · النص الإنجليزي زي ما هو في الملف، من غير أي إضافة.';
+      renderChips(); render();
+    }).catch(function(){
+      cards().innerHTML='<p class="load">مش قادر أحمّل الأسئلة دلوقتي. اقفل وافتح تاني.</p>';
+    });
+  }
+  boot();
+})();
+</script>
+</body></html>
