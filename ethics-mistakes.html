@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sz-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>بنك الأخطاء — أخلاقيات المهنة والتشريعات</title>
+<style>
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-500-arabic.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[data-sz-theme]{
+  --ink:#0d2b21; --ink2:rgba(13,43,33,.66); --ink3:rgba(13,43,33,.5);
+  --card:rgba(255,255,255,.66); --line:rgba(255,255,255,.85);
+  --shadow:0 14px 30px rgba(15,61,45,.13), inset 0 1px 0 rgba(255,255,255,.75);
+  --accent:#126f52; --accent-ink:#fff; --accent-soft:rgba(18,111,82,.10);
+  --good:#0f7a4d; --good-bg:rgba(15,122,77,.12);
+  --bad:#a3382f; --bad-bg:rgba(163,56,47,.09);
+  --page:radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+         radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+         radial-gradient(60% 40% at 76% 92%, #dfe0ff 0%, rgba(223,224,255,0) 66%),
+         linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --ink:#eaf7f0; --ink2:rgba(234,247,240,.70); --ink3:rgba(234,247,240,.52);
+  --card:rgba(255,255,255,.075); --line:rgba(255,255,255,.18);
+  --shadow:0 20px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#7ee2b8; --accent-ink:#06251a; --accent-soft:rgba(126,226,184,.12);
+  --good:#7ee2b8; --good-bg:rgba(126,226,184,.14);
+  --bad:#ffb4a8; --bad-bg:rgba(255,180,168,.12);
+  --page:linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+html,body{margin:0;padding:0}
+body{font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);background-attachment:fixed;
+  background-size:cover;color:var(--ink);-webkit-font-smoothing:antialiased;
+  padding:16px 12px calc(28px + env(safe-area-inset-bottom));min-height:100vh}
+.head{padding:4px 4px 12px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--ink2);margin:0 0 6px}
+h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
+.sub{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.6}
+.count{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.count b{font-size:20px;color:var(--accent);font-weight:800}
+.count span{font-size:12.5px;color:var(--ink2)}
+.note{margin:8px 2px 14px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.grp{margin:0 0 16px}
+.grp h2{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 2px;color:var(--ink)}
+.grp h2 i{font-style:normal;color:var(--ink3);font-weight:700;font-size:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  padding:13px 13px 11px;margin:0 0 10px}
+.qn{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border-radius:8px;padding:2px 8px;margin-bottom:7px}
+.qt{font-size:14px;line-height:1.55;margin:0 0 9px;font-weight:700;color:var(--ink)}
+.qt[dir=ltr]{text-align:left;font-weight:600}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;padding:7px 9px;border-radius:10px;
+  margin:0 0 5px;border:1px solid transparent;color:var(--ink2)}
+li .lt{flex:0 0 auto;font-weight:800;color:var(--ink3);font-size:12px;min-width:14px}
+li.ok{background:var(--good-bg);border-color:var(--good-bg);color:var(--ink);font-weight:700}
+li.ok .lt{color:var(--good)}
+li.wr{background:var(--bad-bg);border-color:var(--bad-bg)}
+li.wr .lt{color:var(--bad)}
+li.is-pick{background:rgba(201,138,0,.14);border-color:rgba(201,138,0,.35)}
+li.is-pick .lt{color:#b07a00}
+html[data-sz-theme="dark"] li.is-pick{background:rgba(255,217,138,.13);border-color:rgba(255,217,138,.34)}
+html[data-sz-theme="dark"] li.is-pick .lt{color:#ffd98a}
+.pk{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5b00;background:rgba(255,217,138,.45);border-radius:7px;padding:1px 7px;margin-right:auto}
+html[data-sz-theme="dark"] .pk{color:#0a1a14;background:#ffd98a}
+li .tx[dir=ltr]{text-align:left}
+.why{font-size:12.5px;line-height:1.75;color:var(--ink2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.why b{color:var(--accent)}
+.wlist{margin:6px 0 0;padding:0 14px 0 0}
+.wlist li{background:transparent;border:0;padding:3px 0;font-size:12.5px;color:var(--ink2);margin:0}
+.wlist li:before{content:"•";color:var(--bad);margin-left:6px;font-weight:800}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 16px;text-align:center;margin:12px 0 0}
+.empty .big{font-size:34px;line-height:1;margin-bottom:10px}
+.empty strong{display:block;font-size:16px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0 0 14px}
+.go{display:inline-block;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font-family:inherit;font-size:14px;font-weight:800;padding:11px 18px;cursor:pointer}
+.load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
+</style></head>
+<body>
+<div class="head">
+  <p class="eyebrow">NUR111 · أخلاقيات المهنة والتشريعات</p>
+  <h1>بنك الأخطاء</h1>
+  <p class="sub">كل سؤال غلطت فيه، مع الإجابة الصح وليه، مجمّعين بالمحاضرة.</p>
+  <div class="count"><b id="cnt">—</b><span>سؤال غلط</span></div>
+</div>
+<p class="note">دي أخطاؤك على الجهاز ده — بتتسجل من كويزات البنك وأسئلة المحاضرات على نفس المتصفح.</p>
+<div id="out"><p class="load">بيحمّل…</p></div>
+<script>
+(function(){
+  var AR=['أ','ب','ج','د','هـ','و'];
+  var SID='ethics';
+  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function card(q,lecture,idx,pick){
+    var c=el('div','c');
+    var n=el('span','qn','سؤال '+arNum(idx));
+    c.appendChild(n);
+    var t=el('p','qt',q.t);t.setAttribute('dir','ltr');c.appendChild(t);
+    var ul=el('ul');
+    var pk=(typeof pick==='number')?pick:null;
+    (q.o||[]).forEach(function(op,i){
+      var isPick=(pk!==null&&i===pk&&i!==q.a);
+      var li=el('li',i===q.a?'ok':(isPick?'wr is-pick':'wr'));
+      li.appendChild(el('span','lt',AR[i]||String(i+1)));
+      var tx=el('span','tx',op);tx.setAttribute('dir','ltr');li.appendChild(tx);
+      if(isPick) li.appendChild(el('span','pk','اختيارك'));
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    if(q.why){var w=el('p','why');var b=el('b',null,'ليه صح: ');w.appendChild(b);w.appendChild(document.createTextNode(q.why));c.appendChild(w);}
+    var wo=(q.wo||[]).filter(function(x,i){return i!==q.a&&x&&String(x).trim()});
+    if(wo.length){var wl=el('ul','wlist');wo.forEach(function(x){wl.appendChild(el('li',null,x))});c.appendChild(wl);}
+    return c;
+  }
+  function emptyState(box){
+    var e=el('div','empty');
+    e.appendChild(el('div','big','\u2705'));
+    e.appendChild(el('strong',null,'لسه مفيش أخطاء مسجلة'));
+    var p=el('p',null,'أول ما تحل أسئلة الأخلاقيات في التطبيق، كل سؤال تغلط فيه هيتجمع هنا مع الإجابة الصح والشرح.');
+    e.appendChild(p);
+    var btn=el('button','go','افتح كويز الأخلاقيات');
+    btn.type='button';
+    btn.addEventListener('click',function(){
+      try{ (window.top||window).location.href='./index.html#/notes/s3'; }catch(err){ location.href='./index.html#/notes/s3'; }
+    });
+    e.appendChild(btn);
+    box.appendChild(e);
+  }
+  function render(){
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    var bankDone=rd('sz.qbank.done.v1')||{};
+    var lecMist=rd('camps3.lecq.mist.v1')||{};
+    Promise.all([
+      fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+    ]).then(function(res){
+      var qb=res[0],lq=res[1];
+      var subj=null;
+      if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
+      var groups={},order=[],total=0;
+      var picks=rd('sz.qbank.pick.v1')||{};
+      function push(lec,q,pick){
+        if(!groups[lec]){groups[lec]=[];order.push(lec)}
+        groups[lec].push({q:q,pick:(typeof pick==='number')?pick:null});
+      }
+      if(subj&&subj.q){
+        var dp=subj.dp||'';
+        var quizzes=subj.quizzes||[];
+        subj.q.forEach(function(q,idx){
+          if(bankDone[dp+q.n]!=='w')return;
+          var lec='أسئلة البنك';
+          for(var j=0;j<quizzes.length;j++){
+            var rs=quizzes[j].r||[];
+            for(var k=0;k<rs.length;k++){ if(idx>=rs[k][0]&&idx<=rs[k][1]){lec=quizzes[j].n;break} }
+            if(lec!=='أسئلة البنك')break;
+          }
+          push(lec,q,picks[dp+q.n]);
+        });
+      }
+      var lmAll=[];
+      Object.keys(lecMist||{}).forEach(function(k){
+        var isEth = k === SID || k.toLowerCase().indexOf('ethics') >= 0;
+        if(isEth && Array.isArray(lecMist[k])) lmAll = lmAll.concat(lecMist[k]);
+      });
+      if(lmAll.length){
+        var byText={};
+        if(lq&&lq.lectures){
+          Object.keys(lq.lectures).forEach(function(k){
+            if(k.indexOf('/ethics-')<0)return;
+            var L=lq.lectures[k]||{};
+            (L.q||[]).forEach(function(q){ if(q&&q.t) byText[String(q.t).trim()]=L.title||k; });
+          });
+        }
+        lmAll.forEach(function(q){ push(byText[String(q.t||'').trim()]||'أسئلة المحاضرات',q,(typeof q.pick==='number')?q.pick:null); });
+      }
+      total=order.reduce(function(a,k){return a+groups[k].length},0);
+      document.getElementById('cnt').textContent=arNum(total);
+      if(!total){emptyState(out);return;}
+      order.sort(function(a,b){
+        var ma=/المحاضرة\s*([٠-٩0-9]+)/.exec(a),mb=/المحاضرة\s*([٠-٩0-9]+)/.exec(b);
+        var na=ma?parseInt(ma[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):999;
+        var nb=mb?parseInt(mb[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):999;
+        return na-nb;
+      });
+      order.forEach(function(lec){
+        var g=el('div','grp');
+        var h=el('h2');h.appendChild(document.createTextNode(lec+' '));h.appendChild(el('i',null,'('+arNum(groups[lec].length)+')'));
+        g.appendChild(h);
+        groups[lec].forEach(function(it,i){ g.appendChild(card(it.q,lec,i+1,it.pick)); });
+        out.appendChild(g);
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body></html>

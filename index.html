@@ -532,7 +532,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v658';
+        var SZ_BUILD = 'camps-v659';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1066,6 +1066,20 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             prow.appendChild(el('span', 'sz-sum-go', '\u2039'));
             prow.addEventListener('click', function () { openOnepage(s.onepage); });
             b.appendChild(prow);
+          }
+          /* بنك الأخطاء: سطر تحت المحاضرات، بيفتح صفحة الأخطاء جوه التطبيق */
+          if (s.mistakes && s.mistakes.file) {
+            var mrow = el('button', 'sz-sum-row is-final');
+            mrow.type = 'button';
+            mrow.id = 'sz-sum-mistakes';
+            mrow.appendChild(el('span', 'sz-sum-ic', '\u{1F4DD}'));
+            var mtxt = el('div', 'sz-sum-txt');
+            mtxt.appendChild(el('strong', 'sz-sum-name', s.mistakes.title || 'بنك الأخطاء'));
+            mtxt.appendChild(el('span', 'sz-sum-sub', 'الإجابة الصح والشرح لكل سؤال غلطت فيه'));
+            mrow.appendChild(mtxt);
+            mrow.appendChild(el('span', 'sz-sum-go', '\u2039'));
+            mrow.addEventListener('click', function () { openOnepage(s.mistakes); });
+            b.appendChild(mrow);
           }
         }
 
@@ -2075,6 +2089,14 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               card.setAttribute('data-answered', '1');
               var right = i === q.a;
               setDone(qKey(q), right ? 1 : 'w');
+              /* إضافة بس: بنسجّل رقم الاختيار اللي اختاره في مفتاح جديد لوحده،
+                 عشان صفحة بنك الأخطاء تقدر تقول «اختيارك». الحفظ والتصحيح زي ما هما. */
+              try {
+                var PICK_KEY = 'sz.qbank.pick.v1';
+                var pm = JSON.parse(localStorage.getItem(PICK_KEY) || '{}') || {};
+                if (right) delete pm[qKey(q)]; else pm[qKey(q)] = i;
+                localStorage.setItem(PICK_KEY, JSON.stringify(pm));
+              } catch (e) {}
               btn.classList.add(right ? 'is-right' : 'is-wrong');
               if (!right) opts[q.a].classList.add('is-right');
               opts.forEach(function (o) { o.classList.add('is-locked'); });
@@ -5249,10 +5271,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var MIST_KEY = 'camps3.lecq.mist.v1';
   function mistAll() { var m = js(MIST_KEY, {}); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
   function mistList(sid) { var m = mistAll(); return Array.isArray(m[sid]) ? m[sid] : []; }
-  function mistAdd(sid, q) {
+  function mistAdd(sid, q, pick) {
     var m = mistAll(), l = Array.isArray(m[sid]) ? m[sid] : [];
     var hit = l.some(function (x) { return x.n === q.n && x.t === q.t; });
-    if (!hit) l.push({ n: q.n, t: q.t, o: q.o || [], a: q.a, why: q.why || '' });
+    if (!hit) l.push({ n: q.n, t: q.t, o: q.o || [], a: q.a, why: q.why || '', pick: (typeof pick === 'number' ? pick : null) });
     if (l.length > 200) l = l.slice(-200);
     m[sid] = l; save(MIST_KEY, m);
   }
@@ -5295,7 +5317,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var right = i === q.a;
       var m = doneMap(); m[qid(key, q.n)] = right ? 1 : 'w'; save(DONE_KEY, m);
       var mk = mistKey || key;
-      if (right) mistDel(mk, q); else mistAdd(mk, q);
+      if (right) mistDel(mk, q); else mistAdd(mk, q, i);
       opts.forEach(function (o, k) {
         o.classList.add('is-locked');
         if (k === q.a) o.classList.add('is-right');
