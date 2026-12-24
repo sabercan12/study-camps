@@ -130,6 +130,9 @@ li.pick-btn:hover{border-color:var(--accent)}
 .listcard ol{margin:0;padding:0 18px 0 0}
 .listcard li{display:list-item;background:transparent;border:0;padding:3px 0;margin:0;font-size:13px;
   line-height:1.6;color:var(--ink2);direction:ltr;text-align:left;list-style:decimal}
+.shorta{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px}
+.shorta .shlb{color:var(--accent);font-size:12px;display:block;margin-bottom:3px}
+.shortline{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:13px;font-weight:600;line-height:1.45}
 .akey{display:inline-block;font-size:12px;font-weight:800;border-radius:9px;padding:5px 10px;margin:8px 0 0}
 .akey.ok{color:var(--good);background:var(--good-bg)}
 .akey.none{color:var(--bad);background:var(--bad-bg)}
@@ -156,7 +159,7 @@ li.pick-btn:hover{border-color:var(--accent)}
 
   function renderChips(){
     var box=document.getElementById('chips'); box.innerHTML='';
-    var defs=[['mcq','اختياري',D.counts.mcq],['tf','صح وغلط',D.counts.tf],['defs','تعريفات',D.counts.defs],['lists','قوايم',D.counts.lists]];
+    var defs=[['mcq','اختياري',D.counts.mcq],['tf','صح وغلط',D.counts.tf],['defs','تعريفات',D.counts.defs],['lists','قوايم',D.counts.lists],['short','أسئلة قصيرة',D.counts.short]];
     defs.forEach(function(d){
       if(!d[2]) return;
       var b=el('button','chip'+(SEC===d[0]?' is-on':''),d[1]+' · '+arNum(d[2]));
@@ -180,7 +183,7 @@ li.pick-btn:hover{border-color:var(--accent)}
     c.appendChild(ul);
     if(q.a!=null){
       var k=el('div','akey ok');
-      k.innerHTML='<b>الإجابة الصح: <bdi>'+String.fromCharCode(97+q.a)+'</bdi></b>';
+      k.innerHTML='<b>الإجابة الصح: <bdi>'+AR[q.a]+'</bdi></b>';
       c.appendChild(k);
     } else {
       c.appendChild(el('div','akey none','إجابة غير مسجّلة في الملف'));
@@ -195,6 +198,18 @@ li.pick-btn:hover{border-color:var(--accent)}
     var k=el('div','akey ok');
     k.innerHTML='<b>الإجابة: '+(q.a===1?'صح':'غلط')+'</b>';
     c.appendChild(k);
+    return c;
+  }
+
+  function shortCard(q){
+    var c=el('div','c');
+    c.appendChild(el('span','qn','سؤال '+arNum(q.n)));
+    var t=el('p','qt',q.q); t.setAttribute('dir','ltr'); c.appendChild(t);
+    var a=el('div','shorta');
+    a.appendChild(el('b','shlb','الإجابة:'));
+    var lines=(q.a&&q.a.length)?q.a:[q.a||''];
+    lines.forEach(function(x){ var d=el('div','shline',x); d.style.direction='ltr'; d.style.textAlign='left'; a.appendChild(d); });
+    c.appendChild(a);
     return c;
   }
 
@@ -221,6 +236,7 @@ li.pick-btn:hover{border-color:var(--accent)}
     if(SEC==='mcq') D.mcq.forEach(function(q){out.appendChild(mcqCard(q))});
     else if(SEC==='tf') D.tf.forEach(function(q){out.appendChild(tfCard(q))});
     else if(SEC==='defs') D.defs.forEach(function(d){out.appendChild(defCard(d))});
+    else if(SEC==='short') (D.short||[]).forEach(function(q){out.appendChild(shortCard(q))});
     else D.lists.forEach(function(L){out.appendChild(listCard(L))});
     window.scrollTo(0,0);
   }
@@ -236,6 +252,7 @@ li.pick-btn:hover{border-color:var(--accent)}
       if(d.counts.tf) parts.push(arNum(d.counts.tf)+' صح وغلط');
       if(d.counts.defs) parts.push(arNum(d.counts.defs)+' تعريف');
       if(d.counts.lists) parts.push(arNum(d.counts.lists)+' قايمة');
+      if(d.counts.short) parts.push(arNum(d.counts.short)+' أسئلة قصيرة');
       document.getElementById('sub').textContent=parts.join(' · ')+' · النص الإنجليزي زي ما هو في الملف، من غير أي إضافة.';
       renderChips(); render();
     }).catch(function(){
