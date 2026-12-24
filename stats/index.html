@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إحصائيات معسكرات المذاكرة</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#12203a; --muted:#5f6f88; --line:#e2e8f2;
+  --accent:#2f6df6; --accent-2:#e8f0ff; --good:#1f9d63; --warn:#b8860b; --bad:#d94848;
+  --shadow:0 6px 24px rgba(20,40,80,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1220; --card:#131c2e; --ink:#eaf0fb; --muted:#9aabc4; --line:#24314a;
+    --accent:#6f9bff; --accent-2:#1b2740; --good:#4ecb8f; --warn:#e0b552; --bad:#ff7b7b;
+    --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .n{font-size:24px;font-weight:700;letter-spacing:.5px}
+.kpi .l{color:var(--muted);font-size:12.5px}
+.kpi.big{grid-column:1 / -1;background:var(--accent-2);border-color:transparent}
+.kpi.big .n{font-size:30px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:600;font-size:12.5px}
+tr:last-child td{border-bottom:0}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:82px 1fr 104px;gap:8px;align-items:center;font-size:13px}
+.track{display:block;background:var(--line);height:10px;border-radius:99px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--accent);border-radius:99px}
+.fill.q{background:var(--good)}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px}
+textarea{min-height:74px;resize:vertical}
+button{font-family:inherit;font-size:14px;border:0;border-radius:10px;padding:11px 14px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);font-weight:600}
+button:disabled{opacity:.6}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-2);color:var(--accent)}
+.pill.warn{background:rgba(224,181,82,.16);color:var(--warn)}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
+.note{color:var(--muted);font-size:12.5px}
+.hidden{display:none}
+.notice{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px}
+.notice .t{font-weight:700;font-size:13.5px}
+.notice .b{font-size:13px;color:var(--muted)}
+.notice .d{font-size:11.5px;color:var(--muted);margin-top:4px}
+.gate{max-width:360px;margin:12vh auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="gate" class="gate hidden">
+    <div class="card">
+      <h1>إحصائيات المعسكرات</h1>
+      <div class="sub">الصفحة دي لصابر بس.</div>
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="err" id="gateErr"></div>
+      <button id="gateBtn" style="width:100%">دخول</button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <h1>إحصائيات المعسكرات</h1>
+    <div class="sub" id="stamp"></div>
+
+    <div class="kpis">
+      <div class="kpi big"><div class="n" id="kPeople">0</div><div class="l">إجمالي عدد الناس اللي دخلوا</div></div>
+      <div class="kpi"><div class="n" id="kVisits">0</div><div class="l">زيارات النهاردة</div></div>
+      <div class="kpi"><div class="n" id="kQ">0</div><div class="l">أسئلة اتحلت النهاردة</div></div>
+      <div class="kpi"><div class="n" id="kLec">0</div><div class="l">محاضرات اتفتحت النهاردة</div></div>
+      <div class="kpi"><div class="n" id="kAcc">0</div><div class="l">حسابات مسجّلة</div></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>آخر الأيام <span class="note">زيارات / محاضرات / أسئلة</span></h2>
+      <table id="daysTbl"><thead><tr><th>اليوم</th><th>زيارات</th><th>محاضرات</th><th>أسئلة</th></tr></thead><tbody></tbody></table>
+      <div class="empty hidden" id="daysEmpty">لسه مفيش أيام متسجلة — التجميع بيحصل آخر كل يوم.</div>
+    </div>
+
+    <div class="card">
+      <h2>المحاضرات والأسئلة حسب المادة</h2>
+      <div class="bars" id="subjBars"></div>
+      <div class="empty hidden" id="subjEmpty">مفيش نشاط مسجّل النهاردة.</div>
+    </div>
+
+    <div class="card">
+      <h2>الآراء <span class="note" id="fbMeta"></span></h2>
+      <div id="fbBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>الحسابات <span class="note" id="accMeta"></span></h2>
+      <table id="accTbl"><thead><tr><th>الاسم</th><th>وسائل الدخول</th><th>تقدمه</th><th>اتعمل</th></tr></thead><tbody></tbody></table>
+      <div class="empty hidden" id="accEmpty">لسه مفيش حسابات.</div>
+    </div>
+
+    <div class="card">
+      <h2>إشعار جديد</h2>
+      <div class="note" style="margin-bottom:6px">بيظهر في الجرس جوه التطبيق لأي طالب يفتح.</div>
+      <label for="nTitle">العنوان</label>
+      <input id="nTitle" maxlength="120" placeholder="امتحان الأخلاقيات">
+      <label for="nBody">النص</label>
+      <textarea id="nBody" maxlength="600" placeholder="فاضل يومين على امتحان الأخلاقيات — راجع المحاضرات ١ لـ ٤."></textarea>
+      <label for="nLevel">النوع</label>
+      <select id="nLevel"><option value="info">عادي</option><option value="warn">تنبيه</option></select>
+      <div class="err" id="nErr"></div>
+      <button id="nBtn" style="width:100%">انشر الإشعار</button>
+      <div style="margin-top:12px" id="nList"></div>
+    </div>
+
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <button class="ghost" id="refresh">تحديث</button>
+      <button class="ghost" id="logout">خروج</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var API = qs.get('api') || 'https://camps-auth.sabercamps-auth.workers.dev';
+  var KEY = 'szadm';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function tok(){ try { return localStorage.getItem(KEY) || ''; } catch(e){ return ''; } }
+  function setTok(v){ try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch(e){} }
+
+  function post(path, body, withAuth){
+    var h = { 'Content-Type':'application/json' };
+    if (withAuth) h['X-Adm-Token'] = tok();
+    return fetch(API + path, { method:'POST', headers:h, body: JSON.stringify(body || {}) })
+      .then(function(r){ return r.json().catch(function(){ return { ok:false, reason:'bad' }; }).then(function(j){ j.__status = r.status; return j; }); })
+      .catch(function(){ return { ok:false, reason:'net' }; });
+  }
+
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function num(n){ return String(n == null ? 0 : n).replace(/\d/g, function(d){ return AR[+d]; }); }
+  function when(iso){ try { var d = new Date(iso); return d.toLocaleDateString('ar-EG', { day:'numeric', month:'short' }); } catch(e){ return ''; } }
+
+  var SUBN = { nursing:'تمريض', ethics:'أخلاقيات', anatomy:'تشريح', physiology:'فسيولوجيا', pharmacology:'فارما', micro:'ميكرو', medsurg:'باطنة وجراحة', pediatric:'أطفال', obgyn:'نساء وتوليد', psych:'نفسية', community:'مجتمع' };
+  function subName(k){ return SUBN[k] || k; }
+
+  function showGate(msg){
+    $('app').classList.add('hidden');
+    $('gate').classList.remove('hidden');
+    $('gateErr').textContent = msg || '';
+    $('pw').focus();
+  }
+
+  function showApp(){ $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
+
+  function render(d){
+    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
+    var t = d.totals || {};
+    $('kPeople').textContent = num(t.devices_all);
+    $('kVisits').textContent = num((d.today || {}).visits);
+    $('kQ').textContent = num((d.today || {}).q);
+    $('kLec').textContent = num((d.today || {}).lec);
+    $('kAcc').textContent = num((d.accounts || {}).total);
+
+    var rows = (d.days || []).slice().reverse();
+    var tb = $('daysTbl').querySelector('tbody');
+    tb.innerHTML = '';
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + r.date + '</td><td>' + num(r.visits) + '</td><td>' + num(r.lec) + '</td><td>' + num(r.q) + '</td>';
+      tb.appendChild(tr);
+    });
+    $('daysEmpty').classList.toggle('hidden', rows.length > 0);
+    $('daysTbl').classList.toggle('hidden', rows.length === 0);
+
+    var bs = (d.today || {}).by_subject || {};
+    var keys = Object.keys(bs);
+    var max = 1;
+    keys.forEach(function(k){ max = Math.max(max, (bs[k].lec || 0) + (bs[k].q || 0)); });
+    var box = $('subjBars');
+    box.innerHTML = '';
+    keys.forEach(function(k){
+      var o = bs[k] || {};
+      var tot = (o.lec || 0) + (o.q || 0);
+      var el = document.createElement('div');
+      el.className = 'bar';
+      el.innerHTML = '<span>' + subName(k) + '</span><span class="track"><span class="fill" style="width:' + Math.round(tot / max * 100) + '%"></span></span><span class="note">' + num(o.lec || 0) + ' محاضرة · ' + num(o.q || 0) + ' سؤال</span>';
+      box.appendChild(el);
+    });
+    $('subjEmpty').classList.toggle('hidden', keys.length > 0);
+
+    var fb = d.feedback || {};
+    $('fbMeta').textContent = num(fb.total) + ' رد';
+    var choices = fb.by_choice || {};
+    var parts = Object.keys(choices).map(function(k){ return '<span class="pill">' + k + ': ' + num(choices[k]) + '</span>'; });
+    $('fbBox').innerHTML = (parts.length ? '<div class="row" style="margin-bottom:8px">' + parts.join('') + '</div>' : '') + '<div class="note">' + num(fb.comments) + ' تعليق مكتوب</div><div id="fbList" style="margin-top:8px"></div>';
+    post('/fb/list', {}, true).then(function(j){
+      var rows = (j && j.ok && j.rows) || [];
+      var out = rows.slice(-5).reverse().map(function(r){
+        var arr = Array.isArray(r.c) ? r.c : String(r.c || '').split(',');
+        var txt = String(arr[1] || '').slice(0, 200);
+        if (!txt) return '';
+        return '<div class="notice"><div class="b">' + txt.replace(/</g, '&lt;') + '</div><div class="d">' + when(r.ts || r.at) + '</div></div>';
+      }).join('');
+      var l = $('fbList'); if (l) l.innerHTML = out;
+    });
+  }
+
+  function loadAccounts(){
+    return post('/acct/list', {}, true).then(function(j){
+      var rows = (j && j.ok && j.accounts) || [];
+      $('accMeta').textContent = num(rows.length) + ' حساب';
+      var tb = $('accTbl').querySelector('tbody');
+      tb.innerHTML = '';
+      rows.slice().reverse().forEach(function(a){
+        var meds = (a.meds || []).map(function(m){ return '<span class="pill">' + (m.type === 'phone' ? 'موبايل' : m.type === 'email' ? 'إيميل' : 'تليجرام') + ' ' + m.masked + '</span>'; }).join(' ');
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + String(a.name || '').replace(/</g, '&lt;') + '</td><td>' + meds + '</td><td>' + (a.has_progress ? '<span class="pill">واصل من جهازه</span>' : '<span class="note">—</span>') + '</td><td class="note">' + when(a.created) + '</td>';
+        tb.appendChild(tr);
+      });
+      $('accEmpty').classList.toggle('hidden', rows.length > 0);
+      $('accTbl').classList.toggle('hidden', rows.length === 0);
+    });
+  }
+
+  function loadNotices(){
+    return post('/notices', {}, true).then(function(j){
+      var rows = (j && j.ok && j.notices) || [];
+      $('nList').innerHTML = rows.slice().reverse().slice(0, 5).map(function(n){
+        return '<div class="notice"><div class="t">' + String(n.title || '').replace(/</g, '&lt;') + '</div><div class="b">' + String(n.body || '').replace(/</g, '&lt;') + '</div><div class="d">' + when(n.at) + '</div></div>';
+      }).join('') || '<div class="empty">مفيش إشعارات منشورة.</div>';
+    });
+  }
+
+  function load(){
+    return post('/stats/day', { days: 14 }, true).then(function(j){
+      if (!j || !j.ok) {
+        if (j && (j.__status === 403 || j.reason === 'auth')) { setTok(''); showGate('كلمة السر مش مظبوطة.'); return; }
+        showGate('مش قادر أوصل للسيرفر، جرّب تاني.');
+        return;
+      }
+      showApp(); render(j); loadAccounts(); loadNotices();
+    });
+  }
+
+  $('gateBtn').addEventListener('click', function(){
+    var v = $('pw').value.trim();
+    if (!v) { $('gateErr').textContent = 'اكتب كلمة السر.'; return; }
+    $('gateBtn').disabled = true;
+    setTok('');
+    post('/adm/login', { pass: v }, false).then(function(j){
+      $('gateBtn').disabled = false;
+      if (j && j.ok && j.token) { setTok(j.token); $('pw').value = ''; $('gateErr').textContent = ''; load(); }
+      else { setTok(''); $('gateErr').textContent = 'كلمة السر مش مظبوطة.'; }
+    });
+  });
+  $('pw').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('gateBtn').click(); });
+  $('refresh').addEventListener('click', load);
+  $('logout').addEventListener('click', function(){ setTok(''); showGate(''); });
+  $('nBtn').addEventListener('click', function(){
+    var title = $('nTitle').value.trim(), body = $('nBody').value.trim();
+    if (!title || !body) { $('nErr').textContent = 'اكتب العنوان والنص.'; return; }
+    $('nBtn').disabled = true;
+    post('/notice', { title: title, body: body, level: $('nLevel').value }, true).then(function(j){
+      $('nBtn').disabled = false;
+      if (j && j.ok) { $('nErr').textContent = ''; $('nTitle').value = ''; $('nBody').value = ''; loadNotices(); }
+      else $('nErr').textContent = 'الإشعار مطلعش، جرّب تاني.';
+    });
+  });
+
+  if (tok()) { showApp(); load(); } else { showGate(''); }
+})();
+</script>
+</body>
+</html>
