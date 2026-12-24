@@ -104,6 +104,19 @@ button:disabled{opacity:.6}
     </div>
 
     <div class="card">
+      <h2>نوع الجهاز والبلد <span class="note">زيارات النهاردة</span></h2>
+      <div class="bars" id="devBars"></div>
+      <div class="empty hidden" id="devEmpty">مفيش زيارات مسجّلة النهاردة.</div>
+    </div>
+
+    <div class="card" id="delreqCard">
+      <h2>طلبات حذف البيانات <span class="note" id="dlMeta"></span></h2>
+      <div class="note" style="margin-bottom:8px">الطلب بيتسجل هنا بس. الحذف نفسه يدوي من صاحب المعسكر.</div>
+      <div id="dlBox"></div>
+      <div class="empty hidden" id="dlEmpty">مفيش طلبات حذف.</div>
+    </div>
+
+    <div class="card">
       <h2>الحسابات <span class="note" id="accMeta"></span></h2>
       <table id="accTbl"><thead><tr><th>الاسم</th><th>وسائل الدخول</th><th>تقدمه</th><th>اتعمل</th></tr></thead><tbody></tbody></table>
       <div class="empty hidden" id="accEmpty">لسه مفيش حسابات.</div>
@@ -199,6 +212,29 @@ button:disabled{opacity:.6}
       box.appendChild(el);
     });
     $('subjEmpty').classList.toggle('hidden', keys.length > 0);
+
+    var DEVN = { phone:'موبايل', tablet:'تابلت', computer:'كمبيوتر', unknown:'مش معروف' };
+    var t0 = d.today || {};
+    var dev = t0.by_device || {}, cty = t0.by_country || {};
+    var dkeys = Object.keys(dev), ckeys = Object.keys(cty);
+    var all = dkeys.map(function(k){ return [DEVN[k] || k, dev[k]]; }).concat(ckeys.map(function(k){ return [k, cty[k]]; }));
+    var mx = 1; all.forEach(function(a){ mx = Math.max(mx, a[1]); });
+    var db = $('devBars'); db.innerHTML = '';
+    all.forEach(function(a){
+      var el = document.createElement('div'); el.className = 'bar';
+      el.innerHTML = '<span>' + a[0] + '</span><span class="track"><span class="fill q" style="width:' + Math.round(a[1] / mx * 100) + '%"></span></span><span class="note">' + num(a[1]) + ' زيارة</span>';
+      db.appendChild(el);
+    });
+    $('devEmpty').classList.toggle('hidden', all.length > 0);
+
+    var dl = d.delreq || {};
+    $('dlMeta').textContent = num(dl.count || 0) + ' طلب';
+    var items = dl.items || [];
+    $('dlBox').innerHTML = items.slice(0, 8).map(function(r){
+      var meds = (r.meds || []).join(' · ');
+      return '<div class="notice"><div class="t">' + String(r.name || '').replace(/</g, '&lt;') + '</div><div class="b">' + meds + (r.note ? ' — ' + String(r.note).replace(/</g, '&lt;') : '') + '</div><div class="d">' + when(r.at) + ' · ' + String(r.ref || '') + '</div></div>';
+    }).join('');
+    $('dlEmpty').classList.toggle('hidden', items.length > 0);
 
     var fb = d.feedback || {};
     $('fbMeta').textContent = num(fb.total) + ' رد';
