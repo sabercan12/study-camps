@@ -528,7 +528,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v652';
+        var SZ_BUILD = 'camps-v653';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7394,13 +7394,15 @@ html[data-sz-theme="dark"] .sz-off-chip{background:#16281f;border-color:#2d4a3c;
     if (!rows.length) return;
     caches.open(FILES).then(function (c) {
       rows.forEach(function (row) {
-        if (row.getAttribute('data-badge') === '1') return;
+        if (row.getAttribute('data-badge') === '1' || row.getAttribute('data-badge-pending') === '1') return;
+        row.setAttribute('data-badge-pending', '1');
         var u = row.getAttribute('data-file');
-        if (!u) { row.setAttribute('data-badge', '1'); return; }
+        if (!u) { row.removeAttribute('data-badge-pending'); row.setAttribute('data-badge', '1'); return; }
         c.match(u, { ignoreSearch: true }).then(function (hit) {
+          row.removeAttribute('data-badge-pending');
           row.setAttribute('data-badge', '1');
-          if (hit) chip(row);
-        }).catch(function () {});
+          if (hit && row.isConnected && !row.querySelector('.sz-off-chip')) chip(row);
+        }).catch(function () { row.removeAttribute('data-badge-pending'); });
       });
     }).catch(function () {});
   }
@@ -7553,5 +7555,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
         if(document.body)new MutationObserver(render).observe(document.body,{childList:true,subtree:true});
       })();
     </script>
+    <link rel="stylesheet" href="./preview-camp-account.css?v=653">
+    <script src="./preview-camp-account.js?v=653" defer></script>
   </body>
 </html>

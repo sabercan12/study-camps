@@ -131,6 +131,7 @@
     var n = document.getElementById('szsi-name');
     if (n) setTimeout(function () { try { n.focus(); } catch (e) {} }, 120);
   }
+  window.__szOpenSignin = open;
   function close() {
     if (panel) panel.classList.remove('is-open');
     try { document.documentElement.style.overflow = ''; } catch (e) {}
