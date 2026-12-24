@@ -79,7 +79,8 @@ button:disabled{opacity:.6}
     <div class="sub" id="stamp"></div>
 
     <div class="kpis">
-      <div class="kpi big"><div class="n" id="kPeople">0</div><div class="l">إجمالي عدد الناس اللي دخلوا</div></div>
+      <div class="kpi big"><div class="n" id="kPeople">0</div><div class="l">إجمالي عدد الناس اللي دخلوا (من أول يوم)</div></div>
+      <div class="kpi"><div class="n" id="kTotal">0</div><div class="l">إجمالي الزيارات (من أول يوم)</div></div>
       <div class="kpi"><div class="n" id="kVisits">0</div><div class="l">زيارات النهاردة</div></div>
       <div class="kpi"><div class="n" id="kQ">0</div><div class="l">أسئلة اتحلت النهاردة</div></div>
       <div class="kpi"><div class="n" id="kLec">0</div><div class="l">محاضرات اتفتحت النهاردة</div></div>
@@ -198,7 +199,8 @@ button:disabled{opacity:.6}
   function render(d){
     $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
     var t = d.totals || {};
-    $('kPeople').textContent = num(t.devices_all);
+    $('kPeople').textContent = num(t.devices_total != null ? t.devices_total : t.devices_all);
+    $('kTotal').textContent = num(t.visits_total != null ? t.visits_total : t.visits_all);
     $('kVisits').textContent = num((d.today || {}).visits);
     $('kQ').textContent = num((d.today || {}).q);
     $('kLec').textContent = num((d.today || {}).lec);
