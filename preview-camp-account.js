@@ -1,11 +1,23 @@
-/* Study Zone account and event bridge for camps-v654. */
+/* Study Zone account and event bridge for camps-v655. */
 (function(){
   var AUTH='https://camps-auth.sabercamps-auth.workers.dev';
-  var BUILD='camps-v654';
-  var MK='camps3.member.v1',VK='camps3.visitor.v1',DK='camps2.done.v1',DEV='camps3.devid2.v1';
+  var BUILD='camps-v655';
+  var MK='camps3.member.v1',VK='camps3.visitor.v1',DK='camps2.done.v1',DEV='camps3.devid2.v1',THEME_KEY='sz.palette.v1';
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function user(){var v=read(VK);if(!v||!v.name)v=read(MK);return v&&v.name?v:null}
+  var PALETTES=[{id:'green',name:'الأخضر الحالي',swatch:'#126f52'},{id:'blue',name:'أزرق هادي',swatch:'#2363a5'},{id:'violet',name:'بنفسجي ليلي',swatch:'#7051ad'},{id:'terracotta',name:'دافئ ترابي',swatch:'#a94f2b'},{id:'blackgold',name:'أسود وذهبي',swatch:'#90701e'}];
+  function currentPalette(){var p='green';try{p=localStorage.getItem(THEME_KEY)||'green'}catch(e){}return PALETTES.some(function(x){return x.id===p})?p:'green'}
+  function applyPalette(p){if(!PALETTES.some(function(x){return x.id===p}))p='green';try{localStorage.setItem(THEME_KEY,p)}catch(e){}document.documentElement.setAttribute('data-sz-palette',p)}
+  applyPalette(currentPalette());
+  function renderThemeChooser(){
+    var box=el('section','sz-account-theme');box.setAttribute('aria-labelledby','sz-account-theme-title');
+    box.appendChild(el('strong','sz-account-theme-title','لون وشكل التطبيق'));
+    box.appendChild(el('p','sz-account-theme-hint','اختار اللي يريحك. اختيارك محفوظ على الجهاز وبيشتغل من غير نت.'));
+    var list=el('div','sz-account-theme-options');var selected=currentPalette();
+    PALETTES.forEach(function(p){var b=el('button','sz-account-theme-option');b.type='button';b.setAttribute('data-palette',p.id);b.setAttribute('aria-pressed',String(p.id===selected));var dot=el('span','sz-account-theme-dot');dot.style.backgroundColor=p.swatch;b.appendChild(dot);b.appendChild(el('span','sz-account-theme-name',p.name));var mark=el('span','sz-account-theme-check',p.id===selected?'✓':'');b.appendChild(mark);b.addEventListener('click',function(){applyPalette(p.id);Array.prototype.forEach.call(list.querySelectorAll('.sz-account-theme-option'),function(x){var on=x.getAttribute('data-palette')===p.id;x.setAttribute('aria-pressed',String(on));var m=x.querySelector('.sz-account-theme-check');if(m)m.textContent=on?'✓':''})});list.appendChild(b)});
+    box.appendChild(list);card.appendChild(box);
+  }
   function doneMap(){var d=read(DK);return d&&typeof d==='object'?d:{}}
   function progress(){
     var L=window.__szLec||{},S=window.__szSubj||[],isDone=window.__szLecDone||function(k){return !!doneMap()[k]},by={},all=0,done=0;
@@ -15,9 +27,10 @@
   function levelText(){var x=document.getElementById('sz-mot-card');if(!x)return '—';var t=(x.innerText||'').replace(/\s+/g,' '),m=t.match(/مستوى\s*([\d٠-٩]+)/);return m?m[1]:'—'}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function devId(){var v='';try{v=localStorage.getItem(DEV)||''}catch(e){}if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(DEV,v)}catch(e){}}return String(v).slice(0,64)}
-  function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+  function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
+  function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){j.__status=r.status;return j})})}
   function sendEvent(kind,extra){
-    var body={kind:kind,device:devId(),build:String(window.__szBuild||BUILD)},k;
+    var body={kind:kind,device:devId(),device_type:devType(),build:BUILD},k;
     extra=extra||{};for(k in extra)if(Object.prototype.hasOwnProperty.call(extra,k))body[k]=extra[k];
     try{var p=fetch(AUTH+'/ev',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});if(p&&p.catch)p.catch(function(){});}catch(e){}
   }
@@ -27,9 +40,9 @@
     if(!seen)sendEvent('visit');
   }
   var sheet=null,card=null,accountMode='home';
-  var registerValues={name:'',phone:'',telegram:'',email:''},registerCode='',registerNeedsCode=false,registerBusy=false,registerNotice='',registerTaken=null;
+  var registerValues={name:'',phone:'',telegram:'',email:''},registerCode='',registerNeedsCode=false,registerBusy=false,registerNotice='',registerTaken=null,registerConsent=false;
   var loginValues={type:'phone',value:''},loginBusy=false,loginNotice='';
-  var accountInfo=null,accountLoading='',accountError='',accountRequested='';
+  var accountInfo=null,accountLoading='',accountError='',accountRequested='',deleteBusy=false,deleteSent=false,deleteMessage='';
   function close(){if(sheet)sheet.classList.remove('is-open');accountMode='home';document.documentElement.style.overflow=''}
   function make(){
     if(sheet)return sheet;
@@ -66,6 +79,8 @@
     });
     var codeInput=null;
     if(registerNeedsCode){var cl=el('label','sz-account-register-label','كود التأكيد المطلوب');cl.setAttribute('for','sz-register-code');card.appendChild(cl);codeInput=el('input','sz-account-register-input');codeInput.id='sz-register-code';codeInput.type='text';codeInput.autocomplete='one-time-code';codeInput.placeholder='اكتب الكود';codeInput.value=registerCode;codeInput.addEventListener('input',function(){registerCode=codeInput.value});card.appendChild(codeInput)}
+    var consentRow=el('div','sz-account-consent');var consentInput=el('input');consentInput.type='checkbox';consentInput.id='sz-register-consent';consentInput.checked=registerConsent;consentInput.setAttribute('aria-required','true');consentInput.addEventListener('change',function(){registerConsent=consentInput.checked;if(registerNotice==='consent')registerNotice=''});consentRow.appendChild(consentInput);
+    var consentText=el('div','sz-account-consent-copy');var consentLabel=el('label',null,'أوافق على ');consentLabel.setAttribute('for','sz-register-consent');consentText.appendChild(consentLabel);var termsLink=el('a',null,'شروط الاستخدام');termsLink.href='./terms.html';termsLink.target='_blank';termsLink.rel='noopener';consentText.appendChild(termsLink);consentText.appendChild(document.createTextNode(' و'));var privacyLink=el('a',null,'سياسة الخصوصية');privacyLink.href='./privacy.html';privacyLink.target='_blank';privacyLink.rel='noopener';consentText.appendChild(privacyLink);consentRow.appendChild(consentText);card.appendChild(consentRow);
     var msg=el('div','sz-account-register-msg');msg.id='sz-account-register-msg';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');card.appendChild(msg);
     if(registerNotice==='duplicate'){
       var detail=registerTaken&&registerTaken.masked?' ('+registerTaken.masked+')':'';var row=el('div','sz-account-taken-actions');msg.textContent='الوسيلة دي متسجلة بالفعل'+detail;msg.className='sz-account-register-msg is-on sz-account-taken-msg';row.appendChild(msg);
@@ -79,6 +94,7 @@
     else if(registerNotice==='need_code')message(msg,'اكتب كود التأكيد اللي وصلك ثم أعد التسجيل.');
     else if(registerNotice==='code_mismatch')message(msg,'الكود مش مطابق، راجعه وجرب تاني.');
     else if(registerNotice==='network')message(msg,'مش قادر أوصل للسيرفر دلوقتي. بياناتك لسه مش متسجلة، جرب تاني.');
+    else if(registerNotice==='consent')message(msg,'لازم توافق على شروط الاستخدام وسياسة الخصوصية عشان تسجل.');
     else if(registerNotice==='busy')message(msg,'بنسجل الحساب…','info');
     var submit=el('button','sz-account-register-submit',registerBusy?'جاري التسجيل…':'تسجيل حساب جديد');submit.type='button';submit.disabled=registerBusy;submit.addEventListener('click',function(){
       if(registerBusy)return;
@@ -90,17 +106,20 @@
       if(raw.email){var emailField=document.getElementById('sz-register-email');if(!emailField.checkValidity()){registerNotice='email';renderRegister();document.getElementById('sz-register-email').focus();return}}
       if(raw.telegram&&!/^[A-Za-z0-9_]{5,}$/.test(raw.telegram.replace(/^@/,''))){registerNotice='telegram';renderRegister();document.getElementById('sz-register-telegram').focus();return}
       if(registerNeedsCode&&!String(registerCode||'').trim()){registerNotice='need_code';renderRegister();document.getElementById('sz-register-code').focus();return}
-      var payload={name:n,mediums:mediums,device:devId()};if(registerNeedsCode)payload.code=String(registerCode||'').trim();
+      if(!consentInput.checked){registerConsent=false;registerNotice='consent';renderRegister();document.getElementById('sz-register-consent').focus();return}
+      registerConsent=true;
+      var payload={name:n,mediums:mediums,device:devId(),consent:{accepted:true,version:'2026-12-24',at:new Date().toISOString()}};if(registerNeedsCode)payload.code=String(registerCode||'').trim();
       registerBusy=true;registerNotice='busy';renderRegister();
       post('/acct/reg',payload).then(function(j){
         registerBusy=false;
-        if(j&&j.ok){try{saveLogin(j)}catch(e){registerNotice='network';renderRegister();return}registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerNotice='';registerTaken=null;accountMode='home';render();return}
+        if(j&&j.ok){try{saveLogin(j)}catch(e){registerNotice='network';renderRegister();return}registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerConsent=false;registerNotice='';registerTaken=null;accountMode='home';render();return}
         var reason=j&&j.reason||'';
         if(reason==='taken'){registerNotice='duplicate';registerTaken=j.taken||null}
         else if(reason==='badname')registerNotice='badname';
         else if(reason==='badmedium')registerNotice=badMediumMessage(j,mediums);
         else if(reason==='need_code'){registerNeedsCode=true;registerNotice='need_code'}
         else if(reason==='code_mismatch'){registerNeedsCode=true;registerNotice='code_mismatch'}
+        else if(reason==='noconsent')registerNotice='consent';
         else registerNotice='network';
         renderRegister();
       }).catch(function(){registerBusy=false;registerNotice='network';renderRegister()});
@@ -140,13 +159,20 @@
     if(rows.length){var box=el('div','sz-account-subjects');rows.forEach(function(s){var name=s.name||s.subject||s.title||'مادة',d=Number(s.done)||0,t=Number(s.total)||0,row=el('div','sz-account-subject'),head=el('div','sz-account-subhead');head.appendChild(el('strong',null,String(name)));var count=el('span','sz-account-count',d+' / '+t);count.setAttribute('dir','ltr');head.appendChild(count);row.appendChild(head);var track=el('div','sz-account-subtrack'),f=el('i');f.style.width=(t?Math.max(0,Math.min(100,Math.round(d/t*100))):0)+'%';track.appendChild(f);row.appendChild(track);box.appendChild(row)});card.appendChild(box)}
     var refresh=el('button','sz-account-map','تحديث البيانات');refresh.type='button';refresh.addEventListener('click',function(){accountInfo=null;getAccount(u.id,true);render()});card.appendChild(refresh);
   }
+  function renderDeleteRequest(u){
+    var box=el('section','sz-account-delreq');box.setAttribute('aria-labelledby','sz-account-delreq-title');box.appendChild(el('strong','sz-account-delreq-title','طلب حذف البيانات'));
+    box.appendChild(el('p','sz-account-delreq-copy','الطلب بيتسجل في لوحة الإدارة لمراجعة المسؤول وتنفيذ الحذف يدويًا. إرسال الطلب مش حذف فوري أو تلقائي.'));
+    var msg=el('div','sz-account-delreq-msg',deleteMessage);msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');box.appendChild(msg);
+    var btn=el('button','sz-account-delreq-btn',deleteBusy?'جاري إرسال الطلب…':deleteSent?'تم إرسال الطلب':'اطلب حذف بياناتي');btn.type='button';btn.disabled=deleteBusy||deleteSent;
+    btn.addEventListener('click',function(){if(deleteBusy||deleteSent)return;deleteBusy=true;deleteMessage='';render();var payload={device:devId()};if(u&&u.id)payload.id=String(u.id);post('/acct/delreq',payload).then(function(j){deleteBusy=false;if(j&&j.ok){deleteSent=true;deleteMessage='وصل الطلب للمسؤول عشان يراجعه وينفّذ الحذف بنفسه.'}else if(j&&(j.reason==='ratelimit'||j.__status===429))deleteMessage='جرب تاني بعد شوية.';else if(j&&j.reason==='notfound')deleteMessage='مش لاقيين بيانات مرتبطة بالطلب. اتأكد من دخولك بحسابك وحاول تاني.';else deleteMessage='تعذر إرسال الطلب. جرّب تاني لما الاتصال يرجع.';render()}).catch(function(){deleteBusy=false;deleteMessage='تعذر إرسال الطلب. جرّب تاني لما الاتصال يرجع.';render()})});box.appendChild(btn);card.appendChild(box);
+  }
   function render(){
     if(!card)return;
     if(accountMode==='register'){renderRegister();return}if(accountMode==='login'){renderLogin();return}
-    showTitle('حسابي');var u=user(),st=el('div','sz-account-status'+(u?' is-in':''));st.appendChild(el('span','sz-account-dot'));var txt=el('div');txt.appendChild(el('strong',null,u?'مسجل دخول':'مش مسجل دخول'));txt.appendChild(el('span','sz-account-id',u?(u.name||''):'سجّل حسابك أو ادخل بوسيلة التواصل.'));st.appendChild(txt);card.appendChild(st);
-    if(u&&u.id){if(!accountInfo||String(accountInfo.id)!==String(u.id))getAccount(u.id,false);renderRemoteAccount(u);return}
+    showTitle('حسابي');var u=user(),st=el('div','sz-account-status'+(u?' is-in':''));st.appendChild(el('span','sz-account-dot'));var txt=el('div');txt.appendChild(el('strong',null,u?'مسجل دخول':'مش مسجل دخول'));txt.appendChild(el('span','sz-account-id',u?(u.name||''):'سجّل حسابك أو ادخل بوسيلة التواصل.'));st.appendChild(txt);card.appendChild(st);renderThemeChooser();
+    if(u&&u.id){if(!accountInfo||String(accountInfo.id)!==String(u.id))getAccount(u.id,false);renderRemoteAccount(u);renderDeleteRequest(u);return}
     if(u&&!u.id){card.appendChild(el('p','sz-account-register-hint','الدخول القديم متاح على الجهاز ده. ادخل بوسيلة التواصل عشان تفتح بيانات حسابك على السيرفر.'))}
-    var actions=el('div','sz-account-actions');var login=el('button','sz-account-login','دخول بحسابك');login.type='button';login.addEventListener('click',function(){loginValues={type:'phone',value:''};loginNotice='';accountMode='login';render()});actions.appendChild(login);var register=el('button','sz-account-register','تسجيل حساب جديد');register.type='button';register.addEventListener('click',function(){registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerNotice='';registerTaken=null;accountMode='register';render()});actions.appendChild(register);card.appendChild(actions);
+    var actions=el('div','sz-account-actions');var login=el('button','sz-account-login','دخول بحسابك');login.type='button';login.addEventListener('click',function(){loginValues={type:'phone',value:''};loginNotice='';accountMode='login';render()});actions.appendChild(login);var register=el('button','sz-account-register','تسجيل حساب جديد');register.type='button';register.addEventListener('click',function(){registerValues={name:'',phone:'',telegram:'',email:''};registerCode='';registerNeedsCode=false;registerConsent=false;registerNotice='';registerTaken=null;accountMode='register';render()});actions.appendChild(register);card.appendChild(actions);renderDeleteRequest(u);
   }
   function mount(){
     var host=document.querySelector('#sz-hdr-theme .sz-hdr-side');if(!host)return;var b=document.getElementById('sz-account-tab');

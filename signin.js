@@ -113,7 +113,7 @@
     card.appendChild(go);
     var msg = el('div', 'szsi-msg'); msg.id = 'szsi-msg';
     card.appendChild(msg);
-    card.appendChild(el('div', 'szsi-note', 'الكود بيربط جهازك بحسابك. لو الكود مش معاك، كلم صاحب المعسكر.'));
+    card.appendChild(el('div', 'szsi-note', 'الكود بيربط جهازك بحسابك. لو الكود مش معاك، كلم المسؤول.'));
     panel.appendChild(card);
     panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
     go.addEventListener('click', submit);
@@ -162,7 +162,7 @@
         var why = (j && j.reason) || 'net';
         if (why === 'nocode') say('الكود مش موجود. راجع الكود اللي معاك.');
         else if (why === 'noname') say('الاسم مش مطابق للكود. اكتب اسمك زي ما سجلت بيه بالظبط.');
-        else if (why === 'devices') say('الكود ده متسجل على جهازين خلاص. لو محتاج جهاز تالت، كلم صاحب المعسكر يصفّر أجهزتك.');
+        else if (why === 'devices') say('الكود ده متسجل على جهازين خلاص. لو محتاج جهاز تالت، كلم المسؤول يصفّر أجهزتك.');
         else if (why === 'lock') say('محاولات كتير على الاسم ده. استنى دقيقة وجرب تاني.');
         else say('مش قادر أوصل للسيرفر دلوقتي. اتأكد من النت وجرب تاني.');
         return;

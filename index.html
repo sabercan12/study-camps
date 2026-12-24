@@ -494,6 +494,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   :root[data-sz-theme] .sab-bg::after{animation:none!important}
 }
 </style>
+<script>try{var p=localStorage.getItem("sz.palette.v1");var ok=["green","blue","violet","terracotta","blackgold"];document.documentElement.setAttribute("data-sz-palette",ok.indexOf(p)>=0?p:"green")}catch(e){document.documentElement.setAttribute("data-sz-palette","green")}</script>
 </head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
@@ -528,7 +529,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v654';
+        var SZ_BUILD = 'camps-v655';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -922,6 +923,9 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           }
           if (level >= 1 && subs[sumSi]) { renderSumRows(b, subs[sumSi]); return; }
           setTitle('ملخصاتي');
+          var notice = el('div', 'sz-notes-disclaimer', 'الملخصات دي من إعدادي عن مقررات كلية التمريض، جامعة وادي النيل. المحتوى للمذاكرة والمراجعة فقط، ومش بديل عن المحاضرات أو المصادر الرسمية. مفيش ضمان لأي درجة أو نتيجة، والاستخدام على مسؤوليتك.');
+          notice.setAttribute('role', 'note');
+          b.appendChild(notice);
           subs.forEach(function (s, i) {
             var card = el('button', 'sz-subj');
             card.type = 'button';
@@ -2507,7 +2511,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     <script>
       /* سطر الكريدت: بياخد مكان جملة الوصف تحت اسم التطبيق. */
       (function () {
-        var TEXT = 'By : \u2605 DOCTOR SABOOOOR\u{1F97C}\u{1FA7A}\u{1FAC0} \u2605';
+        var TEXT = 'By : \u2605 DOCTOR KANADY\u{1F97C}\u{1FA7A}\u{1FAC0} \u2605';
         function credit() {
           var intro = document.querySelector('.cp-top .file-header > .file-intro');
           if (!intro || !intro.parentElement) return;
@@ -2566,9 +2570,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   html[data-sz-theme="dark"] .sz-fb-who{color:#a6c3b6!important}
   html[data-sz-theme="dark"] .sz-fb-msg{color:#ff9d94!important}
   html[data-sz-theme="dark"] .sz-fb-msg.is-ok{color:#8fe0b4!important}
-  html[data-sz-theme="dark"] .sz-push-note.is-err{color:#ff9d94!important}
-  html[data-sz-theme="dark"] .sz-push-note.is-ok{color:#8fe0b4!important}
-  html[data-sz-theme="dark"] .sz-push-btn.is-off{background:#12281f!important;border-color:#2b5443!important;color:#8fe0b4!important}
 </style>
     <script>
   /* بوابة اللينك الخاص: التطبيق بيفتح بلينك فيه مفتاح، أو بمفتاح اتحفظ على الجهاز من زيارة سابقة */
@@ -2631,16 +2632,10 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   })();
   </script>
     <script>
-  /* كارت الزائر: الاسم والكود مرة واحدة على كل جهاز، وإرسال عبر Web3Forms */
+  /* بيانات الزائر المحلية القديمة وواجهة الدخول السابقة */
   (function(){
-    var ABACUS = 'https://abacus.jasoncameron.dev/hit/saber-camps/';
-    var ABACUS_GET = 'https://abacus.jasoncameron.dev/get/saber-camps/';
-    var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
     /* مفتاح فورم التسجيل: حساب تاني مخصص للتسجيل بس، عشان حصة الفورم القديم ما تتاكلش */
-    var REG_KEY = 'e00fa44f-47a5-4523-b526-bd51d10020ed';
-    var KEY = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', SEEN = 'camps3.session.v1';
-    try { loadEpochs(); } catch (e) {}
-    var SLOT_STORE = 'camps3.slot.v1';
+    var KEY = 'camps3.visitor.v1', SEEN = 'camps3.session.v1';
     /* كود العضو: بيتولد أول ما يسجل، بيظهرله، ويدخل بيه من بعد كده */
     var NUM_KEY = 'camps3.member.v1', NUM_SEEN = 'camps3.numseen.v1', MEMBERS_URL = './assets/members.json';
     var MEMBERS = null;
@@ -2757,33 +2752,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = (h * 16777619) & 0xFFFFFFFF; }
       return 'dv-' + ('00000000' + (h >>> 0).toString(16)).slice(-8);
     }
-    var SLOTS_LS = 'camps3.slots.v1', SLOTS_CK = 'szslot', DEVLIMIT_URL = './assets/devlimit.json', DEV_EPOCH = {};
-    function slotMap(){ try { return JSON.parse(ls(SLOTS_LS) || '{}') || {}; } catch (e) { return {}; } }
-    function slotSeen(h){ var m = slotMap(); if (m[h]) return true; try { return ('; ' + document.cookie).indexOf('; ' + SLOTS_CK + '=' + h) >= 0; } catch (e) { return false; } }
-    function slotMark(h){ try { var m = slotMap(); m[h] = 1; lss(SLOTS_LS, JSON.stringify(m)); } catch (e) {} try { document.cookie = SLOTS_CK + '=' + h + ';max-age=31536000;path=/;SameSite=Lax'; } catch (e) {} }
-    function loadEpochs(){
-      return fetch(DEVLIMIT_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.by_hash) DEV_EPOCH = j.by_hash; }).catch(function () {});
-    }
-    function slotTag(code, h){ var e = DEV_EPOCH[h]; return codeTag(code) + (e ? '-' + e : ''); }
-    var SLOT_MSG = 'الكود ده متسجل على جهازين. لو محتاج جهاز تالت، اطلب من صاحب المعسكر يصفّر أجهزتك.';
-    function deviceGate(code, memberHash, cb){
-      if (slotSeen(memberHash)) { cb(true); return; }
-      fetch(ABACUS_GET + slotTag(code, memberHash), { cache: 'no-store' })
-        .then(function (r) { return r.status === 404 ? { value: 0 } : r.json(); })
-        .then(function (j) {
-          var n = (j && typeof j.value === 'number') ? j.value : 0;
-          if (n >= 2) { cb(false, SLOT_MSG); return; }
-          cb(true);
-        })
-        .catch(function () { cb(true); });
-    }
-    function consumeSlot(code, memberHash){
-      if (slotSeen(memberHash)) return;
-      slotMark(memberHash);
-      try { fetch(ABACUS + slotTag(code, memberHash), { cache: 'no-store' }).catch(function () {}); } catch (e) {}
-    }
-
     /* بصمة الاسم: الملف العام فيه بصمات أسماء بس، عشان نرفض الاسم المكرر من غير ما نخزّن أسماء مقروءة */
     var SZ_NAME_SALT = 'sz-camps-name-v1';
     function nameHash(raw){
@@ -2883,31 +2851,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
       return 'computer';
     }
-    function geo(cb){
-      var c=null; try { c = JSON.parse(ls(GEO) || 'null'); } catch(e){}
-      if (c && c.cc && (Date.now() - c.ts) < 86400000) { cb(c); return; }
-      var done=false, t=setTimeout(function(){ if(!done){ done=true; cb({cc:'',country:''}); } }, 5000);
-      fetch('https://ipwho.is/?fields=country,country_code', {cache:'no-store'})
-        .then(function(r){ return r.json(); })
-        .then(function(j){ if(done) return; done=true; clearTimeout(t);
-          var o={cc:(j&&j.country_code)||'', country:(j&&j.country)||'', ts:Date.now()};
-          lss(GEO, JSON.stringify(o)); cb(o); })
-        .catch(function(){ if(!done){ done=true; clearTimeout(t); cb({cc:'',country:''}); } });
-    }
-    function count(k){ try { fetch(ABACUS + k, {cache:'no-store', keepalive:true}).catch(function(){}); } catch(e){} }
     /* عدّاد الخمسين: قراءة العدد من غير زيادة، وحجز مكان بزيادة واحدة (السيرفر هو اللي بيرجع الرقم) */
     /* قراءة العدد: عدّاد لسه مفتوحش = صفر، وأي خطأ تاني = -1 يعني مش عارفين */
-    function abNum(j){
-      var v = j && j.value;
-      if (typeof v === 'number') return v;
-      if (typeof v === 'string' && /^[0-9]+$/.test(v)) return Number(v);
-      if (j && j.error && String(j.error).indexOf('Key not found') >= 0) return 0;
-      return -1;
-    }
-    /* المكان اللي الجهاز حجزه: لو الإرسال فشل وحاول تاني، بيرجع لنفس المكان بدل ما ياخد مكان جديد */
-    function heldSlot(k){ try { var o = JSON.parse(ls(SLOT_STORE) || 'null'); return (o && o.k === k && typeof o.v === 'number') ? o.v : 0; } catch(e){ return 0; } }
-    function keepSlot(k, v){ try { localStorage.setItem(SLOT_STORE, JSON.stringify({k:k, v:v})); } catch(e){} }
-    function dropSlot(){ try { localStorage.removeItem(SLOT_STORE); } catch(e){} }
     /* السقف بيتقاس على عدد المسجلين في الكشف نفسه — نفس الرقم اللي بيشوفه صاحب المعسكر */
     function rosterCount(){
       if (MEMBERS && typeof MEMBERS.count === 'number') { return Promise.resolve(MEMBERS.count); }
@@ -2917,36 +2862,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           .then(function(m){ return (m && typeof m.count === 'number') ? m.count : -1; })
           .catch(function(){ return -1; });
       } catch(e) { return Promise.resolve(-1); }
-    }
-    function abGet(k){ try { return fetch(ABACUS_GET + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(abNum).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
-    function abClaim(k){ try { return fetch(ABACUS + k, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var v = abNum(j); return v < 0 ? -1 : v; }).catch(function(){ return -1; }); } catch(e){ return Promise.resolve(-1); } }
-    /* لينك من غير عدّ: ?nc=1 بيفتح التطبيق من غير ما يزوّد أي عدّاد (بنستخدمه في الفحص والصور) */
-    function noCount(){
-      try { var u = new URL(location.href); return u.searchParams.has('nc') || u.searchParams.get('nocount') === '1'; } catch(e){ return false; }
-    }
-    /* عدّاد الأجهزة: كل جهاز بيتحسب مرة واحدة أول ما يفتح التطبيق، وبعدها لأ.
-       العدّاد القديم (visits) فضل زي ما هو، ما اتصفّرش وما اتملاش. */
-    var DEVC = 'camps3.devcounted.v1';
-    function countedBefore(){ try { return !!ls(DEVC); } catch(e){ return true; } }
-    function markCounted(){ try { lss(DEVC, '1'); } catch(e){} }
-    function countDeviceOnce(){
-      if (noCount() || countedBefore()) return;
-      /* أي فحص بيستخدم جهاز تجريبي مايتحسبش */
-      var v = null;
-      try { v = JSON.parse(ls('camps3.visitor.v1') || 'null'); } catch(e){}
-      var id = String((v && v.id) || '');
-      if (id.indexOf('selftest') === 0) { markCounted(); return; }
-      markCounted();
-      count('devices');
-    }
-    function countVisit(){
-      if (noCount()) return;
-      countDeviceOnce();
-      if (ssv(SEEN)) return;
-      try { sessionStorage.setItem(SEEN,'1'); } catch(e){}
-      var d = device();
-      count('visits'); count('device-' + d);
-      geo(function(g){ if (g && g.cc) count('country-' + String(g.cc).toUpperCase()); });
     }
     /* ==== قواعد الاسم والعدد: نفس الكود في التطبيق وفي صفحة الاختبار ==== */
     var SZ_ROOT_HARD = ['قلب','قمر','روح','حب','حياه','حياة','شبح','اسطوره','اسطورة','جوكر','برنس','امبراطور','امبراطوره'];
@@ -2987,13 +2902,13 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       if (allPoetic) return bad;
       return '';
     }
-    /* اسم صاحب المعسكر محجوز: أي تسجيل جديد بالاسم ده بأي طريقة كتابة معقولة بيترفض */
+    /* الاسم المخصص للمسؤول محجوز: أي تسجيل جديد بالاسم ده بأي طريقة كتابة معقولة بيترفض */
     function szOwnerName(raw){
       var s = String(raw || '');
       var k = szNorm(s).toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, '');
-      /* عربي: صابر + عبد الله بأي تشكيل أو مسافة */
+      /* عربي: صيغ عربية مختلفة للاسم المحجوز بأي تشكيل أو مسافة */
       if (k.indexOf('\u0635\u0627\u0628\u0631') >= 0 && /\u0639\u0628\u062f\u0627\u0644+\u0647/.test(k)) return true;
-      /* لاتيني: saber / sabir / saboor / sabour + abd alla / allah / ullah */
+      /* لاتيني: Latin spellings of the reserved name */
       var latin = s.toLowerCase().replace(/[^a-z]/g, '');
       var first = (s.toLowerCase().match(/[a-z]+/) || [''])[0];
       var firstOk = /^(sab[aei]?r|sabo+r|sab[uo]+r|sab3r|saboor|sabooor)$/.test(first) || /^sab[aei]?r/.test(latin);
@@ -3002,7 +2917,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     }
     function boot(){
       if (window.__SZ_LOCKED) return;
-      countVisit();
       var saved=null; try { saved = JSON.parse(ls(KEY) || 'null'); } catch(e){}
       if (!saved) { return; }
       /* سجل الدخول: أول فتح لكل جهاز، وبعد كده مرة كل يوم على الأكثر (عشان الإيميلات ما تتكدّسش) */
@@ -4007,13 +3921,11 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   html[data-sz-theme="dark"] .sz-fb-ta{background:#0b1712;border-color:#24463a;color:#e4f1e9}
 </style>
 <script>
-/* الملاحظات: بند في التنبيهات (جاي من notices.json بالـ id "feedback")، وبيتبني جواه
-   فورم قصير. بيبعت على نفس خدمة الفورم اللي التسجيل بيستخدمها، والاسم والـ ID
-   بيتاخدوا من سجل الزائر المحفوظ على الجهاز، من غير ما يكتبهم تاني. */
+/* الملاحظات في التنبيهات تُرسل إلى سجل الملاحظات في لوحة الإدارة. */
 (function () {
-  var WEB3 = 'https://api.web3forms.com/submit';
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-  var VIS = 'camps3.visitor.v1', GEO = 'camps3.geo.v1', DONE = 'camps3.fb.done.v1';
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var BUILD = 'camps-v655';
+  var VIS = 'camps3.visitor.v1', DONE = 'camps3.fb.done.v1';
   var FOUND = 'feedback';
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -4027,13 +3939,13 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       return v;
     } catch (e) { return null; }
   }
-  function country() { try { var g = JSON.parse(ls(GEO) || 'null'); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
   function device() {
     var ua = navigator.userAgent || '';
     if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
     if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
     return 'computer';
   }
+  function devId(){var k='camps3.devid2.v1',v=ls(k);if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));lss(k,v)}return String(v).slice(0,64)}
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -4045,7 +3957,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     var wrap = el('div', 'sz-fb-form');
     var ta = document.createElement('textarea');
     ta.className = 'sz-fb-ta';
-    ta.setAttribute('maxlength', '2000');
+    ta.setAttribute('maxlength', '800');
     ta.setAttribute('placeholder', 'اكتب اللي في دماغك… ناقص إيه، أو عايز إيه، أو إيه اللي مش شغال.');
     wrap.appendChild(ta);
     var row = el('div', 'sz-fb-row');
@@ -4062,46 +3974,19 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     send.addEventListener('click', function () {
       if (busy) return;
       var text = (ta.value || '').replace(/\s+/g, ' ').trim();
-      if (text.length < 3) {
+      if (text.length < 5 || text.length > 800) {
         msg.className = 'sz-fb-msg is-err';
-        msg.textContent = 'اكتب حاجة الأول، ولو كلمتين.';
+        msg.textContent = 'اكتب من ٥ لـ٨٠٠ حرف.';
         return;
       }
       busy = true;
       send.disabled = true;
       msg.className = 'sz-fb-msg';
       msg.textContent = '';
-      fetch(WEB3, {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: KEY3,
-          subject: 'معسكرات المذاكرة — ملاحظات',
-          from_name: 'معسكرات المذاكرة',
-          'الاسم': v.name,
-          'الرسالة': text,
-          'الجهاز': device(),
-          'كود الدولة': country(),
-          'الوقت': new Date().toISOString()
-        })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.success) {
-          msg.className = 'sz-fb-msg is-ok';
-          msg.textContent = 'وصلت، شكرًا. هقراها بنفسي.';
-          ta.value = '';
-          ta.disabled = true;
-          send.style.display = 'none';
-          lss(DONE, '1');
-        } else {
-          busy = false; send.disabled = false;
-          msg.className = 'sz-fb-msg is-err';
-          msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.';
-        }
-      }).catch(function () {
-        busy = false; send.disabled = false;
-        msg.className = 'sz-fb-msg is-err';
-        msg.textContent = 'مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.';
-      });
+      fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:v.code?String(v.code):undefined,build:BUILD,device_type:device()})})
+      .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
+      .then(function(result){var j=result.data;if(j&&j.ok){msg.className='sz-fb-msg is-ok';msg.textContent='وصلت، شكرًا. هقراها بنفسي.';ta.value='';ta.disabled=true;send.style.display='none';lss(DONE,'1');return}busy=false;send.disabled=false;msg.className='sz-fb-msg is-err';msg.textContent=(result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
+      .catch(function(){busy=false;send.disabled=false;msg.className='sz-fb-msg is-err';msg.textContent='مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.'});
     });
     try { ta.focus(); } catch (e) {}
     return wrap;
@@ -4130,353 +4015,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
   setInterval(attach, 700);
   [400, 1200, 2500].forEach(function (ms) { setTimeout(attach, ms); });
-})();
-</script>
-
-<style id="sz-push-css">
-  /* الإشعارات: بند في التنبيهات، مابيطلبش إذن غير لما الطالب يدوس بنفسه */
-  .sz-push-note{font-size:12px;line-height:1.8;color:#4a6572;margin-top:6px;display:none}
-  .sz-push-note.is-err{color:#b3261e;display:block}
-  .sz-push-note.is-ok{color:#0f5132;display:block}
-  .sz-push-btn{margin-top:8px;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:9px 16px;cursor:pointer}
-  .sz-push-btn.is-off{background:#f2fbf6;color:#0f5132;border:1px solid #9ecdb6}
-  .sz-push-btn:disabled{opacity:.6}
-  html[data-sz-theme="dark"] .sz-push-note{color:#9fbdb0}
-</style>
-<script>
-/* الإشعارات: الاشتراك بيتم بمفتاح VAPID العام، والاشتراك نفسه بيتبعت على نفس خدمة
-   الفورم اللي التسجيل بيستخدمها، عشان يوصل لصاحب المعسكر ويتبعت منه بعد كده.
-   مفيش أي حساب ولا خدمة مدفوعة. */
-(function () {
-  var PUB = 'BDm3bVPNtCZauUO0GpHFtQwuOGGUoqD7Ad_vnoMhzrryTeqe5iWhlLqOOeZkvgP5vF9fX-v4sCgtuNJKPnQJSdg';
-  var WEB3 = 'https://api.web3forms.com/submit';
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-  var VIS = 'camps3.visitor.v1', STATE = 'camps3.push.v1';
-  var NID = 'push';
-
-  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function visitor() { try { var v = JSON.parse(ls(VIS) || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
-  function device() {
-    var ua = navigator.userAgent || '';
-    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
-    if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
-    return 'computer';
-  }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function b64ToU8(s) {
-    var pad = '='.repeat((4 - s.length % 4) % 4);
-    var raw = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
-    var out = new Uint8Array(raw.length);
-    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-    return out;
-  }
-  function supported() {
-    return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
-  }
-  function isiOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent || ''); }
-
-  function paint(item, reg, sub) {
-    var note = item.querySelector('.sz-push-note');
-    var btn = item.querySelector('.sz-push-btn');
-    if (!supported()) {
-      note.className = 'sz-push-note is-err';
-      note.textContent = isiOS()
-        ? 'على الآيفون: ضيف التطبيق للشاشة الرئيسية الأول (مشاركة ← إضافة إلى الشاشة الرئيسية)، وبعدها افتحه من الأيقونة وفعّل الإشعارات.'
-        : 'المتصفح ده مش بيدعم الإشعارات. جرّب تفتح التطبيق من كروم.';
-      if (btn) btn.style.display = 'none';
-      return;
-    }
-    if (sub) {
-      btn.textContent = 'اقفل الإشعارات';
-      btn.className = 'sz-push-btn is-off';
-      note.className = 'sz-push-note is-ok';
-      note.textContent = 'الإشعارات مفعّلة على الجهاز ده.';
-      btn.disabled = false;
-      return;
-    }
-    btn.style.display = '';
-    btn.textContent = 'فعّل الإشعارات';
-    btn.className = 'sz-push-btn';
-    btn.disabled = false;
-    if (Notification.permission === 'denied') {
-      note.className = 'sz-push-note is-err';
-      note.textContent = 'الإشعارات مقفولة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، وبعدها جرّب تاني.';
-    } else {
-      note.className = 'sz-push-note';
-      note.textContent = '';
-    }
-  }
-
-  function wire(item) {
-    var v = visitor();
-    if (!v) return;
-    var note = el('div', 'sz-push-note');
-    var btn = el('button', 'sz-push-btn', 'فعّل الإشعارات');
-    btn.type = 'button';
-    item.appendChild(btn);
-    item.appendChild(note);
-
-    navigator.serviceWorker.ready.then(function (reg) {
-      reg.pushManager.getSubscription().then(function (sub) { paint(item, reg, sub); }).catch(function () { paint(item, reg, null); });
-    }).catch(function () { paint(item, null, null); });
-
-    btn.addEventListener('click', function () {
-      if (btn.disabled) return;
-      btn.disabled = true;
-      navigator.serviceWorker.ready.then(function (reg) {
-        return reg.pushManager.getSubscription().then(function (sub) {
-          if (sub) {
-            return sub.unsubscribe().then(function () {
-              lss(STATE, 'off');
-              paint(item, reg, null);
-              note.className = 'sz-push-note is-ok';
-              note.textContent = 'اتقفلت. مش هيوصلك إشعار غير لما تفتحها تاني.';
-            });
-          }
-          return Notification.requestPermission().then(function (perm) {
-            if (perm !== 'granted') {
-              paint(item, reg, null);
-              note.className = 'sz-push-note is-err';
-              note.textContent = 'من غير إذن الإشعارات مفيش حاجة هتوصلك. تقدر تسمح من إعدادات المتصفح في أي وقت.';
-              return;
-            }
-            try { if (window.__szApi) window.__szApi('/event', { t: 'notif', n: (v && v.name) || '' }); } catch (e) {}
-            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(PUB) }).then(function (s) {
-              var j = s.toJSON();
-              var body = {
-                access_key: KEY3,
-                subject: 'معسكرات المذاكرة — إشعارات',
-                from_name: 'معسكرات المذاكرة',
-                'الاسم': v.name,
-                'الكود': (v && v.code) || '',
-                'الجهاز': device(),
-                'الرابط': j.endpoint,
-                'p256dh': (j.keys && j.keys.p256dh) || '',
-                'auth': (j.keys && j.keys.auth) || '',
-                'الوقت': new Date().toISOString()
-              };
-              return fetch(WEB3, {
-                method: 'POST', mode: 'cors', cache: 'no-store',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(body)
-              }).then(function (r) { return r.json(); }).then(function (res) {
-                if (res && res.success) {
-                  lss(STATE, 'on');
-                  paint(item, reg, s);
-                  /* إشعار حقيقي من الـ service worker على نفس الجهاز، أول ما التفعيل ينجح */
-                  try {
-                    reg.showNotification('الإشعارات اتفعّلت', {
-                      body: 'من دلوقتي أي جديد ينزل على التطبيق هيوصلك هنا على الموبايل، حتى لو التطبيق مقفول. دي تجربة عشان تشوف شكلها.',
-                      icon: 'icons/icon-192.png',
-                      badge: 'icons/icon-192.png',
-                      dir: 'rtl',
-                      lang: 'ar',
-                      tag: 'camps-welcome',
-                      renotify: true
-                    });
-                  } catch (e) {}
-                } else {
-                  paint(item, reg, s);
-                  note.className = 'sz-push-note is-err';
-                  note.textContent = 'الإشعارات اتفعّلت على الجهاز، بس مش عارفين نسجلها عند صاحب المعسكر. قول له.';
-                }
-              });
-            });
-          });
-        });
-      }).catch(function () {
-        btn.disabled = false;
-        note.className = 'sz-push-note is-err';
-        note.textContent = 'حصلت مشكلة. جرّب تاني بعد لحظة.';
-      });
-    });
-  }
-
-  /* واجهة للّينك اللي فوق في التنبيهات: نفس مسار التفعيل بالظبط، من غير عنصر القايمة */
-  function enableFlow() {
-    var v = visitor();
-    if (!v) return Promise.resolve({ ok: false, reason: 'novisitor' });
-    if (!supported()) return Promise.resolve({ ok: false, reason: 'unsupported' });
-    return navigator.serviceWorker.ready.then(function (reg) {
-      return reg.pushManager.getSubscription().then(function (sub) {
-        if (sub) { lss(STATE, 'on'); return { ok: true, already: true, sub: sub }; }
-        return Notification.requestPermission().then(function (perm) {
-          if (perm !== 'granted') return { ok: false, reason: 'perm' };
-          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(PUB) }).then(function (s) {
-            var j = s.toJSON();
-            var body = {
-              access_key: KEY3,
-              subject: 'معسكرات المذاكرة — إشعارات',
-              from_name: 'معسكرات المذاكرة',
-              'الاسم': v.name,
-              'الكود': (v && v.code) || '',
-              'الجهاز': device(),
-              'الرابط': j.endpoint,
-              'p256dh': (j.keys && j.keys.p256dh) || '',
-              'auth': (j.keys && j.keys.auth) || '',
-              'الوقت': new Date().toISOString()
-            };
-            return fetch(WEB3, {
-              method: 'POST', mode: 'cors', cache: 'no-store',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(body)
-            }).then(function (r) { return r.json(); }).then(function (res) {
-              lss(STATE, res && res.success ? 'on' : 'on-unsent');
-              try {
-                reg.showNotification('الإشعارات اتفعّلت', {
-                  body: 'من دلوقتي أي جديد ينزل على التطبيق هيوصلك هنا على الموبايل، حتى لو التطبيق مقفول. دي تجربة عشان تشوف شكلها.',
-                  icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
-                  dir: 'rtl', lang: 'ar', tag: 'camps-welcome', renotify: true
-                });
-              } catch (e) {}
-              return { ok: true, sub: s, unsent: !(res && res.success) };
-            }).catch(function () {
-              lss(STATE, 'on-unsent');
-              return { ok: true, sub: s, unsent: true };
-            });
-          });
-        });
-      });
-    }).catch(function () { return { ok: false, reason: 'error' }; });
-  }
-  function repaint() {
-    var it = document.querySelector('#sz-bell-body [data-nid="' + NID + '"]');
-    if (!it) return;
-    navigator.serviceWorker.ready.then(function (reg) {
-      reg.pushManager.getSubscription().then(function (sub) { paint(it, reg, sub); }).catch(function () {});
-    }).catch(function () {});
-  }
-  window.__szPush = {
-    enable: enableFlow,
-    repaint: repaint,
-    supported: supported,
-    isiOS: isiOS,
-    current: function () {
-      if (!supported()) return Promise.resolve(null);
-      return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).catch(function () { return null; });
-    }
-  };
-
-  function attach() {
-    var item = document.querySelector('#sz-bell-body [data-nid="' + NID + '"]');
-    if (!item || item.getAttribute('data-sz-push') === '1') return;
-    if (!visitor()) return;
-    item.setAttribute('data-sz-push', '1');
-    wire(item);
-  }
-  setInterval(attach, 700);
-  [400, 1200, 2500].forEach(function (ms) { setTimeout(attach, ms); });
-})();
-</script>
-<style id="sz-push-top-css">
-  /* لينك تفعيل الإشعارات فوق قايمة التنبيهات: بيبان بس لو الإشعارات مش مفعّلة على الجهاز، وبيختفي أول ما تتفعّل */
-  #sz-push-top{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #9ecdb6;border-radius:14px;padding:11px 12px;margin:0 0 12px;direction:rtl}
-  #sz-push-top .pt-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#eaf7ef;color:#0f5132;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
-  #sz-push-top .pt-tx{flex:1;min-width:0}
-  #sz-push-top .pt-t{font-size:13.5px;font-weight:800;color:#0f5132;line-height:1.4}
-  #sz-push-top .pt-s{font-size:11.5px;color:#4a6572;line-height:1.55;margin-top:2px}
-  #sz-push-top .pt-b{flex:0 0 auto;border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 13px;cursor:pointer;min-height:36px}
-  #sz-push-top .pt-b:disabled{opacity:.6}
-  #sz-push-top.is-ok{border-color:#1a7f45;background:#f0fbf4}
-  #sz-push-top.is-err{border-color:#e0a9a3;background:#fdf4f3}
-  #sz-push-top.is-err .pt-t{color:#b3261e}
-  html[data-sz-theme="dark"] #sz-push-top{background:#0f1d18;border-color:#2c5a48}
-  html[data-sz-theme="dark"] #sz-push-top .pt-ic{background:#153328;color:#a8e6c8}
-  html[data-sz-theme="dark"] #sz-push-top .pt-t{color:#eafaf1}
-  html[data-sz-theme="dark"] #sz-push-top .pt-s{color:#9fbdb0}
-  html[data-sz-theme="dark"] #sz-push-top .pt-b{background:#1d8a6b}
-  html[data-sz-theme="dark"] #sz-push-top.is-err{background:#2a1512;border-color:#6a322c}
-</style>
-<script>
-/* لينك تفعيل الإشعارات فوق في التنبيهات: أول حاجة الطالب بيشوفها فوق القايمة،
-   وبيختفي خالص أول ما الإشعارات تتفعّل على الجهاز عشان مايبقاش رخم. */
-(function () {
-  var ID = 'sz-push-top';
-  var skip = false, wasOpen = false;
-  function visitor() { try { var v = JSON.parse(localStorage.getItem('camps3.visitor.v1') || 'null'); if (!v || !v.name) v = JSON.parse(localStorage.getItem('camps3.member.v1') || 'null'); if (!v || !v.name) return null; if (!v.id) v.id = v.code || ''; return v; } catch (e) { return null; } }
-  function panelOpen() { var p = document.getElementById('sz-bell-panel'); return !!(p && p.classList.contains('is-open')); }
-  function body() { return document.getElementById('sz-bell-body'); }
-  function gone() { var c = document.getElementById(ID); if (c && c.parentNode) c.parentNode.removeChild(c); }
-
-  function build() {
-    var c = document.createElement('div'); c.id = ID;
-    var ic = document.createElement('div'); ic.className = 'pt-ic'; ic.textContent = '\u{1F514}';
-    var tx = document.createElement('div'); tx.className = 'pt-tx';
-    var t = document.createElement('div'); t.className = 'pt-t'; t.textContent = 'فعّل الإشعارات';
-    var s = document.createElement('div'); s.className = 'pt-s'; s.textContent = 'عشان يوصلك أي جديد على موبايلك، حتى لو التطبيق مقفول.';
-    tx.appendChild(t); tx.appendChild(s);
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'pt-b'; b.textContent = 'فعّل';
-    c.appendChild(ic); c.appendChild(tx); c.appendChild(b);
-    b.addEventListener('click', function () { tap(c, b); });
-    return c;
-  }
-
-  function tap(c, b) {
-    var api = window.__szPush;
-    if (!api || !api.enable) return;
-    var s = c.querySelector('.pt-s');
-    b.disabled = true; b.textContent = '...';
-    api.enable().then(function (r) {
-      if (r && r.ok) {
-        skip = true;
-        c.className = 'is-ok';
-        c.querySelector('.pt-t').textContent = 'الإشعارات اتفعّلت';
-        s.textContent = r.unsent ? 'اتفعّلت على الجهاز، بس التسجيل عند صاحب المعسكر ماحصلش. قول له.' : 'من دلوقتي أي جديد هيوصلك على موبايلك.';
-        b.style.display = 'none';
-        if (api.repaint) api.repaint();
-        setTimeout(gone, 2200);
-        return;
-      }
-      b.disabled = false; b.textContent = 'جرّب تاني';
-      c.className = 'is-err';
-      if (r && r.reason === 'perm') {
-        c.querySelector('.pt-t').textContent = 'الإشعارات مش مسموحة';
-        s.textContent = 'الإذن مرفوض. تقدر تسمح من إعدادات الموقع في المتصفح، وبعدها دوس جرّب تاني.';
-      } else {
-        c.querySelector('.pt-t').textContent = 'حصلت مشكلة';
-        s.textContent = 'جرّب تاني بعد لحظة.';
-      }
-    }).catch(function () { b.disabled = false; b.textContent = 'جرّب تاني'; });
-  }
-
-  function refresh(c) {
-    var api = window.__szPush;
-    if (!api) return;
-    var b = c.querySelector('.pt-b');
-    if (!api.supported()) {
-      c.className = 'is-err';
-      c.querySelector('.pt-t').textContent = 'الإشعارات مش مدعومة على المتصفح ده';
-      c.querySelector('.pt-s').textContent = api.isiOS()
-        ? 'على الآيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية، وبعدها افتح التطبيق من الأيقونة وفعّل الإشعارات.'
-        : 'جرّب تفتح التطبيق من كروم.';
-      if (b) b.style.display = 'none';
-      return;
-    }
-    api.current().then(function (sub) {
-      if (sub) { skip = true; gone(); return; }
-      if (window.Notification && Notification.permission === 'denied') {
-        c.className = 'is-err';
-        c.querySelector('.pt-t').textContent = 'الإشعارات مقفولة من إعدادات المتصفح';
-        c.querySelector('.pt-s').textContent = 'افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، وبعدها افتح التنبيهات تاني.';
-        if (b) b.style.display = 'none';
-      }
-    });
-  }
-
-  function ensure() {
-    if (skip || !panelOpen() || !visitor()) return;
-    var bd = body(); if (!bd) return;
-    var c = document.getElementById(ID);
-    if (!c) { c = build(); bd.insertBefore(c, bd.firstChild); refresh(c); }
-  }
-
-  setInterval(function () {
-    var o = panelOpen();
-    if (o && !wasOpen) skip = false;
-    wasOpen = o;
-    ensure();
-  }, 400);
 })();
 </script>
 
@@ -5275,7 +4813,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     x.fillStyle = '#ffffff';
     x.font = 'italic bold 38px Georgia, "Times New Roman", serif';
-    x.fillText('By : \u2605 DOCTOR SABOOOOR\u{1F97C}\u{1FA7A}\u{1FAC0} \u2605', W - 80, 1320);
+    x.fillText('By : \u2605 DOCTOR KANADY\u{1F97C}\u{1FA7A}\u{1FAC0} \u2605', W - 80, 1320);
     return c;
   }
 
@@ -6245,7 +5783,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 /* ===== تقدّم الطالب: الجهاز المسجل بيبعت تقدمه للسيرفر، واللوحة بتقراه من progress.json ===== */
 (function () {
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var MEM = 'camps3.member.v1', CAMPS = 'camps3.camps.v1', DONE = 'camps2.done.v1', QB = 'sz.qbank.done.v1',
       DEV = 'camps3.devid.v1', SYNC = 'camps3.progsync.v1';
   function js(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -6409,13 +5946,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-sz-theme="dark"] .sz-sug-gate .g-b{color:#9fbdb0}
 </style>
 <script>
-/* الاقتراحات: الشيت بيبعت على نفس خدمة الفورم اللي التسجيل والملاحظات بيستخدموها،
-   فالاقتراح بيوصل على نفس البريد اللي بيوصله كل حاجة تانية من التطبيق.
-   الإرسال للمسجلين بس: من غير كود محفوظ على الجهاز مفيش إرسال، وبيظهرله كلام يوضحله يعمل إيه. */
+/* الاقتراحات تُرسل إلى سجل الاقتراحات في لوحة الإدارة. لا تظهر إلا للحسابات المسجلة. */
 (function () {
-  var WEB3 = 'https://api.web3forms.com/submit';
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
-  var VIS = 'camps3.visitor.v1', GEO = 'camps3.geo.v1';
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var BUILD = 'camps-v655';
+  var VIS = 'camps3.visitor.v1';
   var panel = null, built = false, busy = false;
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -6431,13 +5966,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var v = visitor();
     return (v && v.code) ? String(v.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
   }
-  function country() { try { var g = JSON.parse(ls(GEO) || 'null'); return (g && g.cc) ? g.cc : ''; } catch (e) { return ''; } }
   function device() {
     var ua = navigator.userAgent || '';
     if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
     if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone';
     return 'computer';
   }
+  function devId(){var k='camps3.devid2.v1',v=ls(k);if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));lss(k,v)}return String(v).slice(0,64)}
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -6471,10 +6006,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* الحالة المسجلة: نصّاية وزرار إرسال */
     function registered(v) {
       body.innerHTML = '';
-      body.appendChild(el('div', 'sz-sug-sub', 'اكتب اللي نفسك يتضاف أو يتصلّح في التطبيق. رسالتك بتروح لصاحب المعسكر على بريده، ومحدش تاني بيشوفها.'));
+      body.appendChild(el('div', 'sz-sug-sub', 'اكتب اقتراحك للتطبيق. هيظهر لصاحب التطبيق في لوحة الإدارة.'));
       var ta = document.createElement('textarea');
       ta.className = 'sz-sug-ta';
-      ta.setAttribute('maxlength', '2000');
+      ta.setAttribute('maxlength', '800');
       ta.setAttribute('placeholder', 'اكتب اقتراحك هنا…');
       body.appendChild(ta);
       var row = el('div', 'sz-sug-row');
@@ -6489,46 +6024,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var code = myCode();
         if (!code) { gate(); return; }
         var text = (ta.value || '').replace(/\s+/g, ' ').trim();
-        if (text.length < 3) {
+        if (text.length < 5 || text.length > 800) {
           msg.className = 'sz-sug-msg is-err';
-          msg.textContent = 'اكتب اقتراحك الأول، ولو كلمتين.';
+          msg.textContent = 'اكتب اقتراحًا من ٥ لـ٨٠٠ حرف.';
           return;
         }
         busy = true;
         send.disabled = true;
         msg.className = 'sz-sug-msg';
         msg.textContent = '';
-        fetch(WEB3, {
-          method: 'POST', mode: 'cors', cache: 'no-store',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: KEY3,
-            subject: 'معسكرات المذاكرة — اقتراح',
-            from_name: 'معسكرات المذاكرة',
-            'الاسم': v.name,
-            'الكود': code,
-            'الاقتراح': text,
-            'الجهاز': device(),
-            'كود الدولة': country(),
-            'الوقت': new Date().toISOString()
-          })
-        }).then(function (r) { return r.json(); }).then(function (j) {
-          busy = false;
-          send.disabled = false;
-          if (j && j.success) {
-            msg.className = 'sz-sug-msg is-ok';
-            msg.textContent = 'وصل اقتراحك، شكرًا.';
-            ta.value = '';
-          } else {
-            msg.className = 'sz-sug-msg is-err';
-            msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.';
-          }
-        }).catch(function () {
-          busy = false;
-          send.disabled = false;
-          msg.className = 'sz-sug-msg is-err';
-          msg.textContent = 'مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.';
-        });
+        fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:code,build:BUILD,device_type:device()})})
+        .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
+        .then(function(result){busy=false;send.disabled=false;var j=result.data;if(j&&j.ok){msg.className='sz-sug-msg is-ok';msg.textContent='وصل اقتراحك، شكرًا.';ta.value='';return}msg.className='sz-sug-msg is-err';msg.textContent=(result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
+        .catch(function(){busy=false;send.disabled=false;msg.className='sz-sug-msg is-err';msg.textContent='مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.'});
       });
       setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
     }
@@ -6741,8 +6249,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </style>
 <script>
 (function () {
-  var WEB3 = 'https://api.web3forms.com/submit';
-  var KEY3 = 'dbcff700-ba96-4293-971f-f57d6bb11537';
   var VIS = 'camps3.visitor.v1', MEM = 'camps3.member.v1', JOINED = 'camps3.joined.v1';
   var SUBJ = ['بيوكيمستري وتغذية', 'فسيولوجي', 'أناتومي (نظري)', 'مايكروبيولوجي ومكافحة العدوى', 'أساسيات التمريض (نظري)', 'أخلاقيات المهنة والتشريعات', 'لغة إنجليزية'];
   var data = null;
@@ -7037,7 +6543,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     btn.textContent = 'خطة المعسكر';
     btn.disabled = false;
     btn.onclick = function () { openCamp(c); };
-    try { if (window.__szApi) window.__szApi('/event', { t: 'camp', n: (v && v.name) || '' }); } catch (e) {}
     var ok = el('div', 'c2-ok', 'انضميت للمعسكر. خطة الأيام جاهزة.');
     if (!row.querySelector('.c2-ok')) row.appendChild(ok);
   }
@@ -7108,7 +6613,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'camps3.fbq.v1';
   var PEND = 'camps3.fbq.pend.v1';
-  var BUILD = (window.SZ_BUILD || window.__szBuild || '');
+  var BUILD = 'camps-v655';
   var CHOICES = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
   var DEV = '\u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631';
   var BAD = '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a';
@@ -7126,25 +6631,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return String(v).slice(0, 64);
   }
-  function myCode() {
-    /* لو الجهاز داخل بكود طالب، بنبعت الكود مع الرد عشان يتعرف اسمه */
-    var m = null;
-    try { m = JSON.parse(ls('camps3.member.v1') || 'null'); } catch (e) { m = null; }
-    if (!m || !m.code) { try { m = JSON.parse(ls('camps3.visitor.v1') || 'null'); } catch (e) { m = null; } }
-    return (m && m.code) ? String(m.code).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
-  }
   function answered() {
-    try { var s = JSON.parse(ls(KEY) || 'null'); return !!(s && s.done); } catch (e) { return false; }
+    try { var s = JSON.parse(ls(KEY) || 'null'); return !!(s && s.done) || !!ls(PEND); } catch (e) { return false; }
+  }
+  function deviceType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
+  function showFeedbackNotice(text){
+    var box=document.getElementById('sz-fbq-status');if(!box){box=document.createElement('div');box.id='sz-fbq-status';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483601;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid #9ecdb6;border-radius:12px;background:#f2fbf6;color:#0f5132;font:700 12px/1.6 inherit;box-shadow:0 8px 24px rgba(0,0,0,.22)';document.body.appendChild(box)}
+    box.textContent=text;var retry=document.createElement('button');retry.type='button';retry.textContent='فتح التقييم';retry.style.cssText='flex:0 0 auto;border:0;border-radius:9px;padding:7px 9px;background:#0f5132;color:#fff;font:inherit;cursor:pointer';retry.onclick=function(){box.remove();open()};box.appendChild(retry);clearTimeout(box._timer);box._timer=setTimeout(function(){if(box&&box.parentNode)box.remove()},10000)
   }
   function post(p, retry) {
     try {
-      fetch(AUTH + '/fb', { method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(p) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.ok) ldel(PEND); })
-        .catch(function () { if (retry) setTimeout(function () { post(p, true); }, 20000); });
-    } catch (e) { if (retry) setTimeout(function () { post(p, true); }, 20000); }
+      fetch(AUTH + '/fb/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({device:p.d,choice:p.c,comment:String(p.n||'').slice(0,300),build:BUILD,device_type:deviceType()})})
+        .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
+        .then(function(result){var j=result.data;if(j&&j.ok){ldel(PEND);lss(KEY,JSON.stringify({done:1,c:p.c,n:p.n||'',ts:p.ts}));return}ldel(PEND);ldel(KEY);showFeedbackNotice((result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'تعذر إرسال التقييم. حاول تاني بعد شوية.')})
+        .catch(function(){if(retry)setTimeout(function(){post(p,true)},20000);else showFeedbackNotice('تعذر إرسال التقييم. حاول تاني بعد شوية.')})
+    } catch(e){if(retry)setTimeout(function(){post(p,true)},20000);else showFeedbackNotice('تعذر إرسال التقييم. حاول تاني بعد شوية.')}
   }
   function flush() {
     var p = null;
@@ -7171,9 +6672,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</div>' +
       '<div class="szfq-note szfq-priv" style="font-weight:700">\u0631\u062f\u0651\u0643 \u0628\u064a\u0648\u0635\u0644 \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0639\u0633\u0643\u0631\u060c \u0648\u0645\u0639\u0627\u0647 \u0627\u0633\u0645\u0643\u060c \u064a\u0639\u0646\u064a \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0631\u062f \u0648\u0645\u064a\u0646 \u0643\u062a\u0628\u0647.</div>' +
       '<div class="szfq-dw" style="display:none">' +
-      '<textarea class="szfq-d" rows="2" maxlength="200" placeholder="\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631\u061f"></textarea>' +
+      '<textarea class="szfq-d" rows="2" maxlength="300" placeholder="\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631\u061f"></textarea>' +
       '</div>' +
-      '<input class="szfq-n" type="text" maxlength="140" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<input class="szfq-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
       '<div class="szfq-e"></div>' +
       '<button class="szfq-s" type="button" disabled>\u0625\u0631\u0633\u0627\u0644</button>' +
       '</div>';
@@ -7186,15 +6687,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var btn = w.querySelector('.szfq-s');
     var err = w.querySelector('.szfq-e');
     function isDev() { return chosen === DEV; }
-    /* الردود السلبية («محتاج تطوير» و«مش فادني») لازم معاها كلام — مفيش إرسال من غير سبب */
+    /* التعليق اختياري لكل اختيار. */
     function needBox() { return chosen === DEV || chosen === BAD; }
     function boxPrompt() { return chosen === BAD ? BAD_PH : DEV_PH; }
     function refresh() {
-      var ok;
-      if (needBox()) ok = String(dev.value || '').trim().length > 0;
-      else ok = !!chosen || String(inp.value || '').trim().length > 0;
-      btn.disabled = !ok;
-      if (ok) err.textContent = '';
+      btn.disabled = !chosen;
+      if (chosen) err.textContent = '';
     }
     Array.prototype.forEach.call(w.querySelectorAll('.szfq-b'), function (b) {
       b.onclick = function () {
@@ -7212,11 +6710,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     dev.oninput = refresh;
     inp.onkeydown = function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); };
     btn.onclick = function () {
-      var n = String(needBox() ? dev.value : inp.value || '').trim().slice(0, 200);
-      if (needBox() && !n) { err.textContent = chosen === BAD ? '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0645\u0634\u0643\u0644\u062a\u0643 \u0645\u0639 \u0627\u0644\u062a\u0637\u0628\u064a\u0642' : '\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631'; return; }
-      if (!chosen && !n) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0623\u0648 \u0627\u0643\u062a\u0628 \u0633\u0637\u0631 \u0628\u0631\u0623\u064a\u0643'; return; }
-      var p = { d: devId(), ts: new Date().toISOString(), v: BUILD, c: chosen, n: n, k: myCode() };
-      lss(KEY, JSON.stringify({ done: 1, c: chosen, n: n, ts: p.ts }));
+      var n = String(needBox() ? dev.value : inp.value || '').trim().slice(0, 300);
+      if (!chosen) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f\u0643 \u0627\u0644\u0623\u0648\u0644'; return; }
+      var p = { d: devId(), ts: new Date().toISOString(), c: chosen, n: n };
       lss(PEND, JSON.stringify(p));
       unlock();
       post(p, true);
@@ -7303,7 +6799,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="./bored.js?v=506"></script>
 <script src="./translate.ba5f57199a.js?v=650"></script>
 <script src="./notes.157471856f.js?v=650"></script>
-<script src="./countdown.9325ae0ca5.js?v=652"></script>
+<script src="./countdown.9325ae0ca5.js?v=655"></script>
 <script src="./gloss.js?v=506"></script>
 <script>/* مراجعة بالصوت ووضع القفل اتشالوا من التطبيق: بنمسح مفاتيحهم بس، ومش بنلمس أي حاجة تانية */
 (function(){try{["camps3.audio.pos.v1","camps3.audio.rate.v1","camps3.audio.last.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})();
@@ -7311,8 +6807,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="planfit.js?v=509" defer></script>
 <script src="motiv.js?v=515" defer></script>
 <script src="motiv2.js?v=520" defer></script>
-<script src="signin.js?v=520" defer></script>
-<script src="install.js?v=522" defer></script>
+<script src="signin.js?v=655" defer></script>
+<script src="install.js?v=655" defer></script>
 
 <style id="sz-dl-css">
 .sz-dl-line{margin:8px 0 0;padding:7px 12px;border-radius:12px;background:#eef7f2;border:1px solid #cfe7da;color:#0f5132;
@@ -7579,7 +7075,54 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
         if(document.body)new MutationObserver(render).observe(document.body,{childList:true,subtree:true});
       })();
     </script>
-    <link rel="stylesheet" href="./preview-camp-account.css?v=654">
-    <script src="./preview-camp-account.js?v=654" defer></script>
-  </body>
+    <link rel="stylesheet" href="./preview-camp-account.css?v=655">
+    <script src="./preview-camp-account.js?v=655" defer></script>
+  <style id="sz-palette-themes">
+html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
+html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
+html[data-sz-palette="blue"]{--g-ink:#18324b;--g-ink2:rgba(24,50,75,.68);--g-card:rgba(255,255,255,.70);--g-card-soft:rgba(255,255,255,.52);--g-line:rgba(53,102,154,.20);--g-line-soft:rgba(53,102,154,.14);--g-shadow:0 14px 34px rgba(43,91,145,.14),inset 0 1px 0 rgba(255,255,255,.9);--g-accent:#2363a5;--g-accent2:#4686c5;--g-accent-ink:#fff;--g-accent-soft:rgba(35,99,165,.13);--g-title-shadow:0 2px 14px rgba(46,100,156,.14);--g-page:radial-gradient(58% 38% at 12% 4%,#dceeff 0%,rgba(220,238,255,0) 62%),radial-gradient(52% 34% at 92% 12%,#c4d9f5 0%,rgba(196,217,245,0) 64%),radial-gradient(60% 40% at 76% 92%,#e2e8fb 0%,rgba(226,232,251,0) 66%),linear-gradient(180deg,#f5faff 0%,#eef5fb 46%,#f1f3fb 100%);--p-card-radius:23px;--p-button-radius:999px}
+html[data-sz-theme="dark"][data-sz-palette="blue"]{--g-ink:#eaf4ff;--g-ink2:rgba(234,244,255,.73);--g-card:rgba(15,35,56,.72);--g-card-soft:rgba(17,42,68,.60);--g-line:rgba(128,177,223,.22);--g-line-soft:rgba(128,177,223,.16);--g-shadow:0 20px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10);--g-accent:#78b9ef;--g-accent2:#9bcdf4;--g-accent-ink:#0b1e30;--g-accent-soft:rgba(120,185,239,.16);--g-title-shadow:0 4px 24px rgba(0,0,0,.45);--g-page:radial-gradient(58% 38% at 12% 4%,#16395b 0%,rgba(22,57,91,0) 62%),radial-gradient(52% 34% at 92% 12%,#1d3e68 0%,rgba(29,62,104,0) 64%),radial-gradient(60% 40% at 76% 92%,#272d55 0%,rgba(39,45,85,0) 66%),linear-gradient(180deg,#081522 0%,#0b1a2a 46%,#101827 100%)}
+html[data-sz-palette="violet"]{--g-ink:#302744;--g-ink2:rgba(48,39,68,.70);--g-card:rgba(255,255,255,.66);--g-card-soft:rgba(255,255,255,.48);--g-line:rgba(102,76,153,.20);--g-line-soft:rgba(102,76,153,.13);--g-shadow:0 15px 34px rgba(89,67,140,.14),inset 0 1px 0 rgba(255,255,255,.88);--g-accent:#7051ad;--g-accent2:#906fca;--g-accent-ink:#fff;--g-accent-soft:rgba(112,81,173,.13);--g-title-shadow:0 2px 14px rgba(112,81,173,.14);--g-page:radial-gradient(58% 38% at 12% 4%,#eee7ff 0%,rgba(238,231,255,0) 62%),radial-gradient(52% 34% at 92% 12%,#d8d4f7 0%,rgba(216,212,247,0) 64%),radial-gradient(60% 40% at 76% 92%,#ead9f1 0%,rgba(234,217,241,0) 66%),linear-gradient(180deg,#faf7ff 0%,#f1edf9 46%,#f7eff9 100%);--p-card-radius:25px;--p-button-radius:20px}
+html[data-sz-theme="dark"][data-sz-palette="violet"]{--g-ink:#f1ebff;--g-ink2:rgba(241,235,255,.72);--g-card:rgba(31,22,53,.74);--g-card-soft:rgba(39,28,66,.60);--g-line:rgba(183,153,237,.23);--g-line-soft:rgba(183,153,237,.15);--g-shadow:0 22px 42px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.10);--g-accent:#b79ae9;--g-accent2:#d0b9f3;--g-accent-ink:#211534;--g-accent-soft:rgba(183,154,233,.17);--g-title-shadow:0 4px 25px rgba(0,0,0,.48);--g-page:radial-gradient(58% 38% at 12% 4%,#342052 0%,rgba(52,32,82,0) 62%),radial-gradient(52% 34% at 92% 12%,#26234e 0%,rgba(38,35,78,0) 64%),radial-gradient(60% 40% at 76% 92%,#482541 0%,rgba(72,37,65,0) 66%),linear-gradient(180deg,#100c1d 0%,#151023 46%,#17101e 100%)}
+html[data-sz-palette="terracotta"]{--g-ink:#442c22;--g-ink2:rgba(68,44,34,.72);--g-card:rgba(255,252,247,.72);--g-card-soft:rgba(255,246,237,.55);--g-line:rgba(158,88,51,.22);--g-line-soft:rgba(158,88,51,.14);--g-shadow:0 14px 30px rgba(126,68,37,.14),inset 0 1px 0 rgba(255,255,255,.86);--g-accent:#a94f2b;--g-accent2:#c56b43;--g-accent-ink:#fffaf6;--g-accent-soft:rgba(169,79,43,.14);--g-title-shadow:0 2px 14px rgba(127,75,46,.16);--g-page:radial-gradient(58% 38% at 12% 4%,#f7ddc8 0%,rgba(247,221,200,0) 62%),radial-gradient(52% 34% at 92% 12%,#f3c8ae 0%,rgba(243,200,174,0) 64%),radial-gradient(60% 40% at 76% 92%,#ead7c4 0%,rgba(234,215,196,0) 66%),linear-gradient(180deg,#fff8ef 0%,#f6eee3 46%,#f5e9dd 100%);--p-card-radius:14px;--p-button-radius:12px}
+html[data-sz-theme="dark"][data-sz-palette="terracotta"]{--g-ink:#fff0e5;--g-ink2:rgba(255,240,229,.72);--g-card:rgba(48,28,21,.76);--g-card-soft:rgba(59,34,24,.61);--g-line:rgba(235,166,122,.24);--g-line-soft:rgba(235,166,122,.15);--g-shadow:0 20px 38px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.09);--g-accent:#e99b69;--g-accent2:#f4b285;--g-accent-ink:#351a10;--g-accent-soft:rgba(233,155,105,.17);--g-title-shadow:0 4px 24px rgba(0,0,0,.5);--g-page:radial-gradient(58% 38% at 12% 4%,#5c3324 0%,rgba(92,51,36,0) 62%),radial-gradient(52% 34% at 92% 12%,#70402a 0%,rgba(112,64,42,0) 64%),radial-gradient(60% 40% at 76% 92%,#49312b 0%,rgba(73,49,43,0) 66%),linear-gradient(180deg,#1b110d 0%,#21140f 46%,#19120f 100%)}
+html[data-sz-palette="blackgold"]{--g-ink:#272116;--g-ink2:rgba(39,33,22,.72);--g-card:rgba(255,252,244,.82);--g-card-soft:rgba(250,242,224,.62);--g-line:rgba(132,102,35,.30);--g-line-soft:rgba(132,102,35,.20);--g-shadow:0 14px 26px rgba(59,48,23,.14),inset 0 1px 0 rgba(255,255,255,.88);--g-accent:#90701e;--g-accent2:#ae8b32;--g-accent-ink:#fff9e8;--g-accent-soft:rgba(144,112,30,.15);--g-title-shadow:0 2px 14px rgba(126,96,30,.17);--g-page:radial-gradient(58% 38% at 12% 4%,#efe4c4 0%,rgba(239,228,196,0) 62%),radial-gradient(52% 34% at 92% 12%,#e5d5a6 0%,rgba(229,213,166,0) 64%),radial-gradient(60% 40% at 76% 92%,#eee8d5 0%,rgba(238,232,213,0) 66%),linear-gradient(180deg,#faf7ed 0%,#f2eddc 46%,#f5efdf 100%);--p-card-radius:10px;--p-button-radius:8px}
+html[data-sz-theme="dark"][data-sz-palette="blackgold"]{--g-ink:#f7f0d9;--g-ink2:rgba(247,240,217,.72);--g-card:rgba(24,22,18,.82);--g-card-soft:rgba(31,28,21,.70);--g-line:rgba(202,168,75,.29);--g-line-soft:rgba(202,168,75,.18);--g-shadow:0 20px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);--g-accent:#d1ad54;--g-accent2:#e1c475;--g-accent-ink:#1c170b;--g-accent-soft:rgba(209,173,84,.18);--g-title-shadow:0 4px 24px rgba(0,0,0,.52);--g-page:radial-gradient(58% 38% at 12% 4%,#352a12 0%,rgba(53,42,18,0) 62%),radial-gradient(52% 34% at 92% 12%,#2b2414 0%,rgba(43,36,20,0) 64%),radial-gradient(60% 40% at 76% 92%,#171819 0%,rgba(23,24,25,0) 66%),linear-gradient(180deg,#0d0d0c 0%,#15130f 46%,#101010 100%)}
+html[data-sz-palette]{background:var(--g-page)!important;color:var(--g-ink)!important}
+html[data-sz-palette] .sab-bg{background-image:var(--g-page)!important}
+html[data-sz-palette] .file-title,html[data-sz-palette] .sz-hdr-lb,html[data-sz-palette] .sz-hdr-btn,html[data-sz-palette] .sz-account-theme-title{color:var(--g-ink)!important}
+html[data-sz-palette] .file-intro,html[data-sz-palette] .sz-account-theme-hint{color:var(--g-ink2)!important}
+html[data-sz-palette] .sz-hdr-ic,html[data-sz-palette] #sz-prayer,html[data-sz-palette] .sz-whatsapp-join,html[data-sz-palette] .sz-telegram-join{background:linear-gradient(135deg,var(--g-accent) 0%,var(--g-accent2) 100%)!important;color:var(--g-accent-ink)!important;border-color:var(--g-accent)!important}
+html[data-sz-palette] #sz-install-card{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:var(--p-card-radius)!important;box-shadow:var(--g-shadow)!important}
+html[data-sz-palette] #sz-install-card .in-ic{background:var(--g-accent-soft)!important;color:var(--g-accent)!important}
+html[data-sz-palette] #sz-install-card .in-t{color:var(--g-ink)!important}
+html[data-sz-palette] #sz-install-card .in-s{color:var(--g-ink2)!important}
+html[data-sz-palette] #sz-install-card .in-go{background:var(--g-accent)!important;color:var(--g-accent-ink)!important;border-radius:var(--p-button-radius)!important}
+html[data-sz-palette] #sz-install-card .in-x{color:var(--g-ink2)!important}
+html[data-sz-palette] #sz-exam-count{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:var(--p-card-radius)!important;color:var(--g-ink)!important;box-shadow:var(--g-shadow)!important}
+html[data-sz-palette] #sz-exam-count h3,html[data-sz-palette] #sz-exam-count h3 span,html[data-sz-palette] #sz-exam-count .sz-ex-name,html[data-sz-palette] #sz-exam-count .sz-ex-when,html[data-sz-palette] #sz-exam-count .sz-ex-num i,html[data-sz-palette] #sz-exam-count .sz-ex-foot,html[data-sz-palette] #sz-exam-count .sz-ex-foot em,html[data-sz-palette] #sz-exam-count .sz-ex-none{color:var(--g-ink2)!important}
+html[data-sz-palette] #sz-exam-count .sz-ex-num b:not(.is-close){color:var(--g-accent)!important}
+html[data-sz-palette] #sz-exam-count .sz-ex-row,html[data-sz-palette] #sz-exam-count .sz-ex-foot{border-color:var(--g-line-soft)!important}
+html[data-sz-palette] .sz-exam,html[data-sz-palette] #sz-exam,html[data-sz-palette] .sz-quiz,html[data-sz-palette] .sz-subj,html[data-sz-palette] .sz-sec,html[data-sz-palette] .cp-day,html[data-sz-palette] #sz-daily-card,html[data-sz-palette] #sz-notice-card,html[data-sz-palette] #sz-camp2-card{background:var(--g-card)!important;border-color:var(--g-line)!important;color:var(--g-ink)!important;box-shadow:var(--g-shadow)!important;border-radius:var(--p-card-radius)!important}
+html[data-sz-palette] .sz-exam .sz-quiz-name,html[data-sz-palette] .sz-quiz-name,html[data-sz-palette] .sz-subj-name,html[data-sz-palette] .sz-subj-sub,html[data-sz-palette] .sz-sec strong,html[data-sz-palette] .sz-sec-row-ic{color:var(--g-ink)!important}
+html[data-sz-palette] .sz-quiz-count,html[data-sz-palette] .cp-chip,html[data-sz-palette] .sz-off-chip,html[data-sz-palette] .sz-account-theme-option[aria-pressed="true"]{background:var(--g-accent-soft)!important;border-color:var(--g-line)!important;color:var(--g-accent)!important}
+html[data-sz-palette] .cp-chip.is-on,html[data-sz-palette] .cp-tabs button.is-on,html[data-sz-palette] .sz-quiz-all,html[data-sz-palette] .sz-camp-badge{background:var(--g-accent)!important;border-color:var(--g-accent)!important;color:var(--g-accent-ink)!important}
+html[data-sz-palette] #sz-prayer{border-radius:var(--p-card-radius)!important;box-shadow:var(--g-shadow)!important}
+html[data-sz-palette] #sz-prayer strong,html[data-sz-palette] #sz-prayer span{color:var(--g-accent-ink)!important;opacity:1!important}
+html[data-sz-palette] #sz-daily-card .d-ic{background:var(--g-accent-soft)!important;color:var(--g-accent)!important}
+html[data-sz-palette] .sz-account-login,html[data-sz-palette] .sz-account-map,html[data-sz-palette] .sz-account-register,html[data-sz-palette] .sz-account-register-submit,html[data-sz-palette] .sz-account-delreq-btn{background:var(--g-accent)!important;color:var(--g-accent-ink)!important;border-color:var(--g-accent)!important}
+html[data-sz-palette="blackgold"] .sz-hdr-ic{box-shadow:0 2px 0 rgba(202,168,75,.5),0 8px 18px rgba(0,0,0,.22)!important}
+html[data-sz-palette="terracotta"] .sz-hdr-ic{box-shadow:0 5px 14px rgba(141,70,38,.20)!important}
+html[data-sz-palette="violet"] .sz-hdr-ic{box-shadow:0 5px 16px rgba(93,67,144,.20)!important}
+html[data-sz-palette="blue"] .sz-hdr-ic{box-shadow:0 5px 16px rgba(35,99,165,.20)!important}
+html[data-sz-theme="dark"][data-sz-palette] #sz-exam-count,html[data-sz-theme="dark"][data-sz-palette] .sz-exam,html[data-sz-theme="dark"][data-sz-palette] #sz-exam,html[data-sz-theme="dark"][data-sz-palette] .sz-quiz,html[data-sz-theme="dark"][data-sz-palette] .sz-subj,html[data-sz-theme="dark"][data-sz-palette] .sz-sec,html[data-sz-theme="dark"][data-sz-palette] #sz-daily-card{background:var(--g-card)!important;color:var(--g-ink)!important;border-color:var(--g-line)!important}
+html[data-sz-theme="dark"][data-sz-palette] .cp-chip,html[data-sz-theme="dark"][data-sz-palette] .sz-off-chip,html[data-sz-theme="dark"][data-sz-palette] .sz-quiz-count{background:var(--g-accent-soft)!important;border-color:var(--g-line)!important;color:var(--g-accent)!important}
+html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-ic{background:var(--g-accent-soft)!important;color:var(--g-accent)!important}
+html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:var(--g-accent)!important;color:var(--g-accent-ink)!important}
+</style>
+
+  <style id="sz-notes-disclaimer-css">
+    #sz-notes-disclaimer{box-sizing:border-box;width:100%;margin:0 0 12px;padding:11px 13px;border:1px solid var(--g-line,rgba(18,111,82,.18));border-radius:14px;background:var(--g-card,rgba(255,255,255,.75));color:var(--g-ink2,#49665b);font-size:12px;line-height:1.85;box-shadow:var(--g-shadow,0 4px 14px rgba(15,61,45,.07))}
+  </style>
+</body>
 </html>

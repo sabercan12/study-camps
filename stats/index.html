@@ -104,17 +104,19 @@ button:disabled{opacity:.6}
     </div>
 
     <div class="card">
+      <h2>تقييمات التطبيق <span class="note" id="fb2Meta"></span></h2>
+      <div id="fb2Box"></div>
+      <div class="empty hidden" id="fb2Empty">مفيش تقييمات مسجلة.</div>
+    </div>
+    <div class="card">
+      <h2>اقتراحات الطلاب <span class="note" id="ideasMeta"></span></h2>
+      <div id="ideasBox"></div>
+      <div class="empty hidden" id="ideasEmpty">مفيش اقتراحات مسجلة.</div>
+    </div>
+    <div class="card">
       <h2>نوع الجهاز والبلد <span class="note">زيارات النهاردة</span></h2>
       <div class="bars" id="devBars"></div>
       <div class="empty hidden" id="devEmpty">مفيش زيارات مسجّلة النهاردة.</div>
-    </div>
-
-    <div class="card" id="notesCard">
-      <h2>الملاحظات والاقتراحات <span class="note" id="ntMeta"></span></h2>
-      <div class="bars" id="fbBars"></div>
-      <div class="empty hidden" id="fbEmpty">مفيش تقييمات جديدة.</div>
-      <div style="margin-top:10px" id="ideaBox"></div>
-      <div class="empty hidden" id="ideaEmpty">مفيش اقتراحات.</div>
     </div>
 
     <div class="card" id="delreqCard">
@@ -185,6 +187,14 @@ button:disabled{opacity:.6}
 
   function showApp(){ $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
 
+  function textLine(parent,cls,text){var e=document.createElement('div');if(cls)e.className=cls;e.textContent=text||'';parent.appendChild(e);return e;}
+  function renderPrivateItems(d){
+    var f=d.fb2||{},q=d.ideas||{},fs=Array.isArray(f.items)?f.items.slice(0,50):[],qs=Array.isArray(q.items)?q.items.slice(0,50):[];
+    $('fb2Meta').textContent=num(f.count||0)+' رد';$('ideasMeta').textContent=num(q.count||0)+' اقتراح';
+    var fb=$('fb2Box');fb.textContent='';fs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.choice||'تقييم'));if(r.comment)textLine(el,'b',String(r.comment));textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));fb.appendChild(el)});$('fb2Empty').classList.toggle('hidden',fs.length>0);
+    var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
+  }
+
   function render(d){
     $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
     var t = d.totals || {};
@@ -235,29 +245,6 @@ button:disabled{opacity:.6}
     });
     $('devEmpty').classList.toggle('hidden', all.length > 0);
 
-    var f2 = d.fb2 || {}, id2 = d.ideas || {};
-    var fits = f2.items || [], iits = id2.items || [];
-    $('ntMeta').textContent = num(f2.count || 0) + ' تقييم · ' + num(id2.count || 0) + ' اقتراح';
-    var ch = {};
-    fits.forEach(function(r){ ch[r.choice] = (ch[r.choice] || 0) + 1; });
-    var ck = Object.keys(ch), cmx = 1;
-    ck.forEach(function(k){ cmx = Math.max(cmx, ch[k]); });
-    var fbb = $('fbBars'); fbb.innerHTML = '';
-    ck.forEach(function(k){
-      var el = document.createElement('div'); el.className = 'bar';
-      el.innerHTML = '<span>' + k + '</span><span class="track"><span class="fill" style="width:' + Math.round(ch[k] / cmx * 100) + '%"></span></span><span class="note">' + num(ch[k]) + '</span>';
-      fbb.appendChild(el);
-    });
-    $('fbEmpty').classList.toggle('hidden', ck.length > 0);
-    var withText = fits.filter(function(r){ return String(r.comment || '').trim(); }).slice(0, 4);
-    $('ideaBox').innerHTML = withText.map(function(r){
-      return '<div class="notice"><div class="b">' + String(r.comment).replace(/</g, '&lt;') + '</div><div class="d">' + String(r.choice) + ' · ' + when(r.at) + (r.build ? ' · ' + r.build : '') + '</div></div>';
-    }).join('') + iits.slice(0, 6).map(function(r){
-      var who = String(r.name || '').trim() || 'بدون اسم';
-      return '<div class="notice"><div class="t">' + who.replace(/</g, '&lt;') + (r.has_code ? ' <span class="pill">ربط بكود</span>' : '') + '</div><div class="b">' + String(r.text || '').replace(/</g, '&lt;') + '</div><div class="d">' + when(r.at) + (r.build ? ' · ' + r.build : '') + '</div></div>';
-    }).join('');
-    $('ideaEmpty').classList.toggle('hidden', (withText.length + iits.length) > 0);
-
     var dl = d.delreq || {};
     $('dlMeta').textContent = num(dl.count || 0) + ' طلب';
     var items = dl.items || [];
@@ -272,16 +259,8 @@ button:disabled{opacity:.6}
     var choices = fb.by_choice || {};
     var parts = Object.keys(choices).map(function(k){ return '<span class="pill">' + k + ': ' + num(choices[k]) + '</span>'; });
     $('fbBox').innerHTML = (parts.length ? '<div class="row" style="margin-bottom:8px">' + parts.join('') + '</div>' : '') + '<div class="note">' + num(fb.comments) + ' تعليق مكتوب</div><div id="fbList" style="margin-top:8px"></div>';
-    post('/fb/list', {}, true).then(function(j){
-      var rows = (j && j.ok && j.rows) || [];
-      var out = rows.slice(-5).reverse().map(function(r){
-        var arr = Array.isArray(r.c) ? r.c : String(r.c || '').split(',');
-        var txt = String(arr[1] || '').slice(0, 200);
-        if (!txt) return '';
-        return '<div class="notice"><div class="b">' + txt.replace(/</g, '&lt;') + '</div><div class="d">' + when(r.ts || r.at) + '</div></div>';
-      }).join('');
-      var l = $('fbList'); if (l) l.innerHTML = out;
-    });
+    renderPrivateItems(d);
+
   }
 
   function loadAccounts(){
