@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>زوار معسكرات المذاكرة</title>
+<style>
+  :root{ --green:#0f5132; --teal:#17505f; --bg:#f3f7f4; --line:#d7e5dd; --muted:#5b7b6f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:#122a22;
+        font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif; }
+  .wrap{ max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+  header{ background:var(--green); color:#fff; border-radius:18px; padding:18px 18px 16px; box-shadow:0 10px 26px rgba(15,81,50,.18); }
+  header h1{ margin:0; font-size:19px; font-weight:800; }
+  header p{ margin:6px 0 0; font-size:12px; opacity:.85; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .card .k{ font-size:11.5px; color:var(--muted); font-weight:700; }
+  .card .v{ font-size:26px; font-weight:800; color:var(--teal); margin-top:6px; line-height:1; }
+  .card .v small{ font-size:12px; color:var(--muted); font-weight:700; }
+  h2{ font-size:14px; margin:20px 2px 8px; color:var(--green); }
+  table{ width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  th,td{ padding:10px 12px; font-size:12.5px; text-align:right; border-bottom:1px solid #eef4f0; }
+  th{ background:#e8f1eb; color:var(--green); font-weight:800; }
+  tr:last-child td{ border-bottom:0; }
+  .bar{ height:7px; background:#e6efe9; border-radius:99px; overflow:hidden; }
+  .bar i{ display:block; height:100%; background:var(--teal); }
+  .note{ margin-top:14px; font-size:11.5px; color:var(--muted); line-height:1.7; }
+  .err{ background:#fff3f2; border:1px solid #f3c6c2; color:#b3261e; border-radius:14px; padding:12px; font-size:12.5px; font-weight:700; margin-top:14px; display:none; }
+  .empty{ text-align:center; color:var(--muted); font-size:12.5px; padding:18px; }
+</style>
+<script>try{var t=localStorage.getItem('sz.theme.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light')}catch(e){}</script>
+<style>
+  html[data-sz-theme="dark"] body{background:#0a1a14;color:#dceee5}
+  html[data-sz-theme="dark"] header{background:linear-gradient(160deg,#123026,#0f1d18);box-shadow:0 10px 26px rgba(0,0,0,.32)}
+  html[data-sz-theme="dark"] .card,html[data-sz-theme="dark"] table{background:#12241d;border-color:#25463a;color:#dceee5}
+  html[data-sz-theme="dark"] .card .k,html[data-sz-theme="dark"] .card .v small,html[data-sz-theme="dark"] .note,html[data-sz-theme="dark"] .empty{color:#9fb5ab}
+  html[data-sz-theme="dark"] .card .v{color:#9fd0f0}
+  html[data-sz-theme="dark"] h2{color:#7ee2b8}
+  html[data-sz-theme="dark"] th{background:#203b30;color:#7ee2b8}
+  html[data-sz-theme="dark"] th,html[data-sz-theme="dark"] td{border-bottom-color:#25463a}
+  html[data-sz-theme="dark"] .bar{background:#0e201a}
+  html[data-sz-theme="dark"] .bar i{background:#7ee2b8}
+  html[data-sz-theme="dark"] .err{background:#2a1614;border-color:#5c2f2a;color:#ff8a80}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>زوار معسكرات المذاكرة</h1>
+    <p>العدّاد بيتحدّث مع كل فتح للتطبيق. الصفحة بتعرض مجاميع الزيارات بس، من غير أسماء أو أكواد أو بيانات حساب.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="k">زيارات النهاردة</div><div class="v" id="todayVisits">—</div></div>
+    <div class="card"><div class="k">إجمالي الزيارات</div><div class="v" id="total">—</div></div>
+    <div class="card"><div class="k">أجهزة فتحت التطبيق النهاردة</div><div class="v" id="todayDevices">—</div></div>
+    <div class="card"><div class="k">إجمالي الأجهزة</div><div class="v" id="people">—</div><div class="note">أجهزة، مش أشخاص</div></div>
+    <div class="card"><div class="k">موبايل / تابلت</div><div class="v" id="phone">—</div></div>
+    <div class="card"><div class="k">كمبيوتر</div><div class="v" id="desktop">—</div></div>
+  </div>
+
+  <div class="err" id="err">مش قادر أوصل لبيانات الزوار دلوقتي. جرّب تحديث الصفحة بعد شوية.</div>
+
+  <h2>إجمالي الفتحات حسب الدولة</h2>
+  <table id="ct"><thead><tr><th>الدولة</th><th>عدد الفتحات</th><th style="width:34%"></th></tr></thead><tbody></tbody></table>
+  <p class="note" id="ctRemainder" hidden>الباقي من غير تصنيف</p>
+
+  <h2>إجمالي الفتحات حسب الجهاز</h2>
+  <table id="dt"><thead><tr><th>الجهاز</th><th>عدد الفتحات</th><th style="width:34%"></th></tr></thead><tbody></tbody></table>
+  <p class="note" id="dtRemainder" hidden>الباقي من غير تصنيف</p>
+
+  <p class="note">الإحصاءات هنا مجمعة ومتاحة علنًا. لا تعرض الصفحة أسماء أو أكوادًا أو بيانات حساب. عدد الأجهزة لا يعني عدد الأشخاص.</p>
+</div>
+<script>
+  var COUNTRIES = [['EG','مصر'],['SA','السعودية'],['AE','الإمارات'],['KW','الكويت'],['QA','قطر'],['BH','البحرين'],['OM','عمان'],['JO','الأردن'],['SD','السودان'],['LY','ليبيا'],['SY','سوريا'],['IQ','العراق'],['PS','فلسطين'],['LB','لبنان'],['YE','اليمن'],['MA','المغرب'],['DZ','الجزائر'],['TN','تونس'],['TR','تركيا'],['US','أمريكا'],['GB','بريطانيا'],['DE','ألمانيا'],['FR','فرنسا'],['CA','كندا'],['AU','أستراليا'],['IN','الهند'],['PK','باكستان'],['PH','الفلبين'],['NG','نيجيريا'],['KE','كينيا']];
+  var API = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var countryNames = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var deviceNames = { phone:'موبايل', tablet:'تابلت', computer:'كمبيوتر', unknown:'غير معروف', other:'نوع آخر' };
+  COUNTRIES.forEach(function(c){ countryNames[c[0]] = c[1]; });
+  countryNames.UNKNOWN='غير معروف';countryNames.ZZ='غير معروف';countryNames.XX='غير معروف';
+  function count(v){ var n=Number(v); return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0; }
+  function validCount(v){ var n=Number(v); return Number.isFinite(n) && n >= 0; }
+  function row(label,n,max){
+    var tr=document.createElement('tr'),name=document.createElement('td'),value=document.createElement('td'),barCell=document.createElement('td'),bar=document.createElement('div'),fill=document.createElement('i');
+    name.textContent=String(label || 'غير معروف');
+    value.textContent=String(count(n));
+    bar.className='bar';
+    fill.style.width=(max ? Math.max(0,Math.min(100,Math.round(count(n)*100/max))) : 0)+'%';
+    bar.appendChild(fill);barCell.appendChild(bar);tr.appendChild(name);tr.appendChild(value);tr.appendChild(barCell);return tr;
+  }
+  function showEmpty(tbody,text){ var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.className='empty';td.textContent=text;tr.appendChild(td);tbody.appendChild(tr); }
+  function countryLabel(value){
+    var raw=String(value || '').trim();
+    var code=raw.toUpperCase();
+    if(code==='XX' || code==='UNKNOWN' || code==='ZZ') return 'غير معروف';
+    return Object.prototype.hasOwnProperty.call(countryNames,code) ? countryNames[code]+' ('+code+')' : (raw || 'غير معروف');
+  }
+  function listCountries(items){
+    return items.map(function(x){return {label:countryLabel(x && x.country),count:count(x && x.count)};})
+      .filter(function(x){return x.count>0;}).sort(function(a,b){return b.count-a.count;}).slice(0,25);
+  }
+  function listDevices(dev){
+    return Object.keys(dev).map(function(k){return {label:Object.prototype.hasOwnProperty.call(deviceNames,k)?deviceNames[k]:'نوع آخر',count:count(dev[k])};})
+      .filter(function(x){return x.count>0;}).sort(function(a,b){return b.count-a.count;});
+  }
+  function sumCountries(items){return items.reduce(function(s,x){return s+count(x && x.count);},0);}
+  function sumDevices(dev){return Object.keys(dev).reduce(function(s,k){return s+count(dev[k]);},0);}
+  function renderTable(selector,items,emptyText){
+    var tbody=document.querySelector(selector);tbody.textContent='';
+    if(!items.length){showEmpty(tbody,emptyText);return;}
+    var max=items[0].count;
+    items.forEach(function(x){tbody.appendChild(row(x.label,x.count,max));});
+  }
+  function render(d){
+    var today=d.today,total=d.total;
+    $('todayVisits').textContent=String(count(today.visits));
+    $('total').textContent=String(count(total.visits));
+    $('todayDevices').textContent=String(count(today.devices));
+    $('people').textContent=String(count(total.devices));
+    var dev=total.by_device;
+    $('phone').textContent=String(count(dev.phone)+count(dev.tablet));
+    $('desktop').textContent=String(count(dev.computer));
+    renderTable('#ct tbody',listCountries(total.by_country),'لسه مفيش زيارات مسجّلة');
+    renderTable('#dt tbody',listDevices(dev),'لسه مفيش بيانات');
+    $('ctRemainder').hidden=sumCountries(total.by_country)>=count(total.visits);
+    $('dtRemainder').hidden=sumDevices(dev)>=count(total.visits);
+  }
+  function fail(){ $('err').style.display='block'; }
+  function validPayload(d){
+    if(!d || d.ok!==true || !d.today || !d.total) return false;
+    if(!validCount(d.today.visits) || !validCount(d.today.devices) || !validCount(d.total.visits) || !validCount(d.total.devices)) return false;
+    if(!d.today.by_device || typeof d.today.by_device!=='object' || Array.isArray(d.today.by_device) || !Array.isArray(d.today.by_country)) return false;
+    if(!d.total.by_device || typeof d.total.by_device!=='object' || Array.isArray(d.total.by_device) || !Array.isArray(d.total.by_country)) return false;
+    return true;
+  }
+  fetch(API+'/stats/pub',{method:'GET',mode:'cors',cache:'no-store',headers:{'Accept':'application/json'}})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+    .then(function(d){if(!validPayload(d))throw new Error('bad payload');render(d);})
+    .catch(fail);
+
+</script>
+</body>
+</html>
