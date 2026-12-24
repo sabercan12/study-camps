@@ -66,7 +66,7 @@ button:disabled{opacity:.6}
   <div id="gate" class="gate hidden">
     <div class="card">
       <h1>إحصائيات المعسكرات</h1>
-      <div class="sub">الصفحة دي لصابر بس.</div>
+      <div class="sub">الصفحة دي للمسؤول بس.</div>
       <label for="pw">كلمة السر</label>
       <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
       <div class="err" id="gateErr"></div>
@@ -109,9 +109,17 @@ button:disabled{opacity:.6}
       <div class="empty hidden" id="devEmpty">مفيش زيارات مسجّلة النهاردة.</div>
     </div>
 
+    <div class="card" id="notesCard">
+      <h2>الملاحظات والاقتراحات <span class="note" id="ntMeta"></span></h2>
+      <div class="bars" id="fbBars"></div>
+      <div class="empty hidden" id="fbEmpty">مفيش تقييمات جديدة.</div>
+      <div style="margin-top:10px" id="ideaBox"></div>
+      <div class="empty hidden" id="ideaEmpty">مفيش اقتراحات.</div>
+    </div>
+
     <div class="card" id="delreqCard">
       <h2>طلبات حذف البيانات <span class="note" id="dlMeta"></span></h2>
-      <div class="note" style="margin-bottom:8px">الطلب بيتسجل هنا بس. الحذف نفسه يدوي من صاحب المعسكر.</div>
+      <div class="note" style="margin-bottom:8px">الطلب بيتسجل هنا بس. الحذف نفسه يدوي من المسؤول.</div>
       <div id="dlBox"></div>
       <div class="empty hidden" id="dlEmpty">مفيش طلبات حذف.</div>
     </div>
@@ -226,6 +234,29 @@ button:disabled{opacity:.6}
       db.appendChild(el);
     });
     $('devEmpty').classList.toggle('hidden', all.length > 0);
+
+    var f2 = d.fb2 || {}, id2 = d.ideas || {};
+    var fits = f2.items || [], iits = id2.items || [];
+    $('ntMeta').textContent = num(f2.count || 0) + ' تقييم · ' + num(id2.count || 0) + ' اقتراح';
+    var ch = {};
+    fits.forEach(function(r){ ch[r.choice] = (ch[r.choice] || 0) + 1; });
+    var ck = Object.keys(ch), cmx = 1;
+    ck.forEach(function(k){ cmx = Math.max(cmx, ch[k]); });
+    var fbb = $('fbBars'); fbb.innerHTML = '';
+    ck.forEach(function(k){
+      var el = document.createElement('div'); el.className = 'bar';
+      el.innerHTML = '<span>' + k + '</span><span class="track"><span class="fill" style="width:' + Math.round(ch[k] / cmx * 100) + '%"></span></span><span class="note">' + num(ch[k]) + '</span>';
+      fbb.appendChild(el);
+    });
+    $('fbEmpty').classList.toggle('hidden', ck.length > 0);
+    var withText = fits.filter(function(r){ return String(r.comment || '').trim(); }).slice(0, 4);
+    $('ideaBox').innerHTML = withText.map(function(r){
+      return '<div class="notice"><div class="b">' + String(r.comment).replace(/</g, '&lt;') + '</div><div class="d">' + String(r.choice) + ' · ' + when(r.at) + (r.build ? ' · ' + r.build : '') + '</div></div>';
+    }).join('') + iits.slice(0, 6).map(function(r){
+      var who = String(r.name || '').trim() || 'بدون اسم';
+      return '<div class="notice"><div class="t">' + who.replace(/</g, '&lt;') + (r.has_code ? ' <span class="pill">ربط بكود</span>' : '') + '</div><div class="b">' + String(r.text || '').replace(/</g, '&lt;') + '</div><div class="d">' + when(r.at) + (r.build ? ' · ' + r.build : '') + '</div></div>';
+    }).join('');
+    $('ideaEmpty').classList.toggle('hidden', (withText.length + iits.length) > 0);
 
     var dl = d.delreq || {};
     $('dlMeta').textContent = num(dl.count || 0) + ' طلب';
