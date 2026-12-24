@@ -29,11 +29,39 @@
   function devId(){var v='';try{v=localStorage.getItem(DEV)||''}catch(e){}if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(DEV,v)}catch(e){}}return String(v).slice(0,64)}
   function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
   function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){j.__status=r.status;return j})})}
+  /* الأحداث بتتجمع في الذاكرة وتتبعت في طلب واحد كل دقيقة أو لما توصل ١٢ حدث،
+     وأي حدث فاضل بيتبعت بـsendBeacon وقت إغلاق الصفحة. الكتابة على السيرفر
+     بتبقى واحدة لكل نوع عدّاد بدل كتابة لكل حدث. لو أي حاجة فشلت، الصفحة تكمل. */
+  var EVQ=[], EVT=null, EV_MAX=12, EV_MS=60000;
   function sendEvent(kind,extra){
-    var body={kind:kind,device:devId(),device_type:devType(),build:BUILD},k;
-    extra=extra||{};for(k in extra)if(Object.prototype.hasOwnProperty.call(extra,k))body[k]=extra[k];
-    try{var p=fetch(AUTH+'/ev',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});if(p&&p.catch)p.catch(function(){});}catch(e){}
+    try{
+      EVQ.push({kind:kind,extra:extra||{}});
+      if(EVQ.length>=EV_MAX) flushEvents(false);
+      else if(!EVT) EVT=setTimeout(function(){flushEvents(false)},EV_MS);
+    }catch(e){}
   }
+  function flushEvents(beacon){
+    try{
+      if(!EVT){}else{clearTimeout(EVT);EVT=null;}
+      if(!EVQ.length)return;
+      var list=EVQ.slice(0);EVQ=[];
+      var evs=[],i,o,k;
+      for(i=0;i<list.length;i++){
+        o={kind:list[i].kind,device:devId(),device_type:devType(),build:BUILD};
+        var ex=list[i].extra||{};
+        for(k in ex)if(Object.prototype.hasOwnProperty.call(ex,k))o[k]=ex[k];
+        evs.push(o);
+      }
+      var body=JSON.stringify({events:evs});
+      if(beacon&&navigator.sendBeacon){
+        try{var ok=navigator.sendBeacon(AUTH+'/ev/batch',new Blob([body],{type:'application/json'}));if(ok)return;}catch(e){}
+      }
+      var p=fetch(AUTH+'/ev/batch',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body});
+      if(p&&p.catch)p.catch(function(){});
+    }catch(e){}
+  }
+  try{window.addEventListener('pagehide',function(){flushEvents(true)});}catch(e){}
+  try{document.addEventListener('visibilitychange',function(){if(document.hidden)flushEvents(true)});}catch(e){}
   function recordVisit(){
     var now=new Date(),day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),key='camps3.ev.visit.'+day,seen=false;
     try{seen=localStorage.getItem(key)==='1';if(!seen)localStorage.setItem(key,'1')}catch(e){}
