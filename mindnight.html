@@ -11,7 +11,7 @@ html[data-sz-theme="dark"]{--bg:#08150f;--ink:#eaf7f0;--dim:#9db8ac;--line:#1d3a
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
 #top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;
   background:linear-gradient(180deg,var(--bg) 60%,transparent);font-size:12px}
-#top .t{font-weight:800;font-size:13px;color:var(--brand)}
+#top .t{font-weight:800;font-size:13px;color:var(--brand);max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #top .hint{color:var(--dim);font-size:11px;margin-left:auto}
 #top button{font-family:inherit;font-size:13px;font-weight:800;width:32px;height:32px;border-radius:9px;
   border:1px solid var(--line);background:var(--node);color:var(--ink)}
@@ -134,7 +134,10 @@ text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
   document.getElementById('zr').onclick=fit;
   document.getElementById('stage').addEventListener('dblclick',fitAll);
   fetch('./assets/mindnight-'+(qs('s')||'ethics')+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-    D=d; document.getElementById('ttl').textContent=d.center.replace(/_/g,' '); build();
+    D=d; document.getElementById('ttl').textContent=d.center.replace(/_/g,' ');
+    /* الخريطة العربية بتقلب الشريط العلوي عشان العنوان يبقى على اليمين */
+    try{ document.getElementById('top').style.direction = isAr(d.center)?'rtl':'ltr'; }catch(e){}
+    build();
   });
 })();
 </script>
