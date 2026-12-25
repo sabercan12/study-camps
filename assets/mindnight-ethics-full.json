@@ -3,6 +3,374 @@
  "title": "Ethics — Full Mind Map (NUR111)",
  "pages": [
   {
+   "lec": 11,
+   "part": 1,
+   "title": "Informed Consent — What It Is",
+   "sub": "The most tested topic: consent as a process, not a signature",
+   "branches": [
+    {
+     "h": "Definitions",
+     "items": [
+      "Consent: permission, approval or assent",
+      "Informed consent: a process of communication that leads to agreement for care, treatment or services",
+      "Consent given with knowledge of the procedure, its risks, benefits and the alternatives",
+      "AMA: communication between patient and providers that results in the patient authorising a specific intervention"
+     ]
+    },
+    {
+     "h": "Consent and the law",
+     "items": [
+      "Touching a person without consent is battery",
+      "Putting a person in fear of being touched without consent is assault",
+      "Every patient has the right to information and to ask questions before procedures"
+     ]
+    },
+    {
+     "h": "What the patient must know",
+     "items": [
+      "The diagnosis, its nature and purpose",
+      "Risks and benefits of the procedure",
+      "Alternatives, with their risks and benefits",
+      "Risks and benefits of not receiving the treatment"
+     ]
+    }
+   ],
+   "no": 1
+  },
+  {
+   "lec": 11,
+   "part": 2,
+   "title": "Informed Consent — Requirements and Forms",
+   "sub": "Who can consent, and when consent is implied or written",
+   "branches": [
+    {
+     "h": "Requirements for valid consent",
+     "items": [
+      "The patient knows the diagnosis, nature, purpose, risks, benefits, alternatives and the risk of no treatment",
+      "Mentally and physically competent, and legally an adult",
+      "Given voluntarily, with all questions answered",
+      "The person signing can understand the information and communicate it back"
+     ]
+    },
+    {
+     "h": "Types of consent",
+     "items": [
+      "Implied consent: given by complying with the nurse's instructions; enough for most nursing care",
+      "Deck example: the nurse prepares a TB skin test and the patient holds out an arm",
+      "Written consent: required for invasive procedures, surgery, blood transfusion and anaesthesia",
+      "Consent covers treatment, dissemination of information, and specific procedures"
+     ]
+    },
+    {
+     "h": "The patient's side",
+     "items": [
+      "Know what is going to happen and what part of the body is affected",
+      "Know the risks and alternatives and who will be involved",
+      "Have the forms in advance, a medical representative and copies"
+     ]
+    }
+   ],
+   "no": 2
+  },
+  {
+   "lec": 7,
+   "part": 1,
+   "title": "The Nurse's Rights",
+   "sub": "What a right is and the rights of the nurse at work",
+   "branches": [
+    {
+     "h": "A right",
+     "items": [
+      "A right is a property of the individual that should be protected: dignity, fairness, freedom",
+      "Nurses are the backbone of the health team, so protecting their rights maximises what they give society",
+      "The code of ethics is the other side: it states the nurse's responsibilities"
+     ]
+    },
+    {
+     "h": "The nurse's rights",
+     "items": [
+      "Practise in environments that allow acting within professional standards and legal scope",
+      "A work environment that supports ethical practice and is safe for nurse and patients",
+      "Advocate freely and openly for self and patients without fear of firing",
+      "Fair payment matching knowledge, experience and responsibilities",
+      "Negotiate employment conditions, individually or collectively",
+      "Not to be abused by other team members; to refuse an assignment felt unsafe, such as patient overload"
+     ]
+    }
+   ],
+   "no": 3
+  },
+  {
+   "lec": 7,
+   "part": 2,
+   "title": "The Nurse's Responsibilities",
+   "sub": "Duty, and the penalty for failing it",
+   "branches": [
+    {
+     "h": "Responsibility",
+     "items": [
+      "A duty or obligation to complete a task that one must fulfil, with a penalty for failure",
+      "Every profession has a code of ethics that outlines ethical responsibilities",
+      "Codes differ by field but share honesty and not harming others; nursing codes focus on professional behavior"
+     ]
+    },
+    {
+     "h": "General responsibilities",
+     "items": [
+      "Promote and restore health, prevent illness and protect the people entrusted to care",
+      "Work to alleviate suffering of individuals, families, groups and communities",
+      "This general duty is the frame inside which every specific task sits"
+     ]
+    },
+    {
+     "h": "Specific responsibilities",
+     "items": [
+      "Use the nursing process to deliver comprehensive care",
+      "Orient the client to the ward and daily routine; complete treatment and procedures",
+      "Ensure patients understand and are involved in their plan; maintain a safe environment",
+      "Safe storage of the client's valuables",
+      "Maintain oral and written communication that supports team work"
+     ]
+    }
+   ],
+   "no": 4
+  },
+  {
+   "lec": 8,
+   "part": 1,
+   "title": "Patient Rights",
+   "sub": "A right for the patient is a duty for the nurse",
+   "branches": [
+    {
+     "h": "The frame",
+     "items": [
+      "Lecture 1 lists, among the reasons to study ethics, clarifying patient rights and responsibilities",
+      "If nurses' and patients' rights are not acknowledged, conflict follows",
+      "A right for the patient is a duty for the nurse: dignity, information, privacy, advocacy"
+     ]
+    },
+    {
+     "h": "Patient rights in practice",
+     "items": [
+      "Care unrestricted by nationality, race, color, age, sex, politics, religion or social status",
+      "The nurse respects the patient's values, customs and spiritual beliefs",
+      "Privacy maintained during therapeutic and diagnostic procedures",
+      "The dying patient keeps dignity, information and participation until the end",
+      "The national code states the right of acceptance or refusal during procedures or research"
+     ]
+    }
+   ],
+   "no": 5
+  },
+  {
+   "lec": 8,
+   "part": 2,
+   "title": "Patient Responsibilities",
+   "sub": "Participation is what makes daily nursing possible",
+   "branches": [
+    {
+     "h": "Participation",
+     "items": [
+      "What the course asks of the patient: understanding, consenting, cooperating and respecting the care setting",
+      "The patient's part is to ask, state concerns and say what he understands so misunderstanding is caught early",
+      "Cooperating with care is the simplest responsibility, and it makes daily nursing possible"
+     ]
+    },
+    {
+     "h": "Refusal",
+     "items": [
+      "A refusal does not cancel the nurse's duty of care",
+      "The duty shifts to informing, documenting and continuing the rest of the care",
+      "Patients are a vulnerable group with different values and cultures, which is why advocacy is needed"
+     ]
+    }
+   ],
+   "no": 6
+  },
+  {
+   "lec": 9,
+   "part": 1,
+   "title": "The Ethical Dilemma",
+   "sub": "Competing principles with no obvious answer",
+   "branches": [
+    {
+     "h": "Definition",
+     "items": [
+      "A situation involving competing ethical principles that appears to have no satisfactory solution",
+      "The word that matters is 'appears': a conflict of principles, not a lack of knowledge",
+      "Decisions are complex because they mix values, risks, benefits and harms",
+      "The deck's question: to whom do I have a duty? Self, family, friends, workers, future generations"
+     ]
+    },
+    {
+     "h": "Resolving it",
+     "items": [
+      "The answer is never 'both are right'",
+      "It is a justified ranking of principles, with the reason written down"
+     ]
+    }
+   ],
+   "no": 7
+  },
+  {
+   "lec": 9,
+   "part": 2,
+   "title": "Dilemma Cases from the Deck",
+   "sub": "How the ranking works on real cases",
+   "branches": [
+    {
+     "h": "Vaccine case",
+     "items": [
+      "A physician protects an infant from tetanus by giving the vaccine (beneficence)",
+      "The injection causes pain and possible side effects and infection (non-maleficence)",
+      "Beneficence is ranked above non-maleficence: a small accepted harm justified to prevent a bigger one"
+     ]
+    },
+    {
+     "h": "Refusing chemotherapy",
+     "items": [
+      "A 57-year-old man with pancreatic cancer refuses chemotherapy after being told the side effects",
+      "Conflict: autonomy (right to refuse) versus beneficence (the physician's intention to save life)",
+      "Autonomy is ranked above beneficence in a competent adult's refusal"
+     ]
+    },
+    {
+     "h": "Pregnant woman after an accident",
+     "items": [
+      "A 25-year-old pregnant woman with internal bleeding refuses transfusion and surgery, fearing infection",
+      "Conflict: respect her decision versus transfusing to save her life and the fetus",
+      "The dilemma is harder because two lives sit on the autonomy side of the scale"
+     ]
+    }
+   ],
+   "no": 8
+  },
+  {
+   "lec": 10,
+   "part": 1,
+   "title": "Ethical Decision Making",
+   "sub": "When a decision counts as ethical",
+   "branches": [
+    {
+     "h": "Decisions in general",
+     "items": [
+      "Routine decisions: what to wear, whether to go to work",
+      "Harder ones: choosing a faculty or a marriage",
+      "The most complex are ethical: abortion, or when to discontinue life support",
+      "They are weighed inside personal, societal, cultural and professional values"
+     ]
+    },
+    {
+     "h": "Four tests of an ethical decision",
+     "items": [
+      "Made by a person who has the power to implement it",
+      "Made for a good and proper purpose",
+      "Alternatives based on evidence",
+      "Realistic and practical"
+     ]
+    }
+   ],
+   "no": 9
+  },
+  {
+   "lec": 10,
+   "part": 2,
+   "title": "The Nurse's Role in the Process",
+   "sub": "Facilitator, advocate, and the seven steps",
+   "branches": [
+    {
+     "h": "Roles in the process",
+     "items": [
+      "Facilitator and organizer: makes the process possible and keeps it moving",
+      "Agitator and advocate: pushes for the patient's rights and speaks when the patient cannot",
+      "Promoting justice and being accountable for the process and outcome",
+      "Maintaining privacy and dignity; acting as clarifier and educator"
+     ]
+    },
+    {
+     "h": "Working the steps",
+     "items": [
+      "Ask whether the situation damages someone or a group",
+      "Ask whether the choice is between good and bad, or between two 'good' or two 'bad'",
+      "Ask whether an important principle, law or policy is being abused",
+      "Ask which consequences should be avoided if the action is taken",
+      "Gather information on which rights are rejected and to what degree; measure the harm",
+      "Define which principles are in conflict before ranking them",
+      "Generate alternatives, then weigh each by most good and least harm"
+     ]
+    }
+   ],
+   "no": 10
+  },
+  {
+   "lec": 12,
+   "part": 1,
+   "title": "Ethical Issues in Nursing",
+   "sub": "Nurse and patient, colleagues, physician, employer",
+   "branches": [
+    {
+     "h": "The framing question",
+     "items": [
+      "The nurse is constrained by the hospital that employs her, the physician she works with, the client she cares for and the profession she belongs to",
+      "To what extent can she be her own person?"
+     ]
+    },
+    {
+     "h": "Nurse and patient",
+     "items": [
+      "The most important issues are confidentiality and advocacy",
+      "Information may be disclosed with the patient's consent",
+      "Without consent when required by law or court order",
+      "Without consent when necessary in the public interest, such as the spread of epidemic disease"
+     ]
+    },
+    {
+     "h": "Advocacy",
+     "items": [
+      "Advocacy: providing help in which the advocate fights to get the other's rights",
+      "Patients are vulnerable because of different values, beliefs and cultures",
+      "Advocacy increases the quality of care"
+     ]
+    }
+   ],
+   "no": 11
+  },
+  {
+   "lec": 12,
+   "part": 2,
+   "title": "Nurse, Physician, Colleagues and Employer",
+   "sub": "Autonomy and the tension inside the team",
+   "branches": [
+    {
+     "h": "Nurse and physician",
+     "items": [
+      "A working relationship, largely characterised by social and professional inequality",
+      "The most important ethical issue between them is nursing autonomy",
+      "Nursing autonomy: the ability to make independent decisions and the freedom to act on professional knowledge",
+      "Impact: clarifies and develops the profession, increases nurse satisfaction, improves patient outcomes"
+     ]
+    },
+    {
+     "h": "Nurse and colleagues",
+     "items": [
+      "The most important issue is tension between nurses",
+      "Cause 1: nurses work closely together, so practices overlap and affect each other",
+      "Cause 2: most nurses supervise or are supervised, which gives tension a chance to occur",
+      "The remedy is the same as the cause: clear supervision and communication about who decides what"
+     ]
+    },
+    {
+     "h": "Nurse and employer",
+     "items": [
+      "The employer has the authority to hire and fire",
+      "The relationship is based on a contract",
+      "It is a formal relationship, not a friendly one"
+     ]
+    }
+   ],
+   "no": 12
+  },
+  {
    "lec": 1,
    "part": 1,
    "title": "Introduction to Ethics and Professional Practice",
@@ -34,7 +402,8 @@
       "Values: ideals, beliefs and qualities highly prized by a person, group or society"
      ]
     }
-   ]
+   ],
+   "no": 13
   },
   {
    "lec": 1,
@@ -75,7 +444,8 @@
       "Socializing influences: community, role models and experience"
      ]
     }
-   ]
+   ],
+   "no": 14
   },
   {
    "lec": 2,
@@ -119,7 +489,8 @@
       "It builds trust and makes informed consent real"
      ]
     }
-   ]
+   ],
+   "no": 15
   },
   {
    "lec": 2,
@@ -154,7 +525,8 @@
       "Close curtains and doors before examination; privacy protects the body, confidentiality protects data"
      ]
     }
-   ]
+   ],
+   "no": 16
   },
   {
    "lec": 3,
@@ -198,7 +570,8 @@
       "8: collaborate to protect human rights and reduce health disparities"
      ]
     }
-   ]
+   ],
+   "no": 17
   },
   {
    "lec": 3,
@@ -239,7 +612,8 @@
       "Responsibility: reliability and dependability in carrying out professional duties"
      ]
     }
-   ]
+   ],
+   "no": 18
   },
   {
    "lec": 4,
@@ -283,7 +657,8 @@
       "Give the patient a means of measuring the quality of care"
      ]
     }
-   ]
+   ],
+   "no": 19
   },
   {
    "lec": 4,
@@ -323,7 +698,8 @@
       "If a task is outside your competence the standard is to refuse and refer, not improvise"
      ]
     }
-   ]
+   ],
+   "no": 20
   },
   {
    "lec": 5,
@@ -365,7 +741,8 @@
       "Full treatment of both is in lecture 6"
      ]
     }
-   ]
+   ],
+   "no": 21
   },
   {
    "lec": 5,
@@ -407,7 +784,8 @@
       "The dying patient keeps the right to dignity, information and participation until the end"
      ]
     }
-   ]
+   ],
+   "no": 22
   },
   {
    "lec": 6,
@@ -443,7 +821,8 @@
       "Excessively long shifts and fatigue; work overload and inadequate supervision"
      ]
     }
-   ]
+   ],
+   "no": 23
   },
   {
    "lec": 6,
@@ -486,7 +865,8 @@
       "Decision maker, standards of care and the patient: know who decides, follow standards, get consent, check ID, count sponges and instruments"
      ]
     }
-   ]
+   ],
+   "no": 24
   }
  ]
 }
