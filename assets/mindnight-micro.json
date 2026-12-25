@@ -5,130 +5,145 @@
  "branches": [
   {
    "n": 1,
-   "title": "What Is Microbiology?",
+   "title": "1. What Is Microbiology?",
    "items": [
-    "Aristotle",
-    "Paul Ehrlich",
-    "Hans Christian Gram",
-    "Joseph Lister",
-    "Chitin"
+    "Microbiology: minute living organisms",
+    "Leeuwenhoek: first saw them, 1674",
+    "Aristotle: spontaneous generation",
+    "Abbe: oil immersion lens",
+    "Pasteur: pasteurization",
+    "Koch: tubercle bacilli"
    ]
   },
   {
    "n": 2,
-   "title": "Structure of the Bacterial Cell",
+   "title": "2. Structure of the Bacterial Cell",
    "items": [
-    "Flagellin",
-    "Lophotrichous",
-    "Protein synthesis",
-    "Tetrapeptides",
-    "D-alanine racemase and ligase"
+    "Glycocalyx organized: capsule",
+    "Capsule: protects from phagocytosis",
+    "Capsulated pneumococcus: the virulent strain",
+    "Flagella protein: flagellin",
+    "Lophotrichous: tuft at one pole",
+    "Pili: longer, one or two, conjugation"
    ]
   },
   {
    "n": 3,
-   "title": "Inside the Cell Wall",
+   "title": "3. Inside the Cell Wall",
    "items": [
+    "Plasma membrane: inside the cell wall",
+    "Integral proteins go through the membrane",
     "Selective permeability",
-    "Streptomycin and gentamycin",
-    "Erythromycin and chloramphenicol"
+    "Nucleoid: single circular DNA",
+    "Ribosome: rRNA, site of protein synthesis",
+    "Prokaryotic ribosome: 70S (50S + 30S)"
    ]
   },
   {
    "n": 4,
-   "title": "Immunology 1",
+   "title": "4. Immunology 1",
    "items": [
-    "Exemption",
-    "Lysozyme",
-    "C-reactive protein (CRP)",
-    "Antigen presenting cells (APC)"
+    "Immunity from Latin immunis: exemption",
+    "Innate: non-specific defence",
+    "Tears: lysozyme",
+    "C-reactive protein: bactericidal",
+    "Phagocytosis: chemotaxis → recognition → binding → engulfing",
+    "Antigen presentation links to acquired immunity"
    ]
   },
   {
    "n": 5,
-   "title": "Immunology 2",
+   "title": "5. Immunology 2",
    "items": [
-    "Pooled normal human immunoglobulins",
-    "Hashimoto thyroiditis",
-    "Histamine, bradykinin and serotonin"
+    "Primary response: slow, 10–15 days",
+    "Passive immunity: immediate, used for treatment",
+    "Live vaccine: not for the immunocompromised",
+    "Sequestered antigens: cornea",
+    "Hashimoto thyroiditis: organ-specific autoimmune"
    ]
   },
   {
    "n": 6,
-   "title": "Chain of Infection + G+ve Bacteria",
+   "title": "6. Chain of Infection and G+ve Bacteria",
    "items": [
     "Six links: agent → reservoir → exit → transmission → entry → host",
-    "Break any one link stops infection",
+    "Breaking any one link stops infection",
     "Virulence: severity of infection",
+    "Invasiveness vs toxigenicity",
     "Exotoxins: secreted, heat labile",
-    "Endotoxins: cell wall, heat stable",
-    "Contact: most common in hospitals"
+    "Endotoxins: from the cell wall"
    ]
   },
   {
    "n": 7,
-   "title": "Gram-Negative Bacteria",
+   "title": "7. Gram-Negative Bacteria",
    "items": [
-    "Klebsiella",
-    "Proteus",
-    "Neisseria meningitidis",
-    "High urease activity",
-    "BCG against tuberculosis"
+    "Enterobacteriaceae and non-Enterobacteriaceae",
+    "Classified by lactose fermentation",
+    "Klebsiella: lactose fermenter",
+    "Proteus: non-lactose fermenter",
+    "Gonococcus: sexual contact and birth",
+    "Meningococcus: meningitis, capsule"
    ]
   },
   {
    "n": 8,
-   "title": "Virology",
+   "title": "8. Virology",
    "items": [
     "Rabies: zoonotic",
-    "Enteric: rotavirus, polio, hepatitis A",
-    "Influenza: inactivated, yearly",
-    "MMR: live attenuated, 15 months",
-    "COVID-19: SARS-CoV-2, RNA",
-    "RT-PCR: most sensitive test"
+    "Enteric: rotavirus, poliovirus, hepatitis A",
+    "Influenza: inactivated, every year",
+    "MMR: live attenuated at 15 months",
+    "Rubella: worst in the first trimester",
+    "SARS-CoV-2: enveloped RNA virus"
    ]
   },
   {
    "n": 9,
-   "title": "Antibiotics, Resistance and Sterilization",
+   "title": "9. Antibiotics, Resistance and Sterilization",
    "items": [
-    "Glutaraldehyde",
-    "Streptomyces sp."
+    "Disinfectant: non-living surfaces",
+    "Antiseptic: living tissue",
+    "AMR: resistance to antimicrobials",
+    "Alcohol: effective at 60–90%",
+    "Methanol 10 mL: permanent blindness",
+    "Glutaraldehyde: sterilization of equipment"
    ]
   },
   {
    "n": 10,
-   "title": "Sterilization",
+   "title": "10. Sterilization",
    "items": [
-    "Sterile or non-sterile: no in-between",
-    "Autoclave: 121°C, 20 minutes",
-    "Dry heat: glass and metals only",
-    "Incineration: infectious loops, scissors",
-    "Gamma radiation: physical method",
-    "Moist heat at normal pressure: ≤100°C"
+    "Freeing an article from all living organisms",
+    "Sterility is absolute: sterile or non-sterile",
+    "Physical methods: no residue left",
+    "Gamma rays, beta particles, UV",
+    "Incineration: loops and scissors",
+    "Autoclave: 121°C for 20 minutes"
    ]
   },
   {
    "n": 11,
-   "title": "Healthcare-Associated Infections",
+   "title": "11. Healthcare-Associated Infections",
    "items": [
-    "Neonates and premature infants",
-    "Indwelling urinary catheters",
-    "Proteus mirabilis",
-    "Candida albicans",
-    "E. coli"
+    "Not present at admission",
+    "Subclinical: no symptoms",
+    "Colonization: growth without invasion",
+    "MRSA carrier: a potential source",
+    "Antibiotic use: selection pressure",
+    "Neonates: highest risk"
    ]
   },
   {
    "n": 12,
-   "title": "Sampling",
+   "title": "12. Sampling",
    "items": [
     "Two identifiers: name and date of birth",
     "Collect before antimicrobials",
     "Sterile container or transport media",
+    "Aseptic technique: isolate the true pathogen",
     "Label at the bedside",
-    "Blood culture: aerobic + anaerobic",
-    "Never refrigerate blood culture"
+    "Blood culture: aerobic and anaerobic"
    ]
   }
  ]

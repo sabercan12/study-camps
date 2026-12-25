@@ -1,120 +1,259 @@
 {
  "subject": "anatomy",
  "center": "ANATOMY",
- "sub": "12 sections · exam night",
+ "sub": "23 sections · exam night",
  "branches": [
   {
    "n": 1,
-   "title": "Skeletal System",
+   "title": "Bone Types and Structure",
    "items": [
-    "Bone types",
-    "Skeletal functions",
-    "Cartilage",
-    "Fascia",
-    "Skin"
+    "Long bone: femur",
+    "Short bone: carpal",
+    "Shaft: diaphysis",
+    "Ends: epiphysis",
+    "Epiphyseal plate: growing bone",
+    "Hyaline cartilage covers articular surface"
    ]
   },
   {
    "n": 2,
-   "title": "Anatomical Terminology",
+   "title": "Skeletal Functions",
    "items": [
-    "Anatomical terms",
-    "Body planes and positions"
+    "Bone marrow: forms blood elements",
+    "Axial skeleton: skull, mandible, hyoid",
+    "Appendicular skeleton: upper and lower limbs",
+    "Humerus: appendicular"
    ]
   },
   {
    "n": 3,
-   "title": "Thorax and Skull",
+   "title": "Cartilage and Fascia",
    "items": [
-    "Thoracic cage",
-    "Ribs",
-    "Skull",
-    "Skull: norma lateralis"
+    "Hyaline: articular surfaces",
+    "Yellow elastic fibrocartilage: nose tip, ear auricle",
+    "Fascia: connective tissue under the skin",
+    "Superficial fascia: contains fat"
    ]
   },
   {
    "n": 4,
-   "title": "Spine and Joints",
+   "title": "Skin and Appendages",
    "items": [
-    "Vertebral column: regions and curvatures",
-    "Vertebrae count",
-    "Fibrous joints",
-    "Cartilaginous joints",
-    "Synovial joints",
-    "Joint movements"
+    "Epidermal ridges: palms and soles",
+    "Dermis: collagen and elastic fibers",
+    "Arrector pili: hair follicle to dermis",
+    "Nails: develop from epidermis"
    ]
   },
   {
    "n": 5,
-   "title": "Muscular System",
+   "title": "Anatomical Terms and Planes",
    "items": [
-    "Muscle tissue",
-    "Diaphragm"
+    "Distal: away from the root of the limb",
+    "Superficial: towards the surface",
+    "Median (sagittal): equal right and left halves",
+    "Coronal: anterior and posterior parts",
+    "Horizontal: superior and inferior parts"
    ]
   },
   {
    "n": 6,
-   "title": "Digestive System",
+   "title": "Thoracic Cage and Ribs",
    "items": [
-    "Oral cavity",
-    "Tongue",
-    "Salivary glands",
-    "Pharynx",
-    "Esophagus and stomach",
-    "Small and large intestine"
+    "Sternal angle: manubrium and body",
+    "Xiphoid process: most inferior",
+    "12 pairs of ribs",
+    "True ribs: upper 7 pairs",
+    "False ribs: lower 5 pairs",
+    "Floating ribs: 11 and 12"
    ]
   },
   {
    "n": 7,
-   "title": "Liver and Pancreas",
+   "title": "Skull",
    "items": [
-    "Liver and gallbladder",
-    "Pancreas"
+    "Anterior fontanelle: ossifies at 18 months",
+    "Posterior fontanelle: 3 months",
+    "Occipital bone: back of the skull",
+    "Norma lateralis: side view",
+    "Mandible: lower jaw"
    ]
   },
   {
    "n": 8,
-   "title": "Cardiovascular System",
+   "title": "Vertebral Column",
    "items": [
-    "Heart: parts and valves",
-    "Blood flow through the heart",
-    "Circulations and aorta",
-    "Body arteries",
-    "Carotid artery and veins",
-    "Cardiac conducting system"
+    "Cervical: 7",
+    "Thoracic: 12",
+    "Lumbar: 5",
+    "Sacrum: 5 fused vertebrae",
+    "Coccyx: 3 (±1) fused vertebrae"
    ]
   },
   {
    "n": 9,
-   "title": "Respiratory System",
+   "title": "Joints",
    "items": [
-    "Nose and nasal cavities",
-    "Larynx and trachea",
-    "Lungs"
+    "Three main types",
+    "Fibrous: fixed, e.g. coronal suture",
+    "Cartilaginous: hyaline plate between epiphysis and diaphysis",
+    "Synovial: freely mobile, mostly in limbs",
+    "Gomphosis: tooth and alveolar bone"
    ]
   },
   {
    "n": 10,
-   "title": "Urinary System",
+   "title": "Synovial Joint Structure",
    "items": [
-    "Kidneys and ureter"
+    "Articular surfaces: hyaline cartilage",
+    "Cavity: synovial fluid",
+    "Fluid: lubrication, less erosion",
+    "Articular disc: fibrocartilage",
+    "Capsule: strong, supported by ligaments"
    ]
   },
   {
    "n": 11,
-   "title": "Endocrine System",
+   "title": "Joint Movements",
    "items": [
-    "Endocrine glands"
+    "Rotation: around a vertical axis",
+    "Medial and lateral rotation: towards and away from midline",
+    "Circumduction: all movements, circular",
+    "Opposition: thumb touches the other fingers",
+    "Supination and pronation: forearm",
+    "Inversion and eversion: sole of the foot"
    ]
   },
   {
    "n": 12,
+   "title": "Muscle Tissue and Diaphragm",
+   "items": [
+    "Skeletal: voluntary, striated",
+    "Smooth: spindle-shaped, single nucleus",
+    "Cardiac: branched, fused, single nucleus",
+    "Right dome higher: liver underneath",
+    "Aortic opening: aorta, thoracic duct, azygos vein"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Mouth, Tongue and Teeth",
+   "items": [
+    "Vestibule: teeth and gums inside, lips and cheeks outside",
+    "Hard palate: anterior roof of the mouth",
+    "Uvula: hangs from the soft palate",
+    "Tongue: muscular organ, three parts",
+    "Permanent teeth: 32"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Salivary Glands and Pharynx",
+   "items": [
+    "Parotid: largest salivary gland",
+    "Parotid duct: opposite upper second molar",
+    "Sublingual: smallest major gland",
+    "Pharynx: funnel-shaped muscular tube, 5 inches"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Stomach and Intestine",
+   "items": [
+    "Lesser curvature: concave, right border",
+    "Parts: cardiac, fundus, body, pyloric",
+    "Pyloric sphincter guards the pylorus",
+    "Small intestine: duodenum, jejunum, ileum",
+    "Large intestine: taeniae, haustra, appendices epiploicae"
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Liver, Gallbladder and Pancreas",
+   "items": [
+    "Liver: wedge-shaped, about 1.5 kg",
+    "Gallbladder: pear-shaped, cystic fossa",
+    "Common bile duct: hepatic duct + cystic duct",
+    "Cystic duct: receives and concentrates bile",
+    "Pancreas: head, neck, body, tail"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Heart: Chambers and Valves",
+   "items": [
+    "Mitral valve: left atrium to left ventricle",
+    "Aorta: from the left ventricle",
+    "Venae cavae: deoxygenated return",
+    "Four pulmonary veins: to the left atrium",
+    "Aortic valve: prevents backflow"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Circulation and Arteries",
+   "items": [
+    "Hepatic portal vein: digestive organs to liver",
+    "Hepatic veins → inferior vena cava",
+    "Aorta: ascending, arch, descending",
+    "Coronary arteries from the ascending aorta",
+    "Right carotid from brachiocephalic, left from the arch",
+    "Veins: valves prevent reflux"
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Cardiac Conducting System",
+   "items": [
+    "SA node: upper right atrium near SVC",
+    "AV node: lower interatrial septum",
+    "AV bundle: bundle of His",
+    "Branches: right and left ventricular"
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Respiratory System",
+   "items": [
+    "Nasal septum separates the two cavities",
+    "Conchae: more surface area and turbulence",
+    "Larynx: 9 cartilages",
+    "Larynx extends to C6",
+    "Right lung: short and wide, 625 g",
+    "Left lung: long and narrow, cardiac notch"
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Urinary and Endocrine",
+   "items": [
+    "Kidneys: 12th rib to L3, bean-shaped",
+    "Ureter: muscular tube",
+    "Thyroid: two lobes with an isthmus",
+    "Parathyroid hormone: calcium",
+    "Adrenal cortex: its own hormones",
+    "Pancreatic islets: insulin and glucagon"
+   ]
+  },
+  {
+   "n": 22,
    "title": "Nervous System",
    "items": [
-    "Divisions of the nervous system",
-    "Cerebral hemisphere lobes",
-    "CNS cavities",
-    "Meninges and spinal nerves"
+    "Central and peripheral",
+    "31 spinal cord segments",
+    "Each segment: a pair of spinal nerves",
+    "Occipital lobe: behind parietal and temporal",
+    "Broca's area 44: speech",
+    "Cranial nerves 1-2: cerebrum, 3-4: midbrain"
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Meninges and Ventricles",
+   "items": [
+    "Meninges: dura, arachnoid, pia",
+    "Third ventricle: cavity of the diencephalon",
+    "Abducent nerve: lateral rectus"
    ]
   }
  ]

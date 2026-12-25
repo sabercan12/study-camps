@@ -5,111 +5,130 @@
  "branches": [
   {
    "n": 1,
-   "title": "Blood 3 — Blood Groups",
+   "title": "1. Introduction to Human Physiology",
    "items": [
-    "Group O",
-    "Escapes the damage",
-    "Cardiac arrhythmia",
-    "Megakaryocytes"
+    "Physiology: normal functions of the body",
+    "75–100 trillion cells",
+    "Tissue: cells with similar properties",
+    "Total body water: 60% of body weight",
+    "Infants: 75% of body weight",
+    "Interstitial fluid: the internal environment",
+    "Homeostasis: keeping the internal environment constant"
    ]
   },
   {
    "n": 2,
-   "title": "Cardiovascular System",
+   "title": "2. Blood and Plasma",
    "items": [
-    "Systole",
-    "Elasticity",
-    "SA node",
-    "AV node",
-    "Atrial depolarization"
+    "Blood: 8% of body weight",
+    "5.6 L in a 70 kg adult",
+    "Plasma: 55% of blood volume",
+    "Plasma volume: 3–3.5 L",
+    "Serum: plasma minus clot elements",
+    "Sodium: chief inorganic cation",
+    "Water: 90% of plasma"
    ]
   },
   {
    "n": 3,
-   "title": "Digestive System",
+   "title": "3. Blood 2 — Anemia",
    "items": [
-    "Hypotonic",
-    "Oral, pharyngeal, esophageal",
-    "Medulla oblongata",
-    "Digesting carbohydrates",
-    "Increased intracranial pressure"
+    "RBC: no nucleus, not a true cell",
+    "Diameter: 8 µm",
+    "Membrane keeps haemoglobin inside",
+    "Antigens carried on the membrane",
+    "Life span: 120 days",
+    "Old RBCs destroyed in the spleen",
+    "Fetus: liver and spleen; after 20: membranous bones"
    ]
   },
   {
    "n": 4,
-   "title": "Endocrine System",
+   "title": "4. Blood 3 — Blood Groups",
    "items": [
-    "Target cells",
-    "Negative feedback",
-    "Positive feedback",
-    "Cortisol and androgen",
-    "Oxytocin"
+    "Antigens: genetically determined",
+    "Group A: about 40%",
+    "Group O: about 45%",
+    "ABO used to exclude paternity",
+    "Rh (D) present in about 85%",
+    "Rh-negative: no anti-D antibodies",
+    "O: universal donor, AB: universal recipient"
    ]
   },
   {
    "n": 5,
-   "title": "Kidney",
+   "title": "5. Cardiovascular System",
    "items": [
-    "Nephron",
-    "Production of bile",
-    "Erythropoietin",
-    "Plasma creatinine",
-    "Acute renal failure"
+    "Components: heart, vessels, blood",
+    "Base of the heart: right of the sternum",
+    "Left heart: pressure pump",
+    "Atrium: blood reservoir",
+    "AV valves prevent backflow in systole",
+    "SA node: the normal pacemaker"
    ]
   },
   {
    "n": 6,
-   "title": "Introduction to Human Physiology",
+   "title": "6. Nervous System",
    "items": [
-    "Infants",
-    "Body height",
-    "Hypoxia",
-    "Blood group",
-    "Failure of absorption"
+    "Sensory signals to the CNS, motor from it",
+    "Afferent: organs to the CNS",
+    "CNS: brain and spinal cord",
+    "Spinal cord: 8 cervical, 12 thoracic",
+    "Somatic motor: skeletal muscle",
+    "Reflex arc: no hormone gland"
    ]
   },
   {
    "n": 7,
-   "title": "Blood and Plasma",
+   "title": "7. Endocrine System",
    "items": [
-    "Production of energy",
-    "Sodium",
-    "Albumin",
-    "Fibrinogen",
-    "Gamma globulins"
+    "Hormones released into the circulation",
+    "Target cells recognise the hormone",
+    "Negative feedback: the commonest mechanism",
+    "Insulin response: negative feedback",
+    "LH surge: positive feedback",
+    "Pituitary: nine major hormones",
+    "Posterior pituitary: extension of the hypothalamus"
    ]
   },
   {
    "n": 8,
-   "title": "Blood 2 — Anemia",
+   "title": "8. Respiratory System",
    "items": [
-    "Have no nucleus",
-    "Spleen",
-    "Liver and spleen",
-    "Hypoxia",
-    "Living at high altitudes"
+    "Main function: gas exchange",
+    "Also regulates acid-base balance",
+    "Inspiration: active, diaphragm contraction",
+    "Diaphragm increases the vertical diameter",
+    "Quiet expiration: passive",
+    "Forced expiration: internal intercostals and abdominals",
+    "Surfactant: type II alveolar cells, lowers surface tension"
    ]
   },
   {
    "n": 9,
-   "title": "Nervous System",
+   "title": "9. Digestive System",
    "items": [
-    "Brain and spinal cord",
-    "Cerebellum",
-    "Skeletal muscle",
-    "Hormone gland",
-    "Reflex action"
+    "Ingestion → digestion → absorption → excretion",
+    "Alimentary tract plus accessory organs",
+    "Mastication: first step of digestion",
+    "Parotid: serous secretion rich in enzymes",
+    "Saliva: 99.5% water",
+    "Swallowing: oral, pharyngeal, esophageal",
+    "Swallowing centre: medulla oblongata"
    ]
   },
   {
    "n": 10,
-   "title": "Respiratory System",
+   "title": "10. Kidney",
    "items": [
-    "Gas exchange",
-    "Regulation of acid-base balance",
-    "Vertical",
-    "Passive",
-    "Type II alveolar cells"
+    "Posterior abdominal wall, outside the peritoneum",
+    "Weight: about 150 g",
+    "Five structures at the hilum",
+    "Nephron: the functional unit",
+    "Glomerulus → Bowman's capsule → proximal tubule",
+    "Proximal convoluted tubule: largest reabsorption",
+    "Erythropoietin: regulates red cell production"
    ]
   }
  ]
