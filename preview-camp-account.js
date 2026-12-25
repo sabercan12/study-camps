@@ -45,27 +45,47 @@
       if(!EVT){}else{clearTimeout(EVT);EVT=null;}
       if(!EVQ.length)return;
       var list=EVQ.slice(0);EVQ=[];
-      var evs=[],i,o,k;
+      var evs=[],i,o,k,hadVisit=false;
       for(i=0;i<list.length;i++){
+        if(list[i].kind==='visit')hadVisit=true;
         o={kind:list[i].kind,device:devId(),device_type:devType(),build:BUILD};
         var ex=list[i].extra||{};
         for(k in ex)if(Object.prototype.hasOwnProperty.call(ex,k))o[k]=ex[k];
         evs.push(o);
       }
       var body=JSON.stringify({events:evs});
+      var mark=function(){if(hadVisit)markVisited()};
+      var retry=function(){if(hadVisit)retryVisit()};
       if(beacon&&navigator.sendBeacon){
-        try{var ok=navigator.sendBeacon(AUTH+'/ev/batch',new Blob([body],{type:'application/json'}));if(ok)return;}catch(e){}
+        try{var ok=navigator.sendBeacon(AUTH+'/ev/batch',new Blob([body],{type:'application/json'}));if(ok){mark();return;}}catch(e){}
       }
       var p=fetch(AUTH+'/ev/batch',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body});
-      if(p&&p.catch)p.catch(function(){});
+      if(p&&p.then)p.then(function(r){if(r&&r.ok)mark();else retry()}).catch(function(){retry()});
+      else if(p&&p.catch)p.catch(function(){retry()});
     }catch(e){}
   }
   try{window.addEventListener('pagehide',function(){flushEvents(true)});}catch(e){}
   try{document.addEventListener('visibilitychange',function(){if(document.hidden)flushEvents(true)});}catch(e){}
+  /* علامة «زرت النهاردة» متتسجلش غير لما السيرفر يأكد استلام الحدث.
+     لو الإرسال فشل، العلامة تفضل مش مسجلة والمحاولة تتكرر في الدورة اللي بعدها. */
+  var VISIT_DAY='', VISIT_TRIES=0, VISIT_MAX=5;
+  function markVisited(){
+    if(!VISIT_DAY)return;
+    try{localStorage.setItem('camps3.ev.visit.'+VISIT_DAY,'1')}catch(e){}
+    VISIT_DAY='';VISIT_TRIES=0;
+  }
+  function retryVisit(){
+    if(!VISIT_DAY)return;
+    if(VISIT_TRIES>=VISIT_MAX)return;
+    VISIT_TRIES++;
+    setTimeout(function(){if(VISIT_DAY)sendEvent('visit')},30000*VISIT_TRIES);
+  }
   function recordVisit(){
     var now=new Date(),day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),key='camps3.ev.visit.'+day,seen=false;
-    try{seen=localStorage.getItem(key)==='1';if(!seen)localStorage.setItem(key,'1')}catch(e){}
-    if(!seen)sendEvent('visit');
+    try{seen=localStorage.getItem(key)==='1'}catch(e){}
+    if(seen)return;
+    VISIT_DAY=day;
+    sendEvent('visit');
   }
   var sheet=null,card=null,accountMode='home';
   var registerValues={name:'',phone:'',telegram:'',email:''},registerCode='',registerNeedsCode=false,registerBusy=false,registerNotice='',registerTaken=null,registerConsent=false;
