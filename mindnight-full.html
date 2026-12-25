@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sz-theme="light"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<meta name="robots" content="noai, noimageai">
+<title>Ethics — Full Mind Map</title>
+<style>
+html[data-sz-theme]{--bg:#eef6f1;--ink:#0d2b21;--dim:#5b7268;--line:#cfe3d7;--brand:#0f5132;--node:#ffffff;--leaf:#f6fbf8;--edge:#8fbfa6}
+html[data-sz-theme="dark"]{--bg:#08150f;--ink:#eaf7f0;--dim:#9db8ac;--line:#1d3a2e;--brand:#7ee2b8;--node:#0f2318;--leaf:#0c1d15;--edge:#2f6b52}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:9px 12px;
+  background:linear-gradient(180deg,var(--bg) 65%,transparent)}
+#top .t{font-weight:800;font-size:13px;color:var(--brand);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#top .c{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--dim)}
+#pages{position:fixed;inset:0;display:flex;transition:transform .28s ease;will-change:transform}
+.pg{flex:0 0 100%;height:100%;overflow-y:auto;padding:64px 18px 84px;-webkit-overflow-scrolling:touch}
+.lec{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--brand);opacity:.85;margin:0 0 4px}
+h1{font-size:20px;line-height:1.3;margin:0 0 4px;font-weight:800}
+.sub{font-size:12px;color:var(--dim);margin:0 0 14px}
+.br{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--node);box-shadow:0 6px 16px rgba(15,61,45,.06)}
+html[data-sz-theme="dark"] .br{box-shadow:none}
+.br h2{font-size:13.5px;margin:0 0 8px;font-weight:800;color:var(--brand)}
+.br ul{margin:0;padding-inline-start:18px}
+.br li{font-size:13px;line-height:1.75;margin:0 0 5px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,transparent)}
+#nav button{font-family:inherit;font-size:13px;font-weight:800;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--node);color:var(--ink)}
+#nav button:disabled{opacity:.4}
+#dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:150px}
+#dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block}
+#dots i.on{background:var(--brand)}
+.cr{position:fixed;left:0;right:0;bottom:54px;direction:rtl;text-align:center;font-size:10px;color:var(--dim);pointer-events:none}
+</style></head>
+<body>
+<div id="top"><span class="t" id="ttl">Ethics — Full Mind Map</span><span class="c" id="cnt">1 / 1</span></div>
+<div id="pages"></div>
+<div id="nav">
+  <button id="prev" type="button">‹ Prev</button>
+  <div id="dots"></div>
+  <button id="next" type="button">Next ›</button>
+</div>
+<div class="cr">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.</div>
+<script>try{var t=localStorage.getItem('sz.theme.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');}catch(e){}</script>
+<script>
+(function(){
+  var D=null, i=0, pages=document.getElementById('pages');
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function render(){
+    pages.innerHTML='';
+    D.pages.forEach(function(p){
+      var d=el('div','pg');
+      d.appendChild(el('p','lec','Lecture '+p.lec+' · Part '+p.part));
+      d.appendChild(el('h1',null,p.title));
+      if(p.sub) d.appendChild(el('p','sub',p.sub));
+      (p.branches||[]).forEach(function(b){
+        var box=el('div','br');
+        box.appendChild(el('h2',null,b.h));
+        var ul=el('ul');
+        (b.items||[]).forEach(function(it){ ul.appendChild(el('li',null,it)); });
+        box.appendChild(ul); d.appendChild(box);
+      });
+      pages.appendChild(d);
+    });
+    var dots=document.getElementById('dots'); dots.innerHTML='';
+    D.pages.forEach(function(_,k){ var s=document.createElement('i'); if(k===i)s.className='on'; dots.appendChild(s); });
+    document.getElementById('ttl').textContent=D.title||'Ethics — Full Mind Map';
+    go(i,true);
+  }
+  function go(n,quiet){
+    if(!D) return;
+    i=Math.max(0,Math.min(D.pages.length-1,n));
+    pages.style.transform='translateX('+(-i*100)+'%)';
+    document.getElementById('cnt').textContent=(i+1)+' / '+D.pages.length;
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===D.pages.length-1);
+    var ds=document.querySelectorAll('#dots i');
+    for(var k=0;k<ds.length;k++) ds[k].className=(k===i?'on':'');
+    if(!quiet){ try{history.replaceState(null,'','?s='+encodeURIComponent(qs('s')||'ethics')+'&p='+(i+1));}catch(e){} }
+    var cur=pages.children[i]; if(cur) cur.scrollTop=0;
+  }
+  document.getElementById('prev').addEventListener('click',function(){go(i-1)});
+  document.getElementById('next').addEventListener('click',function(){go(i+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='PageDown') go(i+1);
+    if(e.key==='ArrowRight'||e.key==='PageUp') go(i-1);
+  });
+  /* سوايب */
+  var sx=0,sy=0,sw=false;
+  pages.addEventListener('touchstart',function(e){ if(!e.touches[0])return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; sw=true; },{passive:true});
+  pages.addEventListener('touchend',function(e){
+    if(!sw) return; sw=false;
+    var t=e.changedTouches[0]; if(!t) return;
+    var dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) go(i + (dx<0?1:-1));
+  },{passive:true});
+  function boot(){
+    var sid=qs('s')||'ethics';
+    var url='./assets/mindnight-'+sid+'-full.json';
+    fetch(url,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('x'); return r.json(); })
+      .then(function(j){ D=j; render(); var p=parseInt(qs('p')||'1',10); if(p>1) go(p-1,true); })
+      .catch(function(){
+        pages.innerHTML='<div class="pg"><h1>Map not found</h1><p class="sub">Could not load '+url+'</p></div>';
+      });
+  }
+  boot();
+})();
+</script>
+</body></html>
