@@ -197,7 +197,7 @@ li.pick-btn:hover{border-color:var(--accent)}
       var okp=(pick===it.a);
       if(items[pick]){
         var tg=el('span','pk','اختيارك');
-        tg.style.cssText='display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;border:1px solid '+(ok?'#8fd4b0':'#d98c8c')+';background:'+(ok?'#e8f5e9':'#fdeeee')+';color:'+(ok?'#1e7d52':'#8c2f2f');
+        tg.style.cssText='display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;border:1px solid '+(okp?'#8fd4b0':'#d98c8c')+';background:'+(okp?'#e8f5e9':'#fdeeee')+';color:'+(okp?'#1e7d52':'#8c2f2f');
         items[pick].appendChild(tg);
       }
       var line=el('p','pickline');
