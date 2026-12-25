@@ -338,8 +338,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
       document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
       /* أي مادة ليها خريطة بتفتح الخريطة مكان الخطوات التلاتة */
-      fetch('./assets/mindnight-'+SID+'.json',{method:'HEAD',cache:'no-cache'}).then(function(r){
-        if(r && r.ok){ showMindMap(SID); setProgress(); }
+      fetch('./assets/mindnight-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
+        if(j && Array.isArray(j.branches) && j.branches.length){ showMindMap(SID); setProgress(); }
       }).catch(function(){});
       loadMistakes();
       wire();

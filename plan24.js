@@ -187,9 +187,10 @@
         var mcqN = 0;
         if (qsubj && qsubj.q) qsubj.q.forEach(function (q) { if (q.k === 'mcq') mcqN++; });
         var onepageFile = (sub.onepage && sub.onepage.file) ? './' + sub.onepage.file.replace(/^\.\//, '') : '';
+        /* الملفات الناقصة بيرجع لها index.html بستاتس 200، فبنحكم على المحتوى مش على الكود */
         Promise.all([
-          fetch('./assets/top50-' + qid2 + '.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; }),
-          fetch('./assets/pastyear-' + qid2 + '.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; })
+          fetch('./assets/top50-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && Array.isArray(j.items) && j.items.length); }).catch(function () { return false; }),
+          fetch('./assets/pastyear-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.counts && Array.isArray(j.mcq)); }).catch(function () { return false; })
         ]).then(function (ok) {
           var hasT50 = ok[0], hasPY = ok[1];
           var mapPage = './mindnight.html?s=' + encodeURIComponent(sub.id);
