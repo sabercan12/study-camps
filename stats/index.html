@@ -370,7 +370,7 @@ button:disabled{opacity:.6}
   function load(){
     return post('/stats/day', { days: 14 }, true).then(function(j){
       if (!j || !j.ok) {
-        if (j && (j.__status === 403 || j.reason === 'auth')) { setTok(''); showGate('كلمة السر مش مظبوطة.'); return; }
+        if (j && (j.__status === 403 || j.reason === 'auth')) { setTok(''); showGate('الجلسة خلصت — اكتب كلمة السر تاني.'); return; }
         showGate('مش قادر أوصل للسيرفر، جرّب تاني.');
         return;
       }
@@ -378,6 +378,25 @@ button:disabled{opacity:.6}
     });
   }
 
+  var gateTimer = null;
+  function lockGate(sec){
+    var left = Math.max(1, Math.ceil(Number(sec) || 600));
+    var btn = $('gateBtn');
+    if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+    btn.disabled = true;
+    function tick(){
+      if (left <= 0) {
+        clearInterval(gateTimer); gateTimer = null;
+        btn.disabled = false;
+        $('gateErr').textContent = 'تقدر تجرب تاني دلوقتي.';
+        return;
+      }
+      $('gateErr').textContent = 'جربت كتير. استنى ' + num(Math.ceil(left / 60)) + ' دقيقة وجرب تاني.';
+      left--;
+    }
+    tick();
+    gateTimer = setInterval(tick, 1000);
+  }
   $('gateBtn').addEventListener('click', function(){
     var v = $('pw').value.trim();
     if (!v) { $('gateErr').textContent = 'اكتب كلمة السر.'; return; }
@@ -386,6 +405,7 @@ button:disabled{opacity:.6}
     post('/adm/login', { pass: v }, false).then(function(j){
       $('gateBtn').disabled = false;
       if (j && j.ok && j.token) { setTok(j.token); $('pw').value = ''; $('gateErr').textContent = ''; load(); }
+      else if (j && (j.reason === 'throttle' || j.__status === 429)) { setTok(''); lockGate(j.wait || 600); }
       else { setTok(''); $('gateErr').textContent = 'كلمة السر مش مظبوطة.'; }
     });
   });
