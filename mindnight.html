@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-sz-theme="light"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<meta name="robots" content="noai, noimageai">
+<title>Exam Night Mind Map</title>
+<style>
+html[data-sz-theme]{--bg:#eef6f1;--ink:#0d2b21;--dim:#5b7268;--line:#cfe3d7;--brand:#0f5132;--node:#ffffff;--leaf:#f6fbf8;--edge:#8fbfa6}
+html[data-sz-theme="dark"]{--bg:#08150f;--ink:#eaf7f0;--dim:#9db8ac;--line:#1d3a2e;--brand:#7ee2b8;--node:#0f2318;--leaf:#0c1d15;--edge:#2f6b52}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:linear-gradient(180deg,var(--bg) 60%,transparent);font-size:12px}
+#top .t{font-weight:800;font-size:13px;color:var(--brand)}
+#top .hint{color:var(--dim);font-size:11px;margin-left:auto}
+#top button{font-family:inherit;font-size:13px;font-weight:800;width:32px;height:32px;border-radius:9px;
+  border:1px solid var(--line);background:var(--node);color:var(--ink)}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+svg{display:block;width:100%;height:100%}
+text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+.cr{position:fixed;left:0;right:0;bottom:0;direction:rtl;text-align:center;font-size:10px;color:var(--dim);padding:6px 8px;background:linear-gradient(0deg,var(--bg) 55%,transparent);pointer-events:none}
+</style></head>
+<body>
+<div id="top">
+  <span class="t" id="ttl">Nursing Ethics</span>
+  <button id="zo" aria-label="zoom out">−</button>
+  <button id="zi" aria-label="zoom in">+</button>
+  <button id="zr" aria-label="reset">⟲</button>
+  <span class="hint">drag · pinch</span>
+</div>
+<div id="stage"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="cr">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.</div>
+<script>
+(function(){
+  var D=null, vb={x:0,y:0,w:900,h:700}, base={x:0,y:0,w:900,h:700};
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
+  function wrap(s,max){var w=s.split(/\s+/),out=[],cur='';w.forEach(function(x){if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x}else{cur=(cur?cur+' ':'')+x}});if(cur)out.push(cur);return out}
+  function build(){
+    var svg=document.getElementById('map'); svg.innerHTML='';
+    var NS='http://www.w3.org/2000/svg';
+    var W=390, SPINE=8, TX=20, ROW=18, TITLEROW=19;
+    var dark=document.documentElement.getAttribute('data-sz-theme')==='dark';
+    var blocks=D.branches.map(function(b){
+      var tl=wrap(b.title,38), its=b.items.slice(0,6).map(function(t){return wrap(t,46)});
+      return {b:b,tl:tl,its:its,h:tl.length*TITLEROW+14+its.reduce(function(a,l){return a+l.length*ROW+6},0)+10};
+    });
+    var H=170+blocks.reduce(function(a,x){return a+x.h+10},0)+30;
+    base={x:-10,y:-64,w:W,h:H};
+    function mk(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+    var cw=322,ch=58;
+    mk('rect',{x:TX,y:0,width:cw,height:ch,rx:16,fill:'var(--brand)'});
+    mk('text',{x:TX+cw/2,y:30,'text-anchor':'middle','font-size':16,'font-weight':'800',fill:dark?'#06251a':'#ffffff'},D.center);
+    mk('text',{x:TX+cw/2,y:48,'text-anchor':'middle','font-size':11,fill:dark?'#0b3b2a':'#d9efe4'},(D.sub||'12 lectures · exam night'));
+    var y=80;
+    mk('path',{d:'M '+SPINE+' 58 L '+SPINE+' '+(H-30),stroke:'var(--edge)','stroke-width':2.6,fill:'none'});
+    blocks.forEach(function(blk){
+      var top=y;
+      // elbow
+      mk('path',{d:'M '+SPINE+' '+(top+8)+' L '+(TX-6)+' '+(top+8),stroke:'var(--edge)','stroke-width':2.2,fill:'none'});
+      // title
+      mk('rect',{x:TX-6,y:top,width:322,height:blk.tl.length*TITLEROW+10,rx:9,fill:'var(--node)',stroke:'var(--edge)','stroke-width':1.8});
+      blk.tl.forEach(function(ln,i){mk('text',{x:TX+4,y:top+16+i*TITLEROW,'font-size':13,'font-weight':'800',fill:'var(--brand)'},(i===0?blk.b.n+'. ':'')+ln)});
+      var iy=top+blk.tl.length*TITLEROW+26;
+      blk.its.forEach(function(lines){
+        mk('circle',{cx:TX-2,cy:iy-4,r:2.6,fill:'var(--edge)'});
+        lines.forEach(function(ln,i){mk('text',{x:TX+8,y:iy+i*ROW,'font-size':12.5,fill:'var(--ink)'},ln)});
+        iy+=lines.length*ROW+6;
+      });
+      y+=blk.h+10;
+    });
+    fit();
+  }
+
+  function fit(){
+    var svg=document.getElementById('map');
+    var asp=(window.innerHeight||844)/(window.innerWidth||390);
+    var w=390, h=390*asp;
+    vb={x:-10,y:-64,w:w,h:h};
+    svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);
+  }
+  function fitAll(){
+    var svg=document.getElementById('map');
+    svg.setAttribute('viewBox',base.x+' '+base.y+' '+base.w+' '+base.h);
+    vb={x:base.x,y:base.y,w:base.w,h:base.h};
+  }
+  function zoomAt(cx,cy,f){
+    var svg=document.getElementById('map');
+    var nw=vb.w/f, nh=vb.h/f;
+    if(nw<120||nw>6000) return;
+    var nx=cx-(cx-vb.x)*(nw/vb.w), ny=cy-(cy-vb.y)*(nh/vb.h);
+    vb={x:nx,y:ny,w:nw,h:nh};
+    svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);
+  }
+  function clientToSvg(ev){
+    var svg=document.getElementById('map'), r=svg.getBoundingClientRect();
+    var px=(ev.clientX-r.left)/r.width, py=(ev.clientY-r.top)/r.height;
+    return {x:vb.x+px*vb.w, y:vb.y+py*vb.h};
+  }
+  var drag=null;
+  document.getElementById('stage').addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};this.classList.add('drag');this.setPointerCapture(e.pointerId)});
+  document.getElementById('stage').addEventListener('pointermove',function(e){
+    if(!drag) return; var r=document.getElementById('map').getBoundingClientRect();
+    vb.x=drag.vx-(e.clientX-drag.x)/r.width*vb.w; vb.y=drag.vy-(e.clientY-drag.y)/r.height*vb.h;
+    document.getElementById('map').setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);
+  });
+  document.getElementById('stage').addEventListener('pointerup',function(){drag=null;this.classList.remove('drag')});
+  document.getElementById('stage').addEventListener('wheel',function(e){e.preventDefault();var p=clientToSvg(e);zoomAt(p.x,p.y,e.deltaY<0?1.15:0.87)},{passive:false});
+  var pinch=null;
+  document.getElementById('stage').addEventListener('touchmove',function(e){
+    if(e.touches.length===2){
+      var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      if(pinch){var p=clientToSvg({clientX:(e.touches[0].clientX+e.touches[1].clientX)/2,clientY:(e.touches[0].clientY+e.touches[1].clientY)/2});zoomAt(p.x,p.y,d/pinch)}
+      pinch=d; e.preventDefault();
+    }
+  },{passive:false});
+  document.getElementById('stage').addEventListener('touchend',function(){pinch=null});
+  document.getElementById('zi').onclick=function(){zoomAt(vb.x+vb.w/2,vb.y+vb.h/2,1.25)};
+  document.getElementById('zo').onclick=function(){zoomAt(vb.x+vb.w/2,vb.y+vb.h/2,0.8)};
+  document.getElementById('zr').onclick=fit;
+  document.getElementById('stage').addEventListener('dblclick',fitAll);
+  fetch('./assets/mindnight-'+(qs('s')||'ethics')+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+    D=d; document.getElementById('ttl').textContent=d.center.replace(/_/g,' '); build();
+  });
+})();
+</script>
+</body></html>
