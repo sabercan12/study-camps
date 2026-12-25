@@ -58,6 +58,14 @@ button:disabled{opacity:.6}
 .notice .b{font-size:13px;color:var(--muted)}
 .notice .d{font-size:11.5px;color:var(--muted);margin-top:4px}
 .gate{max-width:360px;margin:12vh auto 0}
+.acc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.acc .nm{font-weight:700;font-size:15px}
+.acc .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;margin-top:7px}
+.acc .kv .k{color:var(--muted);white-space:nowrap}
+.acc .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.acc .acts span{font-size:12.5px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent)}
+.acc .acts span.off{color:var(--muted);opacity:.75;text-decoration:line-through}
+.acc .gap{color:var(--muted);font-size:12px;margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
 </style>
 </head>
 <body>
@@ -129,8 +137,13 @@ button:disabled{opacity:.6}
 
     <div class="card">
       <h2>الحسابات <span class="note" id="accMeta"></span></h2>
-      <table id="accTbl"><thead><tr><th>الاسم</th><th>وسائل الدخول</th><th>تقدمه</th><th>اتعمل</th></tr></thead><tbody></tbody></table>
+      <div class="kpis" style="margin-bottom:10px">
+        <div class="kpi"><div class="n" id="accN">٠</div><div class="l">إجمالي الحسابات</div></div>
+        <div class="kpi"><div class="n" id="accToday">٠</div><div class="l">سجّلوا دخول النهاردة</div></div>
+      </div>
+      <div id="accCards"></div>
       <div class="empty hidden" id="accEmpty">لسه مفيش حسابات.</div>
+      <div class="note" id="accGap" style="margin-top:4px"></div>
     </div>
 
     <div class="card">
@@ -265,20 +278,58 @@ button:disabled{opacity:.6}
 
   }
 
+  function cairoDay(d){
+    try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); } catch(e){ return ''; }
+  }
+  function fullWhen(iso){
+    try { var d=new Date(iso); if(isNaN(d.getTime())) return '—';
+      return d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); } catch(e){ return '—'; }
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function medLabel(m){
+    var t = m.type==='phone' ? 'موبايل' : m.type==='email' ? 'إيميل' : m.type==='telegram' ? 'تليجرام' : 'وسيلة';
+    return '<span class="pill">' + t + ' ' + esc(m.masked) + '</span>';
+  }
+
   function loadAccounts(){
     return post('/acct/list', {}, true).then(function(j){
       var rows = (j && j.ok && j.accounts) || [];
+      var today = cairoDay(new Date());
+      var opened = rows.filter(function(a){ return a.last && cairoDay(new Date(a.last)) === today; }).length;
       $('accMeta').textContent = num(rows.length) + ' حساب';
-      var tb = $('accTbl').querySelector('tbody');
-      tb.innerHTML = '';
-      rows.slice().reverse().forEach(function(a){
-        var meds = (a.meds || []).map(function(m){ return '<span class="pill">' + (m.type === 'phone' ? 'موبايل' : m.type === 'email' ? 'إيميل' : 'تليجرام') + ' ' + m.masked + '</span>'; }).join(' ');
-        var tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + String(a.name || '').replace(/</g, '&lt;') + '</td><td>' + meds + '</td><td>' + (a.has_progress ? '<span class="pill">واصل من جهازه</span>' : '<span class="note">—</span>') + '</td><td class="note">' + when(a.created) + '</td>';
-        tb.appendChild(tr);
-      });
+      $('accN').textContent = num(rows.length);
+      $('accToday').textContent = num(opened);
       $('accEmpty').classList.toggle('hidden', rows.length > 0);
-      $('accTbl').classList.toggle('hidden', rows.length === 0);
+      var box = $('accCards'); box.innerHTML = '';
+      var chain = Promise.resolve();
+      rows.slice().reverse().forEach(function(a){
+        var el = document.createElement('div'); el.className = 'acc';
+        var meds = (a.meds || []).map(medLabel).join(' ');
+        el.innerHTML =
+          '<div class="nm">' + esc(a.name) + '</div>' +
+          '<div class="row" style="margin-top:5px">' + (meds || '<span class="note">مفيش وسيلة مسجلة</span>') + '</div>' +
+          '<div class="kv">' +
+            '<span class="k">أول تسجيل</span><span>' + fullWhen(a.created) + '</span>' +
+            '<span class="k">آخر تسجيل دخول</span><span>' + fullWhen(a.last) + '</span>' +
+            '<span class="k">الأجهزة</span><span>' + num(a.devices || 0) + '</span>' +
+            '<span class="k">تقدمه</span><span class="prg">…</span>' +
+            '<span class="k">الرقم الكامل</span><span class="note">مش متسجل — السيرفر بيحفظ هاش وماسك بس</span>' +
+          '</div>' +
+          '<div class="acts"><span class="off">واتساب</span><span class="off">اتصال</span><span class="off">إيميل</span></div>' +
+          '<div class="gap">الأسئلة المحلولة لكل حساب، المواد اللي فتحها، آخر حركة، ومدة آخر جلسة: مش متسجلين دلوقتي.</div>';
+        box.appendChild(el);
+        chain = chain.then(function(){
+          return post('/acct/get', { id: a.id }, false).then(function(g){
+            var cell = el.querySelector('.prg');
+            var p = (g && g.ok && g.account && g.account.progress) || null;
+            if (!p || !p.linked) { cell.innerHTML = '<span class="note">مش مربوط بكود معسكر</span>'; return; }
+            cell.innerHTML = '<span class="pill">' + num(p.done) + ' / ' + num(p.total) + '</span> <span class="note">محاضرة</span>';
+          }).catch(function(){ el.querySelector('.prg').textContent = '—'; });
+        });
+      });
+      $('accGap').textContent = rows.length
+        ? 'الرقم الكامل والإيميل بيتحفظوا على السيرفر مقنّعين (هاش + ماسك) وقت التسجيل، فمفيش طريقة نرجّعهم من غير ما الحساب يسجّل رقمه تاني. أزرار واتساب والاتصال محتاجة الرقم الكامل.'
+        : '';
     });
   }
 
