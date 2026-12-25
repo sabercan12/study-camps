@@ -115,7 +115,9 @@ li.pick-btn:hover{border-color:var(--accent)}
 <script>
 (function(){
   var AR=['أ','ب','ج','د','هـ','و'];
-  var SID='ethics';
+  var SID=(/[?&]s=([a-z0-9_-]+)/i.exec(location.search||'')||[])[1]||'ethics';
+  /* اسم المادة في lecquiz بيستخدم بريفكس مختلف عن id البنك */
+  var LQPRE={fund:'nursing',physio:'physiology',anat:'anatomy',micro:'micro',ethics:'ethics',english:'english',biochem:'biochem'}[SID]||SID;
   var KBANK='sz.qbank.done.v1', KPICK='sz.qbank.pick.v1', KLEC='camps3.lecq.mist.v1';
   var ALL=[], FILT='all', MODE='list', QUEUE=[], QI=0, DONE=0, FIXED=0, CUR=null;
 
@@ -164,7 +166,7 @@ li.pick-btn:hover{border-color:var(--accent)}
     var btn=el('button','go','افتح كويز الأخلاقيات');
     btn.type='button';
     btn.addEventListener('click',function(){
-      try{ (window.top||window).location.href='./index.html#/notes/s3'; }catch(err){ location.href='./index.html#/notes/s3'; }
+      try{ (window.top||window).location.href='./index.html#/bank'; }catch(err){ location.href='./index.html#/bank'; }
     });
     e.appendChild(btn);
     box.appendChild(e);
@@ -339,13 +341,18 @@ li.pick-btn:hover{border-color:var(--accent)}
     Promise.all([
       fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
       fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/top50-ethics.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/pastyear-ethics.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+      fetch('./assets/top50-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/pastyear-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
     ]).then(function(res){
       var qb=res[0],lq=res[1],t50=res[2],py=res[3];
       var subj=null;
       try{
         if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
+        if(subj&&subj.name){
+          var h1=document.querySelector('h1'); if(h1) h1.textContent='بنك الأخطاء';
+          var eb=document.querySelector('.eyebrow'); if(eb) eb.textContent=subj.name;
+          document.title='بنك الأخطاء — '+subj.name;
+        }
       }catch(e){}
       ALL=[];
       try{
@@ -368,13 +375,13 @@ li.pick-btn:hover{border-color:var(--accent)}
         var byText={};
         if(lq&&lq.lectures){
           Object.keys(lq.lectures).forEach(function(k){
-            if(k.indexOf('/ethics-')<0)return;
+            if(k.indexOf('/'+LQPRE+'-')<0)return;
             var L=lq.lectures[k]||{};
             (L.q||[]).forEach(function(q){ if(q&&q.t) byText[String(q.t).trim()]=L.title||k; });
           });
         }
         Object.keys(lecMist||{}).forEach(function(sk){
-          var isEth = sk===SID || String(sk).toLowerCase().indexOf('ethics')>=0;
+          var isEth = sk===SID || String(sk).toLowerCase().indexOf(String(SID).toLowerCase())>=0;
           if(!isEth||!Array.isArray(lecMist[sk]))return;
           lecMist[sk].forEach(function(q){
             if(!q||!q.t)return;
@@ -398,13 +405,13 @@ li.pick-btn:hover{border-color:var(--accent)}
       try{
         if(py){
           (py.mcq||[]).forEach(function(q,i){
-            var v=pyAll['ethics|mcq|'+i];
+            var v=pyAll[SID+'|mcq|'+i];
             if(!v||typeof v.p!=='number')return;
             if(v.p===q.a)return;
             ALL.push({q:{t:q.q,o:q.o,a:q.a,why:q.why},lec:'بنك السنة اللي فاتت · اختياري',pick:v.p,src:'py',key:'py-mcq-'+i});
           });
           (py.tf||[]).forEach(function(q,i){
-            var v=pyAll['ethics|tf|'+i];
+            var v=pyAll[SID+'|tf|'+i];
             if(!v||typeof v.p!=='number')return;
             var ai=(q.a===1)?0:1;
             if(v.p===q.a)return;

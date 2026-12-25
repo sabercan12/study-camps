@@ -175,13 +175,64 @@
            || sums.subjects[k] || null;
       }
       var lectures = (sub && sub.items) || [];
-      /* الأخلاقيات: خطة ثابتة مكتوبة (٧ خطوات) بدل الخطة المولّدة */
-      if (sub && sub.id === 'ethics') {
-        cb({
-          k: k, subject: subjectName, examISO: examISO,
-          start: pick.start, hoursLeft: hoursLeft, inExam: inExam,
-          fixed: true,
-          blocks: FIXED.map(function (b) { return { id: b.id, dur: b.dur, title: b.title, sub: b.sub, page: b.page, pageTitle: b.pageTitle }; })
+      /* خطة ثابتة (٧ خطوات) لكل مادة: نفس الشكل، والمحتوى على حسب اللي موجود
+         للمادة فعلاً — مفيش خطوة بتوعد بحاجة مش موجودة. */
+      if (sub) {
+        var QIDM = { nursing: 'fund', physiology: 'physio', anatomy: 'anat', micro: 'micro', ethics: 'ethics', english: 'english', biochem: 'biochem' };
+        var qid2 = QIDM[sub.id] || sub.id;
+        var qsubIdx = -1, qsubj = null;
+        if (qb && qb.subjects) {
+          for (var qi = 0; qi < qb.subjects.length; qi++) { if (qb.subjects[qi].id === qid2) { qsubIdx = qi; qsubj = qb.subjects[qi]; break; } }
+        }
+        var mcqN = 0;
+        if (qsubj && qsubj.q) qsubj.q.forEach(function (q) { if (q.k === 'mcq') mcqN++; });
+        var onepageFile = (sub.onepage && sub.onepage.file) ? './' + sub.onepage.file.replace(/^\.\//, '') : '';
+        Promise.all([
+          fetch('./assets/top50-' + qid2 + '.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; }),
+          fetch('./assets/pastyear-' + qid2 + '.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; })
+        ]).then(function (ok) {
+          var hasT50 = ok[0], hasPY = ok[1];
+          var mapPage = './mindnight.html?s=' + encodeURIComponent(sub.id);
+          var blocks = [];
+          blocks.push({ id: 'mm1', dur: 'ساعة', title: 'المايند ماب كاملة',
+            sub: 'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',
+            page: mapPage, pageTitle: 'خريطة المادة' });
+          if (hasT50) {
+            blocks.push({ id: 'top50', dur: 'ساعتين', title: 'أهم ٥٠ سؤال',
+              sub: 'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل — الغلطة من غير تفسير مش هتفيدك.',
+              page: './top50.html?s=' + qid2, pageTitle: 'أهم ٥٠ سؤال' });
+          } else {
+            blocks.push({ id: 'bank1', dur: 'ساعتين', title: 'بنك أسئلة المادة',
+              sub: 'حل أسئلة البنك بالترتيب. أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',
+              route: '#/bank/s' + (qsubIdx >= 0 ? qsubIdx : 0) });
+          }
+          if (hasPY) {
+            blocks.push({ id: 'pymcq', dur: 'ساعتين', title: 'بنك السنة اللي فاتت — اختياري',
+              sub: 'حل الاختياري كله من غير ما تفتح الإجابة الأول. اللي تغلط فيه بيتسجل ويروح لخطوة «الأخطاء».',
+              page: './pastyear.html?s=' + qid2 + '&sec=mcq', pageTitle: 'بنك السنة اللي فاتت' });
+            blocks.push({ id: 'pyrest', dur: 'ساعة ونص', title: 'صح وغلط + تعريفات + قوايم',
+              sub: 'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم. القوايم اقراها بصوت عالي مرة واحدة.',
+              page: './pastyear.html?s=' + qid2 + '&sec=tf', pageTitle: 'صح وغلط + تعريفات + قوايم' });
+          } else if (onepageFile) {
+            blocks.push({ id: 'onepage', dur: 'ساعة ونص', title: 'صفحة المادة في ورقة واحدة',
+              sub: 'مرور سريع على أهم النقط والأرقام في المادة قبل ما تحل.',
+              page: onepageFile, pageTitle: 'ملخص المادة' });
+          }
+          blocks.push({ id: 'mist', dur: 'ساعة', title: 'الأخطاء بس',
+            sub: 'كل اللي غلطت فيه من البنك وأسئلة المحاضرات، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',
+            page: './ethics-mistakes.html?s=' + qid2, pageTitle: 'أخطائي' });
+          blocks.push({ id: 'sleep', dur: '٧ ساعات', title: 'نوم',
+            sub: 'اقفل الموبايل ونام. النوم هو اللي بيثبّت اللي قرأته — السهر مش هيزوّد حاجة.', page: null });
+          blocks.push({ id: 'morn', dur: 'الصبح قبل الامتحان', title: hasT50 ? 'المايند ماب مرة أخيرة + المقالي' : 'المايند ماب مرة أخيرة',
+            sub: hasT50 ? 'مرور سريع على الخريطة من غير توقف، وبعدين الأسئلة المقالية: اقرا السؤال واكتب النقط في دماغك.'
+                        : 'مرور سريع على الخريطة من غير توقف، وبعدين نظرة على أهم النقط اللي في صفحة المادة.',
+            page: hasT50 ? ('./top50.html?s=' + qid2 + '&sec=ess') : mapPage,
+            pageTitle: hasT50 ? 'المايند ماب + المقالي' : 'خريطة المادة' });
+          cb({
+            k: k, subject: subjectName, examISO: examISO,
+            start: pick.start, hoursLeft: hoursLeft, inExam: inExam,
+            fixed: true, blocks: blocks
+          });
         });
         return;
       }
@@ -317,7 +368,7 @@
       var t = ticks(d.examISO);
       d.blocks.forEach(function (b, i) {
         var on = !!t[b.id];
-        var openBtn = b.page ? '<span class="p24-acts"><button class="p24-open" type="button" data-open="' + i + '">افتح</button></span>' : '';
+        var openBtn = (b.page || b.route) ? '<span class="p24-acts"><button class="p24-open" type="button" data-open="' + i + '">افتح</button></span>' : '';
         rows += '<div class="p24-row' + (on ? ' on' : '') + '" data-id="' + b.id + '">'
           + '<span class="p24-box">✓</span>'
           + '<span class="p24-t"><b>' + (b.dur || ('الساعة ' + arNum(i + 1))) + '</b><strong>' + b.title + '</strong><span>' + b.sub + '</span>' + openBtn + '</span></div>';
@@ -350,7 +401,13 @@
       btn.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
         var b = d.blocks[+btn.getAttribute('data-open')];
-        if (b && b.page) openPage(b.page, b.pageTitle || b.title);
+        if (!b) return;
+        if (b.page) { openPage(b.page, b.pageTitle || b.title); return; }
+        if (b.route) {
+          var sh = document.getElementById(SHEET_ID); if (sh) sh.remove();
+          try { (window.top || window).location.href = './index.html' + b.route; }
+          catch (err) { location.href = './index.html' + b.route; }
+        }
       });
     });
   }

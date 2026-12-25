@@ -302,7 +302,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
 
   /* الأخلاقيات: «ليلة الامتحان» بقت الخريطة الذهنية نفسها، جوه التطبيق،
      بدل الخطوات التلاتة القديمة. */
-  function showMindMap(){
+  function showMindMap(sid){
     var st=document.querySelector('.steps'), pr=document.querySelector('.prog'),
         nt=document.querySelector('.note');
     if(st) st.style.display='none';
@@ -316,7 +316,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     f.setAttribute('loading','eager');
     f.style.height='calc(100vh - 190px)';
     f.style.minHeight='420px';
-    f.src='./mindnight.html?s=ethics';
+    f.src='./mindnight.html?s='+encodeURIComponent(sid||'ethics');
     var th=function(){ try{ f.contentDocument.documentElement.setAttribute('data-sz-theme', document.documentElement.getAttribute('data-sz-theme')||'light'); }catch(e){} };
     f.addEventListener('load', th); th();
     out.appendChild(f);
@@ -337,7 +337,10 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       document.getElementById('eyebrow').textContent=(s&&s.code?s.code+' · ':'')+((s&&s.name)||'');
       document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
       document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
-      if(SID==='ethics'){ showMindMap(); setProgress(); return; }
+      /* أي مادة ليها خريطة بتفتح الخريطة مكان الخطوات التلاتة */
+      fetch('./assets/mindnight-'+SID+'.json',{method:'HEAD',cache:'no-cache'}).then(function(r){
+        if(r && r.ok){ showMindMap(SID); setProgress(); }
+      }).catch(function(){});
       loadMistakes();
       wire();
       document.getElementById('out').innerHTML='';

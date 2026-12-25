@@ -566,7 +566,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v681';
+        var SZ_BUILD = 'camps-v683';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6945,6 +6945,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     font:inherit;font-weight:800;font-size:14px;padding:12px;cursor:pointer}
   #sz-fbq .szfq-s:disabled{background:#c7d6ce;color:#6b7f76;cursor:not-allowed}
   html[data-sz-theme="dark"] #sz-fbq .szfq-s:disabled{background:#2a3f35;color:#7d9589}
+  #sz-fbq .szfq-later{margin:8px 0 0;width:100%;border:1px solid #cfe0d6;border-radius:12px;background:#f7faf8;
+    color:#4a6572;font:inherit;font-size:12.5px;font-weight:700;padding:11px;cursor:pointer}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-later{background:#16281f;border-color:#2c4a3a;color:#9fb5ab}
   #sz-fbq .szfq-e{margin:8px 0 0;font-size:11.5px;color:#b3261e;min-height:14px}
   html[data-sz-theme="dark"] #sz-fbq .szfq-e{color:#ff9d94}
 </style>
@@ -7019,6 +7022,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<input class="szfq-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
       '<div class="szfq-e"></div>' +
       '<button class="szfq-s" type="button" disabled>\u0625\u0631\u0633\u0627\u0644</button>' +
+      '<button class="szfq-later" type="button">\u0628\u0639\u062f\u064a\u0646</button>' +
       '</div>';
     document.body.appendChild(w);
     card = w;
@@ -7058,6 +7062,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       lss(PEND, JSON.stringify(p));
       unlock();
       post(p, true);
+    };
+    var later = w.querySelector('.szfq-later');
+    if (later) later.onclick = function () {
+      try { lss(LATER, '1'); } catch (e) {}
+      unlock();
     };
     /* البوابة ما تتقفلش بالكيبورد ولا بالرجوع */
     w.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -7114,7 +7123,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* البوابة بتظهر بعد خامس فتح للتطبيق على الجهاز، ومرة واحدة بس بعد كده */
   var SHOWN = 'camps3.fbq.shown.v1';
   function wasShown() { try { return ls(SHOWN) === '1'; } catch (e) { return false; } }
-  function shouldShow() { return visits() >= 5 && !answered() && !wasShown(); }
+  /* «بعدين»: بيقفل المودال من غير ما يبعت حاجة، والقفل نهائي على الجهاز ده */
+  var LATER = 'camps3.fbq.later.v1';
+  function laterDone() { try { return ls(LATER) === '1'; } catch (e) { return false; } }
+  function shouldShow() { return visits() >= 5 && !answered() && !wasShown() && !laterDone(); }
 
   function start() {
     flush();
