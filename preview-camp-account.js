@@ -48,7 +48,7 @@
       var evs=[],i,o,k,hadVisit=false;
       for(i=0;i<list.length;i++){
         if(list[i].kind==='visit')hadVisit=true;
-        o={kind:list[i].kind,device:devId(),device_type:devType(),build:BUILD};
+        o={kind:list[i].kind,device:devId(),device_type:devType(),build:(window.__szBuild||BUILD)};
         var ex=list[i].extra||{};
         for(k in ex)if(Object.prototype.hasOwnProperty.call(ex,k))o[k]=ex[k];
         evs.push(o);
