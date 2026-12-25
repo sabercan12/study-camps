@@ -14,3 +14,5 @@ User-agent: Bytespider
 Disallow: /
 User-agent: *
 Allow: /
+Disallow: /stats-sz-d852f3b7d4d643b1/
+Disallow: /stats/

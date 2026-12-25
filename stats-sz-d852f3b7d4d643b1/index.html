@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>إحصائيات معسكرات المذاكرة</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>إحصائيات</title>
 <style>
 :root{
   --bg:#f4f6fb; --card:#ffffff; --ink:#12203a; --muted:#5f6f88; --line:#e2e8f2;
@@ -72,17 +73,6 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <div class="wrap">
-
-  <div id="gate" class="gate hidden">
-    <div class="card">
-      <h1>إحصائيات المعسكرات</h1>
-      <div class="sub">الصفحة دي للمسؤول بس.</div>
-      <label for="pw">كلمة السر</label>
-      <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
-      <div class="err" id="gateErr"></div>
-      <button id="gateBtn" style="width:100%">دخول</button>
-    </div>
-  </div>
 
   <div id="app" class="hidden">
     <h1>إحصائيات المعسكرات</h1>
@@ -164,7 +154,6 @@ button:disabled{opacity:.6}
 
     <div class="row" style="justify-content:center;margin-top:6px">
       <button class="ghost" id="refresh">تحديث</button>
-      <button class="ghost" id="logout">خروج</button>
     </div>
   </div>
 </div>
@@ -174,6 +163,7 @@ button:disabled{opacity:.6}
   var qs = new URLSearchParams(location.search);
   var API = qs.get('api') || 'https://camps-auth.sabercamps-auth.workers.dev';
   var KEY = 'szadm';
+  var PAGE_KEY = 'sz-d852f3b7d4d643b1';
   var $ = function(id){ return document.getElementById(id); };
 
   function tok(){ try { return localStorage.getItem(KEY) || ''; } catch(e){ return ''; } }
@@ -181,7 +171,7 @@ button:disabled{opacity:.6}
 
   function post(path, body, withAuth){
     var h = { 'Content-Type':'application/json' };
-    if (withAuth) h['X-Adm-Token'] = tok();
+    h['X-Page-Key'] = PAGE_KEY;
     return fetch(API + path, { method:'POST', headers:h, body: JSON.stringify(body || {}) })
       .then(function(r){ return r.json().catch(function(){ return { ok:false, reason:'bad' }; }).then(function(j){ j.__status = r.status; return j; }); })
       .catch(function(){ return { ok:false, reason:'net' }; });
@@ -194,12 +184,6 @@ button:disabled{opacity:.6}
   var SUBN = { nursing:'تمريض', ethics:'أخلاقيات', anatomy:'تشريح', physiology:'فسيولوجيا', pharmacology:'فارما', micro:'ميكرو', medsurg:'باطنة وجراحة', pediatric:'أطفال', obgyn:'نساء وتوليد', psych:'نفسية', community:'مجتمع' };
   function subName(k){ return SUBN[k] || k; }
 
-  function showGate(msg){
-    $('app').classList.add('hidden');
-    $('gate').classList.remove('hidden');
-    $('gateErr').textContent = msg || '';
-    $('pw').focus();
-  }
 
   function showApp(){ $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
 
@@ -370,48 +354,14 @@ button:disabled{opacity:.6}
   function load(){
     return post('/stats/day', { days: 14 }, true).then(function(j){
       if (!j || !j.ok) {
-        if (j && (j.__status === 403 || j.reason === 'auth')) { setTok(''); showGate('الجلسة خلصت — اكتب كلمة السر تاني.'); return; }
-        showGate('مش قادر أوصل للسيرفر، جرّب تاني.');
+        $('stamp').textContent = 'مش قادر أوصل للسيرفر دلوقتي — حدّث الصفحة.';
         return;
       }
       showApp(); render(j); loadAccounts(); loadNotices();
     });
   }
 
-  var gateTimer = null;
-  function lockGate(sec){
-    var left = Math.max(1, Math.ceil(Number(sec) || 600));
-    var btn = $('gateBtn');
-    if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
-    btn.disabled = true;
-    function tick(){
-      if (left <= 0) {
-        clearInterval(gateTimer); gateTimer = null;
-        btn.disabled = false;
-        $('gateErr').textContent = 'تقدر تجرب تاني دلوقتي.';
-        return;
-      }
-      $('gateErr').textContent = 'جربت كتير. استنى ' + num(Math.ceil(left / 60)) + ' دقيقة وجرب تاني.';
-      left--;
-    }
-    tick();
-    gateTimer = setInterval(tick, 1000);
-  }
-  $('gateBtn').addEventListener('click', function(){
-    var v = $('pw').value.trim();
-    if (!v) { $('gateErr').textContent = 'اكتب كلمة السر.'; return; }
-    $('gateBtn').disabled = true;
-    setTok('');
-    post('/adm/login', { pass: v }, false).then(function(j){
-      $('gateBtn').disabled = false;
-      if (j && j.ok && j.token) { setTok(j.token); $('pw').value = ''; $('gateErr').textContent = ''; load(); }
-      else if (j && (j.reason === 'throttle' || j.__status === 429)) { setTok(''); lockGate(j.wait || 600); }
-      else { setTok(''); $('gateErr').textContent = 'كلمة السر مش مظبوطة.'; }
-    });
-  });
-  $('pw').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('gateBtn').click(); });
   $('refresh').addEventListener('click', load);
-  $('logout').addEventListener('click', function(){ setTok(''); showGate(''); });
   $('nBtn').addEventListener('click', function(){
     var title = $('nTitle').value.trim(), body = $('nBody').value.trim();
     if (!title || !body) { $('nErr').textContent = 'اكتب العنوان والنص.'; return; }
@@ -423,7 +373,7 @@ button:disabled{opacity:.6}
     });
   });
 
-  if (tok()) { showApp(); load(); } else { showGate(''); }
+  showApp(); load();
 })();
 </script>
 </body>
