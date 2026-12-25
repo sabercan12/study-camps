@@ -70,6 +70,7 @@
   var sheet=null,card=null,accountMode='home';
   var registerValues={name:'',phone:'',telegram:'',email:''},registerCode='',registerNeedsCode=false,registerBusy=false,registerNotice='',registerTaken=null,registerConsent=false;
   var loginValues={type:'phone',value:''},loginBusy=false,loginNotice='';
+  var loginMedium=null,contactBusy=false,contactNotice='',contactPhone='',contactEmail='';
   var accountInfo=null,accountLoading='',accountError='',accountRequested='',deleteBusy=false,deleteSent=false,deleteMessage='';
   function close(){if(sheet)sheet.classList.remove('is-open');accountMode='home';document.documentElement.style.overflow=''}
   function make(){
@@ -167,7 +168,7 @@
     var go=el('button','sz-account-register-submit',loginBusy?'جاري الدخول…':'دخول');go.type='button';go.disabled=loginBusy;go.addEventListener('click',function(){
       if(loginBusy)return;var val=String(input.value||'').trim();if(!val){loginNotice='notfound';renderLogin();document.getElementById('sz-login-value').focus();return}
       loginValues={type:sel.value,value:val};loginBusy=true;loginNotice='busy';renderLogin();
-      post('/acct/login',{medium:{type:loginValues.type,value:loginValues.value},device:devId()}).then(function(j){loginBusy=false;if(j&&j.ok){try{saveLogin(j)}catch(e){loginNotice='network';renderLogin();return}loginNotice='';accountMode='home';render();return}loginNotice=j&&j.reason==='lock'?'lock':j&&j.reason==='notfound'?'notfound':'network';renderLogin()}).catch(function(){loginBusy=false;loginNotice='network';renderLogin()});
+      post('/acct/login',{medium:{type:loginValues.type,value:loginValues.value},device:devId()}).then(function(j){loginBusy=false;if(j&&j.ok){loginMedium={type:loginValues.type,value:loginValues.value};try{saveLogin(j)}catch(e){loginNotice='network';renderLogin();return}loginNotice='';accountMode='home';render();return}loginNotice=j&&j.reason==='lock'?'lock':j&&j.reason==='notfound'?'notfound':'network';renderLogin()}).catch(function(){loginBusy=false;loginNotice='network';renderLogin()});
     });card.appendChild(go);
   }
   function getAccount(id,force){
@@ -175,10 +176,42 @@
     accountLoading=id;accountRequested=id;accountError='';
     post('/acct/get',{id:id}).then(function(j){accountLoading='';if(j&&j.ok&&j.account){accountInfo=j.account;accountError=''}else{accountError=id}if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()}).catch(function(){accountLoading='';accountError=id;if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()});
   }
+  function renderContactStep(info,u){
+    card.appendChild(el('p','sz-account-register-hint','خطوة مرة واحدة بس: سجّل رقمك كامل عشان المسؤول يقدر يتواصل معاك على واتساب أو بالتليفون. الإيميل اختياري.'));
+    if(!loginMedium){
+      card.appendChild(el('p','sz-account-register-hint','عشان نحفظ الرقم بشكل آمن، ادخل بحسابك مرة واحدة تاني.'));
+      var b=el('button','sz-account-login','ادخل بحسابك');b.type='button';
+      b.addEventListener('click',function(){accountMode='login';loginValues={type:'phone',value:''};loginNotice='';render()});
+      card.appendChild(b);return;
+    }
+    card.appendChild(el('label','sz-account-register-label','رقم التليفون'));
+    var ph=el('input','sz-account-register-input');ph.id='sz-contact-phone';ph.type='tel';ph.inputMode='tel';ph.dir='ltr';ph.placeholder='01xxxxxxxxx';ph.value=contactPhone||'';card.appendChild(ph);
+    card.appendChild(el('label','sz-account-register-label','الإيميل (اختياري)'));
+    var em=el('input','sz-account-register-input');em.id='sz-contact-email';em.type='email';em.dir='ltr';em.placeholder='name@example.com';em.value=contactEmail||'';card.appendChild(em);
+    var msg=el('div','sz-account-register-msg');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');card.appendChild(msg);
+    if(contactNotice==='badphone')message(msg,'الرقم مش مظبوط. اكتب من ٨ لـ ١٥ رقم.');
+    else if(contactNotice==='badmedium')message(msg,'مش قادر أتأكد من الحساب. ادخل بحسابك تاني.');
+    else if(contactNotice==='network')message(msg,'مش قادر أوصل للسيرفر دلوقتي. جرب تاني.');
+    var go=el('button','sz-account-register-submit',contactBusy?'بنحفظ…':'احفظ رقمي');go.type='button';go.disabled=contactBusy;
+    go.addEventListener('click',function(){
+      if(contactBusy)return;
+      contactPhone=String(ph.value||'').trim();contactEmail=String(em.value||'').trim();
+      var digits=contactPhone.replace(/[^0-9]/g,'');
+      if(digits.length<8||digits.length>15){contactNotice='badphone';render();return}
+      contactBusy=true;contactNotice='';render();
+      post('/acct/setcontact',{id:info.id,medium:loginMedium,phone:digits,email:contactEmail}).then(function(j){
+        contactBusy=false;
+        if(j&&j.ok){contactPhone='';contactEmail='';loginMedium=null;accountInfo=null;contactNotice='';getAccount(info.id,true);render();return}
+        contactNotice=(j&&j.reason==='badphone')?'badphone':(j&&j.reason==='verify')?'badmedium':'network';render();
+      }).catch(function(){contactBusy=false;contactNotice='network';render()});
+    });
+    card.appendChild(go);
+  }
   function renderRemoteAccount(u){
     var info=accountInfo&&String(accountInfo.id)===String(u.id)?accountInfo:null;
     if(accountLoading===String(u.id)){card.appendChild(el('p','sz-account-register-hint','بنجلب بيانات حسابك…'));return}
     if(!info){card.appendChild(el('p','sz-account-register-hint','تعذر تحميل بيانات الحساب من السيرفر. جرّب تحديث البيانات.'));var retry=el('button','sz-account-map','تحديث البيانات');retry.type='button';retry.addEventListener('click',function(){getAccount(u.id,true);render()});card.appendChild(retry);return}
+    if(info.need_contact){renderContactStep(info,u);return}
     var mids=Array.isArray(info.mediums)?info.mediums:[];if(mids.length){var mb=el('div','sz-account-subject');mb.appendChild(el('strong',null,'وسائل التواصل'));mids.forEach(function(m){mb.appendChild(el('div','sz-account-id',typeLabel(m&&m.type)+(m&&m.masked?' · '+m.masked:'')))});card.appendChild(mb)}
     var p=info.progress||{},done=Number(p.done)||0,total=Number(p.total)||0,linked=p.linked;
     var stats=el('div','sz-account-grid');var a=el('div','sz-account-stat');a.appendChild(el('small',null,'إنجازات المحاضرات'));a.appendChild(el('b',null,done+' / '+total));a.querySelector('b').setAttribute('dir','ltr');stats.appendChild(a);var b=el('div','sz-account-stat');b.appendChild(el('small',null,'المحاضرات المرتبطة'));b.appendChild(el('b',null,linked==null?'—':String(linked)));stats.appendChild(b);card.appendChild(stats);

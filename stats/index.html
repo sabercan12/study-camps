@@ -65,6 +65,8 @@ button:disabled{opacity:.6}
 .acc .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .acc .acts span{font-size:12.5px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent)}
 .acc .acts span.off{color:var(--muted);opacity:.75;text-decoration:line-through}
+.acc .acts a{color:var(--accent);text-decoration:none}
+.acc .acts span.del{color:var(--bad);border-color:var(--bad);cursor:pointer;margin-inline-start:auto}
 .acc .gap{color:var(--muted);font-size:12px;margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
 </style>
 </head>
@@ -291,44 +293,67 @@ button:disabled{opacity:.6}
     return '<span class="pill">' + t + ' ' + esc(m.masked) + '</span>';
   }
 
+  function intlPhone(p){
+    var d = String(p||'').replace(/[^0-9]/g,'');
+    if (!d) return '';
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.charAt(0) === '0') d = '20' + d.slice(1);
+    return d;
+  }
   function loadAccounts(){
-    return post('/acct/list', {}, true).then(function(j){
+    return post('/acct/full', {}, true).then(function(j){
       var rows = (j && j.ok && j.accounts) || [];
       var today = cairoDay(new Date());
       var opened = rows.filter(function(a){ return a.last && cairoDay(new Date(a.last)) === today; }).length;
+      var full = rows.filter(function(a){ return a.phone; }).length;
       $('accMeta').textContent = num(rows.length) + ' حساب';
       $('accN').textContent = num(rows.length);
       $('accToday').textContent = num(opened);
       $('accEmpty').classList.toggle('hidden', rows.length > 0);
       var box = $('accCards'); box.innerHTML = '';
-      var chain = Promise.resolve();
       rows.slice().reverse().forEach(function(a){
         var el = document.createElement('div'); el.className = 'acc';
         var meds = (a.meds || []).map(medLabel).join(' ');
+        var ip = intlPhone(a.phone);
+        var acts = '';
+        if (ip) acts += '<a href="https://wa.me/' + ip + '" target="_blank" rel="noopener">واتساب</a>';
+        else acts += '<span class="off">واتساب</span>';
+        if (ip) acts += '<a href="tel:+' + ip + '">اتصال</a>';
+        else acts += '<span class="off">اتصال</span>';
+        if (a.email) acts += '<a href="mailto:' + esc(a.email) + '">إيميل</a>';
+        else acts += '<span class="off">إيميل</span>';
         el.innerHTML =
           '<div class="nm">' + esc(a.name) + '</div>' +
           '<div class="row" style="margin-top:5px">' + (meds || '<span class="note">مفيش وسيلة مسجلة</span>') + '</div>' +
           '<div class="kv">' +
+            '<span class="k">الرقم الكامل</span><span dir="ltr" style="text-align:right">' + (a.phone ? '<b>' + esc(a.phone) + '</b>' : '<span class="note">لسه مش متسجل — مستني الخطوة من صاحب الحساب</span>') + '</span>' +
+            '<span class="k">الإيميل الكامل</span><span dir="ltr" style="text-align:right">' + (a.email ? '<b>' + esc(a.email) + '</b>' : '<span class="note">مفيش</span>') + '</span>' +
             '<span class="k">أول تسجيل</span><span>' + fullWhen(a.created) + '</span>' +
             '<span class="k">آخر تسجيل دخول</span><span>' + fullWhen(a.last) + '</span>' +
             '<span class="k">الأجهزة</span><span>' + num(a.devices || 0) + '</span>' +
             '<span class="k">تقدمه</span><span class="prg">…</span>' +
-            '<span class="k">الرقم الكامل</span><span class="note">مش متسجل — السيرفر بيحفظ هاش وماسك بس</span>' +
           '</div>' +
-          '<div class="acts"><span class="off">واتساب</span><span class="off">اتصال</span><span class="off">إيميل</span></div>' +
+          '<div class="acts">' + acts + '<span class="del" role="button" tabindex="0">حذف الحساب</span></div>' +
           '<div class="gap">الأسئلة المحلولة لكل حساب، المواد اللي فتحها، آخر حركة، ومدة آخر جلسة: مش متسجلين دلوقتي.</div>';
         box.appendChild(el);
-        chain = chain.then(function(){
-          return post('/acct/get', { id: a.id }, false).then(function(g){
-            var cell = el.querySelector('.prg');
-            var p = (g && g.ok && g.account && g.account.progress) || null;
-            if (!p || !p.linked) { cell.innerHTML = '<span class="note">مش مربوط بكود معسكر</span>'; return; }
-            cell.innerHTML = '<span class="pill">' + num(p.done) + ' / ' + num(p.total) + '</span> <span class="note">محاضرة</span>';
-          }).catch(function(){ el.querySelector('.prg').textContent = '—'; });
-        });
+        var delBtn = el.querySelector('.del');
+        function doDel(){
+          if (!confirm('حذف حساب ' + a.name + ' نهائي؟')) return;
+          post('/acct/del', { id: a.id }, true).then(function(r){ if (r && r.ok) loadAccounts(); else alert('مقدرتش أحذف الحساب.'); });
+        }
+        delBtn.addEventListener('click', doDel);
+        delBtn.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); doDel(); } });
+        var cell = el.querySelector('.prg');
+        post('/acct/get', { id: a.id }, false).then(function(g){
+          var p = (g && g.ok && g.account && g.account.progress) || null;
+          if (!p || !p.linked) { cell.innerHTML = '<span class="note">مش مربوط بكود معسكر</span>'; return; }
+          cell.innerHTML = '<span class="pill">' + num(p.done) + ' / ' + num(p.total) + '</span> <span class="note">محاضرة</span>';
+        }).catch(function(){ cell.textContent = '—'; });
       });
       $('accGap').textContent = rows.length
-        ? 'الرقم الكامل والإيميل بيتحفظوا على السيرفر مقنّعين (هاش + ماسك) وقت التسجيل، فمفيش طريقة نرجّعهم من غير ما الحساب يسجّل رقمه تاني. أزرار واتساب والاتصال محتاجة الرقم الكامل.'
+        ? (full === rows.length
+            ? 'كل الأرقام الكاملة محفوظة على السيرفر وبتظهر هنا بس بعد الدخول. بره الصفحة دي بتفضل مقنّعة.'
+            : (num(rows.length - full) + ' حساب لسه ما كمّلش رقمه. الخطوة بتظهر له مرة واحدة جوه التطبيق («أكمل رقمك») وبتتحفظ كاملة على السيرفر.'))
         : '';
     });
   }
