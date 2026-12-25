@@ -566,7 +566,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v710';
+        var SZ_BUILD = 'camps-v711';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2413,6 +2413,18 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             return card;
           }
           var opts = [];
+          function tagPick(i) {
+            opts.forEach(function (o) {
+              var old = o.querySelector('.sz-opt-pick');
+              if (old && old.parentNode) old.parentNode.removeChild(old);
+            });
+            if (typeof i !== 'number' || i < 0 || !opts[i]) return;
+            var ok = (i === q.a);
+            var tg = el('span', 'sz-opt-pick', 'اختيارك');
+            tg.style.cssText = 'display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;border:1px solid ' +
+              (ok ? '#8fd4b0' : '#d98c8c') + ';background:' + (ok ? '#e8f5e9' : '#fdeeee') + ';color:' + (ok ? '#1e7d52' : '#8c2f2f');
+            opts[i].appendChild(tg);
+          }
           var wrap = el('div', 'sz-opts');
           q.o.forEach(function (text, i) {
             var btn = el('button', 'sz-opt');
@@ -2438,9 +2450,10 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               btn.classList.add(right ? 'is-right' : 'is-wrong');
               if (!right) opts[q.a].classList.add('is-right');
               opts.forEach(function (o) { o.classList.add('is-locked'); });
+              tagPick(i);
               var line = el('div', 'sz-q-ans');
               line.appendChild(el('span', 'sz-q-ans-l' + (right ? ' is-ok' : ' is-no'), right ? '\u2713 صح' : '\u2717 غلط'));
-              var val = el('span', 'sz-q-ans-v', 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              var val = el('span', 'sz-q-ans-v', 'اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
               val.setAttribute('dir', 'rtl');
               line.appendChild(val);
               card.appendChild(line);
@@ -2514,12 +2527,22 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
                 if (typeof pmm[qKey(q)] === 'number') pk = pmm[qKey(q)];
               } catch (e) {}
             }
-            /* علامة «محلول» على الاختيارات بس، والسؤال يفضل قابل للحل تاني
+            /* علامة «محلول» على الاختيارات + اختياره ظاهر، والسؤال يفضل قابل للحل تاني
                (عشان يقدر يراجعه أو يشيله من «الأخطاء»). */
             opts.forEach(function (o, i) {
               if (i === q.a) o.classList.add('is-right');
               else if (i === pk) o.classList.add('is-wrong');
             });
+            if (pk >= 0) {
+              tagPick(pk);
+              var rok = (pk === q.a);
+              var rl = el('div', 'sz-q-ans');
+              rl.appendChild(el('span', 'sz-q-ans-l' + (rok ? ' is-ok' : ' is-no'), rok ? '\u2713 صح' : '\u2717 غلط'));
+              var rv = el('span', 'sz-q-ans-v', 'اختيارك: ' + LETTERS[pk] + ' \u2014 ' + (rok ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              rv.setAttribute('dir', 'rtl');
+              rl.appendChild(rv);
+              card.appendChild(rl);
+            }
           }
           return card;
         }
@@ -5771,10 +5794,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         o.classList.add('is-locked');
         if (k === q.a) o.classList.add('is-right');
         else if (k === i) o.classList.add('is-wrong');
+        var old = o.querySelector('.sz-opt-pick');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
       });
+      if (typeof i === 'number' && i >= 0 && opts[i]) {
+        var tg2 = el('span', 'sz-opt-pick', 'اختيارك');
+        tg2.style.cssText = 'display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;border:1px solid ' +
+          (right ? '#8fd4b0' : '#d98c8c') + ';background:' + (right ? '#e8f5e9' : '#fdeeee') + ';color:' + (right ? '#1e7d52' : '#8c2f2f');
+        opts[i].appendChild(tg2);
+      }
       var line = el('div', 'sz-q-ans');
       line.appendChild(el('span', 'sz-q-ans-l' + (right ? ' is-ok' : ' is-no'), right ? '\u2713 صح' : '\u2717 غلط'));
-      var val = el('span', 'sz-q-ans-v', 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+      var val = el('span', 'sz-q-ans-v', (typeof i === 'number' && i >= 0 ? ('اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 ') : '') + 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
       val.setAttribute('dir', 'rtl');
       line.appendChild(val);
       c.appendChild(line);

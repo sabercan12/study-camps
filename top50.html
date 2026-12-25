@@ -184,11 +184,27 @@ li.pick-btn:hover{border-color:var(--accent)}
 
   function applyAnswer(it,ul,items,pick,holder){
     ul.setAttribute('data-done','1');
+    var lab=function(i){ return it.type==='tf' ? (i===0?'صح':'غلط') : (AR[i]||String(i+1)); };
     items.forEach(function(li,i){
       li.classList.remove('pick-btn');
       if(i===it.a) li.classList.add('ok');
       else if(i===pick) li.classList.add('wr');
+      var old=li.querySelector('.pk'); if(old&&old.parentNode) old.parentNode.removeChild(old);
     });
+    /* «اختيارك» على الاختيار اللي اختاره + سطر صح/غلط — بيتعاد كل مرة من التخزين */
+    var oldL=holder.querySelector('.pickline'); if(oldL&&oldL.parentNode) oldL.parentNode.removeChild(oldL);
+    if(typeof pick==='number' && pick>=0){
+      var okp=(pick===it.a);
+      if(items[pick]){
+        var tg=el('span','pk','اختيارك');
+        tg.style.cssText='display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;border:1px solid '+(ok?'#8fd4b0':'#d98c8c')+';background:'+(ok?'#e8f5e9':'#fdeeee')+';color:'+(ok?'#1e7d52':'#8c2f2f');
+        items[pick].appendChild(tg);
+      }
+      var line=el('p','pickline');
+      line.style.cssText='margin:8px 0 0;font-size:12.5px;font-weight:700;color:'+(okp?'#1e7d52':'#8c2f2f');
+      line.textContent='اختيارك: '+lab(pick)+' — '+(okp?'صح':'غلط')+' · الإجابة الصح: '+lab(it.a);
+      holder.appendChild(line);
+    }
     if(it.why && String(it.why).trim()){
       var wb=whyBlock(it);
       holder.appendChild(wb.btn); holder.appendChild(wb.panel);
