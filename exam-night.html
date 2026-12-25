@@ -85,273 +85,154 @@ li.pick-btn{cursor:pointer;border-color:var(--line);color:var(--ink)}
 .frame{width:100%;height:70vh;border:0;border-radius:16px;background:#fff;margin:12px 0 0}
 html[data-sz-theme="dark"] .frame{background:#0a1a14}
 .load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
-</style><style>.sz-cr{font-size:10.5px;color:#7b8f86;text-align:center;padding:8px 10px;line-height:1.5;opacity:.85}html[data-sz-theme="dark"] .sz-cr{color:#8ea79b}</style></head>
+</style>
+<style>
+.head{padding:4px 4px 6px}
+.pbar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:10px 0 6px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s}
+.pmeta{font-size:12px;color:var(--ink2);margin:0 0 12px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px}
+.step .top{display:flex;align-items:flex-start;gap:10px}
+.step .dur{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.step .tx{flex:1 1 auto;min-width:0}
+.step .tx strong{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.step .tx span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:4px}
+.step .acts{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.step .open{border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:11px;cursor:pointer}
+.step .tick{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);background:transparent;border-radius:11px;padding:9px 12px;cursor:pointer;font-family:inherit}
+.step.on{border-color:var(--accent)}
+.step.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step.on .tx strong{opacity:.6}
+.viewer{position:fixed;inset:0;z-index:50;background:#0b1a14;display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.vhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--accent);color:var(--accent-ink);font-family:Tajawal,system-ui,sans-serif}
+.vhead strong{font-size:13.5px;font-weight:800}
+.vhead button{margin-inline-start:auto;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;cursor:pointer}
+.viewer iframe{flex:1 1 auto;width:100%;border:0;background:#fff}
+</style>
+</head>
 <body>
 <div class="sz-cr">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.</div>
 <div class="head">
   <p class="eyebrow" id="eyebrow">ليلة الامتحان</p>
   <h1 id="title">ليلة الامتحان</h1>
-  <p class="sub" id="sub">٣ خطوات بالترتيب: الملخص، وبعدين اللي غلطت فيه، وبعدين الكويز كامل.</p>
+  <p class="sub" id="sub">خطة آخر ٢٤ ساعة — ٧ خطوات بالترتيب. كل خطوة ليها زرار يفتح محتواها، وعلّم «خلصت» أول ما تخلصها.</p>
+  <div class="pbar"><i id="fill" style="width:0%"></i></div>
+  <div class="pmeta" id="pmeta">—</div>
 </div>
-<div class="steps">
-  <button type="button" class="step" id="s1"><span class="n">١</span><span class="tx"><strong id="s1t">ملخص المادة في صفحة واحدة</strong><span id="s1s">نفس صفحة المراجعة</span></span><span class="go2">‹</span></button>
-  <button type="button" class="step" id="s2"><span class="n">٢</span><span class="tx"><strong>اختبرني على اللي غلطت فيه</strong><span id="s2s">سؤال واحد في الشاشة</span></span><span class="go2">‹</span></button>
-  <button type="button" class="step" id="s3"><span class="n">٣</span><span class="tx"><strong>كويز المادة كامل</strong><span>كل أسئلة المادة في بنك الأسئلة</span></span><span class="go2">‹</span></button>
+<div id="steps" class="steps"></div>
+<div id="viewer" class="viewer" hidden>
+  <div class="vhead"><strong id="vtitle">—</strong><button type="button" id="vback">→ رجوع</button></div>
+  <iframe id="vframe" title="محتوى الخطوة"></iframe>
 </div>
-<div class="prog">
-  <div class="row"><span>فاضل في بنك الأخطاء: <b id="p-miss">—</b><span id="p-miss-u"> سؤال</span></span><span>المحاضرات: <b id="p-lec">—</b></span></div>
-  <div class="track"><div class="fill" id="p-fill"></div></div>
-</div>
-<p class="note">كل ده على الجهاز ده — بيشتغل من غير نت، ومفيش أي حاجة بتتبعت للسيرفر.</p>
-<div id="out"></div>
+<div class="sz-cr">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.</div>
 <script>
 (function(){
-  var AR=['أ','ب','ج','د','هـ','و'];
-  var KBANK='sz.qbank.done.v1', KPICK='sz.qbank.pick.v1', KLEC='camps3.lecq.mist.v1', KLECDONE='camps2.done.v1';
-  var SID='', SUBJ=null, SUMS=null, QB=null, LQ=null, ALL=[], QI=0, DONE=0, FIXED=0, QUEUE=[];
-  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:null}catch(e){return null}}
-  function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
+  var QID={nursing:'fund',physiology:'physio',anatomy:'anat',micro:'micro',ethics:'ethics',english:'english',biochem:'biochem'};
+  var TICK='camps3.night.v1';
+  var SID='ethics', BLOCKS=[], NAME='';
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
-  function topNav(hash){ try{ (window.top||window).location.href='./index.html'+hash; }catch(e){ location.href='./index.html'+hash; } }
-  var QID={nursing:'fund',physiology:'physio',anatomy:'anat',micro:'micro',ethics:'ethics',english:'english',biochem:'biochem'};
-  function qid(){ return QID[SID]||SID; }
-  function subj(){ for(var i=0;i<(SUMS&&SUMS.subjects||[]).length;i++){ if(SUMS.subjects[i].id===SID) return SUMS.subjects[i]; } return null; }
+  function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:(d||{})}catch(e){return d||{}}}
+  function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+  function ticks(){var t=rd(TICK,{});return t[SID]||{}}
+  function setTick(id,on){var t=rd(TICK,{});if(!t[SID])t[SID]={};if(on)t[SID][id]=1;else delete t[SID][id];wr(TICK,t)}
+  function json(url){return fetch(url,{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})}
 
-  function setProgress(){
-    var miss=ALL.length;
-    var el1=document.getElementById('p-miss'); if(el1) el1.textContent=arNum(miss);
-    var eu=document.getElementById('p-miss-u');
-    if(eu) eu.textContent=(miss===1?' سؤال':(miss===2?' سؤالين':' أسئلة'));
-    var s=subj(); var items=(s&&s.items)||[]; var total=items.length, done=0;
-    var dm=rd(KLECDONE)||{};
-    items.forEach(function(it){
-      var keys=[it.file].concat((it.dir?[]:[]));
-      var hit=false;
-      Object.keys(dm).forEach(function(k){ if(!hit && (k===it.file || (it.file && k.indexOf(it.file.replace(/^assets\//,''))>=0))) hit=true; });
-      if(hit) done++;
+  function render(){
+    var box=document.getElementById('steps'); box.innerHTML='';
+    var t=ticks(), done=0;
+    BLOCKS.forEach(function(b){
+      var on=!!t[b.id]; if(on)done++;
+      var card=el('div','step'+(on?' on':''));
+      var top=el('div','top');
+      top.appendChild(el('span','dur',b.dur));
+      var tx=el('div','tx');
+      tx.appendChild(el('strong',null,b.title));
+      tx.appendChild(el('span',null,b.sub));
+      top.appendChild(tx);
+      card.appendChild(top);
+      var acts=el('div','acts');
+      if(b.page||b.route){
+        var ob=el('button','open','افتح'); ob.type='button';
+        ob.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openStep(b); });
+        acts.appendChild(ob);
+      }
+      var tb=el('button','tick',(on?'✓ خلصت':'خلصت')); tb.type='button';
+      tb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTick(b.id,!on); render(); });
+      acts.appendChild(tb);
+      card.appendChild(acts);
+      box.appendChild(card);
     });
-    var el2=document.getElementById('p-lec'); if(el2) el2.textContent=arNum(done)+' من '+arNum(total);
-    var f=document.getElementById('p-fill'); if(f) f.style.width=(total?Math.round(done*100/total):0)+'%';
+    document.getElementById('pmeta').textContent='خلصت '+arNum(done)+' من '+arNum(BLOCKS.length)+' خطوات';
+    document.getElementById('fill').style.width=(BLOCKS.length?Math.round(done*100/BLOCKS.length):0)+'%';
   }
 
-  function loadMistakes(){
-    ALL=[];
-    var bankDone=rd(KBANK)||{}, picks=rd(KPICK)||{}, lecMist=rd(KLEC)||{};
-    try{
-      var q=QB&&QB.subjects?QB.subjects.filter(function(x){return x.id===qid()})[0]:null;
-      if(q&&Array.isArray(q.q)){
-        var dp=q.dp||'', quizzes=q.quizzes||[];
-        q.q.forEach(function(it,idx){
-          if(bankDone[dp+it.n]!=='w')return;
-          var lec='أسئلة البنك';
-          for(var j=0;j<quizzes.length;j++){
-            var rs=quizzes[j].r||[];
-            for(var k=0;k<rs.length;k++){ if(idx>=rs[k][0]&&idx<=rs[k][1]){lec=quizzes[j].n;break} }
-            if(lec!=='أسئلة البنك')break;
-          }
-          ALL.push({q:it,lec:lec,pick:(typeof picks[dp+it.n]==='number')?picks[dp+it.n]:null,src:'bank',key:dp+it.n});
-        });
-      }
-    }catch(e){}
-    try{
-      var s=subj(), mine={};
-      ((s&&s.items)||[]).forEach(function(it){ if(it.file) mine[it.file]=1; });
-      var byText={};
-      if(LQ&&LQ.lectures){
-        Object.keys(LQ.lectures).forEach(function(k){
-          if(!mine[k])return;
-          var L=LQ.lectures[k]||{};
-          (L.q||[]).forEach(function(q){ if(q&&q.t) byText[String(q.t).trim()]=L.title||k; });
-        });
-      }
-      Object.keys(lecMist||{}).forEach(function(sk){
-        if(!mine[sk]||!Array.isArray(lecMist[sk]))return;
-        lecMist[sk].forEach(function(q){
-          if(!q||!q.t)return;
-          ALL.push({q:q,lec:byText[String(q.t).trim()]||'أسئلة المحاضرات',pick:(typeof q.pick==='number')?q.pick:null,src:'lec',storeKey:sk});
-        });
-      });
-    }catch(e){}
-    setProgress();
-  }
-
-  function removeFromBank(it){
-    try{
-      if(it.src==='bank'){
-        var m=rd(KBANK)||{}; if(m[it.key]!==undefined){delete m[it.key];wr(KBANK,m);}
-        var p=rd(KPICK)||{}; if(p[it.key]!==undefined){delete p[it.key];wr(KPICK,p);}
-      }else{
-        var lm=rd(KLEC)||{}, arr=lm[it.storeKey];
-        if(Array.isArray(arr)){
-          lm[it.storeKey]=arr.filter(function(x){return String(x.t||'').trim()!==String(it.q.t||'').trim()});
-          if(!lm[it.storeKey].length) delete lm[it.storeKey];
-          wr(KLEC,lm);
-        }
-      }
-      ALL=ALL.filter(function(x){return x!==it});
-    }catch(e){}
-  }
-
-  function card(q,label,pick,o){
-    o=o||{};
-    var c=el('div','c');
-    c.appendChild(el('span','qn',label||''));
-    var t=el('p','qt',q.t);t.setAttribute('dir','ltr');c.appendChild(t);
-    var ul=el('ul'); var pk=(typeof pick==='number')?pick:null;
-    (q.o||[]).forEach(function(op,i){
-      var li;
-      if(o.clickable){ li=el('li','pick-btn'); li.addEventListener('click',function(){ if(o.onPick) o.onPick(i); }); }
-      else{
-        var isPick=(pk!==null&&i===pk&&i!==q.a);
-        li=el('li',i===q.a?'ok':(isPick?'wr is-pick':'wr'));
-        if(isPick) li.appendChild(el('span','pk','اختيارك'));
-      }
-      li.appendChild(el('span','lt',AR[i]||String(i+1)));
-      var tx=el('span','tx',op);tx.setAttribute('dir','ltr');li.appendChild(tx);
-      ul.appendChild(li);
-    });
-    c.appendChild(ul);
-    if(o.reveal){
-      if(q.why){var w=el('p','why');var b=el('b',null,(q.o&&q.o.length===2&&q.a===1)?'ليه غلط: ':'ليه صح: ');w.appendChild(b);w.appendChild(document.createTextNode(String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/,'')));c.appendChild(w);}
-      var wo=(q.wo||[]).filter(function(x,i){return i!==q.a&&x&&String(x).trim()});
-      if(wo.length){var wl=el('ul','wlist');wo.forEach(function(x){wl.appendChild(el('li',null,x))});c.appendChild(wl);}
+  function openStep(b){
+    if(b.route){
+      try{ (window.top||window).location.href='./index.html'+b.route; }catch(e){ location.href='./index.html'+b.route; }
+      return;
     }
-    return c;
+    document.getElementById('vtitle').textContent=b.pageTitle||b.title;
+    document.getElementById('vframe').src=b.page;
+    document.getElementById('viewer').hidden=false;
   }
 
-  function startQuiz(){
-    QUEUE=ALL.slice();
-    for(var i=QUEUE.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QUEUE[i];QUEUE[i]=QUEUE[j];QUEUE[j]=t;}
-    QI=0;DONE=0;FIXED=0;
-    if(!QUEUE.length){ noMistakes(); return; }
-    step();
-  }
-
-  function noMistakes(){
-    var out=document.getElementById('out'); out.innerHTML='';
-    var e=el('div','empty');
-    e.appendChild(el('div','big','\u2705'));
-    e.appendChild(el('strong',null,'مفيش أخطاء مسجلة في المادة دي'));
-    e.appendChild(el('p',null,'أول ما تحل أسئلة المادة وتغلط، كل سؤال هيتجمع هنا مع الإجابة الصح والشرح.'));
-    var b=el('button','btn','افتح كويز المادة'); b.type='button';
-    b.addEventListener('click',function(){ topNav('#/bank/s'+bankIdx()); });
-    e.appendChild(b);
-    out.appendChild(e);
-  }
-
-  function bankIdx(){
-    try{ for(var i=0;i<(QB&&QB.subjects||[]).length;i++){ if(QB.subjects[i].id===qid()) return i; } }catch(e){}
-    return 0;
-  }
-
-  function step(){
-    var out=document.getElementById('out'); out.innerHTML='';
-    if(QI>=QUEUE.length){ summary(); return; }
-    var it=QUEUE[QI];
-    var bar=el('div','qbar');
-    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
-    bar.appendChild(el('b',null,String(it.lec||'').slice(0,26)));
-    out.appendChild(bar);
-    out.appendChild(card(it.q,'اختار الإجابة',null,{clickable:true,onPick:function(i){ answer(it,i); }}));
-  }
-
-  function answer(it,pick){
-    var right=(pick===it.q.a);
-    DONE++;
-    if(right){ FIXED++; removeFromBank(it); }
-    var out=document.getElementById('out'); out.innerHTML='';
-    var bar=el('div','qbar');
-    bar.appendChild(el('span',null,'سؤال '+arNum(QI+1)+' من '+arNum(QUEUE.length)));
-    bar.appendChild(el('b',null,right?'\u2713 صح':'\u2717 غلط'));
-    out.appendChild(bar);
-    out.appendChild(card(it.q,'اختار الإجابة',pick,{reveal:true}));
-    var b=el('button','btn',QI+1>=QUEUE.length?'خلصت':'السؤال اللي بعده');
-    b.type='button'; b.addEventListener('click',function(){ QI++; step(); });
-    out.appendChild(b);
-    setProgress();
-  }
-
-  function summary(){
-    var out=document.getElementById('out'); out.innerHTML='';
-    var s=el('div','empty');
-    s.appendChild(el('div','big','\u{1F389}'));
-    s.appendChild(el('strong',null,'خلصت الجلسة'));
-    s.appendChild(el('p',null,'خلصت '+arNum(DONE)+' من '+arNum(QUEUE.length)+'، وصحّحت '+arNum(FIXED)+'.'));
-    var again=el('button','btn','جلسة تانية'); again.type='button';
-    again.addEventListener('click',function(){ startQuiz(); });
-    var back=el('button','btn ghost','رجوع للخطوات'); back.type='button';
-    back.addEventListener('click',function(){ document.getElementById('out').innerHTML=''; });
-    s.appendChild(back); s.appendChild(again);
-    out.appendChild(s);
-  }
-
-  function wire(){
-    document.getElementById('s1').addEventListener('click',function(){
-      var s=subj(); if(!s||!s.onepage||!s.onepage.file) return;
-      var out=document.getElementById('out'); out.innerHTML='';
-      var f=document.createElement('iframe');
-      f.className='frame'; f.src=s.onepage.file; f.setAttribute('title',s.onepage.title||'ملخص');
-      out.appendChild(f);
-      try{ f.addEventListener('load',function(){ try{ f.contentDocument.documentElement.setAttribute('data-sz-theme', document.documentElement.getAttribute('data-sz-theme')||'light'); }catch(e){} }); }catch(e){}
-    });
-    document.getElementById('s2').addEventListener('click',function(){ startQuiz(); });
-    document.getElementById('s3').addEventListener('click',function(){ topNav('#/bank/s'+bankIdx()); });
-  }
-
-
-  /* الأخلاقيات: «ليلة الامتحان» بقت الخريطة الذهنية نفسها، جوه التطبيق،
-     بدل الخطوات التلاتة القديمة. */
-  function showMindMap(sid){
-    var st=document.querySelector('.steps'), pr=document.querySelector('.prog'),
-        nt=document.querySelector('.note');
-    if(st) st.style.display='none';
-    if(pr) pr.style.display='none';
-    if(nt) nt.style.display='none';
-    document.getElementById('sub').textContent='خريطة المادة كاملة: اسحب بإصبعك، وكبّر بالزوم أو بالدبل تاب.';
-    var out=document.getElementById('out'); out.innerHTML='';
-    var f=document.createElement('iframe');
-    f.className='frame mapframe';
-    f.setAttribute('title','خريطة الأخلاقيات');
-    f.setAttribute('loading','eager');
-    f.style.height='calc(100vh - 190px)';
-    f.style.minHeight='420px';
-    f.src='./mindnight.html?s='+encodeURIComponent(sid||'ethics');
-    var th=function(){ try{ f.contentDocument.documentElement.setAttribute('data-sz-theme', document.documentElement.getAttribute('data-sz-theme')||'light'); }catch(e){} };
-    f.addEventListener('load', th); th();
-    out.appendChild(f);
-  }
-
-  function boot(){
-    var m=/[?&]s=([a-z0-9_-]+)/i.exec(location.search||'');
-    SID=(m?m[1]:'ethics')||'ethics';
+  function build(){
+    var qid=QID[SID]||SID;
     Promise.all([
-      fetch('./assets/summaries.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+      json('./assets/summaries.json'),
+      json('./assets/qbank.json'),
+      json('./assets/top50-'+qid+'.json'),
+      json('./assets/pastyear-'+qid+'.json'),
+      json('./assets/essay-'+qid+'.json'),
+      json('./assets/mindnight-'+SID+'.json')
     ]).then(function(res){
-      try{
-      SUMS=res[0];QB=res[1];LQ=res[2];
-      var s=subj();
-      document.getElementById('title').textContent='ليلة الامتحان: '+((s&&s.name)||'');
-      document.getElementById('eyebrow').textContent=(s&&s.code?s.code+' · ':'')+((s&&s.name)||'');
-      document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
-      document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
-      /* أي مادة ليها خريطة بتفتح الخريطة مكان الخطوات التلاتة */
-      fetch('./assets/mindnight-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
-        if(j && Array.isArray(j.branches) && j.branches.length){ showMindMap(SID); setProgress(); }
-      }).catch(function(){});
-      loadMistakes();
-      wire();
-      document.getElementById('out').innerHTML='';
-      setProgress();
-      }catch(e){ window.__szbootErr=(e&&e.message)+' | '+(e&&e.stack||'').split('\n').slice(0,3).join(' << '); throw e; }
+      var sums=res[0]||{}, qb=res[1]||{}, t50=res[2], py=res[3], ess=res[4], map=res[5];
+      var sub=null;
+      try{ (sums.subjects||[]).forEach(function(x){ if(x.id===SID) sub=x; }); }catch(e){}
+      NAME=(sub&&sub.name)||'';
+      var onepage=(sub&&sub.onepage&&sub.onepage.file)?('./'+String(sub.onepage.file).replace(/^\.\//,'')):'';
+      var bankIdx=-1;
+      try{ (qb.subjects||[]).forEach(function(x,i){ if(x.id===qid) bankIdx=i; }); }catch(e){}
+      var hasT50=!!(t50&&Array.isArray(t50.items)&&t50.items.length);
+      var hasPY=!!(py&&py.counts&&Array.isArray(py.mcq));
+      var hasEssay=!!(ess&&Array.isArray(ess.items)&&ess.items.length);
+      var hasMap=!!(map&&Array.isArray(map.branches)&&map.branches.length);
+      var mapPage='./mindnight.html?s='+encodeURIComponent(SID);
+
+      BLOCKS=[];
+      if(hasMap) BLOCKS.push({id:'mm1',dur:'ساعة',title:'المايند ماب كاملة',sub:'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',page:mapPage,pageTitle:'خريطة المادة'});
+      if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
+      else if(bankIdx>=0) BLOCKS.push({id:'bank',dur:'ساعتين',title:'بنك أسئلة المادة',sub:'حل أسئلة البنك بالترتيب. أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',route:'#/bank/s'+bankIdx});
+      if(hasPY){
+        BLOCKS.push({id:'pymcq',dur:'ساعتين',title:'بنك السنة اللي فاتت — اختياري',sub:'حل الاختياري كله من غير ما تفتح الإجابة الأول. اللي تغلط فيه بيتسجل ويروح لخطوة «الأخطاء».',page:'./pastyear.html?s='+qid+'&sec=mcq',pageTitle:'بنك السنة اللي فاتت'});
+        BLOCKS.push({id:'pyrest',dur:'ساعة ونص',title:'صح وغلط + تعريفات + قوايم',sub:'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم.',page:'./pastyear.html?s='+qid+'&sec=tf',pageTitle:'صح وغلط + تعريفات + قوايم'});
+      } else if(onepage){
+        BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
+      }
+      BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
+      BLOCKS.push({id:'sleep',dur:'٧ ساعات',title:'نوم',sub:'اقفل الموبايل ونام. النوم هو اللي بيثبّت اللي قرأته — السهر مش هيزوّد حاجة.',page:null});
+      BLOCKS.push({id:'morn',dur:'الصبح قبل الامتحان',title:hasEssay?'المايند ماب مرة أخيرة + المقالي':'المايند ماب مرة أخيرة',
+        sub:hasEssay?'مرور سريع على الخريطة من غير توقف، وبعدين المقالي: اقرا السؤال واكتب الكلمات المفتاحية في دماغك.':'مرور سريع على الخريطة من غير توقف.',
+        page:hasEssay?('./essay.html?s='+qid):mapPage,pageTitle:hasEssay?'المايند ماب + المقالي':'خريطة المادة'});
+
+      document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
+      document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' · ':'')+NAME;
+      render();
     }).catch(function(){
-      document.getElementById('out').innerHTML='<p class="load">مش قادر أحمّل بيانات المادة دلوقتي. اقفل وافتح تاني.</p>';
+      document.getElementById('steps').innerHTML='<p class="note">مش قادر أحمّل خطة المادة دلوقتي. اقفل وافتح تاني.</p>';
     });
   }
-  boot();
+
+  document.getElementById('vback').addEventListener('click',function(){
+    document.getElementById('viewer').hidden=true;
+    document.getElementById('vframe').src='about:blank';
+  });
+  SID=qs('s')||'ethics';
+  build();
 })();
 </script>
-<div class="sz-cr">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.</div>
 </body></html>
