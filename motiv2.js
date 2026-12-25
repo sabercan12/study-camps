@@ -483,12 +483,12 @@
 
       /* نقل التقدم لموقع تاني */
       body.appendChild(el('h3', null, 'نقل تقدمي'));
-      body.appendChild(el('div', 'sub', 'التقدم محفوظ في المتصفح لوحده لكل موقع. لو فتحت التطبيق من عنوان تاني، اضغط هنا وأنقله معاك في ثانية.'));
+      body.appendChild(el('div', 'sub', 'التقدم محفوظ في المتصفح لوحده لكل موقع. لو فتحت التطبيق من العنوان القديم (الميرور)، اضغط هنا وأنقله معاك للعنوان الرسمي في ثانية.'));
       var mv = el('button', 'cert', '↗️ انقل تقدمي للعنوان التاني');
       mv.type = 'button';
       mv.onclick = function () {
         var payload = exportProgress();
-        var target = 'https://study-camps-mirror.pages.dev/#szimport=' + payload;
+        var target = 'https://sabercan12.github.io/study-camps/#szimport=' + payload;
         try { window.open(target, '_blank'); } catch (e) { location.href = target; }
         toast('فتحت العنوان التاني وجايب معايا تقدمك. استنى ثانية وهيتحفظ هناك.', 4200);
       };
