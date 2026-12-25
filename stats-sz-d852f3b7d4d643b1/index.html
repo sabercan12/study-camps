@@ -185,7 +185,7 @@ button:disabled{opacity:.6}
   function subName(k){ return SUBN[k] || k; }
 
 
-  function showApp(){ $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
+  function showApp(){ $('app').classList.remove('hidden'); }
 
   function textLine(parent,cls,text){var e=document.createElement('div');if(cls)e.className=cls;e.textContent=text||'';parent.appendChild(e);return e;}
   function renderPrivateItems(d){
