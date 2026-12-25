@@ -299,6 +299,29 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     document.getElementById('s3').addEventListener('click',function(){ topNav('#/bank/s'+bankIdx()); });
   }
 
+
+  /* الأخلاقيات: «ليلة الامتحان» بقت الخريطة الذهنية نفسها، جوه التطبيق،
+     بدل الخطوات التلاتة القديمة. */
+  function showMindMap(){
+    var st=document.querySelector('.steps'), pr=document.querySelector('.prog'),
+        nt=document.querySelector('.note');
+    if(st) st.style.display='none';
+    if(pr) pr.style.display='none';
+    if(nt) nt.style.display='none';
+    document.getElementById('sub').textContent='خريطة المادة كاملة: اسحب بإصبعك، وكبّر بالزوم أو بالدبل تاب.';
+    var out=document.getElementById('out'); out.innerHTML='';
+    var f=document.createElement('iframe');
+    f.className='frame mapframe';
+    f.setAttribute('title','خريطة الأخلاقيات');
+    f.setAttribute('loading','eager');
+    f.style.height='calc(100vh - 190px)';
+    f.style.minHeight='420px';
+    f.src='./mindnight.html?s=ethics';
+    var th=function(){ try{ f.contentDocument.documentElement.setAttribute('data-sz-theme', document.documentElement.getAttribute('data-sz-theme')||'light'); }catch(e){} };
+    f.addEventListener('load', th); th();
+    out.appendChild(f);
+  }
+
   function boot(){
     var m=/[?&]s=([a-z0-9_-]+)/i.exec(location.search||'');
     SID=(m?m[1]:'ethics')||'ethics';
@@ -314,6 +337,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       document.getElementById('eyebrow').textContent=(s&&s.code?s.code+' · ':'')+((s&&s.name)||'');
       document.getElementById('s1t').textContent=(s&&s.onepage&&s.onepage.title)?s.onepage.title:'ملخص المادة في صفحة واحدة';
       document.getElementById('s2s').textContent='من أسئلة المادة اللي غلطت فيها بس';
+      if(SID==='ethics'){ showMindMap(); setProgress(); return; }
       loadMistakes();
       wire();
       document.getElementById('out').innerHTML='';
