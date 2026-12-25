@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v714';
+        var SZ_BUILD = 'camps-v715';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2435,6 +2435,39 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               (ok ? '#8fd4b0' : '#d98c8c') + ';background:' + (ok ? '#e8f5e9' : '#fdeeee') + ';color:' + (ok ? '#1e7d52' : '#8c2f2f');
             opts[i].appendChild(tg);
           }
+          /* «ليه؟»: زرار بيفتح ويقفل شرح الإجابة — عرض لنص موجود في البنك بس.
+             لو السؤال مالوش أي شرح مابيظهرش الزرار خالص. */
+          function whyBox() {
+            if (card.querySelector('.sz-q-whybtn')) return;
+            var hasWhy = !!(q.why && String(q.why).trim());
+            var wrongNotes = [];
+            (q.o || []).forEach(function (_, wi) {
+              if (wi !== q.a && q.wo && q.wo[wi] && String(q.wo[wi]).trim()) wrongNotes.push({ i: wi, t: q.wo[wi] });
+            });
+            if (!hasWhy && !wrongNotes.length) return;
+            var wb = el('button', 'sz-q-whybtn', '\u{1F4A1} ليه؟');
+            wb.type = 'button';
+            var wpn = el('div', 'sz-q-whypanel');
+            wpn.setAttribute('dir', 'rtl');
+            wpn.style.display = 'none';
+            if (hasWhy) {
+              var wl2 = el('div', 'sz-q-why');
+              wl2.innerHTML = szBidi('ليه صح: ' + String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
+              wpn.appendChild(wl2);
+            }
+            wrongNotes.forEach(function (wn) {
+              var x2 = el('div', 'sz-q-why is-wrong');
+              x2.innerHTML = szBidi('ليه ' + LETTERS[wn.i] + ' غلط: ' + String(wn.t).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
+              wpn.appendChild(x2);
+            });
+            wb.addEventListener('click', function () {
+              var open = wpn.style.display !== 'none';
+              wpn.style.display = open ? 'none' : 'block';
+              wb.textContent = open ? '\u{1F4A1} ليه؟' : '\u{1F4A1} إخفاء الشرح';
+            });
+            card.appendChild(wb);
+            card.appendChild(wpn);
+          }
           var wrap = el('div', 'sz-opts');
           q.o.forEach(function (text, i) {
             var btn = el('button', 'sz-opt');
@@ -2467,53 +2500,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               val.setAttribute('dir', 'rtl');
               line.appendChild(val);
               card.appendChild(line);
-              /* «ليه؟»: زرار بيفتح ويقفل الإجابة الصح + سببها + سبب كل اختيار غلط.
-                 عرض لنص موجود في البنك، مفيش أي لمسة لمنطق التصحيح أو الحفظ،
-                 ولو السؤال مالوش أي شرح مابيظهرش الزرار خالص. */
-              try {
-                var hasWhy = !!(q.why && String(q.why).trim());
-                var wrongNotes = [];
-                (q.o || []).forEach(function (_, wi) {
-                  if (wi !== q.a && q.wo && q.wo[wi] && String(q.wo[wi]).trim()) wrongNotes.push({ i: wi, t: q.wo[wi] });
-                });
-                if (hasWhy || wrongNotes.length) {
-                  var wb = el('button', 'sz-q-whybtn', '\u{1F4A1} ليه؟');
-                  wb.type = 'button';
-                  var wpn = el('div', 'sz-q-whypanel');
-                  wpn.setAttribute('dir', 'rtl');
-                  wpn.style.display = 'none';
-                  if (hasWhy) {
-                    var wl2 = el('div', 'sz-q-why');
-                    wl2.innerHTML = szBidi('ليه صح: ' + String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
-                    wpn.appendChild(wl2);
-                  }
-                  wrongNotes.forEach(function (wn) {
-                    var x2 = el('div', 'sz-q-why is-wrong');
-                    x2.innerHTML = szBidi('ليه ' + LETTERS[wn.i] + ' غلط: ' + String(wn.t).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
-                    wpn.appendChild(x2);
-                  });
-                  wb.addEventListener('click', function () {
-                    var open = wpn.style.display !== 'none';
-                    wpn.style.display = open ? 'none' : 'block';
-                    wb.textContent = open ? '\u{1F4A1} ليه؟' : '\u{1F4A1} إخفاء الشرح';
-                  });
-                  card.appendChild(wb);
-                  card.appendChild(wpn);
-                }
-              } catch (eWhy) {
-                if (!right && q.wo && q.wo[i]) {
-                  var wp = el('div', 'sz-q-why is-wrong');
-                  wp.setAttribute('dir', 'rtl');
-                  wp.innerHTML = szBidi('ليه اختيارك غلط: ' + q.wo[i]);
-                  card.appendChild(wp);
-                }
-                if (q.why) {
-                  var why = el('div', 'sz-q-why');
-                  why.setAttribute('dir', 'rtl');
-                  why.innerHTML = szBidi(q.why);
-                  card.appendChild(why);
-                }
-              }
+              whyBox();
               if (right && quiz === -2) {
                 setTimeout(function () {
                   if (card.parentNode) card.parentNode.removeChild(card);
@@ -2552,6 +2539,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               rv.setAttribute('dir', 'rtl');
               rl.appendChild(rv);
               card.appendChild(rl);
+              whyBox();
             }
           }
           return card;
