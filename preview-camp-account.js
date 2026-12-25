@@ -64,6 +64,8 @@
       else if(p&&p.catch)p.catch(function(){retry()});
     }catch(e){}
   }
+  /* بنستخدمه قبل أي ريفريش تلقائي: الأحداث اللي في الذاكرة تتبعت الأول */
+  window.__szFlushEv=function(){try{flushEvents(true)}catch(e){}};
   try{window.addEventListener('pagehide',function(){flushEvents(true)});}catch(e){}
   try{document.addEventListener('visibilitychange',function(){if(document.hidden)flushEvents(true)});}catch(e){}
   /* علامة «زرت النهاردة» متتسجلش غير لما السيرفر يأكد استلام الحدث.
