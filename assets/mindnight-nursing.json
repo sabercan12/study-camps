@@ -1,144 +1,115 @@
 {
  "subject": "nursing",
- "center": "أساسيات التمريض (نظري)",
- "sub": "12 أقسام · ليلة الامتحان",
+ "center": "NURSING FUNDAMENTALS",
+ "sub": "9 lectures · exam night",
  "branches": [
   {
    "n": 1,
-   "title": "إيه هو التمريض",
+   "title": "Introduction to Nursing",
    "items": [
-    "التمريض مهنة متعددة الأبعاد: بتعكس قيم المجتمع، وبتطبّق…",
-    "معايير الرعاية هي مستوى الجودة المطلوب في رعاية المريض…",
-    "العميل هو اللي بيستقبل الرعاية: فرد أو أسرة أو مجتمع.",
-    "تعريف نايتنجيل: استخدام بيئة المريض عشان نساعده يقوم…",
-    "تعريف ANA: حماية وتعزيز وتحسين الصحة والقدرات، ومنع المرض…",
-    "تعريف هندرسون: الوظيفة الخاصة للممرض إنه يساعد الفرد، مريض…"
+    "Nightingale: environment for recovery",
+    "ANA: health protection and optimization",
+    "Henderson: independence as fast as possible",
+    "Holistic: body, mind, social life",
+    "Nightingale School, 1860",
+    "Nutting: first nursing professor, 1907"
    ]
   },
   {
    "n": 2,
-   "title": "التاريخ والرواد",
+   "title": "Human Needs",
    "items": [
-    "التمريض ما بدأش مهنة: بدأ واجب أسري وديني، وبعدها مطالب…",
-    "التمريض بشكله الحالي بدأ يظهر في القرن التسعتاشر بس، ولسه…",
-    "نايتنجيل (١٨٢٠-١٩١٠) مؤسسة التمريض الحديث: أول فلسفة…",
-    "افتتحت مدرسة نايتنجيل للتمريض في مستشفى سانت توماس بلندن…",
-    "كانت أول ممرضة وبائية: في حرب القرم استخدمت الأرقام عشان…",
-    "ماري أديلايد ناتنج أول أستاذة تمريض في جامعة كولومبيا سنة…"
+    "Maslow: five categories of needs",
+    "Physiological, safety, love, esteem, self-actualization",
+    "Basic → psychological → self-fulfilment",
+    "Primary needs sustain life",
+    "Secondary needs give quality to life",
+    "Universal, interrelated, individualized, dynamic"
    ]
   },
   {
    "n": 3,
-   "title": "المهنة والأدوار ومعايير ANA",
+   "title": "Asepsis and Infection Control",
    "items": [
-    "المهنة هي شغل بيحتاج تعليم مكثف، أو رسالة تحتاج معرفة…",
-    "معايير المهنة السبعة: تعليم متخصص، جسم معرفي، توجّه خدمي…",
-    "كلمة nurse أصلها لاتيني معناها «يُغذّي».",
-    "مجالات الممارسة الأربعة بالترتيب: تعزيز الصحة والعافية…",
-    "النطاق بيغطي تلاتة أنواع من العملاء: الأفراد، فالأسر…",
-    "الأدوار: مقدم رعاية، معلم، مناصر، مرشد، قائد، مدير، باحث…"
+    "Asepsis: absence of pathogens",
+    "Medical asepsis: reduce spread",
+    "Surgical asepsis: eliminates all spores",
+    "Nosocomial: after 48 hours",
+    "Six links: agent → reservoir → exit → transmission → entry → host",
+    "Cleaning → disinfection → sterilization"
    ]
   },
   {
    "n": 4,
-   "title": "الاحتياجات الإنسانية وماسلو",
+   "title": "Communication in Nursing",
    "items": [
-    "الاحتياج الإنساني شرط أو مطلب الشخص بيسعى لتحقيقه عشان…",
-    "ست خصائص: عالمي، مترابط، فردي، متغير، متأثر بعوامل كتير…",
-    "ماسلو سنة ١٩٤٣ رتّب الاحتياجات خمس مستويات: فسيولوجية…",
-    "التلات مجموعات: احتياجات أساسية (فسيولوجية وأمان)، نفسية…",
-    "الترتيب أداة إكلينيكية: مريض بيتوجّع مش جاهز يتعلم، واللي…",
-    "الاحتياجات الثمانية بترتيب المحاضرة: هواء، مية وسوائل…"
+    "Communication: interaction, learned skill",
+    "Nonverbal has more impact",
+    "The eyes carry most information",
+    "Levels: interpersonal, intrapersonal, mass",
+    "Sender → message → channel → receptor → feedback",
+    "Personal space: distance matters"
    ]
   },
   {
    "n": 5,
-   "title": "العملية التمريضية",
+   "title": "Documentation and Reporting",
    "items": [
-    "العملية التمريضية أسلوب منظم لحل المشكلات عشان تلبي…",
-    "المكونات الستة: تقييم، تشخيص، تحديد النتائج، تخطيط، تنفيذ…",
-    "هي منظمة وديناميكية وتفاعلية وموجهة لهدف وقابلة للتطبيق في…",
-    "أنواع التقييم الأربعة: أولي عند الدخول، موّجه لمشكلة، طارئ…",
-    "البيانات ذاتية (إحساس وقيم ومعتقدات) أو موضوعية (مشاهدة…",
-    "فنيات الفحص الأربعة: النظر، الجس، الدق، والسمع. والنظر…"
+    "Documentation: written evidence of care",
+    "Reporting: verbal handover of data",
+    "Medical record: legal document",
+    "Error: single line, date, time, sign",
+    "Permanent black ink",
+    "Chart right after administration"
    ]
   },
   {
    "n": 6,
-   "title": "العلامات الحيوية",
+   "title": "Health and Wellness",
    "items": [
-    "العلامات الحيوية قياسات موضوعية للوظايف الفسيولوجية…",
-    "المحاضرة بتعد ستة: الحرارة، النبض، التنفس، ضغط الدم…",
-    "حرارة الجسم = الحرارة المنتجة − المفقودة، والهيبوثالاموس…",
-    "طرق فقد الحرارة الأربعة: الإشعاع والتوصيل والحمل والتبخر؛…",
-    "الحرارة الطبيعية ٣٦.٥ لـ ٣٧.٥ مئوية (٩٦.٦ لـ ١٠٠.٤…",
-    "الحرارة أقل بين الواحدة والرابعة صباحاً وبترتفع خلال…"
+    "Health: absence of disease (traditional)",
+    "WHO: complete physical, mental, social wellbeing",
+    "Wellness: dynamic process",
+    "Seven dimensions of wellness",
+    "Internal factors: biologic dimension",
+    "External factors: culture and values"
    ]
   },
   {
    "n": 7,
-   "title": "التعقيم ومكافحة العدوى",
+   "title": "Pain Assessment and Management",
    "items": [
-    "التعقيم هو خلو المكان من الميكروبات الممرضة؛ الطبي…",
-    "التطهير تلات مستويات: التنظيف، التطهير، والتعقيم.",
-    "سلسلة العدوى ست حلقات: العامل المعدي، المستودع، مخرج…",
-    "الطرق الأربعة: التلامس (مباشر وغير مباشر)، الرشاش…",
-    "عدوى المستشفيات بتتطور بعد أكتر من ٤٨ ساعة من الدخول…",
-    "أكتر من ٥٠٪ من عدوى المستشفيات ممكن منعها بممارسة الممرض…"
+    "Pain: the fifth vital sign",
+    "Self-report: most reliable indicator",
+    "Nociceptive vs neuropathic",
+    "Phantom limb: neuropathic pain",
+    "Acute: short, sympathetic response",
+    "Chronic: 6 months or longer"
    ]
   },
   {
    "n": 8,
-   "title": "التواصل في التمريض",
+   "title": "The Nursing Process",
    "items": [
-    "التواصل تفاعل بين شخصين أو بين فرد ومجموعة لتبادل…",
-    "الأنواع: داخل الشخص، بين الأشخاص، والجماهيري؛ والرسائل غير…",
-    "قنوات غير لفظية: لغة الجسم، التواصل بالعين، تعبير الوجه…",
-    "عناصر العملية الخمسة: المرسل، الرسالة، القناة، المستقبل…",
-    "العلاقة العلاجية مبنية مش صداقة: بتركز على مشاكل المريض…",
-    "مكوناتها الستة بالترتيب: التقبل، التواصل الناجح، الثقة…"
+    "Deliberate problem-solving approach",
+    "Assessment → diagnosis → outcomes → planning → implementation → evaluation",
+    "Cyclic and dynamic",
+    "Four types of assessment",
+    "Subjective data: symptoms",
+    "Objective data: signs"
    ]
   },
   {
    "n": 9,
-   "title": "التوثيق والتقارير",
+   "title": "Vital Signs",
    "items": [
-    "التوثيق هو الدليل المكتوب للتفاعلات والإجراءات واستجابة…",
-    "الملف الطبي هو المستند القانوني اللي بيسجل كل حاجة اتقيّمت…",
-    "أشكال التوثيق الأربعة: الكاردكس، أوراق المتابعة، ملاحظات…",
-    "أنواع التقارير الأربعة: تقرير ملخص، المرور على المرضى…",
-    "عناصر التوثيق الفعال الخمسة: المفردات، وضوح الخط…",
-    "وثّق بعد المقابلة على طول، وبقلم حبر أسود ثابت، ومتغيّرش…"
+    "Temperature, pulse, respiration, BP, pain, oxygen",
+    "36.5–37.5 °C normal",
+    "Pulse 60–100, respirations 12–20",
+    "Heat loss: radiation, conduction, convection, evaporation",
+    "38.5 °C: moderate fever",
+    "Hypothermia: 35 °C"
    ]
-  },
-  {
-   "n": 10,
-   "title": "الصحة والعافية والمرض",
-   "items": [
-    "الصحة اتعرفت كحضور أو غياب المرض، وكحالة اكتمال بدني ونفسي…",
-    "العافية عملية ديناميكية بتتغير: السليم غالباً عنده درجة…",
-    "الأبعاد السبعة: بدني، اجتماعي، انفعالي، ذهني، روحي، مهني…",
-    "المرض حالة شخصية بيتحس إن الوظايف قلت، ومرتبط بالداء لكن…",
-    "سوشمان وصف مراحل المرض من الإحساس بالأعراض لحد الشفا أو…",
-    "مستويات الوقاية التلاتة: أولية قبل المرض، ثانوية كشف وعلاج…"
-   ]
-  },
-  {
-   "n": 11,
-   "title": "تقييم الألم وعلاجه",
-   "items": [
-    "الألم تجربة حسية وانفعالية غير سارة مرتبطة بتلف نسيجي فعلي…",
-    "الألم هو العلامة الحيوية الخامسة مع الحرارة والنبض والتنفس…",
-    "الألم الالتقاطي بيمشي من الإصابة في الأعصاب الحسية الطرفية…",
-    "الألم الجسدي من العظام والمفاصل والعضلات والجلد، والحشوي…",
-    "الألم العصبي بيتعالج بشكل غير طبيعي في الجهاز العصبي بعد…",
-    "الألم المرتد بيتحس في منطقة عامة مش في مكان العضو اللي…"
-   ]
-  },
-  {
-   "n": 12,
-   "title": "أرقام من ملفك",
-   "items": []
   }
  ]
 }

@@ -190,9 +190,10 @@
         /* الملفات الناقصة بيرجع لها index.html بستاتس 200، فبنحكم على المحتوى مش على الكود */
         Promise.all([
           fetch('./assets/top50-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && Array.isArray(j.items) && j.items.length); }).catch(function () { return false; }),
-          fetch('./assets/pastyear-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.counts && Array.isArray(j.mcq)); }).catch(function () { return false; })
+          fetch('./assets/pastyear-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.counts && Array.isArray(j.mcq)); }).catch(function () { return false; }),
+          fetch('./assets/essay-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && Array.isArray(j.items) && j.items.length); }).catch(function () { return false; })
         ]).then(function (ok) {
-          var hasT50 = ok[0], hasPY = ok[1];
+          var hasT50 = ok[0], hasPY = ok[1], hasEssay = ok[2];
           var mapPage = './mindnight.html?s=' + encodeURIComponent(sub.id);
           var blocks = [];
           blocks.push({ id: 'mm1', dur: 'ساعة', title: 'المايند ماب كاملة',
@@ -224,11 +225,11 @@
             page: './ethics-mistakes.html?s=' + qid2, pageTitle: 'أخطائي' });
           blocks.push({ id: 'sleep', dur: '٧ ساعات', title: 'نوم',
             sub: 'اقفل الموبايل ونام. النوم هو اللي بيثبّت اللي قرأته — السهر مش هيزوّد حاجة.', page: null });
-          blocks.push({ id: 'morn', dur: 'الصبح قبل الامتحان', title: hasT50 ? 'المايند ماب مرة أخيرة + المقالي' : 'المايند ماب مرة أخيرة',
+          blocks.push({ id: 'morn', dur: 'الصبح قبل الامتحان', title: (hasT50 || hasEssay) ? 'المايند ماب مرة أخيرة + المقالي' : 'المايند ماب مرة أخيرة',
             sub: hasT50 ? 'مرور سريع على الخريطة من غير توقف، وبعدين الأسئلة المقالية: اقرا السؤال واكتب النقط في دماغك.'
                         : 'مرور سريع على الخريطة من غير توقف، وبعدين نظرة على أهم النقط اللي في صفحة المادة.',
-            page: hasT50 ? ('./top50.html?s=' + qid2 + '&sec=ess') : mapPage,
-            pageTitle: hasT50 ? 'المايند ماب + المقالي' : 'خريطة المادة' });
+            page: hasEssay ? ('./essay.html?s=' + qid2) : (hasT50 ? ('./top50.html?s=' + qid2 + '&sec=ess') : mapPage),
+            pageTitle: hasEssay ? 'المايند ماب + المقالي' : (hasT50 ? 'المايند ماب + المقالي' : 'خريطة المادة') });
           cb({
             k: k, subject: subjectName, examISO: examISO,
             start: pick.start, hoursLeft: hoursLeft, inExam: inExam,

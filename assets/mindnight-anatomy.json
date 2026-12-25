@@ -1,98 +1,120 @@
 {
  "subject": "anatomy",
- "center": "شرح الأناتومي",
- "sub": "8 أقسام · ليلة الامتحان",
+ "center": "ANATOMY",
+ "sub": "12 sections · exam night",
  "branches": [
   {
    "n": 1,
-   "title": "الجهاز الهيكلي والعضلي",
+   "title": "Skeletal System",
    "items": [
-    "أنواع العظام",
-    "وظائف الهيكل العظمي",
-    "الغضاريف",
-    "Fascia اللفافة",
-    "الجلد",
-    "المصطلحات التشريحية"
+    "Bone types",
+    "Skeletal functions",
+    "Cartilage",
+    "Fascia",
+    "Skin"
    ]
   },
   {
    "n": 2,
-   "title": "الجهاز الهضمي",
+   "title": "Anatomical Terminology",
    "items": [
-    "المستويات وأوضاع الجسم",
-    "القفص الصدري",
-    "الضلوع",
-    "الجمجمة",
-    "Norma Lateralis الجمجمة من الجانب",
-    "الأقاليم والانحناءات : العمود الفقري"
+    "Anatomical terms",
+    "Body planes and positions"
    ]
   },
   {
    "n": 3,
-   "title": "الجهاز القلبي الوعائي",
+   "title": "Thorax and Skull",
    "items": [
-    "عدد الفقرات : العمود الفقري",
-    "المفاصل الليفية",
-    "المفاصل الغضروفية",
-    "Synovial المفاصل الزلالية",
-    "محتويات المفصل الزلالي",
-    "حركات المفاصل"
+    "Thoracic cage",
+    "Ribs",
+    "Skull",
+    "Skull: norma lateralis"
    ]
   },
   {
    "n": 4,
-   "title": "الجهاز التنفسي",
+   "title": "Spine and Joints",
    "items": [
-    "Inversion و Supination حركات المفاصل ٢",
-    "الأنسجة العضلية",
-    "Diaphragm الحجاب الحاجز",
-    "تجويف الفم",
-    "اللسان",
-    "الغدد اللعابية"
+    "Vertebral column: regions and curvatures",
+    "Vertebrae count",
+    "Fibrous joints",
+    "Cartilaginous joints",
+    "Synovial joints",
+    "Joint movements"
    ]
   },
   {
    "n": 5,
-   "title": "الجهاز البولي",
+   "title": "Muscular System",
    "items": [
-    "البلعوم",
-    "المريء والمعدة",
-    "الأمعاء الدقيقة والغليظة",
-    "الكبد والمرارة",
-    "البنكرياس",
-    "الأجزاء والصمامات : القلب"
+    "Muscle tissue",
+    "Diaphragm"
    ]
   },
   {
    "n": 6,
-   "title": "الجهاز التناسلي الأنثوي",
+   "title": "Digestive System",
    "items": [
-    "مسار الدم : القلب",
-    "الدورات الدموية والأورطى",
-    "شرايين الجسم",
-    "الشريان السباتي والأوردة",
-    "Conducting system الجهاز الناقل للقلب",
-    "الأنف وتجاويف الأنف"
+    "Oral cavity",
+    "Tongue",
+    "Salivary glands",
+    "Pharynx",
+    "Esophagus and stomach",
+    "Small and large intestine"
    ]
   },
   {
    "n": 7,
-   "title": "جهاز الغدد الصماء",
+   "title": "Liver and Pancreas",
    "items": [
-    "الحنجرة والقصبة الهوائية",
-    "الرئتان",
-    "الكلى والحالب",
-    "الغدد الصماء",
-    "تقسيم الجهاز العصبي",
-    "فصوص نصف الكرة المخي"
+    "Liver and gallbladder",
+    "Pancreas"
    ]
   },
   {
    "n": 8,
-   "title": "الجهاز العصبي",
+   "title": "Cardiovascular System",
    "items": [
-    "تجاويف الجهاز العصبي المركزي",
-    "الأغشية السحائية والأعصاب الشوكية"
+    "Heart: parts and valves",
+    "Blood flow through the heart",
+    "Circulations and aorta",
+    "Body arteries",
+    "Carotid artery and veins",
+    "Cardiac conducting system"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Respiratory System",
+   "items": [
+    "Nose and nasal cavities",
+    "Larynx and trachea",
+    "Lungs"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Urinary System",
+   "items": [
+    "Kidneys and ureter"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Endocrine System",
+   "items": [
+    "Endocrine glands"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Nervous System",
+   "items": [
+    "Divisions of the nervous system",
+    "Cerebral hemisphere lobes",
+    "CNS cavities",
+    "Meninges and spinal nerves"
    ]
   }
  ]

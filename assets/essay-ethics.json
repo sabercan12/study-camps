@@ -1,0 +1,408 @@
+{
+ "subject": "ethics",
+ "title": "الأسئلة المقالية — أخلاقيات المهنة والتشريعات",
+ "items": [
+  {
+   "n": 1,
+   "lab": "E1",
+   "q": "List the key distinctions among beliefs, attitudes, morals, values, and behavior in nursing practice.",
+   "k": [
+    "beliefs: faith-based, not empirical",
+    "attitudes: express beliefs and values",
+    "morals: shaped by religion, society, culture",
+    "values: change with maturity and experience",
+    "behavior: observable actions from attitude"
+   ]
+  },
+  {
+   "n": 2,
+   "lab": "E2",
+   "q": "Summarize the historical evolution of nursing ethics and how it differs from medical ethics.",
+   "k": [
+    "early: loyalty to physicians",
+    "modern: patient human rights",
+    "Nightingale: confidentiality, patient needs",
+    "core: everyday caring and nurture",
+    "core: dignity and human relationships"
+   ]
+  },
+  {
+   "n": 3,
+   "lab": "E3",
+   "q": "State why altruism, human dignity, integrity, and social justice matter in patient care.",
+   "k": [
+    "altruism: others' welfare over self-interest",
+    "human dignity: inherent worth of each person",
+    "integrity: practice by an ethical code",
+    "social justice: fair care, no discrimination"
+   ]
+  },
+  {
+   "n": 4,
+   "lab": "E4",
+   "q": "Compare beneficence and non-maleficence in clinical care with a concrete nursing example for each.",
+   "k": [
+    "beneficence: promote benefit",
+    "example: give vaccinations",
+    "non-maleficence: prevent harm",
+    "example: side rails, verify ID before transfusion"
+   ]
+  },
+  {
+   "n": 5,
+   "lab": "E5",
+   "q": "List practical nursing actions that protect both confidentiality and patient privacy.",
+   "k": [
+    "confidentiality: share only when needed or by law",
+    "use secure electronic records",
+    "privacy: protect body and personal space",
+    "example: draw curtains during wound care"
+   ]
+  },
+  {
+   "n": 6,
+   "lab": "E6",
+   "q": "Outline how autonomy, veracity, fidelity, and justice apply in daily nursing care.",
+   "k": [
+    "autonomy: informed choice, respect decision",
+    "veracity: truthful, no deception",
+    "fidelity: keep promises, loyalty",
+    "justice: fair time and resources by need"
+   ]
+  },
+  {
+   "n": 7,
+   "lab": "E7",
+   "q": "List the main purposes and benefits of a nursing code of ethics for the profession, patients, and the public.",
+   "k": [
+    "guides professional self-regulation",
+    "protects patient rights and dignity",
+    "informs public of expected conduct",
+    "standards above legal minimum"
+   ]
+  },
+  {
+   "n": 8,
+   "lab": "E8",
+   "q": "Contrast ethics and law across origin, enforcement, and consequences of violation.",
+   "k": [
+    "law: from society, enforced externally",
+    "ethics: internal, self-guided",
+    "breaking law: legal punishment",
+    "breaking ethics: no legal sentence"
+   ]
+  },
+  {
+   "n": 9,
+   "lab": "E9",
+   "q": "List the fourfold fundamental responsibility of the nurse and key duties of the educator, advocate, and collaborator roles.",
+   "k": [
+    "fourfold: promote health, prevent illness, restore health, alleviate suffering",
+    "educator: teach patient and family",
+    "advocate: protect from harm, even coworkers",
+    "collaborator: coordinate with the team"
+   ]
+  },
+  {
+   "n": 10,
+   "lab": "E10",
+   "q": "List how standards of practice support nursing competence, legal protection, and public awareness.",
+   "k": [
+    "supports continuing competence",
+    "source of legal protection",
+    "clarifies care level for the public",
+    "helps resolve practice issues"
+   ]
+  },
+  {
+   "n": 11,
+   "lab": "E11",
+   "q": "List key characteristics of effective practice standards and reasons for periodic revision.",
+   "k": [
+    "clear and unambiguous",
+    "realistic and attainable",
+    "supports innovation and growth",
+    "built with nurses, revised with evidence"
+   ]
+  },
+  {
+   "n": 12,
+   "lab": "E12",
+   "q": "Summarize Standards 1 through 7 and list how to handle protocol deviations.",
+   "k": [
+    "1-2: accountability, evidence-informed knowledge",
+    "3-4: client-centered practice, leadership",
+    "5: collaboration, consultation, referral",
+    "6-7: assessment, diagnosis, care management",
+    "deviation: document it with reasons"
+   ]
+  },
+  {
+   "n": 13,
+   "lab": "E13",
+   "q": "Contrast crimes and torts and state whether a crime always requires prior intent.",
+   "k": [
+    "crime: public law, fine or prison",
+    "crime: no prior intent needed",
+    "tort: civil action between parties",
+    "tort: fault or wrongful act"
+   ]
+  },
+  {
+   "n": 14,
+   "lab": "E14",
+   "q": "List key nursing examples of assault, battery, false imprisonment, and extortion.",
+   "k": [
+    "assault: threat to touch without consent",
+    "battery: touching without consent",
+    "false imprisonment: detaining against wishes",
+    "extortion: fear to obtain money or property"
+   ]
+  },
+  {
+   "n": 15,
+   "lab": "E15",
+   "q": "List key points on defamation (libel vs. slander), privacy invasion, fraud, incident reports, and charting.",
+   "k": [
+    "libel: written, slander: spoken",
+    "privacy: no photos without consent",
+    "fraud: false credentials",
+    "incident report: unusual event, harm risk",
+    "charting: accurate, continuity of care"
+   ]
+  },
+  {
+   "n": 16,
+   "lab": "E16",
+   "q": "List common clinical examples showing how malpractice relates to professional negligence.",
+   "k": [
+    "wrong medication",
+    "IV error causing phlebitis",
+    "retained surgical sponge",
+    "burns from hot water bag"
+   ]
+  },
+  {
+   "n": 17,
+   "lab": "E17",
+   "q": "List the four essential elements required to establish negligence or malpractice.",
+   "k": [
+    "duty of care",
+    "breach of duty",
+    "causation",
+    "actual harm (no injury = no harm)"
+   ]
+  },
+  {
+   "n": 18,
+   "lab": "E18",
+   "q": "List workplace error risks and practical nursing safeguards against malpractice.",
+   "k": [
+    "risk: fatigue, long shifts, undertrained staff",
+    "ten medication rights",
+    "know limits, ask for help",
+    "report faulty equipment",
+    "delegate only to qualified staff",
+    "chart promptly: not documented = not done"
+   ]
+  },
+  {
+   "n": 19,
+   "lab": "E19",
+   "q": "Contrast legal rights, ethical/moral rights, and option rights, and list effects of unacknowledged rights.",
+   "k": [
+    "legal: enforced by law",
+    "ethical/moral: from ethical principles",
+    "option: freedom, dignity, choice",
+    "unacknowledged: conflict for nurses and patients"
+   ]
+  },
+  {
+   "n": 20,
+   "lab": "E20",
+   "q": "List nurses' rights regarding safe work environments, advocacy, and refusing assignments.",
+   "k": [
+    "safe, ethical work environment",
+    "advocate without fear of firing",
+    "refuse unsafe overload"
+   ]
+  },
+  {
+   "n": 21,
+   "lab": "E21",
+   "q": "Contrast 'having responsibility' with 'being responsible' and list general versus specific nursing duties.",
+   "k": [
+    "having responsibility: role, law, contract",
+    "being responsible: personal moral duty",
+    "general: alleviate suffering, promote health",
+    "specific: orient, safeguard valuables, teach discharge",
+    "specific: document plans, supervise juniors"
+   ]
+  },
+  {
+   "n": 22,
+   "lab": "E22",
+   "q": "List how patient responsibilities complement patient rights and improve care.",
+   "k": [
+    "balance the care relationship",
+    "active patient and family partnership",
+    "better effectiveness and recovery"
+   ]
+  },
+  {
+   "n": 23,
+   "lab": "E23",
+   "q": "List patient duties related to honesty, communication, and following the care plan.",
+   "k": [
+    "honest health and medication history",
+    "share cultural and religious needs",
+    "say when unable to follow directions",
+    "follow plan and follow-up"
+   ]
+  },
+  {
+   "n": 24,
+   "lab": "E24",
+   "q": "List patient duties toward hospital rules, other patients/families, and hospital finances.",
+   "k": [
+    "follow hospital rules",
+    "respect other patients and families",
+    "pay the hospital bill"
+   ]
+  },
+  {
+   "n": 25,
+   "lab": "E25",
+   "q": "List key features of an ethical dilemma and why resolving it strains another duty.",
+   "k": [
+    "competing principles, no clear answer",
+    "choices equally unsatisfactory",
+    "resolving one strains another duty"
+   ]
+  },
+  {
+   "n": 26,
+   "lab": "E26",
+   "q": "List the conflicting principles in infant vaccination versus a competent cancer patient refusing chemotherapy.",
+   "k": [
+    "vaccination: beneficence vs brief pain",
+    "usually beneficence wins",
+    "chemo refusal: autonomy vs beneficence"
+   ]
+  },
+  {
+   "n": 27,
+   "lab": "E27",
+   "q": "List the conflicting principles in a pregnant trauma patient refusing blood transfusion and in switching two newborns.",
+   "k": [
+    "refusal: autonomy vs non-maleficence",
+    "endangers mother and fetus",
+    "switching: veracity vs protecting coworker"
+   ]
+  },
+  {
+   "n": 28,
+   "lab": "E28",
+   "q": "List hallmarks of a sound ethical decision and the nurse's roles in ethical decision-making.",
+   "k": [
+    "right thing at the right time",
+    "evidence and sound reasoning",
+    "realistic and practical",
+    "rules out unethical options",
+    "nurse: advocate and educator"
+   ]
+  },
+  {
+   "n": 29,
+   "lab": "E29",
+   "q": "List the seven steps of the ethical decision-making process in order.",
+   "k": [
+    "1: identify the problem",
+    "2: collect information, name conflicts",
+    "3: list alternatives",
+    "4: weigh most good, least harm",
+    "5-6: choose and act",
+    "7: evaluate results"
+   ]
+  },
+  {
+   "n": 30,
+   "lab": "E30",
+   "q": "List key points from applying ethical decision-making to Mrs. Huda's refusal of diabetic foot amputation.",
+   "k": [
+    "conflict: beneficence vs autonomy",
+    "amputation saves life",
+    "she decides after recovery",
+    "inform and persuade gently",
+    "no bypassing her voice",
+    "follow up and support"
+   ]
+  },
+  {
+   "n": 31,
+   "lab": "E31",
+   "q": "List essential elements of informed consent and clear communication requirements.",
+   "k": [
+    "understand diagnosis, benefits, risks, alternatives",
+    "voluntary, no force",
+    "simple language",
+    "qualified interpreter"
+   ]
+  },
+  {
+   "n": 32,
+   "lab": "E32",
+   "q": "Contrast expressed consent, implied consent, and surrogate/emergency consent rules.",
+   "k": [
+    "expressed: oral routine, written surgery",
+    "written signed before pre-op meds",
+    "implied: cooperation, arm for TB test",
+    "surrogate: spouse, then adult child",
+    "emergency, no surrogate: surgeon may act"
+   ]
+  },
+  {
+   "n": 33,
+   "lab": "E33",
+   "q": "List validity conditions for consent and the nurse's key role in the process.",
+   "k": [
+    "competent adult, legal age",
+    "voluntary, no coercion",
+    "invalid if sedated or disoriented",
+    "nurse: witness and verify"
+   ]
+  },
+  {
+   "n": 34,
+   "lab": "E34",
+   "q": "List when confidentiality may be disclosed without consent and why advocacy is essential.",
+   "k": [
+    "by law or court order",
+    "public interest: epidemic spread",
+    "patients are vulnerable",
+    "advocate for fairness and access"
+   ]
+  },
+  {
+   "n": 35,
+   "lab": "E35",
+   "q": "List sources of tension in nurse-physician, intra-nursing, and nurse-employer relationships.",
+   "k": [
+    "nurse-physician: nursing autonomy",
+    "intra-nursing: overlapping roles, supervision",
+    "nurse-employer: competing demands in contract"
+   ]
+  },
+  {
+   "n": 36,
+   "lab": "E36",
+   "q": "List key points on accountability, nursing duties during strikes, and elements of professionalism.",
+   "k": [
+    "accountability: answer for actions and outcomes",
+    "legal via role duties, moral via justice and honesty",
+    "strikes: protect patients and community",
+    "professionalism: appearance, behavior, ethics, education"
+   ]
+  }
+ ]
+}
