@@ -337,6 +337,11 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     var want=qs('sec'); if(want) SEC=want;
     fetch('./assets/pastyear-'+sid+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
       D=d;
+      /* كل سؤال ليه رقم ثابت في التخزين: من غيره كل الأسئلة بتشترك في نفس
+         المفتاح (undefined) فإجابة سؤال كانت بتظهر في كل الأسئلة. */
+      ['mcq','tf','defs','lists','short'].forEach(function(sec){
+        (D[sec]||[]).forEach(function(q,i){ q.i=i; });
+      });
       document.getElementById('eyebrow').textContent=d.title||'';
       document.getElementById('ttl').textContent='بنك أسئلة السنة اللي فاتت';
       var parts=[];
