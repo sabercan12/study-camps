@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v692';
+const CACHE = 'camps-v693';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/lecquiz.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
