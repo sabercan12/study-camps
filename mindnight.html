@@ -136,7 +136,7 @@ text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
   document.getElementById('zo').onclick=function(){zoomAt(vb.x+vb.w/2,vb.y+vb.h/2,0.8)};
   document.getElementById('zr').onclick=function(){ userZoom=false; fit(); };
   document.getElementById('stage').addEventListener('dblclick',function(){ userZoom=true; fitAll(); });
-  fetch('./assets/mindnight-'+(qs('s')||'ethics')+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  fetch('./assets/mindnight-'+(qs('s')||'ethics')+'.json?v=692',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
     D=d; document.getElementById('ttl').textContent=d.center.replace(/_/g,' ');
     /* الخريطة العربية بتقلب الشريط العلوي عشان العنوان يبقى على اليمين */
     try{ document.getElementById('top').style.direction = isAr(d.center)?'rtl':'ltr'; }catch(e){}
