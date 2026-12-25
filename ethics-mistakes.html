@@ -105,6 +105,7 @@ li.pick-btn:hover{border-color:var(--accent)}
   <h1>بنك الأخطاء</h1>
   <p class="sub">كل سؤال غلطت فيه، مع الإجابة الصح وليه، مجمّعين بالمحاضرة.</p>
   <div class="count"><b id="cnt">—</b><span id="cnt-lbl">سؤال غلط</span></div>
+  <p class="note" id="ans" style="display:none"></p>
   <div class="bar">
     <button type="button" class="test" id="test-btn">اختبرني</button>
     <select class="filt" id="filt"><option value="all">كل المحاضرات</option></select>
@@ -170,12 +171,25 @@ li.pick-btn:hover{border-color:var(--accent)}
     return c;
   }
 
+  /* صفحات أهم ٥٠ لكل مادة (الملفات الموجودة بس) */
+  function top50Url(sid){
+    if(sid==='ethics') return './ethics-top50.html';
+    if(sid==='fund') return './top50.html?s=fund';
+    return '';
+  }
   function emptyState(box,msg,strongTxt){
     var e=el('div','empty');
     e.appendChild(el('div','big','\u2705'));
-    e.appendChild(el('strong',null,strongTxt||'لسه مفيش أخطاء مسجلة'));
-    e.appendChild(el('p',null,msg||'أول ما تحل أسئلة الأخلاقيات في التطبيق، كل سؤال تغلط فيه هيتجمع هنا مع الإجابة الصح والشرح.'));
-    var btn=el('button','go','افتح كويز الأخلاقيات');
+    e.appendChild(el('strong',null,strongTxt||'لسه ماغلطتش في أي سؤال على الجهاز ده'));
+    e.appendChild(el('p',null,msg||'الأخطاء بتتسجل على الجهاز ده بس (نفس المتصفح ونفس رابط التطبيق). أول ما تحل سؤال وتغلط فيه، هيظهر هنا مع الإجابة الصح والشرح.'));
+    var t50=top50Url(SID);
+    if(t50){
+      var b1=el('button','go','افتح أهم ٥٠ سؤال');
+      b1.type='button';
+      b1.addEventListener('click',function(){ location.href=t50; });
+      e.appendChild(b1);
+    }
+    var btn=el('button','go ghost','افتح بنك الأسئلة');
     btn.type='button';
     btn.addEventListener('click',function(){
       try{ (window.top||window).location.href='./index.html#/bank'; }catch(err){ location.href='./index.html#/bank'; }
@@ -441,6 +455,19 @@ li.pick-btn:hover{border-color:var(--accent)}
             if(v.p===q.a)return;
             ALL.push({q:{t:q.q,o:['صح','غلط'],a:ai,why:q.why},lec:'بنك السنة اللي فاتت · صح وغلط',pick:(v.p===1?0:1),src:'py',key:'py-tf-'+i});
           });
+        }
+      }catch(e){}
+      try{
+        var ansN=0;
+        var dp=(subj&&subj.dp)||'';
+        Object.keys(bankDone||{}).forEach(function(k){ if(dp && k.indexOf(dp)===0) ansN++; });
+        ansN+=Object.keys(top50||{}).length;
+        ansN+=Object.keys(t50e||{}).length;
+        Object.keys(pyAll||{}).forEach(function(k){ if(k.indexOf(SID+'|')===0) ansN++; });
+        var ansEl=document.getElementById('ans');
+        if(ansEl && ansN>0){
+          ansEl.style.display='';
+          ansEl.textContent='جاوبت '+arNum(ansN)+' سؤال على الجهاز ده · غلطت في '+arNum(ALL.length);
         }
       }catch(e){}
       buildFilter();
