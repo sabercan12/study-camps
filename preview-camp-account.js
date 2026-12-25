@@ -280,7 +280,7 @@
   document.addEventListener('click',function(e){
     var target=e.target&&e.target.closest?e.target:null;if(!target)return;
     var lecture=target.closest('.sz-sum-row[data-sum-i]');if(lecture&&!lecture.classList.contains('is-final')){var i=parseInt(lecture.getAttribute('data-sum-i'),10),title=document.getElementById('sz-sum-title'),subject=title&&String(title.textContent||'').trim();if(subject&&isFinite(i)&&i>=0)sendEvent('lec',{subject:subject,n:1})}
-    var option=target.closest('.sz-q .sz-opt');if(option){var q=option.closest('.sz-q');if(q&&!q.getAttribute('data-answered')&&!q.getAttribute('data-sz-q-sent')){q.setAttribute('data-sz-q-sent','1');sendEvent('q',{n:1})}}
+    var option=target.closest('.sz-q .sz-opt');if(option){var q=option.closest('.sz-q');if(q&&!q.getAttribute('data-answered')&&!q.getAttribute('data-sz-q-sent')){q.setAttribute('data-sz-q-sent','1');var qt=document.getElementById('sz-sum-title'),qs=qt&&String(qt.textContent||'').trim();sendEvent('q',qs?{subject:qs,n:1}:{n:1})}}
   },true);
   try{new MutationObserver(function(){mount();syncDoneButtons()}).observe(document.documentElement,{subtree:true,childList:true})}catch(e){}
   mount();syncDoneButtons();recordVisit();setInterval(function(){mount();syncDoneButtons();if(sheet&&sheet.classList.contains('is-open')&&accountMode==='home')render()},900);
