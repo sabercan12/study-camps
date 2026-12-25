@@ -148,6 +148,8 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
 .akey.ok{color:var(--good);background:var(--good-bg)}
 .akey.none{color:var(--bad);background:var(--bad-bg)}
 .akey b{font-weight:800}
+.noans{font-size:13px;font-weight:800;color:var(--ink2);background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:10px 12px;margin:14px 0 8px;line-height:1.6}
+.c li.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
 .c.answered li.ok{border-color:var(--good-bg)}
 .c li .tx{flex:1 1 auto;min-width:0;text-align:left;direction:ltr}
 .c li .lt{order:-1}
@@ -188,7 +190,7 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     });
   }
 
-  function mcqCard(q){
+  function mcqCard(q,noAns){
     var key=sKey(SID,'mcq',q.i);
     var prev=got(SID,'mcq',q.i);
     var c=el('div','c');
@@ -200,7 +202,9 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
       ul.innerHTML='';
       q.o.forEach(function(op,i){
         var li=el('li');
-        if(revealed){
+        if(noAns){
+          if(pick===i) li.className='sel';
+        } else if(revealed){
           if(i===q.a) li.className='ok';
           if(pick===i && pick!==q.a) li.className='bad';
         }
@@ -208,6 +212,8 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
         var tx=el('span','tx',op); tx.setAttribute('dir','ltr'); li.appendChild(tx);
         if(!revealed){
           li.addEventListener('click',function(){ put(SID,'mcq',q.i,{p:i}); revealed=true; paint(i); paintKey(); });
+        } else if(noAns){
+          li.addEventListener('click',function(){ put(SID,'mcq',q.i,{p:i}); paint(i); paintKey(); });
         }
         ul.appendChild(li);
       });
@@ -216,6 +222,12 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     c.appendChild(ul);
     var k=el('div','akey');
     function paintKey(){
+      if(noAns){
+        var pk=got(SID,'mcq',q.i); var pp=pk?pk.p:null;
+        k.className='akey none';
+        k.innerHTML='<b>الإجابة غير موجودة في ملف الإجابة</b>'+(pp==null?'':' — اختيارك: <bdi>'+AR[pp]+'</bdi>');
+        return;
+      }
       if(!revealed){
         k.className='akey wait';
         k.innerHTML='اختار إجابتك الأول';
@@ -304,7 +316,15 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
 
   function render(){
     var out=cards(); out.innerHTML='';
-    if(SEC==='mcq') D.mcq.forEach(function(q){out.appendChild(mcqCard(q))});
+    if(SEC==='mcq'){
+      var withA=[],noA=[];
+      D.mcq.forEach(function(q){ (q.a==null?noA:withA).push(q) });
+      withA.forEach(function(q){out.appendChild(mcqCard(q,false))});
+      if(noA.length){
+        out.appendChild(el('p','noans','\u{26A0}\u{FE0F} '+arNum(noA.length)+' أسئلة الإجابة بتاعتها مش موجودة في ملف الإجابة — من غير تخمين. حطّها في آخر المذاكرة.'));
+        noA.forEach(function(q){out.appendChild(mcqCard(q,true))});
+      }
+    }
     else if(SEC==='tf') D.tf.forEach(function(q){out.appendChild(tfCard(q))});
     else if(SEC==='defs') D.defs.forEach(function(d){out.appendChild(defCard(d))});
     else if(SEC==='short') (D.short||[]).forEach(function(q){out.appendChild(shortCard(q))});

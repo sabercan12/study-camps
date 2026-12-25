@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v670';
+const CACHE = 'camps-v671';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/lecquiz.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -14,7 +14,7 @@ const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html'
   'assets/fonts/tajawal-700-arabic.woff2',
   'assets/fonts/tajawal-700-latin.woff2',
   'assets/fonts/tajawal-800-arabic.woff2',
-  'assets/fonts/tajawal-800-latin.woff2', 'grade.js', 'explain.js', 'pairs.js', 'bored.js', 'gloss.js', 'planfit.js', 'motiv.js', 'motiv2.js', 'signin.js', 'install.js', 'preview-camp-account.css', 'preview-camp-account.js', 'ethics-mistakes.html', 'ethics-top50.html', 'exam-night.html', 'assets/top50-ethics.json', 'top50.html', 'assets/top50-fund.json', 'pastyear.html', 'assets/pastyear-fund.json', 'terms.html'];
+  'assets/fonts/tajawal-800-latin.woff2', 'grade.js', 'explain.js', 'pairs.js', 'bored.js', 'gloss.js', 'planfit.js', 'motiv.js', 'motiv2.js', 'signin.js', 'install.js', 'preview-camp-account.css', 'preview-camp-account.js', 'ethics-mistakes.html', 'ethics-top50.html', 'exam-night.html', 'assets/top50-ethics.json', 'top50.html', 'assets/top50-fund.json', 'pastyear.html', 'assets/pastyear-fund.json', 'assets/pastyear-ethics.json', 'terms.html'];
 
 /* ==== الملفات اللي لازم تبقى على الجهاز: كل الملخصات والمراجعات والبنك ==== */
 /* القائمة بتتقرا من summaries.json و qbank.json وقت التشغيل، فمش محتاجة تتكتب هنا */
