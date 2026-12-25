@@ -566,7 +566,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v709';
+        var SZ_BUILD = 'camps-v710';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2424,6 +2424,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             btn.addEventListener('click', function () {
               if (card.getAttribute('data-answered')) return;
               card.setAttribute('data-answered', '1');
+              opts.forEach(function (o) { o.classList.remove('is-right'); o.classList.remove('is-wrong'); });
               var right = i === q.a;
               setDone(qKey(q), right ? 1 : 'w');
               /* إضافة بس: بنسجّل رقم الاختيار اللي اختاره في مفتاح جديد لوحده،
@@ -2502,6 +2503,24 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             wrap.appendChild(btn);
           });
           card.appendChild(wrap);
+          /* السؤال اللي اتحل قبل كده بيرجع زي ما هو: الإجابة الصح مظللة، واختياره لو كان غلط.
+             مفيش أي مسح — بيتعرض تاني عادي لو حب يراجعه. */
+          if (on) {
+            var pk = -1;
+            if (doneMap()[qKey(q)] === 1) pk = q.a;
+            else {
+              try {
+                var pmm = JSON.parse(localStorage.getItem('sz.qbank.pick.v1') || '{}') || {};
+                if (typeof pmm[qKey(q)] === 'number') pk = pmm[qKey(q)];
+              } catch (e) {}
+            }
+            /* علامة «محلول» على الاختيارات بس، والسؤال يفضل قابل للحل تاني
+               (عشان يقدر يراجعه أو يشيله من «الأخطاء»). */
+            opts.forEach(function (o, i) {
+              if (i === q.a) o.classList.add('is-right');
+              else if (i === pk) o.classList.add('is-wrong');
+            });
+          }
           return card;
         }
 
@@ -5740,12 +5759,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     c.appendChild(wrap);
 
-    function answer(i) {
+    function answer(i, quiet) {
       c.setAttribute('data-answered', '1');
       var right = i === q.a;
-      var m = doneMap(); m[qid(key, q.n)] = right ? 1 : 'w'; save(DONE_KEY, m);
-      var mk = mistKey || key;
-      if (right) mistDel(mk, q); else mistAdd(mk, q, i);
+      if (!quiet) {
+        var m = doneMap(); m[qid(key, q.n)] = right ? 1 : 'w'; save(DONE_KEY, m);
+        var mk = mistKey || key;
+        if (right) mistDel(mk, q); else mistAdd(mk, q, i);
+      }
       opts.forEach(function (o, k) {
         o.classList.add('is-locked');
         if (k === q.a) o.classList.add('is-right');
@@ -5763,9 +5784,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         why.innerHTML = szBidi(q.why);
         c.appendChild(why);
       }
-      if (refresh) refresh();
+      if (refresh && !quiet) refresh();
     }
-    if (prev && !retry) answer(prev === 1 ? q.a : -1);
+    if (prev && !retry) {
+      /* لو غلط: بنرجّع اختياره اللي محفوظ في أخطاء المحاضرات، مش بس الإجابة الصح */
+      var rp = q.a;
+      if (prev !== 1) {
+        rp = -1;
+        try {
+          var ml = mistAll()[mistKey || key];
+          if (Array.isArray(ml)) ml.forEach(function (x) { if (x.n === q.n && x.t === q.t && typeof x.pick === 'number') rp = x.pick; });
+        } catch (e) {}
+      }
+      answer(rp, true);
+    }
     return c;
   }
 
