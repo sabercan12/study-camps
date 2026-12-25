@@ -5,7 +5,7 @@
  "branches": [
   {
    "n": 1,
-   "title": "1. Introduction to Human Physiology",
+   "title": "Introduction to Human Physiology",
    "items": [
     "Physiology: normal functions of the body",
     "75–100 trillion cells",
@@ -18,7 +18,7 @@
   },
   {
    "n": 2,
-   "title": "2. Blood and Plasma",
+   "title": "Blood and Plasma",
    "items": [
     "Blood: 8% of body weight",
     "5.6 L in a 70 kg adult",
@@ -31,7 +31,7 @@
   },
   {
    "n": 3,
-   "title": "3. Blood 2 — Anemia",
+   "title": "Blood 2 — Anemia",
    "items": [
     "RBC: no nucleus, not a true cell",
     "Diameter: 8 µm",
@@ -44,7 +44,7 @@
   },
   {
    "n": 4,
-   "title": "4. Blood 3 — Blood Groups",
+   "title": "Blood 3 — Blood Groups",
    "items": [
     "Antigens: genetically determined",
     "Group A: about 40%",
@@ -57,7 +57,7 @@
   },
   {
    "n": 5,
-   "title": "5. Cardiovascular System",
+   "title": "Cardiovascular System",
    "items": [
     "Components: heart, vessels, blood",
     "Base of the heart: right of the sternum",
@@ -69,7 +69,7 @@
   },
   {
    "n": 6,
-   "title": "6. Nervous System",
+   "title": "Nervous System",
    "items": [
     "Sensory signals to the CNS, motor from it",
     "Afferent: organs to the CNS",
@@ -81,7 +81,7 @@
   },
   {
    "n": 7,
-   "title": "7. Endocrine System",
+   "title": "Endocrine System",
    "items": [
     "Hormones released into the circulation",
     "Target cells recognise the hormone",
@@ -94,7 +94,7 @@
   },
   {
    "n": 8,
-   "title": "8. Respiratory System",
+   "title": "Respiratory System",
    "items": [
     "Main function: gas exchange",
     "Also regulates acid-base balance",
@@ -107,7 +107,7 @@
   },
   {
    "n": 9,
-   "title": "9. Digestive System",
+   "title": "Digestive System",
    "items": [
     "Ingestion → digestion → absorption → excretion",
     "Alimentary tract plus accessory organs",
@@ -120,7 +120,7 @@
   },
   {
    "n": 10,
-   "title": "10. Kidney",
+   "title": "Kidney",
    "items": [
     "Posterior abdominal wall, outside the peritoneum",
     "Weight: about 150 g",
