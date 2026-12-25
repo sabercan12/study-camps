@@ -412,10 +412,13 @@
     });
   }
 
+  var tries = 0;
   function run() {
     style();
+    /* بيانات الامتحانات بتوصل بعد السكريبت، فبنستنى شوية بدل ما نطلع من غير كارت */
+    if (!window.__szExams && tries < 40) { tries++; setTimeout(run, 400); return; }
     buildData(function (d) {
-      if (!d) return;
+      if (!d) { if (tries < 40) { tries++; setTimeout(run, 800); } return; }
       renderCard(d);
       window.__szPlan24 = { data: d, open: function () { openSheet(d); } };
     });
