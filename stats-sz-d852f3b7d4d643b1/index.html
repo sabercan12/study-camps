@@ -83,7 +83,7 @@ button:disabled{opacity:.6}
       <div class="kpi"><div class="n" id="kTotal">0</div><div class="l">إجمالي الزيارات (من أول يوم)</div></div>
       <div class="kpi"><div class="n" id="kVisits">0</div><div class="l">زيارات النهاردة</div></div>
       <div class="kpi"><div class="n" id="kQ">0</div><div class="l">أسئلة اتحلت النهاردة</div></div>
-      <div class="kpi"><div class="n" id="kLec">0</div><div class="l">محاضرات اتفتحت النهاردة</div></div>
+      <div class="kpi"><div class="n" id="kLec">0</div><div class="l">محاضرات اتفتحت النهاردة</div><div class="note" id="kLecOpen"></div></div>
       <div class="kpi"><div class="n" id="kAcc">0</div><div class="l">حسابات مسجّلة</div></div>
     </div>
 
@@ -203,6 +203,8 @@ button:disabled{opacity:.6}
     $('kVisits').textContent = num((d.today || {}).visits);
     $('kQ').textContent = num((d.today || {}).q);
     $('kLec').textContent = num((d.today || {}).lec);
+    var lo = (d.today || {}).lec_opens || 0;
+    $('kLecOpen').textContent = lo ? ('+ عدد مرات الفتح: ' + num(lo)) : '';
     $('kAcc').textContent = num((d.accounts || {}).total);
 
     var rows = (d.days || []).slice().reverse();
