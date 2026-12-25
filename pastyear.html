@@ -190,6 +190,32 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     });
   }
 
+  /* «ليه؟»: نفس زرار البنك — بيعرض الشرح اللي مكتوب في ملف الأسئلة بس، ومابيظهرش لو مفيش شرح */
+  function whyBlock(q,isTf){
+    if(!q.why || !String(q.why).trim()) return null;
+    var btn=el('button','whybtn','\u{1F4A1} ليه؟'); btn.type='button';
+    var panel=el('div','whypanel');
+    var w=el('p','why');
+    w.innerHTML='<b>ليه صح: </b>'+String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/,'');
+    panel.appendChild(w);
+    var wrongs=[];
+    (q.o||[]).forEach(function(_,i){ if(i!==q.a && q.wo && q.wo[i] && String(q.wo[i]).trim()) wrongs.push({i:i,t:q.wo[i]}); });
+    if(wrongs.length){
+      wrongs.forEach(function(x){
+        var wl=el('p','why');
+        wl.style.marginTop='6px';
+        var lbl = isTf ? (x.i===0?'ليه صح: ':'ليه غلط: ') : ('ليه '+AR[x.i]+' غلط: ');
+        wl.innerHTML='<b>'+lbl+'</b>'+String(x.t).replace(/^\s*ليه\s*صح\s*[:：]\s*/,'');
+        panel.appendChild(wl);
+      });
+    }
+    btn.addEventListener('click',function(){
+      var open=panel.classList.toggle('is-open');
+      btn.textContent=open?'\u{1F4A1} إخفاء الشرح':'\u{1F4A1} ليه؟';
+    });
+    return {btn:btn,panel:panel};
+  }
+
   function mcqCard(q,noAns){
     var key=sKey(SID,'mcq',q.i);
     var prev=got(SID,'mcq',q.i);
@@ -225,6 +251,7 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     }
     paint(prev?prev.p:null);
     c.appendChild(ul);
+    var wb=whyBlock(q,false); if(wb){ c.appendChild(wb.btn); c.appendChild(wb.panel); }
     var k=el('div','akey');
     function paintKey(){
       if(noAns){
@@ -281,6 +308,7 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
     paint(); paintKey();
     c.appendChild(row);
     c.appendChild(k);
+    var wb2=whyBlock(q,true); if(wb2){ c.appendChild(wb2.btn); c.appendChild(wb2.panel); }
     return c;
   }
 
