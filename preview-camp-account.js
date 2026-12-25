@@ -214,7 +214,9 @@
     if(info.need_contact){renderContactStep(info,u);return}
     var mids=Array.isArray(info.mediums)?info.mediums:[];if(mids.length){var mb=el('div','sz-account-subject');mb.appendChild(el('strong',null,'وسائل التواصل'));mids.forEach(function(m){mb.appendChild(el('div','sz-account-id',typeLabel(m&&m.type)+(m&&m.masked?' · '+m.masked:'')))});card.appendChild(mb)}
     var p=info.progress||{},done=Number(p.done)||0,total=Number(p.total)||0,linked=p.linked;
-    var stats=el('div','sz-account-grid');var a=el('div','sz-account-stat');a.appendChild(el('small',null,'إنجازات المحاضرات'));a.appendChild(el('b',null,done+' / '+total));a.querySelector('b').setAttribute('dir','ltr');stats.appendChild(a);var b=el('div','sz-account-stat');b.appendChild(el('small',null,'ربط الحساب بالكود'));b.appendChild(el('b',null,linked?'مربوط':'مش مربوط'));stats.appendChild(b);card.appendChild(stats);
+    var stats=el('div','sz-account-grid');
+    if(total>0){var a=el('div','sz-account-stat');a.appendChild(el('small',null,'إنجازات المحاضرات'));a.appendChild(el('b',null,done+' / '+total));a.querySelector('b').setAttribute('dir','ltr');stats.appendChild(a)}
+    var b=el('div','sz-account-stat');b.appendChild(el('small',null,'ربط الحساب بالكود'));b.appendChild(el('b',null,linked?'مربوط':'مش مربوط'));stats.appendChild(b);card.appendChild(stats);
     if(total>0){
       var prog=el('div','sz-account-progress');
       var h=el('div','sz-account-progress-head');
