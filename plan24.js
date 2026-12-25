@@ -94,12 +94,61 @@
   + 'html[data-sz-theme="dark"] .p24-t span{color:#9fb5ab}'
   + '.p24-row.on .p24-t{opacity:.55}'
   + '.p24-foot{font-size:11px;color:#7d9a8c;line-height:1.7;margin:10px 2px 0;text-align:center}'
+  + '.p24-acts{display:flex;gap:6px;margin:9px 0 0}'
+  + '.p24-open{border:1px solid #bfe0cf;background:#fff;color:#0f5132;font:inherit;font-size:12px;font-weight:800;padding:9px 14px;border-radius:10px;cursor:pointer}'
+  + 'html[data-sz-theme="dark"] .p24-open{background:#16281f;border-color:#2f6b52;color:#7ee2b8}'
+  + '#sz-plan24-view{position:fixed;inset:0;z-index:10000;background:#0b1a14;display:flex;flex-direction:column}'
+  + '.p24-vh{direction:rtl;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0f5132;color:#fff;font-family:inherit}'
+  + '.p24-vh strong{font-size:13.5px;font-weight:800}'
+  + '.p24-vb{margin-inline-start:auto;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;cursor:pointer}'
+  + '.p24-vf{flex:1 1 auto;width:100%;border:0;background:#fff}'
   + '.p24-empty{font-size:13px;line-height:1.8;color:#4a6572;background:#f7faf8;border:1px dashed #cfe0d6;border-radius:14px;padding:12px}'
   + 'html[data-sz-theme="dark"] .p24-empty{background:#102019;border-color:#2b4a3d;color:#9fb5ab}';
 
   function style() {
     if (document.getElementById('sz-plan24-css')) return;
     var s = document.createElement('style'); s.id = 'sz-plan24-css'; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+
+  /* ---------- خطة الأخلاقيات الثابتة (٧ خطوات) ----------
+     صابر طلب خطة قابلة للتنفيذ: كل خطوة مدتها، واللي يتعمله، وزرار يفتح
+     المحتوى الصح جوه التطبيق، وعلامة «خلصت». التقدم بالخطوات مش بالوقت. */
+  var FIXED = [
+    { id: 'mm1', dur: 'ساعة', title: 'المايند ماب كاملة',
+      sub: 'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، ولو حاجة مش داخلة دماغك اقفلها وارجعلها في الآخر.',
+      page: './mindnight.html?s=ethics', pageTitle: 'خريطة الأخلاقيات' },
+    { id: 'top50', dur: 'ساعتين', title: 'أهم ٥٠ سؤال',
+      sub: 'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل — الغلطة من غير تفسير مش هتفيدك.',
+      page: './top50.html?s=ethics', pageTitle: 'أهم ٥٠ سؤال' },
+    { id: 'pymcq', dur: 'ساعتين', title: 'بنك السنة اللي فاتت — ١١٢ اختياري',
+      sub: 'حلهم كلهم من غير ما تفتح الإجابة الأول. أي سؤال تغلط فيه بيتسجل ويروح لوحده لخطوة «أخطائي».',
+      page: './pastyear.html?s=ethics&sec=mcq', pageTitle: 'بنك السنة اللي فاتت' },
+    { id: 'pyrest', dur: 'ساعة ونص', title: '٤٨ صح وغلط + ٣٠ تعريف + ١٧ قايمة',
+      sub: 'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم. القوايم اقراها بصوت عالي مرة واحدة.',
+      page: './pastyear.html?s=ethics&sec=tf', pageTitle: 'صح وغلط + تعريفات + قوايم' },
+    { id: 'mist', dur: 'ساعة', title: 'الأخطاء بس',
+      sub: 'كل اللي غلطت فيه من أهم ٥٠ والبنك، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',
+      page: './ethics-mistakes.html', pageTitle: 'أخطائي' },
+    { id: 'sleep', dur: '٧ ساعات', title: 'نوم',
+      sub: 'اقفل الموبايل ونام. النوم هو اللي بيثبّت اللي قرأته — السهر مش هيزوّد حاجة.',
+      page: null },
+    { id: 'morn', dur: 'الصبح قبل الامتحان', title: 'المايند ماب مرة أخيرة + المقالي',
+      sub: 'مرور سريع على الخريطة من غير توقف، وبعدين ٨ أسئلة مقالية من أهم ٥٠: اقرا السؤال واكتب النقط في دماغك.',
+      page: './top50.html?s=ethics&sec=ess', pageTitle: 'المايند ماب + المقالي' }
+  ];
+
+  var VIEW_ID = 'sz-plan24-view';
+  function openPage(file, title) {
+    if (!file) return;
+    var v = document.getElementById(VIEW_ID);
+    if (v) v.remove();
+    v = document.createElement('div');
+    v.id = VIEW_ID;
+    v.innerHTML = '<div class="p24-vh"><button class="p24-vb" type="button">→ رجوع</button><strong>' + (title || '') + '</strong></div>'
+      + '<iframe class="p24-vf" src="' + file + '" title="' + (title || '') + '"></iframe>';
+    document.body.appendChild(v);
+    v.querySelector('.p24-vb').addEventListener('click', function () { v.remove(); });
   }
 
   /* ---------- بناء الخطة من بيانات التطبيق ---------- */
@@ -126,6 +175,16 @@
            || sums.subjects[k] || null;
       }
       var lectures = (sub && sub.items) || [];
+      /* الأخلاقيات: خطة ثابتة مكتوبة (٧ خطوات) بدل الخطة المولّدة */
+      if (sub && sub.id === 'ethics') {
+        cb({
+          k: k, subject: subjectName, examISO: examISO,
+          start: pick.start, hoursLeft: hoursLeft, inExam: inExam,
+          fixed: true,
+          blocks: FIXED.map(function (b) { return { id: b.id, dur: b.dur, title: b.title, sub: b.sub, page: b.page, pageTitle: b.pageTitle }; })
+        });
+        return;
+      }
       var doneMap = ls('camps2.done.v1', {}) || {};
       var lectureKey = function (n) { return 'L' + k + '-' + n; };
       var undone = lectures.filter(function (l) {
@@ -230,10 +289,12 @@
     var doneN = d.blocks.filter(function (b) { return t[b.id]; }).length;
     var card = document.createElement('div');
     card.id = CARD_ID;
-    card.innerHTML = '<div class="p24-h"><strong>⚡ ' + (d.hoursLeft > 24 && !d.inExam ? 'خطة آخر يوم' : 'خطة 24 ساعة') + '</strong><span class="p24-n">' + (d.inExam ? 'امتحان النهاردة' : 'امتحان بكرة') + '</span></div>'
+    var unit = d.fixed ? 'خطوات' : 'ساعات';
+    var headTxt = d.fixed ? '⚡ خطة آخر ٢٤ ساعة' : ('⚡ ' + (d.hoursLeft > 24 && !d.inExam ? 'خطة آخر يوم' : 'خطة 24 ساعة'));
+    card.innerHTML = '<div class="p24-h"><strong>' + headTxt + '</strong><span class="p24-n">' + (d.inExam ? 'امتحان النهاردة' : 'امتحان بكرة') + '</span></div>'
       + '<div class="p24-cd">' + countdown(d) + '</div>'
       + '<div class="p24-bar"><i style="width:' + (d.blocks.length ? Math.round(doneN / d.blocks.length * 100) : 0) + '%"></i></div>'
-      + '<div class="p24-meta">' + d.subject + ' · ' + arDate(d.examISO) + ' · خلصت ' + arNum(doneN) + ' من ' + arNum(d.blocks.length) + ' ساعات</div>'
+      + '<div class="p24-meta">' + d.subject + ' · ' + arDate(d.examISO) + ' · خلصت ' + arNum(doneN) + ' من ' + arNum(d.blocks.length) + ' ' + unit + '</div>'
       + '<button class="p24-btn" type="button">افتح الخطة</button>';
     card.querySelector('.p24-btn').addEventListener('click', function () { openSheet(d); });
     var host = document.querySelector('main.file-card');
@@ -256,17 +317,18 @@
       var t = ticks(d.examISO);
       d.blocks.forEach(function (b, i) {
         var on = !!t[b.id];
-        rows += '<label class="p24-row' + (on ? ' on' : '') + '" data-id="' + b.id + '">'
-          + '<input type="checkbox"' + (on ? ' checked' : '') + '><span class="p24-box">✓</span>'
-          + '<span class="p24-t"><b>الساعة ' + arNum(i + 1) + '</b><strong>' + b.title + '</strong><span>' + b.sub + '</span></span></label>';
+        var openBtn = b.page ? '<span class="p24-acts"><button class="p24-open" type="button" data-open="' + i + '">افتح</button></span>' : '';
+        rows += '<div class="p24-row' + (on ? ' on' : '') + '" data-id="' + b.id + '">'
+          + '<span class="p24-box">✓</span>'
+          + '<span class="p24-t"><b>' + (b.dur || ('الساعة ' + arNum(i + 1))) + '</b><strong>' + b.title + '</strong><span>' + b.sub + '</span>' + openBtn + '</span></div>';
       });
       if (!d.blocks.length) {
         rows = '<div class="p24-empty">مفيش محاضرات ناقصة ولا غلطات في المادة دي — مفيش خطة تتعمل، راجع بسرعة ونام بدري.</div>';
       }
     }
     s.innerHTML = '<div class="p24-panel">'
-      + '<div class="p24-sh"><div><strong>خطة 24 ساعة</strong><span>' + d.subject + ' · امتحانك ' + arDate(d.examISO) + '</span></div><button class="p24-x" type="button">✕</button></div>'
-      + '<p class="p24-lead">' + (d.blocks.length ? arNum(d.blocks.length) + ' ساعات، أهم حاجة الأول. علّم على كل ساعة تخلصها.' : '') + '</p>'
+      + '<div class="p24-sh"><div><strong>' + (d.fixed ? 'خطة آخر ٢٤ ساعة' : 'خطة 24 ساعة') + '</strong><span>' + d.subject + ' · امتحانك ' + arDate(d.examISO) + '</span></div><button class="p24-x" type="button">✕</button></div>'
+      + '<p class="p24-lead">' + (d.blocks.length ? (d.fixed ? arNum(d.blocks.length) + ' خطوات بالترتيب. كل خطوة ليها زرار يفتح المحتوى، وعلّم «خلصت» أول ما تخلصها.' : arNum(d.blocks.length) + ' ساعات، أهم حاجة الأول. علّم على كل ساعة تخلصها.') : '') + '</p>'
       + '<p class="p24-cd p24-cd-sheet">' + countdown(d) + '</p>'
       + rows
       + '<p class="p24-foot">الخطة من بياناتك: المحاضرات اللي مش متعلّمة خلصت، وغلطاتك في بنك الأسئلة وأسئلة المحاضرات.</p>'
@@ -282,6 +344,13 @@
         row.classList.toggle('on', on);
         setTick(d.examISO, id, on);
         renderCard(d);
+      });
+    });
+    s.querySelectorAll('.p24-open').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var b = d.blocks[+btn.getAttribute('data-open')];
+        if (b && b.page) openPage(b.page, b.pageTitle || b.title);
       });
     });
   }

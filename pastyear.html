@@ -334,6 +334,7 @@ html[data-sz-theme="dark"] .c li.bad{border-color:#ffb4ab;background:#3b1512}
 
   function boot(){
     var sid=qs('s')||'ethics'; SID=sid;
+    var want=qs('sec'); if(want) SEC=want;
     fetch('./assets/pastyear-'+sid+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
       D=d;
       document.getElementById('eyebrow').textContent=d.title||'';

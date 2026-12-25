@@ -251,11 +251,17 @@ li.pick-btn:hover{border-color:var(--accent)}
     return c;
   }
 
+  function onlySec(){
+    var m=/[?&]sec=([a-z]+)/i.exec(location.search||'');
+    return (m&&m[1])?m[1]:'';
+  }
   function render(){
     var out=document.getElementById('out'); out.innerHTML='';
     var m=rd(KMCQ)||{}, e=rd(KESS)||{};
     var order=[]; var groups={};
-    ITEMS.forEach(function(it){ if(!groups[it.lec]){groups[it.lec]=[];order.push(it.lec);} groups[it.lec].push(it); });
+    var ONLY=onlySec();
+    var list=ONLY?ITEMS.filter(function(it){return it.type===ONLY}):ITEMS;
+    list.forEach(function(it){ if(!groups[it.lec]){groups[it.lec]=[];order.push(it.lec);} groups[it.lec].push(it); });
     order.forEach(function(li){
       var g=el('div','grp');
       var nm=((DATA.lectures[li-1]||{}).name)||'';

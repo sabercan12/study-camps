@@ -335,11 +335,14 @@ li.pick-btn:hover{border-color:var(--accent)}
     var bankDone=rd(KBANK)||{};
     var picks=rd(KPICK)||{};
     var lecMist=rd(KLEC)||{};
+    var top50=rd('sz.top50.mcq.v1')||{}, pyAll=rd('sz.pastyear.v1')||{};
     Promise.all([
       fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+      fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/top50-ethics.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/pastyear-ethics.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
     ]).then(function(res){
-      var qb=res[0],lq=res[1];
+      var qb=res[0],lq=res[1],t50=res[2],py=res[3];
       var subj=null;
       try{
         if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
@@ -378,6 +381,36 @@ li.pick-btn:hover{border-color:var(--accent)}
             ALL.push({q:q,lec:byText[String(q.t).trim()]||'أسئلة المحاضرات',pick:(typeof q.pick==='number')?q.pick:null,src:'lec',storeKey:sk});
           });
         });
+      }catch(e){}
+      /* أهم ٥٠ سؤال: الغلط اللي اختياره مش الإجابة الصح */
+      try{
+        if(t50&&Array.isArray(t50.items)){
+          t50.items.forEach(function(it){
+            if(it.type==='ess')return;
+            var pk=top50[it.n];
+            if(typeof pk!=='number')return;
+            if(pk===it.a)return;
+            ALL.push({q:{t:it.t,o:it.o,a:it.a,why:it.why,wo:it.wo},lec:it.lecName||'أهم ٥٠ سؤال',pick:pk,src:'top50',key:'t50-'+it.n});
+          });
+        }
+      }catch(e){}
+      /* بنك السنة اللي فاتت: نفس الفكرة، اختيار مش الإجابة الصح */
+      try{
+        if(py){
+          (py.mcq||[]).forEach(function(q,i){
+            var v=pyAll['ethics|mcq|'+i];
+            if(!v||typeof v.p!=='number')return;
+            if(v.p===q.a)return;
+            ALL.push({q:{t:q.q,o:q.o,a:q.a,why:q.why},lec:'بنك السنة اللي فاتت · اختياري',pick:v.p,src:'py',key:'py-mcq-'+i});
+          });
+          (py.tf||[]).forEach(function(q,i){
+            var v=pyAll['ethics|tf|'+i];
+            if(!v||typeof v.p!=='number')return;
+            var ai=(q.a===1)?0:1;
+            if(v.p===q.a)return;
+            ALL.push({q:{t:q.q,o:['صح','غلط'],a:ai,why:q.why},lec:'بنك السنة اللي فاتت · صح وغلط',pick:(v.p===1?0:1),src:'py',key:'py-tf-'+i});
+          });
+        }
       }catch(e){}
       buildFilter();
       renderList();
