@@ -132,6 +132,18 @@ li.pick-btn:hover{border-color:var(--accent)}
     var c=el('div','c');
     c.appendChild(el('span','qn',opts.label||('سؤال '+arNum(idx))));
     var t=el('p','qt',q.t);t.setAttribute('dir','ltr');c.appendChild(t);
+    /* السؤال المقالي: مالوش اختيارات، فبنتحط الإجابة النموذجية مكانها (بيتسجل من «مش عارف» في أهم ٥٠) */
+    if(q.ess){
+      var ea=el('div');
+      ea.setAttribute('dir','ltr');
+      ea.style.cssText='white-space:pre-wrap;text-align:left;font-size:13.5px;line-height:1.8;color:var(--ink2);margin:8px 0 0';
+      var eb=el('b',null,'الإجابة النموذجية: ');
+      eb.style.color='var(--ink)';
+      ea.appendChild(eb);
+      ea.appendChild(document.createTextNode(String(q.ans||'')));
+      c.appendChild(ea);
+      return c;
+    }
     var ul=el('ul');
     var pk=(typeof pick==='number')?pick:null;
     var answered=!!opts.answered;
@@ -244,7 +256,8 @@ li.pick-btn:hover{border-color:var(--accent)}
   function startQuiz(){
     MODE='quiz';
     var items=visible();
-    QUEUE=items.slice();
+    /* المقالي مالوش اختيارات، فمش بيدخل جلسة «اختبرني» */
+    QUEUE=items.filter(function(x){return !(x.q&&x.q.ess)});
     for(var i=QUEUE.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QUEUE[i];QUEUE[i]=QUEUE[j];QUEUE[j]=t;}
     QI=0;DONE=0;FIXED=0;CUR=null;
     var b=document.getElementById('test-btn');
@@ -398,6 +411,17 @@ li.pick-btn:hover{border-color:var(--accent)}
             if(typeof pk!=='number')return;
             if(pk===it.a)return;
             ALL.push({q:{t:it.t,o:it.o,a:it.a,why:it.why,wo:it.wo},lec:it.lecName||'أهم ٥٠ سؤال',pick:pk,src:'top50',key:'t50-'+it.n});
+          });
+        }
+      }catch(e){}
+      /* أهم ٥٠ — المقالي: «مش عارف» بيتعد غلط، و«عرفتها» مش غلط */
+      try{
+        var t50e=rd('sz.top50.ess.v1')||{};
+        if(t50&&Array.isArray(t50.items)){
+          t50.items.forEach(function(it){
+            if(it.type!=='ess')return;
+            if(t50e[it.n]!=='n')return;
+            ALL.push({q:{t:it.t,o:[],a:-1,ess:1,ans:it.ans},lec:it.lecName||'أهم ٥٠ سؤال',pick:null,src:'top50ess',key:'t50e-'+it.n});
           });
         }
       }catch(e){}
