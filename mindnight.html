@@ -98,7 +98,10 @@ text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
     svg.setAttribute('viewBox',base.x+' '+base.y+' '+base.w+' '+base.h);
     vb={x:base.x,y:base.y,w:base.w,h:base.h};
   }
+  var userZoom=false;
+  window.addEventListener('resize',function(){ if(!userZoom) fit(); });
   function zoomAt(cx,cy,f){
+    userZoom=true;
     var svg=document.getElementById('map');
     var nw=vb.w/f, nh=vb.h/f;
     if(nw<120||nw>6000) return;
@@ -131,8 +134,8 @@ text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
   document.getElementById('stage').addEventListener('touchend',function(){pinch=null});
   document.getElementById('zi').onclick=function(){zoomAt(vb.x+vb.w/2,vb.y+vb.h/2,1.25)};
   document.getElementById('zo').onclick=function(){zoomAt(vb.x+vb.w/2,vb.y+vb.h/2,0.8)};
-  document.getElementById('zr').onclick=fit;
-  document.getElementById('stage').addEventListener('dblclick',fitAll);
+  document.getElementById('zr').onclick=function(){ userZoom=false; fit(); };
+  document.getElementById('stage').addEventListener('dblclick',function(){ userZoom=true; fitAll(); });
   fetch('./assets/mindnight-'+(qs('s')||'ethics')+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
     D=d; document.getElementById('ttl').textContent=d.center.replace(/_/g,' ');
     /* الخريطة العربية بتقلب الشريط العلوي عشان العنوان يبقى على اليمين */
