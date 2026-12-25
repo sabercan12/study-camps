@@ -566,7 +566,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v708';
+        var SZ_BUILD = 'camps-v709';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -847,6 +847,96 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           });
           if (fixed) { try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch (e) {} }
           return out;
+        }
+        /* أخطاء المصادر التانية (أهم ٥٠ وبنك السنة اللي فاتت): نفس تعريف الغلط اللي في صفحة «أخطائي» بالحرف،
+           عشان رقم كارت «الأخطاء» يساوي رقم الصفحة. */
+        var MIST_EXT = { key: '', items: null, state: 0, wait: [] };
+        function mistExtraKey(s) { return s.id + '|' + (s.dp || ''); }
+        function mistExtraSync(s) {
+          return (MIST_EXT.key === mistExtraKey(s) && MIST_EXT.state === 2) ? MIST_EXT.items : null;
+        }
+        function mistExtraItems(s, cb) {
+          var key = mistExtraKey(s);
+          if (MIST_EXT.key === key && MIST_EXT.state === 2) { if (cb) cb(MIST_EXT.items); return; }
+          if (MIST_EXT.key === key && MIST_EXT.state === 1) { if (cb) MIST_EXT.wait.push(cb); return; }
+          MIST_EXT = { key: key, items: [], state: 1, wait: cb ? [cb] : [] };
+          var sid = s.id;
+          var t50 = {}, kess = {}, py = {};
+          try { t50 = JSON.parse(localStorage.getItem('sz.top50.mcq.v1') || '{}') || {}; } catch (e) {}
+          try { kess = JSON.parse(localStorage.getItem('sz.top50.ess.v1') || '{}') || {}; } catch (e) {}
+          try { py = JSON.parse(localStorage.getItem('sz.pastyear.v1') || '{}') || {}; } catch (e) {}
+          var out = [], left = 2;
+          function finish() {
+            if (--left > 0) return;
+            MIST_EXT.items = out; MIST_EXT.state = 2;
+            var w = MIST_EXT.wait; MIST_EXT.wait = [];
+            w.forEach(function (f) { try { f(out); } catch (e) {} });
+          }
+          function jget(url, ok) {
+            fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+              .then(function (j) { try { ok(j || {}); } catch (e) {} finish(); })
+              .catch(function () { finish(); });
+          }
+          jget('./assets/top50-' + sid + '.json', function (j) {
+            (j.items || []).forEach(function (it) {
+              if (it.type === 'ess') {
+                if (kess[it.n] !== 'n') return;
+                out.push({ t: it.t, o: [], a: -1, ess: 1, ans: it.ans, src: 't50', lec: it.lecName || 'أهم ٥٠ سؤال' });
+                return;
+              }
+              var pk = t50[it.n];
+              if (typeof pk !== 'number' || pk === it.a) return;
+              out.push({ t: it.t, o: it.o, a: it.a, why: it.why, wo: it.wo, pick: pk, src: 't50', lec: it.lecName || 'أهم ٥٠ سؤال' });
+            });
+          });
+          jget('./assets/pastyear-' + sid + '.json', function (j) {
+            (j.mcq || []).forEach(function (q, i) {
+              var v = py[sid + '|mcq|' + i];
+              if (!v || typeof v.p !== 'number' || v.p === q.a) return;
+              out.push({ t: q.q, o: q.o, a: q.a, why: q.why, pick: v.p, src: 'py', lec: 'بنك السنة اللي فاتت · اختياري' });
+            });
+            (j.tf || []).forEach(function (q, i) {
+              var v = py[sid + '|tf|' + i];
+              if (!v || typeof v.p !== 'number' || v.p === q.a) return;
+              out.push({ t: q.q, o: ['صح', 'غلط'], a: (q.a === 1 ? 0 : 1), why: q.why, pick: (v.p === 1 ? 0 : 1), src: 'py', lec: 'بنك السنة اللي فاتت · صح وغلط' });
+            });
+          });
+        }
+        function mistExtraCard(it) {
+          var card = el('div', 'sz-q');
+          card.appendChild(el('div', 'sz-q-head'));
+          var t = el('p', 'sz-q-t', it.t);
+          t.setAttribute('dir', 'ltr');
+          card.appendChild(t);
+          if (it.ess) {
+            var note = el('div', 'sz-q-na');
+            note.setAttribute('dir', 'rtl');
+            note.appendChild(el('div', null, 'الإجابة النموذجية:'));
+            var an = el('div', null, it.ans || '');
+            an.setAttribute('dir', 'ltr');
+            an.style.textAlign = 'left';
+            an.style.whiteSpace = 'pre-wrap';
+            note.appendChild(an);
+            card.appendChild(note);
+            return card;
+          }
+          var opts = el('div', 'sz-opts');
+          (it.o || []).forEach(function (txt, i) {
+            var row = el('div', 'sz-opt is-locked' + (i === it.a ? ' is-right' : (i === it.pick ? ' is-wrong' : '')));
+            row.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
+            var rt = el('span', 'sz-opt-t', txt);
+            rt.setAttribute('dir', 'ltr');
+            row.appendChild(rt);
+            opts.appendChild(row);
+          });
+          card.appendChild(opts);
+          if (it.why) {
+            var w = el('div', 'sz-q-why');
+            w.setAttribute('dir', 'rtl');
+            w.innerHTML = szBidi(it.why);
+            card.appendChild(w);
+          }
+          return card;
         }
 
         function panel() {
@@ -1569,6 +1659,10 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           level = 2;
           quiz = -2;
           try { history.pushState({ szSec: 'bank', level: 2, quiz: -2, si: si }, '', '#/bank/s' + si + '/m'); } catch (e) {}
+          /* أول مرة للمادة: بنجيب أخطاء أهم ٥٠ والسنة اللي فاتت وبعدين نرسم تاني عشان القايمة والرقم يبقوا كاملين */
+          mistExtraItems(subj(), function () {
+            if (quiz === -2 && level === 2 && openKey === 'bank') render();
+          });
           render();
         }
         function openQuiz(i) {
@@ -1782,9 +1876,20 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           mh.appendChild(el('strong', 'sz-quiz-name', 'الأخطاء'));
           mh.appendChild(el('span', 'sz-quiz-count', arNum(mtotal)));
           mcard.appendChild(mh);
-          mcard.appendChild(el('span', 'sz-mist-sub', mtotal
-            ? 'أسئلة غلطت فيها من البنك ومن «امتحن نفسك» — حلها تاني وهتتشال لوحدها'
-            : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا'));
+          var msub = el('span', 'sz-mist-sub', mtotal
+            ? 'أسئلة غلطت فيها من البنك وكويزات المحاضرات وأهم ٥٠ والسنة اللي فاتت — حلها تاني وهتتشال لوحدها'
+            : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا');
+          mcard.appendChild(msub);
+          /* العدد = نفس عدد صفحة «أخطائي»: البنك + كويزات المحاضرات + أهم ٥٠ + السنة اللي فاتت */
+          var mcnt = mh.querySelector('.sz-quiz-count');
+          mistExtraItems(subj(), function (ext) {
+            var tot = mtotal + ((ext && ext.length) || 0);
+            if (mcnt) mcnt.textContent = arNum(tot);
+            mcard.classList.toggle('is-empty', !tot);
+            msub.textContent = tot
+              ? 'أسئلة غلطت فيها من البنك وكويزات المحاضرات وأهم ٥٠ والسنة اللي فاتت — حلها تاني وهتتشال لوحدها'
+              : 'مفيش أخطاء لحد دلوقتي — أي سؤال تجاوبه غلط هييجي هنا';
+          });
           mcard.addEventListener('click', function () { openMistakes(); });
           b.appendChild(mcard);
           if (pdfs.length) {
@@ -1868,7 +1973,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           if (quiz === -2) {
             var w = mistakesOf(subj());
             var lw = (window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lecId()) : 0;
-            var tot = w.length + lw;
+            var tot = w.length + lw + ((mistExtraSync(subj()) || []).length);
             t.textContent = tot ? ('فاضل ' + arNum(tot) + ' سؤال غلط') : 'خلصت الأخطاء كلها';
             return;
           }
@@ -2405,14 +2510,15 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           var qs = quizQuestions(quiz);
           setTitle(r.name);
           var lc = (quiz === -2 && window.__szLecMist && window.__szLecMist.count) ? window.__szLecMist.count(lecId()) : 0;
-          if (quiz === -2 && !qs.length && !lc) {
+          var ext = (quiz === -2) ? (mistExtraSync(subj()) || []) : [];
+          if (quiz === -2 && !qs.length && !lc && !ext.length) {
             b.classList.add('is-center');
             b.appendChild(emptyCard('\u2705', 'مفيش أخطاء في المادة دي', 'أي سؤال تجاوبه غلط هييجي هنا، وأول ما تحله صح بيتشال لوحده.'));
             return;
           }
           var bar = el('div', 'sz-qbar');
           var barT = el('span', 'sz-qbar-t', quiz === -2
-            ? 'فاضل ' + arNum(qs.length + lc) + ' سؤال غلط'
+            ? 'فاضل ' + arNum(qs.length + lc + ext.length) + ' سؤال غلط'
             : 'خلصت ' + arNum(doneInList(qs)) + ' من ' + arNum(qs.length));
           barT.id = 'sz-qbar-t';
           bar.appendChild(barT);
@@ -2430,6 +2536,22 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             lbox.id = 'sz-mist-lec';
             b.appendChild(lbox);
             if (window.__szLecMist.renderInto) window.__szLecMist.renderInto(lecId(), lbox);
+          }
+          if (ext.length) {
+            var eT50 = ext.filter(function (x) { return x.src === 't50'; });
+            var ePy = ext.filter(function (x) { return x.src === 'py'; });
+            if (eT50.length) {
+              b.appendChild(el('p', 'sz-mist-sec', 'من أهم ٥٠ سؤال'));
+              var e1 = el('div', 'sz-qlist');
+              eT50.forEach(function (it) { e1.appendChild(mistExtraCard(it)); });
+              b.appendChild(e1);
+            }
+            if (ePy.length) {
+              b.appendChild(el('p', 'sz-mist-sec', 'من بنك السنة اللي فاتت'));
+              var e2 = el('div', 'sz-qlist');
+              ePy.forEach(function (it) { e2.appendChild(mistExtraCard(it)); });
+              b.appendChild(e2);
+            }
           }
           b.classList.add('is-list');
         }
