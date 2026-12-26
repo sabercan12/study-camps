@@ -165,7 +165,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       top.appendChild(tx);
       card.appendChild(top);
       var acts=el('div','acts');
-      if(b.page||b.route){
+      if(b.page||b.route||b.pdf){
         var ob=el('button','open','افتح'); ob.type='button';
         ob.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openStep(b); });
         acts.appendChild(ob);
@@ -178,6 +178,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   }
 
   function openStep(b){
+    if(b.pdf){ try{ (window.top||window).location.href='./'+b.pdf; }catch(e){ location.href='./'+b.pdf; } return; }
     if(b.route){
       try{ (window.top||window).location.href='./index.html'+b.route; }catch(e){ location.href='./index.html'+b.route; }
       return;
@@ -213,7 +214,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var mapPage='./mindnight.html?s='+encodeURIComponent(SID);
 
       BLOCKS=[];
-      if(hasMap) BLOCKS.push({id:'mm1',dur:'ساعة',title:'المايند ماب كاملة',sub:'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',page:mapPage,pageTitle:'خريطة المادة'});
+      BLOCKS.push({id:'sum',dur:'ساعة',title:'ملخص الفاندا — ٢٠ صفحة',sub:'ملخص التسع محاضرات كلها في ٢٠ صفحة: النقط بالإنجليزي وتحتها الشرح بالعربي. اقراه مرة كاملة قبل ما تبدأ الأسئلة.',pdf:'assets/summaries/fanda-summary-20-pages.pdf',pageTitle:'ملخص الفاندا'});
       if(bankIdx>=0){
         var bankTotal=(qb.subjects[bankIdx].q||[]).length;
         var bankQuizzes=((qb.subjects[bankIdx].quizzes)||[]).length;
