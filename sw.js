@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v751';
+const CACHE = 'camps-v752';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/lecquiz.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -106,8 +106,16 @@ self.addEventListener('fetch', event => {
   if (/\/assets\/camps\.json$/.test(url.pathname)) { return; }
   if (/\/assets\/lecids\.json$/.test(url.pathname)) { return; }
   if (/\/assets\/models\.json$/.test(url.pathname)) { return; }
-  /* خرائط المايند بتتحدّث من غير ما رقم البيلد يتغير: تيجي من الشبكة على طول */
-  if (/\/assets\/mindnight-.*\.json$/.test(url.pathname)) { return; }
+  /* خرائط المايند: الشبكة الأول (عشان أي تعديل يبان على طول) والكاش بديل لو مفيش نت */
+  if (/\/assets\/mindnight-.*\.json$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request).then(r => {
+        if (r && r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(event.request, copy)).catch(() => {}); }
+        return r;
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || caches.match('assets/mindnight-nursing.json', { ignoreSearch: true })))
+    );
+    return;
+  }
   if (/\/version\.json$/.test(url.pathname)) { return; }
   /* صفحة الأرقام العشوائية: لا تتخزن أبداً */
   if (/\/stats-/.test(url.pathname)) { return; }
