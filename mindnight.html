@@ -68,7 +68,7 @@ text{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
       // elbow
       mk('path',{d:'M '+SPINE+' '+(top+8)+' L '+(TX-6)+' '+(top+8),stroke:'var(--edge)','stroke-width':2.2,fill:'none'});
       // title
-      mk('rect',{x:TX-6,y:top,width:322,height:blk.tl.length*TITLEROW+10,rx:9,fill:'var(--node)',stroke:'var(--edge)','stroke-width':1.8});
+      mk('rect',{x:TX-6,y:top,width:322,height:blk.tl.length*TITLEROW+10+(blk.lech||0),rx:9,fill:'var(--node)',stroke:'var(--edge)','stroke-width':1.8});
       blk.tl.forEach(function(ln,i){
         var pre=(i===0?(blk.rt?arN(blk.b.n):blk.b.n)+'. ':'');
         if(blk.rt) mk('text',{x:TX+308,y:top+16+i*TITLEROW,'font-size':13,'font-weight':'800',fill:'var(--brand)','text-anchor':'start',direction:'rtl'},pre+ln);
