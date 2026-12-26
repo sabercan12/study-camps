@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v749';
+        var SZ_BUILD = 'camps-v750';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1873,6 +1873,14 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           if (qs[i].r) return { name: qs[i].n, r: qs[i].r };
           return { name: qs[i].n, i0: qs[i].i0, i1: qs[i].i1 };
         }
+        /* إجابة المقالي مستخبية في كويز «مراجعة الجامعة» بس — باقي الكويزات زي ما كانت */
+        var HIDE_ESS_ANS = false;
+        function isUniReviewQuiz(i) {
+          try {
+            var r = quizRange(i);
+            return !!(r && /مراجعة الجامعة/.test(String(r.name || '')));
+          } catch (e) { return false; }
+        }
         function quizQuestions(i) {
           if (i === -2) return mistakesOf(subj());
           var r = quizRange(i);
@@ -2412,12 +2420,13 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             }
             var note = el('div', 'sz-q-na');
             note.setAttribute('dir', 'rtl');
-            note.hidden = true;
             note.appendChild(el('div', null, q.al ? q.al + ':' : (q.kw ? 'كلمات مفتاحية:' : 'الإجابة النموذجية:')));
             var ansBody = el('div', null, q.ans);
             ansBody.setAttribute('dir', 'ltr');
             ansBody.style.textAlign = 'left';
             note.appendChild(ansBody);
+            if (!HIDE_ESS_ANS) { card.appendChild(note); return card; }
+            note.hidden = true;
             var revBtn = el('button', 'sz-ex-btn sz-q-rev', 'اعرض الإجابة');
             revBtn.type = 'button';
             revBtn.setAttribute('dir', 'rtl');
@@ -2592,6 +2601,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           if (qs.length) {
             if (quiz === -2) b.appendChild(el('p', 'sz-mist-sec', 'من بنك الأسئلة'));
             var list = el('div', 'sz-qlist');
+            HIDE_ESS_ANS = isUniReviewQuiz(quiz);
             qs.forEach(function (q) { list.appendChild(qCard(q)); });
             b.appendChild(list);
           }
