@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v746';
+        var SZ_BUILD = 'camps-v747';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7404,10 +7404,10 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   html[data-sz-theme="dark"] #sz-eth .sze-close{background:#16281f;border-color:#2c4a3a;color:#9fb5ab}
 </style>
 <script>
-/* فيدباك امتحان الأخلاقيات — يوم ٢٦ ديسمبر بس، مرة واحدة لكل جهاز، بيختفي لوحده بعد اليوم */
+/* فيدباك امتحان الأخلاقيات — من ٢ الظهر يوم ٢٦ ديسمبر لآخر يوم ٢٧ ديسمبر، مرة واحدة لكل جهاز */
 (function () {
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
-  var DAY = '2026-12-26';
+  var DAY = '2026-12-26', LAST = '2026-12-27';
   var HIDE = 'camps3.eth.hide.v1', DONE = 'camps3.eth.done.v1';
   var Q1 = ['\u0633\u0647\u0644', '\u0645\u0639\u0642\u0648\u0644', '\u0635\u0639\u0628', '\u0635\u0639\u0628 \u062c\u062f\u064b\u0627'];
   var Q2 = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
@@ -7433,12 +7433,14 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   function override() {
     try { return new URLSearchParams(location.search).get('ethfb'); } catch (e) { return null; }
   }
-  /* الشرط: يوم ٢٦ ديسمبر بتوقيت القاهرة، ومن ٢ الظهر لباقي اليوم. ?ethfb=1 بيجبره يظهر للتجربة، ?ethfb=0 بيخبّيه. */
+  /* الشرط: من ٢ الظهر يوم ٢٦ ديسمبر لحد آخر يوم ٢٧ ديسمبر (٢٣:٥٩) بتوقيت القاهرة، وبعدها يتشال يوم ٢٨. ?ethfb=1 بيجبره يظهر للتجربة، ?ethfb=0 بيخبّيه. */
   function eligible() {
     var ov = override();
     if (ov === '1') return true;
     if (ov === '0') return false;
-    if (cairoDay() !== DAY) return false;
+    var d = cairoDay();
+    if (d === LAST) return true;
+    if (d !== DAY) return false;
     return cairoHour() >= 14;
   }
   function open() {
