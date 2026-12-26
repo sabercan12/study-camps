@@ -220,7 +220,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         var uq=qb.subjects[bankIdx].quizzes[uniQuiz];
         var ids=[];
         try{ (uq.r||[]).forEach(function(seg){ for(var k=seg[0];k<=seg[1];k++){ var qq=qb.subjects[bankIdx].q[k]; if(qq) ids.push(qq.n); } }); }catch(e){}
-        BLOCKS.push({id:'uni',dur:'ساعتين',title:'مراجعة الجامعة',sub:'أسئلة امتحان الجامعة نفسه: ٢١ سؤال مقالي + ١٧ تعريف. حلهم بالترتيب، وبعد كل سؤال بص على الإجابة النموذجية.',route:'#/bank/s'+bankIdx+'/q'+uniQuiz,autoIds:ids,dp:qb.subjects[bankIdx].dp});
+        BLOCKS.push({id:'uni',dur:'ساعتين',title:'مراجعة الجامعة',sub:'أسئلة امتحان الجامعة نفسه: ٢١ سؤال مقالي + ١٧ تعريف. اكتب إجابتك الأول، وبعدها اضغط «اعرض الإجابة» وقارن.',route:'#/bank/s'+bankIdx+'/q'+uniQuiz,autoIds:ids,dp:qb.subjects[bankIdx].dp});
       }
       if(hasPY){
         BLOCKS.push({id:'pymcq',dur:'ساعتين',title:'بنك السنة اللي فاتت — اختياري',sub:'حل الاختياري كله من غير ما تفتح الإجابة الأول. اللي تغلط فيه بيتسجل ويروح لخطوة «الأخطاء».',page:'./pastyear.html?s='+qid+'&sec=mcq',pageTitle:'بنك السنة اللي فاتت'});

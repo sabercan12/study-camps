@@ -277,6 +277,8 @@
       .sz-q-why{margin:0;padding:9px 11px;border-radius:11px;background:#f7fbf9;border:1px solid #e2ece6;color:#31423a;font-size:12.8px;line-height:1.95}
       .sz-q-na{margin:0;padding:8px 10px;border-radius:11px;background:#fdf6e6;border:1px dashed #e3c98a;color:#7a5a1e;font-size:13px;line-height:1.7;white-space:pre-line}
       .sz-q-na.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
+      .sz-q-na[hidden]{display:none!important}
+      .sz-q-rev{display:block;width:100%;margin:0;text-align:center;font-size:12.5px}
       .sz-qbank-pdfs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
       .sz-quiz-note{display:block;margin:4px 0 0;font-size:12px;line-height:1.6;color:#0f5132;opacity:.85}
       .sz-q-note{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f1f7f3;border:1px solid #cfe3d6;font-size:12px;line-height:1.7;color:#14532d}
@@ -575,11 +577,22 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v748';
+        var SZ_BUILD = 'camps-v749';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
            بدل ما نسيبها صامتة على نسخة قديمة. مش بتظهر غير في الحالة دي. */
+        function szUrl(v, n) {
+          try {
+            var u = new URL(location.href);
+            u.searchParams.set('v', String(v));
+            u.searchParams.set('r', String(n));
+            return u.pathname + '?' + u.searchParams.toString() + (u.hash || '');
+          } catch (e) {
+            return location.pathname + '?v=' + encodeURIComponent(v) + '&r=' + n + (location.hash || '');
+          }
+        }
+        window.__szUrl = szUrl;
         function szStuck() {
           if (document.getElementById('sz-stuck') || !document.body) return;
           var d = document.createElement('div');
@@ -597,7 +610,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             try { sessionStorage.removeItem(RKEY); } catch (e) {}
             try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k === 'camps-files-v1') return; try { caches.delete(k); } catch (e) {} }); }); } catch (e) {}
             try { sessionStorage.removeItem(RKEY); } catch (e) {}
-            try { location.replace(location.pathname + '?v=' + encodeURIComponent(SZ_BUILD) + '&r=' + Date.now()); } catch (e) { try { location.reload(); } catch (e2) {} }
+            try { location.replace(szUrl(SZ_BUILD, Date.now())); } catch (e) { try { location.reload(); } catch (e2) {} }
           };
           d.appendChild(sp); d.appendChild(b);
           document.body.appendChild(d);
@@ -624,7 +637,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             try { sessionStorage.setItem(RKEY, String(tries + 1)); } catch (e) {}
             /* بنشيل كاش الشِل بس، والملفات (camps-files-v1) بتفضل زي ما هي */
             try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k === 'camps-files-v1') return; try { caches.delete(k); } catch (e) {} }); }).catch(function () {}); } catch (e) {}
-            var go = function () { szSaveLocal(); try { location.replace(location.pathname + '?v=' + encodeURIComponent(s2) + '&r=' + (tries + 1)); } catch (e) { try { location.reload(); } catch (e2) {} } };
+            var go = function () { szSaveLocal(); try { location.replace(szUrl(s2, tries + 1)); } catch (e) { try { location.reload(); } catch (e2) {} } };
             try {
               if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
                 navigator.serviceWorker.getRegistrations().then(function (rs) {
@@ -2390,18 +2403,30 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           }
 
           if (q.k === 'ess') {
+            /* إجابة المقالي مش ظاهرة قبل ما الطالب يحاول — بيتفتح بزرار لوحده */
+            if (!q.ans) {
+              var noAns = el('div', 'sz-q-na is-none', 'مالوش إجابة على المنصة');
+              noAns.setAttribute('dir', 'rtl');
+              card.appendChild(noAns);
+              return card;
+            }
             var note = el('div', 'sz-q-na');
             note.setAttribute('dir', 'rtl');
-            if (q.ans) {
-              note.appendChild(el('div', null, q.al ? q.al + ':' : (q.kw ? 'كلمات مفتاحية:' : 'الإجابة النموذجية:')));
-              var ansBody = el('div', null, q.ans);
-              ansBody.setAttribute('dir', 'ltr');
-              ansBody.style.textAlign = 'left';
-              note.appendChild(ansBody);
-            } else {
-              note.textContent = 'مالوش إجابة على المنصة';
-              note.classList.add('is-none');
-            }
+            note.hidden = true;
+            note.appendChild(el('div', null, q.al ? q.al + ':' : (q.kw ? 'كلمات مفتاحية:' : 'الإجابة النموذجية:')));
+            var ansBody = el('div', null, q.ans);
+            ansBody.setAttribute('dir', 'ltr');
+            ansBody.style.textAlign = 'left';
+            note.appendChild(ansBody);
+            var revBtn = el('button', 'sz-ex-btn sz-q-rev', 'اعرض الإجابة');
+            revBtn.type = 'button';
+            revBtn.setAttribute('dir', 'rtl');
+            revBtn.addEventListener('click', function (ev) {
+              if (ev && ev.stopPropagation) ev.stopPropagation();
+              note.hidden = !note.hidden;
+              revBtn.textContent = note.hidden ? 'اعرض الإجابة' : 'اخفِ الإجابة';
+            });
+            card.appendChild(revBtn);
             card.appendChild(note);
             return card;
           }
