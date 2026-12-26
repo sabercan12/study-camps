@@ -146,8 +146,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   function render(){
     var box=document.getElementById('steps'); box.innerHTML='';
     var t=ticks(), done=0;
+    var dmap=rd('camps2.done.v1',{});
     BLOCKS.forEach(function(b){
-      var on=!!t[b.id]; if(on)done++;
+      var aon=false;
+      if(b.autoIds&&b.autoIds.length){ aon=b.autoIds.every(function(n){ return !!dmap[b.dp+n]; }); }
+      var on=!!t[b.id]||aon; if(on&&!t[b.id]&&aon){ setTick(b.id,1); t[b.id]=1; }
+      if(on)done++;
       var card=el('div','step'+(on?' on':''));
       var top=el('div','top');
       var ck=el('button','ck','✓'); ck.type='button'; ck.setAttribute('aria-label','خلصت');
@@ -199,6 +203,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var onepage=(sub&&sub.onepage&&sub.onepage.file)?('./'+String(sub.onepage.file).replace(/^\.\//,'')):'';
       var bankIdx=-1;
       try{ (qb.subjects||[]).forEach(function(x,i){ if(x.id===qid) bankIdx=i; }); }catch(e){}
+      var uniQuiz=-1;
+      try{ var _qs=(qb.subjects[bankIdx]||{}).quizzes||[]; for(var _i=0;_i<_qs.length;_i++){ if(String(_qs[_i].n||'').indexOf('مراجعة الجامعة')>=0){ uniQuiz=_i; break; } } }catch(e){}
       var hasT50=!!(t50&&Array.isArray(t50.items)&&t50.items.length);
       var hasPY=!!(py&&py.counts&&Array.isArray(py.mcq));
       var hasEssay=!!(ess&&Array.isArray(ess.items)&&ess.items.length);
@@ -214,6 +220,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         BLOCKS.push({id:'pyrest',dur:'ساعة ونص',title:'صح وغلط + تعريفات + قوايم',sub:'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم.',page:'./pastyear.html?s='+qid+'&sec=tf',pageTitle:'صح وغلط + تعريفات + قوايم'});
       } else if(onepage){
         BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
+      }
+      if(uniQuiz>=0){
+        var uq=qb.subjects[bankIdx].quizzes[uniQuiz];
+        var ids=[];
+        try{ (uq.r||[]).forEach(function(seg){ for(var k=seg[0];k<=seg[1];k++){ var qq=qb.subjects[bankIdx].q[k]; if(qq) ids.push(qq.n); } }); }catch(e){}
+        BLOCKS.push({id:'uni',dur:'ساعة',title:'مراجعة الجامعة',sub:'أسئلة امتحان الجامعة نفسه: ٢١ سؤال مقالي + ١٧ تعريف. حلهم بالترتيب، وبعد كل سؤال بص على الإجابة النموذجية.',route:'#/bank/s'+bankIdx+'/q'+uniQuiz,autoIds:ids,dp:qb.subjects[bankIdx].dp});
       }
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
       BLOCKS.push({id:'morn',dur:'الصبح قبل الامتحان',title:hasEssay?'المايند ماب مرة أخيرة + المقالي':'المايند ماب مرة أخيرة',
