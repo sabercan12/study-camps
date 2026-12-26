@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v759';
+const CACHE = 'camps-v760';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/lecquiz.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -150,6 +150,19 @@ self.addEventListener('fetch', event => {
         if (out.ok) { const copy = out.clone(); caches.open(FILES).then(c => c.put(event.request, copy)).catch(() => {}); }
         return out;
       }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html', { ignoreSearch: true })))
+    );
+    return;
+  }
+  /* المانيفست: لازم من الشبكة الأول، لأن التطبيق المثبّت بياخد اتجاه الشاشة منه وقت التثبيت.
+     لو الكاش القديم خدم نسخة قديمة، التثبيت الجديد بيقفل الشاشة على الوضع القديم. */
+  if (/\/manifest\.webmanifest$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(new Request(event.request.url, { cache: 'no-cache' }))
+        .then(r => {
+          if (r && r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(event.request, copy)).catch(() => {}); return r; }
+          return caches.match(event.request, { ignoreSearch: true }).then(hit => hit || r);
+        })
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then(hit => hit || Response.error()))
     );
     return;
   }
