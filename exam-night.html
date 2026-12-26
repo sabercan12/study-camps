@@ -233,6 +233,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         sub:hasEssay?'مرور سريع على الخريطة من غير توقف، وبعدين المقالي: اقرا السؤال واكتب الكلمات المفتاحية في دماغك.':'مرور سريع على الخريطة من غير توقف.',
         page:hasEssay?('./essay.html?s='+qid):mapPage,pageTitle:hasEssay?'المايند ماب + المقالي':'خريطة المادة'});
 
+      /* السطر التعريفي بيتحسب من عدد الخطوات نفسه، عشان الرقم ما يغلطش لو الخطوات زادت أو قلت */
+      var subEl=document.getElementById('sub');
+      if(subEl){ subEl.textContent='خطة آخر ٢٤ ساعة — '+arNum(BLOCKS.length)+' خطوات بالترتيب. كل خطوة ليها زرار يفتح محتواها، وعلّم «خلصت» أول ما تخلصها.'; }
       document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
       document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' · ':'')+NAME;
       render();
