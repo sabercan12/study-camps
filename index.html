@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v720';
+        var SZ_BUILD = 'camps-v721';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6700,6 +6700,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     window.__szSugGate = gate;
     return panel;
   }
+
+  /* زرار «اقتراحات» في الهيدر جنب «زهقان؟!» — بيفتح نفس شيت الاقتراحات، مش فورم جديد */
+  function placeBtn() {
+    var links = document.querySelector('.cp-top .sz-hdr-links');
+    if (!links) return;
+    var bored = document.getElementById('sz-bored-side');
+    var mine = document.getElementById('sz-sug-side');
+    if (!mine) {
+      mine = el('div', 'sz-hdr-side');
+      mine.id = 'sz-sug-side';
+      var b = el('button', 'sz-hdr-btn');
+      b.type = 'button';
+      b.id = 'sz-sug-top';
+      b.style.cssText = 'background:none;border:0;padding:0;cursor:pointer;font:inherit';
+      b.setAttribute('aria-label', 'اقتراحات');
+      b.appendChild(el('span', 'sz-hdr-ic', '\uD83D\uDCA1'));
+      b.appendChild(el('span', 'sz-hdr-lb', 'اقتراحات'));
+      b.addEventListener('click', function () { if (window.__szSugOpen) window.__szSugOpen(); });
+      mine.appendChild(b);
+    }
+    if (bored && bored.parentNode) {
+      if (bored.nextSibling !== mine) bored.parentNode.insertBefore(mine, bored.nextSibling);
+    } else if (!links.contains(mine)) {
+      links.appendChild(mine);
+    }
+  }
+  setInterval(function () { try { placeBtn(); } catch (e) {} }, 1200);
+  window.addEventListener('load', placeBtn);
+  [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(function () { try { placeBtn(); } catch (e) {} }, ms); });
 
   /* الزرار اتشال من شريط الأيقونات — الشيت بقى بيتفتح من آخر «التنبيهات».
      بنبنيه مرة واحدة من غير ما نعرضه، عشان مدخل «التنبيهات» يلاقيه جاهز. */
