@@ -220,7 +220,6 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         var bankQuizzes=((qb.subjects[bankIdx].quizzes)||[]).length;
         BLOCKS.push({id:'bank',dur:'ساعتين',title:'بنك الأسئلة كامل',sub:'تقسيمة المادة زي ما هي: '+arNum(bankQuizzes)+' كويز، كل كويز لوحده ('+arNum(bankTotal)+' سؤال في المادة). أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',route:'#/bank/s'+bankIdx});
       }
-      if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       if(uniQuiz>=0){
         var uq=qb.subjects[bankIdx].quizzes[uniQuiz];
         var ids=[];
@@ -233,6 +232,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       } else if(onepage){
         BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
       }
+      if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
       BLOCKS.push({id:'morn',dur:'الصبح قبل الامتحان',title:hasEssay?'المايند ماب مرة أخيرة + المقالي':'المايند ماب مرة أخيرة',
         sub:hasEssay?'مرور سريع على الخريطة من غير توقف، وبعدين المقالي: اقرا السؤال واكتب الكلمات المفتاحية في دماغك.':'مرور سريع على الخريطة من غير توقف.',
