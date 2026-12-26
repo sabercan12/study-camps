@@ -215,17 +215,17 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       if(hasMap) BLOCKS.push({id:'mm1',dur:'ساعة',title:'المايند ماب كاملة',sub:'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',page:mapPage,pageTitle:'خريطة المادة'});
       if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       else if(bankIdx>=0) BLOCKS.push({id:'bank',dur:'ساعتين',title:'بنك أسئلة المادة',sub:'حل أسئلة البنك بالترتيب. أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',route:'#/bank/s'+bankIdx});
-      if(hasPY){
-        BLOCKS.push({id:'pymcq',dur:'ساعتين',title:'بنك السنة اللي فاتت — اختياري',sub:'حل الاختياري كله من غير ما تفتح الإجابة الأول. اللي تغلط فيه بيتسجل ويروح لخطوة «الأخطاء».',page:'./pastyear.html?s='+qid+'&sec=mcq',pageTitle:'بنك السنة اللي فاتت'});
-        BLOCKS.push({id:'pyrest',dur:'ساعة ونص',title:'صح وغلط + تعريفات + قوايم',sub:'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم.',page:'./pastyear.html?s='+qid+'&sec=tf',pageTitle:'صح وغلط + تعريفات + قوايم'});
-      } else if(onepage){
-        BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
-      }
       if(uniQuiz>=0){
         var uq=qb.subjects[bankIdx].quizzes[uniQuiz];
         var ids=[];
         try{ (uq.r||[]).forEach(function(seg){ for(var k=seg[0];k<=seg[1];k++){ var qq=qb.subjects[bankIdx].q[k]; if(qq) ids.push(qq.n); } }); }catch(e){}
         BLOCKS.push({id:'uni',dur:'ساعة',title:'مراجعة الجامعة',sub:'أسئلة امتحان الجامعة نفسه: ٢١ سؤال مقالي + ١٧ تعريف. حلهم بالترتيب، وبعد كل سؤال بص على الإجابة النموذجية.',route:'#/bank/s'+bankIdx+'/q'+uniQuiz,autoIds:ids,dp:qb.subjects[bankIdx].dp});
+      }
+      if(hasPY){
+        BLOCKS.push({id:'pymcq',dur:'ساعتين',title:'بنك السنة اللي فاتت — اختياري',sub:'حل الاختياري كله من غير ما تفتح الإجابة الأول. اللي تغلط فيه بيتسجل ويروح لخطوة «الأخطاء».',page:'./pastyear.html?s='+qid+'&sec=mcq',pageTitle:'بنك السنة اللي فاتت'});
+        BLOCKS.push({id:'pyrest',dur:'ساعة ونص',title:'صح وغلط + تعريفات + قوايم',sub:'بدّل من الشرايط اللي فوق: صح وغلط، بعدين تعريفات، بعدين قوايم.',page:'./pastyear.html?s='+qid+'&sec=tf',pageTitle:'صح وغلط + تعريفات + قوايم'});
+      } else if(onepage){
+        BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
       }
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
       BLOCKS.push({id:'morn',dur:'الصبح قبل الامتحان',title:hasEssay?'المايند ماب مرة أخيرة + المقالي':'المايند ماب مرة أخيرة',
