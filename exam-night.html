@@ -148,7 +148,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     var box=document.getElementById('steps'); box.innerHTML='';
     var t=ticks(), done=0;
     var dmap=rd('sz.qbank.done.v1',{});
-    BLOCKS.forEach(function(b){
+    BLOCKS.forEach(function(b,bi){
       var aon=false;
       if(b.autoIds&&b.autoIds.length){ aon=b.autoIds.every(function(n){ return !!dmap[b.dp+n]; }); }
       var on=!!t[b.id]||aon; if(on&&!t[b.id]&&aon){ setTick(b.id,1); t[b.id]=1; }
@@ -158,7 +158,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var ck=el('button','ck','✓'); ck.type='button'; ck.setAttribute('aria-label','خلصت');
       ck.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTick(b.id,!on); render(); });
       top.appendChild(ck);
-      top.appendChild(el('span','dur',b.dur));
+      var _lbl=(bi===BLOCKS.length-1)?'آخر خطوة والأهم':('خطوة '+arNum(bi+1));
+      top.appendChild(el('span','dur',_lbl));
       var tx=el('div','tx');
       tx.appendChild(el('strong',null,b.title));
       tx.appendChild(el('span',null,b.sub));
