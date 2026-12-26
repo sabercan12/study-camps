@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v725';
+        var SZ_BUILD = 'camps-v726';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7779,5 +7779,115 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
     #sz-notes-disclaimer{box-sizing:border-box;width:100%;margin:0 0 12px;padding:11px 13px;border:1px solid var(--g-line,rgba(18,111,82,.18));border-radius:14px;background:var(--g-card,rgba(255,255,255,.75));color:var(--g-ink2,#49665b);font-size:12px;line-height:1.85;box-shadow:var(--g-shadow,0 4px 14px rgba(15,61,45,.07))}
   </style>
 <div style="text-align:center;font-size:10.5px;padding:10px 8px;color:#7b8f86;line-height:1.6">© تطبيق المعسكرات — ممنوع النسخ أو إعادة النشر.<br><a href="./terms.html" target="_blank" rel="noopener" style="color:#0d7a52">شروط الاستخدام</a></div>
+
+<style id="sz-eth-css">
+  #sz-eth-card{direction:rtl;text-align:right;background:#fff;border:1.5px solid #bfe0cd;border-radius:16px;padding:13px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(15,81,50,.07);position:relative}
+  #sz-eth-card .sz-eth-x{position:absolute;inset-inline-start:10px;top:8px;border:0;background:#eef5f0;color:#4a6572;font-family:inherit;font-size:15px;line-height:1;border-radius:9px;width:26px;height:26px;cursor:pointer}
+  #sz-eth-card .sz-eth-h{font-size:14px;font-weight:800;color:#0f5132;margin:0 0 3px;padding-inline-start:30px}
+  #sz-eth-card .sz-eth-sub{font-size:11.5px;color:#4a6572;line-height:1.7;margin:0 0 10px}
+  #sz-eth-card .sz-eth-q{font-size:12.5px;font-weight:800;color:#15352c;margin:9px 0 6px}
+  #sz-eth-card .sz-eth-opts{display:flex;flex-wrap:wrap;gap:6px}
+  #sz-eth-card .sz-eth-opt{border:1.5px solid #d7e5dd;background:#f7fbf9;color:#22493c;font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:7px 12px;cursor:pointer;min-height:34px}
+  #sz-eth-card .sz-eth-opt.is-on{background:#1d8a6b;border-color:#1d8a6b;color:#fff}
+  #sz-eth-card .sz-eth-ta{box-sizing:border-box;width:100%;min-height:60px;resize:vertical;border:1.5px solid #d7e5dd;border-radius:11px;padding:9px 11px;font-family:inherit;font-size:12.5px;line-height:1.7;color:#15352c;background:#fff;margin-top:8px}
+  #sz-eth-card .sz-eth-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+  #sz-eth-card .sz-eth-send{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:9px 18px;cursor:pointer}
+  #sz-eth-card .sz-eth-send:disabled{opacity:.5}
+  #sz-eth-card .sz-eth-msg{flex:1;font-size:11.5px;line-height:1.7;color:#b3261e}
+  #sz-eth-card .sz-eth-msg.is-ok{color:#0f5132;font-weight:700}
+  #sz-eth-card.is-done .sz-eth-form{display:none}
+  #sz-eth-card .sz-eth-done{display:none;font-size:13px;font-weight:800;color:#0f5132}
+  #sz-eth-card.is-done .sz-eth-done{display:block}
+  html[data-sz-theme="dark"] #sz-eth-card{background:#0f1d18;border-color:#2b5443;box-shadow:none}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-h,html[data-sz-theme="dark"] #sz-eth-card .sz-eth-done{color:#a8e6c8}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-sub,html[data-sz-theme="dark"] #sz-eth-card .sz-eth-q{color:#a9c4b7}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-x{background:#16302a;color:#a9c4b7}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-opt{background:#12281f;border-color:#2b5443;color:#cfe9dd}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-opt.is-on{background:#1d8a6b;border-color:#1d8a6b;color:#fff}
+  html[data-sz-theme="dark"] #sz-eth-card .sz-eth-ta{background:#0b1712;border-color:#24463a;color:#e4f1e9}
+</style>
+<script>
+/* فيدباك امتحان الأخلاقيات — بانر يوم ٢٦ ديسمبر بس، بيختفي لوحده بعد اليوم */
+(function () {
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var DAY = '2026-12-26';
+  var HIDE = 'camps3.eth.hide.v1', DONE = 'camps3.eth.done.v1';
+  var Q1 = ['\u0633\u0647\u0644', '\u0645\u0639\u0642\u0648\u0644', '\u0635\u0639\u0628', '\u0635\u0639\u0628 \u062c\u062f\u064b\u0627'];
+  var Q2 = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'];
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function cairoDay() { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } }
+  function member() { try { var v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.visitor.v1') || 'null'); return (v && v.name) ? v : null; } catch (e) { return null; } }
+  function devType() { var ua = navigator.userAgent || ''; if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet'; if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return 'phone'; return 'computer'; }
+  function devId() { var k = 'camps3.devid2.v1', v = ls(k); if (!v) { v = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2)); lss(k, v); } return String(v).slice(0, 64); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  function build() {
+    var card = el('div'); card.id = 'sz-eth-card';
+    var x = el('button', 'sz-eth-x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', '\u0625\u063a\u0644\u0627\u0642');
+    x.addEventListener('click', function () { lss(HIDE, '1'); card.remove(); });
+    card.appendChild(x);
+    card.appendChild(el('p', 'sz-eth-h', '\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0623\u062e\u0644\u0627\u0642\u064a\u0627\u062a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647 \u2014 \u0642\u0648\u0644\u0646\u0627 \u0631\u0623\u064a\u0643'));
+    card.appendChild(el('p', 'sz-eth-sub', '\u0633\u0624\u0627\u0644\u064a\u0646 \u0635\u063a\u064a\u0631\u064a\u0646 \u0648\u062e\u0644\u0627\u0635\u060c \u0628\u062a\u0633\u0627\u0639\u062f\u0646\u064a \u0623\u0639\u0631\u0641 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u062c\u0647 \u0625\u0632\u0627\u064a \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0648\u0644\u0627 \u0644\u0623.'));
+    var done = el('div', 'sz-eth-done', '\u2713 \u0631\u062f\u0643 \u0648\u0635\u0644\u060c \u0634\u0643\u0631\u064b\u0627.');
+    card.appendChild(done);
+    var form = el('div', 'sz-eth-form');
+    card.appendChild(form);
+
+    var pick1 = -1, pick2 = -1;
+    form.appendChild(el('p', 'sz-eth-q', '1) \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0623\u062e\u0644\u0627\u0642\u064a\u0627\u062a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647 \u0643\u0627\u0646 \u0625\u064a\u0647\u061f'));
+    var o1 = el('div', 'sz-eth-opts');
+    Q1.forEach(function (t, i) { var b = el('button', 'sz-eth-opt', t); b.type = 'button'; b.addEventListener('click', function () { pick1 = i; Array.prototype.forEach.call(o1.children, function (c, j) { c.classList.toggle('is-on', j === i); }); sync(); }); o1.appendChild(b); });
+    form.appendChild(o1);
+    form.appendChild(el('p', 'sz-eth-q', '2) \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0641\u064a \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u061f'));
+    var o2 = el('div', 'sz-eth-opts');
+    Q2.forEach(function (t, i) { var b = el('button', 'sz-eth-opt', t); b.type = 'button'; b.addEventListener('click', function () { pick2 = i; Array.prototype.forEach.call(o2.children, function (c, j) { c.classList.toggle('is-on', j === i); }); sync(); }); o2.appendChild(b); });
+    form.appendChild(o2);
+    var ta = document.createElement('textarea');
+    ta.className = 'sz-eth-ta'; ta.setAttribute('maxlength', '300');
+    ta.setAttribute('placeholder', '\u0643\u0644\u0627\u0645 \u0632\u064a\u0627\u062f\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a) \u2014 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u060c \u0623\u0648 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u060c \u0623\u0648 \u062d\u0627\u062c\u0629 \u0646\u0642\u0635\u0627\u0643.');
+    form.appendChild(ta);
+    var row = el('div', 'sz-eth-row');
+    var send = el('button', 'sz-eth-send', '\u0627\u0628\u0639\u062a \u0631\u0623\u064a\u0643'); send.type = 'button'; send.disabled = true;
+    var msg = el('div', 'sz-eth-msg');
+    row.appendChild(send); row.appendChild(msg);
+    form.appendChild(row);
+    function sync() { send.disabled = !(pick1 >= 0 && pick2 >= 0); }
+    if (ls(DONE)) { card.classList.add('is-done'); }
+
+    var busy = false;
+    send.addEventListener('click', function () {
+      if (busy || pick1 < 0 || pick2 < 0) return;
+      var cm = (ta.value || '').replace(/\s+/g, ' ').trim();
+      if (cm && cm.length < 5) { msg.className = 'sz-eth-msg'; msg.textContent = '\u0627\u0644\u062a\u0639\u0644\u064a\u0642 \u064a\u0628\u0642\u0649 ٥ \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0633\u064a\u0628\u0647 \u0641\u0627\u0636\u064a.'; return; }
+      busy = true; send.disabled = true; msg.className = 'sz-eth-msg'; msg.textContent = '';
+      var m = member();
+      fetch(AUTH + '/ethfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: Q1[pick1], q2: Q2[pick2], comment: cm, build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok) { lss(DONE, '1'); card.classList.add('is-done'); return; }
+          busy = false; send.disabled = false; msg.textContent = '\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0644\u062d\u0637\u0629.';
+        })
+        .catch(function () { busy = false; send.disabled = false; msg.textContent = '\u0645\u0641\u064a\u0634 \u0646\u062a \u062f\u0644\u0648\u0642\u062a\u060c \u062c\u0631\u0651\u0628 \u0644\u0645\u0627 \u064a\u0631\u062c\u0639.'; });
+    });
+    return card;
+  }
+
+  function place() {
+    if (cairoDay() !== DAY) { var old0 = document.getElementById('sz-eth-card'); if (old0) old0.remove(); return; }
+    if (ls(HIDE)) { var old1 = document.getElementById('sz-eth-card'); if (old1) old1.remove(); return; }
+    if (document.getElementById('sz-eth-card')) return;
+    var hero = document.querySelector('main.file-card > .cp-hero') || document.querySelector('.cp-hero');
+    var card = build();
+    if (hero && hero.parentElement) { hero.parentElement.insertBefore(card, hero.nextSibling); return; }
+    var main = document.querySelector('main.file-card') || document.querySelector('main');
+    if (main) { main.insertBefore(card, main.firstChild); }
+  }
+  place();
+  try { new MutationObserver(function () { place(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', place);
+})();
+</script>
+
 </body>
 </html>

@@ -110,6 +110,13 @@ button:disabled{opacity:.6}
       <div class="empty hidden" id="fb2Empty">مفيش تقييمات مسجلة.</div>
     </div>
     <div class="card">
+      <h2>فيدباك امتحان الأخلاقيات <span class="note" id="ethMeta"></span></h2>
+      <div id="ethQ1"></div>
+      <div id="ethQ2"></div>
+      <div id="ethBox"></div>
+      <div class="empty hidden" id="ethEmpty">مفيش ردود لسه.</div>
+    </div>
+    <div class="card">
       <h2>اقتراحات الطلاب <span class="note" id="ideasMeta"></span></h2>
       <div id="ideasBox"></div>
       <div class="empty hidden" id="ideasEmpty">مفيش اقتراحات مسجلة.</div>
@@ -192,6 +199,15 @@ button:disabled{opacity:.6}
     var f=d.fb2||{},q=d.ideas||{},fs=Array.isArray(f.items)?f.items.slice(0,50):[],qs=Array.isArray(q.items)?q.items.slice(0,50):[];
     $('fb2Meta').textContent=num(f.count||0)+' رد';$('ideasMeta').textContent=num(q.count||0)+' اقتراح';
     var fb=$('fb2Box');fb.textContent='';fs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.choice||'تقييم'));if(r.comment)textLine(el,'b',String(r.comment));textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));fb.appendChild(el)});$('fb2Empty').classList.toggle('hidden',fs.length>0);
+    var e0=d.ethfb||{},es=Array.isArray(e0.items)?e0.items.slice(0,200):[];
+    $('ethMeta').textContent=num(e0.count||0)+' رد';
+    var c1={},c2={};es.forEach(function(r){c1[r.q1]=(c1[r.q1]||0)+1;c2[r.q2]=(c2[r.q2]||0)+1;});
+    function barsInto(box,order,counts){var b=$(box);b.textContent='';var tot=0;order.forEach(function(k){tot+=counts[k]||0});
+      order.forEach(function(k){var n=counts[k]||0;var row=document.createElement('div');row.className='notice';var pct=tot?Math.round(n*100/tot):0;textLine(row,'t',k+' \u2014 '+num(n)+(tot?(' ('+num(pct)+'\u066a)'):''));var bar=document.createElement('div');bar.style.height='6px';bar.style.borderRadius='99px';bar.style.background='var(--line)';var fill=document.createElement('i');fill.style.display='block';fill.style.height='100%';fill.style.borderRadius='99px';fill.style.background='#1d8a6b';fill.style.width=pct+'%';bar.appendChild(fill);row.appendChild(bar);b.appendChild(row)});}
+    barsInto('ethQ1',['\u0633\u0647\u0644','\u0645\u0639\u0642\u0648\u0644','\u0635\u0639\u0628','\u0635\u0639\u0628 \u062c\u062f\u064b\u0627'],c1);
+    barsInto('ethQ2',['\u0641\u0627\u062f\u0646\u064a','\u0639\u0627\u062f\u064a','\u0645\u0634 \u0641\u0627\u062f\u0646\u064a'],c2);
+    var eb=$('ethBox');eb.textContent='';es.filter(function(r){return r.comment}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'\u0632\u0627\u0626\u0631')+' \u00b7 '+String(r.q1||'')+' \u00b7 '+String(r.q2||''));textLine(el,'b',String(r.comment||''));textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' \u00b7 '));eb.appendChild(el)});
+    $('ethEmpty').classList.toggle('hidden',es.length>0);
     var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
   }
 
