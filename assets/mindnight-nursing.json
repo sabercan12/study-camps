@@ -6,109 +6,280 @@
   {
    "n": 1,
    "title": "Introduction to Nursing",
+   "lec": "محاضرة ١: مقدمة في التمريض",
    "items": [
-    "Nightingale: environment for recovery",
-    "ANA: health protection and optimization",
-    "Henderson: independence as fast as possible",
-    "Holistic: body, mind, social life",
-    "Nightingale School, 1860",
-    "Nutting: first nursing professor, 1907"
+    {
+     "k": "Nightingale: environment for recovery",
+     "x": "التمريض عندها استخدام بيئة المريض عشان تساعده يشفى"
+    },
+    {
+     "k": "ANA: health protection and optimization",
+     "x": "حماية وتعزيز وتحسين الصحة والقدرات، مع المناصرة"
+    },
+    {
+     "k": "Henderson: independence as fast as possible",
+     "x": "مساعدة الفرد في الأنشطة اللي يعملها بنفسه لو عنده القوة أو المعرفة"
+    },
+    {
+     "k": "Holistic: body, mind, social life",
+     "x": "الإنسان كله: جسم ونفس وحياة اجتماعية، مش عضو لوحده"
+    },
+    {
+     "k": "Nightingale School, 1860",
+     "x": "أول مدرسة تمريض نظامية في مستشفى سانت توماس بلندن"
+    },
+    {
+     "k": "Nutting: first nursing professor, 1907",
+     "x": "أول أستاذة تمريض في جامعة كولومبيا وطالبت بدعم مالي للتعليم"
+    }
    ]
   },
   {
    "n": 2,
-   "title": "Human Needs",
+   "title": "Asepsis and Infection Control",
+   "lec": "محاضرة ٢: العقامة ومكافحة العدوى",
    "items": [
-    "Maslow: five categories of needs",
-    "Physiological, safety, love, esteem, self-actualization",
-    "Basic → psychological → self-fulfilment",
-    "Primary needs sustain life",
-    "Secondary needs give quality to life",
-    "Universal, interrelated, individualized, dynamic"
+    {
+     "k": "Asepsis: absence of pathogens",
+     "x": "خلو المكان من الميكروبات الممرضة"
+    },
+    {
+     "k": "Medical asepsis: reduce spread",
+     "x": "التقنية النظيفة: تقلل عدد الميكروبات وتمنع انتشارها"
+    },
+    {
+     "k": "Surgical asepsis: eliminates all spores",
+     "x": "التقنية المعقّمة: تشيل كل الميكروبات والجراثيم"
+    },
+    {
+     "k": "Nosocomial: after 48 hours",
+     "x": "عدوى المستشفيات تظهر بعد أكتر من ٤٨ ساعة من الدخول"
+    },
+    {
+     "k": "Six links: agent → reservoir → exit → transmission → entry → host",
+     "x": "سلسلة العدوى، وكسر حلقة واحدة بيوقف الانتقال"
+    },
+    {
+     "k": "Cleaning → disinfection → sterilization",
+     "x": "تلات درجات: تنظيف ثم تطهير ثم تعقيم"
+    }
    ]
   },
   {
    "n": 3,
-   "title": "Asepsis and Infection Control",
+   "title": "Vital Signs",
+   "lec": "محاضرة ٣: العلامات الحيوية",
    "items": [
-    "Asepsis: absence of pathogens",
-    "Medical asepsis: reduce spread",
-    "Surgical asepsis: eliminates all spores",
-    "Nosocomial: after 48 hours",
-    "Six links: agent → reservoir → exit → transmission → entry → host",
-    "Cleaning → disinfection → sterilization"
+    {
+     "k": "Temperature, pulse, respiration, BP, pain, oxygen",
+     "x": "الست علامات: الحرارة والنبض والتنفس والضغط والألم وتشبع الأكسجين"
+    },
+    {
+     "k": "36.5–37.5 °C normal",
+     "x": "مدى الحرارة الطبيعية للبالغ = ٩٦.٦–١٠٠.٤ فهرنهايت"
+    },
+    {
+     "k": "Pulse 60–100, respirations 12–20",
+     "x": "النبض الطبيعي ٦٠–١٠٠ والتنفس ١٢–٢٠ في الدقيقة"
+    },
+    {
+     "k": "Heat loss: radiation, conduction, convection, evaporation",
+     "x": "أربع طرق لفقد الحرارة، والإشعاع بيغطي ٨٥٪ من سطح الجسم"
+    },
+    {
+     "k": "38.5 °C: moderate fever",
+     "x": "٣٨.٥ درجة تعتبر حمى متوسطة"
+    },
+    {
+     "k": "Hypothermia: 35 °C",
+     "x": "٣٥ درجة أو أقل انخفاض حرارة الجسم"
+    }
    ]
   },
   {
    "n": 4,
-   "title": "Communication in Nursing",
+   "title": "Human Needs",
+   "lec": "محاضرة ٤: الاحتياجات الأساسية وتطبيقها",
    "items": [
-    "Communication: interaction, learned skill",
-    "Nonverbal has more impact",
-    "The eyes carry most information",
-    "Levels: interpersonal, intrapersonal, mass",
-    "Sender → message → channel → receptor → feedback",
-    "Personal space: distance matters"
+    {
+     "k": "Maslow: five categories of needs",
+     "x": "ماسلو رتّب احتياجات الإنسان في خمس مستويات"
+    },
+    {
+     "k": "Physiological, safety, love, esteem, self-actualization",
+     "x": "فسيولوجية، أمان، حب وانتماء، تقدير، تحقيق الذات"
+    },
+    {
+     "k": "Basic → psychological → self-fulfilment",
+     "x": "تلات مجموعات: أساسية ونفسية وتحقيق الذات"
+    },
+    {
+     "k": "Primary needs sustain life",
+     "x": "الاحتياجات الأولية لازم تتحقق عشان الحياة تستمر"
+    },
+    {
+     "k": "Secondary needs give quality to life",
+     "x": "الثانوية بتدي جودة للحياة مش بقاء"
+    },
+    {
+     "k": "Universal, interrelated, individualized, dynamic",
+     "x": "خصائص الاحتياجات: عالمية ومترابطة وفردية ومتغيرة"
+    }
    ]
   },
   {
    "n": 5,
-   "title": "Documentation and Reporting",
+   "title": "The Nursing Process",
+   "lec": "محاضرة ٥: العملية التمريضية",
    "items": [
-    "Documentation: written evidence of care",
-    "Reporting: verbal handover of data",
-    "Medical record: legal document",
-    "Error: single line, date, time, sign",
-    "Permanent black ink",
-    "Chart right after administration"
+    {
+     "k": "Deliberate problem-solving approach",
+     "x": "أسلوب منظم لحل مشكلات المريض التمريضية"
+    },
+    {
+     "k": "Assessment → diagnosis → outcomes → planning → implementation → evaluation",
+     "x": "الست مكونات بالترتيب، وبتتنفذ في خمس خطوات"
+    },
+    {
+     "k": "Cyclic and dynamic",
+     "x": "العملية دايرة: التقييم بيرجع يغذي الخطة من أول وجديد"
+    },
+    {
+     "k": "Four types of assessment",
+     "x": "أولي عند الدخول، موجّه لمشكلة، طارئ، ومتأخر للمقارنة"
+    },
+    {
+     "k": "Subjective data: symptoms",
+     "x": "اللي المريض بيحكيه: إحساسه وألمه وقيمه"
+    },
+    {
+     "k": "Objective data: signs",
+     "x": "اللي الممرض بيشوفه أو يسمعه أو يقيسه"
+    }
    ]
   },
   {
    "n": 6,
-   "title": "Health and Wellness",
+   "title": "Communication in Nursing",
+   "lec": "محاضرة ٦: التواصل في التمريض",
    "items": [
-    "Health: absence of disease (traditional)",
-    "WHO: complete physical, mental, social wellbeing",
-    "Wellness: dynamic process",
-    "Seven dimensions of wellness",
-    "Internal factors: biologic dimension",
-    "External factors: culture and values"
+    {
+     "k": "Communication: interaction, learned skill",
+     "x": "تفاعل بين طرفين لتبادل معلومات ومعرفة واتجاهات"
+    },
+    {
+     "k": "Nonverbal has more impact",
+     "x": "لغة الجسم وتعبير الوجه تأثيرهم أكبر من الكلام"
+    },
+    {
+     "k": "The eyes carry most information",
+     "x": "العين أكتر حاجة بتنقل المشاعر والصدق"
+    },
+    {
+     "k": "Levels: interpersonal, intrapersonal, mass",
+     "x": "بين الأشخاص، داخل الشخص، وجماهيري"
+    },
+    {
+     "k": "Sender → message → channel → receptor → feedback",
+     "x": "عناصر عملية التواصل الخمسة"
+    },
+    {
+     "k": "Personal space: distance matters",
+     "x": "المسافة بين الممرض والمريض جزء من الرسالة"
+    }
    ]
   },
   {
    "n": 7,
-   "title": "Pain Assessment and Management",
+   "title": "Documentation and Reporting",
+   "lec": "محاضرة ٧: التوثيق والتقارير",
    "items": [
-    "Pain: the fifth vital sign",
-    "Self-report: most reliable indicator",
-    "Nociceptive vs neuropathic",
-    "Phantom limb: neuropathic pain",
-    "Acute: short, sympathetic response",
-    "Chronic: 6 months or longer"
+    {
+     "k": "Documentation: written evidence of care",
+     "x": "التوثيق دليل مكتوب على الرعاية واستجابة المريض"
+    },
+    {
+     "k": "Reporting: verbal handover of data",
+     "x": "التقرير توصيل نفس البيانات شفهياً في تغيير الوردية"
+    },
+    {
+     "k": "Medical record: legal document",
+     "x": "الملف الطبي مستند قانوني بيحمي المريض والمؤسسة والممارس"
+    },
+    {
+     "k": "Error: single line, date, time, sign",
+     "x": "تصحيح الخطأ بخط واحد مع التاريخ والوقت والتوقيع"
+    },
+    {
+     "k": "Permanent black ink",
+     "x": "حبر أسود ثابت، وممنوع التصحيح السائل أو تغيير مدخل غيرك"
+    },
+    {
+     "k": "Chart right after care",
+     "x": "التوثيق بعد الرعاية على طول، والملاحظة تسبق تقرير الحادث"
+    }
    ]
   },
   {
    "n": 8,
-   "title": "The Nursing Process",
+   "title": "Pain Assessment and Management",
+   "lec": "محاضرة ٨: تقييم الألم وإدارته",
    "items": [
-    "Deliberate problem-solving approach",
-    "Assessment → diagnosis → outcomes → planning → implementation → evaluation",
-    "Cyclic and dynamic",
-    "Four types of assessment",
-    "Subjective data: symptoms",
-    "Objective data: signs"
+    {
+     "k": "Pain: the fifth vital sign",
+     "x": "الألم علامة حيوية لازم تتقيّم مع الحرارة والنبض والتنفس والضغط"
+    },
+    {
+     "k": "Self-report: most reliable indicator",
+     "x": "كلام المريض عن ألمه أدق مؤشر، مش نوع العملية"
+    },
+    {
+     "k": "Nociceptive vs neuropathic",
+     "x": "ألم من تلف نسيجي مقابل ألم من تلف في مسارات الأعصاب"
+    },
+    {
+     "k": "Phantom limb: neuropathic pain",
+     "x": "ألم الطرف المقطوع مثال على الألم العصبي"
+    },
+    {
+     "k": "Acute: short, sympathetic response",
+     "x": "حاد: ييجي بسرعة ومعاه ارتفاع نبض وضغط وتعرق"
+    },
+    {
+     "k": "Chronic: 6 months or longer",
+     "x": "مزمن: يستمر ٦ شهور أو أكتر ومعاه اكتئاب واضطراب نوم"
+    }
    ]
   },
   {
    "n": 9,
-   "title": "Vital Signs",
+   "title": "Health and Wellness",
+   "lec": "محاضرة ٩: الصحة والعافية",
    "items": [
-    "Temperature, pulse, respiration, BP, pain, oxygen",
-    "36.5–37.5 °C normal",
-    "Pulse 60–100, respirations 12–20",
-    "Heat loss: radiation, conduction, convection, evaporation",
-    "38.5 °C: moderate fever",
-    "Hypothermia: 35 °C"
+    {
+     "k": "Health: absence of disease (traditional)",
+     "x": "التعريف التقليدي: الصحة هي مجرد غياب المرض"
+    },
+    {
+     "k": "WHO: complete physical, mental, social wellbeing",
+     "x": "تعريف منظمة الصحة: اكتمال بدني ونفسي واجتماعي"
+    },
+    {
+     "k": "Wellness: dynamic process",
+     "x": "العافية عملية متغيرة: السليم فيه درجة مرض والمريض فيه درجة عافية"
+    },
+    {
+     "k": "Seven dimensions of wellness",
+     "x": "بدني واجتماعي وانفعالي وذهني وروحي ومهني وبيئي"
+    },
+    {
+     "k": "Internal factors: biologic dimension",
+     "x": "عوامل داخلية زي السن والحالة البيولوجية والانفعالات"
+    },
+    {
+     "k": "External factors: culture and values",
+     "x": "عوامل خارجية زي الثقافة والقيم والأسرة والوضع الاقتصادي"
+    }
    ]
   }
  ]
