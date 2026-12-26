@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v719';
+        var SZ_BUILD = 'camps-v720';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -3064,6 +3064,14 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   .sz-bell-img{display:block;width:100%;max-width:100%;max-height:360px;object-fit:contain;margin:8px 0 2px;border-radius:12px;border:1px solid #cfe5da;background:#f4fbf7}
   .sz-bell-b{font-size:13.5px;line-height:1.85;color:#15352c;white-space:pre-wrap}
   .sz-bell-empty{color:#4a6572;font-size:13.5px;text-align:center;padding:24px 10px}
+  /* الإعجاب: قلب صغير تحت نص التنبيه، مش بارز أكتر من النص */
+  .sz-bell-like{display:flex;align-items:center;gap:6px;margin-top:9px}
+  .sz-bell-lk{display:inline-flex;align-items:center;gap:5px;border:1px solid #d7e9df;background:#f7fbf9;color:#4a6572;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;line-height:1.2;cursor:pointer}
+  .sz-bell-lk .sz-bell-lk-ic{font-size:14px;line-height:1}
+  .sz-bell-lk .sz-bell-lk-n{font-weight:700;font-variant-numeric:tabular-nums}
+  .sz-bell-lk.is-on{border-color:#ecc0bb;background:#fff6f5;color:#b8382a}
+  .sz-bell-lk.is-on .sz-bell-lk-ic{color:#e0402b}
+  .sz-bell-lk:disabled{opacity:.65;cursor:default}
   /* الوضع الليلي: كروت التنبيهات كلها — العنوان والنص والتاريخ — على خلفية غامقة مقروءة */
   html[data-sz-theme="dark"] .sz-bell-t{color:#e8f5ee!important}
   html[data-sz-theme="dark"] .sz-bell-b{color:#d9ede2!important}
@@ -3071,6 +3079,9 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   html[data-sz-theme="dark"] .sz-bell-empty{color:#a6c3b6!important}
   html[data-sz-theme="dark"] .sz-bell-item.is-new{border-color:#3fbf85!important;box-shadow:0 0 0 1px #3fbf8540!important}
   html[data-sz-theme="dark"] .sz-bell-img{background:#0b1712!important;border-color:#24463a!important}
+  html[data-sz-theme="dark"] .sz-bell-lk{background:#0f1f19!important;border-color:#24463a!important;color:#a6c3b6!important}
+  html[data-sz-theme="dark"] .sz-bell-lk.is-on{background:#2a1614!important;border-color:#7a3b34!important;color:#ffb3a8!important}
+  html[data-sz-theme="dark"] .sz-bell-lk.is-on .sz-bell-lk-ic{color:#ff7a66}
   html[data-sz-theme="dark"] .sz-fb-who{color:#a6c3b6!important}
   html[data-sz-theme="dark"] .sz-fb-msg{color:#ff9d94!important}
   html[data-sz-theme="dark"] .sz-fb-msg.is-ok{color:#8fe0b4!important}
@@ -3595,6 +3606,70 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
     function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    /* ===== الإعجاب بالتنبيهات: قلب + عدد، محفوظ على السيرفر ===== */
+    var LIKE_API = 'https://camps-auth.sabercamps-auth.workers.dev';
+    var LIKES = 'camps3.likes.v1';
+    function ldevId() {
+      var k = 'camps3.devid2.v1', v = ls(k);
+      if (!v) {
+        v = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID()
+          : ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+        lss(k, v);
+      }
+      return String(v).slice(0, 64);
+    }
+    function likesCache() { try { var o = JSON.parse(ls(LIKES) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+    function saveLikes(o) { lss(LIKES, JSON.stringify(o)); }
+    function paintLike(btn, n, liked) {
+      if (!btn) return;
+      var ic = btn.querySelector('.sz-bell-lk-ic'), cn = btn.querySelector('.sz-bell-lk-n');
+      if (ic) ic.textContent = liked ? '\u2665' : '\u2661';
+      if (cn) cn.textContent = arNum(n || 0);
+      if (liked) btn.classList.add('is-on'); else btn.classList.remove('is-on');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    }
+    function bindLike(btn, id) {
+      btn.addEventListener('click', function () {
+        if (btn._busy) return;
+        var c = likesCache(), cur = c[id] || { n: 0, liked: false };
+        var next = !cur.liked;
+        var nn = Math.max(0, (cur.n || 0) + (next ? 1 : -1));
+        paintLike(btn, nn, next);
+        btn._busy = true; btn.disabled = true;
+        var cc0 = likesCache(); cc0[id] = { n: nn, liked: next }; saveLikes(cc0);
+        fetch(LIKE_API + '/like', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, device: ldevId(), on: next }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw new Error('bad');
+            var cc = likesCache(); cc[id] = { n: j.n || 0, liked: !!j.liked }; saveLikes(cc);
+            paintLike(btn, j.n || 0, !!j.liked);
+          })
+          .catch(function () {
+            var cc = likesCache(); cc[id] = cur; saveLikes(cc);
+            paintLike(btn, cur.n || 0, !!cur.liked);
+          })
+          .then(function () { btn._busy = false; btn.disabled = false; });
+      });
+    }
+    function loadLikes(ids, map) {
+      if (!ids.length) return;
+      fetch(LIKE_API + '/likes', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids, device: ldevId() }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok || !j.counts) return;
+          var c = likesCache();
+          ids.forEach(function (id) {
+            var st = j.counts[id];
+            if (!st) return;
+            c[id] = { n: st.n || 0, liked: !!st.mine };
+            var b = map[id];
+            if (b && !b._busy) paintLike(b, st.n || 0, !!st.mine);
+          });
+          saveLikes(c);
+        })
+        .catch(function () {});
+    }
     function arNum(n) { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n); }
     function tsOf(n) { var t = Date.parse(n.date || ''); return isNaN(t) ? 0 : t; }
     function fmtDate(n) {
@@ -3659,6 +3734,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         e.textContent = 'مفيش تنبيهات دلوقتي.';
         body.appendChild(e);
       }
+      var likeMap = {}, likeIds = [];
       list.forEach(function (n) {
         var it = document.createElement('div');
         it.className = 'sz-bell-item' + (tsOf(n) > seenTs ? ' is-new' : '');
@@ -3690,8 +3766,33 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           b.textContent = n.body;
           it.appendChild(b);
         }
+        if (n.id) {
+          var lrow = document.createElement('div');
+          lrow.className = 'sz-bell-like';
+          var lbtn = document.createElement('button');
+          lbtn.type = 'button';
+          lbtn.className = 'sz-bell-lk';
+          lbtn.setAttribute('data-lid', n.id);
+          lbtn.setAttribute('aria-label', '\u0625\u0639\u062c\u0627\u0628');
+          var lic = document.createElement('span');
+          lic.className = 'sz-bell-lk-ic';
+          lic.textContent = '\u2661';
+          var lcnt = document.createElement('span');
+          lcnt.className = 'sz-bell-lk-n';
+          lcnt.textContent = '0';
+          lbtn.appendChild(lic);
+          lbtn.appendChild(lcnt);
+          lrow.appendChild(lbtn);
+          it.appendChild(lrow);
+          var cst = likesCache()[n.id];
+          paintLike(lbtn, cst ? (cst.n || 0) : 0, cst ? !!cst.liked : false);
+          bindLike(lbtn, n.id);
+          likeMap[n.id] = lbtn;
+          likeIds.push(n.id);
+        }
         body.appendChild(it);
       });
+      loadLikes(likeIds, likeMap);
       body.scrollTop = 0;
       p.classList.add('is-open');
       try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
