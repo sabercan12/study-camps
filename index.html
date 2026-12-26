@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v743';
+        var SZ_BUILD = 'camps-v744';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2393,7 +2393,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             var note = el('div', 'sz-q-na');
             note.setAttribute('dir', 'rtl');
             if (q.ans) {
-              note.appendChild(el('div', null, q.kw ? 'كلمات مفتاحية:' : 'الإجابة النموذجية:'));
+              note.appendChild(el('div', null, q.al ? q.al + ':' : (q.kw ? 'كلمات مفتاحية:' : 'الإجابة النموذجية:')));
               var ansBody = el('div', null, q.ans);
               ansBody.setAttribute('dir', 'ltr');
               ansBody.style.textAlign = 'left';
