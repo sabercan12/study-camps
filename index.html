@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v723';
+        var SZ_BUILD = 'camps-v724';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6660,7 +6660,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         msg.textContent = '';
         fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:code||undefined,build:BUILD,device_type:device()})})
         .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
-        .then(function(result){busy=false;send.disabled=false;var j=result.data;if(j&&j.ok){msg.className='sz-sug-msg is-ok';msg.textContent='وصل اقتراحك، شكرًا.';ta.value='';return}msg.className='sz-sug-msg is-err';msg.textContent=(result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
+        .then(function(result){busy=false;send.disabled=false;var j=result.data;if(j&&j.ok){msg.className='sz-sug-msg is-ok';msg.textContent='وصل اقتراحك، شكرًا.';ta.value='';return}msg.className='sz-sug-msg is-err';msg.textContent='حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
         .catch(function(){busy=false;send.disabled=false;msg.className='sz-sug-msg is-err';msg.textContent='مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.'});
       });
       setTimeout(function () { try { ta.focus(); } catch (e) {} }, 120);
