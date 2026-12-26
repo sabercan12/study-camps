@@ -147,7 +147,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   function render(){
     var box=document.getElementById('steps'); box.innerHTML='';
     var t=ticks(), done=0;
-    var dmap=rd('camps2.done.v1',{});
+    var dmap=rd('sz.qbank.done.v1',{});
     BLOCKS.forEach(function(b){
       var aon=false;
       if(b.autoIds&&b.autoIds.length){ aon=b.autoIds.every(function(n){ return !!dmap[b.dp+n]; }); }
