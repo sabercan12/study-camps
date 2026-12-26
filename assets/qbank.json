@@ -26698,7 +26698,8 @@
      "lec": 1,
      "t": "Define nursing and discuss the major themes common to nursing definitions.",
      "ans": "• Nursing — التمريض\n• Multidimensional profession — مهنة متعددة الأبعاد\n• Standards of care + standards of professional performance — معايير الرعاية والأداء\n• Client = individual / family / community — العميل\n• Health promotion, maintenance, restoration — تعزيز/حفظ/استعادة الصحة\n• Nightingale — environment — البيئة\n• ANA — health and abilities — الصحة والقدرات\n• Henderson — independence — الاستقلال\n• Advocacy — المناصرة\n• محاضرة ١",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 236,
@@ -26706,7 +26707,8 @@
      "lec": 1,
      "t": "Describe the major professional roles and responsibilities of the nurse.",
      "ans": "• Caregiver — مقدم رعاية\n• Educator — معلّم\n• Advocate — مناصر الحقوق\n• Counselor — مرشد\n• Leader / Manager — قائد ومدير\n• Researcher — باحث\n• Change agent — عامل تغيير\n• Four areas: promote, prevent, restore, care of dying — مجالات الممارسة\n• Accountability — مساءلة\n• محاضرة ١",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 237,
@@ -26714,7 +26716,8 @@
      "lec": 4,
      "t": "Explain the five levels of Maslow's hierarchy of human needs and give one nursing example for each level.",
      "ans": "• 1 Physiological — oxygenation, feeding, elimination, sleep, temperature — فسيولوجية\n• 2 Safety — hand hygiene, sterile dressing, night light — أمان\n• 3 Love & belonging — family contact, supportive talk — حب وانتماء\n• 4 Esteem — privacy, decisions, independence — تقدير الذات\n• 5 Self-actualization — realistic goals — تحقيق الذات\n• Order rule: air and pain first — الترتيب\n• محاضرة ٤",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 238,
@@ -26722,7 +26725,8 @@
      "lec": 2,
      "t": "Define infection and explain the six links in the chain of infection.",
      "ans": "• Infection — invasion + multiplication — العدوى\n• 1 Infectious agent — العامل المعدي\n• 2 Reservoir — المستودع\n• 3 Portal of exit — مخرج الميكروب\n• 4 Mode of transmission — contact / droplet / airborne / vehicle\n• 5 Portal of entry — مدخل الميكروب\n• 6 Susceptible host — المضيف القابل للإصابة\n• Break one link → stops — كسر حلقة\n• محاضرة ٢",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 239,
@@ -26730,7 +26734,8 @@
      "lec": 2,
      "t": "Describe the normal body defenses against infection.",
      "ans": "• Skin + mucous membranes — الجلد والأغشية\n• Cilia + cough reflex — الأهداب والكحة\n• Gastric acid — حمض المعدة\n• Normal flora — الفلورا الطبيعية\n• Inflammatory response — الالتهاب\n• Immune response — المناعة\n• Acquired immunity — مناعة مكتسبة\n• تفصيل القايمة مش في المحاضرة\n• محاضرة ٢",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 240,
@@ -26738,7 +26743,8 @@
      "lec": 2,
      "t": "Explain universal precautions and discuss the importance of hand hygiene and personal protective equipment.",
      "ans": "• Standard / universal precautions — each patient — احتياطات قياسية\n• Hand hygiene — رقم ١\n• PPE — gloves, gown, mask, goggles — الواقيات\n• Respiratory hygiene — نظافة تنفسية\n• Safe injection — حقن آمن\n• Sharps: no recap / no bend / no break — الأدوات الحادة\n• Environmental control — نظافة البيئة\n• Gloves ≠ hand hygiene — القفاز مش بديل\n• محاضرة ٢",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 241,
@@ -26746,7 +26752,8 @@
      "lec": 3,
      "t": "Define vital signs and discuss the purposes of measuring them.",
      "ans": "• Vital signs — objective measurements — قياسات موضوعية\n• Six: temperature, pulse, respiration, BP, pain, SpO2\n• First step for any clinical decision — أول خطوة للقرار\n• Baseline on admission — خط الأساس\n• Early change detection — كشف التغير\n• Monitor treatment + drugs — متابعة العلاج\n• When: admission, before/after surgery, around blood and drugs, condition change\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 242,
@@ -26754,7 +26761,8 @@
      "lec": 3,
      "t": "State the acceptable adult ranges for temperature, pulse, respiration, and blood pressure as presented in the course material.",
      "ans": "• Temperature 36.5–37.5 °C — 96.6–100.4 °F\n• Pulse 60–100 /min\n• Respiration 12–20 /min\n• BP average 120/80 (±20/15)\n• Hypertension >140/90\n• Bradycardia <60 · Bradypnea <12\n• Tachycardia >100 · Tachypnea >20\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 243,
@@ -26762,7 +26770,8 @@
      "lec": 3,
      "t": "Explain the factors that affect body temperature and describe nursing considerations during temperature assessment.",
      "ans": "• Temperature = heat produced − heat lost\n• Hypothalamus: anterior = loss, posterior = production\n• Age, hormones, stress, exercise, environment\n• Lowest 1.00–4.00 am — أقل حرارة\n• Loss: radiation, conduction, convection, evaporation\n• 85% of surface radiates heat\n• Same site + same time — نفس المكان والوقت\n• Know baseline — خط الأساس\n• Document site + value — التوثيق\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 244,
@@ -26770,7 +26779,8 @@
      "lec": 3,
      "t": "Describe the assessment of pulse, including rate, rhythm, strength, and equality.",
      "ans": "• Rate 60–100 — المعدل\n• Rhythm regular / irregular — الانتظام\n• Volume strong / weak / thready — القوة\n• Vessel wall condition — جدار الوعاء\n• Equality both sides — التساوي\n• 9 sites — radial, brachial, carotid, femoral…\n• Stroke volume 60–70 ml\n• Cardiac output = rate × stroke volume\n• Digitalis ↓ · Epinephrine ↑\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 245,
@@ -26778,7 +26788,8 @@
      "lec": 3,
      "t": "Explain the mechanics of respiration and discuss factors that may affect respiratory rate and depth.",
      "ans": "• Ventilation — gases in and out — التهوية\n• Diffusion — alveoli ↔ RBC — الانتشار\n• Perfusion — blood flow — التروية\n• Rate 12–20; bradypnea <12 · tachypnea >20\n• Observe rate, depth, rhythm, character\n• Factors: exercise, pain, stress, temperature, drugs, position\n• قايمة عوامل التنفس التفصيلية مش في المحاضرة\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 246,
@@ -26786,7 +26797,8 @@
      "lec": 3,
      "t": "Differentiate between systolic pressure, diastolic pressure, and pulse pressure.",
      "ans": "• Systolic — ventricles contract — الانقباضي\n• Diastolic — ventricles relax — الانبساطي\n• Pulse pressure = systolic − diastolic ≈ 40\n• Average normal 120/80\n• Hypertension >140/90\n• BP factors: age, stress, gender, drugs, smoking, obesity, family history\n• محاضرة ٣",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 247,
@@ -26794,7 +26806,8 @@
      "lec": 5,
      "t": "Define the nursing process and discuss its major characteristics and advantages.",
      "ans": "• Nursing process — deliberate problem-solving approach — أسلوب منظم\n• 6 components: assessment, diagnosis, outcome identification, planning, implementation, evaluation\n• Characteristics: systematic, dynamic, interpersonal, goal-directed, universal\n• Advantages: organizes care, individualized, continuity, measurable outcomes\n• محاضرة ٥",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 248,
@@ -26802,7 +26815,8 @@
      "lec": 5,
      "t": "Explain the assessment phase of the nursing process and differentiate between subjective and objective data.",
      "ans": "• Assessment — systematic data collection\n• Collect → organize → validate → document\n• Types: initial, problem-focused, emergency, time-lapsed\n• Techniques: inspection, palpation, percussion, auscultation\n• Subjective — sensations, feelings, values — ذاتية\n• Objective — seen, heard, felt, measured — موضوعية\n• محاضرة ٥",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 249,
@@ -26810,7 +26824,8 @@
      "lec": 5,
      "t": "Differentiate between actual and risk nursing diagnoses and identify their main components.",
      "ans": "• Nursing diagnosis — clinical judgment on response\n• Components: problem + etiology + defining characteristics\n• Actual — signs and symptoms now — فعلي\n• Risk — risk factors only, no signs — خطر\n• ≠ medical diagnosis (the disease)\n• محاضرة ٥",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 250,
@@ -26818,7 +26833,8 @@
      "lec": 5,
      "t": "Explain implementation and evaluation and describe how evaluation guides further nursing care.",
      "ans": "• Implementation — carry out interventions — التنفيذ\n• Evaluation — response + expected outcomes — التقييم\n• Met / partially met / not met\n• Met → stop or revise · Partial → adjust · Not met → reassess + re-diagnose\n• Loop back to assessment\n• محاضرة ٥",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 251,
@@ -26826,7 +26842,8 @@
      "lec": 6,
      "t": "Define communication and discuss verbal, nonverbal, interpersonal, intrapersonal, and public communication.",
      "ans": "• Communication — interaction to exchange information — التواصل\n• Verbal — words — لفظي\n• Nonverbal — body language, eyes, face, gestures, distance (more impact)\n• Intrapersonal — self-talk — داخل الشخص\n• Interpersonal — between two or a small group\n• Public / mass — TV, radio, internet — جماهيري\n• محاضرة ٦",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 252,
@@ -26834,7 +26851,8 @@
      "lec": 6,
      "t": "Describe the elements of the communication process and the factors that influence effective communication.",
      "ans": "• Sender — المرسل\n• Message — الرسالة\n• Channel — القناة\n• Receiver — المستقبل\n• Feedback — التغذية الراجعة\n• Distance — المسافة\n• Factors: nonverbal impact, clarity, environment, anxiety, medical language, trust\n• محاضرة ٦",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 253,
@@ -26842,7 +26860,8 @@
      "lec": 6,
      "t": "Discuss common communication barriers and explain how nurses can promote therapeutic communication.",
      "ans": "• Failure to listen — عدم الإنصات\n• Poor verbal + body language\n• False interpretation of the message\n• Nurse needs before client needs\n• Defensive / denial\n• Medical language — لغة طبية\n• Changing topics\n• False reassurance — طمأنينة كاذبة\n• Telling the patient what to do\n• Improper questioning\n• Patient fear / anxiety / stress\n• Break of confidence\n• Environmental distractors\n• Promote: listen, simple words, truthful reassurance, open questions, keep confidence\n• محاضرة ٦",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 254,
@@ -26850,7 +26869,8 @@
      "lec": 7,
      "t": "Describe the purposes and principles of nursing documentation and explain the main types of nursing records.",
      "ans": "• Written evidence — دليل مكتوب\n• Continuity of care — استمرارية الرعاية\n• Compliance — معايير واعتماد\n• Resource — review, audit, research\n• Legal record — سجل قانوني\n• ASAP · date + time · sign · black ink\n• Error: single line + date + time + sign\n• Never change another entry · legible · no spaces\n• Records: Kardex, flow sheets, progress notes, discharge summary\n• Reports: summary, walking rounds, telephone, incident\n• محاضرة ٧",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 255,
@@ -26858,7 +26878,8 @@
      "lec": 8,
      "t": "Define pain and discuss pain assessment using PQRST, common assessment scales, and pharmacological and non-pharmacological management.",
      "ans": "• Pain — unpleasant sensory and emotional experience\n• 5th vital sign — العلامة الحيوية الخامسة\n• Self-report most reliable — كلام المريض\n• PQRST: precipitating, quality, region, severity, timing\n• NRS 0–10: 1–3 mild, 4–6 moderate, 7–10 severe\n• VAS · Wong-Baker faces ≥3 years · behavioural scale for infants\n• Pharm: nonopioid, opioid, adjuvant\n• Non-pharm: comfort, position, heat/cold, relaxation, distraction\n• محاضرة ٨",
-     "lab": 1
+     "lab": 1,
+     "kw": 1
     },
     {
      "n": 256,
