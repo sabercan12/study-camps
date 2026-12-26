@@ -7060,20 +7060,20 @@
        },
        {
         "ref": 182,
-        "t": "Organisms that require a complete absence of oxygen to grow are called:",
+        "t": "The theory of spontaneous generation was claimed by:",
         "o": [
-         "Obligate anaerobes",
-         "Micro-aerophiles",
-         "Obligate aerobes",
-         "Facultative anaerobes"
+         "Aristotle",
+         "Louis Pasteur",
+         "Robert Koch",
+         "Joseph Lister"
         ],
         "a": 0,
-        "why": "ليه صح: اللي محتاجة غياب كامل ل كسجين = obligate anaerobes زي Clostridium. ليه الباقي غلط: • B: micro-aerophiles عايزة أكسجين قليل • C: obligate aerobes عايزة أكسجين • D: facultative بتعيش في التنين",
+        "why": "محاضرة ١: نظرية التوليد الذاتي (spontaneous generation) قال بيها أرسطو، ومعناها إن الكائنات الحية بتتولد من مواد غير حية.",
         "wo": [
-         "",
-         "الميكرو-إيروفيل تحتاج أكسجين قليل.",
-         "الهوائية الإجبارية تحتاج أكسجين.",
-         "الاختيارية بتتحمل وجوده."
+         "إجابة صح: أرسطو هو اللي قال النظرية دي.",
+         "باستير أثبت إن الميكروبات بتيجي من ميكروبات موجودة، ومش هو صاحب النظرية.",
+         "كوخ اشتهر بتحديد مسببات الأمراض مش بالنظرية دي.",
+         "ليستر اشتهر بالتطهير الجراحي."
         ]
        },
        {
@@ -7112,110 +7112,110 @@
        },
        {
         "ref": 125,
-        "t": "Which type of immunity acts immediately as the body's first line of defense?",
+        "t": "Spallanzani (1776) is known in microbiology because he:",
         "o": [
-         "Acquired immunity",
-         "Humoral immunity",
-         "Innate immunity",
-         "Adaptive immunity"
+         "Performed experiments that opposed the theory of spontaneous generation",
+         "Discovered the first antibiotic",
+         "Produced the first vaccine against rabies",
+         "Described the structure of DNA"
         ],
-        "a": 2,
-        "why": "ليه صح: Innate immunity هي أول خط دفاع وبتشتغل فورًا (immediately.) ليه الباقي غلط: • A: acquired هي المكتسبة وبتاخد وقت • B: humoral immunity جزء من adaptive • acquired = D: adaptive",
+        "a": 0,
+        "why": "محاضرة ١: سبالانزاني سنة ١٧٧٦ عمل تجارب عارضت نظرية التوليد الذاتي، وكانت من الأسباب اللي دمرت النظرية.",
         "wo": [
-         "المكتسبة بتتأخر بعد التعرض.",
-         "الخلطية جزء من المكتسبة.",
-         "",
-         "التكيفية بتتأخر كمان."
+         "إجابة صح: تجاربه عارضت التوليد الذاتي.",
+         "مكتشف أول مضاد حيوي مش سبالانزاني.",
+         "أول لقاح للسعار مش منسوب ليه.",
+         "وصف تركيب الـ DNA حاجة حديثة جدًا."
         ]
        },
        {
         "ref": 126,
-        "t": "Which of the following is a general characteristic of innate immunity?",
+        "t": "When the glycocalyx is unorganized and loosely attached to the cell wall, it is described as a:",
         "o": [
-         "Present from birth and non-specific",
-         "Specific defense mechanism",
-         "Depends on prior contact with the microorganism",
-         "Highly specific to a single pathogen strain"
+         "Slime layer",
+         "Capsule",
+         "Cell wall",
+         "Endospore"
         ],
         "a": 0,
-        "why": "ليه صح: من صفات innate: موجودة من الو دة، non-specific، ومش محتاجة تعرض سابق للميكروب، وفعالة ضد مدى واسع. ليه الباقي غلط: • B: specific دي صفة adaptive • C: العتماد على تعرض سابق صفة adaptive • D: التخصص لس لة واحدة صفة adaptive",
+        "why": "محاضرة ٢: لو المادة غير منظمة وملتصقة بشكل غير محكم بجدار الخلية تتسمى slime layer، أما لو منظمة وملتصقة بإحكام فتسمى capsule.",
         "wo": [
-         "",
-         "النوعية صفة المكتسبة.",
-         "الاعتماد على تعرض سابق للمكتسبة.",
-         "النوعية لسلالة واحدة مش صفة الطبيعية."
+         "إجابة صح: الوصف ده تعريف الـ slime layer.",
+         "الكبسولة لازم تكون منظمة وملتصقة بإحكام.",
+         "جدار الخلية تركيب مختلف تمامًا.",
+         "الإندوسبور خلية مقاومة داخل البكتيريا."
         ]
        },
        {
         "ref": 127,
-        "t": "Which step of phagocytosis serves as a direct link between innate and acquired immunity?",
+        "t": "One function of the capsule is that it:",
         "o": [
-         "Chemotaxis",
-         "Intracellular killing",
-         "Engulfing by pseudopodia",
-         "Presentation of antigens on the macrophage surface"
+         "Protects the cell against dehydration",
+         "Provides the cell with flagella",
+         "Converts the cell into an endospore",
+         "Makes the cell obligate anaerobe"
         ],
-        "a": 3,
-        "why": "ليه صح: عرض antigens على سطح macrophage هو الخطوة اللي بتربط innate بـ acquired immunity. ليه الباقي غلط: • A: chemotaxis أول خطوة في البلعمة • B: intracellular killing جّوه الخلية • C: engulfing خطوة بلع الميكروب",
+        "a": 0,
+        "why": "محاضرة ٢: من وظائف الكبسولة حماية الخلية من الجفاف (dehydration)، وكمان ممكن تكون مصدر غذاء لما مخزون الطاقة يقل.",
         "wo": [
-         "الانجذاب الكيميائي خطوة أولى مش الوصلة.",
-         "القتل الداخلي خطوة أخيرة.",
-         "الالتقام مش عرض المستضد.",
-         ""
+         "إجابة صح: الحماية من الجفاف مذكورة في وظائف الكبسولة.",
+         "الأسواط تركيب حركي منفصل.",
+         "الإندوسبور عملية تانية خالص.",
+         "الكبسولة ملهاش علاقة بنوع التنفس."
         ]
        },
        {
         "ref": 128,
-        "t": "Where do all cells of the immune system and red blood cells originate?",
+        "t": "Peripheral membrane proteins may function as:",
         "o": [
-         "Thymus gland",
-         "Lymph nodes",
-         "Spleen",
-         "Pluripotent Haemopoietic Stem Cells in bone marrow"
+         "Enzymes or mediators of changes in membrane shape during movement",
+         "Channels through which substances enter and exit the cell",
+         "The main component of the spore coat",
+         "Receptors for bacteriophages only"
         ],
-        "a": 3,
-        "why": "ليه صح: كل خ يا المناعة وكرات الدم الحمراء بتطلع من pluripotent haemopoietic stem cells في نخاع العظم. ليه الباقي غلط: • A: thymus مكان نضوج T cells • B: lymph nodes أعضاء ثانوية • C: spleen عضو ثانوي",
+        "a": 0,
+        "why": "محاضرة ٣: البروتينات المحيطية (peripheral) ممكن تشتغل كإنزيمات أو كوسائط لتغيير شكل الغشاء أثناء الحركة.",
         "wo": [
-         "الثيموس نضوج الخلايا التائية.",
-         "العقد اللمفاوية أعضاء ثانوية.",
-         "الطحال عضو ثانوي.",
-         ""
+         "إجابة صح: دي وظيفة البروتينات المحيطية.",
+         "القنوات دي وظيفة البروتينات المدمجة (integral).",
+         "غلاف الإندوسبور بروتيني مختلف.",
+         "المحاضرة ما ذكرتش مستقبلات للفاجات بس."
         ]
        },
        {
         "ref": 129,
-        "t": "Which progenitor cell type produces phagocytes and other white blood cells (WBCs)?",
+        "t": "A key feature of innate (natural) immunity is that it:",
         "o": [
-         "Common myeloid progenitor",
-         "Common megakaryocyte progenitor",
-         "Common lymphoid progenitor",
-         "Common erythroid progenitor"
+         "Does not require previous contact with the microorganism",
+         "Needs previous exposure to the same antigen",
+         "Is acquired only after vaccination",
+         "Depends on memory cells"
         ],
         "a": 0,
-        "why": "ليه صح: Common myeloid progenitor بيعمل phagocytes وباقي كرات الدم البيضاء (granulocytes and monocytes.) ليه الباقي غلط: • B: megakaryocyte progenitor بيعمل platelets • C: lymphoid progenitor بيعمل lymphocytes • D: erythroid progenitor بيعمل RBCs",
+        "why": "محاضرة ٤: المناعة الطبيعية شغالة من غير تعرض سابق للميكروب، وده اللي بيفرقها عن المناعة المكتسبة.",
         "wo": [
-         "",
-         "الميجاكاريوسيت بيصنع الصفائح.",
-         "الليمفويد بيصنع الليمفاويات.",
-         "الإريثرويد بيصنع كريات الدم الحمراء."
+         "إجابة صح: مفيش حاجة لتعرض سابق.",
+         "التعرض السابق شرط في المناعة المكتسبة.",
+         "التطعيم بيبني مناعة مكتسبة.",
+         "خلايا الذاكرة من مكونات المناعة المكتسبة."
         ]
        },
        {
         "ref": 130,
-        "t": "Which white blood cells are primarily responsible for fighting parasitic infections (worms)?",
+        "t": "The primary immune response takes about how long to develop to a level that significantly kills invading microbes?",
         "o": [
-         "Eosinophils",
-         "Basophils",
-         "Lymphocytes",
-         "Neutrophils"
+         "10-15 days",
+         "1-2 hours",
+         "6 hours",
+         "2-3 years"
         ],
         "a": 0,
-        "why": "ليه صح: Eosinophils هي المسؤولة أساسًا عن مقاومة parasitic infections(الديدان.) ليه الباقي غلط: • B: basophils للـ histamine والحساسية • C: lymphocytes للمناعة التخصصية • D: neutrophils للبلعمة والبكتيريا",
+        "why": "محاضرة ٥: الاستجابة الأولية بتاخد من ١٠ لـ ١٥ يوم لحد ما توصل لمستوى يقتل الميكروب بفاعلية.",
         "wo": [
-         "",
-         "البازوفيلز للتفاعلات التحسسية.",
-         "الليمفاويات للمناعة النوعية.",
-         "النيوتروفيلز للبكتيريا."
+         "إجابة صح: ١٠-١٥ يوم هي المدة المذكورة.",
+         "ساعات قليلة دي سرعة الاستجابة الثانوية.",
+         "٦ ساعات مش المدة المذكورة للاستجابة الأولية.",
+         "سنين مبالغة كبيرة."
         ]
        },
        {
@@ -7237,74 +7237,74 @@
        },
        {
         "ref": 132,
-        "t": "Natural Killer (NK) cells are part of the innate immune system and specialize in killing:",
+        "t": "If 5 antigens stimulate 5 B cells to give 50 cells, these 50 cells are divided into:",
         "o": [
-         "Tumor cells and virus-infected cells",
-         "Red blood cells",
-         "Extracellular bacteria",
-         "Helminths"
+         "25 plasma cells and 25 memory cells",
+         "50 plasma cells",
+         "45 plasma cells and 5 memory cells",
+         "10 plasma cells and 40 memory cells"
         ],
         "a": 0,
-        "why": "ليه صح: NK cells بتقتل tumor cells والخ يا المصابة بالفيروسات (virus-infected cells.) ليه الباقي غلط: • B: RBCs مش هدفها • C: البكتيريا خارج الخ يا بتتعامل معاها الجسام المضادة والبلعمة • D: helminths دي شغل eosinophils",
+        "why": "محاضرة ٥: المثال في المحاضرة: ٥ أنتيجين ← ٥ خلايا B ← ٥٠ خلية (٢٥ بلازمية + ٢٥ ذاكرة)، وخلايا الذاكرة الـ٢٥ بتدي ٢٥٠ خلية.",
         "wo": [
-         "",
-         "كريات الدم الحمراء مش هدفها.",
-         "البكتيريا خارج الخلية للبلعمة.",
-         "الديدان للإيزينوفيلز."
+         "إجابة صح: ٢٥ + ٢٥ زي ما في المحاضرة.",
+         "كلهم بلازمي غلط.",
+         "التوزيع في المحاضرة بالنص.",
+         "الأرقام دي مش موجودة في المحاضرة."
         ]
        },
        {
         "ref": 133,
-        "t": "Which organs are classified as primary lymphoid organs?",
+        "t": "Invasiveness of a microorganism means its ability to:",
         "o": [
-         "Waldeyer's ring and Lymphoid nodules",
-         "Spleen and Lymph nodes",
-         "Bone marrow and Thymus",
-         "Tonsils and Peyer's patches"
+         "Enter host tissue, spread and multiply freely",
+         "Produce toxins only",
+         "Resist phagocytosis only",
+         "Form spores in the host"
         ],
-        "a": 2,
-        "why": "ليه صح: العضاء الليمفاوية الولية (primary) هي bone marrow and thymus، وفيها بيتم إنتاج ونضوج الخ يا. ليه الباقي غلط: • A: Waldeyer's ring and lymphoid nodules أعضاء ثانوية • B: spleen and lymph nodes ثانوية • D: tonsils and Peyer's patches ثانوية",
+        "a": 0,
+        "why": "محاضرة ٦: الـ invasiveness هي قدرة الميكروب يدخل أنسجة العائل وينتشر ويتكاثر بحرية، وأمثلتها الأسواط والكبسولة وإنزيم الهيالورونيداز.",
         "wo": [
-         "حلقة والداير والكتل اللمفاوية أنسجة ثانوية.",
-         "الطحال والعقد أعضاء ثانوية.",
-         "",
-         "اللوز واللطخات أعضاء ثانوية."
+         "إجابة صح: ده تعريف الاختراقية.",
+         "إنتاج السموم ده الـ toxigenicity.",
+         "مقاومة البلعمة جزء من عوامل الضراوة بس مش تعريف الاختراقية.",
+         "التجرثم مش تعريف الاختراقية."
         ]
        },
        {
         "ref": 134,
-        "t": "What percentage of total lymphocytes in the body are T-lymphocytes?",
+        "t": "Prophylaxis against Haemophilus influenzae is based on:",
         "o": [
-         "30%",
-         "90%",
-         "10%",
-         "70%"
+         "Its capsular polysaccharide",
+         "Its flagellar antigens",
+         "Its endotoxin",
+         "Its exotoxin"
         ],
-        "a": 3,
-        "why": "ليه صح: T-lymphocytes حوالي 70 % من إجمالي lymphocytes، و B حوالي 30.% ليه الباقي غلط: • A: 30% دي نسبة B • B: 90% مبالغة • C: 10% مش النسبة",
+        "a": 0,
+        "why": "محاضرة ٧: الوقاية من الهيموفيلس إنفلونزا بتعتمد على عديد السكاريد الكبسولي (capsular polysaccharide)، والعدوى بتنتقل بالرذاذ.",
         "wo": [
-         "٣٠% مش نسبة التائية.",
-         "٩٠% نسبة عالية جدًا.",
-         "١٠% أقل من النسبة.",
-         ""
+         "إجابة صح: الكبسولة السكرية هي أساس الوقاية.",
+         "الأسواط مش أساس اللقاح.",
+         "الإندوتوكسين مش أساس الوقاية.",
+         "الهيموفيلس مش من أمثلة السموم الخارجية دي."
         ]
        },
        {
         "ref": 135,
-        "t": "Upon antigen stimulation, B-lymphocytes differentiate into:",
+        "t": "Postnatal rubella is typically characterized by:",
         "o": [
-         "Natural Killer cells",
-         "Helper T-cells",
-         "Cytotoxic T-cells",
-         "Plasma cells"
+         "Mild, self-limited rash, lymphadenopathy and low-grade fever",
+         "Severe congenital defects",
+         "Whooping cough and cyanosis",
+         "Parotid gland enlargement"
         ],
-        "a": 3,
-        "why": "ليه صح: لما B-lymphocyte تتحفز بـ antigen بتتحول لـ plasma cells اللي بتفرز الجسام المضادة (ومعاها memory cells.) ليه الباقي غلط: • A: NK cells نوع تاني خالص • B و • C: helper and cytotoxic دول T cells",
+        "a": 0,
+        "why": "محاضرة ٨: الحصبة الألماني بعد الولادة بسيطة وبتحدد لوحدها، وبتدي طفح وتضخم غدد لمفاوية وحرارة خفيفة، أما الخلقي فخطير جدًا في أول تلت شهور حمل.",
         "wo": [
-         "NK خلايا طبيعية قاتلة.",
-         "التائية المساعدة خلايا تائية.",
-         "التائية القاتلة خلايا تائية.",
-         ""
+         "إجابة صح: الوصف ده للحصبة الألماني بعد الولادة.",
+         "العيوب الخلقية دي في الحصبة الألماني الخلقية.",
+         "السعال الديكي مرض تاني.",
+         "تضخم النكفية من صفات النكاف."
         ]
        },
        {
@@ -7858,92 +7858,92 @@
        },
        {
         "ref": 126,
-        "t": "Which of the following is a general characteristic of innate immunity?",
+        "t": "Capsules of pathogenic bacteria mainly help them by:",
         "o": [
-         "Present from birth and non-specific",
-         "Specific defense mechanism",
-         "Depends on prior contact with the microorganism",
-         "Highly specific to a single pathogen strain"
+         "Protecting them from phagocytosis",
+         "Making them gram-negative",
+         "Giving them motility",
+         "Producing endospores"
         ],
         "a": 0,
-        "why": "ليه صح: من صفات innate: موجودة من الو دة، non-specific، ومش محتاجة تعرض سابق للميكروب، وفعالة ضد مدى واسع. ليه الباقي غلط: • B: specific دي صفة adaptive • C: العتماد على تعرض سابق صفة adaptive • D: التخصص لس لة واحدة صفة adaptive",
+        "why": "محاضرة ٢: من وظائف الكبسولة إنها بتحمي البكتيريا الممرضة من البلعمة (phagocytosis)، وبتساعدها كمان على الالتصاق بالـ biofilm.",
         "wo": [
-         "",
-         "النوعية صفة المكتسبة.",
-         "الاعتماد على تعرض سابق للمكتسبة.",
-         "النوعية لسلالة واحدة مش صفة الطبيعية."
+         "إجابة صح: الحماية من البلعمة أهم وظائف الكبسولة.",
+         "صبغة جرام بتتحدد بتركيب الجدار مش بالكبسولة.",
+         "الحركة وظيفة الأسواط.",
+         "الإندوسبور بيتكون في أنواع معينة زي Bacillus."
         ]
        },
        {
         "ref": 127,
-        "t": "Which step of phagocytosis serves as a direct link between innate and acquired immunity?",
+        "t": "Which of the following is listed as a function of the bacterial plasma membrane?",
         "o": [
-         "Chemotaxis",
-         "Intracellular killing",
-         "Engulfing by pseudopodia",
-         "Presentation of antigens on the macrophage surface"
+         "Production of energy and selective permeability",
+         "Formation of the spore coat",
+         "Storage of reserve food granules",
+         "Protection against phagocytosis"
         ],
-        "a": 3,
-        "why": "ليه صح: عرض antigens على سطح macrophage هو الخطوة اللي بتربط innate بـ acquired immunity. ليه الباقي غلط: • A: chemotaxis أول خطوة في البلعمة • B: intracellular killing جّوه الخلية • C: engulfing خطوة بلع الميكروب",
+        "a": 0,
+        "why": "محاضرة ٣: من وظائف الغشاء البلازمي إنتاج الطاقة، والنفاذية الانتقائية، وإفراز الإنزيمات، وموقع إنزيمات بناء الجدار والغشاء والـ DNA.",
         "wo": [
-         "الانجذاب الكيميائي خطوة أولى مش الوصلة.",
-         "القتل الداخلي خطوة أخيرة.",
-         "الالتقام مش عرض المستضد.",
-         ""
+         "إجابة صح: إنتاج الطاقة والنفاذية الانتقائية من وظائف الغشاء.",
+         "غلاف الإندوسبور بيتكون في مراحل التجرثم مش وظيفة الغشاء.",
+         "حبيبات الغذاء المدخر بتتخزن في السيتوبلازم.",
+         "الحماية من البلعمة وظيفة الكبسولة."
         ]
        },
        {
         "ref": 128,
-        "t": "Where do all cells of the immune system and red blood cells originate?",
+        "t": "Integral membrane proteins are characterized by:",
         "o": [
-         "Thymus gland",
-         "Lymph nodes",
-         "Spleen",
-         "Pluripotent Haemopoietic Stem Cells in bone marrow"
+         "Containing channels through which substances enter and exit the cell",
+         "Being easily washed off the membrane with water",
+         "Forming the capsule's outer layer",
+         "Being found only in gram-positive bacteria"
         ],
-        "a": 3,
-        "why": "ليه صح: كل خ يا المناعة وكرات الدم الحمراء بتطلع من pluripotent haemopoietic stem cells في نخاع العظم. ليه الباقي غلط: • A: thymus مكان نضوج T cells • B: lymph nodes أعضاء ثانوية • C: spleen عضو ثانوي",
+        "a": 0,
+        "why": "محاضرة ٣: بعض البروتينات المدمجة (integral) بتحتوي على قنوات بتمر منها المواد داخل وخارج الخلية.",
         "wo": [
-         "الثيموس نضوج الخلايا التائية.",
-         "العقد اللمفاوية أعضاء ثانوية.",
-         "الطحال عضو ثانوي.",
-         ""
+         "إجابة صح: القنوات من صفات البروتينات المدمجة.",
+         "سهولة الغسل صفة البروتينات المحيطية.",
+         "الكبسولة طبقة كربوهيدراتية خارج الجدار.",
+         "المحاضرة ما حصرتهاش في جرام موجب."
         ]
        },
        {
         "ref": 129,
-        "t": "Which progenitor cell type produces phagocytes and other white blood cells (WBCs)?",
+        "t": "Hydrochloric acid in the stomach is an example of which innate defense?",
         "o": [
-         "Common myeloid progenitor",
-         "Common megakaryocyte progenitor",
-         "Common lymphoid progenitor",
-         "Common erythroid progenitor"
+         "Chemical barrier",
+         "Mechanical barrier",
+         "Specific immune response",
+         "Passive immunity"
         ],
         "a": 0,
-        "why": "ليه صح: Common myeloid progenitor بيعمل phagocytes وباقي كرات الدم البيضاء (granulocytes and monocytes.) ليه الباقي غلط: • B: megakaryocyte progenitor بيعمل platelets • C: lymphoid progenitor بيعمل lymphocytes • D: erythroid progenitor بيعمل RBCs",
+        "why": "محاضرة ٤: من الحواجز الكيميائية الطبيعية حمض الهيدروكلوريك في المعدة، والأحماض الدهنية في العرق، والليزوزيم في الدموع.",
         "wo": [
-         "",
-         "الميجاكاريوسيت بيصنع الصفائح.",
-         "الليمفويد بيصنع الليمفاويات.",
-         "الإريثرويد بيصنع كريات الدم الحمراء."
+         "إجابة صح: HCl حاجز كيميائي.",
+         "الحواجز الميكانيكية زي الجلد السليم والأهداب.",
+         "الاستجابة النوعية شغل المناعة المكتسبة.",
+         "المناعة السلبية بتيجي بأجسام مضادة جاهزة."
         ]
        },
        {
         "ref": 130,
-        "t": "Which white blood cells are primarily responsible for fighting parasitic infections (worms)?",
+        "t": "Compared with the primary response, the secondary immune response is:",
         "o": [
-         "Eosinophils",
-         "Basophils",
-         "Lymphocytes",
-         "Neutrophils"
+         "Rapid, higher and lasts longer",
+         "Slower and weaker",
+         "Identical in speed and strength",
+         "Only mediated by antigens without cells"
         ],
         "a": 0,
-        "why": "ليه صح: Eosinophils هي المسؤولة أساسًا عن مقاومة parasitic infections(الديدان.) ليه الباقي غلط: • B: basophils للـ histamine والحساسية • C: lymphocytes للمناعة التخصصية • D: neutrophils للبلعمة والبكتيريا",
+        "why": "محاضرة ٥: الاستجابة الثانوية سريعة (ساعات) وأعلى وبتفضل فترة أطول، وده السبب اللي بناخد بيه اللقاحات.",
         "wo": [
-         "",
-         "البازوفيلز للتفاعلات التحسسية.",
-         "الليمفاويات للمناعة النوعية.",
-         "النيوتروفيلز للبكتيريا."
+         "إجابة صح: سريعة وأعلى وأطول.",
+         "العكس هو الصح.",
+         "مش متطابقة، الثانوية أقوى وأسرع.",
+         "الثانوية بتعتمد على خلايا الذاكرة."
         ]
        },
        {
@@ -7965,74 +7965,74 @@
        },
        {
         "ref": 132,
-        "t": "Natural Killer (NK) cells are part of the innate immune system and specialize in killing:",
+        "t": "Vibrio cholerae is described as halophilic, which means it:",
         "o": [
-         "Tumor cells and virus-infected cells",
-         "Red blood cells",
-         "Extracellular bacteria",
-         "Helminths"
+         "Can survive in salt water",
+         "Grows only at refrigerator temperature",
+         "Requires an alkaline pH above 9 to grow",
+         "Needs an anaerobic jar to grow"
         ],
         "a": 0,
-        "why": "ليه صح: NK cells بتقتل tumor cells والخ يا المصابة بالفيروسات (virus-infected cells.) ليه الباقي غلط: • B: RBCs مش هدفها • C: البكتيريا خارج الخ يا بتتعامل معاها الجسام المضادة والبلعمة • D: helminths دي شغل eosinophils",
+        "why": "محاضرة ٧: الكوليرا بتنتقل بالطريق الفموي-الشرجي عن طريق الأكل والشرب، حتى مياه البحر المالحة لأنها halophilic، وأخطر مضاعفاتها الجفاف الشديد والفشل الكلوي.",
         "wo": [
-         "",
-         "كريات الدم الحمراء مش هدفها.",
-         "البكتيريا خارج الخلية للبلعمة.",
-         "الديدان للإيزينوفيلز."
+         "إجابة صح: halophilic = بتعيش في المياه المالحة.",
+         "درجة الحرارة مش معنى halophilic.",
+         "مش معناها اشتراط pH عالي.",
+         "مش معناها الحاجة لجار لا هوائي."
         ]
        },
        {
         "ref": 133,
-        "t": "Which organs are classified as primary lymphoid organs?",
+        "t": "The ability of a microorganism to produce toxin is called:",
         "o": [
-         "Waldeyer's ring and Lymphoid nodules",
-         "Spleen and Lymph nodes",
-         "Bone marrow and Thymus",
-         "Tonsils and Peyer's patches"
+         "Toxigenicity",
+         "Invasiveness",
+         "Pathogenicity",
+         "Virulence"
         ],
-        "a": 2,
-        "why": "ليه صح: العضاء الليمفاوية الولية (primary) هي bone marrow and thymus، وفيها بيتم إنتاج ونضوج الخ يا. ليه الباقي غلط: • A: Waldeyer's ring and lymphoid nodules أعضاء ثانوية • B: spleen and lymph nodes ثانوية • D: tonsils and Peyer's patches ثانوية",
+        "a": 0,
+        "why": "محاضرة ٦: الـ toxigenicity هي قدرة الميكروب على إنتاج السموم، ومثالها في المحاضرة التيتانوس.",
         "wo": [
-         "حلقة والداير والكتل اللمفاوية أنسجة ثانوية.",
-         "الطحال والعقد أعضاء ثانوية.",
-         "",
-         "اللوز واللطخات أعضاء ثانوية."
+         "إجابة صح: إنتاج السم = toxigenicity.",
+         "الاختراقية قدرة الدخول والانتشار.",
+         "الممرضية القدرة العامة على إحداث العدوى.",
+         "الضراوة درجة المرض مش إنتاج السم تحديدًا."
         ]
        },
        {
         "ref": 134,
-        "t": "What percentage of total lymphocytes in the body are T-lymphocytes?",
+        "t": "Mumps is best described as:",
         "o": [
-         "30%",
-         "90%",
-         "10%",
-         "70%"
+         "An acute contagious enlargement of the parotid gland",
+         "A rash starting on the trunk",
+         "A cause of whooping cough",
+         "A sexually transmitted infection"
         ],
-        "a": 3,
-        "why": "ليه صح: T-lymphocytes حوالي 70 % من إجمالي lymphocytes، و B حوالي 30.% ليه الباقي غلط: • A: 30% دي نسبة B • B: 90% مبالغة • C: 10% مش النسبة",
+        "a": 0,
+        "why": "محاضرة ٨: النكاف (mumps) هو تضخم حاد ومعدي في الغدة النكفية (parotid gland).",
         "wo": [
-         "٣٠% مش نسبة التائية.",
-         "٩٠% نسبة عالية جدًا.",
-         "١٠% أقل من النسبة.",
-         ""
+         "إجابة صح: تضخم الغدة النكفية.",
+         "الطفح من صفات الحصبة والحصبة الألماني.",
+         "السعال الديكي سببه بورديتيلا.",
+         "النكاف مش بينتقل جنسيًا."
         ]
        },
        {
         "ref": 135,
-        "t": "Upon antigen stimulation, B-lymphocytes differentiate into:",
+        "t": "The influenza vaccine is:",
         "o": [
-         "Natural Killer cells",
-         "Helper T-cells",
-         "Cytotoxic T-cells",
-         "Plasma cells"
+         "An inactivated vaccine given every year to persons more than 6 months of age",
+         "A live vaccine given once in a lifetime",
+         "Given only to adults above 30 years",
+         "A single dose at birth"
         ],
-        "a": 3,
-        "why": "ليه صح: لما B-lymphocyte تتحفز بـ antigen بتتحول لـ plasma cells اللي بتفرز الجسام المضادة (ومعاها memory cells.) ليه الباقي غلط: • A: NK cells نوع تاني خالص • B و • C: helper and cytotoxic دول T cells",
+        "a": 0,
+        "why": "محاضرة ٨: لقاح الإنفلونزا غير نشط (inactivated) وبيتاخد كل سنة للأشخاص أكبر من ٦ شهور.",
         "wo": [
-         "NK خلايا طبيعية قاتلة.",
-         "التائية المساعدة خلايا تائية.",
-         "التائية القاتلة خلايا تائية.",
-         ""
+         "إجابة صح: غير نشط وسنوي من عمر ٦ شهور.",
+         "مش حي ولا جرعة واحدة في العمر.",
+         "مش محصور في الكبار.",
+         "مش بيتاخد عند الولادة."
         ]
        },
        {
@@ -8054,38 +8054,38 @@
        },
        {
         "ref": 137,
-        "t": "Which class of Major Histocompatibility Complex (MHC) is found on the surface of ALL nucleated cells?",
+        "t": "A sanitizer is a chemical compound that:",
         "o": [
-         "Class IV MHC",
-         "Class II MHC",
-         "Class I MHC",
-         "Class III MHC"
+         "Reduces the level of contamination to normal hygienic levels",
+         "Sterilizes all surfaces including endospores",
+         "Acts only on viruses",
+         "Is used inside the body as an antibiotic"
         ],
-        "a": 2,
-        "why": "ليه صح: Class I MHC موجود على سطح كل الخ يا اللي عندها نواة (all nucleated cells.) ليه الباقي غلط: • A: مفيش Class IV • B: Class II على APCs)B cells, T cells, macrophages) • D: Class III مش المطلوب هنا",
+        "a": 0,
+        "why": "محاضرة ٩: السانيتايزر مركب كيميائي بيقلل مستوى التلوث لمستويات صحية عادية، مش بيقتل كل حاجة زي المعقم.",
         "wo": [
-         "الفئة الرابعة مش تصنيف معروف.",
-         "الفئة الثانية على خلايا عرض المستضد.",
-         "",
-         "الفئة الثالثة بروتينات مكملة."
+         "إجابة صح: تقليل التلوث لمستوى صحي.",
+         "التعقيم الكامل حاجة تانية (sterilization).",
+         "مش مخصوص بالفيروسات.",
+         "مش مضاد حيوي."
         ]
        },
        {
         "ref": 138,
-        "t": "The specific site on an antigen that binds to an antibody is called the:",
+        "t": "According to B.P, dry heat sterilization in a hot air oven uses:",
         "o": [
-         "Epitope",
-         "Paratope",
-         "Heavy chain",
-         "Haptoglobin"
+         "160°C for 60 minutes for glass and metals",
+         "121°C for 20 minutes for liquids",
+         "100°C for 15 minutes for culture media",
+         "134°C for 3 minutes for rubber"
         ],
         "a": 0,
-        "why": "ليه صح: الجزء اللي على antigen واللي بيرتبط بالجسم المضاد اسمه epitope)antigenic determinant.) ليه الباقي غلط: • B: paratope هو الموقع المقابل على الجسم المضاد نفسه • C: heavy chain جزء من تركيب الجسم المضاد • D: haptoglobin بروتين في الدم مش له ع قة",
+        "why": "محاضرة ١٠: الدستور البريطاني بينصح بـ١٦٠°م لمدة ٦٠ دقيقة للزجاج والمعادن في الفرن الهوائي، والفرن لازم يبرد لحد ٤٠°م قبل الفتح.",
         "wo": [
-         "",
-         "الباراتوب هو موقع الارتباط في الجسم المضاد.",
-         "السلسلة الثقيلة جزء من الجسم المضاد.",
-         "الهبتوجلوبين بروتين ناقل."
+         "إجابة صح: ١٦٠°م / ٦٠ دقيقة.",
+         "١٢١°م / ٢٠ دقيقة دي شروط الأوتوكلاف.",
+         "الميديا بتتعقم بالبخار أو بالترشيح مش بالفرن الهوائي بالشكل ده.",
+         "ده مش شرط الفرن الهوائي."
         ]
        },
        {
@@ -8107,74 +8107,74 @@
        },
        {
         "ref": 140,
-        "t": "Which immunoglobulin (antibody) class is the ONLY one capable of crossing the placenta?",
+        "t": "The autoclave is typically operated at:",
         "o": [
-         "IgG",
-         "IgE",
-         "IgM",
-         "IgA"
+         "121°C for 20 minutes",
+         "160°C for 60 minutes",
+         "100°C for 30 minutes",
+         "60°C for 60 minutes"
         ],
         "a": 0,
-        "why": "ليه صح: IgG هو الوحيد اللي بيعّدي placenta من الم للجنين. ليه الباقي غلط: • B: IgE للحساسية والديدان • C: IgM كبير (pentamer) وما بيعديش المشيمة • D: IgA في الفرازات",
+        "why": "محاضرة ١٠: الأوتوكلاف بيشتغل في مدى ١١٥-١٣٤°م، وغالبًا ١٢١°م لمدة ٢٠ دقيقة عند ضغط ١ جو، ولازم يتقفل البلف قبل الفتح.",
         "wo": [
-         "",
-         "IgE للتحسس.",
-         "IgM خماسي ولا يعبر المشيمة.",
-         "IgA في الإفرازات."
+         "إجابة صح: ١٢١°م / ٢٠ دقيقة.",
+         "١٦٠°م / ٦٠ دقيقة دي للفرن الهوائي.",
+         "١٠٠°م دي حرارة الغليان العادية.",
+         "٦٠°م دي حرارة التجفيف مش التعقيم."
         ]
        },
        {
         "ref": 141,
-        "t": "Which antibody exists as a pentamer and is the main antibody involved in the primary (recent) immune response?",
+        "t": "Which of the following is a physical method of sterilization?",
         "o": [
-         "IgA",
-         "IgE",
-         "IgG",
-         "IgM"
+         "Radiation with gamma rays and ultraviolet light",
+         "70% ethyl alcohol",
+         "Phenolic compounds",
+         "Formaldehyde"
         ],
-        "a": 3,
-        "why": "ليه صح: IgM موجود كـ pentamer وهو الجسم المضاد الساسي في primary (recent) immune response. ليه الباقي غلط: • A: IgA dimer في الفرازات • B: IgE monomer للحساسية • C: IgG monomer وبيظهر في secondary والعدوى القديمة",
+        "a": 0,
+        "why": "محاضرة ١٠: من الطرق الفيزيائية للتعقيم الحرارة الجافة والرطبة والإشعاع (أشعة جاما والأشعة فوق البنفسجية)، أما الكحول والفينولات والفورمالدهيد فمواد كيميائية.",
         "wo": [
-         "IgA في الإفرازات.",
-         "IgE للتحسس.",
-         "IgG أحادي ويعبر المشيمة.",
-         ""
+         "إجابة صح: الإشعاع طريقة فيزيائية.",
+         "الكحول مطهر كيميائي.",
+         "الفينولات كيميائية.",
+         "الفورمالدهيد كيميائي."
         ]
        },
        {
         "ref": 142,
-        "t": "Which antibody class is predominant in body secretions (e.g., tears, saliva, mucosal linings) and forms a dimer?",
+        "t": "Group B Streptococcus and Neisseria gonorrhoeae are examples of which mode of vertical transmission?",
         "o": [
-         "IgG",
-         "IgA",
-         "IgE",
-         "IgD"
+         "Intrapartum transmission during delivery through the birth canal",
+         "Transplacental transmission during pregnancy",
+         "Transmission by blood transfusion",
+         "Transmission by respiratory droplets"
         ],
-        "a": 1,
-        "why": "ليه صح: IgA هو السائد في الفرازات (دموع، لعاب، mucosal lining) وموجود كـ dimer. ليه الباقي غلط: • A: IgG في الدم وا نسجة • C: IgE للحساسية • D: IgD على سطح B cells",
+        "a": 0,
+        "why": "محاضرة ١١: النقل الرأسي ممكن يحصل أثناء الولادة (intrapartum) زي الـ GBS والنيسيريا الجونوريا اللي بتسبب التهاب ملتحمة المولود، أما أثناء الحمل فده عبر المشيمة زي مجموعة TORCH.",
         "wo": [
-         "IgG في الدم.",
-         "",
-         "IgE للتحسس.",
-         "IgD على سطح البائيات."
+         "إجابة صح: دول أمثلة النقل أثناء الولادة.",
+         "عبر المشيمة أمثلته TORCH.",
+         "نقل الدم مسار مختلف تمامًا.",
+         "الرذاذ مسار تنفسي مش رأسي."
         ]
        },
        {
         "ref": 143,
-        "t": "Which immunoglobulin binds to mast cells and mediates allergic reactions and protection against helminths?",
+        "t": "The primary risk factor for ventilator-associated pneumonia (VAP) is:",
         "o": [
-         "IgM",
-         "IgD",
-         "IgE",
-         "IgG"
+         "Mechanical ventilators and endotracheal tubes",
+         "Indwelling urinary catheters",
+         "Central venous catheters",
+         "Surgical incisions"
         ],
-        "a": 2,
-        "why": "ليه صح: IgE هو اللي بيرتبط بـ mast cells وبيعمل allergic reactions وبيحارب helminths. ليه الباقي غلط: • A: IgM pentamer في العدوى الحديثة • B: IgD على سطح B cells • D: IgG بيعدي المشيمة",
+        "a": 0,
+        "why": "محاضرة ١١: ضمن الـ Big Four، الـ VAP عامل الخطر الأساسي بتاعها هو أجهزة التنفس الصناعي والأنابيب الرغامية.",
         "wo": [
-         "IgM خماسي للمناعة الأولية.",
-         "IgD على سطح البائيات.",
-         "",
-         "IgG يعبر المشيمة."
+         "إجابة صح: أجهزة التنفس هي عامل الخطر.",
+         "القسطرة البولية مرتبطة بالـ CAUTI.",
+         "القسطرة الوريدية المركزية مرتبطة بالـ CLABSI.",
+         "الجروح الجراحية مرتبطة بالـ SSI."
         ]
        },
        {
