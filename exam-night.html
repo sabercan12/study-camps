@@ -216,7 +216,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       if(hasMap) BLOCKS.push({id:'mm1',dur:'ساعة',title:'المايند ماب كاملة',sub:'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',page:mapPage,pageTitle:'خريطة المادة'});
       if(bankIdx>=0){
         var bankTotal=(qb.subjects[bankIdx].q||[]).length;
-        BLOCKS.push({id:'bank',dur:'ساعتين',title:'بنك الأسئلة كامل',sub:'كل أسئلة المادة بالترتيب ('+arNum(bankTotal)+' سؤال). أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',route:'#/bank/s'+bankIdx+'/q-1'});
+        var bankQuizzes=((qb.subjects[bankIdx].quizzes)||[]).length;
+        BLOCKS.push({id:'bank',dur:'ساعتين',title:'بنك الأسئلة كامل',sub:'تقسيمة المادة زي ما هي: '+arNum(bankQuizzes)+' كويز، كل كويز لوحده ('+arNum(bankTotal)+' سؤال في المادة). أي سؤال تغلط فيه بيروح لوحده لخطوة «الأخطاء».',route:'#/bank/s'+bankIdx});
       }
       if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       if(uniQuiz>=0){
