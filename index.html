@@ -575,7 +575,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v728';
+        var SZ_BUILD = 'camps-v729';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7420,8 +7420,29 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
 
   function close(w) { lss(HIDE, '1'); if (w && w.parentNode) w.parentNode.removeChild(w); }
 
+  function cairoHour() {
+    try {
+      var t = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false });
+      var hm = (t.split(', ')[1] || '').split(':');
+      var h = parseInt(hm[0], 10);
+      if (isNaN(h)) h = new Date().getHours();
+      if (h === 24) h = 0;
+      return h;
+    } catch (e) { return new Date().getHours(); }
+  }
+  function override() {
+    try { return new URLSearchParams(location.search).get('ethfb'); } catch (e) { return null; }
+  }
+  /* الشرط: يوم ٢٦ ديسمبر بتوقيت القاهرة، ومن ٢ الظهر لباقي اليوم. ?ethfb=1 بيجبره يظهر للتجربة، ?ethfb=0 بيخبّيه. */
+  function eligible() {
+    var ov = override();
+    if (ov === '1') return true;
+    if (ov === '0') return false;
+    if (cairoDay() !== DAY) return false;
+    return cairoHour() >= 14;
+  }
   function open() {
-    if (cairoDay() !== DAY || ls(DONE) || ls(HIDE)) return;
+    if (!eligible() || ls(DONE) || ls(HIDE)) return;
     if (document.getElementById('sz-eth') || !document.body) return;
     var w = document.createElement('div');
     w.id = 'sz-eth';
@@ -7488,6 +7509,10 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   open();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { open(); });
   window.addEventListener('load', function () { open(); });
+  /* لو الجهاز فاتح التطبيق قبل ٢، البانر يفتح لوحده أول ما الساعة توصل ٢ */
+  setInterval(function () { open(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) open(); });
+  window.__szEth = { eligible: eligible, hour: cairoHour, open: open, day: cairoDay };
 })();
 </script>
 
