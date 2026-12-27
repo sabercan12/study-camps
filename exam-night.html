@@ -171,6 +171,14 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         ob.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openStep(b); });
         acts.appendChild(ob);
       }
+      if(b.pdfs&&b.pdfs.length){
+        b.pdfs.forEach(function(pp){
+          var pb=el('button','open',pp.label); pb.type='button';
+          pb.setAttribute('aria-label',pp.label+' — '+b.title);
+          pb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openPdf(pp.file); });
+          acts.appendChild(pb);
+        });
+      }
       card.appendChild(acts);
       box.appendChild(card);
     });
@@ -178,8 +186,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     document.getElementById('fill').style.width=(BLOCKS.length?Math.round(done*100/BLOCKS.length):0)+'%';
   }
 
+  function openPdf(file){
+    try{ (window.top||window).location.href='./'+file; }catch(e){ location.href='./'+file; }
+  }
+
   function openStep(b){
-    if(b.pdf){ try{ (window.top||window).location.href='./'+b.pdf; }catch(e){ location.href='./'+b.pdf; } return; }
+    if(b.pdf){ openPdf(b.pdf); return; }
     if(b.route){
       try{ (window.top||window).location.href='./index.html'+b.route; }catch(e){ location.href='./index.html'+b.route; }
       return;
@@ -240,6 +252,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       }
       if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
+      if(isFanda){
+        BLOCKS.push({id:'mock',dur:'ساعة ونص',title:'امتحان محاكاة كامل — ورقتين',sub:'امتحان محاكاة بنفس تقسيمة الورقة الحقيقية، ١٠٥ درجة.',pdfs:[
+          {label:'ورقة ١',file:'assets/summaries/fanda-mock-exam-paper-1.pdf'},
+          {label:'ورقة ٢',file:'assets/summaries/fanda-mock-exam-paper-2.pdf'}
+        ]});
+      }
       if(isFanda){
         BLOCKS.push({id:'prac',dur:'آخر خطوة والأهم',title:'تدريب الأسئلة المقالية والمصطلح',sub:'٣٠ سؤال مقالي + ٢٠ مصطلح علمي على المنهج كله، والإجابات في آخر الملف. حل الأول، وبعدها صحّح من قسم الإجابات.',pdf:'assets/summaries/fanda-practice-50.pdf',pageTitle:'تدريب الفاندا'});
       } else if(hasMap||hasEssay){
