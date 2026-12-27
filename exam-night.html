@@ -100,6 +100,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
 .step .tx strong{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4}
 .step .tx span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:4px}
 .step .acts{display:flex;gap:8px;align-items:center;margin-top:10px}
+.step .acts.multi{flex-direction:column;align-items:stretch;gap:6px}
 .step .ck{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:transparent;color:transparent;font-size:14px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;padding:0;margin-top:2px}
 .step.on .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .step .open{border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:11px;cursor:pointer}
@@ -172,6 +173,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         acts.appendChild(ob);
       }
       if(b.pdfs&&b.pdfs.length){
+        acts.classList.add('multi');
         b.pdfs.forEach(function(pp){
           var pb=el('button','open',pp.label); pb.type='button';
           pb.setAttribute('aria-label',pp.label+' — '+b.title);
