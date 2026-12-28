@@ -534,6 +534,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 }
 </style>
 <script>try{var p=localStorage.getItem("sz.palette.v1");var ok=["green","blue","violet","terracotta","blackgold"];document.documentElement.setAttribute("data-sz-palette",ok.indexOf(p)>=0?p:"green")}catch(e){document.documentElement.setAttribute("data-sz-palette","green")}</script>
+<script src="./assets/why-merge.js"></script>
 </head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
@@ -577,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v789';
+        var SZ_BUILD = 'camps-v790';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1590,7 +1591,16 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           loadState = 'loading';
           fetch(DATA_URL, { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-            .then(function (j) { data = j; loadState = 'ok'; loadModels(function () {}); var f = pending; pending = null; cb(); if (f && f !== cb) f(); })
+            .then(function (j) {
+              data = j;
+              /* تفسيرات اختيارات الأناتومي بتيجي من ملف واحد وتتدمج هنا، فأي شاشة بتقرأ q.wo/q.why بتعرضها */
+              var done = function () {
+                if (window.SZ_WHY) { try { window.SZ_WHY.apply(data); } catch (e) {} }
+                loadState = 'ok'; loadModels(function () {});
+                var f = pending; pending = null; cb(); if (f && f !== cb) f();
+              };
+              if (window.SZ_WHY) window.SZ_WHY.load(done); else done();
+            })
             .catch(function () { loadState = 'error'; var f = pending; pending = null; cb(); if (f && f !== cb) f(); });
         }
 
@@ -5710,7 +5720,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.querySelector('.szlq-n').textContent = w.q.length + ' سؤال';
       return;
     }
-    if (!bank) { fetchJson(BANK_URL, function (j) { if (j) bank = j; sync(); }); return; }
+    if (!bank) { fetchJson(BANK_URL, function (j) { if (j) bank = j; if (window.SZ_WHY) { window.SZ_WHY.load(function () { try { window.SZ_WHY.apply(bank); } catch (e) {} sync(); }); } else sync(); }); return; }
     var q = bankQuiz(found);
     b.__written = null;
     b.__bank = q;
