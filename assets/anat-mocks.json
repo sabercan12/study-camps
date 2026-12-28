@@ -1,0 +1,2153 @@
+{
+ "v": 1,
+ "built": "2026-12-29",
+ "subject": "anat",
+ "note": "خمس امتحانات من بنك الأناتومي نفسه، ٤٠ درجة لكل امتحان: ٣٠ اختياري + ١٠ أكمل.",
+ "papers": [
+  {
+   "n": 1,
+   "level": "سهل",
+   "marks": 40,
+   "mcq": [
+    {
+     "n": 37,
+     "t": "Deep fascia is composed of:",
+     "o": [
+      "Loose connective tissue",
+      "Compact and regular collagen fibers",
+      "Elastic cartilage",
+      "Fat and skin muscles"
+     ],
+     "a": 1,
+     "why": "Deep fascia is compact and regular collagen fibers. p8"
+    },
+    {
+     "n": 72,
+     "t": "Which part of the sternum is the most inferior?",
+     "o": [
+      "Manubrium",
+      "Body",
+      "Xiphoid process",
+      "Sternal angle"
+     ],
+     "a": 2,
+     "why": "The parts are listed manubrium, body, xiphoid process, so the xiphoid is the lowest. p24"
+    },
+    {
+     "n": 2,
+     "t": "What is the shaft of a long bone called?",
+     "o": [
+      "Epiphysis",
+      "Diaphysis",
+      "Periosteum",
+      "Endosteum"
+     ],
+     "a": 1,
+     "why": "The shaft between the two ends is the diaphysis; the ends are epiphysis. p11"
+    },
+    {
+     "n": 56,
+     "t": "Proximal is defined as:",
+     "o": [
+      "Away from the root of the limb",
+      "Nearer to the root of the limb",
+      "Nearer to the upper end of the body",
+      "Further away from the skin"
+     ],
+     "a": 1,
+     "why": "Proximal means nearer to the root of the limb. p5"
+    },
+    {
+     "n": 8,
+     "t": "Which of the following is a function of pneumatic bones?",
+     "o": [
+      "Increase bone length",
+      "Decrease skull weight",
+      "Protect tendons",
+      "Store bone marrow"
+     ],
+     "a": 1,
+     "why": "Pneumatic bones decrease the weight of the skull and aid voice resonance. p11"
+    },
+    {
+     "n": 60,
+     "t": "The coronal (frontal) plane divides the body into:",
+     "o": [
+      "Upper and lower parts",
+      "Right and left halves",
+      "Anterior and posterior parts",
+      "Internal and external parts"
+     ],
+     "a": 2,
+     "why": "The coronal (frontal) plane divides the body into anterior and posterior parts. p3"
+    },
+    {
+     "n": 27,
+     "t": "Which type of cartilage is rich in collagen fibers?",
+     "o": [
+      "Hyaline cartilage",
+      "White fibrocartilage",
+      "Yellow elastic fibrocartilage",
+      "None of the above"
+     ],
+     "a": 1,
+     "why": "White fibrocartilage is rich in collagen fibers. p9"
+    },
+    {
+     "n": 63,
+     "t": "The lithotomy position is characterized by:",
+     "o": [
+      "Lying on the face",
+      "Lying on the back with flexion of hip and knee and abduction of hip joints",
+      "Lying on the side",
+      "Standing upright"
+     ],
+     "a": 1,
+     "why": "Lithotomy: on the back with hips and knees flexed and hips abducted. p4"
+    },
+    {
+     "n": 35,
+     "t": "Superficial fascia acts as a thermal insulator due to the presence of:",
+     "o": [
+      "Collagen",
+      "Fat",
+      "Sweat glands",
+      "Elastic fibers"
+     ],
+     "a": 1,
+     "why": "The fat in superficial fascia acts as a thermal insulator preventing heat loss. p7"
+    },
+    {
+     "n": 61,
+     "t": "Which plane runs horizontally and divides the body into superior and inferior parts?",
+     "o": [
+      "Median plane",
+      "Para median plane",
+      "Horizontal plane",
+      "Coronal plane"
+     ],
+     "a": 2,
+     "why": "The horizontal plane divides the body into upper (superior) and lower (inferior) parts. p3"
+    },
+    {
+     "n": 7,
+     "t": "Pneumatic bones are characterized by:",
+     "o": [
+      "Having irregular shapes",
+      "Containing air sinuses",
+      "Being embedded in tendons",
+      "Forming the shaft of long bones"
+     ],
+     "a": 1,
+     "why": "Pneumatic bones contain air sinuses called paranasal sinuses. p11"
+    },
+    {
+     "n": 58,
+     "t": "Which term means “towards the skin or surface of the body”?",
+     "o": [
+      "Deep",
+      "Internal",
+      "Superficial",
+      "External"
+     ],
+     "a": 2,
+     "why": "Superficial means towards the skin or surface of the body. p5"
+    },
+    {
+     "n": 24,
+     "t": "What is the main function of cartilage?",
+     "o": [
+      "Hormone secretion",
+      "Prevent friction and resist compression",
+      "Calcium storage",
+      "Blood formation"
+     ],
+     "a": 1,
+     "why": "Its function is to resist and prevent friction and forces of compression. p9"
+    },
+    {
+     "n": 389,
+     "t": "How many chambers does the heart consist of?",
+     "o": [
+      "2 chambers",
+      "3 chambers",
+      "4 chambers",
+      "5 chambers"
+     ],
+     "a": 2,
+     "why": "Four chambers: two atria and two ventricles. p70"
+    },
+    {
+     "n": 40,
+     "t": "Deep fascia forms septa and interosseous membranes that:",
+     "o": [
+      "Store calcium salts",
+      "Separate muscle groups with different actions and nerve supply",
+      "Produce blood elements",
+      "Prevent friction in joints"
+     ],
+     "a": 1,
+     "why": "Deep fascia septa and interosseous membranes separate muscle groups with different actions and nerve supply. p8"
+    },
+    {
+     "n": 79,
+     "t": "How many pairs of ribs are present in the human body?",
+     "o": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "a": 2,
+     "why": "There are 12 pairs of ribs. p25"
+    },
+    {
+     "n": 10,
+     "t": "Sesamoid bones are typically found embedded in:",
+     "o": [
+      "Ligaments",
+      "Muscle tendons",
+      "Cartilage plates",
+      "Bone marrow"
+     ],
+     "a": 1,
+     "why": "Sesamoid bones are small nodules embedded in some muscle tendons; example: patella. p12"
+    },
+    {
+     "n": 128,
+     "t": "How many thoracic vertebrae are present?",
+     "o": [
+      "7",
+      "10",
+      "12",
+      "14"
+     ],
+     "a": 2,
+     "why": "12 thoracic vertebrae. p32"
+    },
+    {
+     "n": 22,
+     "t": "How does cartilage receive its nutrition?",
+     "o": [
+      "Direct blood supply",
+      "Diffusion from perichondrium vessels",
+      "Through lymphatic drainage",
+      "Via nerve endings"
+     ],
+     "a": 1,
+     "why": "It gets nutrition by diffusion from the blood vessels of the perichondrium. p9"
+    },
+    {
+     "n": 92,
+     "t": "The skull bones are joined together by:",
+     "o": [
+      "Cartilage",
+      "Sutures",
+      "Ligaments",
+      "Tendons"
+     ],
+     "a": 1,
+     "why": "Skull bones articulate by joints called sutures. p26"
+    },
+    {
+     "n": 49,
+     "t": "Which term means “in front of” or nearer to the front of the body?",
+     "o": [
+      "Posterior",
+      "Anterior",
+      "Superior",
+      "Inferior"
+     ],
+     "a": 1,
+     "why": "Anterior (ventral) means in front of, nearer to the front of the body. p5"
+    },
+    {
+     "n": 1,
+     "t": "Which of the following is an example of a long bone?",
+     "o": [
+      "Vertebra",
+      "Femur",
+      "Patella",
+      "Maxilla"
+     ],
+     "a": 1,
+     "why": "Femur is given as the example of a long bone, with humerus. p11"
+    },
+    {
+     "n": 71,
+     "t": "The sternal angle is formed between:",
+     "o": [
+      "Manubrium and clavicle",
+      "Manubrium and body of sternum",
+      "Body and xiphoid process",
+      "Rib and costal cartilage"
+     ],
+     "a": 1,
+     "why": "The manubrium articulates with the body to form the sternal angle. p24"
+    },
+    {
+     "n": 289,
+     "t": "How many milk (deciduous) teeth are present in children?",
+     "o": [
+      "32 (16 above, 16 below)",
+      "20 (10 above, 10 below)",
+      "28",
+      "24"
+     ],
+     "a": 1,
+     "why": "Milk teeth: 20. p61"
+    },
+    {
+     "n": 14,
+     "t": "Which of the following transmits the weight of the head and trunk to the pelvis?",
+     "o": [
+      "Skull",
+      "Sternum",
+      "Vertebral column",
+      "Ribs"
+     ],
+     "a": 2,
+     "why": "The vertebral column transmits the weight of the head and trunk to the bony pelvis. p10"
+    },
+    {
+     "n": 23,
+     "t": "Which cells are found in cartilage?",
+     "o": [
+      "Osteocytes",
+      "Chondrocytes",
+      "Fibroblasts",
+      "Adipocytes"
+     ],
+     "a": 1,
+     "why": "Cartilage consists of chondrocytes, fibers and matrix. p9"
+    },
+    {
+     "n": 416,
+     "t": "How many main types of circulation are described in the text?",
+     "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "why": "Three circulations: systemic, pulmonary and portal. p72-74"
+    },
+    {
+     "n": 42,
+     "t": "What makes the epidermis waterproof?",
+     "o": [
+      "Sebaceous glands",
+      "Keratin layer",
+      "Sweat glands",
+      "Collagen fibers"
+     ],
+     "a": 1,
+     "why": "The epidermis is covered by a keratin layer making it waterproof. p6"
+    },
+    {
+     "n": 12,
+     "t": "Which part of the skeleton protects the brain?",
+     "o": [
+      "Thoracic cage",
+      "Skull",
+      "Vertebral column",
+      "Pelvis"
+     ],
+     "a": 1,
+     "why": "The skull protects the brain. p10"
+    },
+    {
+     "n": 70,
+     "t": "The manubrium articulates with:",
+     "o": [
+      "Clavicles and ribs 1–7",
+      "Clavicles and ribs 1–2",
+      "Clavicles only",
+      "Ribs only"
+     ],
+     "a": 0,
+     "why": "The sternum articulates with the clavicles and the costal cartilages of the upper 7 ribs; the manubrium is its upper part. p24"
+    }
+   ],
+   "fill": [
+    {
+     "n": 86,
+     "t": "The human body has _____ pairs of ribs.",
+     "ans": "12",
+     "why": "There are 12 pairs of ribs. p25"
+    },
+    {
+     "n": 152,
+     "t": "There are _____ types of joints.",
+     "ans": "three",
+     "why": "Three types: fibrous, cartilaginous, synovial. p36"
+    },
+    {
+     "n": 263,
+     "t": "The cervical region contains _____ vertebrae.",
+     "ans": "7",
+     "why": "7 cervical vertebrae. p32"
+    },
+    {
+     "n": 242,
+     "t": "Smooth muscle contraction is _____.",
+     "ans": "involuntary",
+     "why": "Smooth muscle contraction is involuntary. p47"
+    },
+    {
+     "n": 90,
+     "t": "True ribs are attached to the sternum by _____.",
+     "ans": "costal cartilages",
+     "why": "True ribs are attached to the sternum by costal cartilages. p25"
+    },
+    {
+     "n": 212,
+     "t": "Medial rotation moves the limb _____ the midline.",
+     "ans": "toward",
+     "why": "Medial rotation moves the limb towards the midline. p46"
+    },
+    {
+     "n": 88,
+     "t": "The lower 5 ribs are classified as _____ ribs.",
+     "ans": "false",
+     "why": "The lower 5 ribs are the false ribs. p25"
+    },
+    {
+     "n": 227,
+     "t": "Pronation is the _____ rotation of the forearm.",
+     "ans": "medial",
+     "why": "Pronation is medial rotation of the forearm. p46"
+    },
+    {
+     "n": 138,
+     "t": "The coccyx is formed by fusion of _____ vertebrae.",
+     "ans": "3",
+     "why": "3 (±1) coccygeal vertebrae. p32"
+    },
+    {
+     "n": 197,
+     "t": "The articular disc is made of _____ cartilage.",
+     "ans": "fibrocartilage",
+     "why": "The articular disc is made of fibrocartilage. p39"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "level": "متوسط",
+   "marks": 40,
+   "mcq": [
+    {
+     "n": 98,
+     "t": "The point where the sagittal and lambdoid sutures meet is called:",
+     "o": [
+      "Bregma",
+      "Lambda",
+      "Pterion",
+      "Nasion"
+     ],
+     "a": 1,
+     "why": "Lambda is at the junction of the lambdoid and sagittal sutures. p26"
+    },
+    {
+     "n": 99,
+     "t": "The anterior fontanelle ossifies at:",
+     "o": [
+      "Birth",
+      "3 months",
+      "18 months",
+      "2 years"
+     ],
+     "a": 2,
+     "why": "The anterior fontanelle ossifies at 18 months after birth. p26"
+    },
+    {
+     "n": 188,
+     "t": "The articular disc divides the joint cavity into:",
+     "o": [
+      "Three compartments",
+      "Two compartments",
+      "Four compartments",
+      "One compartment"
+     ],
+     "a": 1,
+     "why": "It divides the joint cavity into two compartments, upper and lower. p39"
+    },
+    {
+     "n": 112,
+     "t": "The pterion is clinically important because it marks:",
+     "o": [
+      "The anterior division of middle meningeal artery",
+      "The posterior division of middle meningeal artery",
+      "The jugular vein",
+      "The carotid artery"
+     ],
+     "a": 0,
+     "why": "The pterion is a landmark for the anterior division of the middle meningeal artery. p29"
+    },
+    {
+     "n": 110,
+     "t": "The external auditory meatus is located in the:",
+     "o": [
+      "Temporal bone",
+      "Occipital bone",
+      "Parietal bone",
+      "Frontal bone"
+     ],
+     "a": 0,
+     "why": "The external auditory meatus is a feature of the temporal bone. p29"
+    },
+    {
+     "n": 148,
+     "t": "The sagittal suture lies between:",
+     "o": [
+      "Frontal and occipital bones",
+      "Two parietal bones",
+      "Parietal and temporal bones",
+      "Maxilla and zygomatic bones"
+     ],
+     "a": 1,
+     "why": "The sagittal suture lies between the two parietal bones. p26"
+    },
+    {
+     "n": 165,
+     "t": "Secondary cartilaginous joints are usually located:",
+     "o": [
+      "In the limbs",
+      "In the midline",
+      "In the skull",
+      "In the ribs"
+     ],
+     "a": 1,
+     "why": "They are located in the midline. p37"
+    },
+    {
+     "n": 202,
+     "t": "Medial rotation of the shoulder joint moves the limb:",
+     "o": [
+      "Away from the midline",
+      "Toward the midline",
+      "Upward",
+      "Downward"
+     ],
+     "a": 1,
+     "why": "Medial means towards the midline, so medial rotation turns the limb inwards. p46"
+    },
+    {
+     "n": 122,
+     "t": "The coccygeal region consists of:",
+     "o": [
+      "3 vertebrae",
+      "4 vertebrae",
+      "5 vertebrae",
+      "6 vertebrae"
+     ],
+     "a": 0,
+     "why": "3 (±1) coccygeal vertebrae form the coccyx. p32"
+    },
+    {
+     "n": 175,
+     "t": "The articular surfaces of bones in synovial joints are covered by:",
+     "o": [
+      "Fibrous tissue",
+      "Hyaline cartilage",
+      "Elastic cartilage",
+      "White fibrocartilage"
+     ],
+     "a": 1,
+     "why": "Hyaline cartilage covers the articular surfaces. p38"
+    },
+    {
+     "n": 146,
+     "t": "Gomphosis is found in:",
+     "o": [
+      "Skull sutures",
+      "Teeth and alveolar bone",
+      "Vertebral column",
+      "Shoulder joint"
+     ],
+     "a": 1,
+     "why": "Gomphosis is the fibrous joint in the teeth. p36"
+    },
+    {
+     "n": 233,
+     "t": "Skeletal muscle contraction is:",
+     "o": [
+      "Voluntary",
+      "Involuntary",
+      "Automatic",
+      "Reflex only"
+     ],
+     "a": 0,
+     "why": "Skeletal muscle contraction is voluntary. p47"
+    },
+    {
+     "n": 235,
+     "t": "Smooth muscle contraction is:",
+     "o": [
+      "Voluntary",
+      "Involuntary",
+      "Reflex only",
+      "None of the above"
+     ],
+     "a": 1,
+     "why": "Smooth muscle contraction is involuntary. p47"
+    },
+    {
+     "n": 161,
+     "t": "Secondary cartilaginous joints are found between:",
+     "o": [
+      "Epiphysis and diaphysis",
+      "Bodies of vertebrae",
+      "Skull bones",
+      "Teeth and alveolar bone"
+     ],
+     "a": 1,
+     "why": "Secondary cartilaginous joints are between vertebral bodies and discs. p37"
+    },
+    {
+     "n": 125,
+     "t": "Intervertebral discs are located between:",
+     "o": [
+      "Sacral vertebrae only",
+      "Coccygeal vertebrae only",
+      "Adjacent vertebrae (except sacrum and coccyx)",
+      "Only cervical vertebrae"
+     ],
+     "a": 2,
+     "why": "Discs lie between vertebral bodies; the sacral and coccygeal vertebrae are fused. p32-33"
+    },
+    {
+     "n": 144,
+     "t": "In fibrous joints, bones are connected by:",
+     "o": [
+      "Cartilage",
+      "Fibrous tissue",
+      "Ligaments",
+      "Tendons"
+     ],
+     "a": 1,
+     "why": "In fibrous joints the bone surfaces are connected by fibrous tissue. p36"
+    },
+    {
+     "n": 106,
+     "t": "The side view of the skull is called:",
+     "o": [
+      "Norma Verticalis",
+      "Norma Lateralis",
+      "Norma Basalis",
+      "Norma Frontalis"
+     ],
+     "a": 1,
+     "why": "The side view of the skull is the norma lateralis. p28"
+    },
+    {
+     "n": 39,
+     "t": "Which of the following is an example of deep fascia function?",
+     "o": [
+      "Softening the body surface",
+      "Formation of broad sheets surrounding muscles",
+      "Acting as a thermal insulator",
+      "Containing mammary glands"
+     ],
+     "a": 1,
+     "why": "Deep fascia forms broad sheets surrounding the muscles of the limbs. p8"
+    },
+    {
+     "n": 194,
+     "t": "The intra-articular tendon of the biceps passes through the:",
+     "o": [
+      "Glenoid cavity",
+      "Mandibular fossa",
+      "Acetabulum",
+      "Vertebral body"
+     ],
+     "a": 0,
+     "why": "The biceps tendon runs inside the shoulder joint, whose socket is the glenoid cavity. p40"
+    },
+    {
+     "n": 216,
+     "t": "Supination of the forearm is:",
+     "o": [
+      "Medial rotation",
+      "Lateral rotation",
+      "Flexion",
+      "Extension"
+     ],
+     "a": 1,
+     "why": "Supination is lateral rotation of the forearm. p46"
+    },
+    {
+     "n": 203,
+     "t": "Lateral rotation of the shoulder joint moves the limb:",
+     "o": [
+      "Toward the midline",
+      "Away from the midline",
+      "Forward",
+      "Backward"
+     ],
+     "a": 1,
+     "why": "Lateral means away from the midline. p46"
+    },
+    {
+     "n": 130,
+     "t": "The sacrum is formed by fusion of:",
+     "o": [
+      "3 vertebrae",
+      "4 vertebrae",
+      "5 vertebrae",
+      "6 vertebrae"
+     ],
+     "a": 2,
+     "why": "5 sacral vertebrae fuse to form the sacrum. p32"
+    },
+    {
+     "n": 84,
+     "t": "Floating ribs have:",
+     "o": [
+      "Direct attachment to sternum",
+      "Indirect attachment to sternum",
+      "Free anterior ends",
+      "No posterior ends"
+     ],
+     "a": 2,
+     "why": "Floating ribs have free anterior ends and are not attached anteriorly. p25"
+    },
+    {
+     "n": 224,
+     "t": "Eversion is the opposite of:",
+     "o": [
+      "Supination",
+      "Pronation",
+      "Inversion",
+      "Opposition"
+     ],
+     "a": 2,
+     "why": "Inversion and eversion are opposite movements of the sole. p46"
+    },
+    {
+     "n": 143,
+     "t": "Fibrous joints are:",
+     "o": [
+      "Movable joints",
+      "Semi-movable joints",
+      "Fixed joints",
+      "Synovial joints"
+     ],
+     "a": 2,
+     "why": "Fibrous joints are fixed joints. p36"
+    },
+    {
+     "n": 180,
+     "t": "Ligaments in synovial joints are:",
+     "o": [
+      "Only extracapsular",
+      "Only intracapsular",
+      "Both extracapsular and intracapsular",
+      "Absent"
+     ],
+     "a": 2,
+     "why": "Both extracapsular and intracapsular ligaments support the joint. p38"
+    },
+    {
+     "n": 107,
+     "t": "Which bone forms the lower jaw?",
+     "o": [
+      "Maxilla",
+      "Mandible",
+      "Zygomatic",
+      "Temporal"
+     ],
+     "a": 1,
+     "why": "The mandible is the skeleton of the lower jaw. p30"
+    },
+    {
+     "n": 210,
+     "t": "Which movement allows the arm to trace a cone-shaped path?",
+     "o": [
+      "Flexion",
+      "Extension",
+      "Circumduction",
+      "Rotation"
+     ],
+     "a": 2,
+     "why": "Circumduction combines the movements, tracing a cone-shaped path. p46"
+    },
+    {
+     "n": 220,
+     "t": "Opposition is the movement of the:",
+     "o": [
+      "Thumb toward the other fingers",
+      "Fingers toward the palm",
+      "Wrist toward the forearm",
+      "Foot toward the midline"
+     ],
+     "a": 0,
+     "why": "Opposition is the thumb moving to contact the other four fingers. p46"
+    },
+    {
+     "n": 3,
+     "t": "Which type of cartilage covers the articular surface of epiphysis?",
+     "o": [
+      "Elastic cartilage",
+      "Fibrocartilage",
+      "Hyaline cartilage",
+      "Calcified cartilage"
+     ],
+     "a": 2,
+     "why": "The articular surface is covered with a layer of hyaline cartilage, the articular cartilage. p11"
+    }
+   ],
+   "fill": [
+    {
+     "n": 487,
+     "t": "Each nasal cavity opens posteriorly into the __________.",
+     "ans": "nasopharynx",
+     "why": "The posterior opening leads into the nasopharynx. p83"
+    },
+    {
+     "n": 101,
+     "t": "The skull is formed of _____ bones.",
+     "ans": "21",
+     "why": "The skull is formed of 21 bones. p26"
+    },
+    {
+     "n": 182,
+     "t": "The fibrous capsule is lined by the _____ membrane.",
+     "ans": "synovial",
+     "why": "The fibrous capsule is lined by the synovial membrane. p38"
+    },
+    {
+     "n": 139,
+     "t": "The cervical convexity appears at the age of _____ months.",
+     "ans": "3-4",
+     "why": "Cervical convexity appears around 3-4 months. p32"
+    },
+    {
+     "n": 183,
+     "t": "The articular surfaces are covered by _____ cartilage.",
+     "ans": "hyaline",
+     "why": "Hyaline cartilage covers the articular surfaces. p38"
+    },
+    {
+     "n": 152,
+     "t": "There are _____ types of joints.",
+     "ans": "three",
+     "why": "Three types: fibrous, cartilaginous, synovial. p36"
+    },
+    {
+     "n": 213,
+     "t": "Lateral rotation moves the limb _____ the midline.",
+     "ans": "away from",
+     "why": "Lateral rotation moves the limb away from the midline. p46"
+    },
+    {
+     "n": 153,
+     "t": "Fibrous joints are _____ joints.",
+     "ans": "fixed",
+     "why": "Fibrous joints are fixed joints. p36"
+    },
+    {
+     "n": 503,
+     "t": "The trachea consists of __________ C-shaped cartilages.",
+     "ans": "16-20",
+     "why": "16-20 C-shaped cartilages. p85"
+    },
+    {
+     "n": 533,
+     "t": "The ureter is a muscular tube about __________ cm long.",
+     "ans": "25",
+     "why": "The ureter is about 25 cm long. p88"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "level": "أصعب شوية",
+   "marks": 40,
+   "mcq": [
+    {
+     "n": 272,
+     "t": "Compared to permanent teeth, milk (deciduous) teeth are generally:",
+     "o": [
+      "Larger and more numerous",
+      "Smaller and fewer in number",
+      "The same size but fewer",
+      "Stronger with thicker enamel"
+     ],
+     "a": 1,
+     "why": "Milk teeth are 20 against 32 permanent, so fewer. p61"
+    },
+    {
+     "n": 252,
+     "t": "During inspiration, the diaphragm:",
+     "o": [
+      "Ascends and becomes more dome-shaped",
+      "Descends and flattens",
+      "Remains at the same level",
+      "Moves laterally only"
+     ],
+     "a": 1,
+     "why": "The diaphragm descends during inspiration, increasing the vertical diameter. p55"
+    },
+    {
+     "n": 97,
+     "t": "The point where the sagittal and coronal sutures meet is called:",
+     "o": [
+      "Lambda",
+      "Bregma",
+      "Fontanelle",
+      "Vertex"
+     ],
+     "a": 1,
+     "why": "Bregma is at the junction of the coronal and sagittal sutures. p26"
+    },
+    {
+     "n": 403,
+     "t": "The right atrium receives deoxygenated blood from:",
+     "o": [
+      "Pulmonary veins",
+      "Superior vena cava, inferior vena cava, and coronary sinus",
+      "Aorta",
+      "Pulmonary artery"
+     ],
+     "a": 1,
+     "why": "The right atrium receives blood through the superior and inferior venae cavae. p70"
+    },
+    {
+     "n": 305,
+     "t": "Which gland has its duct opening opposite the tongue in the floor of the mouth?",
+     "o": [
+      "Parotid gland",
+      "Submandibular gland",
+      "Sublingual gland",
+      "Both B and C"
+     ],
+     "a": 1,
+     "why": "The submandibular duct opens in the floor of the mouth beside the frenulum. p62"
+    },
+    {
+     "n": 301,
+     "t": "The parotid duct is also pierced by:",
+     "o": [
+      "The submandibular duct",
+      "The buccal branch of the facial nerve",
+      "Accessory ducts",
+      "12-15 small mucous ducts"
+     ],
+     "a": 3,
+     "why": "The file's key is D. The lecture does not describe what else pierces the parotid duct. p62"
+    },
+    {
+     "n": 387,
+     "t": "Approximately what proportion of the heart lies to the left of the median plane?",
+     "o": [
+      "1/3",
+      "1/2",
+      "2/3",
+      "3/4"
+     ],
+     "a": 2,
+     "why": "About two-thirds of the heart lies to the left of the median plane. p70"
+    },
+    {
+     "n": 375,
+     "t": "The main pancreatic duct opens into the duodenum together with the:",
+     "o": [
+      "Cystic duct",
+      "Common hepatic duct",
+      "Common bile duct (forming the hepatopancreatic duct)",
+      "Right hepatic duct"
+     ],
+     "a": 2,
+     "why": "The pancreatic duct joins the bile duct and opens into the duodenum. p69"
+    },
+    {
+     "n": 335,
+     "t": "The position of the stomach varies depending on whether it is:",
+     "o": [
+      "Empty or filled",
+      "In the neck or thorax",
+      "Horizontal or vertical only",
+      "Connected to the spleen only"
+     ],
+     "a": 0,
+     "why": "The shape varies with body position and whether the stomach is empty or filled. p64"
+    },
+    {
+     "n": 341,
+     "t": "The small intestine is divided into how many main parts?",
+     "o": [
+      "2 parts",
+      "3 parts",
+      "4 parts",
+      "5 parts"
+     ],
+     "a": 1,
+     "why": "Duodenum, jejunum and ileum. p66"
+    },
+    {
+     "n": 316,
+     "t": "The laryngopharynx primarily functions as a passage for:",
+     "o": [
+      "Air only",
+      "Food only",
+      "Both food and air",
+      "Neither food nor air"
+     ],
+     "a": 1,
+     "why": "The laryngopharynx is a passage for food only. p63"
+    },
+    {
+     "n": 360,
+     "t": "The gallbladder lies in a special fossa on the:",
+     "o": [
+      "Diaphragmatic surface of the liver",
+      "Visceral (lower) surface of the liver",
+      "Posterior surface only",
+      "Superior border"
+     ],
+     "a": 1,
+     "why": "It lies in a fossa on the lower surface of the right lobe. p68"
+    },
+    {
+     "n": 374,
+     "t": "Which part of the pancreas lies within the curve of the duodenum (C-shaped loop)?",
+     "o": [
+      "Tail",
+      "Body",
+      "Neck",
+      "Head"
+     ],
+     "a": 3,
+     "why": "The head lies in the C-curve of the duodenum. p69"
+    },
+    {
+     "n": 238,
+     "t": "Skeletal muscle fibers are:",
+     "o": [
+      "Spindle-shaped with single nucleus",
+      "Multinucleated with peripheral nuclei",
+      "Branched with single nucleus",
+      "Circular with central nuclei"
+     ],
+     "a": 1,
+     "why": "Skeletal fibers are multinucleated with peripheral nuclei. p47"
+    },
+    {
+     "n": 364,
+     "t": "The hepatopancreatic duct (or ampulla) is formed by the union of the:",
+     "o": [
+      "Common bile duct and main pancreatic duct",
+      "Cystic duct and hepatic artery",
+      "Right and left hepatic ducts only",
+      "Gallbladder neck and body"
+     ],
+     "a": 0,
+     "why": "The bile duct merges with the pancreatic duct to form the hepatopancreatic duct. p68"
+    },
+    {
+     "n": 275,
+     "t": "The dorsum of the tongue is visible in diagrams of the:",
+     "o": [
+      "Vestibule only",
+      "Oral cavity proper",
+      "External lips",
+      "Salivary gland openings"
+     ],
+     "a": 1,
+     "why": "The tongue lies in the mouth cavity proper. p59-60"
+    },
+    {
+     "n": 395,
+     "t": "Oxygenated blood is pumped from the left ventricle to the body through the:",
+     "o": [
+      "Pulmonary artery",
+      "Superior vena cava",
+      "Aorta",
+      "Pulmonary veins"
+     ],
+     "a": 2,
+     "why": "The left ventricle pumps blood through the aortic valve into the aorta. p70"
+    },
+    {
+     "n": 314,
+     "t": "The Eustachian tube (pharyngotympanic tube) opens into which part of the pharynx?",
+     "o": [
+      "Oropharynx",
+      "Laryngopharynx",
+      "Nasopharynx",
+      "Hypopharynx"
+     ],
+     "a": 2,
+     "why": "The nasopharynx shows the opening of the pharyngotympanic (Eustachian) tube. p63"
+    },
+    {
+     "n": 312,
+     "t": "Approximately how long is the pharynx according to the text?",
+     "o": [
+      "3 inches",
+      "5 inches",
+      "7 inches",
+      "9 inches"
+     ],
+     "a": 1,
+     "why": "It is approximately 5 inches long. p63"
+    },
+    {
+     "n": 379,
+     "t": "The common bile duct is formed by the union of the:",
+     "o": [
+      "Cystic duct and main pancreatic duct",
+      "Right and left hepatic ducts",
+      "Common hepatic duct and cystic duct",
+      "Hepatopancreatic duct and cystic duct"
+     ],
+     "a": 2,
+     "why": "The cystic duct joins the common hepatic duct to form the bile duct. p68"
+    },
+    {
+     "n": 249,
+     "t": "The caval opening is located at the level of:",
+     "o": [
+      "T8 vertebra",
+      "T10 vertebra",
+      "T12 vertebra",
+      "L1 vertebra"
+     ],
+     "a": 0,
+     "why": "The caval opening lies opposite T8. p55"
+    },
+    {
+     "n": 343,
+     "t": "The jejunum and ileum together occupy what proportion of the small intestine's length?",
+     "o": [
+      "Proximal 1/5",
+      "Proximal 2/5 (jejunum) and distal 3/5 (ileum)",
+      "Equal halves",
+      "Distal 1/3 only"
+     ],
+     "a": 1,
+     "why": "Jejunum is the proximal two-fifths and ileum the distal three-fifths. p66"
+    },
+    {
+     "n": 96,
+     "t": "The lambdoid suture is located between:",
+     "o": [
+      "Frontal and parietal bones",
+      "Parietal and occipital bones",
+      "Temporal and occipital bones",
+      "Frontal and occipital bones"
+     ],
+     "a": 1,
+     "why": "The lambdoid suture lies between the occipital bone and the two parietal bones. p26"
+    },
+    {
+     "n": 391,
+     "t": "Which chamber pumps deoxygenated blood to the lungs through the pulmonary artery?",
+     "o": [
+      "Left ventricle",
+      "Right ventricle",
+      "Left atrium",
+      "Right atrium"
+     ],
+     "a": 1,
+     "why": "The right ventricle pumps deoxygenated blood through the pulmonary valve into the pulmonary artery. p70"
+    },
+    {
+     "n": 402,
+     "t": "Oxygenated blood returns from the lungs to the heart via:",
+     "o": [
+      "Superior vena cava",
+      "Inferior vena cava",
+      "Four pulmonary veins",
+      "Aortic branches"
+     ],
+     "a": 2,
+     "why": "Oxygenated blood returns via four pulmonary veins. p72"
+    },
+    {
+     "n": 349,
+     "t": "The sigmoid colon is also known as:",
+     "o": [
+      "Pelvic colon",
+      "Right colic flexure",
+      "Anal canal",
+      "Cecal pouch"
+     ],
+     "a": 0,
+     "why": "The sigmoid is also called the pelvic colon. p67"
+    },
+    {
+     "n": 326,
+     "t": "The oesophagus is described as a:",
+     "o": [
+      "Short dilated muscular bag",
+      "Muscular tube about 25 cm long",
+      "J-shaped organ in the abdomen",
+      "Flat membranous passage"
+     ],
+     "a": 1,
+     "why": "The oesophagus is a muscular tube about 25 cm long. p64"
+    },
+    {
+     "n": 372,
+     "t": "Approximately how long is the pancreas?",
+     "o": [
+      "5–8 cm",
+      "12–15 cm",
+      "20–25 cm",
+      "30 cm"
+     ],
+     "a": 1,
+     "why": "It is approximately 12-15 cm long. p68"
+    },
+    {
+     "n": 347,
+     "t": "The appendix (vermiform appendix) is attached to which part of the large intestine?",
+     "o": [
+      "Sigmoid colon",
+      "Transverse colon",
+      "Cecum",
+      "Rectum"
+     ],
+     "a": 2,
+     "why": "The appendix opens into the caecum below the ileal opening. p67"
+    },
+    {
+     "n": 4,
+     "t": "What structure separates the epiphysis and diaphysis in growing long bones?",
+     "o": [
+      "Periosteum",
+      "Medullary cavity",
+      "Epiphyseal plate",
+      "Endosteum"
+     ],
+     "a": 2,
+     "why": "In growing bones the epiphysis and diaphysis are separated by the epiphyseal plate of hyaline cartilage. p11"
+    }
+   ],
+   "fill": [
+    {
+     "n": 138,
+     "t": "The coccyx is formed by fusion of _____ vertebrae.",
+     "ans": "3",
+     "why": "3 (±1) coccygeal vertebrae. p32"
+    },
+    {
+     "n": 351,
+     "t": "The small intestine consists of three parts: duodenum, __________, and ileum.",
+     "ans": "jejunum",
+     "why": "Duodenum, jejunum, ileum. p66"
+    },
+    {
+     "n": 531,
+     "t": "The kidney is __________ in shape and measures about 12 × 6 × 3 cm.",
+     "ans": "bean",
+     "why": "The kidney is bean-shaped, 12 x 6 x 3 cm. p88"
+    },
+    {
+     "n": 104,
+     "t": "The point of junction between the coronal and sagittal sutures is called _____.",
+     "ans": "bregma",
+     "why": "The junction of coronal and sagittal sutures is the bregma. p26"
+    },
+    {
+     "n": 370,
+     "t": "The gallbladder has three main parts: fundus, __________, and neck.",
+     "ans": "body",
+     "why": "Gall bladder parts: fundus, body, neck. p68"
+    },
+    {
+     "n": 74,
+     "t": "The thoracic cage is bounded posteriorly by ______ thoracic vertebrae.",
+     "ans": "12",
+     "why": "Bounded posteriorly by 12 thoracic vertebrae. p24"
+    },
+    {
+     "n": 381,
+     "t": "The pancreas consists of four main parts: head, neck, body, and __________.",
+     "ans": "tail",
+     "why": "Head, neck, body and tail. p69"
+    },
+    {
+     "n": 546,
+     "t": "The pituitary gland weighs about __________ gm and lies below the brain.",
+     "ans": "0.5",
+     "why": "The pituitary weighs about half a gram. p99"
+    },
+    {
+     "n": 78,
+     "t": "The manubrium articulates with the body of the sternum to form the ______ angle",
+     "ans": "sternal",
+     "why": "Manubrium plus body form the sternal angle. p24"
+    },
+    {
+     "n": 75,
+     "t": "The thoracic outlet is separated from the abdominal cavity by the ______.",
+     "ans": "diaphragm",
+     "why": "The thoracic outlet is closed by the diaphragm, separating thorax from abdomen. p24"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "level": "صعب",
+   "marks": 40,
+   "mcq": [
+    {
+     "n": 246,
+     "t": "Through which opening does the inferior vena cava pass through the diaphragm?",
+     "o": [
+      "Aortic opening",
+      "Oesophageal opening",
+      "Caval opening",
+      "Costal opening"
+     ],
+     "a": 2,
+     "why": "The caval opening transmits the inferior vena cava. p55"
+    },
+    {
+     "n": 418,
+     "t": "In systemic circulation, oxygenated blood is carried from the heart to the body tissues through the:",
+     "o": [
+      "Pulmonary artery",
+      "Aorta and its branches",
+      "Pulmonary veins",
+      "Superior vena cava"
+     ],
+     "a": 1,
+     "why": "Oxygenated blood is pumped through the aorta and distributed to the tissues. p72"
+    },
+    {
+     "n": 406,
+     "t": "Oxygenation of blood (exchange of gases) occurs in the:",
+     "o": [
+      "Right atrium",
+      "Lungs",
+      "Left ventricle",
+      "Aorta"
+     ],
+     "a": 1,
+     "why": "Gas exchange takes place in the lungs. p72"
+    },
+    {
+     "n": 448,
+     "t": "The internal carotid artery mainly supplies:",
+     "o": [
+      "The face and scalp",
+      "The brain, eye, and pituitary gland",
+      "The upper limb",
+      "The thyroid gland only"
+     ],
+     "a": 1,
+     "why": "The internal carotid supplies the brain, eyeball and pituitary gland. p77"
+    },
+    {
+     "n": 524,
+     "t": "The size of the kidney is approximately:",
+     "o": [
+      "10 × 5 × 2 cm",
+      "12 × 6 × 3 cm",
+      "15 × 7 × 4 cm",
+      "8 × 4 × 2 cm"
+     ],
+     "a": 1,
+     "why": "Size 12 x 6 x 3 cm. p88"
+    },
+    {
+     "n": 477,
+     "t": "The nasal cavities are separated by:",
+     "o": [
+      "Nasal conchae",
+      "Nasal septum",
+      "Maxillary sinus",
+      "Frontal bone"
+     ],
+     "a": 1,
+     "why": "The two nasal cavities are separated by the nasal septum. p83"
+    },
+    {
+     "n": 545,
+     "t": "The gonads secrete:",
+     "o": [
+      "Insulin and glucagon",
+      "Testosterone, estrogen, and progesterone",
+      "Adrenaline and noradrenaline",
+      "Thyroxin"
+     ],
+     "a": 1,
+     "why": "Testes secrete testosterone; ovaries secrete oestrogen and progesterone. p100"
+    },
+    {
+     "n": 492,
+     "t": "The single cartilages of the larynx include:",
+     "o": [
+      "Thyroid, cricoid, epiglottis",
+      "Arytenoid, corniculate, cuneiform",
+      "Tracheal rings",
+      "None of the above"
+     ],
+     "a": 0,
+     "why": "The single cartilages are thyroid, cricoid and epiglottis. p85"
+    },
+    {
+     "n": 468,
+     "t": "Purkinje fibers spread into:",
+     "o": [
+      "Atrial muscle fibers",
+      "Ventricular muscle fibers",
+      "Coronary arteries",
+      "Pulmonary veins"
+     ],
+     "a": 1,
+     "why": "They spread into the ventricular muscle fibers. p82"
+    },
+    {
+     "n": 536,
+     "t": "The endocrine system is formed of:",
+     "o": [
+      "Glands with ducts",
+      "Ductless glands secreting hormones into blood",
+      "Muscular organs",
+      "Nervous tissue only"
+     ],
+     "a": 1,
+     "why": "The endocrine system is ductless glands secreting hormones into the blood. p99"
+    },
+    {
+     "n": 484,
+     "t": "The largest paranasal sinus is:",
+     "o": [
+      "Frontal sinus",
+      "Maxillary sinus",
+      "Ethmoidal sinus",
+      "Sphenoidal sinus"
+     ],
+     "a": 1,
+     "why": "The maxillary sinus is the largest air sinus. p84"
+    },
+    {
+     "n": 498,
+     "t": "The trachea ends in the thorax at the level of:",
+     "o": [
+      "C6 vertebra",
+      "T2 vertebra",
+      "T4 vertebra (sternal angle)",
+      "T6 vertebra"
+     ],
+     "a": 2,
+     "why": "It ends behind the sternal angle, at the lower border of T4. p85"
+    },
+    {
+     "n": 465,
+     "t": "The A.V. bundle is also called:",
+     "o": [
+      "Purkinje system",
+      "Bundle of His",
+      "Pacemaker bundle",
+      "Septal fibers"
+     ],
+     "a": 1,
+     "why": "The A.V. bundle is the bundle of His. p82"
+    },
+    {
+     "n": 494,
+     "t": "The vocal cords are located in the:",
+     "o": [
+      "Trachea",
+      "Pharynx",
+      "Larynx",
+      "Bronchi"
+     ],
+     "a": 2,
+     "why": "The larynx contains the vocal cords. p85"
+    },
+    {
+     "n": 522,
+     "t": "The shape of the kidney is:",
+     "o": [
+      "Oval",
+      "Bean-shaped",
+      "Triangular",
+      "Cuboidal"
+     ],
+     "a": 1,
+     "why": "The kidney is bean-shaped. p88"
+    },
+    {
+     "n": 542,
+     "t": "The parathyroid hormone regulates:",
+     "o": [
+      "Blood glucose",
+      "Calcium and phosphorus metabolism",
+      "Protein synthesis",
+      "Blood pressure"
+     ],
+     "a": 1,
+     "why": "PTH regulates calcium and phosphorus metabolism. p99"
+    },
+    {
+     "n": 479,
+     "t": "The curved bony projections from the lateral wall of the nasal cavity are called:",
+     "o": [
+      "Meatuses",
+      "Conchae",
+      "Sinuses",
+      "Turbulence folds"
+     ],
+     "a": 1,
+     "why": "The lateral wall carries three curved bony projections, the nasal conchae. p83"
+    },
+    {
+     "n": 543,
+     "t": "The suprarenal (adrenal) glands are located:",
+     "o": [
+      "At the lower poles of kidneys",
+      "At the upper poles of kidneys",
+      "Beside the pancreas",
+      "In the pelvic cavity"
+     ],
+     "a": 1,
+     "why": "The suprarenal glands sit at the upper poles of the kidneys. p99"
+    },
+    {
+     "n": 497,
+     "t": "The trachea is supported by:",
+     "o": [
+      "10–12 cartilages",
+      "16–20 C-shaped cartilages",
+      "25–30 cartilages",
+      "5–7 cartilages"
+     ],
+     "a": 1,
+     "why": "It is supported by 16-20 C-shaped cartilages. p85"
+    },
+    {
+     "n": 237,
+     "t": "Cardiac muscle contraction is:",
+     "o": [
+      "Voluntary",
+      "Involuntary",
+      "Reflex only",
+      "Controlled by somatic nerves"
+     ],
+     "a": 1,
+     "why": "Cardiac muscle contraction is involuntary. p47"
+    },
+    {
+     "n": 512,
+     "t": "The fissures of the right lung are:",
+     "o": [
+      "Oblique only",
+      "Horizontal only",
+      "Oblique and horizontal",
+      "None"
+     ],
+     "a": 2,
+     "why": "Right lung has two fissures: oblique and horizontal. p86"
+    },
+    {
+     "n": 491,
+     "t": "The larynx is formed of:",
+     "o": [
+      "5 cartilages",
+      "9 cartilages (3 single, 3 paired)",
+      "7 cartilages",
+      "12 cartilages"
+     ],
+     "a": 1,
+     "why": "The larynx has 9 cartilages: 3 single and 3 paired. p85"
+    },
+    {
+     "n": 440,
+     "t": "The axillary artery is the continuation of:",
+     "o": [
+      "The subclavian artery",
+      "The brachial artery",
+      "The femoral artery",
+      "The common iliac artery"
+     ],
+     "a": 0,
+     "why": "The axillary artery is the continuation of the subclavian artery. p76"
+    },
+    {
+     "n": 508,
+     "t": "The weight of the right lung is approximately:",
+     "o": [
+      "565 g",
+      "625 g",
+      "700 g",
+      "500 g"
+     ],
+     "a": 1,
+     "why": "Right lung weight 625 g. p86"
+    },
+    {
+     "n": 478,
+     "t": "Each nasal cavity opens posteriorly into:",
+     "o": [
+      "Oral cavity",
+      "Nasopharynx",
+      "Larynx",
+      "Trachea"
+     ],
+     "a": 1,
+     "why": "Each cavity opens posteriorly into the nasopharynx. p83"
+    },
+    {
+     "n": 469,
+     "t": "The electric impulse passes from S.A. node to A.V. node through:",
+     "o": [
+      "Purkinje fibers",
+      "Muscle fibers of both atria",
+      "Coronary vessels",
+      "Ventricular septum"
+     ],
+     "a": 1,
+     "why": "The impulse travels from S.A. node through the atrial muscle fibers to the A.V. node. p82"
+    },
+    {
+     "n": 439,
+     "t": "The brachial artery is the continuation of:",
+     "o": [
+      "The axillary artery",
+      "The radial artery",
+      "The subclavian artery",
+      "The ulnar artery"
+     ],
+     "a": 0,
+     "why": "The axillary artery continues as the brachial artery. p76"
+    },
+    {
+     "n": 447,
+     "t": "Which artery supplies structures outside the skull (e.g., face, scalp, neck muscles)?",
+     "o": [
+      "Internal carotid artery",
+      "External carotid artery",
+      "Subclavian artery",
+      "Vertebral artery"
+     ],
+     "a": 1,
+     "why": "The external carotid supplies structures outside the skull. p77"
+    },
+    {
+     "n": 496,
+     "t": "The trachea is approximately:",
+     "o": [
+      "5 cm long",
+      "10 cm long",
+      "20 cm long",
+      "30 cm long"
+     ],
+     "a": 1,
+     "why": "The trachea is a 10 cm long tube. p85"
+    },
+    {
+     "n": 5,
+     "t": "Which of the following is a short bone?",
+     "o": [
+      "Scapula",
+      "Carpal bone",
+      "Vertebra",
+      "Femur"
+     ],
+     "a": 1,
+     "why": "Short bones: carpal bones of the hand and tarsal bones of the foot. p11"
+    }
+   ],
+   "fill": [
+    {
+     "n": 367,
+     "t": "The gallbladder is a pear-shaped sac that lies in the cystic fossa on the visceral surface of the liver and __________ bile.",
+     "ans": "stores",
+     "why": "The gall bladder stores and concentrates bile. p68"
+    },
+    {
+     "n": 185,
+     "t": "Synovial fluid helps in lubrication, reducing erosion, and _____ of articular cartilage.",
+     "ans": "nourishment",
+     "why": "Synovial fluid lubricates, reduces erosion and nourishes the cartilage. p38"
+    },
+    {
+     "n": 324,
+     "t": "The __________ tonsil is located at the base of the tongue, while the __________ tonsil is located on the lateral walls of the oropharynx.",
+     "ans": "lingual, palatine",
+     "why": "The lingual tonsil is on the tongue's posterior third; the palatine tonsil on the oropharyngeal wall. p60, p63"
+    },
+    {
+     "n": 200,
+     "t": "The intra-articular tendon of the long head of the biceps is found inside the _____ joint.",
+     "ans": "shoulder",
+     "why": "The biceps long head tendon lies inside the shoulder joint. p40"
+    },
+    {
+     "n": 293,
+     "t": "The posterior 1/3 of the dorsal surface of the tongue is smooth and contains the ________________ tonsil, while it lies in the oropharynx.",
+     "ans": "lingual",
+     "why": "The posterior 1/3 contains the lingual tonsil. p60"
+    },
+    {
+     "n": 353,
+     "t": "The __________ is a narrow tube-like structure attached to the cecum, continuous with it below the opening of the ileum.",
+     "ans": "vermiform appendix",
+     "why": "The appendix opens into the caecum below the ileal opening. p67"
+    },
+    {
+     "n": 396,
+     "t": "The heart is located behind the sternum and extends from the __________ to the __________ costal cartilages.",
+     "ans": "2nd, 6th",
+     "why": "The heart extends from the 2nd to the 6th costal cartilages. p70"
+    },
+    {
+     "n": 366,
+     "t": "The liver is a large __________-shaped organ weighing about 1.5 kg, located in the upper right part below the diaphragm.",
+     "ans": "wedge",
+     "why": "The liver is a large wedge-shaped organ. p68"
+    },
+    {
+     "n": 295,
+     "t": "Permanent teeth total ________________ in number (16 above and 16 below), while milk (deciduous) teeth total ________________ .",
+     "ans": "32, 20",
+     "why": "Permanent teeth 32, milk teeth 20. p61"
+    },
+    {
+     "n": 337,
+     "t": "The stomach has two curvatures: the lesser curvature (concave, right border) and the greater curvature (convex, __________ border).",
+     "ans": "left",
+     "why": "The greater curvature is the left border. p64"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "level": "صعب جدًا",
+   "marks": 40,
+   "mcq": [
+    {
+     "n": 446,
+     "t": "The common carotid artery divides into:",
+     "o": [
+      "External and internal carotid arteries",
+      "External carotid and subclavian arteries",
+      "Internal carotid and vertebral arteries",
+      "Brachiocephalic and subclavian arteries"
+     ],
+     "a": 0,
+     "why": "The common carotid divides into external and internal carotid arteries. p77"
+    },
+    {
+     "n": 557,
+     "t": "The forebrain consists of:",
+     "o": [
+      "Cerebral hemispheres and diencephalon",
+      "Midbrain and cerebellum",
+      "Pons and medulla",
+      "Spinal cord and thalamus"
+     ],
+     "a": 0,
+     "why": "Forebrain: cerebral hemispheres and diencephalon. p107"
+    },
+    {
+     "n": 46,
+     "t": "Which of the following is NOT a skin appendage?",
+     "o": [
+      "Hair",
+      "Nails",
+      "Sweat glands",
+      "Blood vessels"
+     ],
+     "a": 3,
+     "why": "Skin appendages listed are hairs, nails, sebaceous glands and sweat glands; blood vessels are not one. p7"
+    },
+    {
+     "n": 597,
+     "t": "The correct order of meninges from inside to outside is:",
+     "o": [
+      "Dura → Pia → Arachnoid",
+      "Pia → Arachnoid → Dura",
+      "Arachnoid → Pia → Dura",
+      "Dura → Arachnoid → Pia"
+     ],
+     "a": 1,
+     "why": "From inside out: pia, arachnoid, dura. p110"
+    },
+    {
+     "n": 558,
+     "t": "The hindbrain consists of:",
+     "o": [
+      "Cerebral hemispheres and thalamus",
+      "Pons, medulla oblongata, and cerebellum",
+      "Midbrain and hypothalamus",
+      "Cortex and basal ganglia"
+     ],
+     "a": 1,
+     "why": "Hindbrain: pons, medulla oblongata and cerebellum. p107"
+    },
+    {
+     "n": 572,
+     "t": "The sensory area (areas 3,1,2) is located in the:",
+     "o": [
+      "Frontal lobe",
+      "Parietal lobe",
+      "Temporal lobe",
+      "Occipital lobe"
+     ],
+     "a": 1,
+     "why": "The main sensory area (3,1,2) is in the parietal lobe. p108"
+    },
+    {
+     "n": 605,
+     "t": "The abducent nerve supplies:",
+     "o": [
+      "Superior oblique muscle",
+      "Lateral rectus muscle of the eye",
+      "Medial rectus muscle",
+      "Inferior oblique muscle"
+     ],
+     "a": 1,
+     "why": "The abducent nerve supplies the lateral rectus. p111"
+    },
+    {
+     "n": 555,
+     "t": "The number of cranial nerves is:",
+     "o": [
+      "31 pairs",
+      "12 pairs",
+      "24 pairs",
+      "10 pairs"
+     ],
+     "a": 1,
+     "why": "12 pairs of cranial nerves. p106"
+    },
+    {
+     "n": 298,
+     "t": "The duct of the parotid gland (parotid duct) opens:",
+     "o": [
+      "In the floor of the mouth opposite the tongue",
+      "Opposite the upper second molar tooth in the vestibule",
+      "Under the tongue at the frenulum",
+      "Into the sublingual fold"
+     ],
+     "a": 1,
+     "why": "The parotid duct opens opposite the upper second molar tooth. p62"
+    },
+    {
+     "n": 248,
+     "t": "The oesophageal opening transmits all of the following EXCEPT:",
+     "o": [
+      "Oesophagus",
+      "Vagus nerves",
+      "Phrenic nerve",
+      "Oesophageal branches of left gastric vessels"
+     ],
+     "a": 2,
+     "why": "The oesophageal opening transmits the oesophagus; the phrenic nerve is not listed among its contents. p55"
+    },
+    {
+     "n": 268,
+     "t": "Which of the following is NOT a boundary of the oral cavity proper?",
+     "o": [
+      "Teeth and gums",
+      "Hard and soft palate (roof)",
+      "Lips and cheeks",
+      "Tongue (floor)"
+     ],
+     "a": 2,
+     "why": "The lips and cheeks bound the vestibule, not the cavity proper. p59"
+    },
+    {
+     "n": 299,
+     "t": "The submandibular gland is described as:",
+     "o": [
+      "The smallest salivary gland",
+      "Nearly horizontal, about the size of the parotid",
+      "The smallest major salivary gland, lying deep under the sublingual fold",
+      "About 1/2 the horizontal size of the upper part of the mouth"
+     ],
+     "a": 1,
+     "why": "The file's key is B. The lecture says the submandibular gland is about half the size of the parotid, not the same size. p62"
+    },
+    {
+     "n": 603,
+     "t": "Cranial nerves 1 and 2 are attached to:",
+     "o": [
+      "Midbrain",
+      "Cerebral hemisphere",
+      "Pons",
+      "Medulla oblongata"
+     ],
+     "a": 1,
+     "why": "Cranial nerves I and II attach to the cerebral hemispheres. p111"
+    },
+    {
+     "n": 111,
+     "t": "The pterion is the meeting point of:",
+     "o": [
+      "Frontal, parietal, sphenoid, temporal",
+      "Frontal, occipital, parietal, temporal",
+      "Frontal, maxilla, zygomatic, sphenoid",
+      "Parietal, occipital, temporal, sphenoid"
+     ],
+     "a": 0,
+     "why": "The pterion is where parietal, frontal, sphenoid and temporal meet. p29"
+    },
+    {
+     "n": 586,
+     "t": "The central canal of the spinal cord extends into:",
+     "o": [
+      "Upper half of medulla",
+      "Lower half of medulla and spinal cord",
+      "Cerebellum",
+      "Cerebral hemispheres"
+     ],
+     "a": 1,
+     "why": "The central canal runs in the spinal cord and lower half of the medulla. p109"
+    },
+    {
+     "n": 574,
+     "t": "The visual area (areas 17,18,19) is located in the:",
+     "o": [
+      "Frontal lobe",
+      "Parietal lobe",
+      "Temporal lobe",
+      "Occipital lobe"
+     ],
+     "a": 3,
+     "why": "The visual area (17,18,19) is in the occipital lobe. p108"
+    },
+    {
+     "n": 481,
+     "t": "Which of the following is NOT a function of the nose?",
+     "o": [
+      "Smell",
+      "Filtration of air",
+      "Resonance of voice",
+      "Warming of inspired air"
+     ],
+     "a": 2,
+     "why": "The listed nose functions are smell, filtration and warming of air; voice resonance belongs to the paranasal sinuses. p83-84"
+    },
+    {
+     "n": 553,
+     "t": "The peripheral nervous system includes:",
+     "o": [
+      "Brain and spinal cord",
+      "Spinal nerves and cranial nerves",
+      "Cerebrum and cerebellum",
+      "Thalamus and hypothalamus"
+     ],
+     "a": 1,
+     "why": "The PNS includes the spinal and cranial nerves. p106"
+    },
+    {
+     "n": 601,
+     "t": "The number of spinal nerves is:",
+     "o": [
+      "12 pairs",
+      "31 pairs",
+      "24 pairs",
+      "10 pairs"
+     ],
+     "a": 1,
+     "why": "31 pairs of spinal nerves. p111"
+    },
+    {
+     "n": 570,
+     "t": "Brocha’s area is present in:",
+     "o": [
+      "Right hemisphere of right-handed person",
+      "Left hemisphere of right-handed person",
+      "Both hemispheres equally",
+      "Cerebellum"
+     ],
+     "a": 1,
+     "why": "It is typically in the left hemisphere of right-handed people. p107"
+    },
+    {
+     "n": 554,
+     "t": "The number of spinal nerves is:",
+     "o": [
+      "12 pairs",
+      "31 pairs",
+      "24 pairs",
+      "10 pairs"
+     ],
+     "a": 1,
+     "why": "31 pairs of spinal nerves. p106"
+    },
+    {
+     "n": 401,
+     "t": "Deoxygenated blood from the upper and lower parts of the body returns to the heart through the:",
+     "o": [
+      "Pulmonary veins",
+      "Superior and inferior venae cavae",
+      "Pulmonary artery",
+      "Aorta"
+     ],
+     "a": 1,
+     "why": "Venous blood returns via the superior and inferior venae cavae. p72"
+    },
+    {
+     "n": 573,
+     "t": "The auditory area (areas 41,42) is located in the:",
+     "o": [
+      "Frontal lobe",
+      "Parietal lobe",
+      "Temporal lobe",
+      "Occipital lobe"
+     ],
+     "a": 2,
+     "why": "The auditory area (41,42) is in the temporal lobe. p108"
+    },
+    {
+     "n": 585,
+     "t": "The central canal of the midbrain is called:",
+     "o": [
+      "Aqueduct of Sylvius",
+      "Foramen of Monro",
+      "Corpus callosum",
+      "Medial aperture"
+     ],
+     "a": 0,
+     "why": "The midbrain canal is the aqueduct of Sylvius. p109"
+    },
+    {
+     "n": 286,
+     "t": "Intrinsic muscles of the tongue primarily:",
+     "o": [
+      "Move the tongue in all directions",
+      "Change the shape of the tongue (e.g., turn tip up/down, alter borders)",
+      "Attach to the hyoid bone",
+      "Are responsible for protrusion only"
+     ],
+     "a": 1,
+     "why": "Intrinsic muscles change the shape of the tongue. p60"
+    },
+    {
+     "n": 436,
+     "t": "Which artery supplies the lateral side of the forearm and continues to form part of the superficial palmar arch?",
+     "o": [
+      "Ulnar artery",
+      "Radial artery",
+      "Brachial artery",
+      "Axillary artery"
+     ],
+     "a": 1,
+     "why": "The radial artery descends on the lateral side of the forearm; note the lecture gives the superficial palmar arch to the ulnar and the deep arch to the radial. p76"
+    },
+    {
+     "n": 267,
+     "t": "The vestibule of the mouth is bounded by:",
+     "o": [
+      "Teeth and gums internally, lips and cheeks externally",
+      "Hard palate superiorly and tongue inferiorly",
+      "Soft palate and uvula posteriorly",
+      "Pharynx and tonsils"
+     ],
+     "a": 0,
+     "why": "Vestibule: teeth and gums internally, cheeks and lips externally. p59"
+    },
+    {
+     "n": 495,
+     "t": "Which of the following is NOT a function of the larynx?",
+     "o": [
+      "Passage of air",
+      "Production of voice",
+      "Reflex expulsion of foreign bodies",
+      "Gas exchange"
+     ],
+     "a": 3,
+     "why": "Gas exchange is not a laryngeal function; the lecture lists air passage, voice and reflex expulsion. p85"
+    },
+    {
+     "n": 21,
+     "t": "Which of the following is NOT a property of cartilage?",
+     "o": [
+      "Tough and resilient",
+      "Contains blood vessels",
+      "Provides resistance to compression",
+      "Has chondrocytes and matrix"
+     ],
+     "a": 1,
+     "why": "Cartilage has no blood vessels, nerves or lymphatics. p9"
+    },
+    {
+     "n": 407,
+     "t": "The left atrium receives oxygenated blood from:",
+     "o": [
+      "Superior vena cava",
+      "Four pulmonary veins",
+      "Inferior vena cava",
+      "Coronary sinus"
+     ],
+     "a": 1,
+     "why": "The left atrium receives the four pulmonary veins. p72"
+    }
+   ],
+   "fill": [
+    {
+     "n": 441,
+     "t": "The abdominal aorta ends by dividing into the right and left __________ iliac arteries, which further divide into external and internal iliac arteries.",
+     "ans": "common",
+     "why": "Right and left common iliac arteries. p75"
+    },
+    {
+     "n": 385,
+     "t": "The pancreas lies on the posterior abdominal wall, extending from the right side (head in the curve of the duodenum) to the left side near the __________ (organ).",
+     "ans": "spleen",
+     "why": "The pancreas extends from the duodenum to the spleen. p68"
+    },
+    {
+     "n": 444,
+     "t": "The brachial artery lies in the arm and divides into the __________ artery (lateral) and __________ artery (medial) at the level of the cubital fossa.",
+     "ans": "radial, ulnar",
+     "why": "The brachial artery divides into the ulnar (medial) and radial (lateral) arteries. p76"
+    },
+    {
+     "n": 368,
+     "t": "The right and left hepatic ducts unite to form the __________ hepatic duct, which then joins the cystic duct to form the common bile duct.",
+     "ans": "common",
+     "why": "The hepatic ducts unite to form the common hepatic duct. p68"
+    },
+    {
+     "n": 399,
+     "t": "The four main valves of the heart are: tricuspid, pulmonary, __________, and aortic.",
+     "ans": "mitral",
+     "why": "Tricuspid, pulmonary, mitral, aortic. p71"
+    },
+    {
+     "n": 400,
+     "t": "The left side of the heart contains oxygenated blood and includes the left atrium and left __________, while the right side contains deoxygenated blood and includes the right atrium and right ____",
+     "ans": "ventricle, ventricle",
+     "why": "Each side has an atrium and a ventricle. p70"
+    },
+    {
+     "n": 457,
+     "t": "The right common carotid artery arises from the __________ trunk, while the left common carotid artery arises directly from the __________ of the aorta.",
+     "ans": "brachiocephalic, arch",
+     "why": "Right common carotid from the brachiocephalic; left from the arch. p75"
+    },
+    {
+     "n": 458,
+     "t": "Most veins carry __________ blood (deoxygenated) from the periphery back to the heart, except the pulmonary veins which carry __________ blood.",
+     "ans": "deoxygenated, oxygenated",
+     "why": "Veins carry deoxygenated blood except the pulmonary veins. p79"
+    },
+    {
+     "n": 442,
+     "t": "The femoral artery is the continuation of the __________ iliac artery and passes down the front of the thigh to become the __________ artery behind the knee.",
+     "ans": "external, popliteal",
+     "why": "Femoral continues the external iliac and becomes the popliteal behind the knee. p76"
+    },
+    {
+     "n": 324,
+     "t": "The __________ tonsil is located at the base of the tongue, while the __________ tonsil is located on the lateral walls of the oropharynx.",
+     "ans": "lingual, palatine",
+     "why": "The lingual tonsil is on the tongue's posterior third; the palatine tonsil on the oropharyngeal wall. p60, p63"
+    }
+   ]
+  }
+ ]
+}

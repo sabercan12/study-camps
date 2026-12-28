@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-sz-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>امتحانات الأناتومي التجريبية · معسكرات المذاكرة</title>
+<script>try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');
+document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');
+document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
+<style>
+  :root{
+    --bg:#f2f8f4; --card:#ffffff; --ink:#12241b; --muted:#5d7568; --line:#dfeae3;
+    --green:#0f5132; --green2:#1e7a50; --soft:#eaf5ee; --bad:#b3261e; --badsoft:#fdeceb; --ok:#0f7a45;
+  }
+  html[data-sz-theme="dark"]{
+    --bg:#0b1712; --card:#132a20; --ink:#e6f4ec; --muted:#9db6a9; --line:#254234;
+    --green:#8fe0b4; --green2:#5cc08c; --soft:rgba(126,226,184,.10); --bad:#ff9d94; --badsoft:rgba(255,157,148,.12); --ok:#8fe0b4;
+  }
+  html[data-sz-font="l"] body{zoom:1.1} html[data-sz-font="xl"] body{zoom:1.22}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    font-size:14px;line-height:1.75;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:460px;margin:0 auto;padding:0 12px 90px}
+  header.top{position:sticky;top:0;z-index:9;background:linear-gradient(135deg,#0f5132 0%,#1e7a50 100%);
+    color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;border-radius:0 0 16px 16px;
+    box-shadow:0 6px 18px rgba(15,81,50,.22)}
+  header.top a.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:10px;
+    padding:5px 10px;font-size:12px;font-weight:700}
+  header.top .ttl{flex:1;min-width:0}
+  header.top .ttl b{display:block;font-size:15px;font-weight:800}
+  header.top .ttl span{font-size:11px;opacity:.85}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:#8fe0b4;border-radius:99px;transition:width .3s}
+  .hint{font-size:11.5px;color:var(--muted);margin:10px 4px 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;
+    box-shadow:0 2px 8px rgba(15,81,50,.05)}
+  .lec{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:right;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;color:inherit;font:inherit}
+  .lec .num{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--soft);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .lec .tx{flex:1;min-width:0}
+  .lec .tx b{display:block;font-size:13.5px;font-weight:800}
+  .lec .tx i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+  .lec .pr{font-size:11px;font-weight:800;color:var(--green);white-space:nowrap}
+  .mini{height:5px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}
+  .mini i{display:block;height:100%;background:var(--green2);border-radius:99px}
+  .tabs{display:flex;gap:6px;margin:0 0 10px}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:12px;padding:9px 6px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-sz-theme="dark"] .tabs button.on{color:#0b1712}
+  h2.lecT{font-size:15px;margin:2px 2px 10px;font-weight:800}
+  ul.sum{margin:0;padding:0;list-style:none}
+  ul.sum li{position:relative;padding:9px 26px 9px 10px;border-bottom:1px dashed var(--line);font-size:13px}
+  ul.sum li:last-child{border-bottom:0}
+  ul.sum li .en{display:block;direction:ltr;text-align:left;font-size:12.5px;line-height:1.65}
+  ul.sum li .ar{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+  ul.sum li:before{content:"●";position:absolute;right:8px;top:9px;color:var(--green2);font-size:9px}
+  .note{font-size:11.5px;color:var(--muted);background:var(--soft);border-radius:12px;padding:9px 11px;margin:8px 0 0}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:14px;
+    background:var(--green);color:#fff;cursor:pointer;margin-top:10px}
+  html[data-sz-theme="dark"] .btn{color:#0b1712}
+  .btn.ghost{background:var(--soft);color:var(--green);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45}
+  .qhead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+  .qhead .cnt{font-weight:800;color:var(--green)}
+  .qtext{font-size:14px;font-weight:700;line-height:1.9;margin:0 0 10px}
+  .qtext .en{direction:ltr;display:inline-block;text-align:left;font-weight:600}
+  .opt{display:block;width:100%;text-align:right;background:var(--card);border:1.5px solid var(--line);
+    border-radius:12px;padding:11px 12px;margin:0 0 8px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+  .opt.ok{border-color:var(--ok);background:var(--soft)}
+  .opt.bad{border-color:var(--bad);background:var(--badsoft)}
+  .opt .mk{font-weight:800;margin-inline-start:6px}
+  .opt .optr{display:block;margin-top:6px;font-size:11.5px;line-height:1.6;opacity:.95}
+  .opt .optr .en{display:block;direction:ltr;text-align:left;font-size:11.5px}
+  .opt .optr .ar{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  input.fill{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:12px;padding:12px;font:inherit;font-size:13.5px}
+  .why{border-radius:12px;padding:10px 12px;margin:6px 0 0;font-size:12.5px;background:var(--soft);border:1px solid var(--line)}
+  .why.bad{background:var(--badsoft);border-color:rgba(179,38,30,.25)}
+  .why b{color:var(--green)}
+  .why .ar{font-size:11.5px;color:var(--muted);margin-top:4px}
+  html[data-sz-theme="dark"] .why b{color:var(--green)}
+  .row{display:flex;gap:8px}
+  .row .btn{margin-top:8px}
+  .done{text-align:center;padding:18px 10px}
+  .done .big{font-size:34px;line-height:1;margin-bottom:8px}
+  .done b{display:block;font-size:15px;margin-bottom:4px}
+  .done span{font-size:12.5px;color:var(--muted)}
+  .hidden{display:none!important}
+  .load{text-align:center;color:var(--muted);padding:40px 0;font-size:13px}
+</style>
+<style>
+  .paper{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:right;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;color:inherit;font:inherit}
+  .paper .num{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--soft);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-weight:800}
+  .paper .tx{flex:1;min-width:0}
+  .paper .tx b{display:block;font-size:13.5px;font-weight:800}
+  .paper .tx i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+  .paper .pr{font-size:11px;font-weight:800;color:var(--green);white-space:nowrap}
+  .lvl{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;
+    background:var(--soft);color:var(--green);margin-inline-start:6px}
+  .sec{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px;font-size:12.5px;font-weight:800}
+  .sec span{font-size:11px;color:var(--muted);font-weight:700}
+  .opt .why{display:block;margin-top:6px;font-size:11.5px;line-height:1.6;opacity:.95}
+  .opt .why .en{display:block;direction:ltr;text-align:left}
+  .opt .why .ar{display:block;color:var(--muted);margin-top:2px}
+  .fill input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+  .ansbox{margin-top:8px;font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .ansbox b{display:block;font-size:12px;color:var(--green);margin-bottom:3px}
+  .row2{display:flex;gap:8px;margin-top:8px}
+  .row2 button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;
+    padding:9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .row2 button.ok{border-color:var(--ok);color:var(--ok)}
+  .row2 button.bad{border-color:var(--bad);color:var(--bad)}
+  .score{position:sticky;top:56px;z-index:5;display:flex;align-items:center;gap:8px;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:12px;font-weight:800}
+  .score b{color:var(--green)}
+  .qdone{opacity:.92}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./index.html">‹ رجوع</a>
+  <div class="ttl"><b>امتحانات الأناتومي التجريبية</b><span>٥ امتحانات · ٤٠ درجة لكل امتحان</span></div>
+</header>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+  var DATA=null, WHY={}, PAPER=null, ST={};
+  var LET='ABCDEFGH';
+  var KEY='camps3.mock.v1';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function ar(n){return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n);}
+  function ls(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+  function paperState(n){
+    ST=ls();
+    if(!ST[n]) ST[n]={a:{},f:{},started:Date.now()};
+    if(!ST[n].started) ST[n].started=Date.now();
+    return ST[n];
+  }
+  function scoreOf(p,st){
+    var s=0;
+    (p.mcq||[]).forEach(function(q,i){ if(st.a[i]!=null && st.a[i]===q.a) s++; });
+    (p.fill||[]).forEach(function(q,i){ if(st.f[i]===1) s++; });
+    return s;
+  }
+  function home(){
+    var box=document.getElementById('app'); box.innerHTML='';
+    var p=el('p','hint','كل امتحان ٤٠ درجة: ٣٠ اختياري + ١٠ أكمل، والأسئلة كلها من بنك الأناتومي. المستوى بيزيد من الأول للخامس.');
+    box.appendChild(p);
+    (DATA.papers||[]).forEach(function(pp){
+      var st=paperState(pp.n);
+      var b=el('button','paper');
+      b.appendChild(el('span','num',ar(pp.n)));
+      var tx=el('div','tx');
+      var t=el('b'); t.textContent='امتحان '+ar(pp.n);
+      var lv=el('span','lvl',pp.level); t.appendChild(lv); tx.appendChild(t);
+      var done=Object.keys(st.a||{}).length+Object.keys(st.f||{}).length;
+      tx.appendChild(el('i',null,done? ('جاوبت '+ar(done)+' من '+ar(40)) : ('٣٠ اختياري + ١٠ أكمل')));
+      b.appendChild(tx);
+      b.appendChild(el('span','pr',ar(40)+' درجة'));
+      b.addEventListener('click',function(){open(pp);});
+      box.appendChild(b);
+    });
+  }
+  function open(pp){
+    PAPER=pp;
+    var box=document.getElementById('app'); box.innerHTML='';
+    var back=el('button','btn ghost','‹ كل الامتحانات');
+    back.type='button'; back.style.marginTop='0';
+    back.addEventListener('click',home);
+    box.appendChild(back);
+    box.appendChild(el('h2','lecT','امتحان '+ar(pp.n)+' · '+pp.level));
+    var sc=el('div','score'); sc.id='sz-mock-score';
+    box.appendChild(sc);
+    var st=paperState(pp.n);
+
+    var secA=el('div','sec'); secA.appendChild(el('strong',null,'أ) اختياري')); secA.appendChild(el('span',null,ar(pp.mcq.length)+' سؤال · '+ar(pp.mcq.length)+' درجة'));
+    box.appendChild(secA);
+    pp.mcq.forEach(function(q,i){ box.appendChild(mcqCard(q,i,st)); });
+
+    var secB=el('div','sec'); secB.appendChild(el('strong',null,'ب) أكمل')); secB.appendChild(el('span',null,ar(pp.fill.length)+' سؤال · '+ar(pp.fill.length)+' درجة'));
+    box.appendChild(secB);
+    pp.fill.forEach(function(q,i){ box.appendChild(fillCard(q,i,st)); });
+
+    var fin=el('button','btn','خلّصت الامتحان');
+    fin.type='button';
+    fin.addEventListener('click',function(){ finish(pp); });
+    box.appendChild(fin);
+    paintScore();
+    window.scrollTo(0,0);
+  }
+  function paintScore(){
+    var box=document.getElementById('sz-mock-score');
+    if(!box||!PAPER) return;
+    var st=paperState(PAPER.n);
+    var done=Object.keys(st.a||{}).length+Object.keys(st.f||{}).length;
+    box.innerHTML='';
+    box.appendChild(el('span',null,'درجتك: '));
+    var b=el('b',null,ar(scoreOf(PAPER,st))+' / '+ar(PAPER.marks||40));
+    box.appendChild(b);
+    box.appendChild(el('span',null,'· جاوبت '+ar(done)+' من '+ar(40)));
+  }
+  function whyFor(n){
+    var w=WHY[String(n)];
+    return w||null;
+  }
+  function mcqCard(q,idx,st){
+    var card=el('div','card'); card.style.margin='0 0 8px';
+    var head=el('div','qhead');
+    head.appendChild(el('span','cnt',ar(idx+1)+'.'));
+    head.appendChild(el('span',null,'اختياري'));
+    card.appendChild(head);
+    var t=el('p','qtext'); t.setAttribute('dir','ltr'); t.style.textAlign='left'; t.textContent=q.t; card.appendChild(t);
+    var w=whyFor(q.n);
+    var chosen=st.a[idx];
+    q.o.forEach(function(txt,i){
+      var b=el('button','opt');
+      b.type='button';
+      var line=el('span',null,LET[i]+'. '+txt);
+      line.setAttribute('dir','ltr'); line.style.display='block'; line.style.textAlign='left';
+      b.appendChild(line);
+      if(chosen!=null){
+        if(i===q.a) b.classList.add('ok');
+        if(i===chosen && chosen!==q.a) b.classList.add('bad');
+        var wtxt = (w && w.bad && w.bad[String(i)] && i!==q.a) ? w.bad[String(i)] : null;
+        if(wtxt){
+          var wb=el('span','why');
+          if(wtxt.en){ var e1=el('span','en',wtxt.en); wb.appendChild(e1); }
+          if(wtxt.ar){ var a1=el('span','ar',wtxt.ar); wb.appendChild(a1); }
+          b.appendChild(wb);
+        }
+      }
+      b.addEventListener('click',function(){
+        if(st.a[idx]!=null) return;
+        st.a[idx]=i; save(); open(PAPER);
+      });
+      card.appendChild(b);
+    });
+    if(chosen!=null){
+      var okLine=el('div','ansbox');
+      okLine.appendChild(el('b',null,'الإجابة الصح: '+LET[q.a]));
+      var okTxt=el('span'); okTxt.setAttribute('dir','ltr'); okTxt.style.display='block'; okTxt.style.textAlign='left';
+      okTxt.textContent=q.o[q.a];
+      okLine.appendChild(okTxt);
+      var okAr = (w && w.ok && w.ok.ar) ? w.ok.ar : '';
+      if(okAr) okLine.appendChild(el('span',null,okAr));
+      else if(q.why) okLine.appendChild(el('span',null,q.why));
+      card.appendChild(okLine);
+    }
+    return card;
+  }
+  function fillCard(q,idx,st){
+    var card=el('div','card fill'); card.style.margin='0 0 8px';
+    var head=el('div','qhead');
+    head.appendChild(el('span','cnt',ar(idx+1)+'.'));
+    head.appendChild(el('span',null,'أكمل · درجة'));
+    card.appendChild(head);
+    var t=el('p','qtext'); t.setAttribute('dir','ltr'); t.style.textAlign='left'; t.textContent=q.t; card.appendChild(t);
+    var cur=st.f[idx];
+    if(cur==null){
+      var inp=el('input'); inp.type='text'; inp.placeholder='اكتب الإجابة';
+      inp.setAttribute('dir','ltr');
+      card.appendChild(inp);
+      var show=el('button','btn ghost','شوف الإجابة');
+      show.type='button';
+      show.addEventListener('click',function(){
+        var val=(inp.value||'').trim();
+        var norm=function(s){return String(s||'').toLowerCase().replace(/[\s\u0640\u064b-\u0652.,،]/g,'');};
+        var auto = norm(val) && norm(val)===norm(q.ans) ? 1 : 0;
+        st.f[idx]=auto; save();
+        var box=el('div','ansbox');
+        box.appendChild(el('b',null,'الإجابة: '));
+        var a=el('span',null,q.ans); a.setAttribute('dir','ltr'); a.style.fontWeight='800';
+        box.appendChild(a);
+        if(q.why) box.appendChild(el('span',null,q.why));
+        card.appendChild(box);
+        var row=el('div','row2');
+        var okb=el('button','ok','أجبتها صح'); var nob=el('button','bad','غلط');
+        okb.type='button'; nob.type='button';
+        okb.addEventListener('click',function(){ st.f[idx]=1; save(); open(PAPER); });
+        nob.addEventListener('click',function(){ st.f[idx]=0; save(); open(PAPER); });
+        row.appendChild(okb); row.appendChild(nob);
+        card.appendChild(row);
+        show.disabled=true;
+      });
+      card.appendChild(show);
+    } else {
+      var box2=el('div','ansbox');
+      box2.appendChild(el('b',null,'الإجابة: '));
+      var a2=el('span',null,q.ans); a2.setAttribute('dir','ltr'); a2.style.fontWeight='800';
+      box2.appendChild(a2);
+      if(q.why) box2.appendChild(el('span',null,q.why));
+      card.appendChild(box2);
+      card.appendChild(el('p','hint',cur===1?'محسوبة صح':'محسوبة غلط'));
+    }
+    return card;
+  }
+  function finish(pp){
+    var st=paperState(pp.n);
+    var s=scoreOf(pp,st);
+    var box=document.getElementById('app'); box.innerHTML='';
+    var back=el('button','btn ghost','‹ كل الامتحانات'); back.type='button'; back.addEventListener('click',home);
+    box.appendChild(back);
+    box.appendChild(el('h2','lecT','نتيجة امتحان '+ar(pp.n)));
+    var c=el('div','card');
+    var big=el('p','qtext','درجتك '+ar(s)+' من '+ar(pp.marks||40));
+    big.style.textAlign='center'; c.appendChild(big);
+    var pct=Math.round(s/(pp.marks||40)*100);
+    c.appendChild(el('p','hint','النسبة: '+ar(pct)+'٪'));
+    var mc=0; (pp.mcq||[]).forEach(function(q,i){ if(st.a[i]===q.a) mc++; });
+    var fc=0; (pp.fill||[]).forEach(function(q,i){ if(st.f[i]===1) fc++; });
+    c.appendChild(el('p','hint','اختياري: '+ar(mc)+' من '+ar(pp.mcq.length)));
+    c.appendChild(el('p','hint','أكمل: '+ar(fc)+' من '+ar(pp.fill.length)));
+    box.appendChild(c);
+    var again=el('button','btn','افتح الامتحان تاني'); again.type='button';
+    again.addEventListener('click',function(){ ST=ls(); ST[pp.n]={a:{},f:{},started:Date.now()}; save(); open(pp); });
+    box.appendChild(again);
+  }
+  function boot(){
+    Promise.all([
+      fetch('./assets/anat-mocks.json',{cache:'no-cache'}).then(function(r){return r.json();}),
+      fetch('./assets/anat-why.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};})
+    ]).then(function(res){
+      DATA=res[0]||{papers:[]}; WHY=res[1]||{};
+      home();
+    }).catch(function(){
+      var box=document.getElementById('app');
+      box.appendChild(el('p','note','مش قادر أحمّل الامتحانات. افتح النت وجرّب تاني.'));
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

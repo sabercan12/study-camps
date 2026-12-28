@@ -258,6 +258,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         BLOCKS.push({id:'onepage',dur:'ساعة ونص',title:'صفحة المادة في ورقة واحدة',sub:'مرور سريع على أهم النقط والأرقام قبل ما تحل.',page:onepage,pageTitle:'ملخص المادة'});
       }
       if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
+      if(SID==='anatomy'){
+        BLOCKS.push({id:'mock',dur:'ساعتين',title:'الامتحانات التجريبية',sub:'٥ امتحانات على شكل ورقتك: ٤٠ درجة لكل واحد، ٣٠ اختياري و١٠ أكمل، من الأسهل للأصعب جدًا. الأسئلة من بنك الأناتومي نفسه، وكل غلطة بيظهر تحتها تفسيرها.',page:'./anatomy-mock.html',pageTitle:'امتحانات الأناتومي التجريبية'});
+      }
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
       if(isFanda){
         BLOCKS.push({id:'mock',dur:'ساعة ونص',title:'امتحان محاكاة كامل — ورقتين',sub:'امتحان محاكاة بنفس تقسيمة الورقة الحقيقية، ١٠٥ درجة.',pdfs:[
