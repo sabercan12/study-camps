@@ -1278,5 +1278,225 @@
     "ar": "الحجاب الحاجز هو أرضية القفص، تحته"
    }
   }
+ },
+ "65": {
+  "ok": {
+   "en": "",
+   "ar": "القفص الصدري محدود من ورا بـ١٢ فقرة صدرية"
+  },
+  "bad": {
+   "0": {
+    "en": "There are 12 thoracic vertebrae, not 10.",
+    "ar": "الفقرات الصدرية ١٢، مش ١٠"
+   },
+   "1": {
+    "en": "There are 12 thoracic vertebrae, not 11.",
+    "ar": "الفقرات الصدرية ١٢، مش ١١"
+   },
+   "3": {
+    "en": "The count stops at 12 thoracic vertebrae.",
+    "ar": "العدد بيقف عند ١٢ فقرة صدرية"
+   }
+  }
+ },
+ "66": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة الصدرية العلوية بتوصل التجويف الصدري بالرقبة"
+  },
+  "bad": {
+   "0": {
+    "en": "The abdomen is below the thoracic outlet, separated by the diaphragm.",
+    "ar": "البطن تحت مخرج القفص، بيفصله الحجاب الحاجز"
+   },
+   "2": {
+    "en": "The pelvis is much lower, below the abdomen.",
+    "ar": "الحوض تحت خالص، تحت البطن"
+   },
+   "3": {
+    "en": "The upper limb is attached to the shoulder girdle, not through the thoracic inlet.",
+    "ar": "الطرف العلوي بيتعلق بحزام الكتف، مش من الفتحة الصدرية"
+   }
+  }
+ },
+ "67": {
+  "ok": {
+   "en": "",
+   "ar": "مخرج القفص الصدري مقفول بالحجاب الحاجز"
+  },
+  "bad": {
+   "0": {
+    "en": "The sternum bounds the thoracic cage anteriorly, it does not close the outlet.",
+    "ar": "الستيرنم بيحد القفص من قدام، مش بيقفل المخرج"
+   },
+   "2": {
+    "en": "The xiphoid process is the lowest part of the sternum, not the outlet's closure.",
+    "ar": "الزائفة دي أقل جزء في الستيرنم، مش اللي بتقفل المخرج"
+   },
+   "3": {
+    "en": "The manubrium is the upper part of the sternum.",
+    "ar": "المانوبريوم هو الجزء العلوي من الستيرنم"
+   }
+  }
+ },
+ "68": {
+  "ok": {
+   "en": "",
+   "ar": "التجويف الصدري فيه الرئتين والبلورا والتامور والقلب"
+  },
+  "bad": {
+   "1": {
+    "en": "The abdominal cavity holds the digestive organs, not the lungs and heart.",
+    "ar": "التجويف البطني فيه أعضاء الهضم، مش الرئة والقلب"
+   },
+   "2": {
+    "en": "The pelvic cavity is below the abdomen.",
+    "ar": "التجويف الحوضي تحت البطن"
+   },
+   "3": {
+    "en": "The cranial cavity holds the brain.",
+    "ar": "التجويف القحفي فيه المخ"
+   }
+  }
+ },
+ "69": {
+  "ok": {
+   "en": "",
+   "ar": "الستيرنم تلات أجزاء: المانوبريوم والجسم والزائدة"
+  },
+  "bad": {
+   "0": {
+    "en": "Two parts misses one; the sternum has manubrium, body and xiphoid.",
+    "ar": "جزئين ناقصين، الستيرنم مانوبريوم وجسم وزائدة"
+   },
+   "2": {
+    "en": "It is three parts, not four.",
+    "ar": "تلات أجزاء، مش أربعة"
+   },
+   "3": {
+    "en": "It is three parts, not five.",
+    "ar": "تلات أجزاء، مش خمسة"
+   }
+  }
+ },
+ "70": {
+  "ok": {
+   "en": "",
+   "ar": "الستيرنم بيمفصل مع الترقوتين والغضاريف الضلعية للسبعة ضلوع العليا، والمانوبريوم جزئه العلوي"
+  },
+  "bad": {
+   "1": {
+    "en": "The lecture lists the sternum's articulations with the clavicles and the upper seven costal cartilages, not only the first two.",
+    "ar": "المحاضرة بتقول الترقوتين والسبعة ضلوع العليا، مش أول ضلعين بس"
+   },
+   "2": {
+    "en": "Clavicles alone leaves out the costal cartilages.",
+    "ar": "الترقوتين لوحدهم ناقصين، فيه كمان الغضاريف الضلعية"
+   },
+   "3": {
+    "en": "Ribs alone leaves out the clavicles.",
+    "ar": "الضلوع لوحدها ناقصة، فيه كمان الترقوتين"
+   }
+  }
+ },
+ "71": {
+  "ok": {
+   "en": "",
+   "ar": "زاوية الستيرنم بتتكون بين المانوبريوم وجسم الستيرنم"
+  },
+  "bad": {
+   "0": {
+    "en": "Manubrium and clavicle form the sternoclavicular joint, not the sternal angle.",
+    "ar": "المانوبريوم والترقوة بيعملوا مفصل الترقوة الصدري، مش زاوية الستيرنم"
+   },
+   "2": {
+    "en": "Body and xiphoid form the xiphisternal joint.",
+    "ar": "الجسم والزائدة بيعملوا المفصل الزائفي الصدري"
+   },
+   "3": {
+    "en": "Rib and costal cartilage form a costochondral joint.",
+    "ar": "الضلع والغضروف بيعملوا مفصل ضلعي غضروفي"
+   }
+  }
+ },
+ "72": {
+  "ok": {
+   "en": "",
+   "ar": "الزائدة (الكسيفويد) هي أقل جزء في الستيرنم"
+  },
+  "bad": {
+   "0": {
+    "en": "The manubrium is the upper part, the highest one.",
+    "ar": "المانوبريوم الجزء العلوي، أعلى واحد"
+   },
+   "1": {
+    "en": "The body is the middle part.",
+    "ar": "الجسم هو الجزء الأوسط"
+   },
+   "3": {
+    "en": "The sternal angle is a junction between two parts, not a part itself.",
+    "ar": "زاوية الستيرنم التقاء بين جزئين، مش جزء"
+   }
+  }
+ },
+ "73": {
+  "ok": {
+   "en": "",
+   "ar": "القفص الصدري من الجانبين ١٢ زوج ضلوع بغضاريفهم"
+  },
+  "bad": {
+   "0": {
+    "en": "Ten pairs is short of the 12 pairs on each side.",
+    "ar": "١٠ أزواج أقل من ١٢ اللي على كل جانب"
+   },
+   "1": {
+    "en": "Eleven pairs is short of the 12 pairs on each side.",
+    "ar": "١١ زوج أقل من ١٢ اللي على كل جانب"
+   },
+   "3": {
+    "en": "Thirteen pairs is more than the 12 given.",
+    "ar": "١٣ زوج أكتر من الـ١٢"
+   }
+  }
+ },
+ "79": {
+  "ok": {
+   "en": "",
+   "ar": "في جسم الإنسان ١٢ زوج ضلوع"
+  },
+  "bad": {
+   "0": {
+    "en": "There are 12 pairs, not 10.",
+    "ar": "١٢ زوج، مش ١٠"
+   },
+   "1": {
+    "en": "There are 12 pairs, not 11.",
+    "ar": "١٢ زوج، مش ١١"
+   },
+   "3": {
+    "en": "There are 12 pairs, not 13.",
+    "ar": "١٢ زوج، مش ١٣"
+   }
+  }
+ },
+ "80": {
+  "ok": {
+   "en": "",
+   "ar": "الضلوع الحقيقية هي السبعة العليا لأن غضاريفها بتوصل للستيرنم"
+  },
+  "bad": {
+   "0": {
+    "en": "Five is too few; the true ribs are the upper seven.",
+    "ar": "خمسة قليل، الحقيقية السبعة العليا"
+   },
+   "2": {
+    "en": "The lower five are the false ribs (8-12).",
+    "ar": "الخمسة اللي تحت هما الضلوع الكاذبة"
+   },
+   "3": {
+    "en": "The last two are the floating ribs (11-12).",
+    "ar": "آخر اتنين هما الضلوع السائبة"
+   }
+  }
  }
 }
