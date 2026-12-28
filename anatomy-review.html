@@ -243,17 +243,18 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
 
     var head = el('div', 'qhead');
     head.appendChild(el('span', 'cnt', 'سؤال ' + arNum(total - left + 1) + ' من ' + arNum(total)));
-    head.appendChild(el('span', null, '· باقي ' + arNum(left)));
+    head.appendChild(el('span', null, ' · باقي ' + arNum(left)));
     box.appendChild(head);
 
     var card = el('div', 'card');
     var qt = el('div', 'qtext');
+    qt.setAttribute('dir', 'auto');
     qt.textContent = q.t;
     card.appendChild(qt);
 
     if (q.k === 'blank') {
       var inp = el('input', 'fill');
-      inp.type = 'text'; inp.placeholder = 'اكتب الإجابة'; inp.autocomplete = 'off';
+      inp.type = 'text'; inp.placeholder = 'اكتب الإجابة'; inp.autocomplete = 'off'; inp.setAttribute('dir', 'auto');
       card.appendChild(inp);
       var ok = el('button', 'btn', 'تأكيد الإجابة');
       ok.type = 'button';
@@ -269,6 +270,7 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
     q.o.forEach(function (txt, i) {
       var b = el('button', 'opt');
       b.type = 'button';
+      b.setAttribute('dir', 'auto');
       b.appendChild(el('span', null, txt));
       b.addEventListener('click', function () { gradeChoice(box, card, q, i); });
       opts.appendChild(b);
@@ -304,13 +306,21 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
     saveLec(LEC.id, st);
 
     var why = el('div', 'why' + (correct ? '' : ' bad'));
-    var b = el('b', null, correct ? 'صح ✓ ' : 'مش صح ✕ ');
+    var b = el('b', null, correct ? 'صح ✓' : 'مش صح ✕');
     why.appendChild(b);
     if (!correct) {
-      var right = (q.k === 'blank') ? ('الإجابة: ' + (q.ans || '')) : ('الإجابة الصح: ' + (q.o[q.a] || ''));
-      why.appendChild(el('span', null, right + '. '));
+      var rl = el('div', null);
+      rl.setAttribute('dir', 'auto');
+      rl.textContent = (q.k === 'blank') ? ('الإجابة: ' + (q.ans || '')) : ('الإجابة الصح: ' + (q.o[q.a] || ''));
+      rl.style.fontWeight = '700';
+      why.appendChild(rl);
     }
-    why.appendChild(el('span', null, q.why || ''));
+    if (q.why) {
+      var wl = el('div', null);
+      wl.setAttribute('dir', 'auto');
+      wl.textContent = q.why;
+      why.appendChild(wl);
+    }
     card.appendChild(why);
 
     var next = el('button', 'btn', S.queue.length > 1 ? 'السؤال اللي بعده' : 'خلّص المحاضرة');
