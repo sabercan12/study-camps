@@ -199,6 +199,8 @@ button:disabled{opacity:.6}
     var f=d.fb2||{},q=d.ideas||{},fs=Array.isArray(f.items)?f.items.slice(0,50):[],qs=Array.isArray(q.items)?q.items.slice(0,50):[];
     $('fb2Meta').textContent=num(f.count||0)+' رد';$('ideasMeta').textContent=num(q.count||0)+' اقتراح';
     var fb=$('fb2Box');fb.textContent='';fs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.choice||'تقييم'));if(r.comment)textLine(el,'b',String(r.comment));textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));fb.appendChild(el)});$('fb2Empty').classList.toggle('hidden',fs.length>0);
+    function barsInto(box,order,counts){var b=$(box);b.textContent='';var tot=0;order.forEach(function(k){tot+=counts[k]||0});
+      order.forEach(function(k){var n=counts[k]||0;var row=document.createElement('div');row.className='notice';var pct=tot?Math.round(n*100/tot):0;textLine(row,'t',k+' \u2014 '+num(n)+(tot?(' ('+num(pct)+'\u066a)'):''));var bar=document.createElement('div');bar.style.height='6px';bar.style.borderRadius='99px';bar.style.background='var(--line)';var fill=document.createElement('i');fill.style.display='block';fill.style.height='100%';fill.style.borderRadius='99px';fill.style.background='#1d8a6b';fill.style.width=pct+'%';bar.appendChild(fill);row.appendChild(bar);b.appendChild(row)});}
     var g0=d.fandfb||{},gs=Array.isArray(g0.items)?g0.items.slice(0,200):[];
     $('fandMeta').textContent=num(g0.count||0)+' رد';
     var g1={},g2={};gs.forEach(function(r){g1[r.q1]=(g1[r.q1]||0)+1;g2[r.q2]=(g2[r.q2]||0)+1;});
