@@ -236,7 +236,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var isFanda=(SID==='nursing');
       if(isFanda){
         BLOCKS.push({id:'sum',dur:'ساعة',title:'ملخص الفاندا — ٢١ صفحة',sub:'ملخص التسع محاضرات كلها في ٢١ صفحة: النقط بالإنجليزي وتحتها الشرح بالعربي. اقراه مرة كاملة قبل ما تبدأ الأسئلة.',pdf:'assets/summaries/fanda-summary-21-pages.pdf',pageTitle:'ملخص الفاندا'});
-      } else if(hasMap){
+      } else if(hasMap && SID!=='anatomy'){
         BLOCKS.push({id:'mm1',dur:'ساعة',title:'المايند ماب كاملة',sub:'قراءة وفهم مش حفظ. افتح الخريطة، اسحب وكبّر على كل فرع، واقفل اللي مش داخل دماغك وارجعله في الآخر.',page:mapPage,pageTitle:'خريطة المادة'});
       }
       if(bankIdx>=0){
@@ -266,7 +266,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       }
       if(isFanda){
         BLOCKS.push({id:'prac',dur:'آخر خطوة والأهم',title:'تدريب الأسئلة المقالية والمصطلح',sub:'٣٠ سؤال مقالي + ٢٠ مصطلح علمي على المنهج كله، والإجابات في آخر الملف. حل الأول، وبعدها صحّح من قسم الإجابات.',pdf:'assets/summaries/fanda-practice-50.pdf',pageTitle:'تدريب الفاندا'});
-      } else if(hasMap||hasEssay){
+      } else if((hasMap||hasEssay) && SID!=='anatomy'){
         BLOCKS.push({id:'morn',dur:'الصبح قبل الامتحان',title:hasEssay?'المايند ماب مرة أخيرة + المقالي':'المايند ماب مرة أخيرة',
           sub:hasEssay?'مرور سريع على الخريطة من غير توقف، وبعدين المقالي: اقرا السؤال واكتب الكلمات المفتاحية في دماغك.':'مرور سريع على الخريطة من غير توقف.',
           page:hasEssay?('./essay.html?s='+qid):mapPage,pageTitle:hasEssay?'المايند ماب + المقالي':'خريطة المادة'});
