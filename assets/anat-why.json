@@ -2498,5 +2498,265 @@
     "ar": "الغضروف المطاطي مش مادة الأولي في المحاضرة"
    }
   }
+ },
+ "159": {
+  "ok": {
+   "en": "",
+   "ar": "المفصل الغضروفي الأولي بين المشاشة والجسم (إبيفيزيس وديافيزيس)"
+  },
+  "bad": {
+   "1": {
+    "en": "Vertebrae and discs are the secondary cartilaginous joint.",
+    "ar": "الفقرات والأقراص دي المفصل الثانوي"
+   },
+   "2": {
+    "en": "Skull sutures are fibrous joints.",
+    "ar": "دروز الجمجمة مفاصل ليفية"
+   },
+   "3": {
+    "en": "Teeth and alveolar bone form a gomphosis, a fibrous joint.",
+    "ar": "الأسنان والعظم السنخي جومفوسيس ليفي"
+   }
+  }
+ },
+ "161": {
+  "ok": {
+   "en": "",
+   "ar": "المفصل الغضروفي الثانوي بين أجسام الفقرات والأقراص"
+  },
+  "bad": {
+   "0": {
+    "en": "Epiphysis and diaphysis is the primary cartilaginous joint.",
+    "ar": "المشاشة والجسم دي الأولي"
+   },
+   "2": {
+    "en": "Skull bones join by fibrous sutures.",
+    "ar": "عضم الجمجمة بيتصل بدروز ليفية"
+   },
+   "3": {
+    "en": "Teeth and alveolar bone form a gomphosis.",
+    "ar": "الأسنان والعظم السنخي جومفوسيس"
+   }
+  }
+ },
+ "162": {
+  "ok": {
+   "en": "",
+   "ar": "في الثانوي العظام بيفصلها أقراص من الفيبروكارتيلاج الأبيض"
+  },
+  "bad": {
+   "0": {
+    "en": "Hyaline cartilage alone is the primary type.",
+    "ar": "الهيالين لوحده دي الأولي"
+   },
+   "2": {
+    "en": "Elastic cartilage is not the disc material here.",
+    "ar": "الغضروف المطاطي مش مادة القرص هنا"
+   },
+   "3": {
+    "en": "Ligaments are not what separates the bones in this joint.",
+    "ar": "الأربطة مش اللي بتفصل العظام في المفصل ده"
+   }
+  }
+ },
+ "163": {
+  "ok": {
+   "en": "",
+   "ar": "أسطح العظام في الثانوي مغطاة بطبقة رقيقة من الغضروف الزجاجي"
+  },
+  "bad": {
+   "0": {
+    "en": "Fibrous tissue belongs to fibrous joints.",
+    "ar": "النسيج الليفي بتاع المفاصل الليفية"
+   },
+   "2": {
+    "en": "Elastic cartilage is not the covering here.",
+    "ar": "الغضروف المطاطي مش الغطا هنا"
+   },
+   "3": {
+    "en": "Tendons attach muscle to bone.",
+    "ar": "الأوتار بتوصل العضلة بالعظم"
+   }
+  }
+ },
+ "164": {
+  "ok": {
+   "en": "",
+   "ar": "المفصل الغضروفي الثانوي قليل الحركة (شبه ثابت)"
+  },
+  "bad": {
+   "0": {
+    "en": "Fixed joints are the fibrous type.",
+    "ar": "الثابتة دي الليفية"
+   },
+   "2": {
+    "en": "Freely mobile joints are synovial.",
+    "ar": "الحركة الحرة دي الزلالية"
+   },
+   "3": {
+    "en": "Immovable means fibrous, not this type.",
+    "ar": "غير المتحركة دي الليفية"
+   }
+  }
+ },
+ "165": {
+  "ok": {
+   "en": "",
+   "ar": "المفاصل الغضروفية الثانوية في خط الوسط زي الفقرات"
+  },
+  "bad": {
+   "0": {
+    "en": "Limbs mostly hold synovial joints.",
+    "ar": "الأطراف فيها زلالية أكتر"
+   },
+   "2": {
+    "en": "The skull has fibrous sutures.",
+    "ar": "الجمجمة فيها دروز ليفية"
+   },
+   "3": {
+    "en": "Ribs join the sternum by costal cartilages, not this classification.",
+    "ar": "الضلوع بتتصل بالستيرنم بغضاريف، مش التصنيف ده"
+   }
+  }
+ },
+ "171": {
+  "ok": {
+   "en": "",
+   "ar": "المفاصل الزلالية حرة الحركة"
+  },
+  "bad": {
+   "0": {
+    "en": "Fixed joints are fibrous.",
+    "ar": "الثابتة دي الليفية"
+   },
+   "1": {
+    "en": "Slightly mobile joints are the secondary cartilaginous type.",
+    "ar": "قليلة الحركة دي الغضروفية الثانوية"
+   },
+   "3": {
+    "en": "Immovable is the fibrous type.",
+    "ar": "غير المتحركة دي الليفية"
+   }
+  }
+ },
+ "172": {
+  "ok": {
+   "en": "",
+   "ar": "المفاصل الزلالية أكتر في الأطراف"
+  },
+  "bad": {
+   "0": {
+    "en": "The skull holds fibrous sutures.",
+    "ar": "الجمجمة فيها دروز ليفية"
+   },
+   "2": {
+    "en": "The vertebral column holds cartilaginous joints.",
+    "ar": "العمود الفقري فيه غضروفية"
+   },
+   "3": {
+    "en": "Teeth hold gomphosis, a fibrous joint.",
+    "ar": "الأسنان فيها جومفوسيس ليفي"
+   }
+  }
+ },
+ "173": {
+  "ok": {
+   "en": "",
+   "ar": "المحفظة الليفية قوية ومدعمة بأربطة"
+  },
+  "bad": {
+   "0": {
+    "en": "It is strong, not thin and weak.",
+    "ar": "هي قوية مش رقيقة وضعيفة"
+   },
+   "2": {
+    "en": "The capsule is present in every synovial joint.",
+    "ar": "المحفظة موجودة في كل مفصل زلالي"
+   },
+   "3": {
+    "en": "The capsule is fibrous, not cartilage.",
+    "ar": "المحفظة ليفية مش غضروف"
+   }
+  }
+ },
+ "174": {
+  "ok": {
+   "en": "",
+   "ar": "المحفظة مبطنة بالغشاء الزلالي (سينوفيال)"
+  },
+  "bad": {
+   "0": {
+    "en": "Articular cartilage covers the bone ends, it does not line the capsule.",
+    "ar": "الغضروف المفصلي بيغطي أطراف العظام، مش بيبطن المحفظة"
+   },
+   "2": {
+    "en": "Ligaments are outside the capsule, not its lining.",
+    "ar": "الأربطة بره المحفظة مش بطانتها"
+   },
+   "3": {
+    "en": "Tendons are outside the joint.",
+    "ar": "الأوتار بره المفصل"
+   }
+  }
+ },
+ "175": {
+  "ok": {
+   "en": "",
+   "ar": "أسطح العظام في الزلالي مغطاة بغضروف زجاجي (هيالين)"
+  },
+  "bad": {
+   "0": {
+    "en": "Fibrous tissue belongs to fibrous joints.",
+    "ar": "النسيج الليفي بتاع المفاصل الليفية"
+   },
+   "2": {
+    "en": "Elastic cartilage is not the covering here.",
+    "ar": "الغضروف المطاطي مش الغطا"
+   },
+   "3": {
+    "en": "White fibrocartilage forms discs, it does not cover these surfaces.",
+    "ar": "الفيبروكارتيلاج الأبيض بيعمل أقراص، مش بيغطي الأسطح"
+   }
+  }
+ },
+ "176": {
+  "ok": {
+   "en": "",
+   "ar": "تجويف المفصل فيه كمية صغيرة من السائل الزلالي"
+  },
+  "bad": {
+   "0": {
+    "en": "The cavity holds synovial fluid, not blood.",
+    "ar": "التجويف فيه سائل زلالي مش دم"
+   },
+   "2": {
+    "en": "Ligaments are outside the cavity.",
+    "ar": "الأربطة بره التجويف"
+   },
+   "3": {
+    "en": "Nerve endings are not what fills the cavity.",
+    "ar": "النهايات العصبية مش اللي في التجويف"
+   }
+  }
+ },
+ "177": {
+  "ok": {
+   "en": "",
+   "ar": "الغشاء الزلالي بيفرز ويمتص السائل الزلالي"
+  },
+  "bad": {
+   "0": {
+    "en": "Articular surfaces are covered by hyaline cartilage, not the membrane.",
+    "ar": "الأسطح المفصلية بيغطيها الهيالين، مش الغشاء"
+   },
+   "2": {
+    "en": "Ligaments are separate structures.",
+    "ar": "الأربطة حاجة تانية"
+   },
+   "3": {
+    "en": "The membrane does not ossify with age in the lecture.",
+    "ar": "المحاضرة مش بتقول إنه بيتعظم مع العمر"
+   }
+  }
  }
 }
