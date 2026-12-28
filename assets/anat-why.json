@@ -1718,5 +1718,245 @@
     "ar": "الفرونتال والاوسيبيتال مش بيتقابلوا"
    }
   }
+ },
+ "97": {
+  "ok": {
+   "en": "",
+   "ar": "البريجما نقطة التقاء الكورونال بالسهمي، يعني قدام فوق في نص الجمجمة"
+  },
+  "bad": {
+   "0": {
+    "en": "Lambda is where the sagittal meets the lambdoid suture, at the back.",
+    "ar": "اللامبدا التقاء السهمي باللامبدويد، ورا"
+   },
+   "2": {
+    "en": "A fontanelle is the soft membranous gap in an infant's skull, not this point.",
+    "ar": "الفونتانية فراغ لحمي في جمجمة الرضيع، مش نقطة الالتقاء دي"
+   },
+   "3": {
+    "en": "The vertex is the highest point of the skull, not a suture junction.",
+    "ar": "الفيرتكس أعلى نقطة في الجمجمة، مش التقاء دروز"
+   }
+  }
+ },
+ "98": {
+  "ok": {
+   "en": "",
+   "ar": "اللامبدا نقطة التقاء السهمي باللامبدويد، ورا فوق"
+  },
+  "bad": {
+   "0": {
+    "en": "Bregma is where the sagittal meets the coronal suture, at the front.",
+    "ar": "البريجما التقاء السهمي بالكورونال، قدام"
+   },
+   "2": {
+    "en": "The pterion is where frontal, parietal, sphenoid and temporal meet, on the side.",
+    "ar": "البوتيريون التقاء الفرونتال والباريتال والإسفينويد والتيمبورال، على الجنب"
+   },
+   "3": {
+    "en": "The nasion is the junction of the frontal and nasal bones, at the bridge of the nose.",
+    "ar": "النازيون التقاء الفرونتال والأنفي، عند قنطرة الأنف"
+   }
+  }
+ },
+ "99": {
+  "ok": {
+   "en": "",
+   "ar": "الفونتانية الأمامية بتقفل عند ١٨ شهر"
+  },
+  "bad": {
+   "0": {
+    "en": "The anterior fontanelle is still open at birth; it closes later, at 18 months.",
+    "ar": "الأمامية بتكون مفتوحة وقت الولادة وبتقفل بعدها بـ١٨ شهر"
+   },
+   "1": {
+    "en": "Three months is when the posterior fontanelle closes.",
+    "ar": "٣ شهور دي الفونتانية الخلفية"
+   },
+   "3": {
+    "en": "Two years is later than the lecture's figure of 18 months.",
+    "ar": "سنتين بعد الـ١٨ شهر اللي في المحاضرة"
+   }
+  }
+ },
+ "100": {
+  "ok": {
+   "en": "",
+   "ar": "الفونتانية الخلفية بتقفل عند ٣ شهور"
+  },
+  "bad": {
+   "0": {
+    "en": "At birth it is still open; it closes at 3 months.",
+    "ar": "وقت الولادة لسه مفتوحة، وبتقفل عند ٣ شهور"
+   },
+   "2": {
+    "en": "Eighteen months is when the anterior fontanelle closes.",
+    "ar": "١٨ شهر دي الفونتانية الأمامية"
+   },
+   "3": {
+    "en": "Twelve months is later than the lecture's figure of 3 months.",
+    "ar": "١٢ شهر بعد التلاتة اللي في المحاضرة"
+   }
+  }
+ },
+ "106": {
+  "ok": {
+   "en": "",
+   "ar": "نورما لاتيراليس هي المنظر الجانبي للجمجمة"
+  },
+  "bad": {
+   "0": {
+    "en": "Norma verticalis is the view from above.",
+    "ar": "الفيرتيكاليس منظر من فوق"
+   },
+   "2": {
+    "en": "Norma basalis is the view of the base of the skull.",
+    "ar": "البازاليس منظر قاعدة الجمجمة"
+   },
+   "3": {
+    "en": "Norma frontalis is the view from the front.",
+    "ar": "الفرونتاليس منظر من قدام"
+   }
+  }
+ },
+ "107": {
+  "ok": {
+   "en": "",
+   "ar": "الماندبل هو عظم الفك السفلي"
+  },
+  "bad": {
+   "0": {
+    "en": "The maxilla forms the upper jaw.",
+    "ar": "الماكسيلا هي الفك العلوي"
+   },
+   "2": {
+    "en": "The zygomatic bone forms the cheek.",
+    "ar": "الوجني بيعمل الخد"
+   },
+   "3": {
+    "en": "The temporal bone is on the side of the skull.",
+    "ar": "التيمبورال على جنب الجمجمة"
+   }
+  }
+ },
+ "108": {
+  "ok": {
+   "en": "",
+   "ar": "القوس الوجني بيتحسب من مميزات العظم التيمبورال في المحاضرة"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal bone is in the forehead, not the zygomatic arch.",
+    "ar": "الفرونتال في الجبهة، مش القوس الوجني"
+   },
+   "2": {
+    "en": "The occipital bone is at the back of the skull.",
+    "ar": "الاوسيبيتال ورا الجمجمة"
+   },
+   "3": {
+    "en": "The parietal bone is the roof and side of the vault.",
+    "ar": "الباريتال سقف وجنب القبة"
+   }
+  }
+ },
+ "109": {
+  "ok": {
+   "en": "",
+   "ar": "الناتئ الخشائي (ماستويد) من مميزات العظم التيمبورال"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal bone is in the forehead.",
+    "ar": "الفرونتال في الجبهة"
+   },
+   "2": {
+    "en": "The occipital bone is at the back of the skull.",
+    "ar": "الاوسيبيتال ورا الجمجمة"
+   },
+   "3": {
+    "en": "The sphenoid is in the middle of the skull base and side.",
+    "ar": "الإسفينويد في وسط قاعدة الجمجمة وجنبها"
+   }
+  }
+ },
+ "110": {
+  "ok": {
+   "en": "",
+   "ar": "الصماخ السمعي الخارجي في العظم التيمبورال"
+  },
+  "bad": {
+   "1": {
+    "en": "The occipital bone is at the back of the skull, away from the ear opening.",
+    "ar": "الاوسيبيتال ورا، بعيد عن فتحة الأذن"
+   },
+   "2": {
+    "en": "The parietal bone is the vault, not the ear opening.",
+    "ar": "الباريتال قبة الجمجمة، مش فتحة الأذن"
+   },
+   "3": {
+    "en": "The frontal bone is in the forehead.",
+    "ar": "الفرونتال في الجبهة"
+   }
+  }
+ },
+ "111": {
+  "ok": {
+   "en": "",
+   "ar": "البوتيريون التقاء أربع عظام: فرونتال وباريتال وإسفينويد وتيمبورال"
+  },
+  "bad": {
+   "1": {
+    "en": "The occipital bone is at the back and does not reach the pterion.",
+    "ar": "الاوسيبيتال ورا ومش بيوصل للبوتيريون"
+   },
+   "2": {
+    "en": "The maxilla and zygomatic are facial bones, they do not form the pterion.",
+    "ar": "الماكسيلا والوجني عضم وش، مش بيعملوا البوتيريون"
+   },
+   "3": {
+    "en": "The occipital is posterior; the pterion's four bones are frontal, parietal, sphenoid and temporal.",
+    "ar": "الاوسيبيتال خلفي، والأربعة هما فرونتال وباريتال وإسفينويد وتيمبورال"
+   }
+  }
+ },
+ "112": {
+  "ok": {
+   "en": "",
+   "ar": "البوتيريون علامة على الفرع الأمامي لشريان السحايا الأوسط"
+  },
+  "bad": {
+   "1": {
+    "en": "The posterior division runs further back, away from the pterion.",
+    "ar": "الفرع الخلفي بيجري ورا، بعيد عن البوتيريون"
+   },
+   "2": {
+    "en": "The jugular vein is in the neck, not at the pterion.",
+    "ar": "الوريد الوداجي في الرقبة، مش عند البوتيريون"
+   },
+   "3": {
+    "en": "The carotid artery is in the neck, not at the pterion.",
+    "ar": "الشريان السباتي في الرقبة، مش عند البوتيريون"
+   }
+  }
+ },
+ "115": {
+  "ok": {
+   "en": "",
+   "ar": "العظم الاوسيبيتال في مؤخرة الجمجمة"
+  },
+  "bad": {
+   "0": {
+    "en": "The front of the skull is the frontal bone.",
+    "ar": "قدام الجمجمة هو الفرونتال"
+   },
+   "1": {
+    "en": "The side of the skull is the temporal and parietal bones.",
+    "ar": "جنب الجمجمة تيمبورال وباريتال"
+   },
+   "3": {
+    "en": "The base is formed by the sphenoid, occipital and temporal bones together, not the occipital alone.",
+    "ar": "القاعدة بتتكون من الإسفينويد والاوسيبيتال والتيمبورال مع بعض"
+   }
+  }
  }
 }
