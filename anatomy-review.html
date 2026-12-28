@@ -250,7 +250,10 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
       box.appendChild(el('p', 'note', 'مفيش أسئلة متاحة للمحاضرة دي في البنك.'));
       return;
     }
-    S = { lid: LEC.id, queue: shuffle(all.slice()), pos: 0, first: 0, right: 0, wrongIds: [], answered: 0, finished: false, cur: null, state: 'ask' };
+    /* أول لفّة بترتيب المحاضرة نفسه (زي ما في البنك)، واللفّات اللي بعدها عشوائي */
+    var done = review()[LEC.id] || {};
+    var ordered = (Object.keys(done.c || {}).length || Object.keys(done.w || {}).length) ? shuffle(all.slice()) : all.slice();
+    S = { lid: LEC.id, queue: ordered, pos: 0, first: 0, right: 0, wrongIds: [], answered: 0, finished: false, cur: null, state: 'ask' };
     paintQuestion(box);
   }
 
