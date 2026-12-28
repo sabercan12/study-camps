@@ -1958,5 +1958,265 @@
     "ar": "القاعدة بتتكون من الإسفينويد والاوسيبيتال والتيمبورال مع بعض"
    }
   }
+ },
+ "121": {
+  "ok": {
+   "en": "",
+   "ar": "العجز بيتكون من التحام ٥ فقرات عجزية"
+  },
+  "bad": {
+   "0": {
+    "en": "Three is the coccyx count, not the sacrum.",
+    "ar": "تلاتة دي العصعص مش العجز"
+   },
+   "1": {
+    "en": "Four is not the sacral count in the lecture.",
+    "ar": "أربعة مش عدد فقرات العجز في المحاضرة"
+   },
+   "3": {
+    "en": "Six is more than the 5 sacral vertebrae.",
+    "ar": "ستة أكتر من الخمسة"
+   }
+  }
+ },
+ "122": {
+  "ok": {
+   "en": "",
+   "ar": "العصعص بيتكون من ٣ فقرات (±١)"
+  },
+  "bad": {
+   "1": {
+    "en": "Four is not the coccygeal count; it is 3 (±1).",
+    "ar": "أربعة مش العدد، العصعص ٣ ±١"
+   },
+   "2": {
+    "en": "Five is the sacral count, not the coccyx.",
+    "ar": "خمسة دي فقرات العجز"
+   },
+   "3": {
+    "en": "Six is more than the 3 (±1) coccygeal vertebrae.",
+    "ar": "ستة أكتر من ٣ ±١"
+   }
+  }
+ },
+ "123": {
+  "ok": {
+   "en": "",
+   "ar": "منطقة الرقبة فيها الانحناء العنقي (سيرفيكال)"
+  },
+  "bad": {
+   "0": {
+    "en": "The thoracic curve belongs to the chest region.",
+    "ar": "التوراسيك في منطقة الصدر"
+   },
+   "1": {
+    "en": "The lumbar curve belongs to the lower back.",
+    "ar": "اللامبار في أسفل الضهر"
+   },
+   "3": {
+    "en": "The sacral curve belongs to the sacrum.",
+    "ar": "الساكرال في العجز"
+   }
+  }
+ },
+ "124": {
+  "ok": {
+   "en": "",
+   "ar": "منطقة الصدر فيها الانحناء الصدري (توراسيك)"
+  },
+  "bad": {
+   "0": {
+    "en": "The cervical curve is in the neck.",
+    "ar": "السيرفيكال في الرقبة"
+   },
+   "2": {
+    "en": "The lumbar curve is in the lower back.",
+    "ar": "اللامبار في أسفل الضهر"
+   },
+   "3": {
+    "en": "The sacral curve is in the sacrum.",
+    "ar": "الساكرال في العجز"
+   }
+  }
+ },
+ "125": {
+  "ok": {
+   "en": "",
+   "ar": "الأقراص بين الفقرات المتجاورة، ما عدا العجز والعصعص لأنهم ملتحمين"
+  },
+  "bad": {
+   "0": {
+    "en": "Sacral vertebrae are fused, so there are no discs between them.",
+    "ar": "فقرات العجز ملتحمة، مفيش أقراص بينها"
+   },
+   "1": {
+    "en": "Coccygeal vertebrae are fused too, no discs between them.",
+    "ar": "العصعص كمان ملتحم، مفيش أقراص"
+   },
+   "3": {
+    "en": "Discs are not limited to the cervical region; they lie all down the column.",
+    "ar": "الأقراص مش في الرقبة بس، موجودة في العمود كله"
+   }
+  }
+ },
+ "126": {
+  "ok": {
+   "en": "",
+   "ar": "الفقرات بتعمل حوالي تلات أرباع طول العمود الفقري، والأقراص الربع"
+  },
+  "bad": {
+   "0": {
+    "en": "Half is too little; vertebrae are about three-quarters.",
+    "ar": "النص قليل، الفقرات حوالي تلات أرباع"
+   },
+   "1": {
+    "en": "Two-thirds is less than the lecture's three-quarters.",
+    "ar": "التلتين أقل من التلات أرباع"
+   },
+   "3": {
+    "en": "The discs take about one quarter, so the vertebrae are not the whole length.",
+    "ar": "الأقراص واخدة الربع، فالفقرات مش الطول كله"
+   }
+  }
+ },
+ "127": {
+  "ok": {
+   "en": "",
+   "ar": "الفقرات العنقية ٧"
+  },
+  "bad": {
+   "0": {
+    "en": "Five is the lumbar count.",
+    "ar": "خمسة دي الفقرات القطنية"
+   },
+   "2": {
+    "en": "Twelve is the thoracic count.",
+    "ar": "١٢ دي الفقرات الصدرية"
+   },
+   "3": {
+    "en": "Fourteen is not a count in the column.",
+    "ar": "١٤ مش عدد في العمود الفقري"
+   }
+  }
+ },
+ "128": {
+  "ok": {
+   "en": "",
+   "ar": "الفقرات الصدرية ١٢"
+  },
+  "bad": {
+   "0": {
+    "en": "Seven is the cervical count.",
+    "ar": "سبعة دي العنقية"
+   },
+   "1": {
+    "en": "Ten is not a count in the column.",
+    "ar": "١٠ مش عدد في العمود"
+   },
+   "3": {
+    "en": "Fourteen is not a count in the column.",
+    "ar": "١٤ مش عدد في العمود"
+   }
+  }
+ },
+ "129": {
+  "ok": {
+   "en": "",
+   "ar": "الفقرات القطنية ٥"
+  },
+  "bad": {
+   "0": {
+    "en": "Three is the coccyx count.",
+    "ar": "تلاتة دي العصعص"
+   },
+   "2": {
+    "en": "Seven is the cervical count.",
+    "ar": "سبعة دي العنقية"
+   },
+   "3": {
+    "en": "Nine is not a count in the column.",
+    "ar": "٩ مش عدد في العمود"
+   }
+  }
+ },
+ "130": {
+  "ok": {
+   "en": "",
+   "ar": "العجز التحام ٥ فقرات عجزية"
+  },
+  "bad": {
+   "0": {
+    "en": "Three is the coccyx, not the sacrum.",
+    "ar": "تلاتة دي العصعص مش العجز"
+   },
+   "1": {
+    "en": "Four is not the sacral count.",
+    "ar": "أربعة مش عدد فقرات العجز"
+   },
+   "3": {
+    "en": "Six is more than the 5 sacral vertebrae.",
+    "ar": "ستة أكتر من الخمسة"
+   }
+  }
+ },
+ "131": {
+  "ok": {
+   "en": "",
+   "ar": "العصعص التحام ٣ فقرات (±١)"
+  },
+  "bad": {
+   "0": {
+    "en": "Two to three is not the lecture's figure; it is 3 (±1).",
+    "ar": "٢-٣ مش الرقم، هو ٣ ±١"
+   },
+   "2": {
+    "en": "Five is the sacral count.",
+    "ar": "خمسة دي فقرات العجز"
+   },
+   "3": {
+    "en": "Seven is the cervical count.",
+    "ar": "سبعة دي العنقية"
+   }
+  }
+ },
+ "132": {
+  "ok": {
+   "en": "",
+   "ar": "الانحناء الأولي على شكل C وتقعرُه قدامي، جاي من وضع الجنين"
+  },
+  "bad": {
+   "1": {
+    "en": "The S-shape with posterior concavity is the secondary (adult) curve.",
+    "ar": "الشكل S بالتقعر الخلفي دي الانحناءات الثانوية"
+   },
+   "2": {
+    "en": "Convex anterior describes the cervical and lumbar convexities.",
+    "ar": "التحدب القدامي دي الفقرات العنقية والقطنية"
+   },
+   "3": {
+    "en": "Convex posterior is not how the primary curve is described.",
+    "ar": "التحدب الخلفي مش وصف الانحناء الأولي"
+   }
+  }
+ },
+ "133": {
+  "ok": {
+   "en": "",
+   "ar": "التحدب العنقي بيظهر عند ٣-٤ شهور لما الطفل يمسك راسه"
+  },
+  "bad": {
+   "0": {
+    "en": "At birth the column is still a single C curve.",
+    "ar": "وقت الولادة العمود لسه C واحدة"
+   },
+   "1": {
+    "en": "One month is earlier than the lecture's 3-4 months.",
+    "ar": "شهر بدري عن ٣-٤ شهور"
+   },
+   "3": {
+    "en": "Twelve months is when the lumbar convexity appears with walking.",
+    "ar": "١٢ شهر دي اللامبار مع المشي"
+   }
+  }
  }
 }
