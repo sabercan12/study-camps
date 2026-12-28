@@ -4502,5 +4502,225 @@
     "ar": "الحجاب بيعدي منه مش بدايته"
    }
   }
+ },
+ "328": {
+  "ok": {
+   "en": "",
+   "ar": "المريء بينقسم حسب مساره لتلات أجزاء: عنقي وصدری وبطني"
+  },
+  "bad": {
+   "0": {
+    "en": "Two parts leaves out one of the three (cervical, thoracic, abdominal).",
+    "ar": "جزئين ناقصين، فيه عنقي وصدری وبطني"
+   },
+   "2": {
+    "en": "It is three parts, not four.",
+    "ar": "تلاتة مش أربعة"
+   },
+   "3": {
+    "en": "It is three parts, not five.",
+    "ar": "تلاتة مش خمسة"
+   }
+  }
+ },
+ "330": {
+  "ok": {
+   "en": "",
+   "ar": "شكل المعدة المعتاد إنها على شكل J"
+  },
+  "bad": {
+   "0": {
+    "en": "Spherical is not the shape described for the stomach.",
+    "ar": "الكروي مش شكل المعدة الموصوف"
+   },
+   "2": {
+    "en": "It is not described as linear.",
+    "ar": "مش موصوفة إنها خطية"
+   },
+   "3": {
+    "en": "Triangular is not the shape given.",
+    "ar": "المثلث مش الشكل المذكور"
+   }
+  }
+ },
+ "331": {
+  "ok": {
+   "en": "",
+   "ar": "البواب (بايلورس) محمي بالعضلة العاصرة البوابية"
+  },
+  "bad": {
+   "0": {
+    "en": "The cardiac sphincter guards the cardiac end, not the pyloric end.",
+    "ar": "العاصرة القلبية بتحمي النهاية القلبية"
+   },
+   "2": {
+    "en": "The fundus is the upper dome, not a sphincter.",
+    "ar": "القاع هو القبة العلوية مش عاصرة"
+   },
+   "3": {
+    "en": "The lesser curvature is a border, not a sphincter.",
+    "ar": "الانحناء الصغير حد مش عاصرة"
+   }
+  }
+ },
+ "332": {
+  "ok": {
+   "en": "",
+   "ar": "للمعدة انحناءين: صغير (الحد الأيمن) وكبير (الحد الأيسر)"
+  },
+  "bad": {
+   "0": {
+    "en": "One curvature leaves out the other.",
+    "ar": "انحناء واحد ناقص، فيه اتنين"
+   },
+   "2": {
+    "en": "It is two curvatures, not three.",
+    "ar": "اتنين مش تلاتة"
+   },
+   "3": {
+    "en": "It is two curvatures, not four.",
+    "ar": "اتنين مش أربعة"
+   }
+  }
+ },
+ "333": {
+  "ok": {
+   "en": "",
+   "ar": "الانحناء الصغير هو الحد الأيمن ومقعره لتحت (مقعر)"
+  },
+  "bad": {
+   "0": {
+    "en": "Convex and long describes the greater curvature.",
+    "ar": "المحدب والطويل دي الكبير"
+   },
+   "2": {
+    "en": "The longer border is the greater curvature.",
+    "ar": "الحد الأطول هو الانحناء الكبير"
+   },
+   "3": {
+    "en": "It is a border of the stomach, not an anterior-only feature.",
+    "ar": "هو حد من حدود المعدة مش صفة أمامية بس"
+   }
+  }
+ },
+ "334": {
+  "ok": {
+   "en": "",
+   "ar": "أجزاء المعدة: قلبي (قاع وجسم) وبوابي، والأنتروم جوه الجزء البوابي"
+  },
+  "bad": {
+   "0": {
+    "en": "The fundus is part of the cardiac part in the lecture.",
+    "ar": "القاع جزء من الجزء القلبي"
+   },
+   "1": {
+    "en": "The body is part of the cardiac part in the lecture.",
+    "ar": "الجسم جزء من الجزء القلبي"
+   },
+   "3": {
+    "en": "The cardia is the cardiac part, one of the main parts named.",
+    "ar": "القلبية جزء رئيسي مذكور"
+   }
+  }
+ },
+ "335": {
+  "ok": {
+   "en": "",
+   "ar": "وضع المعدة بيتغير حسب فاضية ولا مليانة"
+  },
+  "bad": {
+   "1": {
+    "en": "The stomach is in the abdomen, not the neck or thorax.",
+    "ar": "المعدة في البطن مش الرقبة ولا الصدر"
+   },
+   "2": {
+    "en": "It is not limited to horizontal or vertical only.",
+    "ar": "مش محصورة بين أفقي ورأسي بس"
+   },
+   "3": {
+    "en": "Its position is not described as depending on the spleen.",
+    "ar": "وضعها مش موصوف إنه تابع للطحال"
+   }
+  }
+ },
+ "341": {
+  "ok": {
+   "en": "",
+   "ar": "الأمعاء الدقيقة تلات أجزاء: اثنا عشر وصائم ولفائفي"
+  },
+  "bad": {
+   "0": {
+    "en": "Two leaves out one of the three parts.",
+    "ar": "اتنين ناقصين، فيه تلاتة"
+   },
+   "2": {
+    "en": "It is three parts, not four.",
+    "ar": "تلاتة مش أربعة"
+   },
+   "3": {
+    "en": "It is three parts, not five.",
+    "ar": "تلاتة مش خمسة"
+   }
+  }
+ },
+ "342": {
+  "ok": {
+   "en": "",
+   "ar": "الاثنا عشر أقصر وأعرض جزء وعلى شكل حرف C"
+  },
+  "bad": {
+   "0": {
+    "en": "The jejunum is the proximal two-fifths, wider than the ileum but not C-shaped.",
+    "ar": "الصائم تلتين خُمس الطول ومش على شكل C"
+   },
+   "1": {
+    "en": "The ileum is the distal three-fifths, narrower.",
+    "ar": "اللفائفي التلات أخماس البعيدة وأضيق"
+   },
+   "3": {
+    "en": "The caecum is part of the large intestine.",
+    "ar": "الأعور من الأمعاء الغليظة"
+   }
+  }
+ },
+ "343": {
+  "ok": {
+   "en": "",
+   "ar": "الصائم الخُمسين الأولين واللفائفي التلات أخماس الباقية"
+  },
+  "bad": {
+   "0": {
+    "en": "One-fifth is short of the jejunum's two-fifths.",
+    "ar": "الخُمس قليل، الصائم خُمسين"
+   },
+   "2": {
+    "en": "They are not equal halves.",
+    "ar": "مش نصين متساويين"
+   },
+   "3": {
+    "en": "The ileum is three-fifths, not one-third.",
+    "ar": "اللفائفي تلات أخماس مش تلت"
+   }
+  }
+ },
+ "344": {
+  "ok": {
+   "en": "",
+   "ar": "الصائم أوسع تجويف وأتخن جدار وأكتر وعائية من اللفائفي"
+  },
+  "bad": {
+   "0": {
+    "en": "A narrow lumen and thin wall describe the ileum.",
+    "ar": "التجويف الضيق والجدار الرقيق دي اللفائفي"
+   },
+   "2": {
+    "en": "More mesenteric fat and free mobility are the ileum's features.",
+    "ar": "الدهون الأكتر والحرية دي صفات اللفائفي"
+   },
+   "3": {
+    "en": "Neither is attached to the pancreas; the duodenum is the fixed part.",
+    "ar": "مفيش واحد فيهم متصل بالبنكرياس، الاثنا عشر هو الثابت"
+   }
+  }
  }
 }
