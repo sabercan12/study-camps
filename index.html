@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v776';
+        var SZ_BUILD = 'camps-v777';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7631,7 +7631,8 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   function drop() { var w = document.getElementById('sz-fand'); if (w && !ls(DONE) && !OPEN && w.parentNode) w.parentNode.removeChild(w); }
   window.addEventListener('popstate', function () {
     if (!gotState || !OPEN || ls(DONE) || ls(HIDE)) return;
-    if (!document.getElementById('sz-fand')) setTimeout(function () { open(); }, 60);
+    if (!document.getElementById('sz-fand')) { setTimeout(function () { open(); }, 60); }
+    else { try { history.pushState({ szFand: 1 }, ''); } catch (e) {} }
   });
   function close(w) { lss(HIDE, '1'); if (w && w.parentNode) w.parentNode.removeChild(w); }
   function open() {
@@ -7658,6 +7659,8 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       '<div class="szf-ok">\u2713 \u0631\u062f\u0643 \u0648\u0635\u0644\u060c \u0634\u0643\u0631\u064b\u0627 \u064a\u0627 \u0628\u0637\u0644.</div>' +
       '</div>';
     document.body.appendChild(w);
+    /* بنحجز سطر في الهيستوري عشان زرار الرجوع ما يطلعش منها */
+    try { history.pushState({ szFand: 1 }, ''); } catch (e) {}
 
     var chosen1 = '', chosen2 = '';
     var inp = w.querySelector('.szf-n');
