@@ -137,8 +137,12 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
   function ls(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
   function paperState(n){
-    ST=ls();
-    if(!ST[n]) ST[n]={a:{},f:{},started:Date.now()};
+    /* مهم: ما نستبدلش الكائن اللي في الذاكرة بنسخة جديدة من التخزين،
+       وإلا هاندلرز الأزرار بتفضل شايلة نسخة قديمة والاختيار بيضيع. */
+    var saved=ls();
+    if(!ST[n]) ST[n]=saved[n]||{a:{},f:{},started:Date.now()};
+    if(!ST[n].a) ST[n].a={};
+    if(!ST[n].f) ST[n].f={};
     if(!ST[n].started) ST[n].started=Date.now();
     return ST[n];
   }
