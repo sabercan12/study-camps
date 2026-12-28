@@ -2758,5 +2758,269 @@
     "ar": "المحاضرة مش بتقول إنه بيتعظم مع العمر"
    }
   }
+ },
+ "178": {
+  "ok": {
+   "en": "",
+   "ar": "السائل الزلالي أصفر باهت ولزج زي زلال البيض"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not clear and watery; the lecture describes it as viscous.",
+    "ar": "مش صافي ومايِع، المحاضرة بتقول لزج"
+   },
+   "2": {
+    "en": "It is not red and thick; blood is not in the joint cavity.",
+    "ar": "مش أحمر وتخين، مفيش دم في التجويف"
+   },
+   "3": {
+    "en": "It is a fluid, not white and solid.",
+    "ar": "سائل مش أبيض وجامد"
+   }
+  }
+ },
+ "179": {
+  "ok": {
+   "en": "",
+   "ar": "وظايف السائل الزلالي: تزليق وتقليل التآكل وتغذية الغضروف، والأربطة حاجة تانية"
+  },
+  "bad": {
+   "0": {
+    "en": "Lubricating the articular cartilage is one of its functions.",
+    "ar": "التزليق دي وظيفة من وظايفه"
+   },
+   "1": {
+    "en": "Reducing cartilage erosion is one of its functions.",
+    "ar": "تقليل التآكل دي وظيفة من وظايفه"
+   },
+   "2": {
+    "en": "Nourishing the cartilage is one of its functions.",
+    "ar": "تغذية الغضروف دي وظيفة من وظايفه"
+   }
+  }
+ },
+ "180": {
+  "ok": {
+   "en": "",
+   "ar": "الأربطة في المفصل الزلالي ممكن تكون بره المحفظة وجواها الاتنين"
+  },
+  "bad": {
+   "0": {
+    "en": "Extracapsular alone leaves out the intracapsular ones like the cruciate.",
+    "ar": "الخارجية لوحدها ناقصة، فيه جواها زي الصليبي"
+   },
+   "1": {
+    "en": "Intracapsular alone leaves out the extracapsular ones.",
+    "ar": "الداخلية لوحدها ناقصة، فيه بره كمان"
+   },
+   "3": {
+    "en": "Ligaments are present and they support the joint.",
+    "ar": "الأربطة موجودة وبتدعم المفصل"
+   }
+  }
+ },
+ "186": {
+  "ok": {
+   "en": "",
+   "ar": "جوه التجويف ممكن يكون قرص مفصلي وغضاريف هلالية وأربطة وأوتار، فكل ما سبق"
+  },
+  "bad": {
+   "0": {
+    "en": "An articular disc alone is incomplete; the lecture lists menisci, ligaments and tendons too.",
+    "ar": "القرص لوحده ناقص، فيه كمان غضاريف وأربطة وأوتار"
+   },
+   "1": {
+    "en": "Menisci alone is incomplete; the list also has the disc, ligaments and tendons.",
+    "ar": "الغضاريف لوحدها ناقصة، فيه قرص وأربطة وأوتار"
+   },
+   "2": {
+    "en": "Ligaments alone is incomplete; the disc and menisci are listed as well.",
+    "ar": "الأربطة لوحدها ناقصة، فيه قرص وغضاريف"
+   },
+   "3": {
+    "en": "Tendons alone is incomplete; the disc and menisci are listed as well.",
+    "ar": "الأوتار لوحدها ناقصة، فيه قرص وغضاريف"
+   }
+  }
+ },
+ "187": {
+  "ok": {
+   "en": "",
+   "ar": "القرص المفصلي من الفايبروكارتيلاج"
+  },
+  "bad": {
+   "0": {
+    "en": "Hyaline cartilage covers the bone surfaces; the disc itself is fibrocartilage.",
+    "ar": "الهيالين بيغطي الأسطح، القرص نفسه فايبروكارتيلاج"
+   },
+   "2": {
+    "en": "Elastic cartilage is not the disc's material.",
+    "ar": "الغضروف المطاطي مش مادة القرص"
+   },
+   "3": {
+    "en": "The disc is cartilage, not bone.",
+    "ar": "القرص غضروف مش عظم"
+   }
+  }
+ },
+ "188": {
+  "ok": {
+   "en": "",
+   "ar": "القرص المفصلي بيقسم التجويف لقسمين: علوي وسفلي"
+  },
+  "bad": {
+   "0": {
+    "en": "It divides the cavity into two, not three.",
+    "ar": "بيقسمه قسمين مش تلاتة"
+   },
+   "2": {
+    "en": "It divides the cavity into two, not four.",
+    "ar": "بيقسمه قسمين مش أربعة"
+   },
+   "3": {
+    "en": "It does divide the cavity; two compartments, not one.",
+    "ar": "هو بيقسم فعلاً، قسمين مش قسم واحد"
+   }
+  }
+ },
+ "189": {
+  "ok": {
+   "en": "",
+   "ar": "مثال المفصل اللي فيه قرص مفصلي: الصدغي الفكي"
+  },
+  "bad": {
+   "0": {
+    "en": "The knee's special structures are the menisci, not a disc.",
+    "ar": "الركبة فيها غضاريف هلالية مش قرص"
+   },
+   "1": {
+    "en": "The shoulder has an intra-articular tendon, not a disc example here.",
+    "ar": "الكتف فيه وتر جوه المفصل مش قرص"
+   },
+   "3": {
+    "en": "The hip is not the disc example in the lecture.",
+    "ar": "الحق مش مثال القرص في المحاضرة"
+   }
+  }
+ },
+ "190": {
+  "ok": {
+   "en": "",
+   "ar": "الغضاريف الهلالية في مفصل الركبة"
+  },
+  "bad": {
+   "0": {
+    "en": "The shoulder's intra-articular structure is the biceps tendon.",
+    "ar": "الكتف فيه وتر البايسبس"
+   },
+   "2": {
+    "en": "The hip is not where menisci are described.",
+    "ar": "الحق مش مكان الغضاريف الهلالية"
+   },
+   "3": {
+    "en": "The elbow is not where menisci are described.",
+    "ar": "الكوع مش مكانها"
+   }
+  }
+ },
+ "191": {
+  "ok": {
+   "en": "",
+   "ar": "الغضاريف الهلالية بتتسمى كمان الغضاريف الهلالية (سيميلونار)"
+  },
+  "bad": {
+   "0": {
+    "en": "The synovial membrane lines the capsule, it is not another name for menisci.",
+    "ar": "الغشاء الزلالي بيبطن المحفظة، مش اسم تاني للغضاريف"
+   },
+   "2": {
+    "en": "The fibrous capsule is the outer envelope of the joint.",
+    "ar": "المحفظة الليفية غلاف المفصل"
+   },
+   "3": {
+    "en": "Ligamentous bands are ligaments, not menisci.",
+    "ar": "الأشرطة الرباطية أربطة مش غضاريف"
+   }
+  }
+ },
+ "192": {
+  "ok": {
+   "en": "",
+   "ar": "الرباط الصليبي جوه مفصل الركبة"
+  },
+  "bad": {
+   "0": {
+    "en": "The shoulder holds the biceps tendon inside, not the cruciate ligament.",
+    "ar": "الكتف فيه وتر البايسبس مش الصليبي"
+   },
+   "2": {
+    "en": "The hip is not the cruciate ligament's joint.",
+    "ar": "الحق مش مكان الرباط الصليبي"
+   },
+   "3": {
+    "en": "The elbow is not the cruciate ligament's joint.",
+    "ar": "الكوع مش مكانه"
+   }
+  }
+ },
+ "193": {
+  "ok": {
+   "en": "",
+   "ar": "وتر الرأس الطويل للبايسبس جوه مفصل الكتف"
+  },
+  "bad": {
+   "0": {
+    "en": "The knee has the cruciate ligament inside, not this tendon.",
+    "ar": "الركبة فيها الصليبي مش الوتر ده"
+   },
+   "2": {
+    "en": "The hip is not where this tendon runs.",
+    "ar": "الحق مش مكان الوتر ده"
+   },
+   "3": {
+    "en": "The temporomandibular joint holds a disc, not this tendon.",
+    "ar": "الصدغي الفكي فيه قرص مش الوتر ده"
+   }
+  }
+ },
+ "194": {
+  "ok": {
+   "en": "",
+   "ar": "وتر البايسبس بيمر جوه التجويف الحقاني (جلينويد) بتاع الكتف"
+  },
+  "bad": {
+   "1": {
+    "en": "The mandibular fossa belongs to the temporomandibular joint.",
+    "ar": "الحفرة الفكية بتاعة المفصل الصدغي الفكي"
+   },
+   "2": {
+    "en": "The acetabulum is the hip socket.",
+    "ar": "الحُق بتاع مفصل الحق"
+   },
+   "3": {
+    "en": "The vertebral body is part of the vertebral column, not a joint socket.",
+    "ar": "جسم الفقرة جزء من العمود مش حُق مفصل"
+   }
+  }
+ },
+ "201": {
+  "ok": {
+   "en": "",
+   "ar": "الدوران في مفصل الكتف حوالين محور رأسي"
+  },
+  "bad": {
+   "0": {
+    "en": "A horizontal axis is for flexion and extension.",
+    "ar": "المحور الأفقي للثني والبسط"
+   },
+   "2": {
+    "en": "The transverse axis is not the rotation axis here.",
+    "ar": "المحور المستعرض مش محور الدوران"
+   },
+   "3": {
+    "en": "Rotation is described around a vertical axis, not an oblique one.",
+    "ar": "الدوران حوالين محور رأسي مش مائل"
+   }
+  }
  }
 }
