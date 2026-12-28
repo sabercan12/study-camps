@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v806';
+        var SZ_BUILD = 'camps-v807';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7250,11 +7250,11 @@ html[data-sz-theme="dark"] .sz-off-chip{background:#16281f;border-color:#2d4a3c;
   border-radius:999px;background:#eef7f2;border:1px solid #cfe7da;color:#0f5132;
   font:700 12px/1.6 Tajawal,system-ui,sans-serif;text-align:center;letter-spacing:.02em}
 #sz-ver-foot b{font-weight:800;letter-spacing:0}
-#sz-ver-foot .sz-credit{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:8px;
+#sz-ver-foot .sz-devcredit{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:8px;
   font-weight:700;font-size:11.5px;opacity:.9;letter-spacing:.01em;color:inherit;text-decoration:none;
   border-bottom:1px dotted currentColor}
-#sz-ver-foot .sz-credit:active{opacity:.7}
-#sz-ver-foot .sz-credit:before{content:"·";margin-inline-end:8px;opacity:.6}
+#sz-ver-foot .sz-devcredit:active{opacity:.7}
+#sz-ver-foot .sz-devcredit:before{content:"·";margin-inline-end:8px;opacity:.6}
 html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;color:#bfe6d3}
 </style>
 <script>
@@ -7283,8 +7283,8 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       if (home) {
         /* لينك قناة المطوّر: بيتفتح في تاب جديد، والأنوتيشن (target/rel) بتفضل زي ما هي */
         var cr = document.createElement('a');
-        cr.id = 'sz-credit';
-        cr.className = 'sz-credit';
+        cr.id = 'sz-devcredit';
+        cr.className = 'sz-devcredit';
         cr.setAttribute('dir', 'ltr');
         cr.href = 'https://t.me/kanaady';
         cr.target = '_blank';
@@ -7296,7 +7296,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
     if (f.parentNode !== document.body) document.body.appendChild(f);
     /* أي نسخة زيادة بره الشارة بتتشال (التطبيق بيرندر الهيدر من جديد وبياخد معاه عقد) */
     try {
-      var strays = document.querySelectorAll('#sz-credit');
+      var strays = document.querySelectorAll('#sz-devcredit');
       for (var i = 0; i < strays.length; i++) { if (strays[i].parentNode !== f) strays[i].parentNode.removeChild(strays[i]); }
     } catch (e) {}
     return true;
