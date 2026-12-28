@@ -3802,5 +3802,265 @@
     "ar": "اللسان أرضيته"
    }
   }
+ },
+ "269": {
+  "ok": {
+   "en": "",
+   "ar": "الحنك الصلب بيعمل الجزء الأمامي من سقف التجويف الفموي نفسه"
+  },
+  "bad": {
+   "0": {
+    "en": "The vestibule is the space between the lips and the teeth, not a roof.",
+    "ar": "الدهليز المسافة بين الشفايف والأسنان، مش سقف"
+   },
+   "2": {
+    "en": "The oropharynx is behind the mouth.",
+    "ar": "البلعوم الفموي ورا الفم"
+   },
+   "3": {
+    "en": "The nasal cavity's floor is the hard palate, but the question asks what it roofs.",
+    "ar": "سقف الأنف من تحت هو الحنك، بس السؤال بيسأل عن سقف إيه"
+   }
+  }
+ },
+ "270": {
+  "ok": {
+   "en": "",
+   "ar": "اللهاة بتتدلى من الحنك الرخو"
+  },
+  "bad": {
+   "0": {
+    "en": "The hard palate is bony, nothing hangs from it.",
+    "ar": "الحنك الصلب عظمي ومفيش حاجة بتتدلى منه"
+   },
+   "2": {
+    "en": "The tongue's dorsum is the upper surface of the tongue.",
+    "ar": "ظهر اللسان هو سطحه العلوي"
+   },
+   "3": {
+    "en": "The lower lip is at the front of the mouth.",
+    "ar": "الشفة السفلى قدام الفم"
+   }
+  }
+ },
+ "271": {
+  "ok": {
+   "en": "",
+   "ar": "الأسنان اللبنية هي الأسنان المؤقتة (ديسيديواس)"
+  },
+  "bad": {
+   "0": {
+    "en": "Permanent teeth are the second set that replaces the milk teeth.",
+    "ar": "الدائمة هي الطقم التاني اللي بيحل محل اللبنية"
+   },
+   "1": {
+    "en": "Secondary teeth means the permanent set.",
+    "ar": "الثانوية يعني الدائمة"
+   },
+   "3": {
+    "en": "Wisdom teeth are the last permanent molars.",
+    "ar": "ضرس العقل من الأسنان الدائمة"
+   }
+  }
+ },
+ "272": {
+  "ok": {
+   "en": "",
+   "ar": "اللبنية أصغر وأقل عددًا: ٢٠ مقابل ٣٢ للدائمة"
+  },
+  "bad": {
+   "0": {
+    "en": "Milk teeth are fewer, not more numerous.",
+    "ar": "اللبنية أقل عددًا مش أكتر"
+   },
+   "2": {
+    "en": "They are smaller as well as fewer, not the same size.",
+    "ar": "هي أصغر كمان مش نفس الحجم"
+   },
+   "3": {
+    "en": "They are not stronger; their enamel is thinner.",
+    "ar": "مش أقوى، ميناها أرق"
+   }
+  }
+ },
+ "273": {
+  "ok": {
+   "en": "",
+   "ar": "الحنك الصلب والرخو سقف التجويف، مش من محتوياته"
+  },
+  "bad": {
+   "0": {
+    "en": "The tongue is a content of the cavity proper.",
+    "ar": "اللسان من محتويات التجويف"
+   },
+   "1": {
+    "en": "The teeth are contents, they bound it as well.",
+    "ar": "الأسنان من المحتويات وبتحدده كمان"
+   },
+   "2": {
+    "en": "The hard and soft palate are contents in the file's list.",
+    "ar": "الحنك الصلب والرخو مذكورين في الليستة"
+   }
+  }
+ },
+ "274": {
+  "ok": {
+   "en": "",
+   "ar": "الجدار الخلفي للتجويف الفموي بيتصل بالبلعوم الفموي"
+  },
+  "bad": {
+   "0": {
+    "en": "The nasal cavity is above, separated by the palate.",
+    "ar": "تجويف الأنف فوق، بيفصله الحنك"
+   },
+   "2": {
+    "en": "The larynx is below and behind, in the neck.",
+    "ar": "الحنجرة تحت وورا في الرقبة"
+   },
+   "3": {
+    "en": "The oesophagus starts behind the pharynx, not directly at the mouth.",
+    "ar": "المريء بيبدأ ورا البلعوم مش من الفم مباشرة"
+   }
+  }
+ },
+ "275": {
+  "ok": {
+   "en": "",
+   "ar": "ظهر اللسان بيتشاف في رسومات التجويف الفموي نفسه"
+  },
+  "bad": {
+   "0": {
+    "en": "The vestibule is only the space around the teeth.",
+    "ar": "الدهليز مسافة حوالين الأسنان بس"
+   },
+   "2": {
+    "en": "The external lips are outside the mouth.",
+    "ar": "الشفايف بره الفم"
+   },
+   "3": {
+    "en": "Salivary gland openings are small points, not the tongue.",
+    "ar": "فتحات الغدد نقاط صغيرة مش اللسان"
+   }
+  }
+ },
+ "281": {
+  "ok": {
+   "en": "",
+   "ar": "اللسان عضو عضلي مغطى بغشاء مخاطي"
+  },
+  "bad": {
+   "0": {
+    "en": "It is muscular, not a glandular organ.",
+    "ar": "هو عضلي مش غدة"
+   },
+   "2": {
+    "en": "There is no bone inside the tongue.",
+    "ar": "مفيش عظم جوه اللسان"
+   },
+   "3": {
+    "en": "It is not cartilaginous.",
+    "ar": "مش غضروفي"
+   }
+  }
+ },
+ "282": {
+  "ok": {
+   "en": "",
+   "ar": "اللسان تلات أجزاء: الرأس والجذر والجسم"
+  },
+  "bad": {
+   "0": {
+    "en": "Two leaves out the body.",
+    "ar": "اتنين ناقصين، فيه الجسم"
+   },
+   "2": {
+    "en": "It is three parts, not four.",
+    "ar": "تلاتة مش أربعة"
+   },
+   "3": {
+    "en": "It is described in three parts.",
+    "ar": "هو موصوف بتلات أجزاء"
+   }
+  }
+ },
+ "283": {
+  "ok": {
+   "en": "",
+   "ar": "التلم الانتهائي بيقسم الظهر لـ٢/٣ أمامي (فموي) و١/٣ خلفي (بلعومي)"
+  },
+  "bad": {
+   "0": {
+    "en": "The proportions are reversed: two-thirds anterior, one-third posterior.",
+    "ar": "النسب مقلوبة: التلتين قدام والتلت ورا"
+   },
+   "2": {
+    "en": "The division is not equal halves.",
+    "ar": "القسمة مش نصين متساويين"
+   },
+   "3": {
+    "en": "Both parts have their own surface features, it is not smooth versus rough.",
+    "ar": "الجزئين ليهم ملامح، مش ناعم وخشن"
+   }
+  }
+ },
+ "284": {
+  "ok": {
+   "en": "",
+   "ar": "الـ٢/٣ الأمامي خشن ومغطى بحلمات اللسان"
+  },
+  "bad": {
+   "0": {
+    "en": "The anterior part faces upwards and is papillated, not smooth.",
+    "ar": "الجزء الأمامي بيبص لفوق ومغطى حلمات مش ناعم"
+   },
+   "2": {
+    "en": "It lies in the oral cavity, not the oropharynx.",
+    "ar": "هو في التجويف الفموي مش البلعوم"
+   },
+   "3": {
+    "en": "The lingual tonsil is in the posterior third.",
+    "ar": "اللوزة اللسانية في التلت الخلفي"
+   }
+  }
+ },
+ "285": {
+  "ok": {
+   "en": "",
+   "ar": "السطح السفلي للسان ناعم ومربوط بأرضية الفم باللجام"
+  },
+  "bad": {
+   "0": {
+    "en": "Papillae are on the dorsum, not the ventral surface.",
+    "ar": "الحلمات على الظهر مش السطح السفلي"
+   },
+   "2": {
+    "en": "The sulcus terminalis is on the dorsum.",
+    "ar": "التلم الانتهائي على الظهر"
+   },
+   "3": {
+    "en": "The ventral surface faces down towards the floor of the mouth.",
+    "ar": "السطح السفلي بيبص لتحت ناحية أرضية الفم"
+   }
+  }
+ },
+ "286": {
+  "ok": {
+   "en": "",
+   "ar": "العضلات الداخلية للسان بتغير شكله"
+  },
+  "bad": {
+   "0": {
+    "en": "Moving the tongue in all directions is the extrinsic muscles' job.",
+    "ar": "تحريك اللسان في كل الاتجاهات دي وظيفة العضلات الخارجية"
+   },
+   "2": {
+    "en": "Attaching to the hyoid is a feature of extrinsic muscles.",
+    "ar": "الاتصال بالعظم اللامي من صفات الخارجية"
+   },
+   "3": {
+    "en": "Protrusion is not the intrinsic muscles' main action.",
+    "ar": "الإخراج مش الوظيفة الأساسية للداخلية"
+   }
+  }
  }
 }
