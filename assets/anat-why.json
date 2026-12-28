@@ -3022,5 +3022,265 @@
     "ar": "الدوران حوالين محور رأسي مش مائل"
    }
   }
+ },
+ "202": {
+  "ok": {
+   "en": "",
+   "ar": "الدوران الداخلي (ميديال) بيلف الطرف ناحية خط الوسط"
+  },
+  "bad": {
+   "0": {
+    "en": "Away from the midline is lateral rotation.",
+    "ar": "البعد عن خط الوسط دي اللاتيرال"
+   },
+   "2": {
+    "en": "Upward movement is elevation, not medial rotation.",
+    "ar": "الحركة لفوق دي الرفع مش الدوران الداخلي"
+   },
+   "3": {
+    "en": "Downward movement is depression, not medial rotation.",
+    "ar": "الحركة لتحت دي الخفض"
+   }
+  }
+ },
+ "203": {
+  "ok": {
+   "en": "",
+   "ar": "الدوران الخارجي (لاتيرال) بيلف الطرف بعيد عن خط الوسط"
+  },
+  "bad": {
+   "0": {
+    "en": "Toward the midline is medial rotation.",
+    "ar": "ناحية خط الوسط دي الميديال"
+   },
+   "2": {
+    "en": "Forward movement is flexion, not lateral rotation.",
+    "ar": "الحركة لقدام دي الثني"
+   },
+   "3": {
+    "en": "Backward movement is extension, not lateral rotation.",
+    "ar": "الحركة لورا دي البسط"
+   }
+  }
+ },
+ "204": {
+  "ok": {
+   "en": "",
+   "ar": "السركمدكشن (الدوران الدائري) تجميع لكل الحركات مع بعض"
+  },
+  "bad": {
+   "0": {
+    "en": "Rotation alone is one movement, not the combination.",
+    "ar": "الدوران لوحده حركة واحدة مش التجميع"
+   },
+   "1": {
+    "en": "Flexion and extension alone leave out abduction, adduction and rotation.",
+    "ar": "الثني والبسط لوحدهم ناقصين"
+   },
+   "3": {
+    "en": "Abduction alone is one movement only.",
+    "ar": "البعد لوحده حركة واحدة"
+   }
+  }
+ },
+ "205": {
+  "ok": {
+   "en": "",
+   "ar": "التعظم مش حركة، والسركمدكشن تجميع حركات"
+  },
+  "bad": {
+   "0": {
+    "en": "Flexion is one of the movements combined in circumduction.",
+    "ar": "الثني جزء من حركات السركمدكشن"
+   },
+   "1": {
+    "en": "Extension is one of the movements combined in circumduction.",
+    "ar": "البسط جزء منها"
+   },
+   "2": {
+    "en": "Rotation is one of the movements combined in circumduction.",
+    "ar": "الدوران جزء منها"
+   }
+  }
+ },
+ "206": {
+  "ok": {
+   "en": "",
+   "ar": "السركمدكشن بيمشي الطرف في مسار دائري"
+  },
+  "bad": {
+   "0": {
+    "en": "A straight line is simple flexion or extension, not the combination.",
+    "ar": "الخط المستقيم دي ثني أو بسط بسيط"
+   },
+   "2": {
+    "en": "Zigzag is not a movement described for the joint.",
+    "ar": "الزجزاج مش حركة موصوفة للمفصل"
+   },
+   "3": {
+    "en": "Spiral is not the description; the limb sweeps a circle.",
+    "ar": "الحلزون مش الوصف، الطرف بيرسم دايرة"
+   }
+  }
+ },
+ "207": {
+  "ok": {
+   "en": "",
+   "ar": "الدوران الداخلي بيلف السطح الأمامي للطرف لجوه"
+  },
+  "bad": {
+   "0": {
+    "en": "Turning the anterior surface outward is lateral rotation.",
+    "ar": "لف السطح الأمامي لبره دي اللاتيرال"
+   },
+   "2": {
+    "en": "Upward movement is elevation.",
+    "ar": "الحركة لفوق دي الرفع"
+   },
+   "3": {
+    "en": "Downward movement is depression.",
+    "ar": "الحركة لتحت دي الخفض"
+   }
+  }
+ },
+ "208": {
+  "ok": {
+   "en": "",
+   "ar": "الدوران الخارجي بيلف السطح الأمامي للطرف لبره"
+  },
+  "bad": {
+   "0": {
+    "en": "Turning the anterior surface inward is medial rotation.",
+    "ar": "لف السطح الأمامي لجوه دي الميديال"
+   },
+   "2": {
+    "en": "Flexion is a different movement.",
+    "ar": "الثني حركة تانية"
+   },
+   "3": {
+    "en": "Extension is a different movement.",
+    "ar": "البسط حركة تانية"
+   }
+  }
+ },
+ "210": {
+  "ok": {
+   "en": "",
+   "ar": "السركمدكشن هو اللي بيرسم مسار مخروطي"
+  },
+  "bad": {
+   "0": {
+    "en": "Flexion is a single movement, it does not trace a cone.",
+    "ar": "الثني حركة واحدة ومش بيرسم مخروط"
+   },
+   "1": {
+    "en": "Extension is a single movement, it does not trace a cone.",
+    "ar": "البسط حركة واحدة"
+   },
+   "3": {
+    "en": "Rotation alone turns the limb, it does not trace a cone.",
+    "ar": "الدوران لوحده بيلف الطرف مش بيرسم مخروط"
+   }
+  }
+ },
+ "216": {
+  "ok": {
+   "en": "",
+   "ar": "السوبينيشن (بطح الساعد) هو دوران خارجي للساعد"
+  },
+  "bad": {
+   "0": {
+    "en": "Medial rotation of the forearm is pronation.",
+    "ar": "الدوران الداخلي للساعد دي البرونيشن"
+   },
+   "2": {
+    "en": "Flexion is bending at the elbow, not this rotation.",
+    "ar": "الثني انثناء الكوع مش الدوران ده"
+   },
+   "3": {
+    "en": "Extension is straightening the elbow.",
+    "ar": "البسط فرد الكوع"
+   }
+  }
+ },
+ "217": {
+  "ok": {
+   "en": "",
+   "ar": "البرونيشن (كف الساعد) هو دوران داخلي للساعد"
+  },
+  "bad": {
+   "0": {
+    "en": "Lateral rotation of the forearm is supination.",
+    "ar": "الدوران الخارجي للساعد دي السوبينيشن"
+   },
+   "2": {
+    "en": "Flexion is bending at the elbow.",
+    "ar": "الثني انثناء الكوع"
+   },
+   "3": {
+    "en": "Abduction moves the limb away from the midline, not this.",
+    "ar": "الأبدكشن بعد الطرف عن خط الوسط"
+   }
+  }
+ },
+ "218": {
+  "ok": {
+   "en": "",
+   "ar": "الإنفرجن (قلب القدم) بيوجه باطن القدم لجوه"
+  },
+  "bad": {
+   "0": {
+    "en": "Outwards is eversion.",
+    "ar": "لبره دي الإيفرجن"
+   },
+   "2": {
+    "en": "Upwards is dorsiflexion, not inversion.",
+    "ar": "لفوق دي الدورسيفلكشن"
+   },
+   "3": {
+    "en": "Downwards is plantarflexion.",
+    "ar": "لتحت دي البلانتار فلكشن"
+   }
+  }
+ },
+ "219": {
+  "ok": {
+   "en": "",
+   "ar": "الإيفرجن (بسط القدم) بيوجه باطن القدم لبره"
+  },
+  "bad": {
+   "0": {
+    "en": "Inwards is inversion.",
+    "ar": "لجوه دي الإنفرجن"
+   },
+   "2": {
+    "en": "Upwards is dorsiflexion.",
+    "ar": "لفوق دي الدورسيفلكشن"
+   },
+   "3": {
+    "en": "Downwards is plantarflexion.",
+    "ar": "لتحت دي البلانتار فلكشن"
+   }
+  }
+ },
+ "220": {
+  "ok": {
+   "en": "",
+   "ar": "الأوبوزيشن حركة الإبهام ناحية باقي الصوابع"
+  },
+  "bad": {
+   "1": {
+    "en": "Fingers toward the palm is flexion of the fingers.",
+    "ar": "الصوابع ناحية الكف دي ثني الصوابع"
+   },
+   "2": {
+    "en": "The wrist toward the forearm is wrist flexion.",
+    "ar": "الرسغ ناحية الساعد دي ثني الرسغ"
+   },
+   "3": {
+    "en": "The foot toward the midline is inversion, not opposition.",
+    "ar": "القدم ناحية خط الوسط دي الإنفرجن"
+   }
+  }
  }
 }
