@@ -4282,5 +4282,225 @@
     "ar": "الوتدي تحت النكفية مش مكانها"
    }
   }
+ },
+ "305": {
+  "ok": {
+   "en": "",
+   "ar": "غدة تحت الفك هي اللي قناتها بتفتح في أرضية الفم قبالة اللسان"
+  },
+  "bad": {
+   "0": {
+    "en": "The parotid duct opens in the vestibule opposite the upper second molar.",
+    "ar": "قناة النكفية بتفتح في الدهليز قبالة الضرس الثاني العلوي"
+   },
+   "2": {
+    "en": "The sublingual gland opens by several small ducts into the sublingual fold.",
+    "ar": "تحت اللسان بتفتح بقنوات صغيرة في الطية"
+   },
+   "3": {
+    "en": "Only the submandibular gland fits; the sublingual does not open in the floor beside the frenulum.",
+    "ar": "تحت الفك بس هي اللي تنطبق، تحت اللسان مش بتفتح جنب اللجام"
+   }
+  }
+ },
+ "311": {
+  "ok": {
+   "en": "",
+   "ar": "البلعوم أنبوب عضلي على شكل قمع"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not bony; it is a muscular tube.",
+    "ar": "مش عظمي، هو أنبوب عضلي"
+   },
+   "2": {
+    "en": "It is not cartilaginous.",
+    "ar": "مش غضروفي"
+   },
+   "3": {
+    "en": "It is a tube, not a flat membranous sheet.",
+    "ar": "أنبوب مش صفيحة رقيقة"
+   }
+  }
+ },
+ "312": {
+  "ok": {
+   "en": "",
+   "ar": "طول البلعوم حوالي ٥ بوصة"
+  },
+  "bad": {
+   "0": {
+    "en": "Three inches is shorter than the lecture's figure.",
+    "ar": "٣ بوصة أقل من اللي في المحاضرة"
+   },
+   "2": {
+    "en": "Seven inches is longer than the figure.",
+    "ar": "٧ بوصة أكتر من الرقم"
+   },
+   "3": {
+    "en": "Nine inches is much longer than the figure.",
+    "ar": "٩ بوصة أطول بكتير"
+   }
+  }
+ },
+ "313": {
+  "ok": {
+   "en": "",
+   "ar": "اللوزة البلعومية (الأدنويد) في الجزء العلوي من البلعوم الأنفي"
+  },
+  "bad": {
+   "0": {
+    "en": "The oropharynx holds the palatine tonsil, not the pharyngeal one.",
+    "ar": "البلعوم الفموي فيه اللوزة الحنكية"
+   },
+   "1": {
+    "en": "The laryngopharynx is a food passage, it does not hold the adenoids.",
+    "ar": "البلعوم الحنجري ممر للطعام ومش فيه الأدينويد"
+   },
+   "3": {
+    "en": "Oral pharynx is another name for the oropharynx, not the nasopharynx.",
+    "ar": "البلعوم الفموي اسم تاني للفموي مش الأنفي"
+   }
+  }
+ },
+ "314": {
+  "ok": {
+   "en": "",
+   "ar": "قناة استاكيوس بتفتح في البلعوم الأنفي"
+  },
+  "bad": {
+   "0": {
+    "en": "The oropharynx lies behind the mouth, not behind the nose.",
+    "ar": "البلعوم الفموي ورا الفم مش ورا الأنف"
+   },
+   "1": {
+    "en": "The laryngopharynx is behind the larynx.",
+    "ar": "البلعوم الحنجري ورا الحنجرة"
+   },
+   "3": {
+    "en": "Hypopharynx is another name for the laryngopharynx.",
+    "ar": "الهايبوفارنكس اسم تاني للحنجري"
+   }
+  }
+ },
+ "315": {
+  "ok": {
+   "en": "",
+   "ar": "البلعوم الفموي ورا تجويف الفم وفيه اللوزة الحنكية"
+  },
+  "bad": {
+   "0": {
+    "en": "The nasopharynx is above, behind the nose.",
+    "ar": "البلعوم الأنفي فوق ورا الأنف"
+   },
+   "2": {
+    "en": "The laryngopharynx is behind the larynx.",
+    "ar": "الحنجري ورا الحنجرة"
+   },
+   "3": {
+    "en": "The oesophagus is a separate tube that starts below the pharynx.",
+    "ar": "المريء أنبوب منفصل بيبدأ تحت البلعوم"
+   }
+  }
+ },
+ "316": {
+  "ok": {
+   "en": "",
+   "ar": "البلعوم الحنجري ممر للطعام بس"
+  },
+  "bad": {
+   "0": {
+    "en": "Air passes through the nasopharynx and oropharynx above.",
+    "ar": "الهوا بيعدي من الأنفي والفموي فوق"
+   },
+   "2": {
+    "en": "Food only; the airway is separated at this level by the larynx.",
+    "ar": "الطعام بس، وممر الهوا منفصل عند المستوى ده"
+   },
+   "3": {
+    "en": "It does carry food, so 'neither' is wrong.",
+    "ar": "بيمر منه الطعام، فـ«ولا حاجة» غلط"
+   }
+  }
+ },
+ "318": {
+  "ok": {
+   "en": "",
+   "ar": "البلعوم الأنفي ورا تجويف الأنف وفوق الحنك الرخو"
+  },
+  "bad": {
+   "0": {
+    "en": "Behind the larynx is the laryngopharynx.",
+    "ar": "ورا الحنجرة دي البلعوم الحنجري"
+   },
+   "2": {
+    "en": "Below the hyoid is lower down, in the laryngopharynx.",
+    "ar": "تحت العظم اللامي ده أقل، في الحنجري"
+   },
+   "3": {
+    "en": "Directly behind the tongue is the oropharynx.",
+    "ar": "ورا اللسان مباشرة دي البلعوم الفموي"
+   }
+  }
+ },
+ "319": {
+  "ok": {
+   "en": "",
+   "ar": "اللوزة الحنكية على الجدار الجانبي للبلعوم الفموي"
+  },
+  "bad": {
+   "0": {
+    "en": "The pharyngeal tonsil is in the nasopharynx.",
+    "ar": "البلعومية في البلعوم الأنفي"
+   },
+   "1": {
+    "en": "The lingual tonsil is on the base of the tongue.",
+    "ar": "اللسانية على قاعدة اللسان"
+   },
+   "3": {
+    "en": "The tubal tonsil is near the Eustachian tube opening.",
+    "ar": "الأنبوبية جنب فتحة استاكيوس"
+   }
+  }
+ },
+ "326": {
+  "ok": {
+   "en": "",
+   "ar": "المريء أنبوب عضلي طوله حوالي ٢٥ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "A short dilated bag describes the stomach.",
+    "ar": "الكيس القصير المتوسع دي المعدة"
+   },
+   "2": {
+    "en": "A J-shaped abdominal organ is the stomach.",
+    "ar": "العضو على شكل J في البطن دي المعدة"
+   },
+   "3": {
+    "en": "It is a muscular tube, not a flat membranous passage.",
+    "ar": "أنبوب عضلي مش ممر رقيق"
+   }
+  }
+ },
+ "327": {
+  "ok": {
+   "en": "",
+   "ar": "المريء بيبدأ في الرقبة كامتداد للبلعوم"
+  },
+  "bad": {
+   "0": {
+    "en": "It begins in the neck and only then passes through the thorax.",
+    "ar": "بيبدأ في الرقبة وبعدها بيعدي في الصدر"
+   },
+   "2": {
+    "en": "The thorax is where it passes, not where it begins.",
+    "ar": "الصدر بيمر فيه مش بيبدأ فيه"
+   },
+   "3": {
+    "en": "The diaphragm is where it passes through, not its start.",
+    "ar": "الحجاب بيعدي منه مش بدايته"
+   }
+  }
  }
 }
