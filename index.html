@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v772';
+        var SZ_BUILD = 'camps-v773';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1111,8 +1111,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
         var EXD_URL = './assets/examdates.json';
         var exdData = null, exdState = 'idle', exdPending = null;
         var NIGHT_MAP = { ethics: 'ethics', fundamentals: 'nursing', anatomy: 'anatomy', micro: 'micro', english: 'english', physiology: 'physiology', biochem: 'biochem' };
-        var TOP50 = { nursing: './top50.html?s=fund' };
-        var PASTYEAR = [{ sid: 'fund', title: 'أساسيات التمريض (نظري)', sub: '٧٩ اختياري \u00b7 ٥٨ صح وغلط \u00b7 ٧ أسئلة قصيرة' }];
+        var TOP50 = {};   /* مادة الفاندا اتشالت من المنصة */
+        var PASTYEAR = [];   /* مادة الفاندا اتشالت من المنصة */
         var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
         var AR_WDAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 
@@ -1189,6 +1189,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           ((exdData && exdData.exams) || []).forEach(function (x) {
             var sid = NIGHT_MAP[x.key] || x.key;
             if (sid === 'ethics') return;   /* مادة الأخلاقيات اتشالت من المنصة */
+            if (sid === 'nursing' || sid === 'fund') return;   /* مادة الفاندا اتشالت من المنصة */
             var sub = bySid[sid] || null;
             list.push({ key: x.key, sid: sid, title: (sub && sub.name) || x.title || x.key, date: x.date || '', time: x.time || '', left: daysTo(x.date) });
           });
@@ -1633,6 +1634,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
           b.appendChild(exCard);
           data.subjects.forEach(function (s, i) {
             if (s && s.id === 'ethics') return;   /* مادة الأخلاقيات اتشالت من المنصة */
+            if (s && s.id === 'fund') return;     /* مادة الفاندا اتشالت من المنصة */
             var total = s.q.length;
             var card = el('button', 'sz-subj');
             card.type = 'button';
@@ -2143,6 +2145,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             b.appendChild(el('p', 'sz-ex-note', 'اختار المادة الأول، وبعدها الوقت. الأسئلة بتتسحب عشوائي من اللي ليه إجابة على المنصة بس.'));
             data.subjects.forEach(function (s, i) {
               if (s && s.id === 'ethics') return;   /* مادة الأخلاقيات اتشالت من المنصة */
+              if (s && s.id === 'fund') return;     /* مادة الفاندا اتشالت من المنصة */
               var n = answeredOf(s).length;
               var card = el('button', 'sz-subj');
               card.type = 'button';
