@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v770';
+        var SZ_BUILD = 'camps-v771';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -3839,16 +3839,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       if (btn) paintBadge(btn);
     }
 
-    /* التنبيهات من جرس الهيدر فقط، من غير كارت سفلي في الرئيسية */
-    function place() {
-    var old = document.getElementById('sz-eth-card');
-    if (cairoDay() !== DAY || ls(HIDE) || ls(DONE)) { if (old) old.remove(); return; }
-    if (old) return;
-    document.body.appendChild(build());
-  }
-  place();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
-  window.addEventListener('load', place);
 })();
 </script>
 
