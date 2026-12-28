@@ -73,6 +73,9 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
   .opt.ok{border-color:var(--ok);background:var(--soft)}
   .opt.bad{border-color:var(--bad);background:var(--badsoft)}
   .opt .mk{font-weight:800;margin-inline-start:6px}
+  .opt .optr{display:block;margin-top:6px;font-size:11.5px;line-height:1.6;opacity:.95}
+  .opt .optr .en{display:block;direction:ltr;text-align:left;font-size:11.5px}
+  .opt .optr .ar{display:block;font-size:11px;color:var(--muted);margin-top:2px}
   input.fill{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:12px;padding:12px;font:inherit;font-size:13.5px}
   .why{border-radius:12px;padding:10px 12px;margin:6px 0 0;font-size:12.5px;background:var(--soft);border:1px solid var(--line)}
@@ -109,7 +112,7 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
   'use strict';
   var REVIEW = 'camps3.anat.review.v1';   /* حالة المراجعة: اللي اتجاوب صح واللي غلط */
   var DONE = 'sz.qbank.done.v1';          /* نفس مفاتيح التطبيق: a+رقم السؤال = 1 أو 'w' */
-  var DATA = null, BANK = null, OWN = [], LEC = null, TAB = 'sum';
+  var DATA = null, BANK = null, OWN = [], LEC = null, TAB = 'sum', WHY = {};
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -297,10 +300,21 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
 
   function markOptions(card, q, picked) {
     var btns = card.querySelectorAll('.opt');
+    var why = WHY[String(q.n)] || null;
     Array.prototype.forEach.call(btns, function (b, i) {
       b.disabled = true;
-      if (i === q.a) { b.className = 'opt ok'; b.appendChild(el('span', 'mk', '✓')); }
-      else if (i === picked) { b.className = 'opt bad'; b.appendChild(el('span', 'mk', '✕')); }
+      if (i === q.a) { b.className = 'opt ok'; b.appendChild(el('span', 'mk', '✓')); return; }
+      b.className = (i === picked) ? 'opt bad' : 'opt';
+      if (i === picked) b.appendChild(el('span', 'mk', '✕'));
+      /* سبب إن الاختيار ده غلط — مكتوب من المحاضرة، مش تخمين */
+      var r = why && why.bad && why.bad[String(i)];
+      if (r && r.en) {
+        var box = el('span', 'optr');
+        var e1 = el('span', 'en'); e1.setAttribute('dir', 'ltr'); e1.textContent = r.en;
+        box.appendChild(e1);
+        if (r.ar) box.appendChild(el('span', 'ar', r.ar));
+        b.appendChild(box);
+      }
     });
   }
 
@@ -338,7 +352,8 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
       wl.textContent = q.why;
       why.appendChild(wl);
     }
-    if (q.whyAr) why.appendChild(el('div', 'ar', q.whyAr));
+    var wa = (WHY[String(q.n)] && WHY[String(q.n)].ok && WHY[String(q.n)].ok.ar) || q.whyAr;
+    if (wa) why.appendChild(el('div', 'ar', wa));
     card.appendChild(why);
 
     var next = el('button', 'btn', S.queue.length > 1 ? 'السؤال اللي بعده' : 'خلّص المحاضرة');
@@ -401,9 +416,14 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
       .then(function (r) { return r.json(); })
       .then(function (j) {
         DATA = j;
-        return fetch('./assets/qbank.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; });
+        return Promise.all([
+          fetch('./assets/qbank.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+          fetch('./assets/anat-why.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+        ]);
       })
-      .then(function (b) {
+      .then(function (res) {
+        var b = res && res[0];
+        WHY = (res && res[1]) || {};
         if (b && b.subjects) {
           var a = b.subjects.filter(function (s) { return s.id === 'anat'; })[0];
           if (a && a.q) BANK = a.q;
