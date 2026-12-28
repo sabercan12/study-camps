@@ -1498,5 +1498,225 @@
     "ar": "آخر اتنين هما الضلوع السائبة"
    }
   }
+ },
+ "81": {
+  "ok": {
+   "en": "",
+   "ar": "الضلوع الحقيقية بتتصل بالستيرنم عن طريق الغضاريف الضلعية"
+  },
+  "bad": {
+   "0": {
+    "en": "Ligaments join bone to bone; the rib reaches the sternum through its costal cartilage.",
+    "ar": "الأربطة بتوصل عظم بعظم، الضلع بيوصل بالغضروف"
+   },
+   "2": {
+    "en": "Tendons attach muscle to bone, not rib to sternum.",
+    "ar": "الأوتار بتوصل العضلة بالعظم"
+   },
+   "3": {
+    "en": "Muscles do not attach the true ribs to the sternum.",
+    "ar": "العضلات مش هي اللي بتربط الضلوع الحقيقية بالستيرنم"
+   }
+  }
+ },
+ "82": {
+  "ok": {
+   "en": "",
+   "ar": "الضلوع الكاذبة هي الخمسة اللي تحت"
+  },
+  "bad": {
+   "0": {
+    "en": "Three is short; the false ribs are the lower five (8-12).",
+    "ar": "تلاتة قليل، الكاذبة خمسة من ٨ لـ١٢"
+   },
+   "2": {
+    "en": "Seven is the number of true ribs, not false ribs.",
+    "ar": "سبعة دي عدد الحقيقية"
+   },
+   "3": {
+    "en": "Two is the number of floating ribs, not false ribs.",
+    "ar": "اتنين دي عدد الضلوع السائبة"
+   }
+  }
+ },
+ "83": {
+  "ok": {
+   "en": "",
+   "ar": "الضلوع السائبة هي رقم ١١ و١٢، آخر ضلعين"
+  },
+  "bad": {
+   "0": {
+    "en": "9 and 10 are false ribs but still have anterior attachment.",
+    "ar": "٩ و١٠ كاذبة بس ليهم اتصال قدامي"
+   },
+   "1": {
+    "en": "10 is false and 11 is floating; the pair is 11 and 12.",
+    "ar": "١٠ كاذب و١١ سايب، الزوج ١١ و١٢"
+   },
+   "3": {
+    "en": "7 and 8 are true and false ribs, not floating.",
+    "ar": "٧ و٨ حقيقي وكاذب، مش سائب"
+   }
+  }
+ },
+ "84": {
+  "ok": {
+   "en": "",
+   "ar": "الضلوع السائبة أطرافها الأمامية حرة، مش متصلة بحاجة"
+  },
+  "bad": {
+   "0": {
+    "en": "Direct attachment to the sternum is the true ribs' feature.",
+    "ar": "الاتصال المباشر بالستيرنم دي صفة الحقيقية"
+   },
+   "1": {
+    "en": "Indirect attachment through cartilage is the false ribs' feature.",
+    "ar": "الاتصال غير المباشر دي صفة الكاذبة"
+   },
+   "3": {
+    "en": "Every rib has a posterior end, attached to a thoracic vertebra.",
+    "ar": "كل ضلع ليه نهاية خلفية متصلة بفقرة صدرية"
+   }
+  }
+ },
+ "85": {
+  "ok": {
+   "en": "",
+   "ar": "المحاضرة بتقسم الضلوع لتلاتة: حقيقية وكاذبة وسائبة، والملحقة مش منهم"
+  },
+  "bad": {
+   "0": {
+    "en": "True ribs are one of the three classes in the lecture.",
+    "ar": "الحقيقية واحدة من التلاتة"
+   },
+   "1": {
+    "en": "False ribs are one of the three classes in the lecture.",
+    "ar": "الكاذبة واحدة من التلاتة"
+   },
+   "2": {
+    "en": "Floating ribs are one of the three classes in the lecture.",
+    "ar": "السائبة واحدة من التلاتة"
+   }
+  }
+ },
+ "91": {
+  "ok": {
+   "en": "",
+   "ar": "الجمجمة ٢١ عظمة، منهم ٦ فردية و٨ مزدوجة زي ما المحاضرة بتقول"
+  },
+  "bad": {
+   "0": {
+    "en": "The lecture's figure is 21 bones, not 18.",
+    "ar": "المحاضرة بتقول ٢١ عظمة، مش ١٨"
+   },
+   "1": {
+    "en": "The lecture's figure is 21 bones, not 19.",
+    "ar": "المحاضرة بتقول ٢١ عظمة، مش ١٩"
+   },
+   "3": {
+    "en": "The lecture's figure is 21 bones, not 22.",
+    "ar": "المحاضرة بتقول ٢١ عظمة، مش ٢٢"
+   }
+  }
+ },
+ "92": {
+  "ok": {
+   "en": "",
+   "ar": "عظام الجمجمة بتتصل ببعضها بمفاصل اسمها سوتشرز (دروز)"
+  },
+  "bad": {
+   "0": {
+    "en": "Cartilage joints are seen elsewhere, the skull bones join by sutures.",
+    "ar": "مفاصل غضروفية في مكان تاني، الجمجمة بتتصل بالسوتشرز"
+   },
+   "2": {
+    "en": "Ligaments join bone to bone in other joints, not in the skull.",
+    "ar": "الأربطة بتوصل عضم بعضم في مفاصل تانية"
+   },
+   "3": {
+    "en": "Tendons attach muscle to bone.",
+    "ar": "الأوتار بتوصل العضلة بالعظم"
+   }
+  }
+ },
+ "93": {
+  "ok": {
+   "en": "",
+   "ar": "من فوق (نورما فيرتيكاليس) بيبان الفرونتال والباريتال والاوسيبيتال"
+  },
+  "bad": {
+   "1": {
+    "en": "Temporal, sphenoid and ethmoid are seen from the base of the skull.",
+    "ar": "التيمبورال والإسفينويد والإثمويد بيبانوا من قاعدة الجمجمة"
+   },
+   "2": {
+    "en": "Maxilla, mandible and nasal bones belong to the face, seen from the front.",
+    "ar": "الفك العلوي والسفلي والأنف دي عضم الوش، بتتبان من قدام"
+   },
+   "3": {
+    "en": "Zygomatic, lacrimal and vomer are facial bones, not seen from above.",
+    "ar": "الوجني والدمعي والراعي عضم وش، مش من فوق"
+   }
+  }
+ },
+ "94": {
+  "ok": {
+   "en": "",
+   "ar": "السهمي (ساجيتال) بين العظمتين الباريتال"
+  },
+  "bad": {
+   "0": {
+    "en": "Frontal and parietal bones meet at the coronal suture.",
+    "ar": "الفرونتال والباريتال بيلتقوا في الكورونال"
+   },
+   "1": {
+    "en": "Parietal and occipital bones meet at the lambdoid suture.",
+    "ar": "الباريتال والاوسيبيتال بيلتقوا في اللامبدويد"
+   },
+   "3": {
+    "en": "The frontal and occipital bones do not meet at all.",
+    "ar": "الفرونتال والاوسيبيتال مش بيتقابلوا أصلاً"
+   }
+  }
+ },
+ "95": {
+  "ok": {
+   "en": "",
+   "ar": "الكورونال بين الفرونتال والعظمتين الباريتال"
+  },
+  "bad": {
+   "0": {
+    "en": "Frontal and occipital bones are far apart, they never meet.",
+    "ar": "الفرونتال والاوسيبيتال بعيدين ومش بيتقابلوا"
+   },
+   "2": {
+    "en": "Parietal and occipital bones meet at the lambdoid suture.",
+    "ar": "الباريتال والاوسيبيتال في اللامبدويد"
+   },
+   "3": {
+    "en": "Temporal and parietal bones meet at the squamosal suture.",
+    "ar": "التيمبورال والباريتال في السكواموزال"
+   }
+  }
+ },
+ "96": {
+  "ok": {
+   "en": "",
+   "ar": "اللامبدويد بين الاوسيبيتال والعظمتين الباريتال"
+  },
+  "bad": {
+   "0": {
+    "en": "Frontal and parietal bones meet at the coronal suture.",
+    "ar": "الفرونتال والباريتال في الكورونال"
+   },
+   "2": {
+    "en": "Temporal and occipital bones meet at the occipitomastoid suture.",
+    "ar": "التيمبورال والاوسيبيتال في الأوكسيبِيتوماستويد"
+   },
+   "3": {
+    "en": "The frontal and occipital bones never meet.",
+    "ar": "الفرونتال والاوسيبيتال مش بيتقابلوا"
+   }
+  }
  }
 }
