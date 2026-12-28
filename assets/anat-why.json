@@ -3542,5 +3542,265 @@
     "ar": "الأسطوانية بأنوية كتير مش وصف القلبية"
    }
   }
+ },
+ "246": {
+  "ok": {
+   "en": "",
+   "ar": "الوريد الأجوف السفلي بيعدي من الفتحة الأجوفية (كافال)"
+  },
+  "bad": {
+   "0": {
+    "en": "The aortic opening transmits the aorta.",
+    "ar": "الفتحة الأورطية للشريان الأورطي"
+   },
+   "1": {
+    "en": "The oesophageal opening transmits the oesophagus and vagus.",
+    "ar": "الفتحة المريئية للمريء والفاجس"
+   },
+   "3": {
+    "en": "There is no costal opening among the three main ones.",
+    "ar": "مفيش فتحة ضلعية ضمن التلاتة الرئيسية"
+   }
+  }
+ },
+ "247": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة الأورطية على مستوى الفقرة الصدرية ١٢ (T12)"
+  },
+  "bad": {
+   "0": {
+    "en": "T8 is the caval opening's level.",
+    "ar": "T8 دي الفتحة الأجوفية"
+   },
+   "1": {
+    "en": "T10 is the oesophageal opening's level.",
+    "ar": "T10 دي الفتحة المريئية"
+   },
+   "3": {
+    "en": "L1 is below the diaphragm's openings.",
+    "ar": "L1 تحت مستوى الفتحات"
+   }
+  }
+ },
+ "248": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة المريئية بتعدي المريء والفاجس وفروع المعدة، مش العصب الحجابي"
+  },
+  "bad": {
+   "0": {
+    "en": "The oesophagus is the main structure passing through it.",
+    "ar": "المريء هو الأساسي اللي بيعدي منها"
+   },
+   "1": {
+    "en": "The vagus nerves pass with the oesophagus through this opening.",
+    "ar": "الفاجس بيعدي مع المريء من الفتحة دي"
+   },
+   "3": {
+    "en": "The oesophageal branches of the left gastric vessels are listed among its contents.",
+    "ar": "فروع المعدة اليسرى مذكورة ضمن محتوياتها"
+   }
+  }
+ },
+ "249": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة الأجوفية على مستوى الفقرة الصدرية ٨ (T8)"
+  },
+  "bad": {
+   "1": {
+    "en": "T10 is the oesophageal opening's level.",
+    "ar": "T10 دي المريئية"
+   },
+   "2": {
+    "en": "T12 is the aortic opening's level.",
+    "ar": "T12 دي الأورطية"
+   },
+   "3": {
+    "en": "L1 is below the diaphragm's openings.",
+    "ar": "L1 تحت مستوى الفتحات"
+   }
+  }
+ },
+ "250": {
+  "ok": {
+   "en": "",
+   "ar": "الحجاب الحاجز قبته مقببة والقبة اليمنى أعلى من الشمال"
+  },
+  "bad": {
+   "0": {
+    "en": "The liver sits under the right dome, it is not the dome itself.",
+    "ar": "الكبد تحت القبة اليمنى، مش القبة نفسها"
+   },
+   "2": {
+    "en": "The heart is in the middle of the thorax, not the dome.",
+    "ar": "القلب في وسط الصدر مش القبة"
+   },
+   "3": {
+    "en": "The spleen is on the left, it does not form the dome.",
+    "ar": "الطحال على الشمال ومش بيعمل القبة"
+   }
+  }
+ },
+ "251": {
+  "ok": {
+   "en": "",
+   "ar": "العصب الحجابي بيغذي الحجاب بس مش من الفتحات التلاتة الرئيسية"
+  },
+  "bad": {
+   "0": {
+    "en": "The aortic opening transmits the aorta, not the phrenic nerve.",
+    "ar": "الأورطية للشريان الأورطي مش للحجابي"
+   },
+   "1": {
+    "en": "The oesophageal opening's contents do not include the phrenic nerve.",
+    "ar": "المريئية محتوياتها مش فيها الحجابي"
+   },
+   "2": {
+    "en": "The caval opening transmits the inferior vena cava.",
+    "ar": "الأجوفية للوريد الأجوف"
+   }
+  }
+ },
+ "252": {
+  "ok": {
+   "en": "",
+   "ar": "في الشهيق الحجاب بينزل ويتسطح فيزود القطر الرأسي"
+  },
+  "bad": {
+   "0": {
+    "en": "Ascending and becoming more domed is expiration.",
+    "ar": "الطلوع والتقبب أكتر دي الزفير"
+   },
+   "2": {
+    "en": "It does not stay at the same level during inspiration.",
+    "ar": "مش بيفضل ثابت وقت الشهيق"
+   },
+   "3": {
+    "en": "It moves downwards, not laterally.",
+    "ar": "بينزل مش بيتحرك جانبي"
+   }
+  }
+ },
+ "253": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة الأجوفية على بعد بوصة يمين خط الوسط"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not exactly in the midline; it lies to the right.",
+    "ar": "مش على خط النص بالظبط، هي على اليمين"
+   },
+   "1": {
+    "en": "It lies to the right, not the left.",
+    "ar": "على اليمين مش الشمال"
+   },
+   "3": {
+    "en": "It is not described as posterior to the oesophagus.",
+    "ar": "مش موصوفة إنها خلف المريء"
+   }
+  }
+ },
+ "254": {
+  "ok": {
+   "en": "",
+   "ar": "الفتحة الأورطية بتعدي الأورطي، والملف المذكور فيها الأورطي"
+  },
+  "bad": {
+   "1": {
+    "en": "The aorta alone leaves out the other contents given with it.",
+    "ar": "الأورطي لوحده ناقص"
+   },
+   "2": {
+    "en": "The oesophagus and vagus pass through the oesophageal opening.",
+    "ar": "المريء والفاجس من الفتحة المريئية"
+   },
+   "3": {
+    "en": "The inferior vena cava passes through the caval opening.",
+    "ar": "الأجوف السفلي من الفتحة الأجوفية"
+   }
+  }
+ },
+ "255": {
+  "ok": {
+   "en": "",
+   "ar": "القبة اليمنى أعلى بسبب وجود الكبد تحتها"
+  },
+  "bad": {
+   "0": {
+    "en": "The heart is in the middle, it does not raise the right dome.",
+    "ar": "القلب في النص ومش بيرفع القبة اليمنى"
+   },
+   "2": {
+    "en": "The spleen is on the left side.",
+    "ar": "الطحال على الشمال"
+   },
+   "3": {
+    "en": "The sternal attachment is anterior and central.",
+    "ar": "الاتصال القصي قدامي وفي النص"
+   }
+  }
+ },
+ "266": {
+  "ok": {
+   "en": "",
+   "ar": "تجويف الفم بينقسم لجزئين: الدهليز والتجويف الفموي نفسه"
+  },
+  "bad": {
+   "0": {
+    "en": "One part leaves out the vestibule.",
+    "ar": "جزء واحد ناقص، فيه دهليز"
+   },
+   "2": {
+    "en": "It is two parts, not three.",
+    "ar": "جزئين مش تلاتة"
+   },
+   "3": {
+    "en": "It is two parts, not four.",
+    "ar": "جزئين مش أربعة"
+   }
+  }
+ },
+ "267": {
+  "ok": {
+   "en": "",
+   "ar": "الدهليز محدود من جوه بالأسنان واللثة ومن بره بالشفايف والخدود"
+  },
+  "bad": {
+   "1": {
+    "en": "Hard palate above and tongue below bound the cavity proper.",
+    "ar": "الحنك فوق واللسان تحت دي حدود التجويف نفسه"
+   },
+   "2": {
+    "en": "Soft palate and uvula are posterior boundaries of the cavity proper.",
+    "ar": "الحنك الرخو واللهاة حدود خلفية للتجويف"
+   },
+   "3": {
+    "en": "The pharynx and tonsils are behind the mouth, not the vestibule's walls.",
+    "ar": "البلعوم واللوزتين ورا الفم مش جدران الدهليز"
+   }
+  }
+ },
+ "268": {
+  "ok": {
+   "en": "",
+   "ar": "الشفايف والخدود بتحدد الدهليز مش التجويف الفموي نفسه"
+  },
+  "bad": {
+   "0": {
+    "en": "Teeth and gums bound the cavity proper anteriorly and laterally.",
+    "ar": "الأسنان واللثة حدود للتجويف"
+   },
+   "1": {
+    "en": "The hard and soft palate form its roof.",
+    "ar": "الحنك الصلب والرخو سقفه"
+   },
+   "3": {
+    "en": "The tongue forms its floor.",
+    "ar": "اللسان أرضيته"
+   }
+  }
  }
 }
