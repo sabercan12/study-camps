@@ -235,6 +235,18 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
     b.type = 'button';
     b.addEventListener('click', function () { TAB = 'quiz'; renderLec(); });
     box.appendChild(b);
+    /* تنقّل بين الملخصات من غير ما ترجع للقايمة */
+    var next = null;
+    (DATA.lectures || []).forEach(function (l, i, arr) {
+      if (l.id === LEC.id && i + 1 < arr.length) next = arr[i + 1];
+    });
+    if (next) {
+      var nb = el('button', 'btn ghost', 'المحاضرة اللي بعدها ›  ' + arNum(next.n) + '. ' + next.title);
+      nb.type = 'button';
+      nb.style.marginTop = '8px';
+      nb.addEventListener('click', function () { openLec(next); });
+      box.appendChild(nb);
+    }
   }
 
   /* ---------- محرك الأسئلة ---------- */
@@ -433,6 +445,17 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
           if (a && a.q) BANK = a.q;
         }
         renderHome();
+        /* لينك من ليلة الامتحان: ?tab=sum&lec=N يفتح على الملخصات على طول */
+        try {
+          var qp = new URLSearchParams(location.search);
+          if (qp.get('tab') === 'sum') {
+            var want = parseInt(qp.get('lec') || '1', 10) || 1;
+            var target = null;
+            (DATA.lectures || []).forEach(function (l) { if (Number(l.n) === want) target = l; });
+            if (!target) target = (DATA.lectures || [])[0];
+            if (target) { openLec(target); TAB = 'sum'; renderLec(); }
+          }
+        } catch (e) {}
       })
       .catch(function () {
         var h = document.getElementById('home');

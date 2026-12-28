@@ -231,7 +231,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       BLOCKS=[];
       /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
       if(SID==='anatomy'){
-        BLOCKS.push({id:'rev',dur:'٢٠ دقيقة',title:'المراجعة التفاعلية',sub:'ملخص سريع لكل محاضرة، وبعده أسئلة بتصحّح لك، واللي تغلط فيه بيرجعلك تاني. ده أول حاجة تعملها.',page:'./anatomy-review.html',pageTitle:'مراجعة الأناتومي'});
+        BLOCKS.push({id:'sum',dur:'ساعة',title:'الملخصات — ٨ محاضرات',sub:'ملخص كل محاضرة لوحده: النقط بالإنجليزي وتحتها سطر بالعربي. اقرا المحاضرة وبعدها انتقل للي بعدها، ومن غير أي سؤال.',page:'./anatomy-review.html?tab=sum&lec=1',pageTitle:'ملخصات الأناتومي'});
+        BLOCKS.push({id:'rev',dur:'٢٠ دقيقة',title:'المراجعة التفاعلية',sub:'ملخص سريع لكل محاضرة، وبعده أسئلة بتصحّح لك، واللي تغلط فيه بيرجعلك تاني.',page:'./anatomy-review.html',pageTitle:'مراجعة الأناتومي'});
       }
       var isFanda=(SID==='nursing');
       if(isFanda){
