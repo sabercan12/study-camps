@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v771';
+        var SZ_BUILD = 'camps-v772';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7668,11 +7668,24 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
     };
   }
 
+  /* لو السيرفر ما ردّش، بنحسب النافذة بساعة القاهرة على الجهاز. السيرفر برضه بيرفض
+     أي إرسال بره النافذة، فالساعة هنا بتحدد الظهور بس ومش بتفتح باب للتخزين. */
+  function localOpen() {
+    try {
+      var t = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false });
+      var day = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+      var hm = (t.split(', ')[1] || '0:0').split(':');
+      var mins = (parseInt(hm[0], 10) || 0) * 60 + (parseInt(hm[1], 10) || 0);
+      if (day < '2026-12-28' || day > '2026-12-29') return false;
+      if (day === '2026-12-28') return mins >= 15 * 60;
+      return true;
+    } catch (e) { return false; }
+  }
   function askState() {
     fetch(AUTH + '/fandfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: '{}' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { gotState = true; OPEN = !!(j && j.open); if (OPEN) open(); })
-      .catch(function () {});
+      .then(function (j) { gotState = true; OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen(); if (OPEN) open(); })
+      .catch(function () { gotState = true; OPEN = localOpen(); if (OPEN) open(); });
   }
   askState();
   setInterval(askState, 60000);
