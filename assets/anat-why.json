@@ -4062,5 +4062,225 @@
     "ar": "الإخراج مش الوظيفة الأساسية للداخلية"
    }
   }
+ },
+ "287": {
+  "ok": {
+   "en": "",
+   "ar": "العضلات الخارجية للسان بتحرك اللسان في كل الاتجاهات"
+  },
+  "bad": {
+   "0": {
+    "en": "Changing the shape is the intrinsic muscles' job.",
+    "ar": "تغيير الشكل دي وظيفة الداخلية"
+   },
+   "2": {
+    "en": "Extrinsic muscles attach outside the tongue, that is how they move it.",
+    "ar": "الخارجية بتتصل بره اللسان، وبكده بتحركه"
+   },
+   "3": {
+    "en": "Taste is a function of the tongue, not of the extrinsic muscles.",
+    "ar": "التذوق وظيفة اللسان مش العضلات الخارجية"
+   }
+  }
+ },
+ "288": {
+  "ok": {
+   "en": "",
+   "ar": "وظايف اللسان: مضغ وكلام وتذوق وبلع، والسمع مش منهم"
+  },
+  "bad": {
+   "0": {
+    "en": "Chewing is one of the tongue's functions.",
+    "ar": "المضغ وظيفة من وظايف اللسان"
+   },
+   "1": {
+    "en": "Speech is one of the tongue's functions.",
+    "ar": "الكلام وظيفة من وظايفه"
+   },
+   "2": {
+    "en": "Taste is one of the tongue's functions.",
+    "ar": "التذوق وظيفة من وظايفه"
+   }
+  }
+ },
+ "289": {
+  "ok": {
+   "en": "",
+   "ar": "أسنان الطفل اللبنية ٢٠: ١٠ فوق و١٠ تحت"
+  },
+  "bad": {
+   "0": {
+    "en": "32 is the number of permanent teeth, 16 in each jaw.",
+    "ar": "٣٢ دي الأسنان الدائمة، ١٦ في كل فك"
+   },
+   "2": {
+    "en": "28 is short of the permanent 32 and more than the milk 20.",
+    "ar": "٢٨ مش عدد اللبنية ولا الدائمة"
+   },
+   "3": {
+    "en": "24 is more than the 20 milk teeth.",
+    "ar": "٢٤ أكتر من العشرين"
+   }
+  }
+ },
+ "290": {
+  "ok": {
+   "en": "",
+   "ar": "في كل نصف فك: ٢ قواطع، ١ ناب، ٢ ضواحك، ٣ أضراس"
+  },
+  "bad": {
+   "1": {
+    "en": "Three incisors is wrong; each half has two.",
+    "ar": "تلات قواطع غلط، في كل نصف اتنين"
+   },
+   "2": {
+    "en": "Two canines is wrong; each half has one.",
+    "ar": "نابين غلط، في كل نصف ناب واحد"
+   },
+   "3": {
+    "en": "One incisor and four molars is not the arrangement given.",
+    "ar": "قاطع واحد وأربع أضراس مش الترتيب المذكور"
+   }
+  }
+ },
+ "296": {
+  "ok": {
+   "en": "",
+   "ar": "الغدة النكفية (باروتيد) هي أكبر غدة لعابية"
+  },
+  "bad": {
+   "0": {
+    "en": "The sublingual is the smallest of the three.",
+    "ar": "تحت اللسان أصغر التلاتة"
+   },
+   "1": {
+    "en": "The submandibular is about half the size of the parotid.",
+    "ar": "تحت الفك حوالي نص حجم النكفية"
+   },
+   "3": {
+    "en": "Accessory glands are small glands, not the largest.",
+    "ar": "الغدد الملحقة صغيرة مش الأكبر"
+   }
+  }
+ },
+ "297": {
+  "ok": {
+   "en": "",
+   "ar": "المحاضرة بتحط النكفية في الحفرة بين الفك والـ sternomastoid تحت الصماخ السمعي"
+  },
+  "bad": {
+   "0": {
+    "en": "The floor of the mouth under the tongue is where the sublingual gland lies.",
+    "ar": "أرضية الفم تحت اللسان دي مكان غدة تحت اللسان"
+   },
+   "2": {
+    "en": "Wedge-shaped deep below the cheek describes the sublingual gland's shape in the lecture.",
+    "ar": "الشكل الوتدي تحت الخد دي صفة غدة تحت اللسان"
+   },
+   "3": {
+    "en": "On the side of the mandible opposite the tongue is not the parotid's site.",
+    "ar": "جنب الفك قبالة اللسان مش مكان النكفية"
+   }
+  }
+ },
+ "298": {
+  "ok": {
+   "en": "",
+   "ar": "قناة النكفية بتفتح قبالة الضرس الثاني العلوي في الدهليز"
+  },
+  "bad": {
+   "0": {
+    "en": "The floor of the mouth opposite the tongue is the submandibular duct's opening.",
+    "ar": "أرضية الفم قبالة اللسان دي فتحة قناة تحت الفك"
+   },
+   "2": {
+    "en": "Under the tongue at the frenulum is not the parotid duct.",
+    "ar": "تحت اللسان عند اللجام مش قناة النكفية"
+   },
+   "3": {
+    "en": "The sublingual fold receives the sublingual gland's ducts.",
+    "ar": "الطية تحت اللسان بتستقبل قنوات غدة تحت اللسان"
+   }
+  }
+ },
+ "299": {
+  "ok": {
+   "en": "",
+   "ar": "المحاضرة بتوصف غدة تحت الفك بأنها حوالي نص حجم النكفية"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not described as the smallest; the sublingual is the smallest.",
+    "ar": "مش أصغر واحدة، تحت اللسان هي الأصغر"
+   },
+   "2": {
+    "en": "The smallest major gland is the sublingual, not the submandibular.",
+    "ar": "أصغر غدة رئيسية هي تحت اللسان"
+   },
+   "3": {
+    "en": "Half the horizontal size of the upper mouth is not the description given.",
+    "ar": "نص الحجم الأفقي للفم العلوي مش الوصف المذكور"
+   }
+  }
+ },
+ "300": {
+  "ok": {
+   "en": "",
+   "ar": "غدة تحت اللسان ليها ١٢-١٥ قناة صغيرة بتفتح في الطية تحت اللسان"
+  },
+  "bad": {
+   "0": {
+    "en": "It does not open by one large duct; there are many small ones.",
+    "ar": "مش قناة واحدة كبيرة، فيه قنوات صغيرة كتير"
+   },
+   "1": {
+    "en": "The frenulum is where the submandibular duct area is, not this gland's ducts.",
+    "ar": "اللجام مش مكان قنوات الغدة دي"
+   },
+   "3": {
+    "en": "The parotid papilla is the parotid duct's opening.",
+    "ar": "حلمة النكفية دي فتحة قناة النكفية"
+   }
+  }
+ },
+ "302": {
+  "ok": {
+   "en": "",
+   "ar": "قناة تحت الفك بتفتح في أرضية الفم عند الحلمة تحت اللسان"
+  },
+  "bad": {
+   "0": {
+    "en": "Opposite the second molar is the parotid duct's opening.",
+    "ar": "قبالة الضرس التاني دي فتحة النكفية"
+   },
+   "2": {
+    "en": "The vestibule near the cheek is the parotid's territory.",
+    "ar": "الدهليز عند الخد دي منطقة النكفية"
+   },
+   "3": {
+    "en": "It opens into the mouth, not deep into the gland itself.",
+    "ar": "بتفتح في الفم مش جوه الغدة"
+   }
+  }
+ },
+ "303": {
+  "ok": {
+   "en": "",
+   "ar": "غدة تحت اللسان في الطية تحت اللسان تحت الغشاء المخاطي"
+  },
+  "bad": {
+   "0": {
+    "en": "Deep below the cheek is the sublingual gland's description in the lecture, but the fold is the surface landmark named here.",
+    "ar": "تحت الخد وصف تاني لنفس الغدة، والطية هي العلامة السطحية"
+   },
+   "2": {
+    "en": "Between the mandible and mastoid is the parotid's site.",
+    "ar": "بين الفك والماستويد دي النكفية"
+   },
+   "3": {
+    "en": "Wedge-shaped under the parotid is not where the sublingual lies.",
+    "ar": "الوتدي تحت النكفية مش مكانها"
+   }
+  }
  }
 }
