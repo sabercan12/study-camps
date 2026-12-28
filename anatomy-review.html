@@ -143,6 +143,12 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
     var st = review()[l.id] || { c: {} }, n = Object.keys(st.c || {}).length;
     return { done: n, total: totalOf(l) };
   }
+  function refreshHeader() {
+    if (!DATA) return;
+    var o = overall();
+    document.getElementById('hbar').style.width = (o.t ? Math.round(o.d / o.t * 100) : 0) + '%';
+    document.getElementById('hsub').textContent = arNum(o.d) + ' من ' + arNum(o.t) + ' سؤال اتقفلوا';
+  }
   function overall() {
     var d = 0, t = 0;
     DATA.lectures.forEach(function (l) { var p = progressOf(l); d += p.done; t += p.total; });
@@ -304,6 +310,7 @@ document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');
       if (S.wrongIds.indexOf(q.n) < 0) S.wrongIds.push(q.n);
     }
     saveLec(LEC.id, st);
+    refreshHeader();
 
     var why = el('div', 'why' + (correct ? '' : ' bad'));
     var b = el('b', null, correct ? 'صح ✓' : 'مش صح ✕');

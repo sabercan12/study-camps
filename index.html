@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v775';
+        var SZ_BUILD = 'camps-v776';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7627,6 +7627,12 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   function preview() { try { return new URLSearchParams(location.search).get('fand') === '1'; } catch (e) { return false; } }
 
   var OPEN = false, gotState = false;
+  /* الفورم إجباري: بيقفل بس لو الرد اتبعت أو النافذة قفلت. مفيش إغلاق يدوي. */
+  function drop() { var w = document.getElementById('sz-fand'); if (w && !ls(DONE) && !OPEN && w.parentNode) w.parentNode.removeChild(w); }
+  window.addEventListener('popstate', function () {
+    if (!gotState || !OPEN || ls(DONE) || ls(HIDE)) return;
+    if (!document.getElementById('sz-fand')) setTimeout(function () { open(); }, 60);
+  });
   function close(w) { lss(HIDE, '1'); if (w && w.parentNode) w.parentNode.removeChild(w); }
   function open() {
     if (!gotState || !OPEN) return;
@@ -7637,7 +7643,6 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
     w.setAttribute('role', 'dialog');
     w.setAttribute('aria-label', '\u0641\u064a\u062f\u0628\u0627\u0643 \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0641\u0627\u0646\u062f\u0627');
     w.innerHTML = '<div class="szf-c">' +
-      '<button class="szf-x" type="button" aria-label="\u0625\u063a\u0644\u0627\u0642">\u00d7</button>' +
       '<div class="szf-t">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0641\u0627\u0646\u062f\u0627</div>' +
       '<div class="szf-h">\u0633\u0624\u0627\u0644\u064a\u0646 \u0635\u063a\u064a\u0631\u064a\u0646 \u0648\u062e\u0644\u0627\u0635\u060c \u0628\u064a\u0633\u0627\u0639\u062f\u0648\u0646\u064a \u0623\u0639\u0631\u0641 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u062c\u0647 \u0625\u0632\u0627\u064a \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0641\u064a\u0647 \u0648\u0644\u0627 \u0644\u0623.</div>' +
       '<div class="szf-form">' +
@@ -7651,7 +7656,6 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       '<button class="szf-s" type="button" disabled>\u0627\u0628\u0639\u062a \u0631\u0623\u064a\u0643</button>' +
       '</div>' +
       '<div class="szf-ok">\u2713 \u0631\u062f\u0643 \u0648\u0635\u0644\u060c \u0634\u0643\u0631\u064b\u0627 \u064a\u0627 \u0628\u0637\u0644.</div>' +
-      '<button class="szf-close" type="button">\u0625\u063a\u0644\u0627\u0642</button>' +
       '</div>';
     document.body.appendChild(w);
 
@@ -7673,9 +7677,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       });
     });
     inp.oninput = refresh;
-    w.querySelector('.szf-x').onclick = function () { close(w); };
-    w.querySelector('.szf-close').onclick = function () { close(w); };
-    w.addEventListener('click', function (e) { if (e.target === w) close(w); });
+    /* الفورم إجباري: مفيش إغلاق ولا خروج بالضغط برّه لحد ما يجاوب ويتبعت */
 
     var busy = false;
     btn.onclick = function () {
@@ -7687,7 +7689,11 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       fetch(AUTH + '/fandfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: chosen1, q2: chosen2, comment: cm, build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
-          if (j && j.ok) { lss(DONE, '1'); w.classList.add('is-done'); return; }
+          if (j && j.ok) {
+            lss(DONE, '1'); w.classList.add('is-done');
+            setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1600);
+            return;
+          }
           busy = false; btn.disabled = false;
           err.textContent = (j && j.reason === 'closed') ? '\u0627\u0644\u0641\u0648\u0631\u0645 \u0642\u0641\u0644.' : '\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0644\u062d\u0637\u0629.';
         })
@@ -7711,8 +7717,8 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   function askState() {
     fetch(AUTH + '/fandfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: '{}' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { gotState = true; OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen(); if (OPEN) open(); })
-      .catch(function () { gotState = true; OPEN = localOpen(); if (OPEN) open(); });
+      .then(function (j) { gotState = true; OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen(); if (OPEN) open(); else drop(); })
+      .catch(function () { gotState = true; OPEN = localOpen(); if (OPEN) open(); else drop(); });
   }
   askState();
   setInterval(askState, 60000);
