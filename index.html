@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v803';
+        var SZ_BUILD = 'camps-v804';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7250,6 +7250,9 @@ html[data-sz-theme="dark"] .sz-off-chip{background:#16281f;border-color:#2d4a3c;
   border-radius:999px;background:#eef7f2;border:1px solid #cfe7da;color:#0f5132;
   font:700 12px/1.6 Tajawal,system-ui,sans-serif;text-align:center;letter-spacing:.02em}
 #sz-ver-foot b{font-weight:800;letter-spacing:0}
+#sz-ver-foot #sz-credit{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:8px;
+  font-weight:700;font-size:11.5px;opacity:.9;letter-spacing:.01em}
+#sz-ver-foot #sz-credit:before{content:"·";margin-inline-end:8px;opacity:.6}
 html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;color:#bfe6d3}
 </style>
 <script>
@@ -7265,14 +7268,31 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       f.setAttribute('dir', 'rtl');
       (document.body || document.documentElement).appendChild(f);
     }
-    var t = 'الإصدار: ' + b;
-    if (f.textContent !== t) f.textContent = t;
+    /* الاسم اللاتيني بيتعرض في الشاشة الرئيسية بس */
+    var home = (function () {
+      var h = String(location.hash || '').replace(/^#/, '');
+      return h === '' || h === '/' || h === '/home';
+    })();
+    var want = 'الإصدار: ' + b + '|' + (home ? '1' : '0');
+    if (f.getAttribute('data-v') !== want) {
+      f.setAttribute('data-v', want);
+      f.textContent = '';
+      f.appendChild(document.createTextNode('الإصدار: ' + b));
+      if (home) {
+        var cr = document.createElement('span');
+        cr.id = 'sz-credit';
+        cr.setAttribute('dir', 'ltr');
+        cr.textContent = 'Developed by El KANADY';
+        f.appendChild(cr);
+      }
+    }
     if (f.parentNode !== document.body) document.body.appendChild(f);
     return true;
   }
   if (!put()) { var n = 0, iv = setInterval(function () { n++; if (put() || n > 60) clearInterval(iv); }, 500); }
   setInterval(put, 4000);
   window.addEventListener('load', put);
+  window.addEventListener('hashchange', put);
 })();
 </script>
 
