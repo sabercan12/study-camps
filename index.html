@@ -7246,15 +7246,17 @@ html[data-sz-theme="dark"] .sz-off-chip{background:#16281f;border-color:#2d4a3c;
 </script>
 
 <style id="sz-ver-css">
-#sz-ver-foot{display:block;margin:22px auto 18px;padding:8px 14px;width:fit-content;max-width:100%;box-sizing:border-box;
+#sz-ver-foot{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin:22px auto 18px;padding:8px 14px;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;
   border-radius:999px;background:#eef7f2;border:1px solid #cfe7da;color:#0f5132;
   font:700 12px/1.6 Tajawal,system-ui,sans-serif;text-align:center;letter-spacing:.02em}
 #sz-ver-foot b{font-weight:800;letter-spacing:0}
-#sz-ver-foot .sz-devcredit{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:8px;
-  font-weight:700;font-size:11.5px;opacity:.9;letter-spacing:.01em;color:inherit;text-decoration:none;
-  border-bottom:1px dotted currentColor}
+#sz-ver-foot .sz-ver-label{direction:rtl;unicode-bidi:isolate;white-space:nowrap}
+#sz-ver-foot .sz-ver-sep{direction:ltr;unicode-bidi:isolate;opacity:.55;font-weight:800;flex:0 0 auto}
+#sz-ver-foot .sz-devcredit{direction:ltr;unicode-bidi:isolate;display:inline-block;
+  font-weight:700;font-size:11.5px;opacity:.92;letter-spacing:.01em;color:inherit;text-decoration:none;
+  border-bottom:1px dotted currentColor;white-space:nowrap}
 #sz-ver-foot .sz-devcredit:active{opacity:.7}
-#sz-ver-foot .sz-devcredit:before{content:"·";margin-inline-end:8px;opacity:.6}
 html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;color:#bfe6d3}
 </style>
 <script>
@@ -7279,7 +7281,12 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
     if (f.getAttribute('data-v') !== want) {
       f.setAttribute('data-v', want);
       f.textContent = '';
-      f.appendChild(document.createTextNode('الإصدار: ' + b));
+      f.setAttribute('dir', 'rtl');
+      var lab = document.createElement('span');
+      lab.className = 'sz-ver-label';
+      lab.setAttribute('dir', 'rtl');
+      lab.textContent = 'الإصدار: ' + b;
+      f.appendChild(lab);
       if (home) {
         /* لينك قناة المطوّر: بيتفتح في تاب جديد، والأنوتيشن (target/rel) بتفضل زي ما هي */
         var cr = document.createElement('a');
@@ -7290,6 +7297,11 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
         cr.target = '_blank';
         cr.rel = 'noopener noreferrer';
         cr.textContent = 'Developed by El KANADY';
+        var sep = document.createElement('span');
+        sep.className = 'sz-ver-sep';
+        sep.setAttribute('dir', 'ltr');
+        sep.textContent = '·';
+        f.appendChild(sep);
         f.appendChild(cr);
       }
     }
