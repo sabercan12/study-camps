@@ -2218,5 +2218,285 @@
     "ar": "١٢ شهر دي اللامبار مع المشي"
    }
   }
+ },
+ "134": {
+  "ok": {
+   "en": "",
+   "ar": "التحدب القطني بيظهر عند ١٢-١٨ شهر مع بداية المشي"
+  },
+  "bad": {
+   "0": {
+    "en": "At birth the column is a single C curve.",
+    "ar": "وقت الولادة العمود C واحدة"
+   },
+   "1": {
+    "en": "Three to four months is when the cervical convexity appears.",
+    "ar": "٣-٤ شهور دي العنقي"
+   },
+   "2": {
+    "en": "Six months is when the baby sits, not the lecture's figure for lumbar.",
+    "ar": "٦ شهور دي وقت القعود، مش رقم المحاضرة للقطني"
+   }
+  }
+ },
+ "135": {
+  "ok": {
+   "en": "",
+   "ar": "عند اليمين (اليميني): العمود فيه تحدب بسيط ناحية اليمين"
+  },
+  "bad": {
+   "0": {
+    "en": "The slight convexity follows the dominant hand, so right-handed people are convex to the right.",
+    "ar": "التحدب بيمشي مع اليد المسيطرة، فاليميني لليمين"
+   },
+   "2": {
+    "en": "Anterior convexity describes the cervical and lumbar curves, not handedness.",
+    "ar": "التحدب القدامي دي منحنيات الرقبة والضهر"
+   },
+   "3": {
+    "en": "Posterior convexity describes the thoracic and sacral curves.",
+    "ar": "التحدب الخلفي دي الصدري والعجزي"
+   }
+  }
+ },
+ "141": {
+  "ok": {
+   "en": "",
+   "ar": "المفصل هو التقاء بين عظمين أو أكتر"
+  },
+  "bad": {
+   "0": {
+    "en": "Muscles meet bones by tendons; a joint is between bones.",
+    "ar": "العضلات بتوصل بالعظم بالأوتار، المفصل بين عضمين"
+   },
+   "2": {
+    "en": "Ligaments and tendons are not what defines a joint.",
+    "ar": "الأربطة والأوتار مش تعريف المفصل"
+   },
+   "3": {
+    "en": "Cartilage can be inside a joint, but a joint is between bones.",
+    "ar": "الغضروف ممكن يكون جوه المفصل، بس المفصل بين عضمين"
+   }
+  }
+ },
+ "142": {
+  "ok": {
+   "en": "",
+   "ar": "أنواع المفاصل تلاتة: ليفية وغضروفية وزلالية"
+  },
+  "bad": {
+   "0": {
+    "en": "Two leaves out one; the lecture gives three types.",
+    "ar": "اتنين ناقصين، المحاضرة بتقول تلاتة"
+   },
+   "2": {
+    "en": "Four is more than the three types given.",
+    "ar": "أربعة أكتر من التلاتة"
+   },
+   "3": {
+    "en": "Five is more than the three types given.",
+    "ar": "خمسة أكتر من التلاتة"
+   }
+  }
+ },
+ "143": {
+  "ok": {
+   "en": "",
+   "ar": "المفاصل الليفية ثابتة مش بتتحرك"
+  },
+  "bad": {
+   "0": {
+    "en": "Movable joints are the synovial type.",
+    "ar": "المفاصل المتحركة دي الزلالية"
+   },
+   "1": {
+    "en": "Semi-movable joints are the cartilaginous type.",
+    "ar": "نص متحركة دي الغضروفية"
+   },
+   "3": {
+    "en": "Synovial joints are freely movable.",
+    "ar": "الزلالية بتتحرك بحرية"
+   }
+  }
+ },
+ "144": {
+  "ok": {
+   "en": "",
+   "ar": "في المفصل الليفي العظام متوصلة بنسيج ليفي"
+  },
+  "bad": {
+   "0": {
+    "en": "Cartilage unites cartilaginous joints, not fibrous ones.",
+    "ar": "الغضروف بيربط المفاصل الغضروفية"
+   },
+   "2": {
+    "en": "Ligaments are not what joins fibrous joints here.",
+    "ar": "الأربطة مش اللي بتربط الليفية"
+   },
+   "3": {
+    "en": "Tendons attach muscle to bone.",
+    "ar": "الأوتار بتوصل العضلة بالعظم"
+   }
+  }
+ },
+ "145": {
+  "ok": {
+   "en": "",
+   "ar": "من أمثلة المفاصل الليفية في الجمجمة: السوتشرز زي الكورونال"
+  },
+  "bad": {
+   "0": {
+    "en": "Gomphosis is a fibrous joint, but it is in the teeth, not the skull's sutures.",
+    "ar": "الجومفوسيس ليفي بس في الأسنان مش دروز الجمجمة"
+   },
+   "2": {
+    "en": "A synovial joint is movable, not a skull suture.",
+    "ar": "الزلالي متحرك، مش درز في الجمجمة"
+   },
+   "3": {
+    "en": "A ball-and-socket joint is synovial and movable.",
+    "ar": "الكرة والحق دي زلالية ومتحركة"
+   }
+  }
+ },
+ "146": {
+  "ok": {
+   "en": "",
+   "ar": "الجومفوسيس في الأسنان مع العظم السنخي"
+  },
+  "bad": {
+   "0": {
+    "en": "Skull sutures are a different example of fibrous joints.",
+    "ar": "دروز الجمجمة مثال تاني للمفاصل الليفية"
+   },
+   "2": {
+    "en": "The vertebral column joints are cartilaginous, not gomphosis.",
+    "ar": "مفاصل العمود الفقري غضروفية"
+   },
+   "3": {
+    "en": "The shoulder is a synovial ball-and-socket joint.",
+    "ar": "الكتف مفصل زلالي كرة وحق"
+   }
+  }
+ },
+ "147": {
+  "ok": {
+   "en": "",
+   "ar": "الكورونال بين الفرونتال والعظمتين الباريتال"
+  },
+  "bad": {
+   "1": {
+    "en": "Parietal and occipital bones meet at the lambdoid suture.",
+    "ar": "الباريتال والاوسيبيتال في اللامبدويد"
+   },
+   "2": {
+    "en": "Temporal and occipital bones meet at the occipitomastoid suture.",
+    "ar": "التيمبورال والاوسيبيتال في الأوكسيبِيتوماستويد"
+   },
+   "3": {
+    "en": "The maxilla and mandible form the temporomandibular joint, not a suture.",
+    "ar": "الفكين بيعملوا مفصل صدغي فكي، مش درز"
+   }
+  }
+ },
+ "148": {
+  "ok": {
+   "en": "",
+   "ar": "السهمي بين العظمتين الباريتال"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal and occipital bones never meet.",
+    "ar": "الفرونتال والاوسيبيتال مش بيتقابلوا"
+   },
+   "2": {
+    "en": "Parietal and temporal bones meet at the squamosal suture.",
+    "ar": "الباريتال والتيمبورال في السكواموزال"
+   },
+   "3": {
+    "en": "Maxilla and zygomatic are facial bones, not a suture of the vault.",
+    "ar": "الماكسيلا والوجني عضم وش، مش درز في القبة"
+   }
+  }
+ },
+ "149": {
+  "ok": {
+   "en": "",
+   "ar": "اللامبدويد بين الاوسيبيتال والعظمتين الباريتال"
+  },
+  "bad": {
+   "0": {
+    "en": "Frontal and parietal bones meet at the coronal suture.",
+    "ar": "الفرونتال والباريتال في الكورونال"
+   },
+   "2": {
+    "en": "Temporal and parietal bones meet at the squamosal suture.",
+    "ar": "التيمبورال والباريتال في السكواموزال"
+   },
+   "3": {
+    "en": "Maxilla and nasal are facial bones.",
+    "ar": "الماكسيلا والأنفي عضم وش"
+   }
+  }
+ },
+ "156": {
+  "ok": {
+   "en": "",
+   "ar": "في المفصل الغضروفي العظام متوصلة بنسيج غضروفي"
+  },
+  "bad": {
+   "0": {
+    "en": "Fibrous tissue unites fibrous joints, not cartilaginous ones.",
+    "ar": "النسيج الليفي بيربط المفاصل الليفية"
+   },
+   "2": {
+    "en": "Ligaments are not the uniting tissue here.",
+    "ar": "الأربطة مش النسيج الرابط هنا"
+   },
+   "3": {
+    "en": "Tendons attach muscle to bone.",
+    "ar": "الأوتار بتوصل العضلة بالعظم"
+   }
+  }
+ },
+ "157": {
+  "ok": {
+   "en": "",
+   "ar": "المفاصل الغضروفية نوعين: أولي وثانوي"
+  },
+  "bad": {
+   "0": {
+    "en": "One leaves out the second type; the lecture gives two.",
+    "ar": "واحد ناقص، المحاضرة بتقول نوعين"
+   },
+   "2": {
+    "en": "Three is more than the two types.",
+    "ar": "تلاتة أكتر من النوعين"
+   },
+   "3": {
+    "en": "Four is more than the two types.",
+    "ar": "أربعة أكتر من النوعين"
+   }
+  }
+ },
+ "158": {
+  "ok": {
+   "en": "",
+   "ar": "المفصل الغضروفي الأولي: صفيحة غضروف زجاجي (هيالين) بين المشاشة والجسم"
+  },
+  "bad": {
+   "0": {
+    "en": "Fibrous tissue is the fibrous joint's material.",
+    "ar": "النسيج الليفي بتاع المفصل الليفي"
+   },
+   "2": {
+    "en": "White fibrocartilage is the secondary cartilaginous joint's material.",
+    "ar": "الفيبروكارتيلاج الأبيض بتاع الثانوي"
+   },
+   "3": {
+    "en": "Elastic cartilage is not the material of the primary joint in the lecture.",
+    "ar": "الغضروف المطاطي مش مادة الأولي في المحاضرة"
+   }
+  }
  }
 }
