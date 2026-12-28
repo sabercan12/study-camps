@@ -229,6 +229,10 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var mapPage='./mindnight.html?s='+encodeURIComponent(SID);
 
       BLOCKS=[];
+      /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
+      if(SID==='anatomy'){
+        BLOCKS.push({id:'rev',dur:'٢٠ دقيقة',title:'المراجعة التفاعلية',sub:'ملخص سريع لكل محاضرة، وبعده أسئلة بتصحّح لك، واللي تغلط فيه بيرجعلك تاني. ده أول حاجة تعملها.',page:'./anatomy-review.html',pageTitle:'مراجعة الأناتومي'});
+      }
       var isFanda=(SID==='nursing');
       if(isFanda){
         BLOCKS.push({id:'sum',dur:'ساعة',title:'ملخص الفاندا — ٢١ صفحة',sub:'ملخص التسع محاضرات كلها في ٢١ صفحة: النقط بالإنجليزي وتحتها الشرح بالعربي. اقراه مرة كاملة قبل ما تبدأ الأسئلة.',pdf:'assets/summaries/fanda-summary-21-pages.pdf',pageTitle:'ملخص الفاندا'});

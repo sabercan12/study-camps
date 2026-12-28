@@ -577,7 +577,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v777';
+        var SZ_BUILD = 'camps-v778';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1247,17 +1247,6 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
               openOnepage({ file: './exam-night.html?s=' + encodeURIComponent(it.sid), title: 'ليلة الامتحان \u00b7 ' + it.title });
             });
             card.appendChild(a2);
-            /* الأناتومي: من كارت الامتحان على طول للمراجعة التفاعلية */
-            if (it.sid === 'anatomy') {
-              var a3 = el('button', 'sz-night-act is-main');
-              a3.type = 'button';
-              a3.id = 'sz-night-anat-review';
-              a3.appendChild(el('span', 'sz-night-act-ic', '\u{1F3AF}'));
-              a3.appendChild(el('strong', null, 'مراجعة تفاعلية'));
-              a3.appendChild(el('span', 'sz-night-act-go', '\u2039'));
-              a3.addEventListener('click', function () { location.href = './anatomy-review.html'; });
-              card.appendChild(a3);
-            }
             b.appendChild(card);
           });
           /* بنك أسئلة السنة اللي فاتت: قسم منفصل تحت كروت المواد، مش جوه أهم ٥٠
@@ -1921,6 +1910,16 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             rvCard.appendChild(el('span', 'sz-mist-sub', '٨ محاضرات: ملخص سريع، وبعدها أسئلة بتصحّح لك وترجّع اللي غلطت فيه'));
             rvCard.addEventListener('click', function () { location.href = './anatomy-review.html'; });
             b.appendChild(rvCard);
+            var t50Card = el('button', 'sz-quiz sz-mist');
+            t50Card.type = 'button';
+            t50Card.id = 'sz-anat-top50';
+            var t50H = el('div', 'sz-quiz-head');
+            t50H.appendChild(el('strong', 'sz-quiz-name', '\u{1F525} أهم ٥٠ سؤال'));
+            t50H.appendChild(el('span', 'sz-quiz-count', arNum(50)));
+            t50Card.appendChild(t50H);
+            t50Card.appendChild(el('span', 'sz-mist-sub', '٥٠ سؤال مقالي على منهج الأناتومي، والإجابة كلمات مفتاحية وأرقام بس'));
+            t50Card.addEventListener('click', function () { location.href = './top50.html?s=anat'; });
+            b.appendChild(t50Card);
           }
           var qs = subj().quizzes || [];
           var pdfs = subj().pdfs || [];
