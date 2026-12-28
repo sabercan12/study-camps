@@ -3282,5 +3282,265 @@
     "ar": "القدم ناحية خط الوسط دي الإنفرجن"
    }
   }
+ },
+ "223": {
+  "ok": {
+   "en": "",
+   "ar": "الإنفرجن والإيفرجن حركات باطن القدم"
+  },
+  "bad": {
+   "0": {
+    "en": "Shoulder movements are flexion, rotation and circumduction.",
+    "ar": "حركات الكتف ثني ودوران وسركمدكشن"
+   },
+   "1": {
+    "en": "Knee movements are flexion and extension.",
+    "ar": "الركبة ثني وبسط"
+   },
+   "3": {
+    "en": "Hand movements are flexion, opposition and the like.",
+    "ar": "حركات الإيد ثني وأوبوزيشن"
+   }
+  }
+ },
+ "224": {
+  "ok": {
+   "en": "",
+   "ar": "الإيفرجن عكس الإنفرجن"
+  },
+  "bad": {
+   "0": {
+    "en": "Supination belongs to the forearm, not the foot.",
+    "ar": "السوبينيشن للساعد مش للقدم"
+   },
+   "1": {
+    "en": "Pronation belongs to the forearm.",
+    "ar": "البرونيشن للساعد"
+   },
+   "3": {
+    "en": "Opposition is the thumb's movement.",
+    "ar": "الأوبوزيشن حركة الإبهام"
+   }
+  }
+ },
+ "225": {
+  "ok": {
+   "en": "",
+   "ar": "الأوبوزيشن بيخلي الإبهام يلمس باقي الصوابع الأربعة"
+  },
+  "bad": {
+   "0": {
+    "en": "Touching the palm alone is not opposition; it reaches the other fingers.",
+    "ar": "لمس الكف لوحده مش أوبوزيشن، هو بيوصل للصوابع"
+   },
+   "2": {
+    "en": "Moving away from the hand is abduction.",
+    "ar": "البعد عن الإيد دي الأبدكشن"
+   },
+   "3": {
+    "en": "Lateral rotation is a rotation, not opposition.",
+    "ar": "الدوران الخارجي مش أوبوزيشن"
+   }
+  }
+ },
+ "231": {
+  "ok": {
+   "en": "",
+   "ar": "النسيج العضلي بيتميز بقدرته على الانقباض"
+  },
+  "bad": {
+   "0": {
+    "en": "Flexibility is not the defining property of muscle tissue.",
+    "ar": "المرونة مش الصفة المميزة للنسيج العضلي"
+   },
+   "2": {
+    "en": "Elasticity is a property of connective tissue; the defining one is contraction.",
+    "ar": "المرونة صفة نسيج ضام، والمميز هو الانقباض"
+   },
+   "3": {
+    "en": "Rigidity is the opposite of what muscle does.",
+    "ar": "الصلابة عكس وظيفة العضلة"
+   }
+  }
+ },
+ "232": {
+  "ok": {
+   "en": "",
+   "ar": "العضلات الهيكلية بتتصل بالعظام (الهيكل)"
+  },
+  "bad": {
+   "0": {
+    "en": "The heart is cardiac muscle, not where skeletal muscle attaches.",
+    "ar": "القلب عضلة قلبية مش مكان اتصال الهيكلية"
+   },
+   "1": {
+    "en": "Blood vessels contain smooth muscle in their walls.",
+    "ar": "الأوعية فيها عضلات ملساء في جدرانها"
+   },
+   "3": {
+    "en": "Viscera contain smooth muscle.",
+    "ar": "الأحشاء فيها عضلات ملساء"
+   }
+  }
+ },
+ "233": {
+  "ok": {
+   "en": "",
+   "ar": "انقباض العضلة الهيكلية إرادي"
+  },
+  "bad": {
+   "1": {
+    "en": "Involuntary contraction is smooth and cardiac muscle.",
+    "ar": "غير الإرادي دي الملساء والقلبية"
+   },
+   "2": {
+    "en": "Automatic describes cardiac muscle's rhythm.",
+    "ar": "التلقائي دي العضلة القلبية"
+   },
+   "3": {
+    "en": "Reflex only is not how skeletal muscle is described.",
+    "ar": "المنعكس بس مش وصف الهيكلية"
+   }
+  }
+ },
+ "234": {
+  "ok": {
+   "en": "",
+   "ar": "العضلات الملساء في جدران الأوعية والأحشاء"
+  },
+  "bad": {
+   "0": {
+    "en": "The skeleton holds skeletal muscle.",
+    "ar": "الهيكل فيه عضلات هيكلية"
+   },
+   "1": {
+    "en": "The heart holds cardiac muscle.",
+    "ar": "القلب فيه عضلة قلبية"
+   },
+   "3": {
+    "en": "Skin is not the site given for smooth muscle.",
+    "ar": "الجلد مش المكان المذكور للملساء"
+   }
+  }
+ },
+ "235": {
+  "ok": {
+   "en": "",
+   "ar": "انقباض العضلة الملساء غير إرادي"
+  },
+  "bad": {
+   "0": {
+    "en": "Voluntary contraction is skeletal muscle.",
+    "ar": "الإرادي دي الهيكلية"
+   },
+   "2": {
+    "en": "Reflex only is not the description given.",
+    "ar": "المنعكس بس مش الوصف"
+   },
+   "3": {
+    "en": "Involuntary is the correct description, so not 'none of the above'.",
+    "ar": "غير الإرادي هو الصح، فمش «ولا واحد»"
+   }
+  }
+ },
+ "236": {
+  "ok": {
+   "en": "",
+   "ar": "العضلة القلبية في عضلة القلب (مايوكارديوم)"
+  },
+  "bad": {
+   "0": {
+    "en": "The skeletal system holds skeletal muscle.",
+    "ar": "الهيكل فيه عضلات هيكلية"
+   },
+   "2": {
+    "en": "The digestive tract holds smooth muscle.",
+    "ar": "الجهاز الهضمي فيه عضلات ملساء"
+   },
+   "3": {
+    "en": "Blood vessels hold smooth muscle in their walls.",
+    "ar": "الأوعية فيها عضلات ملساء"
+   }
+  }
+ },
+ "237": {
+  "ok": {
+   "en": "",
+   "ar": "انقباض العضلة القلبية غير إرادي"
+  },
+  "bad": {
+   "0": {
+    "en": "Voluntary contraction is skeletal muscle.",
+    "ar": "الإرادي دي الهيكلية"
+   },
+   "2": {
+    "en": "Reflex only is not the description given.",
+    "ar": "المنعكس بس مش الوصف"
+   },
+   "3": {
+    "en": "Cardiac muscle is not controlled by somatic nerves.",
+    "ar": "العضلة القلبية مش متحكم فيها بأعصاب جسدية"
+   }
+  }
+ },
+ "238": {
+  "ok": {
+   "en": "",
+   "ar": "ألياف العضلة الهيكلية متعددة الأنوية وأنويتها طرفية"
+  },
+  "bad": {
+   "0": {
+    "en": "Spindle shape with a single nucleus describes smooth muscle.",
+    "ar": "الشكل المغزلي بنواة واحدة دي الملساء"
+   },
+   "2": {
+    "en": "Branched with a single nucleus describes cardiac muscle.",
+    "ar": "المتفرعة بنواة واحدة دي القلبية"
+   },
+   "3": {
+    "en": "Circular with central nuclei is not the skeletal description.",
+    "ar": "الدائرية بأنوية مركزية مش وصف الهيكلية"
+   }
+  }
+ },
+ "239": {
+  "ok": {
+   "en": "",
+   "ar": "ألياف العضلة الملساء مغزلية بنواة واحدة"
+  },
+  "bad": {
+   "0": {
+    "en": "Multinucleated fibers are skeletal muscle.",
+    "ar": "متعددة الأنوية دي الهيكلية"
+   },
+   "2": {
+    "en": "Branched with multiple nuclei is not the smooth description.",
+    "ar": "المتفرعة بأنوية كتير مش وصف الملساء"
+   },
+   "3": {
+    "en": "Cylindrical with peripheral nuclei describes skeletal muscle.",
+    "ar": "الأسطوانية بأنوية طرفية دي الهيكلية"
+   }
+  }
+ },
+ "240": {
+  "ok": {
+   "en": "",
+   "ar": "ألياف العضلة القلبية متفرعة وملتحمة بنواة واحدة"
+  },
+  "bad": {
+   "0": {
+    "en": "Multinucleated with peripheral nuclei is skeletal muscle.",
+    "ar": "متعددة الأنوية طرفية دي الهيكلية"
+   },
+   "1": {
+    "en": "Spindle-shaped with a single nucleus is smooth muscle.",
+    "ar": "المغزلية بنواة واحدة دي الملساء"
+   },
+   "3": {
+    "en": "Cylindrical with multiple nuclei is not the cardiac description.",
+    "ar": "الأسطوانية بأنوية كتير مش وصف القلبية"
+   }
+  }
  }
 }
