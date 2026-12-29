@@ -345,6 +345,10 @@ li.pick-btn:hover{border-color:var(--accent)}
         if(m[it.key]!==undefined){ delete m[it.key]; wr(KBANK,m); }
         var p=rd(KPICK)||{};
         if(p[it.key]!==undefined){ delete p[it.key]; wr(KPICK,p); }
+      }else if(it.src==='mock'){
+        /* مش بنلمس نتيجة الامتحان نفسها — بنسجّل إنه صلّح الغلطة دي بس */
+        var fx=rd('camps3.mock.fixed.v1')||{};
+        if(it.key){ fx[it.key]=1; wr('camps3.mock.fixed.v1',fx); }
       }else if(it.src==='lec'){
         var lm=rd(KLEC)||{};
         var arr=lm[it.storeKey];
@@ -369,9 +373,10 @@ li.pick-btn:hover{border-color:var(--accent)}
       fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
       fetch('./assets/lecquiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
       fetch('./assets/top50-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
-      fetch('./assets/pastyear-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
+      fetch('./assets/pastyear-'+SID+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null}),
+      fetch('./assets/anat-mocks.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})
     ]).then(function(res){
-      var qb=res[0],lq=res[1],t50=res[2],py=res[3];
+      var qb=res[0],lq=res[1],t50=res[2],py=res[3],mocks=res[4];
       var subj=null;
       try{
         if(qb&&qb.subjects){for(var i=0;i<qb.subjects.length;i++){if(qb.subjects[i].id===SID){subj=qb.subjects[i];break}}}
@@ -454,6 +459,28 @@ li.pick-btn:hover{border-color:var(--accent)}
             var ai=(q.a===1)?0:1;
             if(v.p===q.a)return;
             ALL.push({q:{t:q.q,o:['صح','غلط'],a:ai,why:q.why},lec:'بنك السنة اللي فاتت · صح وغلط',pick:(v.p===1?0:1),src:'py',key:'py-tf-'+i});
+          });
+        }
+      }catch(e){}
+      /* الامتحانات التجريبية للأناتومي: غلطاتها بتتسجل في camps3.mock.v1 ومكانتش بتظهر هنا خالص */
+      try{
+        var mst=rd('camps3.mock.v1')||{}, mfix=rd('camps3.mock.fixed.v1')||{};
+        if(SID==='anat' && mocks && Array.isArray(mocks.papers)){
+          mocks.papers.forEach(function(pp){
+            var st=mst[pp.n]||{}, aa=st.a||{}, ff=st.f||{};
+            (pp.mcq||[]).forEach(function(q,i){
+              var k='mock-'+pp.n+'-'+i;
+              if(mfix[k]) return;
+              var pk=aa[i];
+              if(typeof pk!=='number'||pk===q.a) return;
+              ALL.push({q:{t:q.t,o:q.o,a:q.a,why:q.why},lec:'الامتحانات التجريبية · امتحان '+arNum(pp.n),pick:pk,src:'mock',key:k});
+            });
+            (pp.fill||[]).forEach(function(q,i){
+              var k='mockf-'+pp.n+'-'+i;
+              if(mfix[k]) return;
+              if(ff[i]!==0) return;            /* 0 = غلط في تصحيح الامتحان */
+              ALL.push({q:{t:q.t,o:[],a:-1,ess:1,ans:q.ans},lec:'الامتحانات التجريبية · امتحان '+arNum(pp.n),pick:null,src:'mock',key:k});
+            });
           });
         }
       }catch(e){}

@@ -199,8 +199,15 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       return;
     }
     document.getElementById('vtitle').textContent=b.pageTitle||b.title;
-    document.getElementById('vframe').src=b.page;
+    var fr=document.getElementById('vframe'), loaded=false;
+    try{ fr.addEventListener('load',function(){ loaded=true; }); }catch(e){}
+    fr.src=b.page;
     document.getElementById('viewer').hidden=false;
+    /* لو الصفحة ما فتحتش في الفريم في ٨ ثواني، بنفتحها في الصفحة نفسها بدل ما يفضل قدام شاشة فاضية */
+    setTimeout(function(){
+      if(loaded) return;
+      try{ (window.top||window).location.href=b.page; }catch(e){ location.href=b.page; }
+    },8000);
   }
 
   function build(){

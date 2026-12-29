@@ -127,6 +127,13 @@
       + '<iframe class="p24-vf" src="' + file + '" title="' + (title || '') + '"></iframe>';
     document.body.appendChild(v);
     v.querySelector('.p24-vb').addEventListener('click', function () { v.remove(); });
+    /* نفس الحماية: لو الفريم ما فتحش، افتح الصفحة نفسها */
+    var fr = v.querySelector('.p24-vf'), loaded = false;
+    try { fr.addEventListener('load', function () { loaded = true; }); } catch (e) {}
+    setTimeout(function () {
+      if (loaded) return;
+      try { (window.top || window).location.href = file; } catch (e) { location.href = file; }
+    }, 8000);
   }
 
   /* ---------- بناء الخطة من بيانات التطبيق ---------- */
