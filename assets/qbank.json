@@ -27268,6 +27268,16 @@
      "n": "الأغشية السحائية والأعصاب الشوكية",
      "i0": 595,
      "i1": 610
+    },
+    {
+     "n": "صح وغلط",
+     "r": [
+      [
+       610,
+       675
+      ]
+     ],
+     "note": "بنك الصح والغلط — ٦٥ عبارة"
     }
    ],
    "q": [
@@ -34940,6 +34950,1046 @@
      "ans": "smell",
      "why": "The olfactory nerve is the nerve of smell. p111",
      "id": "NER-0610"
+    },
+    {
+     "n": 611,
+     "lab": "1",
+     "k": "tf",
+     "t": "Skeletal muscle contraction is voluntary.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "العضلة الهيكلية إرادية، بتتحكم فيها بإرادتك.",
+     "wo": [
+      "",
+      "العضلة الهيكلية إرادية، بتتحكم فيها بإرادتك."
+     ]
+    },
+    {
+     "n": 612,
+     "lab": "2",
+     "k": "tf",
+     "t": "Smooth muscle fibers are multinucleated with peripheral nuclei.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "العضلة الملساء مغزلية بنواة واحدة، والمتعددة النوى الطرفية هي الهيكلية.",
+     "wo": [
+      "العضلة الملساء مغزلية بنواة واحدة، والمتعددة النوى الطرفية هي الهيكلية.",
+      ""
+     ]
+    },
+    {
+     "n": 613,
+     "lab": "3",
+     "k": "tf",
+     "t": "Cardiac muscle is found in the myocardium of the heart.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "العضلة القلبية موجودة في عضلة القلب (myocardium).",
+     "wo": [
+      "",
+      "العضلة القلبية موجودة في عضلة القلب (myocardium)."
+     ]
+    },
+    {
+     "n": 614,
+     "lab": "4",
+     "k": "tf",
+     "t": "Skeletal muscle has striations absent.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "العضلة الهيكلية متخططة، والملساء هي اللي من غير خطوط.",
+     "wo": [
+      "العضلة الهيكلية متخططة، والملساء هي اللي من غير خطوط.",
+      ""
+     ]
+    },
+    {
+     "n": 615,
+     "lab": "5",
+     "k": "tf",
+     "t": "Smooth muscle contraction is involuntary.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "العضلة الملساء لا إرادية.",
+     "wo": [
+      "",
+      "العضلة الملساء لا إرادية."
+     ]
+    },
+    {
+     "n": 616,
+     "lab": "6",
+     "k": "tf",
+     "t": "The diaphragm separates the abdominal cavity from the thoracic cavity.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الحجاب بيفصل التجويف الصدري عن التجويف البطني.",
+     "wo": [
+      "",
+      "الحجاب بيفصل التجويف الصدري عن التجويف البطني."
+     ]
+    },
+    {
+     "n": 617,
+     "lab": "7",
+     "k": "tf",
+     "t": "The left cupola of the diaphragm is higher than the right due to the liver.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "القبة اليمين هي الأعلى بسبب الكبد، مش الشمال.",
+     "wo": [
+      "القبة اليمين هي الأعلى بسبب الكبد، مش الشمال.",
+      ""
+     ]
+    },
+    {
+     "n": 618,
+     "lab": "8",
+     "k": "tf",
+     "t": "The phrenic nerve supplies the diaphragm.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الحجاب بيتغذى بالعصب الحجابي (phrenic).",
+     "wo": [
+      "",
+      "الحجاب بيتغذى بالعصب الحجابي (phrenic)."
+     ]
+    },
+    {
+     "n": 619,
+     "lab": "9",
+     "k": "tf",
+     "t": "The aortic opening of the diaphragm lies opposite the T8 vertebra.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الفتحة الأبهرية عند T12، والـT8 للفتحة الوريدية.",
+     "wo": [
+      "الفتحة الأبهرية عند T12، والـT8 للفتحة الوريدية.",
+      ""
+     ]
+    },
+    {
+     "n": 620,
+     "lab": "10",
+     "k": "tf",
+     "t": "The esophageal opening is located opposite the T10 vertebra.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الفتحة المريئية عند T10.",
+     "wo": [
+      "",
+      "الفتحة المريئية عند T10."
+     ]
+    },
+    {
+     "n": 621,
+     "lab": "11",
+     "k": "tf",
+     "t": "The liver lies in the upper right part of the abdominal cavity below the diaphragm.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الكبد أعلى يمين تحت الحجاب.",
+     "wo": [
+      "",
+      "الكبد أعلى يمين تحت الحجاب."
+     ]
+    },
+    {
+     "n": 622,
+     "lab": "12",
+     "k": "tf",
+     "t": "The liver consists of two equal lobes: right and left.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الفص اليمين أكبر من الشمال، مش متساويين.",
+     "wo": [
+      "الفص اليمين أكبر من الشمال، مش متساويين.",
+      ""
+     ]
+    },
+    {
+     "n": 623,
+     "lab": "13",
+     "k": "tf",
+     "t": "The porta hepatis allows entry of the hepatic artery and portal vein, and exit of the common hepatic duct.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "السرة بتدخل منها الشريان الكبدي والوريد البابي وتخرج القناة الكبدية المشتركة.",
+     "wo": [
+      "",
+      "السرة بتدخل منها الشريان الكبدي والوريد البابي وتخرج القناة الكبدية المشتركة."
+     ]
+    },
+    {
+     "n": 624,
+     "lab": "14",
+     "k": "tf",
+     "t": "The gall bladder is located on the lower surface of the left lobe of the liver.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "المرارة على السطح السفلي للفص اليمين.",
+     "wo": [
+      "المرارة على السطح السفلي للفص اليمين.",
+      ""
+     ]
+    },
+    {
+     "n": 625,
+     "lab": "15",
+     "k": "tf",
+     "t": "The cystic duct joins the common hepatic duct to form the bile duct.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القناة الكيسية بتتحد مع الكبدية المشتركة لتكوين قناة الصفراء.",
+     "wo": [
+      "",
+      "القناة الكيسية بتتحد مع الكبدية المشتركة لتكوين قناة الصفراء."
+     ]
+    },
+    {
+     "n": 626,
+     "lab": "16",
+     "k": "tf",
+     "t": "The common hepatic duct is formed by the union of the right and left hepatic ducts.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القناتين الكبديتين اليمين والشمال بتتحدوا ويكوّنوا الكبدية المشتركة.",
+     "wo": [
+      "",
+      "القناتين الكبديتين اليمين والشمال بتتحدوا ويكوّنوا الكبدية المشتركة."
+     ]
+    },
+    {
+     "n": 627,
+     "lab": "17",
+     "k": "tf",
+     "t": "The bile duct unites with the pancreatic duct to form the hepatopancreatic duct.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "قناة الصفراء بتتحد مع البنكرياسية الرئيسية لتكوين القناة الكبدية البنكرياسية.",
+     "wo": [
+      "",
+      "قناة الصفراء بتتحد مع البنكرياسية الرئيسية لتكوين القناة الكبدية البنكرياسية."
+     ]
+    },
+    {
+     "n": 628,
+     "lab": "18",
+     "k": "tf",
+     "t": "The pancreas lies vertically on the anterior wall of the abdomen.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "البنكرياس على الجدار الخلفي للبطن وأفقي، مش قدامي وعمودي.",
+     "wo": [
+      "البنكرياس على الجدار الخلفي للبطن وأفقي، مش قدامي وعمودي.",
+      ""
+     ]
+    },
+    {
+     "n": 629,
+     "lab": "19",
+     "k": "tf",
+     "t": "The pancreas consists of four parts: head, neck, body, and tail.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "البنكرياس أربع أجزاء: رأس ورقبة وجسم وذيل.",
+     "wo": [
+      "",
+      "البنكرياس أربع أجزاء: رأس ورقبة وجسم وذيل."
+     ]
+    },
+    {
+     "n": 630,
+     "lab": "20",
+     "k": "tf",
+     "t": "Insulin hormone elevates the blood glucose level.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الأنسولين بيقلل جلوكوز الدم، والجلوكاجون هو اللي بيرفعه.",
+     "wo": [
+      "الأنسولين بيقلل جلوكوز الدم، والجلوكاجون هو اللي بيرفعه.",
+      ""
+     ]
+    },
+    {
+     "n": 631,
+     "lab": "21",
+     "k": "tf",
+     "t": "The heart extends from the 2nd to the 6th costal cartilages.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القلب من الغضروف الضلعي التاني للسادس.",
+     "wo": [
+      "",
+      "القلب من الغضروف الضلعي التاني للسادس."
+     ]
+    },
+    {
+     "n": 632,
+     "lab": "22",
+     "k": "tf",
+     "t": "The right atrium receives oxygenated blood from the lungs.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الأذين الأيمن بيستقبل دم غير مؤكسج من الأجوفين، والمؤكسج بيروح للأذين الأيسر.",
+     "wo": [
+      "الأذين الأيمن بيستقبل دم غير مؤكسج من الأجوفين، والمؤكسج بيروح للأذين الأيسر.",
+      ""
+     ]
+    },
+    {
+     "n": 633,
+     "lab": "23",
+     "k": "tf",
+     "t": "The right ventricle sends deoxygenated blood to the lungs through the pulmonary artery.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "البطين الأيمن بيبعت الدم غير المؤكسج للرئتين عبر الشريان الرئوي.",
+     "wo": [
+      "",
+      "البطين الأيمن بيبعت الدم غير المؤكسج للرئتين عبر الشريان الرئوي."
+     ]
+    },
+    {
+     "n": 634,
+     "lab": "24",
+     "k": "tf",
+     "t": "The left atrium receives oxygenated blood from four pulmonary veins.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الأذين الأيسر بيستقبل الدم المؤكسج من الأربع أوردة رئوية.",
+     "wo": [
+      "",
+      "الأذين الأيسر بيستقبل الدم المؤكسج من الأربع أوردة رئوية."
+     ]
+    },
+    {
+     "n": 635,
+     "lab": "25",
+     "k": "tf",
+     "t": "The left ventricle pumps deoxygenated blood to the body through the aorta.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "البطين الأيسر بيبعت دم مؤكسج في الأورطي.",
+     "wo": [
+      "البطين الأيسر بيبعت دم مؤكسج في الأورطي.",
+      ""
+     ]
+    },
+    {
+     "n": 636,
+     "lab": "26",
+     "k": "tf",
+     "t": "Systemic circulation begins in the left ventricle with oxygenated blood passing through the aorta.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الدورة الكبرى بتبدأ من البطين الأيسر بالدم المؤكسج عبر الأورطي.",
+     "wo": [
+      "",
+      "الدورة الكبرى بتبدأ من البطين الأيسر بالدم المؤكسج عبر الأورطي."
+     ]
+    },
+    {
+     "n": 637,
+     "lab": "27",
+     "k": "tf",
+     "t": "Pulmonary circulation starts from the left ventricle and sends oxygenated blood to the lungs.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الدورة الصغرى بتبدأ من البطين الأيمن بدم غير مؤكسج.",
+     "wo": [
+      "الدورة الصغرى بتبدأ من البطين الأيمن بدم غير مؤكسج.",
+      ""
+     ]
+    },
+    {
+     "n": 638,
+     "lab": "28",
+     "k": "tf",
+     "t": "Portal circulation collects venous blood from the stomach, spleen, pancreas, and intestine into the portal vein.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الدورة البابية بتجمع من المعدة والطحال والبنكرياس والأمعاء في الوريد البابي.",
+     "wo": [
+      "",
+      "الدورة البابية بتجمع من المعدة والطحال والبنكرياس والأمعاء في الوريد البابي."
+     ]
+    },
+    {
+     "n": 639,
+     "lab": "29",
+     "k": "tf",
+     "t": "Arteries always carry oxygenated blood, including the pulmonary artery.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الشريان الرئوي استثناء: شريان بيحمل دم غير مؤكسج.",
+     "wo": [
+      "الشريان الرئوي استثناء: شريان بيحمل دم غير مؤكسج.",
+      ""
+     ]
+    },
+    {
+     "n": 640,
+     "lab": "30",
+     "k": "tf",
+     "t": "The arch of the aorta gives three branches: brachiocephalic, left common carotid, and left subclavian arteries.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "قوس الأورطي بيدي تلات فروع: العضدي الرأسي، السباتي المشترك الأيسر، وتحت الترقوة الأيسر.",
+     "wo": [
+      "",
+      "قوس الأورطي بيدي تلات فروع: العضدي الرأسي، السباتي المشترك الأيسر، وتحت الترقوة الأيسر."
+     ]
+    },
+    {
+     "n": 641,
+     "lab": "31",
+     "k": "tf",
+     "t": "The kidneys extend from the 12th rib to the level of L3 vertebra.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الكلى من الضلع ١٢ لحد الفقرة القطنية الثالثة L3.",
+     "wo": [
+      "",
+      "الكلى من الضلع ١٢ لحد الفقرة القطنية الثالثة L3."
+     ]
+    },
+    {
+     "n": 642,
+     "lab": "32",
+     "k": "tf",
+     "t": "Each kidney is triangular in shape.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "شكل الكلية حبة فول مش مثلث.",
+     "wo": [
+      "شكل الكلية حبة فول مش مثلث.",
+      ""
+     ]
+    },
+    {
+     "n": 643,
+     "lab": "33",
+     "k": "tf",
+     "t": "The ureter is about 25 cm long and connects the kidney to the urinary bladder.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الحالب حوالي ٢٥ سم وبيوصل الكلية بالمثانة.",
+     "wo": [
+      "",
+      "الحالب حوالي ٢٥ سم وبيوصل الكلية بالمثانة."
+     ]
+    },
+    {
+     "n": 644,
+     "lab": "34",
+     "k": "tf",
+     "t": "The female urethra is about 20 cm long and has three parts.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "إحليل الأنثى حوالي ٤ سم، والعشرين للذكر.",
+     "wo": [
+      "إحليل الأنثى حوالي ٤ سم، والعشرين للذكر.",
+      ""
+     ]
+    },
+    {
+     "n": 645,
+     "lab": "35",
+     "k": "tf",
+     "t": "The male urethra consists of prostatic, membranous, and penile parts.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "إحليل الذكر تلات أجزاء: بروستاتي وغشائي وقضيبي.",
+     "wo": [
+      "",
+      "إحليل الذكر تلات أجزاء: بروستاتي وغشائي وقضيبي."
+     ]
+    },
+    {
+     "n": 646,
+     "lab": "36",
+     "k": "tf",
+     "t": "The external nose is pyramidal in shape with a root and free apex.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الأنف الخارجي هرمي وله جذر وقمة.",
+     "wo": [
+      "",
+      "الأنف الخارجي هرمي وله جذر وقمة."
+     ]
+    },
+    {
+     "n": 647,
+     "lab": "37",
+     "k": "tf",
+     "t": "The nasal cavities are separated by the nasal conchae.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الفاصل بين التجويفين الأنفيين هو الحاجز الأنفي، والقرينات على الجدار الجانبي.",
+     "wo": [
+      "الفاصل بين التجويفين الأنفيين هو الحاجز الأنفي، والقرينات على الجدار الجانبي.",
+      ""
+     ]
+    },
+    {
+     "n": 648,
+     "lab": "38",
+     "k": "tf",
+     "t": "Each nasal cavity opens posteriorly into the nasopharynx through the posterior nasal opening.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "كل تجويف أنفي بيفتح من ورا في البلعوم الأنفي.",
+     "wo": [
+      "",
+      "كل تجويف أنفي بيفتح من ورا في البلعوم الأنفي."
+     ]
+    },
+    {
+     "n": 649,
+     "lab": "39",
+     "k": "tf",
+     "t": "Nasal conchae increase the surface area of the nasal cavity and aid in olfaction.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القرينات بتزود مساحة السطح والدوامات الهوائية وبتساعد الشم.",
+     "wo": [
+      "",
+      "القرينات بتزود مساحة السطح والدوامات الهوائية وبتساعد الشم."
+     ]
+    },
+    {
+     "n": 650,
+     "lab": "40",
+     "k": "tf",
+     "t": "The maxillary sinus is the smallest paranasal sinus.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الجيب الفكي هو أكبر الجيوب الأنفية مش أصغرها.",
+     "wo": [
+      "الجيب الفكي هو أكبر الجيوب الأنفية مش أصغرها.",
+      ""
+     ]
+    },
+    {
+     "n": 651,
+     "lab": "41",
+     "k": "tf",
+     "t": "The larynx consists of 9 cartilages, including thyroid, cricoid, and epiglottis.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الحنجرة ٩ غضاريف، منهم الدرقي والحلقي ولسان المزمار.",
+     "wo": [
+      "",
+      "الحنجرة ٩ غضاريف، منهم الدرقي والحلقي ولسان المزمار."
+     ]
+    },
+    {
+     "n": 652,
+     "lab": "42",
+     "k": "tf",
+     "t": "The larynx extends from the root of the tongue to the beginning of the trachea at the level of T6 vertebra.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الحنجرة بتنتهي عند C6 مش T6.",
+     "wo": [
+      "الحنجرة بتنتهي عند C6 مش T6.",
+      ""
+     ]
+    },
+    {
+     "n": 653,
+     "lab": "43",
+     "k": "tf",
+     "t": "The trachea is about 10 cm long and consists of 16–20 C-shaped cartilages.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القصبة حوالي ١٠ سم و١٦-٢٠ حلقة غضروفية على شكل C.",
+     "wo": [
+      "",
+      "القصبة حوالي ١٠ سم و١٦-٢٠ حلقة غضروفية على شكل C."
+     ]
+    },
+    {
+     "n": 654,
+     "lab": "44",
+     "k": "tf",
+     "t": "The trachea ends behind the sternal angle by dividing into two bronchi.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "القصبة بتنتهي ورا زاوية القص وبتنقسم لشعبتين.",
+     "wo": [
+      "",
+      "القصبة بتنتهي ورا زاوية القص وبتنقسم لشعبتين."
+     ]
+    },
+    {
+     "n": 655,
+     "lab": "45",
+     "k": "tf",
+     "t": "Each lung is covered by a single pleural layer without a cavity in between.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الغشاء البلوري طبقتين (حشوية وجدارية) وبينهم تجويف.",
+     "wo": [
+      "الغشاء البلوري طبقتين (حشوية وجدارية) وبينهم تجويف.",
+      ""
+     ]
+    },
+    {
+     "n": 656,
+     "lab": "46",
+     "k": "tf",
+     "t": "The right lung is short and wide, weighing about 625 g.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الرئة اليمين قصيرة وعريضة ووزنها ٦٢٥ جم.",
+     "wo": [
+      "",
+      "الرئة اليمين قصيرة وعريضة ووزنها ٦٢٥ جم."
+     ]
+    },
+    {
+     "n": 657,
+     "lab": "47",
+     "k": "tf",
+     "t": "The right lung has three lobes and two fissures.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الرئة اليمين تلات فصوص وشقين.",
+     "wo": [
+      "",
+      "الرئة اليمين تلات فصوص وشقين."
+     ]
+    },
+    {
+     "n": 658,
+     "lab": "48",
+     "k": "tf",
+     "t": "The left lung is formed of three lobes: upper, middle, and lower.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الرئة اليسار فصين: علوي وسفلي.",
+     "wo": [
+      "الرئة اليسار فصين: علوي وسفلي.",
+      ""
+     ]
+    },
+    {
+     "n": 659,
+     "lab": "49",
+     "k": "tf",
+     "t": "The left lung has a cardiac notch, while the right lung does not.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الحز القلبي في الرئة اليسار مش اليمين.",
+     "wo": [
+      "",
+      "الحز القلبي في الرئة اليسار مش اليمين."
+     ]
+    },
+    {
+     "n": 660,
+     "lab": "50",
+     "k": "tf",
+     "t": "The left lung is heavier than the right lung.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "الرئة اليمين هي الأثقل (٦٢٥ مقابل ٥٦٥).",
+     "wo": [
+      "الرئة اليمين هي الأثقل (٦٢٥ مقابل ٥٦٥).",
+      ""
+     ]
+    },
+    {
+     "n": 661,
+     "lab": "51",
+     "k": "tf",
+     "t": "The ovary is oval in shape, measuring about 3 × 2 × 1 cm.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "المبيض بيضاوي وأبعاده ١×٢×٣ سم زي ما في ملفك.",
+     "wo": [
+      "",
+      "المبيض بيضاوي وأبعاده ١×٢×٣ سم زي ما في ملفك."
+     ]
+    },
+    {
+     "n": 662,
+     "lab": "52",
+     "k": "tf",
+     "t": "The ovary produces ova and the hormones oestrogen and progesterone.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "المبيض بيفرز البويضات والإستروجين والبروجسترون.",
+     "wo": [
+      "",
+      "المبيض بيفرز البويضات والإستروجين والبروجسترون."
+     ]
+    },
+    {
+     "n": 663,
+     "lab": "53",
+     "k": "tf",
+     "t": "Fertilization usually occurs in the medial 1/3 of the fallopian tube.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "التلقيح بيحصل عادة في الجزء الواسع (ampulla) من قناة فالوب، مش في الثلث الأنسي.",
+     "wo": [
+      "التلقيح بيحصل عادة في الجزء الواسع (ampulla) من قناة فالوب، مش في الثلث الأنسي.",
+      ""
+     ]
+    },
+    {
+     "n": 664,
+     "lab": "54",
+     "k": "tf",
+     "t": "The uterus is a hollow pear-shaped organ with thick muscular walls.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الرحم كمثري مجوف وجداره عضلي سميك.",
+     "wo": [
+      "",
+      "الرحم كمثري مجوف وجداره عضلي سميك."
+     ]
+    },
+    {
+     "n": 665,
+     "lab": "55",
+     "k": "tf",
+     "t": "The cervix is the upper broad part of the uterus above the uterine tubes.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "عنق الرحم هو الجزء السفلي الضيق اللي بيدخل المهبل.",
+     "wo": [
+      "عنق الرحم هو الجزء السفلي الضيق اللي بيدخل المهبل.",
+      ""
+     ]
+    },
+    {
+     "n": 666,
+     "lab": "56",
+     "k": "tf",
+     "t": "The nervous system is divided into central and peripheral parts.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الجهاز العصبي بينقسم لمركزي وطرفي.",
+     "wo": [
+      "",
+      "الجهاز العصبي بينقسم لمركزي وطرفي."
+     ]
+    },
+    {
+     "n": 667,
+     "lab": "57",
+     "k": "tf",
+     "t": "The central nervous system consists of the brain and spinal cord.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الجهاز العصبي المركزي: المخ والحبل الشوكي.",
+     "wo": [
+      "",
+      "الجهاز العصبي المركزي: المخ والحبل الشوكي."
+     ]
+    },
+    {
+     "n": 668,
+     "lab": "58",
+     "k": "tf",
+     "t": "There are 31 pairs of cranial nerves and 12 pairs of spinal nerves.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "العكس: ١٢ زوج أعصاب قحفية و٣١ زوج شوكية.",
+     "wo": [
+      "العكس: ١٢ زوج أعصاب قحفية و٣١ زوج شوكية.",
+      ""
+     ]
+    },
+    {
+     "n": 669,
+     "lab": "59",
+     "k": "tf",
+     "t": "The hindbrain consists of pons, medulla oblongata, and cerebellum.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الدماغ الخلفي: الجسر والنخاع المستطيل والمخيخ.",
+     "wo": [
+      "",
+      "الدماغ الخلفي: الجسر والنخاع المستطيل والمخيخ."
+     ]
+    },
+    {
+     "n": 670,
+     "lab": "60",
+     "k": "tf",
+     "t": "The brain stem is formed of forebrain, midbrain, and cerebellum.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "جذع الدماغ: الدماغ المتوسط والجسر والنخاع المستطيل.",
+     "wo": [
+      "جذع الدماغ: الدماغ المتوسط والجسر والنخاع المستطيل.",
+      ""
+     ]
+    },
+    {
+     "n": 671,
+     "lab": "61",
+     "k": "tf",
+     "t": "The frontal lobe lies in front of the central sulcus.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الفص الجبهي قدام الشق المركزي.",
+     "wo": [
+      "",
+      "الفص الجبهي قدام الشق المركزي."
+     ]
+    },
+    {
+     "n": 672,
+     "lab": "62",
+     "k": "tf",
+     "t": "The motor area (area 4) controls movement of the same side of the body.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "منطقة الحركة (٤) بتتحكم في الناحية المقابلة من الجسم.",
+     "wo": [
+      "منطقة الحركة (٤) بتتحكم في الناحية المقابلة من الجسم.",
+      ""
+     ]
+    },
+    {
+     "n": 673,
+     "lab": "63",
+     "k": "tf",
+     "t": "Brocha’s area (area 44) controls speech and is usually in the left hemisphere of right-handed persons.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "منطقة بروكا للكلام الحركي وبتكون في النصف الأيسر عند الشخص الأيمن.",
+     "wo": [
+      "",
+      "منطقة بروكا للكلام الحركي وبتكون في النصف الأيسر عند الشخص الأيمن."
+     ]
+    },
+    {
+     "n": 674,
+     "lab": "64",
+     "k": "tf",
+     "t": "The parietal lobe contains the sensory area (areas 3, 1, 2) which receives sensation from the opposite half of the body.",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 0,
+     "why": "الفص الجداري فيه المنطقة الحسية (٣،١،٢) وبتستقبل من الناحية المقابلة.",
+     "wo": [
+      "",
+      "الفص الجداري فيه المنطقة الحسية (٣،١،٢) وبتستقبل من الناحية المقابلة."
+     ]
+    },
+    {
+     "n": 675,
+     "lab": "65",
+     "k": "tf",
+     "t": "The occipital lobe contains the auditory area (areas 41, 42).",
+     "o": [
+      "TRUE",
+      "FALSE"
+     ],
+     "a": 1,
+     "why": "المنطقة السمعية (٤١،٤٢) في الفص الصدغي، والقذالي للبصر.",
+     "wo": [
+      "المنطقة السمعية (٤١،٤٢) في الفص الصدغي، والقذالي للبصر.",
+      ""
+     ]
     }
    ]
   }
