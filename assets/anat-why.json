@@ -1382,20 +1382,20 @@
  "70": {
   "ok": {
    "en": "",
-   "ar": "القص بيفصل مع الترقوتين والغضاريف الضلعية للسبعة ضلوع العليا على الجانبين"
+   "ar": "القبضة بتفصل مع الترقوتين والضلع الأول وغضروف الضلع التاني"
   },
   "bad": {
-   "1": {
-    "en": "The lecture says the upper seven costal cartilages, not only the first two.",
-    "ar": "المحاضرة بتقول السبعة ضلوع العليا مش أول ضلعين بس"
+   "0": {
+    "en": "Ribs 1-7 is the sternum as a whole; the manubrium takes the clavicles with ribs 1-2.",
+    "ar": "١-٧ للقص كله، القبضة معاها الترقوتين والضلعين الأول والتاني"
    },
    "2": {
-    "en": "Clavicles alone leaves out the costal cartilages.",
-    "ar": "الترقوتين لوحدهم ناقصين، فيه كمان الغضاريف الضلعية"
+    "en": "Clavicles alone leaves out the ribs; the manubrium also takes rib 1 and the second costal cartilage.",
+    "ar": "الترقوتين لوحدهم ناقصين، القبضة معاها كمان الضلع الأول وغضروف التاني"
    },
    "3": {
-    "en": "Ribs alone leaves out the clavicles.",
-    "ar": "الضلوع لوحدها ناقصة، فيه كمان الترقوتين"
+    "en": "Ribs alone leaves out the clavicles, which articulate with the manubrium.",
+    "ar": "الضلوع لوحدها ناقصة، الترقوتين بتفصل مع القبضة"
    }
   }
  },
@@ -1602,20 +1602,20 @@
  "91": {
   "ok": {
    "en": "",
-   "ar": "الجمجمة ٢١ عظمة، منهم ٦ فردية و٨ مزدوجة زي ما المحاضرة بتقول"
+   "ar": "الجمجمة ٦ عظام فردية و٨ مزدوجة، يعني ٦ + (٨×٢) = ٢٢ عظمة"
   },
   "bad": {
    "0": {
-    "en": "The lecture's figure is 21 bones, not 18.",
-    "ar": "المحاضرة بتقول ٢١ عظمة، مش ١٨"
+    "en": "18 leaves out bones; 6 single + 8 paired = 22.",
+    "ar": "١٨ ناقصة، الحساب ٦ + ١٦ = ٢٢"
    },
    "1": {
-    "en": "The lecture's figure is 21 bones, not 19.",
-    "ar": "المحاضرة بتقول ٢١ عظمة، مش ١٩"
+    "en": "19 leaves out bones; 6 single + 8 paired = 22.",
+    "ar": "١٩ ناقصة، الحساب ٦ + ١٦ = ٢٢"
    },
-   "3": {
-    "en": "The lecture's figure is 21 bones, not 22.",
-    "ar": "المحاضرة بتقول ٢١ عظمة، مش ٢٢"
+   "2": {
+    "en": "21 leaves out one bone; 6 single + 8 paired = 22.",
+    "ar": "٢١ ناقصة عظمة، الحساب ٦ + ١٦ = ٢٢"
    }
   }
  },

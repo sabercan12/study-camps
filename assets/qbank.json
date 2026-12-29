@@ -28240,15 +28240,15 @@
     {
      "n": 70,
      "k": "mcq",
-     "t": "The sternum articulates with:",
+     "t": "The manubrium articulates with:",
      "o": [
       "Clavicles and ribs 1–7",
       "Clavicles and ribs 1–2",
       "Clavicles only",
       "Ribs only"
      ],
-     "a": 0,
-     "why": "The sternum articulates with the two clavicles and with the costal cartilages of the upper seven ribs on both sides. p24",
+     "a": 1,
+     "why": "The manubrium articulates with the two clavicles, the first rib and the second costal cartilage (ribs 1-2). p24",
      "id": "MSK-0070"
     },
     {
@@ -28497,8 +28497,8 @@
       "21",
       "22"
      ],
-     "a": 2,
-     "why": "The skull is formed of 21 bones, 6 single and 8 paired. p26",
+     "a": 3,
+     "why": "The skull has 6 single bones and 8 paired bones, so 6 + (8 x 2) = 22 bones. p26",
      "id": "MSK-0091"
     },
     {
