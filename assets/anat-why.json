@@ -1382,12 +1382,12 @@
  "70": {
   "ok": {
    "en": "",
-   "ar": "الستيرنم بيمفصل مع الترقوتين والغضاريف الضلعية للسبعة ضلوع العليا، والمانوبريوم جزئه العلوي"
+   "ar": "القص بيفصل مع الترقوتين والغضاريف الضلعية للسبعة ضلوع العليا على الجانبين"
   },
   "bad": {
    "1": {
-    "en": "The lecture lists the sternum's articulations with the clavicles and the upper seven costal cartilages, not only the first two.",
-    "ar": "المحاضرة بتقول الترقوتين والسبعة ضلوع العليا، مش أول ضلعين بس"
+    "en": "The lecture says the upper seven costal cartilages, not only the first two.",
+    "ar": "المحاضرة بتقول السبعة ضلوع العليا مش أول ضلعين بس"
    },
    "2": {
     "en": "Clavicles alone leaves out the costal cartilages.",
@@ -4166,7 +4166,7 @@
  "297": {
   "ok": {
    "en": "",
-   "ar": "المحاضرة بتحط النكفية في الحفرة بين الفك والـ sternomastoid تحت الصماخ السمعي"
+   "ar": "المحاضرة بتحط النكفية في الانخفاض بين الفك السفلي والعضلة القصية الترقوية تحت الصماخ السمعي"
   },
   "bad": {
    "0": {
@@ -4174,12 +4174,12 @@
     "ar": "أرضية الفم تحت اللسان دي مكان غدة تحت اللسان"
    },
    "2": {
-    "en": "Wedge-shaped deep below the cheek describes the sublingual gland's shape in the lecture.",
-    "ar": "الشكل الوتدي تحت الخد دي صفة غدة تحت اللسان"
+    "en": "The lecture places it in the depression between the mandible and the sternomastoid, not deep in the vestibule.",
+    "ar": "المحاضرة بتحطها بين الفك والعضلة القصية مش جوه الدهليز"
    },
    "3": {
-    "en": "On the side of the mandible opposite the tongue is not the parotid's site.",
-    "ar": "جنب الفك قبالة اللسان مش مكان النكفية"
+    "en": "It lies below the external auditory meatus, not on the side of the mandible opposite the tongue.",
+    "ar": "مكانها تحت الصماخ السمعي مش على جنب الفك قصاد اللسان"
    }
   }
  },
@@ -4210,16 +4210,16 @@
   },
   "bad": {
    "0": {
-    "en": "It is not described as the smallest; the sublingual is the smallest.",
-    "ar": "مش أصغر واحدة، تحت اللسان هي الأصغر"
+    "en": "The smallest salivary gland is the sublingual, not the submandibular.",
+    "ar": "الأصغر هي تحت اللسان مش تحت الفك"
    },
    "2": {
-    "en": "The smallest major gland is the sublingual, not the submandibular.",
-    "ar": "أصغر غدة رئيسية هي تحت اللسان"
+    "en": "The sublingual is the smallest major gland; the submandibular is half the parotid.",
+    "ar": "تحت اللسان هي الأصغر، وتحت الفك نص النكفية"
    },
    "3": {
-    "en": "Half the horizontal size of the upper mouth is not the description given.",
-    "ar": "نص الحجم الأفقي للفم العلوي مش الوصف المذكور"
+    "en": "The comparison in the lecture is with the parotid's size, not with the mouth.",
+    "ar": "المقارنة في المحاضرة مع حجم النكفية مش مع الفم"
    }
   }
  },

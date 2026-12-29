@@ -359,7 +359,7 @@
     },
     {
      "n": 70,
-     "t": "The manubrium articulates with:",
+     "t": "The sternum articulates with:",
      "o": [
       "Clavicles and ribs 1–7",
       "Clavicles and ribs 1–2",
@@ -367,7 +367,7 @@
       "Ribs only"
      ],
      "a": 0,
-     "why": "The sternum articulates with the clavicles and the costal cartilages of the upper 7 ribs; the manubrium is its upper part. p24"
+     "why": "The sternum articulates with the two clavicles and with the costal cartilages of the upper seven ribs on both sides. p24"
     }
    ],
    "fill": [
@@ -1862,12 +1862,12 @@
      "t": "The submandibular gland is described as:",
      "o": [
       "The smallest salivary gland",
-      "Nearly horizontal, about the size of the parotid",
+      "Deep below the mandible, about half the size of the parotid",
       "The smallest major salivary gland, lying deep under the sublingual fold",
       "About 1/2 the horizontal size of the upper part of the mouth"
      ],
      "a": 1,
-     "why": "The file's key is B. The lecture says the submandibular gland is about half the size of the parotid, not the same size. p62"
+     "why": "The lecture describes the submandibular gland as lying deep below the mandible, about half the size of the parotid. p62"
     },
     {
      "n": 603,
