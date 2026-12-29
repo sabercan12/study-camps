@@ -66,10 +66,10 @@
       var body=JSON.stringify({events:evs});
       var mark=function(){try{localStorage.setItem(EVSYNC,dayStr())}catch(e){};if(hadVisit)markVisited()};
       var restore=function(){try{EVQ=list.concat(EVQ);evqSave()}catch(e){}};
-      var retry=function(){restore();if(hadVisit)retryVisit()};
-      if(beacon&&navigator.sendBeacon){
-        try{var ok=navigator.sendBeacon(AUTH+'/ev/batch',new Blob([body],{type:'application/json'}));if(ok){mark();return;}}catch(e){}
-      }
+      /* بنشيل الأحداث من الطابور بس لما السيرفر يرد رد مؤكد (2xx).
+         مفيش sendBeacon هنا: بيرجع true لمجرد إن الطلب اتصفّ، مش لما السيرفر يستلمه،
+         فلو السيرفر رافض الكتابة (زي ما بيحصل في حد الكتابة اليومي) الدفعة كانت بتضيع وبتتعلّم كمتبعتة. */
+      var retry=function(){restore();if(hadVisit)retryVisit();scheduleFlush(10*60000)};
       var p=fetch(AUTH+'/ev/batch',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body});
       if(p&&p.then)p.then(function(r){if(r&&r.ok)mark();else retry()}).catch(function(){retry()});
       else if(p&&p.catch)p.catch(function(){retry()});
