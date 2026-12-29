@@ -7202,5 +7202,285 @@
     "ar": "السؤال ليه إجابة: القضيبي"
    }
   }
+ },
+ "536": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز الصمّاوي عبارة عن غدد بدون قنوات بتفرز هرمونات في الدم"
+  },
+  "bad": {
+   "0": {
+    "en": "Glands with ducts are exocrine, like salivary glands.",
+    "ar": "الغدد ذات القنوات خارجية الإفراز"
+   },
+   "2": {
+    "en": "The endocrine system is glandular, not muscular.",
+    "ar": "الجهاز الصمّاوي غدي مش عضلي"
+   },
+   "3": {
+    "en": "It is glandular tissue, not nervous tissue only.",
+    "ar": "نسيج غدي مش عصبي بس"
+   }
+  }
+ },
+ "537": {
+  "ok": {
+   "en": "",
+   "ar": "الغدة النخامية في حفرة بقاعدة الجمجمة تحت المخ"
+  },
+  "bad": {
+   "0": {
+    "en": "The neck holds the thyroid, not the pituitary.",
+    "ar": "الرقبة فيها الغدة الدرقية"
+   },
+   "2": {
+    "en": "The adrenal gland sits on the kidney, not the pituitary.",
+    "ar": "فوق الكلية الغدة الكظرية"
+   },
+   "3": {
+    "en": "The parathyroids are beside the thyroid, not the pituitary.",
+    "ar": "الدريقات جانب الدرقية"
+   }
+  }
+ },
+ "538": {
+  "ok": {
+   "en": "",
+   "ar": "النخامية بتتحكم في الغدد التانية بهرمونات زي TSH وACTH والبرولاكتين وهرمون النمو"
+  },
+  "bad": {
+   "0": {
+    "en": "Insulin and glucagon come from the pancreas.",
+    "ar": "الأنسولين والجلوكاجون من البنكرياس"
+   },
+   "2": {
+    "en": "Testosterone and estrogen come from the gonads.",
+    "ar": "التستوستيرون والإستروجين من الغدد التناسلية"
+   },
+   "3": {
+    "en": "Adrenaline and noradrenaline come from the adrenal medulla.",
+    "ar": "الأدرينالين من نخاع الكظرية"
+   }
+  }
+ },
+ "539": {
+  "ok": {
+   "en": "",
+   "ar": "الغدة الدرقية شكلها زي الفراشة"
+  },
+  "bad": {
+   "1": {
+    "en": "Pyramidal is not the thyroid's shape.",
+    "ar": "الهرمي مش شكلها"
+   },
+   "2": {
+    "en": "Cone-shaped is not the thyroid's shape.",
+    "ar": "المخروطي مش شكلها"
+   },
+   "3": {
+    "en": "Spherical is not the thyroid's shape.",
+    "ar": "الكروي مش شكلها"
+   }
+  }
+ },
+ "540": {
+  "ok": {
+   "en": "",
+   "ar": "الدرقية بتتحرك مع البلع لأنها متصلة بالحنجرة"
+  },
+  "bad": {
+   "0": {
+    "en": "The trachea is below; movement follows the larynx.",
+    "ar": "القصبة تحت والحركة مع الحنجرة"
+   },
+   "2": {
+    "en": "The esophagus is behind the trachea.",
+    "ar": "المريء ورا القصبة"
+   },
+   "3": {
+    "en": "The sternum is the breastbone in front of the chest.",
+    "ar": "القص عظمة الصدر"
+   }
+  }
+ },
+ "541": {
+  "ok": {
+   "en": "",
+   "ar": "الجارات درقيات أربع غدد صغيرة مدمجة في السطح الخلفي للدرقية"
+  },
+  "bad": {
+   "0": {
+    "en": "They are not in the pancreas; that is the islets.",
+    "ar": "مش في البنكرياس"
+   },
+   "2": {
+    "en": "The adrenal cortex is on the kidney.",
+    "ar": "قشرة الكظرية فوق الكلية"
+   },
+   "3": {
+    "en": "They are separate from the pituitary.",
+    "ar": "مش جوه النخامية"
+   }
+  }
+ },
+ "542": {
+  "ok": {
+   "en": "",
+   "ar": "هرمون الجارات درقيات بينظم تمثيل الكالسيوم والفوسفور"
+  },
+  "bad": {
+   "0": {
+    "en": "Blood glucose is controlled by insulin and glucagon.",
+    "ar": "سكر الدم بالأنسولين والجلوكاجون"
+   },
+   "2": {
+    "en": "Protein synthesis is not the stated PTH role.",
+    "ar": "بناء البروتين مش دور الهرمون"
+   },
+   "3": {
+    "en": "Blood pressure is not the stated PTH role.",
+    "ar": "ضغط الدم مش دوره"
+   }
+  }
+ },
+ "543": {
+  "ok": {
+   "en": "",
+   "ar": "الغدد الكظرية فوق القطبين العلويين للكليتين"
+  },
+  "bad": {
+   "0": {
+    "en": "They sit on the upper poles, not the lower.",
+    "ar": "فوق القطب العلوي مش السفلي"
+   },
+   "2": {
+    "en": "The pancreas is separate; it has its own islets.",
+    "ar": "البنكرياس منفصل"
+   },
+   "3": {
+    "en": "The pelvic cavity is lower, in the pelvis.",
+    "ar": "الحوض تحت"
+   }
+  }
+ },
+ "544": {
+  "ok": {
+   "en": "",
+   "ar": "الجزء الصمّاوي في البنكرياس اسمه جزر لانجرهانز"
+  },
+  "bad": {
+   "1": {
+    "en": "Acini are the exocrine enzyme-secreting part.",
+    "ar": "العنبات هي الجزء الخارجي"
+   },
+   "2": {
+    "en": "Medulla refers to the adrenal gland's inner part.",
+    "ar": "النخاع في الكظرية"
+   },
+   "3": {
+    "en": "Cortex refers to the adrenal gland's outer part.",
+    "ar": "القشرة في الكظرية"
+   }
+  }
+ },
+ "545": {
+  "ok": {
+   "en": "",
+   "ar": "الغدد التناسلية بتفرز التستوستيرون والإستروجين والبروجسترون"
+  },
+  "bad": {
+   "0": {
+    "en": "Insulin and glucagon come from the pancreas.",
+    "ar": "الأنسولين من البنكرياس"
+   },
+   "2": {
+    "en": "Adrenaline comes from the adrenal medulla.",
+    "ar": "الأدرينالين من الكظرية"
+   },
+   "3": {
+    "en": "Thyroxin comes from the thyroid.",
+    "ar": "الثيروكسين من الدرقية"
+   }
+  }
+ },
+ "551": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز العصبي بينقسم لمركزي وطرفي"
+  },
+  "bad": {
+   "1": {
+    "en": "Brain and spinal cord are the central part only, not the whole division.",
+    "ar": "المخ والنخيل الشوكي جزء مركزي بس"
+   },
+   "2": {
+    "en": "The autonomic system is a subdivision of the peripheral part.",
+    "ar": "اللاإرادي فرع من الطرفي"
+   },
+   "3": {
+    "en": "The cranial nerves are part of the peripheral system.",
+    "ar": "الأعصاب القحفية جزء من الطرفي"
+   }
+  }
+ },
+ "552": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز العصبي المركزي بيتكوّن من المخ والحبل الشوكي"
+  },
+  "bad": {
+   "1": {
+    "en": "Nerves and ganglia belong to the peripheral system.",
+    "ar": "الأعصاب والعقد للطرفي"
+   },
+   "2": {
+    "en": "Sympathetic and parasympathetic are autonomic divisions.",
+    "ar": "السمبثاوي والباراسمبثاوي تقسيمات لاإرادية"
+   },
+   "3": {
+    "en": "Cranial nerves are peripheral, not central.",
+    "ar": "الأعصاب القحفية طرفية"
+   }
+  }
+ },
+ "553": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز العصبي الطرفي بيشمل الأعصاب الشوكية والقحفية"
+  },
+  "bad": {
+   "0": {
+    "en": "Brain and spinal cord form the central system.",
+    "ar": "المخ والنخيل الشوكي مركزي"
+   },
+   "2": {
+    "en": "Cerebrum and cerebellum are parts of the brain.",
+    "ar": "المخ والمخيخ أجزاء من الدماغ"
+   },
+   "3": {
+    "en": "Thalamus and hypothalamus are brain parts.",
+    "ar": "المهاد والوطاء أجزاء دماغية"
+   }
+  }
+ },
+ "554": {
+  "ok": {
+   "en": "",
+   "ar": "عدد الأعصاب الشوكية ٣١ زوج"
+  },
+  "bad": {
+   "0": {
+    "en": "12 pairs is the number of cranial nerves.",
+    "ar": "١٢ زوج هي الأعصاب القحفية"
+   },
+   "2": {
+    "en": "24 pairs is not the stated number.",
+    "ar": "٢٤ زوج مش المذكور"
+   },
+   "3": {
+    "en": "10 pairs is not the stated number.",
+    "ar": "١٠ أزواج مش المذكور"
+   }
+  }
  }
 }
