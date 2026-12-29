@@ -382,6 +382,9 @@ button:disabled{opacity:.6}
   }
 
   $('refresh').addEventListener('click', load);
+  /* تحديث تلقائي كل دقيقة، ولما يرجع للتاب، عشان الأرقام تتحرك من غير ما يدوس زرار */
+  try { setInterval(function(){ if (!document.hidden) load(); }, 60000); } catch (e) {}
+  try { document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); }); } catch (e) {}
   $('nBtn').addEventListener('click', function(){
     var title = $('nTitle').value.trim(), body = $('nBody').value.trim();
     if (!title || !body) { $('nErr').textContent = 'اكتب العنوان والنص.'; return; }
