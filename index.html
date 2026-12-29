@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v840';
+        var SZ_BUILD = 'camps-v841';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -6938,14 +6938,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function rid(){return (window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID().replace(/-/g,'').slice(0,20):('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8))}
   function devId(){var k='camps3.devid2.v1',v=ls(k);if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));lss(k,v)}return String(v).slice(0,64)}
   function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
-  function lastSent(){return parseInt(ls(SK)||'0',10)||0}
-  function due(){return Date.now()-lastSent()>=GAP}
+  function winKey(d){d=d||new Date();var h=d.getHours();if(h%2)h=h-1;return dayStr(d)+'T'+(h<10?'0':'')+h}
+  function lastSent(){return ls(SK)||''}
+  /* نافذة الساعتين: البعت بيحصل في الساعات الزوجية بس (١٢ نافذة في اليوم)،
+     والجهاز ما بيبعتش في النافذة أكتر من مرة، وما بيبعتش خالص لو مفيش رد متجمّع */
+  function due(){return lastSent()!==winKey() && new Date().getHours()%2===0}
   function stale(){var a=q();if(!a.length)return false;var t=dayStr();return a.some(function(x){return String(x.day||'')!==t})}
   function flush(beacon){
     var a=q(); if(!a.length) return;
     var items=a.map(function(x){var o={};for(var k in x)if(Object.prototype.hasOwnProperty.call(x,k))o[k]=x[k];o.device=devId();o.device_type=devType();o.build=(window.SZ_BUILD||window.__szBuild||'');return o});
     var body=JSON.stringify({items:items});
-    var ok=function(){saveQ([]);lss(SK,String(Date.now()))};
+    var ok=function(){saveQ([]);lss(SK,winKey())};
     if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(AUTH+'/fb/batch',new Blob([body],{type:'application/json'}))){ok();return}}catch(e){}}
     try{fetch(AUTH+'/fb/batch',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body}).then(function(r){if(r&&r.ok)ok()}).catch(function(){})}catch(e){}
   }
@@ -6958,6 +6961,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   try{window.addEventListener('pagehide',function(){flush(true)})}catch(e){}
   try{document.addEventListener('visibilitychange',function(){if(document.hidden)flush(true)})}catch(e){}
   setTimeout(function(){try{if(q().length&&(due()||stale()))flush(false)}catch(e){}},3000);
+  try{setInterval(function(){try{if(q().length&&due())flush(false)}catch(e){}},300000)}catch(e){}
 })();
 /* بوابة سؤال الاستخدام — أول فتح لكل جهاز. مفيش تخطي ومفيش قفل: الطريق الوحيد جوه التطبيق هو «إرسال».
    لو النت قطع، البوابة بتتفتح برضه والرد بيتحفظ ويتعاد بعته بعدين — الطالب مايتحبسش. */
@@ -7483,7 +7487,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=840" defer></script>
+    <script src="./preview-camp-account.js?v=841" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
