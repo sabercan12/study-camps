@@ -208,7 +208,7 @@ button:disabled{opacity:.6}
     $('fandMeta').textContent=num(g0.count||0)+' رد';
     var g1={},g2={};gs.forEach(function(r){g1[r.q1]=(g1[r.q1]||0)+1;g2[r.q2]=(g2[r.q2]||0)+1;});
     barsInto('fandQ1',['سهل','معقول','صعب','صعب جدًا'],g1);
-    barsInto('fandQ2',['فادني','عادي','مش فادني'],g2);
+    barsInto('fandQ2',['فادني','عادي','مش فادني','لسه ما استخدمتهوش'],g2);
     var gb=$('fandBox');gb.textContent='';gs.filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));gb.appendChild(el)});
     $('fandEmpty').classList.toggle('hidden',gs.length>0);
     var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
