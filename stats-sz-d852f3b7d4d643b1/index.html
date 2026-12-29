@@ -58,6 +58,8 @@ button:disabled{opacity:.6}
 .notice .t{font-weight:700;font-size:13.5px}
 .notice .b{font-size:13px;color:var(--muted)}
 .notice .d{font-size:11.5px;color:var(--muted);margin-top:4px}
+.notice .c{font-size:12.5px;font-weight:700;color:#0f5132;margin-top:5px;word-break:break-word}
+.notice .c bdi{unicode-bidi:isolate}
 .gate{max-width:360px;margin:12vh auto 0}
 .acc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px}
 .acc .nm{font-weight:700;font-size:15px}
@@ -206,7 +208,7 @@ button:disabled{opacity:.6}
     var g1={},g2={};gs.forEach(function(r){g1[r.q1]=(g1[r.q1]||0)+1;g2[r.q2]=(g2[r.q2]||0)+1;});
     barsInto('fandQ1',['سهل','معقول','صعب','صعب جدًا'],g1);
     barsInto('fandQ2',['فادني','عادي','مش فادني'],g2);
-    var gb=$('fandBox');gb.textContent='';gs.filter(function(r){return r.comment}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));textLine(el,'b',String(r.comment||''));textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));gb.appendChild(el)});
+    var gb=$('fandBox');gb.textContent='';gs.filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));if(r.contact){var ce=textLine(el,'c','');var cl=document.createElement('span');cl.textContent='\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u0648\u0627\u0635\u0644: ';var cv=document.createElement('bdi');cv.setAttribute('dir','ltr');cv.textContent=String(r.contact);ce.appendChild(cl);ce.appendChild(cv);}textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));gb.appendChild(el)});
     $('fandEmpty').classList.toggle('hidden',gs.length>0);
     var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
   }

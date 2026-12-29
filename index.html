@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v830';
+        var SZ_BUILD = 'camps-v831';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7651,6 +7651,11 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   #sz-fand .szf-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
   html[data-sz-theme="dark"] #sz-fand .szf-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+  #sz-fand .szf-cl{margin:12px 0 0;font-size:11.5px;font-weight:800;color:#0f5132;line-height:1.6}
+  html[data-sz-theme="dark"] #sz-fand .szf-cl{color:#bfe6d0}
+  #sz-fand .szf-ct{margin:7px 0 0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
+    padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit;direction:ltr;text-align:left}
+  html[data-sz-theme="dark"] #sz-fand .szf-ct{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
   #sz-fand .szf-e{margin:8px 0 0;font-size:11.5px;color:#b3261e;min-height:14px}
   html[data-sz-theme="dark"] #sz-fand .szf-e{color:#ff9d94}
   #sz-fand .szf-s{margin:10px 0 0;width:100%;border:0;border-radius:12px;background:#0f5132;color:#fff;
@@ -7705,8 +7710,10 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       '<div class="szf-row" data-q="1">' + Q1.map(function (t, i) { return '<button class="szf-b" type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
       '<div class="szf-q">\u0662) \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0641\u064a \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u061f</div>' +
       '<div class="szf-row" data-q="2">' + Q2.map(function (t, i) { return '<button class="szf-b" type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
-      '<div class="szf-priv">\u0631\u062f\u0651\u0643 \u0628\u064a\u0648\u0635\u0644 \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0639\u0633\u0643\u0631\u060c \u0648\u0645\u0639\u0627\u0647 \u0627\u0633\u0645\u0643 \u0644\u0648 \u062f\u0627\u062e\u0644 \u0628\u0643\u0648\u062f\u060c \u064a\u0639\u0646\u064a \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0631\u062f \u0648\u0645\u064a\u0646 \u0643\u062a\u0628\u0647.</div>' +
+      '<div class="szf-priv">\u0631\u062f\u0651\u0643 \u0628\u064a\u0648\u0635\u0644 \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0639\u0633\u0643\u0631\u060c \u0648\u0645\u0639\u0627\u0647 \u0627\u0633\u0645\u0643 \u0644\u0648 \u062f\u0627\u062e\u0644 \u0628\u0643\u0648\u062f\u060c \u064a\u0639\u0646\u064a \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0631\u062f \u0648\u0645\u064a\u0646 \u0643\u062a\u0628\u0647. \u0648\u0644\u0648 \u0633\u064a\u0628\u062a \u0648\u0633\u064a\u0644\u0629 \u062a\u0648\u0627\u0635\u0644 \u0647\u0642\u062f\u0631 \u0623\u0631\u062f \u0639\u0644\u064a\u0643.</div>' +
       '<input class="szf-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629 \u0639\u0646 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0623\u0648 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<div class="szf-cl">\u0648\u0633\u064a\u0644\u0629 \u062a\u0648\u0627\u0635\u0644 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a \u2014 \u0628\u062a\u0634\u0648\u0641\u0647\u0627 \u0623\u0646\u0627 \u0628\u0633\u060c \u0645\u0634 \u0628\u062a\u062a\u0646\u0634\u0631)</div>' +
+      '<input class="szf-ct" type="text" maxlength="120" placeholder="\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064a\u0644\u060c \u062a\u0644\u064a\u062c\u0631\u0627\u0645\u060c \u0623\u0648 \u0625\u064a\u0645\u064a\u0644 \u2014 \u0644\u0648 \u062a\u062d\u0628 \u0623\u0631\u062f \u0639\u0644\u064a\u0643" />' +
       '<div class="szf-e"></div>' +
       '<button class="szf-s" type="button" disabled>\u0627\u0628\u0639\u062a \u0631\u0623\u064a\u0643</button>' +
       '</div>' +
@@ -7718,6 +7725,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
 
     var chosen1 = '', chosen2 = '';
     var inp = w.querySelector('.szf-n');
+    var inpCt = w.querySelector('.szf-ct');
     var btn = w.querySelector('.szf-s');
     var err = w.querySelector('.szf-e');
     function refresh() { btn.disabled = !(chosen1 && chosen2); if (chosen1 && chosen2) err.textContent = ''; }
@@ -7743,7 +7751,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       if (cm && cm.length < 5) { err.textContent = '\u0627\u0644\u062a\u0639\u0644\u064a\u0642 \u064a\u0628\u0642\u0649 \u0665 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0633\u064a\u0628\u0647 \u0641\u0627\u0636\u064a.'; return; }
       busy = true; btn.disabled = true; err.textContent = '';
       var m = member();
-      fetch(AUTH + '/fandfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: chosen1, q2: chosen2, comment: cm, build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
+      fetch(AUTH + '/fandfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: chosen1, q2: chosen2, comment: cm, contact: String((inpCt && inpCt.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120), build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
           if (j && j.ok) {
