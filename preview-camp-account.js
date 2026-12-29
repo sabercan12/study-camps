@@ -78,9 +78,21 @@
   /* لو فيه حاجة متجمّعة من يوم فات أو الساعة عدّت ١٠، بنحاول نبعتها أول ما التطبيق يفتح */
   try{setTimeout(function(){try{if(EVQ.length&&(oldPending()||syncDue()))flushEvents(false)}catch(e){}},4000)}catch(e){}
   /* بنستخدمه قبل أي ريفريش تلقائي: الأحداث اللي في الذاكرة تتبعت الأول */
+  /* القفل/تبديل التطبيق: بنبعت اللي متجمّع، بس مش أكتر من مرة كل نص ساعة —
+     عشان كل تبديل تطبيق على الموبايل ما يبقاش كتابة. الطابور محفوظ على الجهاز. */
+  var EVLAST='camps3.ev.lastflush.v1', EVGAP=30*60*1000;
+  function hideFlush(){
+    try{
+      if(!EVQ.length) return;
+      var last=parseInt(localStorage.getItem(EVLAST)||'0',10)||0;
+      if(Date.now()-last<EVGAP) return;
+      try{localStorage.setItem(EVLAST,String(Date.now()))}catch(e){}
+      flushEvents(true);
+    }catch(e){}
+  }
   window.__szFlushEv=function(){try{flushEvents(true)}catch(e){}};
-  try{window.addEventListener('pagehide',function(){flushEvents(true)});}catch(e){}
-  try{document.addEventListener('visibilitychange',function(){if(document.hidden)flushEvents(true)});}catch(e){}
+  try{window.addEventListener('pagehide',hideFlush);}catch(e){}
+  try{document.addEventListener('visibilitychange',function(){if(document.hidden)hideFlush()});}catch(e){}
   /* علامة «زرت النهاردة» متتسجلش غير لما السيرفر يأكد استلام الحدث.
      لو الإرسال فشل، العلامة تفضل مش مسجلة والمحاولة تتكرر في الدورة اللي بعدها. */
   var VISIT_DAY='', VISIT_TRIES=0, VISIT_MAX=5;
