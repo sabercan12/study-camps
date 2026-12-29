@@ -5402,5 +5402,245 @@
     "ar": "الشريان الرئوي بيودي للرئتين مش بيرجع للقلب"
    }
   }
+ },
+ "395": {
+  "ok": {
+   "en": "",
+   "ar": "البطين الأيسر بيضخ الدم المؤكسج للجسم عن طريق الأورطي"
+  },
+  "bad": {
+   "0": {
+    "en": "The pulmonary artery carries blood from the right ventricle to the lungs.",
+    "ar": "الشريان الرئوي من البطين الأيمن للرئتين"
+   },
+   "1": {
+    "en": "The superior vena cava returns blood to the right atrium.",
+    "ar": "الأجوف العلوي بيرجع الدم للأذين الأيمن"
+   },
+   "3": {
+    "en": "Pulmonary veins bring blood from the lungs to the left atrium.",
+    "ar": "الأوردة الرئوية من الرئتين للأذين الأيسر"
+   }
+  }
+ },
+ "401": {
+  "ok": {
+   "en": "",
+   "ar": "الدم غير المؤكسج من أعلى وأسفل الجسم بيرجع بالوريدين الأجوفين"
+  },
+  "bad": {
+   "0": {
+    "en": "Pulmonary veins carry oxygenated blood from the lungs.",
+    "ar": "الأوردة الرئوية بتحمل دم مؤكسج"
+   },
+   "2": {
+    "en": "The pulmonary artery carries blood to the lungs.",
+    "ar": "الشريان الرئوي بيودي للرئتين"
+   },
+   "3": {
+    "en": "The aorta carries blood away from the heart to the body.",
+    "ar": "الأورطي بيطلع الدم للجسم"
+   }
+  }
+ },
+ "402": {
+  "ok": {
+   "en": "",
+   "ar": "الدم المؤكسج بيرجع من الرئتين عن طريق أربعة أوردة رئوية"
+  },
+  "bad": {
+   "0": {
+    "en": "The superior vena cava carries deoxygenated blood.",
+    "ar": "الأجوف العلوي دم غير مؤكسج"
+   },
+   "1": {
+    "en": "The inferior vena cava also carries deoxygenated blood.",
+    "ar": "الأجوف السفلي كمان غير مؤكسج"
+   },
+   "3": {
+    "en": "Aortic branches distribute blood to the body, not back from the lungs.",
+    "ar": "فروع الأورطي بتوزع للجسم"
+   }
+  }
+ },
+ "403": {
+  "ok": {
+   "en": "",
+   "ar": "الأذين الأيمن بياخد الدم من الأجوفين والجيب التاجي"
+  },
+  "bad": {
+   "0": {
+    "en": "Pulmonary veins go to the left atrium.",
+    "ar": "الأوردة الرئوية للأذين الأيسر"
+   },
+   "2": {
+    "en": "The aorta takes blood out of the left ventricle.",
+    "ar": "الأورطي بيطلع من البطين الأيسر"
+   },
+   "3": {
+    "en": "The pulmonary artery takes blood to the lungs.",
+    "ar": "الشريان الرئوي بيودي للرئتين"
+   }
+  }
+ },
+ "404": {
+  "ok": {
+   "en": "",
+   "ar": "الصمام بين الأذين الأيمن والبطين الأيمن هو الثلاثي"
+  },
+  "bad": {
+   "0": {
+    "en": "The mitral valve is between the left atrium and ventricle.",
+    "ar": "الميترال بين الأيسر أذين وبطين"
+   },
+   "1": {
+    "en": "The aortic valve is at the aortic exit.",
+    "ar": "الأورطي عند خروج الأورطي"
+   },
+   "3": {
+    "en": "The pulmonary valve is at the pulmonary artery's exit.",
+    "ar": "الرئوي عند الشريان الرئوي"
+   }
+  }
+ },
+ "405": {
+  "ok": {
+   "en": "",
+   "ar": "الصمام الرئوي بيمنع رجوع الدم من الشريان الرئوي للبطين الأيمن"
+  },
+  "bad": {
+   "0": {
+    "en": "The tricuspid is between the right atrium and ventricle.",
+    "ar": "الثلاثي بين الأذين والبطين الأيمن"
+   },
+   "2": {
+    "en": "The mitral is on the left side.",
+    "ar": "الميترال على الشمال"
+   },
+   "3": {
+    "en": "The aortic valve guards the aorta.",
+    "ar": "الأورطي بيحمي الأورطي"
+   }
+  }
+ },
+ "406": {
+  "ok": {
+   "en": "",
+   "ar": "تبادل الغازات بيحصل في الرئتين"
+  },
+  "bad": {
+   "0": {
+    "en": "The right atrium is a receiving chamber, not a site of gas exchange.",
+    "ar": "الأذين الأيمن غرفة استقبال مش مكان تبادل غازات"
+   },
+   "2": {
+    "en": "The left ventricle is a pump, not the exchange site.",
+    "ar": "البطين الأيسر مضخة"
+   },
+   "3": {
+    "en": "The aorta is a distributing vessel.",
+    "ar": "الأورطي وعاء توزيع"
+   }
+  }
+ },
+ "407": {
+  "ok": {
+   "en": "",
+   "ar": "الأذين الأيسر بياخد الدم المؤكسج من الأوردة الرئوية الأربعة"
+  },
+  "bad": {
+   "0": {
+    "en": "The superior vena cava brings deoxygenated blood to the right atrium.",
+    "ar": "الأجوف العلوي للأذين الأيمن"
+   },
+   "2": {
+    "en": "The inferior vena cava also goes to the right atrium.",
+    "ar": "الأجوف السفلي كمان للأذين الأيمن"
+   },
+   "3": {
+    "en": "The coronary sinus drains the heart muscle into the right atrium.",
+    "ar": "الجيب التاجي بيصرف للأذين الأيمن"
+   }
+  }
+ },
+ "408": {
+  "ok": {
+   "en": "",
+   "ar": "الصمام بين الأذين الأيسر والبطين الأيسر هو الميترال (ثنائي الشرفات)"
+  },
+  "bad": {
+   "0": {
+    "en": "The tricuspid is on the right side.",
+    "ar": "الثلاثي على اليمين"
+   },
+   "1": {
+    "en": "The pulmonary valve is at the pulmonary artery's exit.",
+    "ar": "الرئوي عند الشريان الرئوي"
+   },
+   "3": {
+    "en": "The aortic valve is at the aortic exit.",
+    "ar": "الأورطي عند الأورطي"
+   }
+  }
+ },
+ "409": {
+  "ok": {
+   "en": "",
+   "ar": "البطين الأيسر بيضخ الدم المؤكسج في الأورطي"
+  },
+  "bad": {
+   "0": {
+    "en": "The pulmonary artery receives blood from the right ventricle.",
+    "ar": "الشريان الرئوي من البطين الأيمن"
+   },
+   "1": {
+    "en": "Pulmonary veins carry blood to the left atrium.",
+    "ar": "الأوردة الرئوية للأذين الأيسر"
+   },
+   "3": {
+    "en": "The superior vena cava returns blood to the right atrium.",
+    "ar": "الأجوف العلوي للأذين الأيمن"
+   }
+  }
+ },
+ "410": {
+  "ok": {
+   "en": "",
+   "ar": "الصمام الأورطي بيمنع رجوع الدم من الأورطي للبطين الأيسر"
+  },
+  "bad": {
+   "0": {
+    "en": "The pulmonary valve guards the pulmonary artery.",
+    "ar": "الرئوي بيحمي الشريان الرئوي"
+   },
+   "1": {
+    "en": "The tricuspid is on the right side.",
+    "ar": "الثلاثي على اليمين"
+   },
+   "2": {
+    "en": "The mitral is between the left atrium and ventricle.",
+    "ar": "الميترال بين الأذين والبطين الأيسر"
+   }
+  }
+ },
+ "416": {
+  "ok": {
+   "en": "",
+   "ar": "المحاضرة بتذكر تلات دورات: الجهازية والرئوية والبابية"
+  },
+  "bad": {
+   "0": {
+    "en": "Two leaves out one; there are three circulations.",
+    "ar": "اتنين ناقصين، فيه تلاتة"
+   },
+   "2": {
+    "en": "It is three, not four.",
+    "ar": "تلاتة مش أربعة"
+   },
+   "3": {
+    "en": "It is three, not five.",
+    "ar": "تلاتة مش خمسة"
+   }
+  }
  }
 }
