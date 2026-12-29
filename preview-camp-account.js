@@ -30,7 +30,7 @@
   function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
   function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){j.__status=r.status;return j})})}
   /* الأحداث بتتجمع على الجهاز طول اليوم، وبتتبعت مرة واحدة ١٠ بالليل بتوقيت الجهاز.
-     لو الصفحة اتقفلت قبل كده، المتجمّع بيتبعت وقت الإغلاق بـsendBeacon.
+     لو الصفحة اتقفلت قبل كده، المتجمّع بيتبعت وقت الإغلاق بطلب keepalive، والطابور ما بيتمسحش غير لما السيرفر يأكد.
      ولو الجهاز ما فتحش ١٠ بالليل، بيتبعت أول ما يفتح في المرة الجاية.
      الطابور محفوظ على الجهاز، فمش بيضيع مع الريفريش ولا مع إغلاق الصفحة. */
   var EVQ=[], EVT=null, EV_MS=60000, EV_MAX=200, SYNC_HOUR=22;
