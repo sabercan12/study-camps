@@ -6122,5 +6122,245 @@
     "ar": "الأورطي الصدري النازل أقل"
    }
   }
+ },
+ "451": {
+  "ok": {
+   "en": "",
+   "ar": "الأوردة بتحمل دم غير مؤكسج، ما عدا الأوردة الرئوية"
+  },
+  "bad": {
+   "0": {
+    "en": "Oxygenated blood is carried by arteries, except the pulmonary artery.",
+    "ar": "الدم المؤكسج في الشرايين ما عدا الرئوي"
+   },
+   "2": {
+    "en": "Mixed blood is not the general rule for veins.",
+    "ar": "الدم المختلط مش القاعدة"
+   },
+   "3": {
+    "en": "Lymph is carried by lymph vessels, not veins.",
+    "ar": "اللمف في أوعية لمفاوية"
+   }
+  }
+ },
+ "452": {
+  "ok": {
+   "en": "",
+   "ar": "الصمامات في الأوردة بتمنع رجوع الدم"
+  },
+  "bad": {
+   "0": {
+    "en": "A thick muscular wall is the artery's feature.",
+    "ar": "الجدار العضلي السميك للشرايين"
+   },
+   "2": {
+    "en": "High pressure is arterial, not venous.",
+    "ar": "الضغط العالي في الشرايين"
+   },
+   "3": {
+    "en": "Veins do not pulsate, so pulsation is not their anti-reflux feature.",
+    "ar": "الأوردة مش بتنبض"
+   }
+  }
+ },
+ "453": {
+  "ok": {
+   "en": "",
+   "ar": "الأوردة جدارها أرفع وتجويفها أوسع من الشرايين"
+  },
+  "bad": {
+   "0": {
+    "en": "Thicker wall and narrower lumen describe arteries.",
+    "ar": "الجدار الأتخن والتجويف الأضيق للشرايين"
+   },
+   "2": {
+    "en": "They are not the same; the vein's wall is thinner.",
+    "ar": "مش نفس الحاجة، جدار الوريد أرفع"
+   },
+   "3": {
+    "en": "Veins do have a wall, just a thinner one.",
+    "ar": "الوريد ليه جدار بس أرفع"
+   }
+  }
+ },
+ "454": {
+  "ok": {
+   "en": "",
+   "ar": "الأوردة مش بتنبض"
+  },
+  "bad": {
+   "0": {
+    "en": "Valves are a venous feature.",
+    "ar": "الصمامات من صفات الأوردة"
+   },
+   "2": {
+    "en": "Veins do carry blood toward the heart.",
+    "ar": "الأوردة بترجع الدم للقلب"
+   },
+   "3": {
+    "en": "A wide lumen is typical of veins.",
+    "ar": "التجويف الواسع من صفاتها"
+   }
+  }
+ },
+ "461": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز الموصّل للقلب من ألياف عضلية قلبية متخصصة"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not nervous tissue; the fibers are modified cardiac muscle.",
+    "ar": "مش نسيج عصبي، دي ألياف عضلية قلبية متخصصة"
+   },
+   "2": {
+    "en": "It is not connective tissue.",
+    "ar": "مش نسيج ضام"
+   },
+   "3": {
+    "en": "It is not smooth muscle.",
+    "ar": "مش عضلات ملساء"
+   }
+  }
+ },
+ "462": {
+  "ok": {
+   "en": "",
+   "ar": "منظم ضربات القلب هو العقدة الجيبية الأذينية (S.A.)"
+  },
+  "bad": {
+   "0": {
+    "en": "The A.V. node relays impulses but is not the pacemaker.",
+    "ar": "العقدة الأذينية البطينية بتنقل النبضات مش المنظم"
+   },
+   "1": {
+    "en": "Purkinje fibers distribute the impulse to the ventricles.",
+    "ar": "ألياف بركنجي بتوزع النبضة على البطينين"
+   },
+   "3": {
+    "en": "The A.V. bundle carries the impulse down the septum.",
+    "ar": "الحزمة بتنقل النبضة في الحاجز"
+   }
+  }
+ },
+ "463": {
+  "ok": {
+   "en": "",
+   "ar": "العقدة الجيبية في أعلى الجدار الأذيني الأيمن قرب فتحة الوريد الأجوف العلوي"
+  },
+  "bad": {
+   "0": {
+    "en": "The left atrium wall is not where the S.A. node lies.",
+    "ar": "الجدار الأيسر مش مكانها"
+   },
+   "2": {
+    "en": "The lower interatrial septum holds the A.V. node.",
+    "ar": "أسفل الحاجز الأذيني فيه العقدة البطينية"
+   },
+   "3": {
+    "en": "The apex is the ventricular tip.",
+    "ar": "القمة طرف البطين"
+   }
+  }
+ },
+ "464": {
+  "ok": {
+   "en": "",
+   "ar": "العقدة الأذينية البطينية في أسفل الحاجز بين الأذينين"
+  },
+  "bad": {
+   "0": {
+    "en": "The upper right atrium holds the S.A. node.",
+    "ar": "أعلى الأذين الأيمن فيه العقدة الجيبية"
+   },
+   "2": {
+    "en": "The left ventricle wall is ventricular muscle.",
+    "ar": "جدار البطين الأيسر عضلة"
+   },
+   "3": {
+    "en": "The pulmonary trunk is a vessel.",
+    "ar": "الجذع الرئوي وعاء"
+   }
+  }
+ },
+ "465": {
+  "ok": {
+   "en": "",
+   "ar": "الحزمة الأذينية البطينية اسمها حزمة هيس"
+  },
+  "bad": {
+   "0": {
+    "en": "The Purkinje system is the fiber network further down.",
+    "ar": "نظام بركنجي شبكة أبعد"
+   },
+   "2": {
+    "en": "It is not called the pacemaker bundle; the S.A. node is the pacemaker.",
+    "ar": "مش اسمها حزمة المنظم، المنظم هو العقدة الجيبية"
+   },
+   "3": {
+    "en": "Septal fibers is not its name.",
+    "ar": "ألياف الحاجز مش اسمها"
+   }
+  }
+ },
+ "466": {
+  "ok": {
+   "en": "",
+   "ar": "الحزمة بتتفرع لفرعين أيمن وأيسر للبطينين"
+  },
+  "bad": {
+   "0": {
+    "en": "The branches go to the ventricles, not the atria.",
+    "ar": "الفروع للبطينين مش للأذينين"
+   },
+   "2": {
+    "en": "Coronary branches are arteries supplying the heart muscle.",
+    "ar": "الفروع التاجية شرايين"
+   },
+   "3": {
+    "en": "Pulmonary branches are vessels to the lungs.",
+    "ar": "الفروع الرئوية أوعية للرئتين"
+   }
+  }
+ },
+ "467": {
+  "ok": {
+   "en": "",
+   "ar": "ألياف بركنجي بتطلع من الفرعين الأيمن والأيسر"
+  },
+  "bad": {
+   "0": {
+    "en": "The S.A. node starts the impulse, it does not give the Purkinje fibers.",
+    "ar": "العقدة الجيبية بتبدأ النبضة مش بتدي ألياف بركنجي"
+   },
+   "1": {
+    "en": "The A.V. node is above the bundle, not the source of these fibers.",
+    "ar": "العقدة البطينية فوق الحزمة"
+   },
+   "3": {
+    "en": "The coronary sinus is a vein.",
+    "ar": "الجيب التاجي وريد"
+   }
+  }
+ },
+ "468": {
+  "ok": {
+   "en": "",
+   "ar": "ألياف بركنجي بتنتشر في عضلة البطينين"
+  },
+  "bad": {
+   "0": {
+    "en": "They spread in the ventricles, not the atria.",
+    "ar": "بتنتشر في البطينين مش الأذينين"
+   },
+   "2": {
+    "en": "The coronary arteries are vessels, not muscle fibers.",
+    "ar": "الشرايين التاجية أوعية"
+   },
+   "3": {
+    "en": "The pulmonary veins are vessels.",
+    "ar": "الأوردة الرئوية أوعية"
+   }
+  }
  }
 }
