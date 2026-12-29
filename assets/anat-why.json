@@ -5642,5 +5642,245 @@
     "ar": "تلاتة مش خمسة"
    }
   }
+ },
+ "417": {
+  "ok": {
+   "en": "",
+   "ar": "الدورة الجهازية بتبدأ من البطين الأيسر"
+  },
+  "bad": {
+   "0": {
+    "en": "The right ventricle starts the pulmonary circulation.",
+    "ar": "البطين الأيمن بيبدأ الدورة الرئوية"
+   },
+   "2": {
+    "en": "The right atrium receives blood, it does not start systemic circulation.",
+    "ar": "الأذين الأيمن بيستقبل الدم مش بيبدأ الجهازية"
+   },
+   "3": {
+    "en": "The pulmonary artery belongs to the pulmonary circulation.",
+    "ar": "الشريان الرئوي من الدورة الرئوية"
+   }
+  }
+ },
+ "418": {
+  "ok": {
+   "en": "",
+   "ar": "الدم المؤكسج بيطلع للأنسجة عن طريق الأورطي وفروعه"
+  },
+  "bad": {
+   "0": {
+    "en": "The pulmonary artery goes to the lungs.",
+    "ar": "الشريان الرئوي بيروح للرئتين"
+   },
+   "2": {
+    "en": "Pulmonary veins return blood to the heart.",
+    "ar": "الأوردة الرئوية بترجع للقلب"
+   },
+   "3": {
+    "en": "The superior vena cava returns blood to the heart.",
+    "ar": "الأجوف العلوي بيرجع الدم للقلب"
+   }
+  }
+ },
+ "419": {
+  "ok": {
+   "en": "",
+   "ar": "الدورة الرئوية بتنقل الدم غير المؤكسج من القلب للرئتين"
+  },
+  "bad": {
+   "0": {
+    "en": "Blood returning oxygenated from the lungs is the pulmonary veins' role after exchange.",
+    "ar": "رجوع الدم المؤكسج بعد التبادل دور تاني"
+   },
+   "2": {
+    "en": "Oxygenated blood to the body is the systemic circulation.",
+    "ar": "المؤكسج للجسم دي الجهازية"
+   },
+   "3": {
+    "en": "Nutrient-rich blood to the liver is the portal circulation.",
+    "ar": "الدم الغذائي للكبد دي البابية"
+   }
+  }
+ },
+ "420": {
+  "ok": {
+   "en": "",
+   "ar": "الدورة البابية بتجمع الدم من المعدة والأمعاء والطحال والبنكرياس"
+  },
+  "bad": {
+   "0": {
+    "en": "The lungs are supplied by the pulmonary circulation.",
+    "ar": "الرئتين في الدورة الرئوية"
+   },
+   "2": {
+    "en": "Head and neck only leaves out the digestive organs.",
+    "ar": "الراس والرقبة بس ناقصين"
+   },
+   "3": {
+    "en": "Lower limbs only is not the portal territory.",
+    "ar": "الأطراف السفلى بس مش منطقة البابية"
+   }
+  }
+ },
+ "421": {
+  "ok": {
+   "en": "",
+   "ar": "الدم الوريدي من أعضاء الهضم بيمر في الوريد البابي الكبدي"
+  },
+  "bad": {
+   "0": {
+    "en": "The pulmonary vein is in the chest, not the portal system.",
+    "ar": "الوريد الرئوي في الصدر"
+   },
+   "2": {
+    "en": "The portal blood passes through the liver first, not directly into the vena cava.",
+    "ar": "البابي بيمر بالكبد الأول مش مباشرة للأجوف"
+   },
+   "3": {
+    "en": "The aorta is an artery, it does not carry venous portal blood.",
+    "ar": "الأورطي شريان مش وريد بابي"
+   }
+  }
+ },
+ "422": {
+  "ok": {
+   "en": "",
+   "ar": "بعد الجيوب الكبدية الدم بيصرف في الأوردة الكبدية ثم الأجوف السفلي ثم الأذين الأيمن"
+  },
+  "bad": {
+   "1": {
+    "en": "The pulmonary artery goes to the lungs.",
+    "ar": "الشريان الرئوي بيروح للرئتين"
+   },
+   "2": {
+    "en": "The superior vena cava drains the upper body, not the liver.",
+    "ar": "الأجوف العلوي بيصرف أعلى الجسم مش الكبد"
+   },
+   "3": {
+    "en": "The aorta carries blood away from the heart.",
+    "ar": "الأورطي بيطلع الدم من القلب"
+   }
+  }
+ },
+ "423": {
+  "ok": {
+   "en": "",
+   "ar": "الأورطي تلات أجزاء: الصاعد والقوس والنازل"
+  },
+  "bad": {
+   "1": {
+    "en": "The pulmonary trunk is a separate vessel, not part of the aorta.",
+    "ar": "الجذع الرئوي وعاء منفصل"
+   },
+   "2": {
+    "en": "Those are branches of the arch, not the aorta's parts.",
+    "ar": "دي فروع القوس مش أجزاء الأورطي"
+   },
+   "3": {
+    "en": "Those are named arteries, not the aorta's three parts.",
+    "ar": "دي شرايين مش أجزاء الأورطي"
+   }
+  }
+ },
+ "424": {
+  "ok": {
+   "en": "",
+   "ar": "الأورطي الصاعد بيدي الشرايين التاجية اليمين والشمال"
+  },
+  "bad": {
+   "1": {
+    "en": "The brachiocephalic and left subclavian come from the arch.",
+    "ar": "الراسي العضدي والتحت ترقوة من القوس"
+   },
+   "2": {
+    "en": "The portal vein is a vein, not a branch of the aorta.",
+    "ar": "الوريد البابي وريد مش فرع أورطي"
+   },
+   "3": {
+    "en": "Pulmonary arteries come from the pulmonary trunk.",
+    "ar": "الشرايين الرئوية من الجذع الرئوي"
+   }
+  }
+ },
+ "425": {
+  "ok": {
+   "en": "",
+   "ar": "قوس الأورطي بيغذي الرأس والرقبة والأطراف العلوية"
+  },
+  "bad": {
+   "0": {
+    "en": "The abdomen and lower limbs are supplied below the diaphragm.",
+    "ar": "البطن والأطراف السفلى تحت الحجاب"
+   },
+   "2": {
+    "en": "The lungs are supplied by the pulmonary circulation.",
+    "ar": "الرئتين في الدورة الرئوية"
+   },
+   "3": {
+    "en": "The liver and spleen have their own arterial supply, not the arch's branches.",
+    "ar": "الكبد والطحال ليهم تغذية شريانية تانية"
+   }
+  }
+ },
+ "431": {
+  "ok": {
+   "en": "",
+   "ar": "الأورطي البطني بينتهي بالشريانين الحرقفيين المشتركين اليمين والشمال"
+  },
+  "bad": {
+   "1": {
+    "en": "External and internal iliac are the branches of each common iliac, one step later.",
+    "ar": "الخارجي والداخلي فروع للحرقفي المشترك بعد كده"
+   },
+   "2": {
+    "en": "Femoral and popliteal are lower limb arteries.",
+    "ar": "الفخذي والمأبضي في الطرف السفلي"
+   },
+   "3": {
+    "en": "Brachial and radial are upper limb arteries.",
+    "ar": "العضدي والكعبري في الطرف العلوي"
+   }
+  }
+ },
+ "432": {
+  "ok": {
+   "en": "",
+   "ar": "الشريان الفخذي هو امتداد الحرقفي الخارجي في الطرف السفلي"
+  },
+  "bad": {
+   "0": {
+    "en": "The popliteal artery is behind the knee, further down.",
+    "ar": "المأبضي ورا الركبة وأبعد"
+   },
+   "2": {
+    "en": "The posterior tibial is in the leg below the knee.",
+    "ar": "الظنبوبي الخلفي تحت الركبة"
+   },
+   "3": {
+    "en": "The anterior tibial is also below the knee.",
+    "ar": "الظنبوبي الأمامي كمان تحت الركبة"
+   }
+  }
+ },
+ "433": {
+  "ok": {
+   "en": "",
+   "ar": "الشريان الفخذي بيمر في مقدمة الفخذ"
+  },
+  "bad": {
+   "0": {
+    "en": "In front of the knee is where the popliteal region ends, not the femoral course.",
+    "ar": "قدام الركبة مش مسار الفخذي"
+   },
+   "1": {
+    "en": "The popliteal fossa is behind the knee.",
+    "ar": "الحفرة المأبضية ورا الركبة"
+   },
+   "3": {
+    "en": "Behind the medial malleolus runs the posterior tibial artery.",
+    "ar": "ورا الكعب الداخلي بيمر الظنبوبي الخلفي"
+   }
+  }
  }
 }
