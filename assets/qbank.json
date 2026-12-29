@@ -28635,7 +28635,7 @@
      "k": "blank",
      "t": "The skull is formed of _____ bones.",
      "o": [],
-     "ans": "21",
+     "ans": "22",
      "why": "The skull is formed of 21 bones. p26",
      "id": "MSK-0101"
     },
@@ -29081,7 +29081,7 @@
      "k": "blank",
      "t": "The vertebrae comprise about _____ of the vertebral column’s length.",
      "o": [],
-     "ans": "one quarter",
+     "ans": "three quarters",
      "why": "Vertebrae are about three-quarters; discs about one-quarter of the length. p32",
      "id": "MSK-0136"
     },
@@ -31741,7 +31741,7 @@
      "k": "blank",
      "t": "The large intestine has three unique external features: taeniae coli (three longitudinal bands), haustra (sac-like dilatations), and __________ epiploicae (fat appendages).",
      "o": [],
-     "ans": "appendices",
+     "ans": "appendices epiploicae",
      "why": "Appendices epiploicae are the small fat-filled sacs. p66",
      "id": "DIG-0352"
     },
