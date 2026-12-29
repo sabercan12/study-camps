@@ -8122,5 +8122,85 @@
     "ar": "١٠ مش المذكور"
    }
   }
+ },
+ "602": {
+  "ok": {
+   "en": "",
+   "ar": "عدد الأعصاب القحفية ١٢ زوج"
+  },
+  "bad": {
+   "0": {
+    "en": "31 pairs is the number of spinal nerves.",
+    "ar": "٣١ زوج هي الشوكية"
+   },
+   "2": {
+    "en": "24 pairs is not the stated number.",
+    "ar": "٢٤ زوج مش المذكور"
+   },
+   "3": {
+    "en": "10 pairs is not the stated number.",
+    "ar": "١٠ أزواج مش المذكور"
+   }
+  }
+ },
+ "603": {
+  "ok": {
+   "en": "",
+   "ar": "العصبين القحفيين الأول والتاني بيتصلوا بنصفي الكرة المخية"
+  },
+  "bad": {
+   "0": {
+    "en": "The midbrain carries the third and fourth nerves.",
+    "ar": "المتوسط فيه التالت والرابع"
+   },
+   "2": {
+    "en": "The pons carries the fifth to eighth.",
+    "ar": "الجسر فيه الخامس للتامن"
+   },
+   "3": {
+    "en": "The medulla carries the ninth to twelfth.",
+    "ar": "النخاع فيه التاسع للتاني عشر"
+   }
+  }
+ },
+ "604": {
+  "ok": {
+   "en": "",
+   "ar": "العصبين القحفيين الثالث والرابع بيتصلوا بالدماغ المتوسط"
+  },
+  "bad": {
+   "0": {
+    "en": "The cerebral hemisphere carries the first and second nerves.",
+    "ar": "نصفي الكرة فيهم الأول والتاني"
+   },
+   "2": {
+    "en": "The pons carries the fifth to eighth.",
+    "ar": "الجسر فيه الخامس للتامن"
+   },
+   "3": {
+    "en": "The medulla carries the ninth to twelfth.",
+    "ar": "النخاع فيه التاسع للتاني عشر"
+   }
+  }
+ },
+ "605": {
+  "ok": {
+   "en": "",
+   "ar": "العصب المبعد بيغذي العضلة المستقيمة الوحشية للعين"
+  },
+  "bad": {
+   "0": {
+    "en": "The superior oblique is supplied by the trochlear nerve.",
+    "ar": "المائلة العلوية بالبكري"
+   },
+   "2": {
+    "en": "The medial rectus is supplied by the oculomotor nerve.",
+    "ar": "المستقيمة الأنسية بالمحرك للعين"
+   },
+   "3": {
+    "en": "The inferior oblique is supplied by the oculomotor nerve.",
+    "ar": "المائلة السفلية بالمحرك للعين"
+   }
+  }
  }
 }
