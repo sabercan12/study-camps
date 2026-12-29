@@ -32,10 +32,16 @@
   /* الأحداث بتتجمع في الذاكرة وتتبعت في طلب واحد كل دقيقة أو لما توصل ١٢ حدث،
      وأي حدث فاضل بيتبعت بـsendBeacon وقت إغلاق الصفحة. الكتابة على السيرفر
      بتبقى واحدة لكل نوع عدّاد بدل كتابة لكل حدث. لو أي حاجة فشلت، الصفحة تكمل. */
-  var EVQ=[], EVT=null, EV_MAX=12, EV_MS=60000;
+  var EVQ=[], EVT=null, EV_MAX=24, EV_MS=240000;
+  /* الطابور محفوظ على الجهاز كمان: لو الصفحة اتقفلت فجأة، الأحداث اللي مجمّعة مش بتضيع */
+  var EVQK='camps3.evq.v1';
+  function evqSave(){try{if(EVQ.length)localStorage.setItem(EVQK,JSON.stringify(EVQ));else localStorage.removeItem(EVQK)}catch(e){}}
+  function evqLoad(){try{var a=JSON.parse(localStorage.getItem(EVQK)||'[]');if(a&&a.length){EVQ=a.concat(EVQ);localStorage.removeItem(EVQK)}}catch(e){}}
+  evqLoad();
   function sendEvent(kind,extra){
     try{
       EVQ.push({kind:kind,extra:extra||{}});
+      evqSave();
       if(EVQ.length>=EV_MAX) flushEvents(false);
       else if(!EVT) EVT=setTimeout(function(){flushEvents(false)},EV_MS);
     }catch(e){}
@@ -44,7 +50,7 @@
     try{
       if(!EVT){}else{clearTimeout(EVT);EVT=null;}
       if(!EVQ.length)return;
-      var list=EVQ.slice(0);EVQ=[];
+      var list=EVQ.slice(0);EVQ=[];evqSave();
       var evs=[],i,o,k,hadVisit=false;
       for(i=0;i<list.length;i++){
         if(list[i].kind==='visit')hadVisit=true;
