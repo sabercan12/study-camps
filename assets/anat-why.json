@@ -6362,5 +6362,285 @@
     "ar": "الأوردة الرئوية أوعية"
    }
   }
+ },
+ "469": {
+  "ok": {
+   "en": "",
+   "ar": "النبضة بتنتقل من العقدة الجيبية للعقدة البطينية عن طريق ألياف عضلة الأذينين"
+  },
+  "bad": {
+   "0": {
+    "en": "Purkinje fibers come after the A.V. node, in the ventricles.",
+    "ar": "ألياف بركنجي بعد العقدة البطينية"
+   },
+   "2": {
+    "en": "Coronary vessels carry blood, not the impulse.",
+    "ar": "الأوعية التاجية بتنقل دم مش نبضة"
+   },
+   "3": {
+    "en": "The septum carries the A.V. bundle, not the S.A. to A.V. link.",
+    "ar": "الحاجز فيه الحزمة مش الوصلة بين العقدتين"
+   }
+  }
+ },
+ "470": {
+  "ok": {
+   "en": "",
+   "ar": "آخر محطة في مسار التوصيل هي ألياف بركنجي وعضلة البطينين"
+  },
+  "bad": {
+   "0": {
+    "en": "The A.V. node is early in the pathway, not the end.",
+    "ar": "العقدة البطينية في أول المسار"
+   },
+   "1": {
+    "en": "The A.V. bundle comes before the Purkinje fibers.",
+    "ar": "الحزمة قبل ألياف بركنجي"
+   },
+   "3": {
+    "en": "The coronary sinus is a vein that drains the heart.",
+    "ar": "الجيب التاجي وريد"
+   }
+  }
+ },
+ "476": {
+  "ok": {
+   "en": "",
+   "ar": "الأنف الخارجي شكله هرمي ومكوّن من جزء علوي عظمي وجزء سفلي غضروفي"
+  },
+  "bad": {
+   "0": {
+    "en": "The upper part is bony, not cartilaginous.",
+    "ar": "الجزء العلوي عظمي مش غضروفي"
+   },
+   "2": {
+    "en": "The lower part is cartilaginous, not bony.",
+    "ar": "الجزء السفلي غضروفي مش عظمي"
+   },
+   "3": {
+    "en": "The cartilaginous septum is inside the nose, not the external shape.",
+    "ar": "الحاجز الغضروفي جوه الأنف"
+   }
+  }
+ },
+ "477": {
+  "ok": {
+   "en": "",
+   "ar": "التجويفين الأنفيين بيفصل بينهم الحاجز الأنفي"
+  },
+  "bad": {
+   "0": {
+    "en": "The conchae are projections on the lateral wall.",
+    "ar": "القرينات نتوءات على الجدار الجانبي"
+   },
+   "2": {
+    "en": "The maxillary sinus is a sinus in the cheek bone.",
+    "ar": "الجيب الفكي جيب في عظمة الوجنة"
+   },
+   "3": {
+    "en": "The frontal bone is the forehead bone.",
+    "ar": "العظمة الجبهية عظمة الجبهة"
+   }
+  }
+ },
+ "478": {
+  "ok": {
+   "en": "",
+   "ar": "كل تجويف أنفي بيفتح من ورا في البلعوم الأنفي"
+  },
+  "bad": {
+   "0": {
+    "en": "The oral cavity is below, separated by the palate.",
+    "ar": "تجويف الفم تحت ومفصول بالحنك"
+   },
+   "2": {
+    "en": "The larynx is lower down, in the neck.",
+    "ar": "الحنجرة تحت في الرقبة"
+   },
+   "3": {
+    "en": "The trachea is below the larynx.",
+    "ar": "القصبة تحت الحنجرة"
+   }
+  }
+ },
+ "479": {
+  "ok": {
+   "en": "",
+   "ar": "النتوءات العظمية المنحنية من الجدار الجانبي للتجويف الأنفي اسمها القرينات"
+  },
+  "bad": {
+   "0": {
+    "en": "The meatuses are the passages under each concha.",
+    "ar": "الصمم هي الممرات تحت القرينات"
+   },
+   "2": {
+    "en": "The sinuses are air spaces in the surrounding bones.",
+    "ar": "الجيوب فراغات هوائية في العظام"
+   },
+   "3": {
+    "en": "No such structure; the bank names them conchae.",
+    "ar": "مفيش اسم كده، الاسم القرينات"
+   }
+  }
+ },
+ "480": {
+  "ok": {
+   "en": "",
+   "ar": "وظيفة القرينات زيادة مساحة السطح والدوامات الهوائية"
+  },
+  "bad": {
+   "0": {
+    "en": "Lightening the skull is a sinus function, not the conchae's.",
+    "ar": "تخفيف الجمجمة من وظائف الجيوب"
+   },
+   "2": {
+    "en": "Mucus is produced by the mucosa lining, not the bony conchae.",
+    "ar": "المخاط من الغشاء المخاطي"
+   },
+   "3": {
+    "en": "The pituitary sits in the sella turcica, not the nose.",
+    "ar": "الغدة النخامية في السرج التركي"
+   }
+  }
+ },
+ "481": {
+  "ok": {
+   "en": "",
+   "ar": "تناغم الصوت مش من وظائف الأنف، دي وظيفة الجيوب الأنفية"
+  },
+  "bad": {
+   "0": {
+    "en": "Smell is a stated nasal function.",
+    "ar": "الشم من وظائف الأنف"
+   },
+   "1": {
+    "en": "Filtration of air is a stated nasal function.",
+    "ar": "ترشيح الهوا من وظائف الأنف"
+   },
+   "3": {
+    "en": "Warming inspired air is a stated nasal function.",
+    "ar": "تدفئة الهوا من وظائف الأنف"
+   }
+  }
+ },
+ "482": {
+  "ok": {
+   "en": "",
+   "ar": "الجيوب الأنفية موجودة في العظام الهوائية حوالين الأنف"
+  },
+  "bad": {
+   "1": {
+    "en": "The cartilaginous septum is part of the nose, not a sinus site.",
+    "ar": "الحاجز الغضروفي جزء من الأنف"
+   },
+   "2": {
+    "en": "The nasopharynx is an airway, not a sinus.",
+    "ar": "البلعوم الأنفي ممر هوا"
+   },
+   "3": {
+    "en": "The oral cavity is not a sinus site.",
+    "ar": "تجويف الفم مش مكان جيوب"
+   }
+  }
+ },
+ "483": {
+  "ok": {
+   "en": "",
+   "ar": "من وظائف الجيوب الأنفية إنها وسائد هوائية للمخ والعين"
+  },
+  "bad": {
+   "0": {
+    "en": "Swallowing is a pharyngeal function.",
+    "ar": "البلع من وظائف البلعوم"
+   },
+   "2": {
+    "en": "Saliva comes from salivary glands.",
+    "ar": "اللعاب من الغدد اللعابية"
+   },
+   "3": {
+    "en": "The septum is supported by bone and cartilage, not by sinuses.",
+    "ar": "الحاجز مدعوم بعظم وغضروف"
+   }
+  }
+ },
+ "484": {
+  "ok": {
+   "en": "",
+   "ar": "أكبر الجيوب الأنفية هو الجيب الفكي"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal sinus is smaller than the maxillary.",
+    "ar": "الجيب الجبهي أصغر من الفكي"
+   },
+   "2": {
+    "en": "The ethmoidal air cells are many small cells.",
+    "ar": "الجيوب الغربالية خلايا صغيرة كتير"
+   },
+   "3": {
+    "en": "The sphenoidal sinus is in the sphenoid bone and smaller.",
+    "ar": "الجيب الوتدي أصغر"
+   }
+  }
+ },
+ "485": {
+  "ok": {
+   "en": "",
+   "ar": "الجيوب الأنفية بتساعد في تناغم الصوت"
+  },
+  "bad": {
+   "0": {
+    "en": "Filtration is a nasal function, not the sinuses'.",
+    "ar": "الترشيح وظيفة الأنف"
+   },
+   "2": {
+    "en": "Hormones come from endocrine glands.",
+    "ar": "الهرمونات من الغدد الصماء"
+   },
+   "3": {
+    "en": "Digestion happens in the gut.",
+    "ar": "الهضم في الجهاز الهضمي"
+   }
+  }
+ },
+ "491": {
+  "ok": {
+   "en": "",
+   "ar": "الحنجرة مكوّنة من ٩ غضاريف: ٣ فردية و٣ مزدوجة"
+  },
+  "bad": {
+   "0": {
+    "en": "Five does not match the 3 single plus 3 paired count.",
+    "ar": "خمسة مش مطابق للعدد"
+   },
+   "2": {
+    "en": "Seven is not the stated number.",
+    "ar": "سبعة مش العدد المذكور"
+   },
+   "3": {
+    "en": "Twelve is not the stated number.",
+    "ar": "اتناشر مش العدد المذكور"
+   }
+  }
+ },
+ "492": {
+  "ok": {
+   "en": "",
+   "ar": "الغضاريف الفردية هي الدرقي والحلقي ولسان المزمار"
+  },
+  "bad": {
+   "1": {
+    "en": "Arytenoid, corniculate and cuneiform are the paired cartilages.",
+    "ar": "الطرجهالية والقرنية والإسفينية هي المزدوجة"
+   },
+   "2": {
+    "en": "Tracheal rings belong to the trachea, not the larynx.",
+    "ar": "حلقات القصبة للقصبة"
+   },
+   "3": {
+    "en": "The bank does list them; the single cartilages are named.",
+    "ar": "البنك ذكرهم فعلاً"
+   }
+  }
  }
 }
