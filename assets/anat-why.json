@@ -6642,5 +6642,285 @@
     "ar": "البنك ذكرهم فعلاً"
    }
   }
+ },
+ "493": {
+  "ok": {
+   "en": "",
+   "ar": "الحنجرة بتمتد من جذر اللسان لحد الفقرة العنقية السادسة C6"
+  },
+  "bad": {
+   "0": {
+    "en": "T2 is where the trachea ends, not the larynx.",
+    "ar": "T2 نهاية القصبة"
+   },
+   "2": {
+    "en": "T4 is the lower trachea level.",
+    "ar": "T4 مستوى القصبة السفلي"
+   },
+   "3": {
+    "en": "C4 is above the end of the larynx.",
+    "ar": "C4 أعلى من نهاية الحنجرة"
+   }
+  }
+ },
+ "494": {
+  "ok": {
+   "en": "",
+   "ar": "الحبال الصوتية في الحنجرة"
+  },
+  "bad": {
+   "0": {
+    "en": "The trachea is the air tube below the larynx.",
+    "ar": "القصبة تحت الحنجرة"
+   },
+   "1": {
+    "en": "The pharynx is above, behind the nose and mouth.",
+    "ar": "البلعوم فوق"
+   },
+   "3": {
+    "en": "The bronchi are inside the lungs.",
+    "ar": "الشعب جوه الرئتين"
+   }
+  }
+ },
+ "495": {
+  "ok": {
+   "en": "",
+   "ar": "تبادل الغازات مش وظيفة الحنجرة"
+  },
+  "bad": {
+   "0": {
+    "en": "Passage of air is a stated laryngeal function.",
+    "ar": "مرور الهوا من وظائفها"
+   },
+   "1": {
+    "en": "Production of voice is a stated laryngeal function.",
+    "ar": "إنتاج الصوت من وظائفها"
+   },
+   "2": {
+    "en": "Reflex expulsion of foreign bodies is a stated laryngeal function.",
+    "ar": "طرد الأجسام الغريبة من وظائفها"
+   }
+  }
+ },
+ "496": {
+  "ok": {
+   "en": "",
+   "ar": "القصبة طولها حوالي ١٠ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "5 cm is too short for the trachea.",
+    "ar": "٥ سم قصير أوي"
+   },
+   "2": {
+    "en": "20 cm is too long.",
+    "ar": "٢٠ سم طويل"
+   },
+   "3": {
+    "en": "30 cm is far too long.",
+    "ar": "٣٠ سم مبالغ"
+   }
+  }
+ },
+ "497": {
+  "ok": {
+   "en": "",
+   "ar": "القصبة مدعمة بـ ١٦-٢٠ حلقة غضروفية على شكل حرف C"
+  },
+  "bad": {
+   "0": {
+    "en": "10-12 is fewer than the stated number.",
+    "ar": "١٠-١٢ أقل من المذكور"
+   },
+   "2": {
+    "en": "25-30 is more than the stated number.",
+    "ar": "٢٥-٣٠ أكتر من المذكور"
+   },
+   "3": {
+    "en": "5-7 is far fewer.",
+    "ar": "٥-٧ قليل جداً"
+   }
+  }
+ },
+ "498": {
+  "ok": {
+   "en": "",
+   "ar": "القصبة بتنتهي في الصدر عند مستوى الفقرة الصدرية الرابعة T4 (زاوية القص)"
+  },
+  "bad": {
+   "0": {
+    "en": "C6 is where the larynx ends, above the trachea.",
+    "ar": "C6 نهاية الحنجرة"
+   },
+   "1": {
+    "en": "T2 is higher than the end of the trachea.",
+    "ar": "T2 أعلى من نهايتها"
+   },
+   "3": {
+    "en": "T6 is lower than the stated level.",
+    "ar": "T6 أقل من المستوى المذكور"
+   }
+  }
+ },
+ "499": {
+  "ok": {
+   "en": "",
+   "ar": "كل رئة مغطاة بالغشاء البلوري (pleura)"
+  },
+  "bad": {
+   "0": {
+    "en": "The pericardium covers the heart.",
+    "ar": "التامور بيغطي القلب"
+   },
+   "2": {
+    "en": "The peritoneum lines the abdomen.",
+    "ar": "الصفاق بيبطن البطن"
+   },
+   "3": {
+    "en": "Endothelium lines vessels, not the lung surface.",
+    "ar": "الغشاء المبطن للأوعية مش سطح الرئة"
+   }
+  }
+ },
+ "500": {
+  "ok": {
+   "en": "",
+   "ar": "الغشاء البلوري طبقتين: حشوية وجدارية"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not a single layer; it has two.",
+    "ar": "مش طبقة واحدة"
+   },
+   "2": {
+    "en": "Three layers is not the stated structure.",
+    "ar": "تلات طبقات مش صح"
+   },
+   "3": {
+    "en": "Four layers is not the stated structure.",
+    "ar": "أربع طبقات مش صح"
+   }
+  }
+ },
+ "506": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليمين قصيرة وعريضة"
+  },
+  "bad": {
+   "0": {
+    "en": "Long and narrow describes the left lung.",
+    "ar": "الطويلة الضيقة هي اليسار"
+   },
+   "2": {
+    "en": "The two lungs are not equal; the right is shorter.",
+    "ar": "مش متساويتين"
+   },
+   "3": {
+    "en": "The left lung is the longer one.",
+    "ar": "اليسار هي الأطول"
+   }
+  }
+ },
+ "507": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليسار طويلة وضيقة"
+  },
+  "bad": {
+   "0": {
+    "en": "Short and wide describes the right lung.",
+    "ar": "القصيرة العريضة هي اليمين"
+   },
+   "2": {
+    "en": "The right lung is the heavier one.",
+    "ar": "اليمين هي الأثقل"
+   },
+   "3": {
+    "en": "The left lung has two lobes, not three.",
+    "ar": "اليسار فصين مش تلاتة"
+   }
+  }
+ },
+ "508": {
+  "ok": {
+   "en": "",
+   "ar": "وزن الرئة اليمين حوالي ٦٢٥ جرام"
+  },
+  "bad": {
+   "0": {
+    "en": "565 g is the left lung's weight.",
+    "ar": "٥٦٥ وزن اليسار"
+   },
+   "2": {
+    "en": "700 g is not the stated weight.",
+    "ar": "٧٠٠ مش الوزن المذكور"
+   },
+   "3": {
+    "en": "500 g is not the stated weight.",
+    "ar": "٥٠٠ مش الوزن المذكور"
+   }
+  }
+ },
+ "509": {
+  "ok": {
+   "en": "",
+   "ar": "وزن الرئة اليسار حوالي ٥٦٥ جرام"
+  },
+  "bad": {
+   "1": {
+    "en": "625 g is the right lung's weight.",
+    "ar": "٦٢٥ وزن اليمين"
+   },
+   "2": {
+    "en": "700 g is not the stated weight.",
+    "ar": "٧٠٠ مش الوزن المذكور"
+   },
+   "3": {
+    "en": "600 g is not the stated weight.",
+    "ar": "٦٠٠ مش الوزن المذكور"
+   }
+  }
+ },
+ "510": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليمين تلات فصوص: علوي ومتوسط وسفلي"
+  },
+  "bad": {
+   "0": {
+    "en": "Two lobes describe the left lung.",
+    "ar": "الفصين للرئة اليسار"
+   },
+   "2": {
+    "en": "Four lobes is not the stated structure.",
+    "ar": "أربع فصوص مش صح"
+   },
+   "3": {
+    "en": "One lobe is not the case; the right has three.",
+    "ar": "فص واحد مش صح"
+   }
+  }
+ },
+ "511": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليسار فصين: علوي وسفلي"
+  },
+  "bad": {
+   "1": {
+    "en": "Three lobes describe the right lung.",
+    "ar": "التلات فصوص لليمين"
+   },
+   "2": {
+    "en": "Four lobes is not the stated structure.",
+    "ar": "أربع فصوص مش صح"
+   },
+   "3": {
+    "en": "One lobe is not the case; the left has two.",
+    "ar": "فص واحد مش صح"
+   }
+  }
  }
 }
