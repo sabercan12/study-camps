@@ -5162,5 +5162,245 @@
     "ar": "الإبينفرين من لب الكظرية"
    }
   }
+ },
+ "378": {
+  "ok": {
+   "en": "",
+   "ar": "الوظيفة الخارجية للبنكرياس إفراز عصارة بنكرياسية (إنزيمات) في الاثنا عشر"
+  },
+  "bad": {
+   "0": {
+    "en": "Secreting hormones into the blood is the endocrine function.",
+    "ar": "إفراز هرمونات في الدم دي الوظيفة الداخلية"
+   },
+   "2": {
+    "en": "Bile is produced by the liver, not the pancreas.",
+    "ar": "الصفراء من الكبد مش البنكرياس"
+   },
+   "3": {
+    "en": "Mucus into the stomach is not the pancreas's exocrine product.",
+    "ar": "المخاط للمعدة مش إفراز البنكرياس"
+   }
+  }
+ },
+ "379": {
+  "ok": {
+   "en": "",
+   "ar": "القناة الصفراوية المشتركة بتتكون من الكبدية المشتركة والكيسية"
+  },
+  "bad": {
+   "0": {
+    "en": "The cystic duct with the pancreatic duct forms the hepatopancreatic duct, not the bile duct.",
+    "ar": "الكيسية مع البنكرياس بيعملوا الكبدية البنكرياسية"
+   },
+   "1": {
+    "en": "The right and left hepatic ducts form the common hepatic duct.",
+    "ar": "الكبديتين بيعملوا الكبدية المشتركة"
+   },
+   "3": {
+    "en": "The hepatopancreatic duct comes after the bile duct, it does not form it.",
+    "ar": "الكبدية البنكرياسية بعد القناة الصفراوية مش بتكوّنها"
+   }
+  }
+ },
+ "380": {
+  "ok": {
+   "en": "",
+   "ar": "المرارة بتستقبل الصفراء وتطلعها عن طريق القناة الكيسية"
+  },
+  "bad": {
+   "0": {
+    "en": "The main pancreatic duct belongs to the pancreas.",
+    "ar": "قناة البنكرياس الرئيسية بتاعة البنكرياس"
+   },
+   "1": {
+    "en": "The common hepatic duct brings bile from the liver, the gallbladder's own duct is the cystic one.",
+    "ar": "الكبدية المشتركة بتيجي من الكبد، وقناة المرارة هي الكيسية"
+   },
+   "3": {
+    "en": "The ampulla is where the ducts open into the duodenum.",
+    "ar": "الأمبولا مكان فتح القنوات في الاثنا عشر"
+   }
+  }
+ },
+ "386": {
+  "ok": {
+   "en": "",
+   "ar": "القلب ورا الغضاريف الضلعية من الثاني للسادس"
+  },
+  "bad": {
+   "1": {
+    "en": "The range ends at the sixth cartilage, not the seventh.",
+    "ar": "المدى بينتهي عند السادس مش السابع"
+   },
+   "2": {
+    "en": "It starts at the second cartilage, not the third.",
+    "ar": "بيبدأ من التاني مش التالت"
+   },
+   "3": {
+    "en": "It starts at the second, not the first.",
+    "ar": "بيبدأ من التاني مش الأول"
+   }
+  }
+ },
+ "387": {
+  "ok": {
+   "en": "",
+   "ar": "حوالي تلتي القلب على شمال خط الوسط"
+  },
+  "bad": {
+   "0": {
+    "en": "One-third is less than the two-thirds given.",
+    "ar": "التلت أقل من التلتين"
+   },
+   "1": {
+    "en": "Half is not the proportion described.",
+    "ar": "النص مش النسبة المذكورة"
+   },
+   "3": {
+    "en": "Three-quarters is more than two-thirds.",
+    "ar": "تلاتة أرباع أكتر من التلتين"
+   }
+  }
+ },
+ "388": {
+  "ok": {
+   "en": "",
+   "ar": "القلب محاط بكيس مزدوج الطبقات اسمه التامور (بيريكارديوم)"
+  },
+  "bad": {
+   "0": {
+    "en": "The myocardium is the heart muscle itself.",
+    "ar": "الميوكارديوم عضلة القلب نفسها"
+   },
+   "1": {
+    "en": "The endocardium lines the inside of the chambers.",
+    "ar": "الإندوكارديوم بيبطن الغرف من جوه"
+   },
+   "3": {
+    "en": "The epicardium is the outer layer of the heart wall, not the sac.",
+    "ar": "الإبيكارديوم طبقة من جدار القلب مش الكيس"
+   }
+  }
+ },
+ "389": {
+  "ok": {
+   "en": "",
+   "ar": "القلب أربع غرف: أذينين وبطينين"
+  },
+  "bad": {
+   "0": {
+    "en": "Two chambers would be one atrium and one ventricle.",
+    "ar": "غرفتين يعني أذين وبطين"
+   },
+   "1": {
+    "en": "It is four chambers, not three.",
+    "ar": "أربعة مش تلاتة"
+   },
+   "3": {
+    "en": "It is four chambers, not five.",
+    "ar": "أربعة مش خمسة"
+   }
+  }
+ },
+ "390": {
+  "ok": {
+   "en": "",
+   "ar": "الأذين الأيسر بيستقبل الدم المؤكسج من الرئتين بالأوردة الرئوية"
+  },
+  "bad": {
+   "0": {
+    "en": "The right atrium receives deoxygenated blood from the venae cavae.",
+    "ar": "الأذين الأيمن بياخد الدم غير المؤكسج من الأجوف"
+   },
+   "2": {
+    "en": "The right ventricle pumps deoxygenated blood to the lungs.",
+    "ar": "البطين الأيمن بيضخ للرئتين"
+   },
+   "3": {
+    "en": "The left ventricle pumps oxygenated blood into the aorta.",
+    "ar": "البطين الأيسر بيضخ المؤكسج في الأورطي"
+   }
+  }
+ },
+ "391": {
+  "ok": {
+   "en": "",
+   "ar": "البطين الأيمن بيضخ الدم غير المؤكسج للرئتين عن طريق الشريان الرئوي"
+  },
+  "bad": {
+   "0": {
+    "en": "The left ventricle pumps oxygenated blood into the aorta.",
+    "ar": "الأيسر بيضخ المؤكسج في الأورطي"
+   },
+   "2": {
+    "en": "The left atrium receives oxygenated blood from the lungs.",
+    "ar": "الأذين الأيسر بيستقبل المؤكسج"
+   },
+   "3": {
+    "en": "The right atrium receives blood from the venae cavae.",
+    "ar": "الأذين الأيمن بياخد من الأجوف"
+   }
+  }
+ },
+ "392": {
+  "ok": {
+   "en": "",
+   "ar": "بين الأذين الأيمن والبطين الأيمن الصمام الثلاثي (ترايكاسبيد)"
+  },
+  "bad": {
+   "0": {
+    "en": "The mitral valve is on the left side.",
+    "ar": "الميترال على الشمال"
+   },
+   "1": {
+    "en": "The aortic valve guards the aorta's exit from the left ventricle.",
+    "ar": "الأورطي عند خروج الأورطي من البطين الأيسر"
+   },
+   "3": {
+    "en": "The pulmonary valve is at the pulmonary artery's exit.",
+    "ar": "الرئوي عند خروج الشريان الرئوي"
+   }
+  }
+ },
+ "393": {
+  "ok": {
+   "en": "",
+   "ar": "بين الأذين الأيسر والبطين الأيسر الصمام الميترال (ثنائي الشرفات)"
+  },
+  "bad": {
+   "0": {
+    "en": "The tricuspid is on the right side.",
+    "ar": "الثلاثي على اليمين"
+   },
+   "1": {
+    "en": "The pulmonary valve is at the pulmonary artery's exit.",
+    "ar": "الرئوي عند الشريان الرئوي"
+   },
+   "3": {
+    "en": "The aortic valve is at the aorta's exit.",
+    "ar": "الأورطي عند الأورطي"
+   }
+  }
+ },
+ "394": {
+  "ok": {
+   "en": "",
+   "ar": "الدم غير المؤكسج بيرجع للقلب عن طريق الوريدين الأجوفين العلوي والسفلي"
+  },
+  "bad": {
+   "0": {
+    "en": "Pulmonary veins carry oxygenated blood back from the lungs.",
+    "ar": "الأوردة الرئوية بترجع الدم المؤكسج"
+   },
+   "1": {
+    "en": "The aorta carries blood away from the left ventricle.",
+    "ar": "الأورطي بيطلع الدم من البطين الأيسر"
+   },
+   "3": {
+    "en": "The pulmonary artery carries blood to the lungs, not back to the heart.",
+    "ar": "الشريان الرئوي بيودي للرئتين مش بيرجع للقلب"
+   }
+  }
  }
 }
