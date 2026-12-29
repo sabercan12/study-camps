@@ -6922,5 +6922,285 @@
     "ar": "فص واحد مش صح"
    }
   }
+ },
+ "512": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليمين فيها شقين: مائل وأفقي"
+  },
+  "bad": {
+   "0": {
+    "en": "Oblique only is the left lung's single fissure.",
+    "ar": "المائل بس هو شق اليسار"
+   },
+   "1": {
+    "en": "Horizontal alone is not the full set for the right lung.",
+    "ar": "الأفقي لوحده مش كل الشقوق"
+   },
+   "3": {
+    "en": "The right lung does have fissures; it has two.",
+    "ar": "اليمين فيها شقوق، اتنين"
+   }
+  }
+ },
+ "513": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليسار فيها شق واحد مائل بس"
+  },
+  "bad": {
+   "0": {
+    "en": "The horizontal fissure is in the right lung.",
+    "ar": "الشق الأفقي في اليمين"
+   },
+   "2": {
+    "en": "Horizontal only is not the left lung's fissure.",
+    "ar": "الأفقي مش شق اليسار"
+   },
+   "3": {
+    "en": "The left lung does have one fissure, the oblique.",
+    "ar": "اليسار فيها شق مائل"
+   }
+  }
+ },
+ "514": {
+  "ok": {
+   "en": "",
+   "ar": "الحز الأنسي (cardiac notch) موجود في الرئة اليسار"
+  },
+  "bad": {
+   "0": {
+    "en": "The right lung has no cardiac notch.",
+    "ar": "اليمين مفيش فيها الحز"
+   },
+   "2": {
+    "en": "It is not in both lungs.",
+    "ar": "مش في الاتنين"
+   },
+   "3": {
+    "en": "It is present, in the left lung.",
+    "ar": "موجود في اليسار"
+   }
+  }
+ },
+ "515": {
+  "ok": {
+   "en": "",
+   "ar": "الرئة اليمين هي الأثقل"
+  },
+  "bad": {
+   "1": {
+    "en": "The left lung weighs 565 g, less than the right's 625 g.",
+    "ar": "اليسار ٥٦٥ أقل من ٦٢٥"
+   },
+   "2": {
+    "en": "They are not equal in weight.",
+    "ar": "مش متساويتين"
+   },
+   "3": {
+    "en": "The question asks which is heavier, and it is the right.",
+    "ar": "السؤال عن الأثقل وهي اليمين"
+   }
+  }
+ },
+ "521": {
+  "ok": {
+   "en": "",
+   "ar": "الكلى على الجدار الخلفي للبطن من الضلع ١٢ لحد الفقرة القطنية الثالثة L3"
+  },
+  "bad": {
+   "0": {
+    "en": "L1 is higher than the lower pole of the kidney.",
+    "ar": "L1 أعلى من القطب السفلي"
+   },
+   "2": {
+    "en": "The 8th rib is above the kidney's upper pole.",
+    "ar": "الضلع ٨ أعلى من القطب العلوي"
+   },
+   "3": {
+    "en": "L2 does not reach the lower pole described.",
+    "ar": "L2 مش بيوصل للقطب السفلي"
+   }
+  }
+ },
+ "522": {
+  "ok": {
+   "en": "",
+   "ar": "شكل الكلية حبة الفول (bean-shaped)"
+  },
+  "bad": {
+   "0": {
+    "en": "Oval is not the described kidney shape.",
+    "ar": "البيضاوي مش الشكل المذكور"
+   },
+   "2": {
+    "en": "Triangular is not the kidney's shape.",
+    "ar": "المثلث مش شكلها"
+   },
+   "3": {
+    "en": "Cuboidal is not the kidney's shape.",
+    "ar": "المكعب مش شكلها"
+   }
+  }
+ },
+ "523": {
+  "ok": {
+   "en": "",
+   "ar": "السرة (hilum) هي مكان دخول الشريان الكلوي وخروج الوريد الكلوي والحالب"
+  },
+  "bad": {
+   "1": {
+    "en": "The ureter leaves the hilum, it does not enter it.",
+    "ar": "الحالب بيخرج مش بيدخل"
+   },
+   "2": {
+    "en": "The artery enters and the vein leaves, the reverse of this option.",
+    "ar": "الشريان بيدخل والوريد بيخرج"
+   },
+   "3": {
+    "en": "The hilum is a real structure with a described content.",
+    "ar": "السرة موجودة وليها محتوى"
+   }
+  }
+ },
+ "524": {
+  "ok": {
+   "en": "",
+   "ar": "حجم الكلية حوالي ١٢ × ٦ × ٣ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "10 x 5 x 2 cm is smaller than the stated size.",
+    "ar": "١٠×٥×٢ أصغر"
+   },
+   "2": {
+    "en": "15 x 7 x 4 cm is larger than the stated size.",
+    "ar": "١٥×٧×٤ أكبر"
+   },
+   "3": {
+    "en": "8 x 4 x 2 cm is smaller than the stated size.",
+    "ar": "٨×٤×٢ أصغر"
+   }
+  }
+ },
+ "525": {
+  "ok": {
+   "en": "",
+   "ar": "الحالب أنبوبة عضلية طولها حوالي ٢٥ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "15 cm is shorter than the stated length.",
+    "ar": "١٥ سم أقصر"
+   },
+   "1": {
+    "en": "20 cm is shorter than the stated length.",
+    "ar": "٢٠ سم أقصر"
+   },
+   "3": {
+    "en": "30 cm is longer than the stated length.",
+    "ar": "٣٠ سم أطول"
+   }
+  }
+ },
+ "526": {
+  "ok": {
+   "en": "",
+   "ar": "الحالب فيه ٤ تضييقات: البداية والنهاية واتنين في النص"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not only three; there are four with two intermediate.",
+    "ar": "مش تلاتة، في اتنين في النص"
+   },
+   "2": {
+    "en": "There is more than the end constriction.",
+    "ar": "في أكتر من النهاية"
+   },
+   "3": {
+    "en": "There is more than the beginning constriction.",
+    "ar": "في أكتر من البداية"
+   }
+  }
+ },
+ "527": {
+  "ok": {
+   "en": "",
+   "ar": "المثانة وهي فاضية شكلها هرمي"
+  },
+  "bad": {
+   "0": {
+    "en": "Spherical is not the empty bladder's shape.",
+    "ar": "الكروي مش شكلها وهي فاضية"
+   },
+   "2": {
+    "en": "Oval is not the described shape.",
+    "ar": "البيضاوي مش المذكور"
+   },
+   "3": {
+    "en": "Cylindrical is not the described shape.",
+    "ar": "الأسطواني مش المذكور"
+   }
+  }
+ },
+ "528": {
+  "ok": {
+   "en": "",
+   "ar": "الإحليل عند الأنثى طوله حوالي ٤ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "2 cm is shorter than the stated length.",
+    "ar": "٢ سم أقصر"
+   },
+   "2": {
+    "en": "10 cm is much longer; that is closer to the male's.",
+    "ar": "١٠ سم طويل"
+   },
+   "3": {
+    "en": "20 cm is the male urethra's length.",
+    "ar": "٢٠ سم إحليل الذكر"
+   }
+  }
+ },
+ "529": {
+  "ok": {
+   "en": "",
+   "ar": "الإحليل عند الذكر طوله حوالي ٢٠ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "10 cm is shorter than the stated length.",
+    "ar": "١٠ سم أقصر"
+   },
+   "1": {
+    "en": "15 cm is the penile part only, not the whole urethra.",
+    "ar": "١٥ سم الجزء القضيبي بس"
+   },
+   "3": {
+    "en": "25 cm is longer than the stated length.",
+    "ar": "٢٥ سم أطول"
+   }
+  }
+ },
+ "530": {
+  "ok": {
+   "en": "",
+   "ar": "أطول جزء في إحليل الذكر هو الجزء القضيبي (حوالي ١٥ سم)"
+  },
+  "bad": {
+   "0": {
+    "en": "The prostatic part is short, inside the prostate.",
+    "ar": "الجزء البروستاتي قصير"
+   },
+   "1": {
+    "en": "The membranous part is the shortest segment.",
+    "ar": "الغشائي أقصر جزء"
+   },
+   "3": {
+    "en": "The question has an answer: the penile part.",
+    "ar": "السؤال ليه إجابة: القضيبي"
+   }
+  }
  }
 }
