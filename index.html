@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v832';
+        var SZ_BUILD = 'camps-v833';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -4165,6 +4165,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   .sz-fb-ta{box-sizing:border-box;width:100%;min-height:82px;resize:vertical;border:1.5px solid #d7e5dd;border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13.5px;line-height:1.7;color:#15352c;background:#fff}
   .sz-fb-ct{box-sizing:border-box;width:100%;margin-top:8px;border:1.5px solid #d7e5dd;border-radius:11px;padding:9px 12px;font-family:inherit;font-size:12.5px;color:#15352c;background:#fff;direction:ltr;text-align:left}
   html[data-sz-theme="dark"] .sz-fb-ct{background:#0b1712;border-color:#24463a;color:#e4f1e9}
+
+  .sz-fb-ct::placeholder,.sz-sug-ct::placeholder,#sz-fbq .szfq-c::placeholder,#sz-fand .szf-ct::placeholder,#sz-eth .sze-c::placeholder{direction:rtl;text-align:right}
   .sz-fb-row{display:flex;align-items:center;gap:8px;margin-top:8px}
   .sz-fb-who{flex:1;font-size:11.5px;color:#4a6572;line-height:1.6}
   .sz-fb-send{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:9px 18px;cursor:pointer}
