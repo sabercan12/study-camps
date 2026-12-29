@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v835';
+        var SZ_BUILD = 'camps-v836';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7041,7 +7041,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     var later = w.querySelector('.szfq-later');
     if (later) later.onclick = function () {
-      try { lss(LATER, '1'); } catch (e) {}
+      try { lss(LATER, String(visits())); } catch (e) {}
       unlock();
     };
     /* البوابة ما تتقفلش بالكيبورد ولا بالرجوع */
@@ -7096,13 +7096,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     visitN = n;
     return n;
   }
-  /* البوابة بتظهر بعد خامس فتح للتطبيق على الجهاز، ومرة واحدة بس بعد كده */
+  /* البوابة بتظهر بعد خامس فتح للتطبيق على الجهاز */
   var SHOWN = 'camps3.fbq.shown.v1';
-  function wasShown() { try { return ls(SHOWN) === '1'; } catch (e) { return false; } }
-  /* «بعدين»: بيقفل المودال من غير ما يبعت حاجة، والقفل نهائي على الجهاز ده */
-  var LATER = 'camps3.fbq.later.v1';
-  function laterDone() { try { return ls(LATER) === '1'; } catch (e) { return false; } }
-  function shouldShow() { return visits() >= 5 && !answered() && !wasShown() && !laterDone(); }
+  /* «بعدين»: بيقفلها مؤقتًا — بترجع تاني بعد استخدامين كمان (الرد المُرسَل هو اللي يقفلها نهائي) */
+  var LATER = 'camps3.fbq.later.v1', LATER_GAP = 2;
+  function laterAt() { try { return parseInt(ls(LATER) || '0', 10) || 0; } catch (e) { return 0; } }
+  function laterBlocked() { var n = laterAt(); return !!n && visits() < n + LATER_GAP; }
+  function shouldShow() { return visits() >= 5 && !answered() && !laterBlocked(); }
 
   function start() {
     flush();
