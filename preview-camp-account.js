@@ -29,39 +29,44 @@
   function devId(){var v='';try{v=localStorage.getItem(DEV)||''}catch(e){}if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(DEV,v)}catch(e){}}return String(v).slice(0,64)}
   function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
   function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){j.__status=r.status;return j})})}
-  /* الأحداث بتتجمع في الذاكرة وتتبعت في طلب واحد كل دقيقة أو لما توصل ١٢ حدث،
-     وأي حدث فاضل بيتبعت بـsendBeacon وقت إغلاق الصفحة. الكتابة على السيرفر
-     بتبقى واحدة لكل نوع عدّاد بدل كتابة لكل حدث. لو أي حاجة فشلت، الصفحة تكمل. */
-  var EVQ=[], EVT=null, EV_MAX=24, EV_MS=240000;
-  /* الطابور محفوظ على الجهاز كمان: لو الصفحة اتقفلت فجأة، الأحداث اللي مجمّعة مش بتضيع */
-  var EVQK='camps3.evq.v1';
+  /* الأحداث بتتجمع على الجهاز طول اليوم، وبتتبعت مرة واحدة ١٠ بالليل بتوقيت الجهاز.
+     لو الصفحة اتقفلت قبل كده، المتجمّع بيتبعت وقت الإغلاق بـsendBeacon.
+     ولو الجهاز ما فتحش ١٠ بالليل، بيتبعت أول ما يفتح في المرة الجاية.
+     الطابور محفوظ على الجهاز، فمش بيضيع مع الريفريش ولا مع إغلاق الصفحة. */
+  var EVQ=[], EVT=null, EV_MS=60000, EV_MAX=200, SYNC_HOUR=22;
+  var EVQK='camps3.evq.v1', EVSYNC='camps3.evsync.v1';
+  function dayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function evqSave(){try{if(EVQ.length)localStorage.setItem(EVQK,JSON.stringify(EVQ));else localStorage.removeItem(EVQK)}catch(e){}}
-  function evqLoad(){try{var a=JSON.parse(localStorage.getItem(EVQK)||'[]');if(a&&a.length){EVQ=a.concat(EVQ);localStorage.removeItem(EVQK)}}catch(e){}}
+  function evqLoad(){try{var a=JSON.parse(localStorage.getItem(EVQK)||'[]');if(a&&a.length)EVQ=a}catch(e){}}
   evqLoad();
+  function syncDue(){try{return new Date().getHours()>=SYNC_HOUR}catch(e){return false}}
+  function oldPending(){try{return EVQ.length>0&&String(EVQ[0].day||'')!==dayStr()}catch(e){return false}}
+  function scheduleFlush(ms){if(!EVT)EVT=setTimeout(function(){flushEvents(false)},ms||EV_MS)}
   function sendEvent(kind,extra){
     try{
-      EVQ.push({kind:kind,extra:extra||{}});
+      EVQ.push({kind:kind,extra:extra||{},day:dayStr()});
       evqSave();
       if(EVQ.length>=EV_MAX) flushEvents(false);
-      else if(!EVT) EVT=setTimeout(function(){flushEvents(false)},EV_MS);
+      else if(syncDue()||oldPending()) scheduleFlush();
     }catch(e){}
   }
   function flushEvents(beacon){
     try{
-      if(!EVT){}else{clearTimeout(EVT);EVT=null;}
+      if(EVT){clearTimeout(EVT);EVT=null;}
       if(!EVQ.length)return;
       var list=EVQ.slice(0);EVQ=[];evqSave();
       var evs=[],i,o,k,hadVisit=false;
       for(i=0;i<list.length;i++){
         if(list[i].kind==='visit')hadVisit=true;
-        o={kind:list[i].kind,device:devId(),device_type:devType(),build:(window.__szBuild||BUILD)};
+        o={kind:list[i].kind,device:devId(),device_type:devType(),build:(window.__szBuild||BUILD),day:(list[i].day||dayStr())};
         var ex=list[i].extra||{};
         for(k in ex)if(Object.prototype.hasOwnProperty.call(ex,k))o[k]=ex[k];
         evs.push(o);
       }
       var body=JSON.stringify({events:evs});
-      var mark=function(){if(hadVisit)markVisited()};
-      var retry=function(){if(hadVisit)retryVisit()};
+      var mark=function(){try{localStorage.setItem(EVSYNC,dayStr())}catch(e){};if(hadVisit)markVisited()};
+      var restore=function(){try{EVQ=list.concat(EVQ);evqSave()}catch(e){}};
+      var retry=function(){restore();if(hadVisit)retryVisit()};
       if(beacon&&navigator.sendBeacon){
         try{var ok=navigator.sendBeacon(AUTH+'/ev/batch',new Blob([body],{type:'application/json'}));if(ok){mark();return;}}catch(e){}
       }
@@ -70,6 +75,8 @@
       else if(p&&p.catch)p.catch(function(){retry()});
     }catch(e){}
   }
+  /* لو فيه حاجة متجمّعة من يوم فات أو الساعة عدّت ١٠، بنحاول نبعتها أول ما التطبيق يفتح */
+  try{setTimeout(function(){try{if(EVQ.length&&(oldPending()||syncDue()))flushEvents(false)}catch(e){}},4000)}catch(e){}
   /* بنستخدمه قبل أي ريفريش تلقائي: الأحداث اللي في الذاكرة تتبعت الأول */
   window.__szFlushEv=function(){try{flushEvents(true)}catch(e){}};
   try{window.addEventListener('pagehide',function(){flushEvents(true)});}catch(e){}
