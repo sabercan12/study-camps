@@ -29,17 +29,22 @@
   function devId(){var v='';try{v=localStorage.getItem(DEV)||''}catch(e){}if(!v){v=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(DEV,v)}catch(e){}}return String(v).slice(0,64)}
   function devType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
   function post(path,body){return fetch(AUTH+path,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){j.__status=r.status;return j})})}
-  /* الأحداث بتتجمع على الجهاز طول اليوم، وبتتبعت مرة واحدة ١٠ بالليل بتوقيت الجهاز.
-     لو الصفحة اتقفلت قبل كده، المتجمّع بيتبعت وقت الإغلاق بطلب keepalive، والطابور ما بيتمسحش غير لما السيرفر يأكد.
-     ولو الجهاز ما فتحش ١٠ بالليل، بيتبعت أول ما يفتح في المرة الجاية.
+  /* الأحداث بتتجمع على الجهاز وبتتبعت في نافذة كل ساعتين (١٢ نافذة في اليوم) —
+     طلب واحد لكل جهاز في النافذة، وبس لو فيه حاجة متجمّعة.
+     لو الصفحة اتقفلت، المتجمّع بيتبعت وقت الإغلاق بطلب keepalive، والطابور ما بيتمسحش غير لما السيرفر يأكد.
+     ولو الجهاز ما فتحش في نافذة، بيتبعت أول ما يفتح في المرة الجاية.
      الطابور محفوظ على الجهاز، فمش بيضيع مع الريفريش ولا مع إغلاق الصفحة. */
-  var EVQ=[], EVT=null, EV_MS=60000, EV_MAX=200, SYNC_HOUR=22;
+  var EVQ=[], EVT=null, EV_MS=60000, EV_MAX=200;
   var EVQK='camps3.evq.v1', EVSYNC='camps3.evsync.v1';
   function dayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function evqSave(){try{if(EVQ.length)localStorage.setItem(EVQK,JSON.stringify(EVQ));else localStorage.removeItem(EVQK)}catch(e){}}
   function evqLoad(){try{var a=JSON.parse(localStorage.getItem(EVQK)||'[]');if(a&&a.length)EVQ=a}catch(e){}}
   evqLoad();
-  function syncDue(){try{return new Date().getHours()>=SYNC_HOUR}catch(e){return false}}
+  function winKey(d){d=d||new Date();var h=d.getHours();if(h%2)h=h-1;return dayStr(d)+'T'+(h<10?'0':'')+h}
+  function lastSent(){try{return localStorage.getItem(EVSYNC)||''}catch(e){return ''}}
+  /* نافذة الساعتين: البعت في الساعات الزوجية بس، والجهاز ما بيبعتش في النافذة أكتر من مرة،
+     وما بيبعتش خالص لو مفيش حاجة متجمّعة */
+  function syncDue(){try{return lastSent()!==winKey() && new Date().getHours()%2===0}catch(e){return false}}
   function oldPending(){try{return EVQ.length>0&&String(EVQ[0].day||'')!==dayStr()}catch(e){return false}}
   function scheduleFlush(ms){if(!EVT)EVT=setTimeout(function(){flushEvents(false)},ms||EV_MS)}
   function sendEvent(kind,extra){
@@ -64,7 +69,7 @@
         evs.push(o);
       }
       var body=JSON.stringify({events:evs});
-      var mark=function(){try{localStorage.setItem(EVSYNC,dayStr())}catch(e){};if(hadVisit)markVisited()};
+      var mark=function(){try{localStorage.setItem(EVSYNC,winKey())}catch(e){};if(hadVisit)markVisited()};
       var restore=function(){try{EVQ=list.concat(EVQ);evqSave()}catch(e){}};
       /* بنشيل الأحداث من الطابور بس لما السيرفر يرد رد مؤكد (2xx).
          مفيش sendBeacon هنا: بيرجع true لمجرد إن الطلب اتصفّ، مش لما السيرفر يستلمه،
@@ -75,8 +80,10 @@
       else if(p&&p.catch)p.catch(function(){retry()});
     }catch(e){}
   }
-  /* لو فيه حاجة متجمّعة من يوم فات أو الساعة عدّت ١٠، بنحاول نبعتها أول ما التطبيق يفتح */
+  /* لو فيه حاجة متجمّعة من يوم فات أو إحنا في نافذة جديدة، بنحاول نبعتها أول ما التطبيق يفتح */
   try{setTimeout(function(){try{if(EVQ.length&&(oldPending()||syncDue()))flushEvents(false)}catch(e){}},4000)}catch(e){}
+  /* والتطبيق مفتوح: كل ٥ دقايق بنبص هل دخلنا نافذة جديدة وفيه حاجة مستنية */
+  try{setInterval(function(){try{if(EVQ.length&&(oldPending()||syncDue()))flushEvents(false)}catch(e){}},300000)}catch(e){}
   /* بنستخدمه قبل أي ريفريش تلقائي: الأحداث اللي في الذاكرة تتبعت الأول */
   /* القفل/تبديل التطبيق: بنبعت اللي متجمّع، بس مش أكتر من مرة كل نص ساعة —
      عشان كل تبديل تطبيق على الموبايل ما يبقاش كتابة. الطابور محفوظ على الجهاز. */
