@@ -4942,5 +4942,225 @@
     "ar": "المرارة في حفرة مش على حد"
    }
   }
+ },
+ "361": {
+  "ok": {
+   "en": "",
+   "ar": "القناتين الكبديتين اليمين والشمال بيتحدوا ويكونوا القناة الكبدية المشتركة"
+  },
+  "bad": {
+   "0": {
+    "en": "The cystic duct comes from the gallbladder, not from the hepatic ducts.",
+    "ar": "القناة الكيسية جاية من المرارة"
+   },
+   "2": {
+    "en": "The pancreatic duct drains the pancreas.",
+    "ar": "قناة البنكرياس بتصرف البنكرياس"
+   },
+   "3": {
+    "en": "The main pancreatic duct is the same pancreatic duct, not formed by the hepatic ducts.",
+    "ar": "قناة البنكرياس الرئيسية مش بتتكون من الكبدية"
+   }
+  }
+ },
+ "362": {
+  "ok": {
+   "en": "",
+   "ar": "القناة الكيسية مع الكبدية المشتركة بيعملوا القناة الصفراوية المشتركة"
+  },
+  "bad": {
+   "0": {
+    "en": "The hepatopancreatic duct is formed later, where the bile duct meets the pancreatic duct.",
+    "ar": "القناة الكبدية البنكرياسية بتتكون بعد كده مع قناة البنكرياس"
+   },
+   "2": {
+    "en": "The right hepatic duct is above, before the union.",
+    "ar": "اليمين فوق قبل الالتقاء"
+   },
+   "3": {
+    "en": "The left hepatic duct is also above the union.",
+    "ar": "الشمال كمان فوق الالتقاء"
+   }
+  }
+ },
+ "364": {
+  "ok": {
+   "en": "",
+   "ar": "القناة الكبدية البنكرياسية (الأمبولا) بتتكون من القناة الصفراوية المشتركة وقناة البنكرياس الرئيسية"
+  },
+  "bad": {
+   "1": {
+    "en": "The cystic duct and hepatic artery do not form it.",
+    "ar": "الكيسية والشريان الكبدي مش بيعملوها"
+   },
+   "2": {
+    "en": "The right and left hepatic ducts form the common hepatic duct, not this one.",
+    "ar": "الكبديتين بيعملوا الكبدية المشتركة"
+   },
+   "3": {
+    "en": "The gallbladder neck and body are parts of the gallbladder.",
+    "ar": "عنق وجسم المرارة أجزاء من المرارة"
+   }
+  }
+ },
+ "365": {
+  "ok": {
+   "en": "",
+   "ar": "البنكرياس أجزاؤه: رأس ورقبة وجسم وذيل"
+  },
+  "bad": {
+   "0": {
+    "en": "Fundus is a part of the stomach or gallbladder, not the pancreas.",
+    "ar": "القاع جزء من المعدة أو المرارة"
+   },
+   "2": {
+    "en": "Antrum belongs to the stomach's pyloric part.",
+    "ar": "الأنتروم من الجزء البوابي للمعدة"
+   },
+   "3": {
+    "en": "Isthmus is not one of the pancreas's parts in the lecture.",
+    "ar": "البرزخ مش من أجزاء البنكرياس"
+   }
+  }
+ },
+ "371": {
+  "ok": {
+   "en": "",
+   "ar": "البنكرياس بيمتد في وسط البطن ورا المعدة"
+  },
+  "bad": {
+   "0": {
+    "en": "The upper right abdomen is the liver's territory.",
+    "ar": "أعلى اليمين دي منطقة الكبد"
+   },
+   "2": {
+    "en": "The lower left quadrant is far below the pancreas.",
+    "ar": "أسفل الشمال بعيد تحت"
+   },
+   "3": {
+    "en": "The pelvic region is the lowest part of the abdomen.",
+    "ar": "الحوض أدنى منطقة"
+   }
+  }
+ },
+ "372": {
+  "ok": {
+   "en": "",
+   "ar": "طول البنكرياس حوالي ١٢-١٥ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "Five to eight is shorter than the lecture's figure.",
+    "ar": "٥-٨ أقل من الرقم"
+   },
+   "2": {
+    "en": "Twenty to twenty-five is much longer than the figure.",
+    "ar": "٢٠-٢٥ أطول بكتير"
+   },
+   "3": {
+    "en": "Thirty centimetres is far longer than the figure.",
+    "ar": "٣٠ سم أطول بكتير"
+   }
+  }
+ },
+ "373": {
+  "ok": {
+   "en": "",
+   "ar": "البنكرياس أربع أجزاء: رأس ورقبة وجسم وذيل"
+  },
+  "bad": {
+   "0": {
+    "en": "Three leaves out one of the four parts.",
+    "ar": "تلاتة ناقصة، فيه أربعة"
+   },
+   "2": {
+    "en": "It is four parts, not five.",
+    "ar": "أربعة مش خمسة"
+   },
+   "3": {
+    "en": "It is four parts, not six.",
+    "ar": "أربعة مش ستة"
+   }
+  }
+ },
+ "374": {
+  "ok": {
+   "en": "",
+   "ar": "رأس البنكرياس جوه انحناء الاثنا عشر على شكل C"
+  },
+  "bad": {
+   "0": {
+    "en": "The tail reaches towards the spleen on the left.",
+    "ar": "الذيل بيروح ناحية الطحال على الشمال"
+   },
+   "1": {
+    "en": "The body lies across the middle.",
+    "ar": "الجسم بيمتد في الوسط"
+   },
+   "2": {
+    "en": "The neck is between the head and the body.",
+    "ar": "الرقبة بين الرأس والجسم"
+   }
+  }
+ },
+ "375": {
+  "ok": {
+   "en": "",
+   "ar": "قناة البنكرياس الرئيسية بتفتح في الاثنا عشر مع القناة الصفراوية المشتركة"
+  },
+  "bad": {
+   "0": {
+    "en": "The cystic duct connects the gallbladder to the bile duct.",
+    "ar": "الكيسية بتوصل المرارة بالقناة الصفراوية"
+   },
+   "1": {
+    "en": "The common hepatic duct is above the union with the pancreatic duct.",
+    "ar": "الكبدية المشتركة فوق نقطة الاتحاد"
+   },
+   "3": {
+    "en": "The right hepatic duct is a branch inside the liver.",
+    "ar": "الكبدية اليمين فرع جوه الكبد"
+   }
+  }
+ },
+ "376": {
+  "ok": {
+   "en": "",
+   "ar": "الأنسولين بيقلل جلوكوز الدم"
+  },
+  "bad": {
+   "0": {
+    "en": "Glucagon raises blood glucose, the opposite effect.",
+    "ar": "الجلوكاجون بيرفع الجلوكوز، عكس التأثير"
+   },
+   "2": {
+    "en": "Somatostatin inhibits release, it is not the glucose-lowering hormone here.",
+    "ar": "السوماتوستاتين بيثبط الإفراز ومش هو اللي بيقلل الجلوكوز"
+   },
+   "3": {
+    "en": "Gastrin is a gastric hormone, not a pancreatic one in this list.",
+    "ar": "الجاسترين هرمون معدي"
+   }
+  }
+ },
+ "377": {
+  "ok": {
+   "en": "",
+   "ar": "الجلوكاجون بيرفع جلوكوز الدم"
+  },
+  "bad": {
+   "0": {
+    "en": "Insulin lowers blood glucose, the opposite effect.",
+    "ar": "الأنسولين بيقلل الجلوكوز، عكس التأثير"
+   },
+   "2": {
+    "en": "Cortisol comes from the adrenal cortex, not the pancreas.",
+    "ar": "الكورتيزول من قشرة الكظرية"
+   },
+   "3": {
+    "en": "Epinephrine comes from the adrenal medulla.",
+    "ar": "الإبينفرين من لب الكظرية"
+   }
+  }
  }
 }
