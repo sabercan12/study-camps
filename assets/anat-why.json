@@ -5882,5 +5882,245 @@
     "ar": "ورا الكعب الداخلي بيمر الظنبوبي الخلفي"
    }
   }
+ },
+ "434": {
+  "ok": {
+   "en": "",
+   "ar": "الشريان المأبضي ورا الركبة في الحفرة المأبضية"
+  },
+  "bad": {
+   "0": {
+    "en": "The front of the knee is not where the popliteal artery runs.",
+    "ar": "قدام الركبة مش مسار المأبضي"
+   },
+   "2": {
+    "en": "The medial side of the leg is below, after the popliteal divides.",
+    "ar": "الجنب الداخلي للساق أبعد بعد التفرع"
+   },
+   "3": {
+    "en": "The dorsum of the foot is supplied by branches of the tibial arteries.",
+    "ar": "ظهر القدم فروعه من الظنبوبي"
+   }
+  }
+ },
+ "435": {
+  "ok": {
+   "en": "",
+   "ar": "المأبضي بيتفرع للظنبوبي الأمامي والخلفي"
+  },
+  "bad": {
+   "1": {
+    "en": "Femoral and profunda femoris are above the knee.",
+    "ar": "الفخذي والعميق بتاعه فوق الركبة"
+   },
+   "2": {
+    "en": "Radial and ulnar are forearm arteries.",
+    "ar": "الكعبري والزند في الساعد"
+   },
+   "3": {
+    "en": "Common and external iliac are in the pelvis.",
+    "ar": "الحرقفي في الحوض"
+   }
+  }
+ },
+ "436": {
+  "ok": {
+   "en": "",
+   "ar": "الشريان الكعبري بيمشي على الجانب الوحشي للساعد"
+  },
+  "bad": {
+   "0": {
+    "en": "The ulnar artery runs on the medial side.",
+    "ar": "الزند على الجانب الإنسي"
+   },
+   "2": {
+    "en": "The brachial artery is above the elbow.",
+    "ar": "العضدي فوق الكوع"
+   },
+   "3": {
+    "en": "The axillary artery is in the axilla.",
+    "ar": "الإبطي في الإبط"
+   }
+  }
+ },
+ "437": {
+  "ok": {
+   "en": "",
+   "ar": "نبض الكعبري بيتحس على الجانب الوحشي للرسغ فوق عظم الكعبرة"
+  },
+  "bad": {
+   "0": {
+    "en": "The medial side is where the ulnar pulse is felt.",
+    "ar": "الجانب الإنسي فيه نبض الزند"
+   },
+   "2": {
+    "en": "The cubital fossa is at the elbow.",
+    "ar": "الحفرة المرفقية عند الكوع"
+   },
+   "3": {
+    "en": "The axilla is the armpit.",
+    "ar": "الإبط تحت الكتف"
+   }
+  }
+ },
+ "438": {
+  "ok": {
+   "en": "",
+   "ar": "الزند بيمشي إنسيًا وبيساهم في القوس الراحي السطحي"
+  },
+  "bad": {
+   "0": {
+    "en": "The lateral side belongs to the radial artery.",
+    "ar": "الجانب الوحشي للكعبري"
+   },
+   "2": {
+    "en": "The axillary continues as the brachial, not the ulnar.",
+    "ar": "الإبطي بيكمل كعضدي مش زند"
+   },
+   "3": {
+    "en": "Anterior and posterior tibial are leg arteries.",
+    "ar": "الظنبوبي في الساق"
+   }
+  }
+ },
+ "439": {
+  "ok": {
+   "en": "",
+   "ar": "العضدي هو امتداد الإبطي"
+  },
+  "bad": {
+   "1": {
+    "en": "The radial artery is a branch lower down in the forearm.",
+    "ar": "الكعبري فرع أبعد في الساعد"
+   },
+   "2": {
+    "en": "The subclavian is above, before the axillary.",
+    "ar": "التحت ترقوة فوق قبل الإبطي"
+   },
+   "3": {
+    "en": "The ulnar is a forearm branch, not the source of the brachial.",
+    "ar": "الزند فرع في الساعد"
+   }
+  }
+ },
+ "440": {
+  "ok": {
+   "en": "",
+   "ar": "الإبطي هو امتداد الشريان تحت الترقوة"
+  },
+  "bad": {
+   "1": {
+    "en": "The brachial comes after the axillary, not before it.",
+    "ar": "العضدي بعد الإبطي مش قبله"
+   },
+   "2": {
+    "en": "The femoral is in the lower limb.",
+    "ar": "الفخذي في الطرف السفلي"
+   },
+   "3": {
+    "en": "The common iliac is in the pelvis.",
+    "ar": "الحرقفي المشترك في الحوض"
+   }
+  }
+ },
+ "446": {
+  "ok": {
+   "en": "",
+   "ar": "السباتي المشترك بيتفرع لسباتي خارجي وداخلي"
+  },
+  "bad": {
+   "1": {
+    "en": "The subclavian is a separate branch, not part of the common carotid's division.",
+    "ar": "تحت الترقوة فرع منفصل"
+   },
+   "2": {
+    "en": "The vertebral artery comes from the subclavian.",
+    "ar": "الفقري من تحت الترقوة"
+   },
+   "3": {
+    "en": "The brachiocephalic gives the right subclavian and right common carotid.",
+    "ar": "الراسي العضدي بيدي تحت الترقوة والسباتي الأيمن"
+   }
+  }
+ },
+ "447": {
+  "ok": {
+   "en": "",
+   "ar": "السباتي الخارجي بيغذي حاجات بره الجمجمة: الوش وفروة الراس وعضلات الرقبة"
+  },
+  "bad": {
+   "0": {
+    "en": "The internal carotid supplies inside the skull.",
+    "ar": "الداخلي بيغذي جوه الجمجمة"
+   },
+   "2": {
+    "en": "The subclavian supplies the upper limb and neck muscles partly, but not the face.",
+    "ar": "تحت الترقوة للطرف العلوي"
+   },
+   "3": {
+    "en": "The vertebral artery goes up through the neck to the brain.",
+    "ar": "الفقري بيطلع للمخ"
+   }
+  }
+ },
+ "448": {
+  "ok": {
+   "en": "",
+   "ar": "السباتي الداخلي بيغذي المخ والعين والغدة النخامية"
+  },
+  "bad": {
+   "0": {
+    "en": "The face and scalp are the external carotid's territory.",
+    "ar": "الوش وفروة الراس للخارجي"
+   },
+   "2": {
+    "en": "The upper limb is supplied by the subclavian's continuation.",
+    "ar": "الطرف العلوي من تحت الترقوة"
+   },
+   "3": {
+    "en": "The thyroid is supplied by thyroid arteries from the external carotid.",
+    "ar": "الغدة الدرقية من فروع الخارجي"
+   }
+  }
+ },
+ "449": {
+  "ok": {
+   "en": "",
+   "ar": "السباتي المشترك الأيمن بيطلع من الجذع الراسي العضدي"
+  },
+  "bad": {
+   "0": {
+    "en": "The arch gives the left common carotid directly, not the right.",
+    "ar": "القوس بيدي الأيسر مباشرة"
+   },
+   "2": {
+    "en": "The left subclavian comes from the arch, not the right carotid.",
+    "ar": "تحت الترقوة الأيسر من القوس"
+   },
+   "3": {
+    "en": "The descending aorta is below the arch.",
+    "ar": "الأورطي النازل تحت القوس"
+   }
+  }
+ },
+ "450": {
+  "ok": {
+   "en": "",
+   "ar": "السباتي المشترك الأيسر بيطلع مباشرة من قوس الأورطي"
+  },
+  "bad": {
+   "0": {
+    "en": "The brachiocephalic trunk gives the right common carotid.",
+    "ar": "الجذع الراسي العضدي بيدي الأيمن"
+   },
+   "2": {
+    "en": "The right subclavian comes from the brachiocephalic trunk.",
+    "ar": "تحت الترقوة الأيمن من الجذع"
+   },
+   "3": {
+    "en": "The descending thoracic aorta is lower down.",
+    "ar": "الأورطي الصدري النازل أقل"
+   }
+  }
  }
 }
