@@ -7482,5 +7482,285 @@
     "ar": "١٠ أزواج مش المذكور"
    }
   }
+ },
+ "555": {
+  "ok": {
+   "en": "",
+   "ar": "عدد الأعصاب القحفية ١٢ زوج"
+  },
+  "bad": {
+   "0": {
+    "en": "31 pairs is the number of spinal nerves.",
+    "ar": "٣١ زوج هي الشوكية"
+   },
+   "2": {
+    "en": "24 pairs is not the stated number.",
+    "ar": "٢٤ زوج مش المذكور"
+   },
+   "3": {
+    "en": "10 pairs is not the stated number.",
+    "ar": "١٠ أزواج مش المذكور"
+   }
+  }
+ },
+ "556": {
+  "ok": {
+   "en": "",
+   "ar": "الجهاز العصبي اللاإرادي بينقسم لسمبثاوي وباراسمبثاوي"
+  },
+  "bad": {
+   "1": {
+    "en": "Brain and spinal cord form the central nervous system.",
+    "ar": "المخ والنخيل الشوكي مركزي"
+   },
+   "2": {
+    "en": "Cerebrum and cerebellum are brain parts.",
+    "ar": "المخ والمخيخ أجزاء دماغية"
+   },
+   "3": {
+    "en": "Cortex and medulla are parts of glands and organs.",
+    "ar": "القشرة والنخاع أجزاء أعضاء"
+   }
+  }
+ },
+ "557": {
+  "ok": {
+   "en": "",
+   "ar": "الدماغ الأمامي بيتكوّن من نصفي الكرة المخية والدماغ البيني"
+  },
+  "bad": {
+   "1": {
+    "en": "Midbrain and cerebellum belong to other divisions.",
+    "ar": "المتوسط والمخيخ تقسيمات تانية"
+   },
+   "2": {
+    "en": "Pons and medulla are hindbrain.",
+    "ar": "الجسر والنخاع المستطيل في المؤخرة"
+   },
+   "3": {
+    "en": "The spinal cord is not part of the forebrain.",
+    "ar": "الحبل الشوكي مش من الأمامي"
+   }
+  }
+ },
+ "558": {
+  "ok": {
+   "en": "",
+   "ar": "الدماغ الخلفي بيتكوّن من الجسر والنخاع المستطيل والمخيخ"
+  },
+  "bad": {
+   "0": {
+    "en": "Cerebral hemispheres and thalamus are forebrain.",
+    "ar": "نصفي الكرة والمهاد أمامي"
+   },
+   "2": {
+    "en": "Midbrain and hypothalamus are not the hindbrain set.",
+    "ar": "المتوسط والوطاء مش الخلفي"
+   },
+   "3": {
+    "en": "Cortex and basal ganglia are inside the hemispheres.",
+    "ar": "القشرة والعقد القاعدية جوه نصفي الكرة"
+   }
+  }
+ },
+ "559": {
+  "ok": {
+   "en": "",
+   "ar": "الدماغ البيني بيشمل المهاد والوطاء"
+  },
+  "bad": {
+   "1": {
+    "en": "Cerebellum and pons are hindbrain.",
+    "ar": "المخيخ والجسر خلفي"
+   },
+   "2": {
+    "en": "Medulla is hindbrain; the corpus callosum connects hemispheres.",
+    "ar": "النخاع خلفي والجسم الثفني رابط"
+   },
+   "3": {
+    "en": "The pituitary is attached below the hypothalamus, and the spinal cord is separate.",
+    "ar": "النخامية تحت الوطاء والحبل منفصل"
+   }
+  }
+ },
+ "560": {
+  "ok": {
+   "en": "",
+   "ar": "جذع الدماغ بيتكوّن من الدماغ المتوسط والجسر والنخاع المستطيل"
+  },
+  "bad": {
+   "0": {
+    "en": "Cerebrum and cerebellum are not the brain stem.",
+    "ar": "المخ والمخيخ مش الجذع"
+   },
+   "2": {
+    "en": "Thalamus and hypothalamus are diencephalon.",
+    "ar": "المهاد والوطاء دمج بيني"
+   },
+   "3": {
+    "en": "Cortex and basal ganglia are in the hemispheres.",
+    "ar": "القشرة والعقد في نصفي الكرة"
+   }
+  }
+ },
+ "566": {
+  "ok": {
+   "en": "",
+   "ar": "نصف الكرة المخية بينقسم لأربع فصوص"
+  },
+  "bad": {
+   "0": {
+    "en": "Two lobes is the left lung's count, not the hemisphere's.",
+    "ar": "فصين للرئة"
+   },
+   "1": {
+    "en": "Three lobes is the right lung's count.",
+    "ar": "تلاتة للرئة اليمين"
+   },
+   "3": {
+    "en": "Five is not the stated number of lobes.",
+    "ar": "خمسة مش المذكور"
+   }
+  }
+ },
+ "567": {
+  "ok": {
+   "en": "",
+   "ar": "الفص الجبهي قدام الشق المركزي"
+  },
+  "bad": {
+   "0": {
+    "en": "Behind the central sulcus is the parietal lobe.",
+    "ar": "ورا الشق الفص الجداري"
+   },
+   "2": {
+    "en": "Below the lateral sulcus is the temporal lobe.",
+    "ar": "تحت الشق الجانبي الفص الصدغي"
+   },
+   "3": {
+    "en": "Posterior to the occipital lobe is nothing; the occipital is at the back.",
+    "ar": "ورا القذالي مفيش"
+   }
+  }
+ },
+ "568": {
+  "ok": {
+   "en": "",
+   "ar": "منطقة الحركة (منطقة ٤) في الفص الجبهي"
+  },
+  "bad": {
+   "0": {
+    "en": "The parietal lobe holds the sensory area 3,1,2.",
+    "ar": "الجداري فيه الحس"
+   },
+   "2": {
+    "en": "The temporal lobe holds the auditory area.",
+    "ar": "الصدغي فيه السمع"
+   },
+   "3": {
+    "en": "The occipital lobe holds the visual area.",
+    "ar": "القذالي فيه البصر"
+   }
+  }
+ },
+ "569": {
+  "ok": {
+   "en": "",
+   "ar": "منطقة بروكا (٤٤) مسؤولة عن الكلام الحركي"
+  },
+  "bad": {
+   "0": {
+    "en": "Vision is in the occipital lobe.",
+    "ar": "البصر في القذالي"
+   },
+   "1": {
+    "en": "Hearing is in the temporal lobe.",
+    "ar": "السمع في الصدغي"
+   },
+   "3": {
+    "en": "Sensation is in the parietal lobe.",
+    "ar": "الحس في الجداري"
+   }
+  }
+ },
+ "570": {
+  "ok": {
+   "en": "",
+   "ar": "منطقة بروكا في النصف الأيسر عند الشخص الأيمن"
+  },
+  "bad": {
+   "0": {
+    "en": "It is typically on the left in right-handed people.",
+    "ar": "بتكون يسار عند الأيمن"
+   },
+   "2": {
+    "en": "It is not equally present in both hemispheres.",
+    "ar": "مش متساوية في الاتنين"
+   },
+   "3": {
+    "en": "The cerebellum is not the site of Broca's area.",
+    "ar": "المخيخ مش مكانها"
+   }
+  }
+ },
+ "571": {
+  "ok": {
+   "en": "",
+   "ar": "الفص الجداري ورا الشق المركزي"
+  },
+  "bad": {
+   "0": {
+    "en": "In front of the central sulcus is the frontal lobe.",
+    "ar": "قدام الشق الفص الجبهي"
+   },
+   "2": {
+    "en": "Below the lateral sulcus is the temporal lobe.",
+    "ar": "تحت الجانبي الصدغي"
+   },
+   "3": {
+    "en": "The occipital lobe is the most posterior lobe itself.",
+    "ar": "القذالي هو الأبعد للخلف"
+   }
+  }
+ },
+ "572": {
+  "ok": {
+   "en": "",
+   "ar": "المنطقة الحسية (٣،١،٢) في الفص الجداري"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal lobe holds the motor area 4.",
+    "ar": "الجبهي فيه الحركي"
+   },
+   "2": {
+    "en": "The temporal lobe holds the auditory area.",
+    "ar": "الصدغي فيه السمع"
+   },
+   "3": {
+    "en": "The occipital lobe holds the visual area.",
+    "ar": "القذالي فيه البصر"
+   }
+  }
+ },
+ "573": {
+  "ok": {
+   "en": "",
+   "ar": "المنطقة السمعية (٤١،٤٢) في الفص الصدغي"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal lobe holds the motor area.",
+    "ar": "الجبهي فيه الحركي"
+   },
+   "1": {
+    "en": "The parietal lobe holds the sensory area.",
+    "ar": "الجداري فيه الحسي"
+   },
+   "3": {
+    "en": "The occipital lobe holds the visual area.",
+    "ar": "القذالي فيه البصر"
+   }
+  }
  }
 }
