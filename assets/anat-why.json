@@ -4722,5 +4722,225 @@
     "ar": "مفيش واحد فيهم متصل بالبنكرياس، الاثنا عشر هو الثابت"
    }
   }
+ },
+ "345": {
+  "ok": {
+   "en": "",
+   "ar": "الأمعاء الغليظة طولها حوالي ١.٥ متر"
+  },
+  "bad": {
+   "1": {
+    "en": "Three metres is longer than the lecture's 1.5 metres.",
+    "ar": "٣ متر أطول من الـ١.٥"
+   },
+   "2": {
+    "en": "Six metres is closer to the small intestine's length.",
+    "ar": "٦ متر أقرب لطول الأمعاء الدقيقة"
+   },
+   "3": {
+    "en": "25 cm is the oesophagus's length, not the large intestine's.",
+    "ar": "٢٥ سم دي طول المريء"
+   }
+  }
+ },
+ "346": {
+  "ok": {
+   "en": "",
+   "ar": "التينات القولونية (تلات شرائط طولية) من صفات الأمعاء الغليظة ومش موجودة في الدقيقة"
+  },
+  "bad": {
+   "0": {
+    "en": "Villi are a small-intestine feature, not a large-intestine one.",
+    "ar": "الزغابات في الأمعاء الدقيقة"
+   },
+   "2": {
+    "en": "Circular folds belong to the small intestine.",
+    "ar": "الثنيات الدائرية في الدقيقة"
+   },
+   "3": {
+    "en": "Plicae circulares are the small intestine's folds.",
+    "ar": "الثنيات الدائرية دي بتاعة الدقيقة"
+   }
+  }
+ },
+ "347": {
+  "ok": {
+   "en": "",
+   "ar": "الزائدة الدودية متصلة بالأعور"
+  },
+  "bad": {
+   "0": {
+    "en": "The sigmoid colon is in the pelvis, far from the appendix.",
+    "ar": "السجمود في الحوض بعيد عن الزائدة"
+   },
+   "1": {
+    "en": "The transverse colon is across the abdomen.",
+    "ar": "القولون المستعرض عبر البطن"
+   },
+   "3": {
+    "en": "The rectum is the last part before the anal canal.",
+    "ar": "المستقيم آخر جزء قبل القناة الشرجية"
+   }
+  }
+ },
+ "348": {
+  "ok": {
+   "en": "",
+   "ar": "الصاعد هو اللي تحت الثنية الكبدية ومتصل بالأعور"
+  },
+  "bad": {
+   "0": {
+    "en": "The descending colon is on the left side.",
+    "ar": "النازل على الشمال"
+   },
+   "2": {
+    "en": "The sigmoid is the pelvic colon, lower down.",
+    "ar": "السجمود في الحوض وأقل"
+   },
+   "3": {
+    "en": "The transverse colon runs across, above the ascending.",
+    "ar": "المستعرض بيمشي عرضيًا فوق الصاعد"
+   }
+  }
+ },
+ "349": {
+  "ok": {
+   "en": "",
+   "ar": "السجمود بيتسمى كمان القولون الحوضي"
+  },
+  "bad": {
+   "1": {
+    "en": "The right colic flexure is the hepatic flexure near the liver.",
+    "ar": "الثنية اليمنى قرب الكبد"
+   },
+   "2": {
+    "en": "The anal canal is the end of the tract.",
+    "ar": "القناة الشرجية نهاية المسار"
+   },
+   "3": {
+    "en": "Caecal pouch refers to the caecum, not the sigmoid.",
+    "ar": "جيب الأعور حاجة تانية"
+   }
+  }
+ },
+ "350": {
+  "ok": {
+   "en": "",
+   "ar": "المستقيم قناة قصيرة متوسعة بتفتح على الشرج"
+  },
+  "bad": {
+   "1": {
+    "en": "The longest part of the large intestine is the colon, not the rectum.",
+    "ar": "أطول جزء هو القولون مش المستقيم"
+   },
+   "2": {
+    "en": "C-shaped and attached to the pancreas describes the duodenum.",
+    "ar": "الشكل C والبنكرياس دي الاثنا عشر"
+   },
+   "3": {
+    "en": "Taeniae coli are absent in the rectum.",
+    "ar": "التينات مش موجودة في المستقيم"
+   }
+  }
+ },
+ "356": {
+  "ok": {
+   "en": "",
+   "ar": "وزن الكبد حوالي ١.٥ كجم"
+  },
+  "bad": {
+   "0": {
+    "en": "Half a kilo is far lighter than the lecture's figure.",
+    "ar": "نص كيلو أقل بكتير"
+   },
+   "2": {
+    "en": "Three kilos is heavier than the figure.",
+    "ar": "٣ كجم أكتر من الرقم"
+   },
+   "3": {
+    "en": "Five kilos is much heavier than the figure.",
+    "ar": "٥ كجم أتقل بكتير"
+   }
+  }
+ },
+ "357": {
+  "ok": {
+   "en": "",
+   "ar": "الكبد في أعلى يمين البطن تحت الحجاب الحاجز"
+  },
+  "bad": {
+   "0": {
+    "en": "The lower abdominal cavity is below, where the intestines lie.",
+    "ar": "أسفل البطن فيه الأمعاء"
+   },
+   "2": {
+    "en": "The left upper quadrant is where the spleen and stomach lie.",
+    "ar": "الربع العلوي الشمال فيه الطحال والمعدة"
+   },
+   "3": {
+    "en": "The pelvic cavity is the lowest part.",
+    "ar": "الحوض أدنى جزء"
+   }
+  }
+ },
+ "358": {
+  "ok": {
+   "en": "",
+   "ar": "الفص الأيمن أكبر من الأيسر"
+  },
+  "bad": {
+   "0": {
+    "en": "The left lobe is the smaller one.",
+    "ar": "الفص الأيسر هو الأصغر"
+   },
+   "2": {
+    "en": "The caudate is a small lobe on the visceral surface.",
+    "ar": "المذيّل فص صغير على السطح السفلي"
+   },
+   "3": {
+    "en": "The quadrate is a small lobe as well.",
+    "ar": "المربع فص صغير كمان"
+   }
+  }
+ },
+ "359": {
+  "ok": {
+   "en": "",
+   "ar": "المرارة بتخزن وتركز الصفراء"
+  },
+  "bad": {
+   "0": {
+    "en": "Bile is produced by the liver, not the gallbladder.",
+    "ar": "الصفراء بيعملها الكبد مش المرارة"
+   },
+   "2": {
+    "en": "Pancreatic juice comes from the pancreas.",
+    "ar": "عصارة البنكرياس من البنكرياس"
+   },
+   "3": {
+    "en": "Blood filtration is the kidney's job.",
+    "ar": "تنقية الدم وظيفة الكلى"
+   }
+  }
+ },
+ "360": {
+  "ok": {
+   "en": "",
+   "ar": "المرارة في حفرة على السطح السفلي (الحشوي) للكبد"
+  },
+  "bad": {
+   "0": {
+    "en": "The diaphragmatic surface is the upper surface, against the diaphragm.",
+    "ar": "السطح الحجابي هو العلوي"
+   },
+   "2": {
+    "en": "It is on the visceral surface, not the posterior surface only.",
+    "ar": "هي على السطح السفلي مش الخلفي بس"
+   },
+   "3": {
+    "en": "The gallbladder is in a fossa, not on a border.",
+    "ar": "المرارة في حفرة مش على حد"
+   }
+  }
  }
 }
