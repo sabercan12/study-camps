@@ -7762,5 +7762,365 @@
     "ar": "القذالي فيه البصر"
    }
   }
+ },
+ "574": {
+  "ok": {
+   "en": "",
+   "ar": "المنطقة البصرية (١٧،١٨،١٩) في الفص القذالي"
+  },
+  "bad": {
+   "0": {
+    "en": "The frontal lobe holds the motor area.",
+    "ar": "الجبهي فيه الحركي"
+   },
+   "1": {
+    "en": "The parietal lobe holds the sensory area.",
+    "ar": "الجداري فيه الحسي"
+   },
+   "2": {
+    "en": "The temporal lobe holds the auditory area.",
+    "ar": "الصدغي فيه السمع"
+   }
+  }
+ },
+ "575": {
+  "ok": {
+   "en": "",
+   "ar": "الفص القذالي ورا الفصين الجداري والصدغي"
+  },
+  "bad": {
+   "0": {
+    "en": "In front of the central sulcus is the frontal lobe.",
+    "ar": "قدام الشق الجبهي"
+   },
+   "1": {
+    "en": "Below the lateral sulcus is the temporal lobe.",
+    "ar": "تحت الجانبي الصدغي"
+   },
+   "3": {
+    "en": "It is at the back of the hemisphere, not beside the frontal lobe.",
+    "ar": "في الخلف مش جانب الجبهي"
+   }
+  }
+ },
+ "581": {
+  "ok": {
+   "en": "",
+   "ar": "تجاويف الجهاز العصبي المركزي هي البطينات والقنوات المركزية"
+  },
+  "bad": {
+   "0": {
+    "en": "It is not ventricles only; the central canals are included.",
+    "ar": "مش بطينات بس"
+   },
+   "1": {
+    "en": "It is not canals only; the ventricles are included.",
+    "ar": "مش قنوات بس"
+   },
+   "3": {
+    "en": "The CNS does have cavities, named in the lecture.",
+    "ar": "في تجاويف مذكورة"
+   }
+  }
+ },
+ "582": {
+  "ok": {
+   "en": "",
+   "ar": "البطينان الجانبيان في نصفي الكرة المخية"
+  },
+  "bad": {
+   "0": {
+    "en": "The hindbrain holds the fourth ventricle.",
+    "ar": "الخلفي فيه البطين الرابع"
+   },
+   "2": {
+    "en": "The spinal cord has a central canal, not lateral ventricles.",
+    "ar": "النخيل فيه قناة مركزية"
+   },
+   "3": {
+    "en": "The midbrain canal is the aqueduct of Sylvius.",
+    "ar": "المتوسط فيه قناة سلفيوس"
+   }
+  }
+ },
+ "583": {
+  "ok": {
+   "en": "",
+   "ar": "البطين الثالث هو تجويف الدماغ البيني"
+  },
+  "bad": {
+   "0": {
+    "en": "The cerebellum belongs to the hindbrain.",
+    "ar": "المخيخ خلفي"
+   },
+   "2": {
+    "en": "The midbrain canal is the aqueduct of Sylvius.",
+    "ar": "المتوسط قناته سلفيوس"
+   },
+   "3": {
+    "en": "The spinal cord has a central canal, not the third ventricle.",
+    "ar": "النخيل قناة مركزية"
+   }
+  }
+ },
+ "584": {
+  "ok": {
+   "en": "",
+   "ar": "البطين الرابع هو تجويف الدماغ الخلفي (الجسر والنخاع والمخيخ)"
+  },
+  "bad": {
+   "0": {
+    "en": "The forebrain holds the lateral ventricles and the third.",
+    "ar": "الأمامي فيه الجانبي والتالت"
+   },
+   "2": {
+    "en": "The midbrain canal is the aqueduct of Sylvius.",
+    "ar": "المتوسط قناته سلفيوس"
+   },
+   "3": {
+    "en": "The spinal cord has a central canal, not the fourth ventricle.",
+    "ar": "النخيل قناة مركزية"
+   }
+  }
+ },
+ "585": {
+  "ok": {
+   "en": "",
+   "ar": "قناة الدماغ المتوسط المركزية اسمها قناة سلفيوس"
+  },
+  "bad": {
+   "1": {
+    "en": "The foramen of Monro connects the lateral ventricle to the third.",
+    "ar": "ثقبة مونرو بتوصل الجانبي بالتالت"
+   },
+   "2": {
+    "en": "The corpus callosum is a white matter bridge between hemispheres.",
+    "ar": "الجسم الثفني رابط بين النصفي"
+   },
+   "3": {
+    "en": "The medial aperture is an opening of the fourth ventricle.",
+    "ar": "الفتحة الأنسية من البطين الرابع"
+   }
+  }
+ },
+ "586": {
+  "ok": {
+   "en": "",
+   "ar": "القناة المركزية للحبل الشوكي بتمتد في النصف السفلي للنخاع المستطيل والحبل الشوكي"
+  },
+  "bad": {
+   "0": {
+    "en": "The upper half of the medulla holds the fourth ventricle.",
+    "ar": "النصف العلوي فيه البطين الرابع"
+   },
+   "2": {
+    "en": "The cerebellum has no central canal of this kind.",
+    "ar": "المخيخ مفيش فيه القناة دي"
+   },
+   "3": {
+    "en": "The hemispheres hold the lateral ventricles.",
+    "ar": "النصفي فيهم الجانبي"
+   }
+  }
+ },
+ "587": {
+  "ok": {
+   "en": "",
+   "ar": "طول الحبل الشوكي حوالي ٤٥ سم"
+  },
+  "bad": {
+   "0": {
+    "en": "30 cm is shorter than the stated length.",
+    "ar": "٣٠ سم أقصر"
+   },
+   "2": {
+    "en": "60 cm is longer than the stated length.",
+    "ar": "٦٠ سم أطول"
+   },
+   "3": {
+    "en": "25 cm is much shorter.",
+    "ar": "٢٥ سم أقصر بكتير"
+   }
+  }
+ },
+ "588": {
+  "ok": {
+   "en": "",
+   "ar": "الحبل الشوكي جوه العمود الفقري"
+  },
+  "bad": {
+   "0": {
+    "en": "The skull contains the brain.",
+    "ar": "الجمجمة فيها المخ"
+   },
+   "2": {
+    "en": "The thoracic cavity holds the lungs and heart.",
+    "ar": "الصدر فيه الرئتين والقلب"
+   },
+   "3": {
+    "en": "The pelvic cavity is lower, in the pelvis.",
+    "ar": "الحوض تحت"
+   }
+  }
+ },
+ "589": {
+  "ok": {
+   "en": "",
+   "ar": "الحبل الشوكي بينقسم لـ ٣١ قطعة"
+  },
+  "bad": {
+   "0": {
+    "en": "24 is not the stated number of segments.",
+    "ar": "٢٤ مش المذكور"
+   },
+   "2": {
+    "en": "12 is the number of cranial nerve pairs.",
+    "ar": "١٢ هي القحفية"
+   },
+   "3": {
+    "en": "10 is not the stated number.",
+    "ar": "١٠ مش المذكور"
+   }
+  }
+ },
+ "590": {
+  "ok": {
+   "en": "",
+   "ar": "كل قطعة من الحبل الشوكي بيدخل منها زوج من الأعصاب الشوكية"
+  },
+  "bad": {
+   "0": {
+    "en": "Cranial nerves come from the brain, not the cord segments.",
+    "ar": "القحفية من الدماغ"
+   },
+   "2": {
+    "en": "It is a pair of spinal nerves, not two sympathetic nerves.",
+    "ar": "زوج شوكي مش عصبين ودّيين"
+   },
+   "3": {
+    "en": "Each segment does give origin to a pair.",
+    "ar": "كل قطعة بتدي زوج"
+   }
+  }
+ },
+ "596": {
+  "ok": {
+   "en": "",
+   "ar": "السحايا هي أغشية تغطية الجهاز العصبي المركزي"
+  },
+  "bad": {
+   "1": {
+    "en": "They are membranes, not muscles.",
+    "ar": "أغشية مش عضلات"
+   },
+   "2": {
+    "en": "They cover the CNS; they are not nerves.",
+    "ar": "بتغطي مش أعصاب"
+   },
+   "3": {
+    "en": "They are coverings, not blood vessels.",
+    "ar": "أغشية مش أوعية"
+   }
+  }
+ },
+ "597": {
+  "ok": {
+   "en": "",
+   "ar": "الترتيب من الداخل للخارج: الأم الحنون ثم العنكبوتية ثم الأم الجافية"
+  },
+  "bad": {
+   "0": {
+    "en": "Dura is the outermost, not the innermost.",
+    "ar": "الجافية هي الخارجية"
+   },
+   "2": {
+    "en": "The arachnoid lies between pia and dura.",
+    "ar": "العنكبوتية بين الحنون والجافية"
+   },
+   "3": {
+    "en": "This is outside to inside, the reverse of the order asked.",
+    "ar": "ده من برا لجوه، عكس المطلوب"
+   }
+  }
+ },
+ "598": {
+  "ok": {
+   "en": "",
+   "ar": "الحيز تحت العنكبوتية بين الأم الحنون والعنكبوتية"
+  },
+  "bad": {
+   "0": {
+    "en": "The dura is outside the arachnoid, so it is not this space.",
+    "ar": "الجافية برا العنكبوتية"
+   },
+   "2": {
+    "en": "Between dura and arachnoid is the subdural space.",
+    "ar": "بين الجافية والعنكبوتية الحيز تحت الجافية"
+   },
+   "3": {
+    "en": "The space described is between meningeal layers, not brain and skull.",
+    "ar": "بين طبقات السحايا مش بين المخ والجمجمة"
+   }
+  }
+ },
+ "599": {
+  "ok": {
+   "en": "",
+   "ar": "الحيز تحت العنكبوتية فيه السائل النخاعي والأوعية الدموية"
+  },
+  "bad": {
+   "1": {
+    "en": "It is not CSF only; it also holds the brain's vessels.",
+    "ar": "مش سائل بس، فيه أوعية"
+   },
+   "2": {
+    "en": "It is not vessels only; CSF fills it.",
+    "ar": "مش أوعية بس، فيه سائل"
+   },
+   "3": {
+    "en": "Nerves do not run in this space.",
+    "ar": "الأعصاب مش في الحيز ده"
+   }
+  }
+ },
+ "600": {
+  "ok": {
+   "en": "",
+   "ar": "السائل النخاعي سائل صافي بيدعم ويحمي المخ والحبل الشوكي"
+  },
+  "bad": {
+   "1": {
+    "en": "It is not a pituitary hormone.",
+    "ar": "مش هرمون نخامي"
+   },
+   "2": {
+    "en": "It is not a blood plasma derivative as described in the lecture.",
+    "ar": "مش مشتق بلازما"
+   },
+   "3": {
+    "en": "It is not a digestive secretion.",
+    "ar": "مش إفراز هضمي"
+   }
+  }
+ },
+ "601": {
+  "ok": {
+   "en": "",
+   "ar": "عدد الأعصاب الشوكية ٣١ زوج"
+  },
+  "bad": {
+   "0": {
+    "en": "12 pairs is the number of cranial nerves.",
+    "ar": "١٢ هي القحفية"
+   },
+   "2": {
+    "en": "24 pairs is not the stated number.",
+    "ar": "٢٤ مش المذكور"
+   },
+   "3": {
+    "en": "10 pairs is not the stated number.",
+    "ar": "١٠ مش المذكور"
+   }
+  }
  }
 }
