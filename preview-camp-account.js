@@ -40,11 +40,12 @@
   function evqSave(){try{if(EVQ.length)localStorage.setItem(EVQK,JSON.stringify(EVQ));else localStorage.removeItem(EVQK)}catch(e){}}
   function evqLoad(){try{var a=JSON.parse(localStorage.getItem(EVQK)||'[]');if(a&&a.length)EVQ=a}catch(e){}}
   evqLoad();
-  function winKey(d){d=d||new Date();var h=d.getHours();if(h%2)h=h-1;return dayStr(d)+'T'+(h<10?'0':'')+h}
+  /* نوافذ الساعتين بتبدأ من لحظة التحديث ده (٣٠ ديسمبر ١:٣٥ بتوقيت القاهرة) مش من الساعات الزوجية،
+     فالنافذة الأولى بتبدأ دلوقتي. كل نافذة ساعتين، والجهاز بيبعت فيها مرة واحدة بس. */
+  var EV_ANCHOR=1798587300000;
+  function winKey(d){d=d||new Date();return 'w'+Math.floor((d.getTime()-EV_ANCHOR)/7200000)}
   function lastSent(){try{return localStorage.getItem(EVSYNC)||''}catch(e){return ''}}
-  /* نافذة الساعتين: البعت في الساعات الزوجية بس، والجهاز ما بيبعتش في النافذة أكتر من مرة،
-     وما بيبعتش خالص لو مفيش حاجة متجمّعة */
-  function syncDue(){try{return lastSent()!==winKey() && new Date().getHours()%2===0}catch(e){return false}}
+  function syncDue(){try{return lastSent()!==winKey()}catch(e){return false}}
   function oldPending(){try{return EVQ.length>0&&String(EVQ[0].day||'')!==dayStr()}catch(e){return false}}
   function scheduleFlush(ms){if(!EVT)EVT=setTimeout(function(){flushEvents(false)},ms||EV_MS)}
   function sendEvent(kind,extra){
