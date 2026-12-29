@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v831';
+        var SZ_BUILD = 'camps-v832';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -4163,6 +4163,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
   .sz-fb-open{margin-top:8px;border:1px solid #9ecdb6;background:#f2fbf6;color:#0f5132;font-family:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer}
   .sz-fb-form{margin-top:8px;direction:rtl;text-align:right}
   .sz-fb-ta{box-sizing:border-box;width:100%;min-height:82px;resize:vertical;border:1.5px solid #d7e5dd;border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13.5px;line-height:1.7;color:#15352c;background:#fff}
+  .sz-fb-ct{box-sizing:border-box;width:100%;margin-top:8px;border:1.5px solid #d7e5dd;border-radius:11px;padding:9px 12px;font-family:inherit;font-size:12.5px;color:#15352c;background:#fff;direction:ltr;text-align:left}
+  html[data-sz-theme="dark"] .sz-fb-ct{background:#0b1712;border-color:#24463a;color:#e4f1e9}
   .sz-fb-row{display:flex;align-items:center;gap:8px;margin-top:8px}
   .sz-fb-who{flex:1;font-size:11.5px;color:#4a6572;line-height:1.6}
   .sz-fb-send{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:9px 18px;cursor:pointer}
@@ -4213,6 +4215,12 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
     ta.setAttribute('maxlength', '800');
     ta.setAttribute('placeholder', 'اكتب اللي في دماغك… ناقص إيه، أو عايز إيه، أو إيه اللي مش شغال.');
     wrap.appendChild(ta);
+    var ct = document.createElement('input');
+    ct.className = 'sz-fb-ct';
+    ct.type = 'text';
+    ct.setAttribute('maxlength', '120');
+    ct.setAttribute('placeholder', 'وسيلة تواصل لو تحب أرد عليك (اختياري)');
+    wrap.appendChild(ct);
     var row = el('div', 'sz-fb-row');
     row.appendChild(el('span', 'sz-fb-who', 'هتتبعت باسم: ' + v.name));
     var send = el('button', 'sz-fb-send', 'ابعت');
@@ -4236,7 +4244,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
       send.disabled = true;
       msg.className = 'sz-fb-msg';
       msg.textContent = '';
-      fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:v.code?String(v.code):undefined,build:BUILD,device_type:device()})})
+      fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:v.code?String(v.code):undefined,contact:String((ct && ct.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120),build:BUILD,device_type:device()})})
       .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
       .then(function(result){var j=result.data;if(j&&j.ok){msg.className='sz-fb-msg is-ok';msg.textContent='وصلت، شكرًا. هقراها بنفسي.';ta.value='';ta.disabled=true;send.style.display='none';lss(DONE,'1');return}busy=false;send.disabled=false;msg.className='sz-fb-msg is-err';msg.textContent=(result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
       .catch(function(){busy=false;send.disabled=false;msg.className='sz-fb-msg is-err';msg.textContent='مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.'});
@@ -6195,6 +6203,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sz-sug-sub{font-size:12px;color:#4a6572;line-height:1.85;margin:0 0 10px}
   .sz-sug-name{box-sizing:border-box;width:100%;border:1.5px solid #d7e5dd;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:#15352c;background:#fff;margin:0 0 8px}
   .sz-sug-ta{box-sizing:border-box;width:100%;min-height:110px;resize:vertical;border:1.5px solid #d7e5dd;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.8;color:#15352c;background:#fff}
+  .sz-sug-ct{box-sizing:border-box;width:100%;margin-top:8px;border:1.5px solid #d7e5dd;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13px;color:#15352c;background:#fff;direction:ltr;text-align:left}
+  html[data-sz-theme="dark"] .sz-sug-ct{background:#0b1712;border-color:#24463a;color:#e4f1e9}
   .sz-sug-row{display:flex;align-items:center;gap:8px;margin-top:10px}
   .sz-sug-who{flex:1;min-width:0;font-size:11.5px;color:#4a6572;line-height:1.6}
   .sz-sug-send{border:0;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:11px 22px;cursor:pointer;min-height:44px}
@@ -6286,6 +6296,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ta.setAttribute('maxlength', '800');
       ta.setAttribute('placeholder', 'اكتب اقتراحك هنا…');
       body.appendChild(ta);
+      var ct = document.createElement('input');
+      ct.className = 'sz-sug-ct';
+      ct.type = 'text';
+      ct.setAttribute('maxlength', '120');
+      ct.setAttribute('placeholder', 'وسيلة تواصل لو تحب أرد عليك (اختياري)');
+      body.appendChild(ct);
       var row = el('div', 'sz-sug-row');
       row.appendChild(el('span', 'sz-sug-who', 'هيتبعت باسم: ' + v.name));
       var send = el('button', 'sz-sug-send', 'ابعت');
@@ -6306,7 +6322,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         send.disabled = true;
         msg.className = 'sz-sug-msg';
         msg.textContent = '';
-        fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:code||undefined,build:BUILD,device_type:device()})})
+        fetch(AUTH + '/idea/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({text:text,device:devId(),name:String(v.name||'').slice(0,40),code:code||undefined,contact:String((ct && ct.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120),build:BUILD,device_type:device()})})
         .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
         .then(function(result){busy=false;send.disabled=false;var j=result.data;if(j&&j.ok){msg.className='sz-sug-msg is-ok';msg.textContent='وصل اقتراحك، شكرًا.';ta.value='';return}msg.className='sz-sug-msg is-err';msg.textContent='حصلت مشكلة في الإرسال، جرّب تاني بعد لحظة.'})
         .catch(function(){busy=false;send.disabled=false;msg.className='sz-sug-msg is-err';msg.textContent='مفيش نت دلوقتي. كلامك لسه مكتوب، جرّب تبعت لما النت يرجع.'});
@@ -6891,6 +6907,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   #sz-fbq .szfq-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
   html[data-sz-theme="dark"] #sz-fbq .szfq-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+  #sz-fbq .szfq-cl{margin:12px 0 0;font-size:11.5px;font-weight:800;color:#0f5132;line-height:1.6}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-cl{color:#bfe6d0}
+  #sz-fbq .szfq-c{margin:7px 0 0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
+    padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit;direction:ltr;text-align:left}
+  html[data-sz-theme="dark"] #sz-fbq .szfq-c{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
   #sz-fbq .szfq-s{margin:12px 0 0;width:100%;border:0;border-radius:12px;background:#0f5132;color:#fff;
     font:inherit;font-weight:800;font-size:14px;padding:12px;cursor:pointer}
   #sz-fbq .szfq-s:disabled{background:#c7d6ce;color:#6b7f76;cursor:not-allowed}
@@ -6936,7 +6957,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function post(p, retry) {
     try {
-      fetch(AUTH + '/fb/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({device:p.d,choice:p.c,comment:String(p.n||'').slice(0,300),build:BUILD,device_type:deviceType()})})
+      fetch(AUTH + '/fb/send', {method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({device:p.d,choice:p.c,comment:String(p.n||'').slice(0,300),contact:String(p.ct||'').slice(0,120),build:BUILD,device_type:deviceType()})})
         .then(function(r){return r.json().catch(function(){return {ok:false,reason:'bad'}}).then(function(j){return {status:r.status,data:j}})})
         .then(function(result){var j=result.data;if(j&&j.ok){ldel(PEND);lss(KEY,JSON.stringify({done:1,c:p.c,n:p.n||'',ts:p.ts}));return}ldel(PEND);ldel(KEY);showFeedbackNotice((result.status===429||j.reason==='ratelimit')?'جرب تاني بعد شوية.':'تعذر إرسال التقييم. حاول تاني بعد شوية.')})
         .catch(function(){if(retry)setTimeout(function(){post(p,true)},20000);else showFeedbackNotice('تعذر إرسال التقييم. حاول تاني بعد شوية.')})
@@ -6970,6 +6991,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<textarea class="szfq-d" rows="2" maxlength="300" placeholder="\u0627\u0643\u062a\u0628 \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c \u062a\u0637\u0648\u064a\u0631\u061f"></textarea>' +
       '</div>' +
       '<input class="szfq-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<div class="szfq-cl">\u0648\u0633\u064a\u0644\u0629 \u062a\u0648\u0627\u0635\u0644 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a \u2014 \u0628\u062a\u0634\u0648\u0641\u0647\u0627 \u0623\u0646\u0627 \u0628\u0633\u060c \u0645\u0634 \u0628\u062a\u062a\u0646\u0634\u0631)</div>' +
+      '<input class="szfq-c" type="text" maxlength="120" placeholder="\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064a\u0644\u060c \u062a\u0644\u064a\u062c\u0631\u0627\u0645\u060c \u0623\u0648 \u0625\u064a\u0645\u064a\u0644 \u2014 \u0644\u0648 \u062a\u062d\u0628 \u0623\u0631\u062f \u0639\u0644\u064a\u0643" />' +
       '<div class="szfq-e"></div>' +
       '<button class="szfq-s" type="button" disabled>\u0625\u0631\u0633\u0627\u0644</button>' +
       '<button class="szfq-later" type="button">\u0628\u0639\u062f\u064a\u0646</button>' +
@@ -6978,6 +7001,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     card = w;
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
     var inp = w.querySelector('.szfq-n');
+    var inpC = w.querySelector('.szfq-c');
     var devW = w.querySelector('.szfq-dw');
     var dev = w.querySelector('.szfq-d');
     var btn = w.querySelector('.szfq-s');
@@ -7008,7 +7032,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     btn.onclick = function () {
       var n = String(needBox() ? dev.value : inp.value || '').trim().slice(0, 300);
       if (!chosen) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f\u0643 \u0627\u0644\u0623\u0648\u0644'; return; }
-      var p = { d: devId(), ts: new Date().toISOString(), c: chosen, n: n };
+      var p = { d: devId(), ts: new Date().toISOString(), c: chosen, n: n, ct: String((inpC && inpC.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120) };
       lss(PEND, JSON.stringify(p));
       unlock();
       post(p, true);
@@ -7498,6 +7522,9 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   #sz-eth .sze-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
   html[data-sz-theme="dark"] #sz-eth .sze-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+  #sz-eth .sze-c{margin:8px 0 0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
+    padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit;direction:ltr;text-align:left}
+  html[data-sz-theme="dark"] #sz-eth .sze-c{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
   #sz-eth .sze-e{margin:8px 0 0;font-size:11.5px;color:#b3261e;min-height:14px}
   html[data-sz-theme="dark"] #sz-eth .sze-e{color:#ff9d94}
   #sz-eth .sze-s{margin:10px 0 0;width:100%;border:0;border-radius:12px;background:#0f5132;color:#fff;
@@ -7570,6 +7597,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       '<div class="sze-row" data-q="2">' + Q2.map(function (t, i) { return '<button class="sze-b" type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
       '<div class="sze-priv">\u0631\u062f\u0651\u0643 \u0628\u064a\u0648\u0635\u0644 \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0639\u0633\u0643\u0631\u060c \u0648\u0645\u0639\u0627\u0647 \u0627\u0633\u0645\u0643 \u0644\u0648 \u062f\u0627\u062e\u0644 \u0628\u0643\u0648\u062f\u060c \u064a\u0639\u0646\u064a \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0631\u062f \u0648\u0645\u064a\u0646 \u0643\u062a\u0628\u0647.</div>' +
       '<input class="sze-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629 \u0639\u0646 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0623\u0648 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<input class="sze-c" type="text" maxlength="120" placeholder="\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064a\u0644\u060c \u062a\u0644\u064a\u062c\u0631\u0627\u0645\u060c \u0623\u0648 \u0625\u064a\u0645\u064a\u0644 \u2014 \u0644\u0648 \u062a\u062d\u0628 \u0623\u0631\u062f \u0639\u0644\u064a\u0643 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
       '<div class="sze-e"></div>' +
       '<button class="sze-s" type="button" disabled>\u0627\u0628\u0639\u062a \u0631\u0623\u064a\u0643</button>' +
       '</div>' +
@@ -7580,6 +7608,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
 
     var chosen1 = '', chosen2 = '';
     var inp = w.querySelector('.sze-n');
+    var inpC = w.querySelector('.sze-c');
     var btn = w.querySelector('.sze-s');
     var err = w.querySelector('.sze-e');
     function refresh() { btn.disabled = !(chosen1 && chosen2); if (chosen1 && chosen2) err.textContent = ''; }
@@ -7607,7 +7636,7 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
       if (cm && cm.length < 5) { err.textContent = '\u0627\u0644\u062a\u0639\u0644\u064a\u0642 \u064a\u0628\u0642\u0649 \u0665 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0633\u064a\u0628\u0647 \u0641\u0627\u0636\u064a.'; return; }
       busy = true; btn.disabled = true; err.textContent = '';
       var m = member();
-      fetch(AUTH + '/ethfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: chosen1, q2: chosen2, comment: cm, build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
+      fetch(AUTH + '/ethfb/send', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devId(), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : undefined, q1: chosen1, q2: chosen2, comment: cm, contact: String((inpC && inpC.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120), build: String(window.SZ_BUILD || window.__szBuild || '').slice(0, 24), device_type: devType() }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
           if (j && j.ok) { lss(DONE, '1'); w.classList.add('is-done'); return; }
