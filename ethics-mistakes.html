@@ -498,6 +498,7 @@ li.pick-btn:hover{border-color:var(--accent)}
         }
       }catch(e){}
       buildFilter();
+      updateHead();   /* بعد ما كل المصادر اتجمعت، الرقم الكبير يساوي عدد اللي في الليستة */
       renderList();
     }).catch(function(){
       document.getElementById('out').innerHTML='';
