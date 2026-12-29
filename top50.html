@@ -316,7 +316,7 @@ li.pick-btn:hover{border-color:var(--accent)}
         var cl=document.getElementById('c-lbl');
         if(cl) cl.textContent='من '+arNum(ITEMS.length)+' سؤال خلصتهم';
         var nt=document.getElementById('note');
-        if(nt) nt.textContent='كل سؤال من '+String(d.bank||'بنك المادة')+' اللي على المنصة، ومعاه شرحه الكامل. المقالي بيظهر لوحده وبعده الإجابة النموذجية وتقييمك لنفسك. كله على الجهاز ده وبيشتغل من غير نت.';
+        if(nt) nt.textContent='كل سؤال من '+String(d.bank||'بنك المادة')+' اللي على المنصة، ومعاه شرحه الكامل.'+(c.ess?' المقالي بيظهر لوحده وبعده الإجابة النموذجية وتقييمك لنفسك.':'')+' كله على الجهاز ده وبيشتغل من غير نت.';
       }catch(e){}
       render();
     }).catch(function(){

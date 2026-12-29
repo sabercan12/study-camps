@@ -162,12 +162,12 @@
         if (qb && qb.subjects) {
           for (var qi = 0; qi < qb.subjects.length; qi++) { if (qb.subjects[qi].id === qid2) { qsubIdx = qi; qsubj = qb.subjects[qi]; break; } }
         }
-        var mcqN = 0;
+        var mcqN = 0, t50HasEss = true;
         if (qsubj && qsubj.q) qsubj.q.forEach(function (q) { if (q.k === 'mcq') mcqN++; });
         var onepageFile = (sub.onepage && sub.onepage.file) ? './' + sub.onepage.file.replace(/^\.\//, '') : '';
         /* الملفات الناقصة بيرجع لها index.html بستاتس 200، فبنحكم على المحتوى مش على الكود */
         Promise.all([
-          fetch('./assets/top50-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && Array.isArray(j.items) && j.items.length); }).catch(function () { return false; }),
+          fetch('./assets/top50-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { if (j && Array.isArray(j.items) && j.items.length) { t50HasEss = j.items.some(function (x) { return x.type === 'ess'; }); return true; } return false; }).catch(function () { return false; }),
           fetch('./assets/pastyear-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.counts && Array.isArray(j.mcq)); }).catch(function () { return false; }),
           fetch('./assets/essay-' + qid2 + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && Array.isArray(j.items) && j.items.length); }).catch(function () { return false; })
         ]).then(function (ok) {
@@ -201,11 +201,17 @@
           blocks.push({ id: 'mist', dur: 'ساعة', title: 'الأخطاء بس',
             sub: 'كل اللي غلطت فيه من البنك وأسئلة المحاضرات، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',
             page: './ethics-mistakes.html?s=' + qid2, pageTitle: 'أخطائي' });
-          blocks.push({ id: 'morn', dur: 'الصبح قبل الامتحان', title: (hasT50 || hasEssay) ? 'المايند ماب مرة أخيرة + المقالي' : 'المايند ماب مرة أخيرة',
-            sub: hasT50 ? 'مرور سريع على الخريطة من غير توقف، وبعدين الأسئلة المقالية: اقرا السؤال واكتب النقط في دماغك.'
-                        : 'مرور سريع على الخريطة من غير توقف، وبعدين نظرة على أهم النقط اللي في صفحة المادة.',
-            page: hasEssay ? ('./essay.html?s=' + qid2) : (hasT50 ? ('./top50.html?s=' + qid2 + '&sec=ess') : mapPage),
-            pageTitle: hasEssay ? 'المايند ماب + المقالي' : (hasT50 ? 'المايند ماب + المقالي' : 'خريطة المادة') });
+          /* المقالي بيظهر في خطوة الصبح بس لو الملف فيه أسئلة مقالية فعلاً.
+             أهم ٥٠ سؤال بقى اختياري كله، فمفيش سبب يودّي على ليستة مقالي فاضية. */
+          var t50Ess = hasT50 && t50HasEss;
+          blocks.push({ id: 'morn', dur: 'الصبح قبل الامتحان', title: hasEssay ? 'المايند ماب مرة أخيرة + المقالي'
+              : (t50Ess ? 'المايند ماب مرة أخيرة + المقالي' : (hasT50 ? 'المايند ماب مرة أخيرة + أهم ٥٠ سؤال' : 'المايند ماب مرة أخيرة')),
+            sub: hasEssay ? 'مرور سريع على الخريطة من غير توقف، وبعدين الأسئلة المقالية: اقرا السؤال واكتب النقط في دماغك.'
+                        : (t50Ess ? 'مرور سريع على الخريطة من غير توقف، وبعدين الأسئلة المقالية: اقرا السؤال واكتب النقط في دماغك.'
+                                  : (hasT50 ? 'مرور سريع على الخريطة من غير توقف، وبعدين راجع أهم ٥٠ سؤال بسرعة من غير ما تفتح الإجابة.'
+                                            : 'مرور سريع على الخريطة من غير توقف، وبعدين نظرة على أهم النقط اللي في صفحة المادة.')),
+            page: hasEssay ? ('./essay.html?s=' + qid2) : (hasT50 ? (t50Ess ? ('./top50.html?s=' + qid2 + '&sec=ess') : ('./top50.html?s=' + qid2)) : mapPage),
+            pageTitle: hasEssay ? 'المايند ماب + المقالي' : (t50Ess ? 'المايند ماب + المقالي' : (hasT50 ? 'المايند ماب + أهم ٥٠ سؤال' : 'خريطة المادة')) });
           cb({
             k: k, subject: subjectName, examISO: examISO,
             start: pick.start, hoursLeft: hoursLeft, inExam: inExam,

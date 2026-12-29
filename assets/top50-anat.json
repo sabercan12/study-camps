@@ -1,1 +1,843 @@
-{"subject": "anat", "eyebrow": "الأناتومي (نظري)", "title": "أهم ٥٠ سؤال — الأناتومي (نظري)", "counts": {"mcq": 0, "tf": 0, "ess": 50}, "lectures": [{"n": 1, "name": "محاضرة 1: الجهاز الهيكلي والعضلي"}, {"n": 2, "name": "محاضرة 2: الجهاز الهضمي"}, {"n": 3, "name": "محاضرة 3: الجهاز الدوري"}, {"n": 4, "name": "محاضرة 4: الجهاز التنفسي"}, {"n": 5, "name": "محاضرة 5: الجهاز البولي"}, {"n": 6, "name": "محاضرة 6: الجهاز التناسلي الأنثوي"}, {"n": 7, "name": "محاضرة 7: الجهاز الصماء"}, {"n": 8, "name": "محاضرة 8: الجهاز العصبي"}], "bank": "بنك الأناتومي", "items": [{"n": 1, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Define the anatomical position and name the anatomical planes.", "ans": "· Standing erect · eyes looking forwards · upper limbs hanging by the sides · palms facing forwards · thumbs directed laterally · Median (sagittal) · paramedian · coronal (frontal) · horizontal (transverse)"}, {"n": 2, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Give the opposite of: anterior, superior, medial, proximal, superficial, internal.", "ans": "· Anterior (ventral) — posterior (dorsal) · superior (cranial) — inferior (caudal) · medial — lateral · Proximal — distal · superficial — deep · internal (inner) — external (outer) · median — no opposite"}, {"n": 3, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Enumerate the functions of the skeleton.", "ans": "· Shape and central axis · protection of vital organs · surface for muscle attachment · joint formation · Weight transmission and support · blood cell formation in bone marrow · calcium salt storage"}, {"n": 4, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Classify bones according to shape, with one example of each.", "ans": "· Long — femur, humerus · short — carpal, tarsal bones · flat — skull roof, scapula · Pneumatic — maxillary, frontal sinuses · irregular — vertebrae · sesamoid — patella"}, {"n": 5, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Mention the three types of cartilage and two sites of each.", "ans": "· Hyaline — articular cartilage, epiphyseal plates, costal cartilages, tracheal rings · White fibrocartilage — intervertebral discs, symphysis pubis · Yellow elastic fibrocartilage — auricle of the ear, epiglottis, Eustachian tube"}, {"n": 6, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Describe the thoracic cage: boundaries, parts of the sternum, classification of", "ans": "ribs. · Anterior — sternum · posterior — 12 thoracic vertebrae · lateral — 12 pairs of ribs + costal cartilages · Thoracic inlet above · thoracic outlet below, closed by the diaphragm · Sternum — manubrium, body, xiphoid process · sternal angle = manubrium + body · 12 pairs · true 7 · false 5 · floating 11 and 12"}, {"n": 7, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Mention the sutures of the skull and the two fontanelles with their ossification", "ans": "times. · Sagittal — between the two parietal bones · coronal — frontal + parietal · lambdoid — occipital + parietal · Bregma = anterior fontanelle — 18 months · lambda = posterior fontanelle — 3 months"}, {"n": 8, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Which bones meet at the pterion, and why is it important?", "ans": "· Parietal · frontal · sphenoid · part of the temporal bone · Thin area · anterior division of the middle meningeal artery · trephine operations"}, {"n": 9, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Give the number of vertebrae in each region and the length of the vertebral", "ans": "column. · 7 cervical · 12 thoracic · 5 lumbar · 5 sacral — fused into the sacrum · 3 ± 1 coccygeal — coccyx · 70 cm in the male · 65 cm in the female · vertebrae about three quarters · discs about one quarter · Primary curvature — fetal, C-shaped · cervical convexity 3–4 months · lumbar convexity 12–18 months"}, {"n": 10, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Classify joints and enumerate the components of a synovial joint.", "ans": "· Fibrous — fixed — sutures, gomphosis · Cartilaginous — primary synchondrosis, hyaline plate, immobile · secondary symphysis, white fibrocartilage, slightly mobile · Synovial — freely mobile · Fibrous capsule · articular cartilage · joint cavity · synovial membrane · synovial fluid · ligaments"}, {"n": 11, "type": "ess", "lec": 1, "lecName": "محاضرة 1: الجهاز الهيكلي والعضلي", "t": "Mention the openings of the diaphragm and the vertebral level of each.", "ans": "· Aortic — T12 — midline · oesophageal — T10 — 1 inch left of the midline · vena caval — T8 — 1 inch right of the midline · Dome-shaped · right cupola higher — liver · phrenic nerve"}, {"n": 12, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Enumerate the parts of the digestive system in order.", "ans": "· Mouth cavity and salivary glands · pharynx · oesophagus · stomach · Small intestine · large intestine · liver and biliary system · pancreas"}, {"n": 13, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Describe the dorsal surface of the tongue.", "ans": "· V-shaped sulcus terminalis · anterior 2/3 oral part — rough — lingual papillae · posterior 1/3 pharyngeal part — smooth — lingual tonsil · Ventral surface — frenulum linguae · Functions — mastication, speech, taste, swallowing"}, {"n": 14, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Give the number of deciduous and permanent teeth and the formula of one half", "ans": "of a permanent jaw. · Deciduous 20 — 10 upper + 10 lower · permanent 32 — 16 upper + 16 lower · Half jaw — 2 incisors + 1 canine + 2 premolars + 3 molars"}, {"n": 15, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Name the three salivary glands and where each duct opens.", "ans": "· Parotid — largest — duct opens in the vestibule opposite the upper second molar · Submandibular — duct opens in the floor of the mouth at the sublingual papilla · Sublingual — smallest — 12–15 ducts open in the sublingual fold"}, {"n": 16, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Describe the stomach: ends, curvatures, and parts.", "ans": "· Most dilated part · J-shaped when empty · cardiac end · pyloric end · Lesser curvature — right border · greater curvature — left border · Cardiac part — fundus + body · pyloric part — antrum + canal about 1 inch + pylorus with pyloric sphincter"}, {"n": 17, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Give the parts and length of the small intestine and where the hepatopancreatic", "ans": "duct opens. · Duodenum — shortest and widest, C-shaped · jejunum — proximal 2/5 · ileum — distal 3/5 · jejunum + ileum about 6 m, on the mesentery · Right + left hepatic ducts → common hepatic duct · cystic duct + common hepatic duct → bile duct · bile duct + pancreatic duct → hepatopancreatic duct · Opens at the posteromedial surface of the 2nd part of the duodenum"}, {"n": 18, "type": "ess", "lec": 2, "lecName": "محاضرة 2: الجهاز الهضمي", "t": "Give the length of the large intestine, its three features, and its parts in order.", "ans": "· About 1.5 m · taeniae coli — 3 longitudinal bands · appendices epiploicae · sacculations · absent in the appendix and rectum · Caecum · appendix · ascending colon · right flexure · transverse colon · left flexure · descending colon · sigmoid · rectum · anal canal"}, {"n": 19, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Mention the position of the heart and what each chamber receives and pumps.", "ans": "· Behind the sternum and costal cartilages · 2nd to 6th ribs · two thirds left, one third right of the median plane · Right atrium — SVC + IVC, deoxygenated → tricuspid → right ventricle · Right ventricle → pulmonary valve → pulmonary artery · Left atrium — 4 pulmonary veins, oxygenated → mitral → left ventricle · Left ventricle → aortic valve → aorta"}, {"n": 20, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Name the heart valves and the side of each.", "ans": "· Right — tricuspid + pulmonary · left — mitral + aortic · Atrioventricular — atrium → ventricle · pulmonary and aortic — ventricle → artery · Regurgitation — valve not closing well"}, {"n": 21, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Give the path of blood through the heart in order.", "ans": "· Left ventricle → aortic valve → aorta → body → SVC + IVC → right atrium → tricuspid valve → right ventricle · Right ventricle → pulmonary valve → pulmonary trunk → two pulmonary arteries → lungs → 4 pulmonary veins → left atrium → mitral valve → left ventricle"}, {"n": 22, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Name the types of circulation with the start and end of each.", "ans": "· Systemic — left ventricle → aorta → tissues → venae cavae → right atrium → right ventricle · Pulmonary — right ventricle → pulmonary artery → lungs → 4 pulmonary veins → left atrium → left ventricle · Portal — stomach, spleen, pancreas, intestine → portal vein → liver sinusoids → hepatic veins → IVC"}, {"n": 23, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Give the parts of the aorta and the branches of its arch.", "ans": "· Ascending — two coronary arteries · arch — brachiocephalic, left common carotid, left subclavian · descending — continues as the abdominal aorta · Brachiocephalic → right subclavian + right common carotid"}, {"n": 24, "type": "ess", "lec": 3, "lecName": "محاضرة 3: الجهاز الدوري", "t": "Give the conducting system of the heart in order.", "ans": "· S.A node — pacemaker — upper wall of the right atrium near the SVC opening · A.V node — lower interatrial septum · A.V bundle of His — right and left branches · Purkinje fibres · ventricular muscle"}, {"n": 25, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Give the pathway of air from the nose to the lungs.", "ans": "· Nose · pharynx · larynx · trachea · two bronchi · lungs"}, {"n": 26, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Describe the nasal cavity: conchae, meatuses, posterior opening.", "ans": "· Two cavities separated by the nasal septum · anterior opening — nostril · posterior opening — choana → nasopharynx · 3 nasal conchae on the lateral wall · nasal meatuses between them"}, {"n": 27, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Name the paranasal sinuses, the largest one, and their functions.", "ans": "· Frontal · maxillary — largest · sphenoidal · ethmoidal — 3 groups · Reduce skull weight · voice resonance · air cushions for the brain, eyes and pituitary"}, {"n": 28, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Mention the number of laryngeal cartilages, the extent of the larynx, and its", "ans": "contents. · 9 cartilages — 3 single: thyroid, cricoid, epiglottis + 3 paired · Root of the tongue → C6 · vocal cords · Air passage · voice production · reflex expulsion of foreign bodies"}, {"n": 29, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Give the length of the trachea, its cartilages, and the level of bifurcation.", "ans": "· 10 cm · 16–20 cartilages, C-shaped · upper half in the neck, lower half in the thorax · Ends at the sternal angle — lower border of T4 · two bronchi"}, {"n": 30, "type": "ess", "lec": 4, "lecName": "محاضرة 4: الجهاز التنفسي", "t": "Compare the right and left lungs.", "ans": "· Right — short and wide · 3 lobes · 2 fissures, oblique + horizontal · 10 segments · 625 g · Left — long and narrow · 2 lobes · 1 oblique fissure · 8 segments · 565 g · cardiac notch"}, {"n": 31, "type": "ess", "lec": 5, "lecName": "محاضرة 5: الجهاز البولي", "t": "Enumerate the parts of the urinary system and give the position and size of the", "ans": "kidney. · 2 kidneys · 2 ureters · urinary bladder · urethra · Posterior abdominal wall · 12th rib → L3 · 3 × 6 × 12 cm · bean-shaped · 2 ends · 2 margins — lateral convex, medial concave · 2 surfaces"}, {"n": 32, "type": "ess", "lec": 5, "lecName": "محاضرة 5: الجهاز البولي", "t": "Mention what enters and leaves the renal hilum.", "ans": "· Renal artery enters · renal vein leaves · ureter leaves"}, {"n": 33, "type": "ess", "lec": 5, "lecName": "محاضرة 5: الجهاز البولي", "t": "Give the length of the ureter, its four constriction sites, and the shape and site", "ans": "of the empty bladder. · 25 cm muscular tube · renal hilum → bladder · 4 constrictions — at the beginning, two in the middle, at the end inside the bladder wall · Bladder — reservoir for urine · empty bladder pyramidal · pelvic cavity, behind the symphysis pubis"}, {"n": 34, "type": "ess", "lec": 5, "lecName": "محاضرة 5: الجهاز البولي", "t": "Compare the male and female urethra and give the parts of the male urethra.", "ans": "· Female — 4 cm, short and wide, anterior vaginal wall · Male — 20 cm · prostatic 3 cm — widest · membranous 2 cm — narrowest · penile 15 cm — longest"}, {"n": 35, "type": "ess", "lec": 6, "lecName": "محاضرة 6: الجهاز التناسلي الأنثوي", "t": "Mention the parts of the female genital system, the size of the ovary, and its", "ans": "hormones. · 2 ovaries · 2 uterine tubes · uterus · vagina · vulva · Ovary 1 × 2 × 3 cm · oval, almond-shaped · ligament of ovary to the lateral border of the uterus · Ova · oestrogen · progesterone"}, {"n": 36, "type": "ess", "lec": 6, "lecName": "محاضرة 6: الجهاز التناسلي الأنثوي", "t": "Give the length of the uterine tube, its lateral end, and the site of fertilization.", "ans": "· 10 cm · opens at the upper lateral part of the uterine cavity · Infundibulum with fimbriae around the ovary · fertilization in the lateral third of the tube"}, {"n": 37, "type": "ess", "lec": 6, "lecName": "محاضرة 6: الجهاز التناسلي الأنثوي", "t": "Describe the uterus: shape, size, parts, layers.", "ans": "· Hollow, pear-shaped, thick muscular wall · 1 × 2 × 3 inch · Fundus — above the tubes · body — below the tubes · cervix — narrow lower part into the vagina · Perimetrium · myometrium · endometrium"}, {"n": 38, "type": "ess", "lec": 6, "lecName": "محاضرة 6: الجهاز التناسلي الأنثوي", "t": "Give the length of the vaginal walls and the functions of the vagina.", "ans": "· Anterior wall 7.5–8 cm · posterior wall 9–10 cm · muscular tube, vulva → uterus · Menstrual blood passage · birth canal · coitus"}, {"n": 39, "type": "ess", "lec": 7, "lecName": "محاضرة 7: الجهاز الصماء", "t": "Define endocrine glands and mention how their hormones reach their targets.", "ans": "· Ductless glands · hormones secreted directly into the bloodstream · regulate physiological processes · target organs distant from the gland"}, {"n": 40, "type": "ess", "lec": 7, "lecName": "محاضرة 7: الجهاز الصماء", "t": "Mention the weight and site of the pituitary gland and its hormones.", "ans": "· About 0.5 g · special fossa at the base of the skull, under the brain · master gland · TSH · ACTH · prolactin · growth hormone"}, {"n": 41, "type": "ess", "lec": 7, "lecName": "محاضرة 7: الجهاز الصماء", "t": "Describe the thyroid and parathyroid glands.", "ans": "· Thyroid — butterfly-shaped · front of the lower larynx and upper trachea · 2 pyramidal lobes + isthmus · moves with the larynx on swallowing · thyroxine · Parathyroid — 4 small yellowish glands · posterior surface of the thyroid · PTH · calcium and phosphorus metabolism"}, {"n": 42, "type": "ess", "lec": 7, "lecName": "محاضرة 7: الجهاز الصماء", "t": "Mention the parts of the adrenal gland and the hormones of each.", "ans": "· Upper pole of each kidney · cortex + medulla · Cortex — cortisone + aldosterone · medulla — adrenaline + noradrenaline"}, {"n": 43, "type": "ess", "lec": 7, "lecName": "محاضرة 7: الجهاز الصماء", "t": "Why is the pancreas a mixed gland, and what is its endocrine part?", "ans": "· Endocrine + exocrine · islets of Langerhans · insulin + glucagon · blood glucose regulation · Pancreatic juice → pancreatic duct → duodenum"}, {"n": 44, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Enumerate the divisions of the nervous system with the number of spinal and", "ans": "cranial nerves. · CNS — brain + spinal cord · PNS — 31 pairs of spinal nerves + 12 pairs of cranial nerves · Autonomic — sympathetic + parasympathetic"}, {"n": 45, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Mention the parts of the brain and the parts of the brainstem.", "ans": "· Forebrain — 2 cerebral hemispheres + diencephalon, 5 parts, thalamus and hypothalamus · Midbrain · hindbrain — pons + medulla oblongata + cerebellum · Brainstem — midbrain + pons + medulla oblongata, without the cerebellum"}, {"n": 46, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Name the lobes of the cerebral hemisphere with the functional areas and their", "ans": "numbers. · Frontal — motor area 4, Broca's area 44 — in front of the central sulcus · Parietal — sensory area 3, 1, 2 — behind the central sulcus · Temporal — auditory area 41, 42 — below the lateral sulcus · Occipital — visual area 17, 18, 19"}, {"n": 47, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Name the ventricles of the brain and the narrow canals.", "ans": "· 2 lateral ventricles · third ventricle — diencephalon · fourth ventricle — hindbrain · Aqueduct of Sylvius — midbrain · central canal — spinal cord and lower half of the medulla"}, {"n": 48, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Give the length of the spinal cord and the number of its segments in each", "ans": "region. · About 45 cm · inside the vertebral column · 31 segments · 8 cervical · 12 thoracic · 5 lumbar · 5 sacral · 1 coccygeal · Each segment gives one pair of spinal nerves"}, {"n": 49, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Give the order of the meninges and the contents of the subarachnoid space.", "ans": "· Inside → outside — pia mater, arachnoid mater, dura mater · Subarachnoid space between the pia and the arachnoid · CSF + cerebral blood vessels"}, {"n": 50, "type": "ess", "lec": 8, "lecName": "محاضرة 8: الجهاز العصبي", "t": "Name the twelve cranial nerves with the main function of each.", "ans": "· I olfactory — smell · II optic — vision · III oculomotor — all eye muscles except two · IV trochlear — superior oblique · V trigeminal — sensation of the face + muscles of mastication · VI abducent — lateral rectus · VII facial — muscles of the face + taste of the anterior 2/3 of the tongue · VIII vestibulocochlear — hearing and equilibrium · IX glossopharyngeal — taste of the posterior 1/3 of the tongue · X vagus — larynx and palate muscles + parasympathetic to heart, lungs, gut · XI accessory — sternomastoid + trapezius · XII hypoglossal — muscles of the tongue CREDITS حقوق فكرية المحتوى ده معمول بواسطة جروب  Nursing NVUعلى الواتساب ،وقناة التسجيلات الصوتية على التليجرام ،وتطبيق المعسكرات  ،Study-campsوجروب  Study Zoneعلى التليجرام."}]}
+{
+ "subject": "anat",
+ "title": "أهم ٥٠ سؤال — الأناتومي (نظري)",
+ "eyebrow": "الأناتومي (نظري)",
+ "bank": "بنك الأناتومي",
+ "counts": {
+  "mcq": 50,
+  "tf": 0,
+  "ess": 0
+ },
+ "lectures": [
+  {
+   "n": 1,
+   "name": "الجهاز الهيكلي والعضلي"
+  },
+  {
+   "n": 2,
+   "name": "الجهاز الهضمي"
+  },
+  {
+   "n": 3,
+   "name": "الجهاز الدوري"
+  },
+  {
+   "n": 4,
+   "name": "الجهاز التنفسي"
+  },
+  {
+   "n": 5,
+   "name": "الجهاز البولي"
+  },
+  {
+   "n": 6,
+   "name": "الجهاز الصماء"
+  },
+  {
+   "n": 7,
+   "name": "الجهاز العصبي"
+  }
+ ],
+ "items": [
+  {
+   "n": 1,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 1,
+   "t": "Which of the following is an example of a long bone?",
+   "o": [
+    "Vertebra",
+    "Femur",
+    "Patella",
+    "Maxilla"
+   ],
+   "a": 1,
+   "why": "Femur is given as the example of a long bone, with humerus. p11"
+  },
+  {
+   "n": 2,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 9,
+   "t": "Which bone type is represented by the vertebrae?",
+   "o": [
+    "Long bone",
+    "Flat bone",
+    "Irregular bone",
+    "Sesamoid bone"
+   ],
+   "a": 2,
+   "why": "Irregular bones have projecting processes; the example given is vertebrae. p12"
+  },
+  {
+   "n": 3,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 18,
+   "t": "Which of the following bones belongs to the axial skeleton?",
+   "o": [
+    "Scapula",
+    "Radius",
+    "Hyoid bone",
+    "Fibula"
+   ],
+   "a": 2,
+   "why": "The hyoid bone is listed in the axial skeleton. p10"
+  },
+  {
+   "n": 4,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 26,
+   "t": "Where is hyaline cartilage found?",
+   "o": [
+    "Intervertebral discs",
+    "Epiphyseal plates of long bones",
+    "Auricle of ear",
+    "Symphysis pubis"
+   ],
+   "a": 1,
+   "why": "Hyaline cartilage is found in epiphyseal plates of long bones in children. p9"
+  },
+  {
+   "n": 5,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 35,
+   "t": "Superficial fascia acts as a thermal insulator due to the presence of:",
+   "o": [
+    "Collagen",
+    "Fat",
+    "Sweat glands",
+    "Elastic fibers"
+   ],
+   "a": 1,
+   "why": "The fat in superficial fascia acts as a thermal insulator preventing heat loss. p7"
+  },
+  {
+   "n": 6,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 43,
+   "t": "Epidermal ridges are found on:",
+   "o": [
+    "Face and scalp",
+    "Palmar aspect of hands and feet",
+    "Back and chest",
+    "Neck and abdomen"
+   ],
+   "a": 1,
+   "why": "Epidermal ridges are seen on the palmar aspect of hands and feet. p6"
+  },
+  {
+   "n": 7,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 51,
+   "t": "Superior means:",
+   "o": [
+    "Nearer to the lower end of the body",
+    "Nearer to the upper end of the body",
+    "Away from the median plane",
+    "Inside the organ"
+   ],
+   "a": 1,
+   "why": "Superior (upper or cranial) means nearer to the upper end of the body. p5"
+  },
+  {
+   "n": 8,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 60,
+   "t": "The coronal (frontal) plane divides the body into:",
+   "o": [
+    "Upper and lower parts",
+    "Right and left halves",
+    "Anterior and posterior parts",
+    "Internal and external parts"
+   ],
+   "a": 2,
+   "why": "The coronal (frontal) plane divides the body into anterior and posterior parts. p3"
+  },
+  {
+   "n": 9,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 68,
+   "t": "Which cavity contains the lungs, pleura, pericardium, and heart?",
+   "o": [
+    "Thoracic cavity",
+    "Abdominal cavity",
+    "Pelvic cavity",
+    "Cranial cavity"
+   ],
+   "a": 0,
+   "why": "The thoracic cavity contains the lungs, pleura, pericardium, heart and major vessels. p24"
+  },
+  {
+   "n": 10,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 82,
+   "t": "How many ribs are classified as false ribs?",
+   "o": [
+    "3",
+    "5",
+    "7",
+    "2"
+   ],
+   "a": 1,
+   "why": "The lower 5 ribs are the false ribs. p25"
+  },
+  {
+   "n": 11,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 95,
+   "t": "The coronal suture connects:",
+   "o": [
+    "Frontal and occipital bones",
+    "Frontal and parietal bones",
+    "Parietal and occipital bones",
+    "Temporal and parietal bones"
+   ],
+   "a": 1,
+   "why": "The coronal suture lies between the frontal bone and the two parietal bones. p26"
+  },
+  {
+   "n": 12,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 108,
+   "t": "The zygomatic arch is part of the:",
+   "o": [
+    "Frontal bone",
+    "Temporal bone",
+    "Occipital bone",
+    "Parietal bone"
+   ],
+   "a": 1,
+   "why": "The zygomatic arch is listed among the features of the temporal bone. p29"
+  },
+  {
+   "n": 13,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 124,
+   "t": "Which curve is found in the chest region?",
+   "o": [
+    "Cervical curve",
+    "Thoracic curve",
+    "Lumbar curve",
+    "Sacral curve"
+   ],
+   "a": 1,
+   "why": "The chest part of the column is the thoracic region (12 thoracic vertebrae). p32"
+  },
+  {
+   "n": 14,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 132,
+   "t": "The primary curvature of the vertebral column is:",
+   "o": [
+    "C-shaped, concavity anterior",
+    "S-shaped, concavity posterior",
+    "Convex anterior",
+    "Convex posterior"
+   ],
+   "a": 0,
+   "why": "The primary curvature is C-shaped with an anterior concavity, from the fetal position. p32"
+  },
+  {
+   "n": 15,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 146,
+   "t": "Gomphosis is found in:",
+   "o": [
+    "Skull sutures",
+    "Teeth and alveolar bone",
+    "Vertebral column",
+    "Shoulder joint"
+   ],
+   "a": 1,
+   "why": "Gomphosis is the fibrous joint in the teeth. p36"
+  },
+  {
+   "n": 16,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 162,
+   "t": "In secondary cartilaginous joints, the bones are separated by:",
+   "o": [
+    "Hyaline cartilage only",
+    "White fibrocartilage discs",
+    "Elastic cartilage",
+    "Ligaments"
+   ],
+   "a": 1,
+   "why": "The bones are separated by discs of white fibrocartilage. p37"
+  },
+  {
+   "n": 17,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 176,
+   "t": "The joint cavity contains:",
+   "o": [
+    "Blood",
+    "Synovial fluid",
+    "Ligaments",
+    "Nerve endings"
+   ],
+   "a": 1,
+   "why": "The joint cavity contains a small amount of synovial fluid. p38"
+  },
+  {
+   "n": 18,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 189,
+   "t": "An example of a joint containing an articular disc is:",
+   "o": [
+    "Knee joint",
+    "Shoulder joint",
+    "Temporomandibular joint",
+    "Hip joint"
+   ],
+   "a": 2,
+   "why": "The example given for an articular disc is the temporomandibular joint. p39"
+  },
+  {
+   "n": 19,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 203,
+   "t": "Lateral rotation of the shoulder joint moves the limb:",
+   "o": [
+    "Toward the midline",
+    "Away from the midline",
+    "Forward",
+    "Backward"
+   ],
+   "a": 1,
+   "why": "Lateral means away from the midline. p46"
+  },
+  {
+   "n": 20,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 218,
+   "t": "Inversion of the foot directs the sole:",
+   "o": [
+    "Outwards",
+    "Inwards",
+    "Upwards",
+    "Downwards"
+   ],
+   "a": 1,
+   "why": "In inversion the sole of the foot is directed inwards. p46"
+  },
+  {
+   "n": 21,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 233,
+   "t": "Skeletal muscle contraction is:",
+   "o": [
+    "Voluntary",
+    "Involuntary",
+    "Automatic",
+    "Reflex only"
+   ],
+   "a": 0,
+   "why": "Skeletal muscle contraction is voluntary. p47"
+  },
+  {
+   "n": 22,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 247,
+   "t": "At which vertebral level is the aortic opening of the diaphragm located?",
+   "o": [
+    "T8",
+    "T10",
+    "T12",
+    "L1"
+   ],
+   "a": 2,
+   "why": "The aortic opening lies opposite T12. p55"
+  },
+  {
+   "n": 23,
+   "type": "mcq",
+   "lec": 1,
+   "lecName": "الجهاز الهيكلي والعضلي",
+   "src": 255,
+   "t": "The right dome of the diaphragm is higher than the left mainly because of:",
+   "o": [
+    "The presence of the heart",
+    "The presence of the liver",
+    "The position of the spleen",
+    "The attachment to the sternum"
+   ],
+   "a": 1,
+   "why": "The right cupola is higher because of the liver. p55"
+  },
+  {
+   "n": 24,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 266,
+   "t": "The mouth cavity is divided into how many main parts?",
+   "o": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "a": 1,
+   "why": "Two parts: vestibule and mouth cavity proper. p59"
+  },
+  {
+   "n": 25,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 275,
+   "t": "The dorsum of the tongue is visible in diagrams of the:",
+   "o": [
+    "Vestibule only",
+    "Oral cavity proper",
+    "External lips",
+    "Salivary gland openings"
+   ],
+   "a": 1,
+   "why": "The tongue lies in the mouth cavity proper. p59-60"
+  },
+  {
+   "n": 26,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 290,
+   "t": "In each half of the jaw, the permanent teeth arrangement is:",
+   "o": [
+    "2 incisors, 1 canine, 2 premolars, 3 molars",
+    "3 incisors, 1 canine, 3 premolars, 2 molars",
+    "2 incisors, 2 canines, 2 premolars, 3 molars",
+    "1 incisor, 1 canine, 3 premolars, 4 molars"
+   ],
+   "a": 0,
+   "why": "Each half of the jaw: 2 incisors, 1 canine, 2 premolars, 3 molars. p61"
+  },
+  {
+   "n": 27,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 304,
+   "t": "Accessory salivary glands are mentioned as:",
+   "o": [
+    "Part of the parotid only",
+    "Small mucous glands opening on the mucous membrane",
+    "The main submandibular glands",
+    "Located only in the vestibule"
+   ],
+   "a": 1,
+   "why": "The file's key is B. The lecture does not mention accessory salivary glands. p62"
+  },
+  {
+   "n": 28,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 326,
+   "t": "The oesophagus is described as a:",
+   "o": [
+    "Short dilated muscular bag",
+    "Muscular tube about 25 cm long",
+    "J-shaped organ in the abdomen",
+    "Flat membranous passage"
+   ],
+   "a": 1,
+   "why": "The oesophagus is a muscular tube about 25 cm long. p64"
+  },
+  {
+   "n": 29,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 341,
+   "t": "The small intestine is divided into how many main parts?",
+   "o": [
+    "2 parts",
+    "3 parts",
+    "4 parts",
+    "5 parts"
+   ],
+   "a": 1,
+   "why": "Duodenum, jejunum and ileum. p66"
+  },
+  {
+   "n": 30,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 350,
+   "t": "The rectum is described as:",
+   "o": [
+    "A short dilated canal opening to the anus",
+    "The longest part of the large intestine",
+    "C-shaped and attached to the pancreas",
+    "Having taeniae coli throughout its length"
+   ],
+   "a": 0,
+   "why": "The tract ends with the rectum then the anal canal opening at the anus; taeniae are absent in the rectum. p66-67"
+  },
+  {
+   "n": 31,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 371,
+   "t": "The pancreas is described as a soft lobulated gland that extends across the:",
+   "o": [
+    "Upper right abdomen",
+    "Middle of the abdomen behind the stomach",
+    "Lower left quadrant",
+    "Pelvic region"
+   ],
+   "a": 1,
+   "why": "The pancreas lies transversely on the posterior abdominal wall behind the stomach. p68-69"
+  },
+  {
+   "n": 32,
+   "type": "mcq",
+   "lec": 2,
+   "lecName": "الجهاز الهضمي",
+   "src": 380,
+   "t": "The gallbladder receives and concentrates bile from the liver through the:",
+   "o": [
+    "Main pancreatic duct",
+    "Common hepatic duct",
+    "Cystic duct",
+    "Hepatopancreatic ampulla"
+   ],
+   "a": 2,
+   "why": "The gall bladder receives bile and releases it via the cystic duct. p68"
+  },
+  {
+   "n": 33,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 386,
+   "t": "The heart lies behind the:",
+   "o": [
+    "2nd to 6th costal cartilages",
+    "2nd to 7th costal cartilages",
+    "3rd to 6th costal cartilages",
+    "1st to 5th costal cartilages"
+   ],
+   "a": 0,
+   "why": "The heart extends from the 2nd to the 6th costal cartilages. p70"
+  },
+  {
+   "n": 34,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 401,
+   "t": "Deoxygenated blood from the upper and lower parts of the body returns to the heart through the:",
+   "o": [
+    "Pulmonary veins",
+    "Superior and inferior venae cavae",
+    "Pulmonary artery",
+    "Aorta"
+   ],
+   "a": 1,
+   "why": "Venous blood returns via the superior and inferior venae cavae. p72"
+  },
+  {
+   "n": 35,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 410,
+   "t": "The valve that prevents backflow from the aorta into the left ventricle is called the:",
+   "o": [
+    "Pulmonary valve",
+    "Tricuspid valve",
+    "Mitral valve",
+    "Aortic valve"
+   ],
+   "a": 3,
+   "why": "The aortic valve guards the aortic exit from the left ventricle. p72"
+  },
+  {
+   "n": 36,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 425,
+   "t": "The arch of the aorta gives off branches that supply:",
+   "o": [
+    "The abdomen and lower limbs only",
+    "The head, neck, and upper limbs",
+    "The lungs",
+    "The liver and spleen only"
+   ],
+   "a": 1,
+   "why": "The arch gives the brachiocephalic, left common carotid and left subclavian, supplying head, neck and upper limbs. p75"
+  },
+  {
+   "n": 37,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 440,
+   "t": "The axillary artery is the continuation of:",
+   "o": [
+    "The subclavian artery",
+    "The brachial artery",
+    "The femoral artery",
+    "The common iliac artery"
+   ],
+   "a": 0,
+   "why": "The axillary artery is the continuation of the subclavian artery. p76"
+  },
+  {
+   "n": 38,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 454,
+   "t": "Veins do NOT usually:",
+   "o": [
+    "Have valves",
+    "Pulsate",
+    "Carry blood toward the heart",
+    "Have a wide lumen"
+   ],
+   "a": 1,
+   "why": "Veins do not pulsate. p79"
+  },
+  {
+   "n": 39,
+   "type": "mcq",
+   "lec": 3,
+   "lecName": "الجهاز الدوري",
+   "src": 470,
+   "t": "The final destination of the conduction pathway is:",
+   "o": [
+    "A.V. node",
+    "A.V. bundle",
+    "Purkinje fibers and ventricular muscle fibers",
+    "Coronary sinus"
+   ],
+   "a": 2,
+   "why": "The pathway ends in Purkinje fibers and ventricular muscle. p82"
+  },
+  {
+   "n": 40,
+   "type": "mcq",
+   "lec": 4,
+   "lecName": "الجهاز التنفسي",
+   "src": 476,
+   "t": "The external nose is pyramidal in shape and consists of:",
+   "o": [
+    "Upper cartilaginous part only",
+    "Upper bony part and lower cartilaginous part",
+    "Lower bony part only",
+    "Cartilaginous septum"
+   ],
+   "a": 1,
+   "why": "The external nose has an upper bony part and a lower cartilaginous part. p83"
+  },
+  {
+   "n": 41,
+   "type": "mcq",
+   "lec": 4,
+   "lecName": "الجهاز التنفسي",
+   "src": 491,
+   "t": "The larynx is formed of:",
+   "o": [
+    "5 cartilages",
+    "9 cartilages (3 single, 3 paired)",
+    "7 cartilages",
+    "12 cartilages"
+   ],
+   "a": 1,
+   "why": "The larynx has 9 cartilages: 3 single and 3 paired. p85"
+  },
+  {
+   "n": 42,
+   "type": "mcq",
+   "lec": 4,
+   "lecName": "الجهاز التنفسي",
+   "src": 500,
+   "t": "The pleura consists of:",
+   "o": [
+    "One layer only",
+    "Two layers: visceral and parietal",
+    "Three layers",
+    "Four layers"
+   ],
+   "a": 1,
+   "why": "The pleura is a closed sac with visceral and parietal layers. p85"
+  },
+  {
+   "n": 43,
+   "type": "mcq",
+   "lec": 4,
+   "lecName": "الجهاز التنفسي",
+   "src": 515,
+   "t": "Which lung is heavier?",
+   "o": [
+    "Right lung",
+    "Left lung",
+    "Both equal",
+    "None"
+   ],
+   "a": 0,
+   "why": "Right lung 625 g against 565 g for the left. p86"
+  },
+  {
+   "n": 44,
+   "type": "mcq",
+   "lec": 5,
+   "lecName": "الجهاز البولي",
+   "src": 521,
+   "t": "The kidneys are located on the posterior abdominal wall between:",
+   "o": [
+    "10th rib and L1 vertebra",
+    "12th rib and L3 vertebra",
+    "8th rib and T12 vertebra",
+    "11th rib and L2 vertebra"
+   ],
+   "a": 1,
+   "why": "The kidneys extend from the 12th thoracic rib to L3. p88"
+  },
+  {
+   "n": 45,
+   "type": "mcq",
+   "lec": 6,
+   "lecName": "الجهاز الصماء",
+   "src": 536,
+   "t": "The endocrine system is formed of:",
+   "o": [
+    "Glands with ducts",
+    "Ductless glands secreting hormones into blood",
+    "Muscular organs",
+    "Nervous tissue only"
+   ],
+   "a": 1,
+   "why": "The endocrine system is ductless glands secreting hormones into the blood. p99"
+  },
+  {
+   "n": 46,
+   "type": "mcq",
+   "lec": 7,
+   "lecName": "الجهاز العصبي",
+   "src": 551,
+   "t": "The nervous system is divided into:",
+   "o": [
+    "Central and peripheral nervous systems",
+    "Brain and spinal cord only",
+    "Autonomic system only",
+    "Cranial nerves only"
+   ],
+   "a": 0,
+   "why": "The nervous system is divided into central and peripheral. p106"
+  },
+  {
+   "n": 47,
+   "type": "mcq",
+   "lec": 7,
+   "lecName": "الجهاز العصبي",
+   "src": 560,
+   "t": "The brain stem is formed of:",
+   "o": [
+    "Cerebrum and cerebellum",
+    "Midbrain, pons, and medulla oblongata",
+    "Thalamus and hypothalamus",
+    "Cortex and basal ganglia"
+   ],
+   "a": 1,
+   "why": "The brain stem is midbrain, pons and medulla oblongata. p107"
+  },
+  {
+   "n": 48,
+   "type": "mcq",
+   "lec": 7,
+   "lecName": "الجهاز العصبي",
+   "src": 574,
+   "t": "The visual area (areas 17,18,19) is located in the:",
+   "o": [
+    "Frontal lobe",
+    "Parietal lobe",
+    "Temporal lobe",
+    "Occipital lobe"
+   ],
+   "a": 3,
+   "why": "The visual area (17,18,19) is in the occipital lobe. p108"
+  },
+  {
+   "n": 49,
+   "type": "mcq",
+   "lec": 7,
+   "lecName": "الجهاز العصبي",
+   "src": 589,
+   "t": "The spinal cord is divided into how many segments?",
+   "o": [
+    "24",
+    "31",
+    "12",
+    "10"
+   ],
+   "a": 1,
+   "why": "31 segments. p110"
+  },
+  {
+   "n": 50,
+   "type": "mcq",
+   "lec": 7,
+   "lecName": "الجهاز العصبي",
+   "src": 605,
+   "t": "The abducent nerve supplies:",
+   "o": [
+    "Superior oblique muscle",
+    "Lateral rectus muscle of the eye",
+    "Medial rectus muscle",
+    "Inferior oblique muscle"
+   ],
+   "a": 1,
+   "why": "The abducent nerve supplies the lateral rectus. p111"
+  }
+ ]
+}
