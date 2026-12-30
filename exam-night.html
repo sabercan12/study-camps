@@ -236,7 +236,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var ck=el('button','ck','✓'); ck.type='button'; ck.setAttribute('aria-label','خلصت');
       ck.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTick(b.id,!on); render(); });
       top.appendChild(ck);
-      var _lbl=b.day?('خطوة '+arNum(bi+1)):((bi===BLOCKS.length-1)?'آخر خطوة والأهم':('خطوة '+arNum(bi+1)));
+      var _lbl='خطوة '+arNum(bi+1);
       top.appendChild(el('span','dur',_lbl));
       var tx=el('div','tx');
       tx.appendChild(el('strong',null,b.title));
@@ -377,31 +377,31 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       if(SID==='micro'){
         /* خطة الميكرو: أربع أيام بالترتيب، وكل خطوة بتفتح الشاشة اللي بتخصها */
         BLOCKS=[
-          {id:'m_sum',day:'النهاردة',dur:'ساعة ونص',title:'الملخصات — ١٢ ملخص · ٦٠ صفحة',
+          {id:'m_sum',dur:'ساعة ونص',title:'الملخصات — ١٢ ملخص · ٦٠ صفحة',
            sub:'',
            route:'#/notes/s0'},
-          {id:'m_bank',day:'النهاردة',dur:'ساعتين',title:'بنك الأسئلة — ٣٦٤ سؤال',
+          {id:'m_bank',dur:'ساعتين',title:'بنك الأسئلة — ٣٦٤ سؤال',
            sub:'',
            route:'#/bank/s2',
            },
-          {id:'m_file40',day:'النهاردة',dur:'ساعتين',title:'الملف اللي هتضمن بيه ٤٠% من الامتحان',
+          {id:'m_file40',dur:'ساعتين',title:'الملف اللي هتضمن بيه ٤٠% من الامتحان',
            sub:'',pdf:'assets/summaries/micro-practice-navy-172p.pdf'},
-          {id:'m_50',day:'بكرة',dur:'ساعة',title:'أهم ٥٠ سؤال في الميكرو',
+          {id:'m_50',dur:'ساعة',title:'أهم ٥٠ سؤال في الميكرو',
            sub:'',
            page:'./top50-micro.html?s=micro',pageTitle:'أهم ٥٠ سؤال في الميكرو',full:true},
-          {id:'m_models',day:'بكرة',dur:'ساعتين',title:'النماذج العشرة',
+          {id:'m_models',dur:'ساعتين',title:'النماذج العشرة',
            sub:'',
            route:'#/exams/s0'},
-          {id:'m_mist',day:'الجمعة',dur:'ساعة',title:'بنك الأخطاء',
+          {id:'m_mist',dur:'ساعة',title:'بنك الأخطاء',
            sub:'',
            route:'#/bank/s2/m'},
-          {id:'m_mock',day:'الجمعة',dur:'ساعة واحدة',title:'امتحان افتراضي',
+          {id:'m_mock',dur:'ساعة واحدة',title:'امتحان افتراضي',
            sub:'',
            page:'./mock-exam.html?s=micro',pageTitle:'امتحان افتراضي',full:true},
-          {id:'m_tables',day:'الجمعة',dur:'ساعة',title:'كالعادة بنحب الجداول',
+          {id:'m_tables',dur:'ساعة',title:'كالعادة بنحب الجداول',
            sub:'',
            pdf:'assets/summaries/micro-tables-97.pdf'},
-          {id:'m_brief',day:'الجمعة',dur:'ساعة',title:'البريف في رغيف',
+          {id:'m_brief',dur:'ساعة',title:'البريف في رغيف',
            sub:'',
            pdf:'assets/summaries/micro-brief-24p.pdf'}
         ];
