@@ -1,6 +1,6 @@
 /* Study Camps PWA - network-first for the page, cache-first for hashed assets,
    plus a files cache for the PDFs that survives deploys so the app works with no signal */
-const CACHE = 'camps-v872';
+const CACHE = 'camps-v873';
 const FILES = 'camps-files-v1';
 const SHELL = ['./', 'index.html', 'privacy.html', 'terms.html', 'group-qr.html', 'assets/whatsapp-group-qr.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/playfair-600.woff2', 'assets/qbank.json', 'assets/models.json',
   'assets/summaries.json', 'assets/lecquiz.json', 'assets/examdates.json', 'assets/exams.json', 'assets/search/index.json', 'assets/bored.json',
@@ -75,6 +75,10 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== FILES && /^camps-/.test(k)).map(k => caches.delete(k))))
+      /* مسح أي ملف أناتومي محفوظ على جهاز الطالب من الكاش الدائم للملفات */
+      .then(() => caches.open(FILES))
+      .then(c => c.keys())
+      .then(reqs => Promise.all(reqs.filter(r => /anat/i.test(r.url)).map(r => caches.open(FILES).then(c => c.delete(r)))))
       .then(() => self.clients.claim())
   );
 });
