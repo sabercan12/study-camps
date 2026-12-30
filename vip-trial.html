@@ -264,7 +264,7 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
 (function () {
   var EX = { nursing:'2026-12-28', micro:'2027-01-02', physiology:'2027-01-09', ethics:'2026-12-26', english:'2027-01-05', biochem:'2027-01-12', anatomy:'2026-12-30' };
   var TIMES = { ethics:'1:00 م', nursing:'12:00 م', anatomy:'10:30 ص', micro:'12:00 م', english:'12:00 م', physiology:'12:00 م', biochem:'2:30 م' };
-  var SHORT = { nursing:'تمريض', micro:'ميكروبيولوجي', physiology:'فسيولوجي', ethics:'أخلاقيات', english:'إنجليزي', biochem:'بيوكيمستري', anatomy:'أناتومي' };
+  var SHORT = { nursing:'تمريض', micro:'ميكروبيولوجي', physiology:'فسيولوجي', ethics:'أخلاقيات', english:'إنجليزي', biochem:'بيوكيمستري',  };
   var LS = {
     visitor:'camps3.visitor.v1', done:'camps2.done.v1', streak:'camps3.streak.v1', lecq:'camps3.lecq.v1'
   };
@@ -790,14 +790,6 @@ html[data-vip-gold="1"] #focus .doneBtn{background:linear-gradient(135deg,var(--
     subs.sort(function (a, b) { return a.si - b.si; });
     loaded = true;
     return fetch('./assets/lecmap.json', { cache:'no-store' }).then(function (r) { return r.json(); }).then(function (m) { LECMAP = m || {}; }).catch(function () { LECMAP = {}; }).then(function () {
-      var hasAnat = false;
-      subs.forEach(function (x) { if (x.id === 'anatomy') hasAnat = true; });
-      if (!hasAnat) {
-        var an = [];
-        for (var kk in LECMAP) { if (LECMAP[kk] && LECMAP[kk].id === 'anatomy') an.push({ n: LECMAP[kk].n, ar: LECMAP[kk].t, title: LECMAP[kk].t }); }
-        an.sort(function (a, b) { return a.n - b.n; });
-        if (an.length) { subs.push({ id: 'anatomy', name: 'أناتومي (نظري)', code: '', si: 2, items: an, exam: EX.anatomy || '' }); subs.sort(function (a, b) { return a.si - b.si; }); }
-      }
       renderHome();
     });
   }).catch(function () {
