@@ -108,6 +108,21 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
 .step.on{border-color:var(--accent)}
 .step.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .step.on .tx strong{opacity:.6}
+.n50{margin:24px 0 0}
+.n50 h2{font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 5px}
+.n50 .nsub{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0 0 4px}
+.q50{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 12px 10px;margin:11px 0 0}
+.q50 .qh{display:flex;gap:9px;align-items:flex-start}
+.q50 .rn{flex:0 0 auto;width:27px;height:27px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.q50 .qt{font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink)}
+.q50 .tp{font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:4px;line-height:1.6}
+.q50 .op{display:block;width:100%;text-align:start;font:inherit;font-size:12.5px;line-height:1.6;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:9px 11px;margin:7px 0 0;cursor:pointer}
+.q50 .op.ok{border-color:#1f9d55;background:rgba(31,157,85,.16);font-weight:800}
+.q50 .op.no{border-color:#c0392b;background:rgba(192,57,43,.14)}
+.q50 .reveal{margin-top:9px;border:1px dashed var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:8px 11px;cursor:pointer;font-family:inherit}
+.q50 .ex{display:none;margin-top:9px;font-size:12.5px;line-height:1.9;color:var(--ink2);background:rgba(0,0,0,.035);border-radius:11px;padding:10px 11px}
+.q50 .ex.show{display:block}
+.q50 .ex b{color:var(--ink)}
 .viewer{position:fixed;inset:0;z-index:50;background:#0b1a14;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
 .vhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--accent);color:var(--accent-ink);font-family:Tajawal,system-ui,sans-serif}
@@ -126,6 +141,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   <div class="pmeta" id="pmeta">—</div>
 </div>
 <div id="steps" class="steps"></div>
+<div id="n50" class="n50" hidden></div>
 <div id="viewer" class="viewer" hidden>
   <div class="vhead"><strong id="vtitle">—</strong><button type="button" id="vback">→ رجوع</button></div>
   <iframe id="vframe" title="محتوى الخطوة"></iframe>
@@ -144,6 +160,48 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   function ticks(){var t=rd(TICK,{});return t[SID]||{}}
   function setTick(id,on){var t=rd(TICK,{});if(!t[SID])t[SID]={};if(on)t[SID][id]=1;else delete t[SID][id];wr(TICK,t)}
   function json(url){return fetch(url,{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return null})}
+
+  function renderNight50(){
+    var host=document.getElementById('n50'); if(!host) return;
+    fetch('./assets/n50-4d96e53e.dat',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(b64){
+      var bin=atob(b64.replace(/\s+/g,'')), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      var d=JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      var qs=(d&&d.q)||[]; if(!qs.length) return;
+      host.innerHTML='<h2>أهم ٥٠ سؤال في الميكرو</h2><p class="nsub">مرتبة من الأهم للأقل: كل واحد فيهم فخ أو استثناء أو رقم بيتقلب. جاوب الأول، وبعدها اقرا «ليه صح» وليه كل اختيار تاني غلط.</p>';
+      qs.forEach(function(q,i){
+        var c=document.createElement('div'); c.className='q50';
+        var hd=document.createElement('div'); hd.className='qh';
+        var rn=document.createElement('div'); rn.className='rn'; rn.textContent=arNum(i+1); hd.appendChild(rn);
+        var wrap=document.createElement('div');
+        var qt=document.createElement('div'); qt.className='qt'; qt.textContent=q.t; wrap.appendChild(qt);
+        if(q.topic){ var tp=document.createElement('div'); tp.className='tp'; tp.textContent=q.topic; wrap.appendChild(tp); }
+        hd.appendChild(wrap); c.appendChild(hd);
+        var answered=false;
+        var ex=document.createElement('div'); ex.className='ex';
+        var reveal=el('button','reveal','اعرض الإجابة'); reveal.type='button';
+        function showEx(){ reveal.style.display='none'; ex.classList.add('show'); }
+        function settle(pick){
+          if(answered) return; answered=true;
+          Array.prototype.forEach.call(c.querySelectorAll('.op'),function(x,k){ if(k===q.a) x.classList.add('ok'); });
+          if(pick!=null && pick!==q.a){ var b=c.querySelectorAll('.op')[pick]; if(b) b.classList.add('no'); }
+          showEx();
+        }
+        q.o.forEach(function(txt,j){
+          var b=document.createElement('button'); b.type='button'; b.className='op';
+          b.textContent=String.fromCharCode(65+j)+'. '+txt;
+          b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); settle(j); });
+          c.appendChild(b);
+        });
+        reveal.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); settle(null); });
+        c.appendChild(reveal);
+        ex.innerHTML='<b>الإجابة: '+String.fromCharCode(65+q.a)+'</b><br>'+String(q.why||'');
+        c.appendChild(ex);
+        host.appendChild(c);
+      });
+      host.hidden=false;
+    }).catch(function(){});
+  }
 
   function render(){
     var box=document.getElementById('steps'); box.innerHTML='';
@@ -254,6 +312,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         var fl0=document.getElementById('fill'); if(fl0) fl0.style.width='0%';
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
+        renderNight50();
         return;
       }
       /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
