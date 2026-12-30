@@ -406,16 +406,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
            pdf:'assets/summaries/micro-brief-24p.pdf'},
           {id:'m_364',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
            sub:'كل الأسئلة باختياراتها، الصح معلّم، وتحت كل اختيار سبب صحته أو غلطه — ١٩٥ صفحة.',
-           pdf:'assets/summaries/micro-question-bank-364.pdf'},
-          {id:'m_night',day:'السبت قبل الامتحان',dur:'قبل الامتحان',title:'صفحة ليلة الامتحان — ١٢ حاجة تعملها',
-           sub:'قايمة الـ١٢ حاجة الأخيرة قبل ما تدخل الامتحان.',
-           anchor:'twelve'}
+           pdf:'assets/summaries/micro-question-bank-364.pdf'}
         ];
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
         var subM=document.getElementById('sub');
         if(subM){ subM.textContent='خطة الميكرو — خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
-        renderTwelve();
         renderNight50();
         render();
         return;
