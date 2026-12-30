@@ -290,24 +290,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   }
 
   function openRoute(route){
-    /* بنفتح الوجهة جوه التطبيق نفسه: بنبعت الحالة لراوتر التطبيق بدل تنقل كامل للصفحة،
-       لأن التنقل الكامل هو اللي كان بيطلّع الطالب بره التطبيق على الموبايل. */
-    var t=null; try{ t=window.top; }catch(e){ t=null; }
-    if(t && t!==window && t.history && t.document){
-      try{
-        var m=/^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?(?:\/(m|x|q)(\d+)?)?/.exec(route)||[];
-        var key=m[1]||'bank', hasS=!!m[2], hasE=!!m[3], hasM=m[4]==='m', hasQ=m[4]==='q';
-        var i=hasS?parseInt(m[2],10):0;
-        var j=hasE?parseInt(m[3],10):(hasQ&&m[5]?parseInt(m[5],10):-1);
-        var st={szSec:key, level:(key==='notes')?(hasS?1:0):(hasE?2:(hasQ?2:(hasS?1:0))), si:i};
-        if(key==='bank') st.quiz=hasM?-2:j;
-        if(key==='exams'){ st.exam=j; st.quiz=-1; }
-        t.history.pushState(st,'',route);
-        t.dispatchEvent(new PopStateEvent('popstate',{state:st}));
-        return;
-      }catch(e){}
-    }
-    try{ (window.top||window).location.href='./index.html'+route; }catch(e){ location.href='./index.html'+route; }
+    /* كل وجهة بتفتح جوه صفحة الخطة نفسها: التطبيق نفسه في فريم على المسار المطلوب،
+       وزرار «رجوع» بيرجّع للخطة. مفيش تنقل للصفحة كلها ومفيش خروج من التطبيق على الموبايل. */
+    openInViewer('./index.html'+route, 'التطبيق');
   }
 
   function openStep(b){
