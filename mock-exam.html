@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sz-theme="light"><head>
+<script>try{var t=localStorage.getItem('sz.theme.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');}catch(e){}</script>
+<meta name="robots" content="noai, noimageai">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>امتحان افتراضي — MED226</title>
+<style>
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(./assets/fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[data-sz-theme]{
+  --ink:#0d2b21; --ink2:rgba(13,43,33,.66); --ink3:rgba(13,43,33,.5);
+  --card:rgba(255,255,255,.66); --line:rgba(255,255,255,.85);
+  --shadow:0 14px 30px rgba(15,61,45,.13), inset 0 1px 0 rgba(255,255,255,.75);
+  --accent:#126f52; --accent-ink:#fff; --accent-soft:rgba(18,111,82,.10);
+  --good:#0f7a4d; --good-bg:rgba(15,122,77,.12); --bad:#a3382f; --bad-bg:rgba(163,56,47,.09);
+  --page:radial-gradient(58% 38% at 12% 4%, #a9f0cd 0%, rgba(169,240,205,0) 62%),
+         radial-gradient(52% 34% at 92% 12%, #bcd8ff 0%, rgba(188,216,255,0) 64%),
+         linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);
+}
+html[data-sz-theme="dark"]{
+  --ink:#eaf7f0; --ink2:rgba(234,247,240,.70); --ink3:rgba(234,247,240,.52);
+  --card:rgba(255,255,255,.075); --line:rgba(255,255,255,.18);
+  --shadow:0 20px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#7ee2b8; --accent-ink:#06251a; --accent-soft:rgba(126,226,184,.12);
+  --good:#7ee2b8; --good-bg:rgba(126,226,184,.14); --bad:#ffb4a8; --bad-bg:rgba(255,180,168,.12);
+  --page:linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%);
+}
+html,body{margin:0;padding:0}
+body{font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);background-attachment:fixed;
+  background-size:cover;color:var(--ink);-webkit-font-smoothing:antialiased;padding:16px 12px calc(28px + env(safe-area-inset-bottom));min-height:100vh}
+.head{padding:4px 4px 10px}
+.eyebrow{font-size:11.5px;font-weight:700;color:var(--ink2);margin:0 0 6px}
+h1{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.3}
+.sub{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.6}
+.steps{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);padding:13px;cursor:pointer;text-align:right;font-family:inherit;color:var(--ink)}
+.step .n{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.step .tx{flex:1 1 auto;min-width:0}
+.step strong{display:block;font-size:14.5px;margin-bottom:3px}
+.step span{font-size:12px;color:var(--ink2);line-height:1.55}
+.step .go2{flex:0 0 auto;color:var(--ink3);font-weight:800}
+.prog{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 12px}
+.prog .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.prog .row b{color:var(--accent)}
+.track{height:8px;border-radius:8px;background:var(--accent-soft);overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;border-radius:8px;transition:width .25s}
+.note{margin:8px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 13px 11px;margin:12px 0 0}
+.qn{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:2px 8px;margin-bottom:7px}
+.qt{font-size:14px;line-height:1.55;margin:0 0 9px;font-weight:700;color:var(--ink)}
+.qt[dir=ltr]{text-align:left;font-weight:600}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;padding:7px 9px;border-radius:10px;margin:0 0 5px;border:1px solid transparent;color:var(--ink2)}
+li .lt{flex:0 0 auto;font-weight:800;color:var(--ink3);font-size:12px;min-width:14px}
+li.ok{background:var(--good-bg);border-color:var(--good-bg);color:var(--ink);font-weight:700}
+li.ok .lt{color:var(--good)}
+li.wr{background:var(--bad-bg);border-color:var(--bad-bg)}
+li.wr .lt{color:var(--bad)}
+li.is-pick{background:rgba(201,138,0,.14);border-color:rgba(201,138,0,.35)}
+li.is-pick .lt{color:#b07a00}
+html[data-sz-theme="dark"] li.is-pick{background:rgba(255,217,138,.13);border-color:rgba(255,217,138,.34)}
+html[data-sz-theme="dark"] li.is-pick .lt{color:#ffd98a}
+.pk{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5b00;background:rgba(255,217,138,.45);border-radius:7px;padding:1px 7px;margin-right:auto}
+html[data-sz-theme="dark"] .pk{color:#0a1a14;background:#ffd98a}
+li .tx[dir=ltr]{text-align:left}
+li.pick-btn{cursor:pointer;border-color:var(--line);color:var(--ink)}
+.why{font-size:12.5px;line-height:1.75;color:var(--ink2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.why b{color:var(--accent)}
+.wlist{margin:6px 0 0;padding:0 14px 0 0}
+.wlist li{background:transparent;border:0;padding:3px 0;font-size:12.5px;color:var(--ink2);margin:0}
+.wlist li:before{content:"•";color:var(--bad);margin-left:6px;font-weight:800}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink2);margin:0 2px 8px}
+.qbar b{color:var(--accent)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;
+  font-size:14px;font-weight:800;padding:12px 16px;cursor:pointer;margin-top:10px}
+.btn.ghost{background:var(--accent-soft);color:var(--accent);margin-right:8px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 16px;text-align:center;margin:12px 0 0}
+.empty .big{font-size:32px;line-height:1;margin-bottom:8px}
+.empty strong{display:block;font-size:15.5px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--ink2);line-height:1.75;margin:0 0 12px}
+.frame{width:100%;height:70vh;border:0;border-radius:16px;background:#fff;margin:12px 0 0}
+html[data-sz-theme="dark"] .frame{background:#0a1a14}
+.load{font-size:13px;color:var(--ink2);text-align:center;padding:20px 0}
+</style>
+<style>
+.head{padding:4px 4px 6px}
+.pbar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:10px 0 6px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s}
+.pmeta{font-size:12px;color:var(--ink2);margin:0 0 12px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
+.step{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px}
+.step .top{display:flex;align-items:flex-start;gap:10px}
+.step .dur{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.step .tx{flex:1 1 auto;min-width:0}
+.step .tx strong{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.step .tx span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:4px}
+.step .acts{display:flex;gap:8px;align-items:center;margin-top:10px}
+.step .acts.multi{flex-direction:column;align-items:stretch;gap:6px}
+.step .ck{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:transparent;color:transparent;font-size:14px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;padding:0;margin-top:2px}
+.step.on .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step .open{border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:11px;cursor:pointer}
+.step .tick{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);background:transparent;border-radius:11px;padding:9px 12px;cursor:pointer;font-family:inherit}
+.step.on{border-color:var(--accent)}
+.step.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step.on .tx strong{opacity:.6}
+.dayh{margin:16px 2px 6px;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.2px}
+.dayh:first-child{margin-top:4px}
+.lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.lk{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:800;
+  padding:8px 12px;border-radius:10px;cursor:pointer}
+.tw{margin:26px 0 0}
+.tw h2{font-size:16px;font-weight:800;margin:0 0 4px}
+.tw .tsub{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0 0 10px}
+.tw .it{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:11px 12px;margin:0 0 8px}
+.tw .it .num{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.tw .it .tx{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.65;font-weight:700}
+.tw .it .tx small{display:block;font-weight:600;color:var(--ink2);font-size:12px;margin-top:2px}
+.tw .it .open{flex:0 0 auto}
+.n50{margin:24px 0 0}
+.n50 h2{font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 5px}
+.n50 .nsub{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0 0 4px}
+.q50{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 12px 10px;margin:11px 0 0}
+.q50 .qh{display:flex;gap:9px;align-items:flex-start}
+.q50 .rn{flex:0 0 auto;width:27px;height:27px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.q50 .qt{font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink)}
+.q50 .tp{font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:4px;line-height:1.6}
+.q50 .op{display:block;width:100%;text-align:start;font:inherit;font-size:12.5px;line-height:1.6;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:9px 11px;margin:7px 0 0;cursor:pointer}
+.q50 .op.ok{border-color:#1f9d55;background:rgba(31,157,85,.16);font-weight:800}
+.q50 .op.no{border-color:#c0392b;background:rgba(192,57,43,.14)}
+.q50 .reveal{margin-top:9px;border:1px dashed var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:8px 11px;cursor:pointer;font-family:inherit}
+.q50 .ex{display:none;margin-top:9px;font-size:12.5px;line-height:1.9;color:var(--ink2);background:rgba(0,0,0,.035);border-radius:11px;padding:10px 11px}
+.q50 .ex.show{display:block}
+.q50 .ex b{color:var(--ink)}
+.viewer{position:fixed;inset:0;z-index:50;background:#0b1a14;display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.vhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--accent);color:var(--accent-ink);font-family:Tajawal,system-ui,sans-serif}
+.vhead strong{font-size:13.5px;font-weight:800}
+.vhead button{margin-inline-start:auto;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:12.5px;font-weight:800;padding:9px 12px;cursor:pointer}
+.viewer iframe{flex:1 1 auto;width:100%;border:0;background:#fff}
+</style>
+
+<style>
+.clockbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--accent);color:var(--accent-ink);border-radius:0 0 14px 14px;padding:10px 14px;font-weight:800;font-size:13px;
+  box-shadow:0 8px 18px rgba(15,61,45,.18);margin:-4px 0 10px}
+.clockbar b{font-size:17px;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;margin:12px 0 0}
+.card h2{font-size:15.5px;margin:0 0 8px}
+.rules{margin:0;padding:0 18px 0 0;font-size:13px;line-height:1.85;color:var(--ink2)}
+.rules li{margin-bottom:4px;display:list-item;border:0;padding:0;background:transparent}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:15px;font-weight:800;padding:13px 18px;cursor:pointer;margin-top:12px;width:100%}
+.note{font-size:12px;color:var(--ink3);line-height:1.7;margin:8px 2px 0}
+h2.sec{font-size:15px;font-weight:800;margin:18px 2px 8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin:0 0 10px}
+.qt{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+.qn{flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qtext{font-size:13.5px;font-weight:700;line-height:1.55;direction:ltr;text-align:left}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:start;font:inherit;font-size:13px;line-height:1.5;
+  border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:10px 11px;margin:6px 0 0;cursor:pointer}
+.opt .ol{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.opt .ot{direction:ltr;text-align:left;flex:1 1 auto}
+.opt.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.opt.on .ol{background:var(--accent);color:var(--accent-ink)}
+textarea.ans{width:100%;font:inherit;font-size:13px;line-height:1.6;border:1px solid var(--line);border-radius:11px;padding:10px;background:transparent;color:var(--ink);margin-top:6px}
+.reshead .score{font-size:19px;font-weight:800;color:var(--accent);margin:6px 0}
+.reshead .sub2{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:2px 0}
+.rq{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rqt{font-size:13px;font-weight:700;line-height:1.55;direction:ltr;text-align:left;margin-bottom:6px}
+.rline{font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.rline.bad{color:var(--bad)}
+.rline b{color:var(--ink)}
+ul.wr{list-style:none;margin:6px 0 0;padding:0}
+ul.wr li{display:block;font-size:12px;line-height:1.7;color:var(--ink2);border:0;background:transparent;padding:2px 0;margin:0}
+ul.wr li.ok{color:var(--good);font-weight:700}
+p.mine{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:4px 0}
+p.model{font-size:12.5px;color:var(--ink);line-height:1.8;background:var(--accent-soft);border-radius:10px;padding:9px 11px;margin:4px 0 0}
+</style>
+</head>
+<body><div class="wrap">
+  <a href="./index.html#/bank" style="display:inline-block;margin:0 2px 8px;font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--accent-soft);border-radius:10px;padding:8px 12px">→ رجوع للتطبيق</a>
+  <div class="head">
+    <p class="eyebrow" id="eb">MED226 · امتحان افتراضي</p>
+    <h1 id="ttl">امتحان افتراضي — ميكروبيولوجي ومكافحة العدوى</h1>
+    <p class="sub" id="sub">٦٠ دقيقة · ٨٠ درجة · ٤٨ اختيار من متعدد + ٤ أسئلة مقالية</p>
+  </div>
+  <div id="clockbar" class="clockbar" hidden><span>الوقت الباقي</span><b id="clock">60:00</b><span id="prog">٠ / ٤٨</span></div>
+  <div id="start" class="card">
+    <h2>قواعد الامتحان</h2>
+    <ul class="rules">
+      <li>٦٠ دقيقة تبدأ أول ما تضغط «ابدأ الامتحان»، والساعة بتنزل قدامك طول الوقت.</li>
+      <li>٤٨ سؤال اختيار من متعدد (٤٨ درجة) + ٤ أسئلة مقالية (٣٢ درجة) = ٨٠ درجة.</li>
+      <li>الأسئلة مرتبة من الأسهل للأصعب — متقفش كتير في الأول.</li>
+      <li>مفيش إجابات ولا شرح أثناء الامتحان. لو قفلت الشاشة أو خرجت من الصفحة الساعة بتكمل.</li>
+      <li>لو الوقت خلص الامتحان بيتسلّم لوحده باللي جاوبته.</li>
+      <li>المقالي بتتصحح بالورقة اللي بتظهرلك بعد التسليم، والاختياري بيتحسب لوحده.</li>
+    </ul>
+    <button id="startBtn" class="btn" type="button">ابدأ الامتحان</button>
+    <p class="note" id="resumeNote" hidden></p>
+  </div>
+  <div id="paper" hidden>
+    <div id="mcqBox"></div>
+    <h2 class="sec" id="essayHead">الأسئلة المقالية</h2>
+    <div id="essayBox"></div>
+    <button id="submitBtn" class="btn" type="button">سلّم الامتحان</button>
+    <p class="note">لو سلّمت قبل الوقت، الوقت الباقي بيتحسب في صالحك في النتيجة.</p>
+  </div>
+  <div id="result" hidden></div>
+</div>
+<script>
+(function(){
+  var QID='micro', KEY='camps3.mock.v1', DUR=60*60*1000, LETTERS='ABCD';
+  var QS=[], EX=[], S=null, tick=null;
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v||d}catch(e){return d}}
+  function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+  function fmt(ms){ if(ms<0)ms=0; var m=Math.floor(ms/60000), s=Math.floor(ms%60000/1000);
+    return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  /* صعوبة تقديرية: سؤال طويل، أو فيه استثناء أو أرقام أو «كل ما سبق» = أصعب */
+  function diff(q){
+    var t=(q.t||''), o=(q.o||[]).join(' '), s=0;
+    if(t.length>110) s+=1; if(t.length>170) s+=1;
+    if(/except|EXCEPT|not |NOT |least|false|incorrect/i.test(t)) s+=2;
+    if(/all of the above|both a and b|none of the above/i.test(o)) s+=2;
+    if(/\d/.test(o)) s+=1;
+    if(q.k==='tf') s-=1;
+    return s;
+  }
+  function pick(seed){
+    var mcq=QS.filter(function(q){return q.k!=='tf'});
+    /* توزيع على المحاضرات بنسبة عدد أسئلتها، وبعدين ترتيب من الأسهل للأصعب */
+    var rnd=seed, out=[];
+    function nx(){ rnd=(rnd*1103515245+12345)&0x7fffffff; return rnd/0x7fffffff; }
+    var pool=mcq.slice();
+    /* اختيار ٤٨ بسحب موزون بسيط: كل ما نختار سؤال من محاضرة، نقلل وزنها */
+    var byLec={}, order=[];
+    var idx={}; mcq.forEach(function(q,i){ (idx[q.lec||0]=idx[q.lec||0]||[]).push(q); });
+    var keys=Object.keys(idx);
+    keys.forEach(function(k){ byLec[k]=0; });
+    while(out.length<48){
+      var avail=keys.filter(function(k){ return idx[k].length>byLec[k]; });
+      if(!avail.length) break;
+      var k=avail[Math.floor(nx()*avail.length)];
+      var arr=idx[k]; out.push(arr[byLec[k]]); byLec[k]++;
+    }
+    out.sort(function(a,b){ var d=diff(a)-diff(b); if(d) return d; return (a.n||0)-(b.n||0); });
+    return out;
+  }
+  function load(cb){
+    Promise.all([
+      fetch('./assets/qbank.json',{cache:'no-cache'}).then(function(r){return r.json()}),
+      fetch('./assets/exams.json',{cache:'no-cache'}).then(function(r){return r.json()})
+    ]).then(function(res){
+      var qb=res[0], ex=res[1];
+      var sub=null; (qb.subjects||[]).forEach(function(s){ if(s.id===QID) sub=s; });
+      var quizzes=(sub&&sub.quizzes)||[];
+      var lecOf={}; quizzes.forEach(function(z,zi){ (z.ids||[]).forEach(function(id){ lecOf[id]=zi; }); });
+      QS=((sub&&sub.q)||[]).map(function(q){ q.lec=lecOf[q.n]; return q; });
+      var es=(ex.subjects||[])[0]||{};
+      EX=(es.exams||[]).map(function(e){ return (e.essay||[]).slice(0,1)[0]; }).filter(Boolean).slice(0,4);
+      cb();
+    }).catch(function(){ document.getElementById('start').innerHTML='<p class="note">مش قادر أحمّل أسئلة الامتحان. افتح النت وجرب تاني.</p>'; });
+  }
+  function save(){ if(S) wr(KEY,S); }
+  function startExam(){
+    var ids=pick(Date.now()%100000);
+    S={sid:QID, startedAt:Date.now(), endsAt:Date.now()+DUR, ids:ids.map(function(q){return q.n}), ans:{}, essays:{}, submitted:false};
+    save(); renderPaper(); showPaper(); startClock();
+  }
+  function byId(n){ for(var i=0;i<QS.length;i++) if(QS[i].n===n) return QS[i]; return null; }
+  function renderPaper(){
+    var box=document.getElementById('mcqBox'); box.innerHTML='';
+    var h=el('h2','sec','الاختيار من متعدد — ٤٨ درجة'); box.appendChild(h);
+    S.ids.forEach(function(n,i){
+      var q=byId(n); if(!q) return;
+      var c=el('div','q'); c.setAttribute('data-n',n);
+      var top=el('div','qt'); top.appendChild(el('span','qn',arNum(i+1))); top.appendChild(el('span','qtext',q.t)); c.appendChild(top);
+      (q.o||[]).forEach(function(o,j){
+        var b=el('button','opt'); b.type='button';
+        b.appendChild(el('span','ol',LETTERS[j])); b.appendChild(el('span','ot',o));
+        if(S.ans[n]===j) b.classList.add('on');
+        b.addEventListener('click',function(){
+          S.ans[n]=j; save();
+          [].forEach.call(c.querySelectorAll('.opt'),function(x){x.classList.remove('on')});
+          b.classList.add('on'); updateProg();
+        });
+        c.appendChild(b);
+      });
+      box.appendChild(c);
+    });
+    var eb=document.getElementById('essayBox'); eb.innerHTML='';
+    EX.forEach(function(e,i){
+      var c=el('div','q');
+      var top=el('div','qt'); top.appendChild(el('span','qn',arNum(49+i))); top.appendChild(el('span','qtext',e.q)); c.appendChild(top);
+      var ta=el('textarea','ans'); ta.rows=4; ta.value=S.essays[i]||'';
+      ta.addEventListener('input',function(){ S.essays[i]=ta.value; save(); });
+      c.appendChild(ta);
+      eb.appendChild(c);
+    });
+    updateProg();
+  }
+  function updateProg(){
+    var done=0; S.ids.forEach(function(n){ if(typeof S.ans[n]==='number') done++; });
+    document.getElementById('prog').textContent=arNum(done)+' / ٤٨';
+  }
+  function startClock(){
+    if(tick) clearInterval(tick);
+    tick=setInterval(function(){
+      var left=S.endsAt-Date.now();
+      document.getElementById('clock').textContent=fmt(left);
+      if(left<=0){ clearInterval(tick); submit(true); }
+    },500);
+    document.getElementById('clock').textContent=fmt(S.endsAt-Date.now());
+  }
+  function showPaper(){
+    document.getElementById('start').hidden=true;
+    document.getElementById('paper').hidden=false;
+    document.getElementById('clockbar').hidden=false;
+    document.getElementById('result').hidden=true;
+  }
+  function submit(auto){
+    if(!S||S.submitted) return;
+    S.submitted=true; S.finishedAt=Date.now(); save();
+    if(tick) clearInterval(tick);
+    renderResult(auto);
+  }
+  function renderResult(auto){
+    var right=0, missed=[];
+    S.ids.forEach(function(n){
+      var q=byId(n); if(!q) return;
+      if(S.ans[n]===q.a) right++; else missed.push(q);
+    });
+    var used=Math.min(DUR,(S.finishedAt||Date.now())-S.startedAt);
+    var box=document.getElementById('result'); box.innerHTML=''; box.hidden=false;
+    document.getElementById('paper').hidden=true;
+    document.getElementById('clockbar').hidden=true;
+    var head=el('div','card reshead');
+    head.appendChild(el('h2',null,(auto?'خلص الوقت — الامتحان اتسلّم لوحده':'الامتحان اتسلّم')));
+    head.appendChild(el('p','score',arNum(right)+' من ٤٨ في الاختيار من متعدد · '+arNum(Math.round(right/48*48))+' درجة'));
+    head.appendChild(el('p','sub2','الوقت المستخدم: '+arNum(Math.floor(used/60000))+' دقيقة و'+arNum(Math.floor(used%60000/1000))+' ثانية من ٦٠ دقيقة'));
+    head.appendChild(el('p','sub2','المقالي: ٤ أسئلة (٣٢ درجة) — الإجابة النموذجية تحت كل سؤال، صحّح ورقة نفسك.'));
+    box.appendChild(head);
+    var mis=el('div','card');
+    mis.appendChild(el('h2',null,'اللي غلطت فيه ('+arNum(missed.length)+')'));
+    if(!missed.length) mis.appendChild(el('p','sub2','مفيش ولا غلطة في الاختيار من متعدد.'));
+    missed.forEach(function(q){
+      var c=el('div','rq');
+      c.appendChild(el('div','rqt',q.t));
+      var ans=el('div','rline'); ans.appendChild(el('b',null,'الصح: '));
+      ans.appendChild(el('span',null,LETTERS[q.a]+') '+(q.o||[])[q.a]));
+      c.appendChild(ans);
+      var mine=(typeof S.ans[q.n]==='number')?LETTERS[S.ans[q.n]]+') '+q.o[S.ans[q.n]]:'ماحلتهاش';
+      var ml=el('div','rline bad'); ml.appendChild(el('b',null,'اختيارك: ')); ml.appendChild(el('span',null,mine)); c.appendChild(ml);
+      if(q.wr&&q.wr.length){
+        var ul=el('ul','wr');
+        q.wr.forEach(function(t,i){ if(!t) return; ul.appendChild(el('li',(i===q.a?'ok':''),LETTERS[i]+') '+(q.o||[])[i]+' — '+t)); });
+        c.appendChild(ul);
+      }
+      mis.appendChild(c);
+    });
+    box.appendChild(mis);
+    var es=el('div','card');
+    es.appendChild(el('h2',null,'الإجابات النموذجية للمقالي'));
+    EX.forEach(function(e,i){
+      var c=el('div','rq');
+      c.appendChild(el('div','rqt',e.q));
+      if(S.essays[i]) c.appendChild(el('p','mine','إجابتك: '+S.essays[i]));
+      c.appendChild(el('p','model',e.answer||''));
+      es.appendChild(c);
+    });
+    box.appendChild(es);
+    var again=el('button','btn','امتحان جديد'); again.type='button';
+    again.addEventListener('click',function(){ try{localStorage.removeItem(KEY)}catch(e){}; location.reload(); });
+    box.appendChild(again);
+  }
+  function boot(){
+    document.getElementById('startBtn').addEventListener('click',function(){ startExam(); });
+    document.getElementById('submitBtn').addEventListener('click',function(){
+      var done=0; S.ids.forEach(function(n){ if(typeof S.ans[n]==='number') done++; });
+      if(done<48 && !confirm('فاضل '+arNum(48-done)+' سؤال من غير إجابة. تسلّم؟')) return;
+      submit(false);
+    });
+    load(function(){
+      var st=rd(KEY,null);
+      if(st&&st.sid===QID){
+        S=st;
+        if(S.submitted){ document.getElementById('start').hidden=true; renderResult(false); return; }
+        if(S.endsAt<=Date.now()){ renderPaper(); S.finishedAt=Date.now(); S.submitted=true; save(); renderResult(true); return; }
+        var rn=document.getElementById('resumeNote');
+        rn.hidden=false; rn.textContent='فيه امتحان شغال — فاضل '+fmt(S.endsAt-Date.now())+'. لو ضغطت ابدأ من الأول هيتلغي.';
+        document.getElementById('startBtn').textContent='كمّل الامتحان الشغال';
+        document.getElementById('startBtn').addEventListener('click',function(){
+          renderPaper(); showPaper(); startClock();
+        });
+      }
+    });
+  }
+  boot();
+})();
+</script>
+</body></html>

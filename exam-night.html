@@ -284,6 +284,10 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   }
 
   function openStep(b){
+    if(b.full && b.page){
+      try{ (window.top||window).location.href=b.page; }catch(e){ location.href=b.page; }
+      return;
+    }
     if(b.anchor){
       var t=document.getElementById(b.anchor);
       if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ t.scrollIntoView(); } }
@@ -402,6 +406,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
           {id:'m_mist',day:'الجمعة ١',dur:'ساعة',title:'بنك الأخطاء',
            sub:'كل سؤال غلطت فيه في البنك بيتجمع هنا لوحده. حله تاني من غير ما تبص على الإجابة.',
            route:'#/bank/s2/m'},
+          {id:'m_mock',day:'الجمعة ١',dur:'ساعة واحدة',title:'امتحان افتراضي',
+           sub:'امتحان حقيقي في التطبيق: ٦٠ دقيقة، ٤٨ اختيار من متعدد + ٤ مقالي، الأسئلة من الأسهل للأصعب، والنتيجة والمراجعة في الآخر.',
+           page:'./mock-exam.html?s=micro',pageTitle:'امتحان افتراضي',full:true},
           {id:'m_364',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
            sub:'كل الأسئلة باختياراتها، الصح معلّم، وتحت كل اختيار سبب صحته أو غلطه — ١٩٥ صفحة.',
            pdf:'assets/summaries/micro-question-bank-364.pdf'},
