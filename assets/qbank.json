@@ -12874,7 +12874,14 @@
       "Present at the time of admission and acquired outside the medical setting",
       "Always caused by multidrug-resistant organisms"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: عدوى المجتمع هي اللي موجودة وقت الدخول واتاخدت برّه المستشفى. ليه الباقي غلط: • A. ٤٨ ساعة بعد الدخول تعريف عدوى المستشفى • B. مش خاصة بالجراحة • D. مش دايمًا مقاومة",
+     "wo": [
+      "٤٨ ساعة بعد الدخول = عدوى مستشفى.",
+      "مش خاصة بالجراحة.",
+      "",
+      "مش دايمًا مقاومة."
+     ]
     },
     {
      "n": 511,
@@ -12886,7 +12893,14 @@
       "An infection acquired by a patient while receiving care in hospital, not present at admission, typically developing ≥48 hours post-admission",
       "An infection acquired at home"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: عدوى المستشفى بتتاخد أثناء الرعاية، مش موجودة وقت الدخول، وبتظهر عادة بعد ٤٨ ساعة أو أكتر. ليه الباقي غلط: • A. الموجود وقت الدخول مجتمعي • B. مش للعاملين بس • D. اللي في البيت مجتمعي",
+     "wo": [
+      "الموجود وقت الدخول مجتمعي.",
+      "مش للعاملين بس.",
+      "",
+      "البيت مجتمعي."
+     ]
     },
     {
      "n": 512,
@@ -12898,7 +12912,14 @@
       "Growth on body surfaces without tissue invasion",
       "Transient presence on inanimate surfaces"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: العدوى الإكلينيكية = تكاثر الميكروب مع علامات وأعراض واضحة. ليه الباقي غلط: • A. من غير علامات دي تحت الإكلينيكية • C. النمو بدون غزو هو colonization • D. الوجود العابر على الأسطح contamination",
+     "wo": [
+      "من غير علامات = تحت إكلينيكية.",
+      "",
+      "النمو بدون غزو = colonization.",
+      "الوجود العابر = contamination."
+     ]
     },
     {
      "n": 513,
@@ -12910,7 +12931,14 @@
       "There is tissue invasion and damage",
       "There is no immune response at all"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: العدوى تحت الإكلينيكية: الميكروب بيتكاثر وبيحرّض مناعة، لكن من غير علامات أو أعراض. ليه الباقي غلط: • A. وجود على جسم جامد مش عدوى • C. الغزو والتلف علامة إكلينيكية • D. فيه استجابة مناعية",
+     "wo": [
+      "وجود على جسم جامد مش عدوى.",
+      "",
+      "الغزو والتلف = إكلينيكية.",
+      "فيه استجابة مناعية."
+     ]
     },
     {
      "n": 514,
@@ -12922,7 +12950,14 @@
       "Pathogen multiplication with signs and symptoms",
       "Growth of microorganisms on body surfaces without tissue invasion, damage or an immune response"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: الـ colonization نمو الميكروبات على أسطح الجسم بدون غزو ولا تلف ولا استجابة مناعية. ليه الباقي غلط: • A. العدوى المستشفوية تعريف تاني • B. الوجود العابر على الأشياء contamination • C. النمو مع أعراض عدوى إكلينيكية",
+     "wo": [
+      "عدوى المستشفى تعريف تاني.",
+      "الوجود العابر = contamination.",
+      "مع أعراض = إكلينيكية.",
+      ""
+     ]
     },
     {
      "n": 515,
@@ -12934,7 +12969,14 @@
       "A chronic carrier state",
       "The transient presence of infectious agents on inanimate surfaces (fomites) or external body parts, without growth or invasion"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: التلوث وجود عابر للميكروب على أسطح جامدة (fomites) أو أجزاء الجسم الخارجية، من غير نمو ولا غزو. ليه الباقي غلط: • A. مش عدوى بأعراض • B. الغزو مش تلوث • C. الحامل المزمن حالة تانية",
+     "wo": [
+      "مش عدوى بأعراض.",
+      "الغزو مش تلوث.",
+      "الحامل المزمن حالة تانية.",
+      ""
+     ]
     },
     {
      "n": 516,
@@ -12946,7 +12988,14 @@
       "Has a contaminated stethoscope",
       "Has a clinical infection with fever"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: الحامل شخص بيشيل الميكروب من غير أعراض، وبرضه مصدر محتمل للعدوى لغيره. ليه الباقي غلط: • B. مش محصور في العجان • C. السماعة الملوثة تلوث مش حامل • D. مش عدوى إكلينيكية بحمى",
+     "wo": [
+      "",
+      "مش محصور في العجان.",
+      "السماعة = تلوث.",
+      "مش عدوى بحمى."
+     ]
     },
     {
      "n": 517,
@@ -12958,7 +13007,14 @@
       "Asymptomatic hepatitis B",
       "Normal gut flora, or E. coli on the perineum"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: من أمثلة الـ colonization فلورا الأمعاء الطبيعية أو E. coli على العجان — نمو بدون غزو ولا أعراض. ليه الباقي غلط: • A. الممرضة الحاملة MRSA دي carrier • B. السماعة تلوث • C. التهاب B من غير أعراض حامل",
+     "wo": [
+      "الممرضة الحاملة = carrier.",
+      "السماعة = تلوث.",
+      "التهاب B من غير أعراض = حامل.",
+      ""
+     ]
     },
     {
      "n": 518,
@@ -12970,7 +13026,14 @@
       "A patient with purulent wound drainage",
       "E. coli on the perineum"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: من أمثلة الحامل ممرضة شايلة MRSA في الأنف من غير أعراض وبتنقل لغيره. ليه الباقي غلط: • B. درابزين ملوث تلوث • C. جرح صديدي عدوى إكلينيكية • D. E. coli على العجان colonization",
+     "wo": [
+      "",
+      "الدرابزين = تلوث.",
+      "الجرح الصديدي = عدوى.",
+      "العجان = colonization."
+     ]
     },
     {
      "n": 519,
@@ -12982,7 +13045,14 @@
       "A high density of severely ill, immunocompromised and surgical patients concentrated in closed environments",
       "Low numbers of vulnerable hosts"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: المستشفى بيجمع مرضى شديدي المرض وناقصي مناعة وجراحيين بكثافة عالية في بيئة مقفولة. ليه الباقي غلط: • A. فيه مضادات حيوية (بل ده سبب مشكلة) • B. فيه أجهزة تداخلية كتير • D. عدد المضيفين الضعفاء عالي",
+     "wo": [
+      "فيه مضادات حيوية.",
+      "فيه أجهزة تداخلية.",
+      "",
+      "الضعفاء كتير مش قليل."
+     ]
     },
     {
      "n": 520,
@@ -12994,7 +13064,14 @@
       "Antibiotic-sensitive organisms",
       "Multidrug-resistant organisms (MDROs) such as MRSA, VRE and Pseudomonas aeruginosa"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: الاستخدام الواسع للمضادات بيعمل ضغط انتخابي بيختار السلالات المقاومة زي MRSA وVRE والسيدوموناس. ليه الباقي غلط: • A. مش الفيروسات • B. مش الفلورا الطبيعية • C. بيختار المقاوم مش الحساس",
+     "wo": [
+      "مش الفيروسات.",
+      "مش الفلورا.",
+      "بيختار المقاوم.",
+      ""
+     ]
     },
     {
      "n": 521,
@@ -13006,7 +13083,14 @@
       "They eliminate environmental reservoirs",
       "Natural anatomical barriers are constantly disrupted by IV lines, endotracheal tubes, urinary catheters and surgical incisions"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: الإجراءات التداخلية بتكسر الحواجز التشريحية: كانيولات وريدية وأنابيب رغامية وقسطرة بولية وشقوق جراحية. ليه الباقي غلط: • A. مش بتعقم المريض • B. مش بتقلل غسل الإيد • C. مش بتشيل المستودعات البيئية",
+     "wo": [
+      "مش بتعقم المريض.",
+      "مش بتقلل غسل الإيد.",
+      "مش بتشيل المستودعات.",
+      ""
+     ]
     },
     {
      "n": 522,
@@ -13018,7 +13102,14 @@
       "Sink drains, bed rails, call buttons and HVAC air-handling systems",
       "A contaminated IV fluid bag"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: من المستودعات البيئية في المستشفى فتحات الصرف ودرابزين السرير وأزرار النداء وأنظمة تكييف الهوا. ليه الباقي غلط: • A. العامل المصاب مصدر بشري • B. فلورا المريض داخلية • D. كيس المحلول الملوث من المحاليل",
+     "wo": [
+      "العامل المصاب مصدر بشري.",
+      "الفلورا داخلية.",
+      "",
+      "المحاليل مصدر تاني."
+     ]
     },
     {
      "n": 523,
@@ -13030,7 +13121,14 @@
       "Surgical patients",
       "Neonates and premature infants"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: حديثي الولادة والمبتسرين عالي الخطورة: مناعة غير ناضجة، IgG قليل، جلد رقيق منفذ، وكثرة وخز الكعب. ليه الباقي غلط: • A. المسنين لسبب تاني • B. العناية المركزة لسبب تاني • C. الجراحيين لسبب تاني",
+     "wo": [
+      "المسنين سبب تاني.",
+      "العناية المركزة سبب تاني.",
+      "الجراحيين سبب تاني.",
+      ""
+     ]
     },
     {
      "n": 524,
@@ -13042,7 +13140,14 @@
       "Colonized",
       "Immunocompromised"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: مرضى الكيماوي ومزروعي الأعضاء ونقص المناعة الخلقي وHIV عالي الخطورة لأنهم ناقصو المناعة. ليه الباقي غلط: • A. مش لأنهم حاملين • B. مش تلوث • C. مش colonization",
+     "wo": [
+      "مش حاملين.",
+      "مش تلوث.",
+      "مش colonization.",
+      ""
+     ]
     },
     {
      "n": 525,
@@ -13054,7 +13159,14 @@
       "Microorganisms originating from outside the patient's body",
       "Organisms from the hospital water supply only"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: المصادر الداخلية = فلورا المريض نفسه اللي بتتنقل لمكان معقم عادة أثناء الإجراءات. ليه الباقي غلط: • B. مش بالحشرات • C. ده خارجي • D. مية المستشفى خارجية",
+     "wo": [
+      "",
+      "مش بالحشرات.",
+      "ده مصدر خارجي.",
+      "المية خارجية."
+     ]
     },
     {
      "n": 526,
@@ -13066,7 +13178,14 @@
       "Unwashed hands of healthcare personnel",
       "The patient's oral flora"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: إيدين العاملين غير المغسولة مصدر خارجي (exogenous). ليه الباقي غلط: • A. فلورا الجلد لنفس المريض داخلية • B. فلورا الأمعاء داخلية • D. فلورا الفم داخلية",
+     "wo": [
+      "فلورا جلده داخلية.",
+      "فلورا الأمعاء داخلية.",
+      "",
+      "فلورا الفم داخلية."
+     ]
     },
     {
      "n": 527,
@@ -13078,7 +13197,14 @@
       "Hospital solutions and biologicals as exogenous sources",
       "Endogenous sources"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: المحاليل الوريدية والأدوية السائلة وبنوك الدم الملوثة من مصادر المستشفى والمستحضرات الحيوية الخارجية. ليه الباقي غلط: • A. مش colonization • B. مش ناقل حشري • D. مش مصدر داخلي",
+     "wo": [
+      "مش colonization.",
+      "مش ناقل حشري.",
+      "",
+      "مش داخلي."
+     ]
     },
     {
      "n": 528,
@@ -13090,7 +13216,14 @@
       "Rotavirus and poliovirus",
       "HBV, HCV, HIV-1/2 and CMV"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: الفيروسات المنقولة بالدم: HBV وHCV وHIV-1/2 وCMV. ليه الباقي غلط: • A. الإنفلونزا والحصبة تنفسية • B. السعار وهيربس مش نقل دم • C. الروتا وشلل الأطفال معوية",
+     "wo": [
+      "الإنفلونزا تنفسية.",
+      "السعار مش نقل دم.",
+      "الروتا معوية.",
+      ""
+     ]
     },
     {
      "n": 529,
@@ -13102,7 +13235,14 @@
       "Plasmodium species (malaria)",
       "Giardia"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: البلازموديوم (الملاريا) من الطفيليات المنقولة بالدم. ليه الباقي غلط: • A. الأميبا معوية • B. توكسوبلازما مش المذكورة للنقل بالدم هنا • D. الجيارديا معوية",
+     "wo": [
+      "الأميبا معوية.",
+      "توكسوبلازما مش دي.",
+      "",
+      "الجيارديا معوية."
+     ]
     },
     {
      "n": 530,
@@ -13114,7 +13254,14 @@
       "Toxoid, Oral polio, Rotavirus, Coronavirus and Haemophilus",
       "Toxoplasma gondii, Other (syphilis, varicella-zoster, Zika), Rubella, CMV and HSV/HIV"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: TORCH = توكسوبلازما، Other (زهري وجديري وزيكا)، روبيلا، CMV، وهيربس/HIV. ليه الباقي غلط: • A. مش تيتانوس وأوركايتس • B. مش تدرن وسلاق • C. مش توكسويد وبوليو",
+     "wo": [
+      "مش تيتانوس.",
+      "مش تدرن.",
+      "مش توكسويد.",
+      ""
+     ]
     },
     {
      "n": 531,
@@ -13126,7 +13273,14 @@
       "By insect bite",
       "By blood transfusion"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: انتقال GBS والجونوكوكس أثناء الولادة أو من قناة الولادة. ليه الباقي غلط: • B. مش عبر المشيمة • C. مش بعضّة حشرة • D. مش نقل دم",
+     "wo": [
+      "",
+      "مش عبر المشيمة.",
+      "مش حشرات.",
+      "مش نقل دم."
+     ]
     },
     {
      "n": 532,
@@ -13138,7 +13292,14 @@
       "Catheter-associated urinary tract infection (CAUTI)",
       "Tetanus"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: الـ CAUTI (التهاب مسالك بالقسطرة) واحدة من الأربعة الكبار في عدوى الأجهزة. ليه الباقي غلط: • A. الدفتيريا مش عدوى جهاز • B. التيفود مش جهاز • D. التيتانوس مش جهاز",
+     "wo": [
+      "الدفتيريا مش جهاز.",
+      "التيفود مش جهاز.",
+      "",
+      "التيتانوس مش جهاز."
+     ]
     },
     {
      "n": 533,
@@ -13150,7 +13311,14 @@
       "Central venous catheters",
       "Indwelling urinary catheters"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: CAUTI مرتبط بالقسطرة البولية الداخلية (indwelling). ليه الباقي غلط: • A. الشقوق الجراحية للـ SSI • B. أجهزة التنفس للـ VAP • C. الكانيولا المركزية للـ CLABSI",
+     "wo": [
+      "الشقوق = SSI.",
+      "التنفس = VAP.",
+      "المركزية = CLABSI.",
+      ""
+     ]
     },
     {
      "n": 534,
@@ -13162,7 +13330,14 @@
       "Candida albicans",
       "Staphylococcus aureus"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: بروتيوس ميرابيليس من أشهر الميكروبات المرتبطة بالقسطرة في CAUTI. ليه الباقي غلط: • B. البورديتيلا تنفسي • C. الكانديدا مش المذكورة هنا • D. الستاف مش المرتبط بالقسطرة هنا",
+     "wo": [
+      "",
+      "البورديتيلا تنفسي.",
+      "الكانديدا مش دي.",
+      "الستاف مش هنا."
+     ]
     },
     {
      "n": 535,
@@ -13174,7 +13349,14 @@
       "Keeping the drainage bag below bladder level at all times",
       "Disconnecting the closed drainage system routinely"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: كيس التصريف لازم يفضل تحت مستوى المثانة طول الوقت عشان البول ما يرجعش. ليه الباقي غلط: • A. رفعه فوق المثانة خطر • B. قسطرة لكل مريض مرفوض • D. فك النظام المقفول مرفوض",
+     "wo": [
+      "رفع الكيس خطر.",
+      "قسطرة لكل مريض مرفوض.",
+      "",
+      "فك النظام المقفول مرفوض."
+     ]
     },
     {
      "n": 536,
@@ -13186,7 +13368,14 @@
       "Central venous catheters (CVCs)",
       "Surgical wounds"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: CLABSI مرتبط بالكانيولا الوريدية المركزية. ليه الباقي غلط: • A. أجهزة التنفس للـ VAP • B. القسطرة البولية للـ CAUTI • D. الجروح للـ SSI",
+     "wo": [
+      "التنفس = VAP.",
+      "البولية = CAUTI.",
+      "",
+      "الجروح = SSI."
+     ]
     },
     {
      "n": 537,
@@ -13198,7 +13387,14 @@
       "Vibrio cholerae",
       "Clostridium tetani"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: الستافيلوكوكس أوريوس بما فيه MRSA من أشهر أسباب CLABSI. ليه الباقي غلط: • B. الدفتيريا تنفسي • C. الكوليرا معوي • D. التيتانوس مش من العدوى دي",
+     "wo": [
+      "",
+      "الدفتيريا تنفسي.",
+      "الكوليرا معوي.",
+      "التيتانوس مش دي."
+     ]
     },
     {
      "n": 538,
@@ -13210,7 +13406,14 @@
       "A 15-second friction rub with alcohol or chlorhexidine before accessing the line",
       "Cleaning the patient's skin before surgery"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: scrub the hub = فرك ١٥ ثانية بالكحول أو الكلورهيكسيدين قبل الوصول للخط. ليه الباقي غلط: • A. مش الدرابزين • B. مش الجرح • D. مش جلد المريض قبل الجراحة",
+     "wo": [
+      "مش الدرابزين.",
+      "مش الجرح.",
+      "",
+      "مش جلد المريض."
+     ]
     },
     {
      "n": 539,
@@ -13222,7 +13425,14 @@
       "Surgical incisions",
       "Urinary catheters"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: VAP مرتبط بأجهزة التنفس والأنابيب الرغامية. ليه الباقي غلط: • A. الكانيولا المركزية CLABSI • C. الشقوق الجراحية SSI • D. القسطرة البولية CAUTI",
+     "wo": [
+      "المركزية = CLABSI.",
+      "",
+      "الشقوق = SSI.",
+      "البولية = CAUTI."
+     ]
     },
     {
      "n": 540,
@@ -13234,7 +13444,14 @@
       "Salmonella typhi",
       "Neisseria meningitidis"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: أسينيتوباكتر بوماني من مسببات VAP المذكورة. ليه الباقي غلط: • A. البروسيلا حيوانية • C. السالمونيلا معوية • D. الميننجوكوكس تنفسي بسحايا",
+     "wo": [
+      "البروسيلا حيوانية.",
+      "",
+      "السالمونيلا معوية.",
+      "الميننجوكوكس سحايا."
+     ]
     },
     {
      "n": 541,
@@ -13246,7 +13463,14 @@
       "Avoiding oral hygiene",
       "Elevating the head of the bed to 30°–45°"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: من أهم وقاية VAP رفع رأس السرير ٣٠°–٤٥°. ليه الباقي غلط: • A. الاستيقاظ من التهدئة مطلوب • B. الفلات ممنوع • C. نظافة الفم مطلوبة",
+     "wo": [
+      "الاستيقاظ مطلوب.",
+      "الفلات ممنوع.",
+      "نظافة الفم مطلوبة.",
+      ""
+     ]
     },
     {
      "n": 542,
@@ -13258,7 +13482,14 @@
       "Systemic staphylococcal infection",
       "Surgical site infection"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: SSI = surgical site infection (عدوى موضع الجراحة). ليه الباقي غلط: • A. مش فحص عينة • B. مش مؤشر تعقيم • C. مش عدوى ستاف جهازية",
+     "wo": [
+      "مش فحص عينة.",
+      "مش مؤشر تعقيم.",
+      "مش عدوى جهازية.",
+      ""
+     ]
     },
     {
      "n": 543,
@@ -13270,7 +13501,14 @@
       "Bordetella pertussis",
       "Clostridium botulinum"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: E. coli من أشهر مسببات عدوى موضع الجراحة في جراحات البطن. ليه الباقي غلط: • B. التدرن مش دي • C. البورديتيلا تنفسي • D. البوتولينم تسمم غذائي",
+     "wo": [
+      "",
+      "التدرن مش دي.",
+      "البورديتيلا تنفسي.",
+      "البوتولينم تسمم."
+     ]
     },
     {
      "n": 544,
@@ -13282,7 +13520,14 @@
       "Oral antibiotics only",
       "Applying talcum powder"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: تحضير جلد المريض قبل الجراحة بيشمل دش بالكلورهيكسيدين. ليه الباقي غلط: • A. الحلاقة بالموس بترفع الخطر • C. مضاد فموي لوحده مش تحضير جلد • D. بودرة التلك مرفوضة",
+     "wo": [
+      "الحلاقة بالموس خطر.",
+      "",
+      "المضاد الفموي مش تحضير جلد.",
+      "التلك مرفوض."
+     ]
     },
     {
      "n": 545,
@@ -13294,7 +13539,14 @@
       "Blood splashes only",
       "Airborne particles of 5 µm or less only"
      ],
-     "a": 1
+     "a": 1,
+     "why": "ليه صح: الماسك الجراحي بيحمي الأغشية المخاطية من الرزاز الكبير (>٥ ميكرون). ليه الباقي غلط: • A. مش لكل الهوا بنفس الكفاءة • C. مش لرش الدم بس • D. الجزيئات ≤٥ محتاجة N95",
+     "wo": [
+      "مش لكل الهوا.",
+      "",
+      "مش لرش الدم بس.",
+      "≤٥ ميكرون للـN95."
+     ]
     },
     {
      "n": 546,
@@ -13306,7 +13558,14 @@
       "Is high-efficiency and tight-fitting, filtering ≥95% of airborne particles (≤5 µm) such as TB, measles or varicella",
       "Is used only for eye protection"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: N95 كفاءة عالية ومحكم، بيفلتر ≥٩٥٪ من جزيئات الهوا ≤٥ ميكرون زي السل والحصبة والجديري. ليه الباقي غلط: • A. مش فضفاض • B. مش للرزاز الكبير بس • D. مش لحماية العين",
+     "wo": [
+      "مش فضفاض.",
+      "مش للرزاز الكبير بس.",
+      "",
+      "مش لحماية العين."
+     ]
     },
     {
      "n": 547,
@@ -13318,7 +13577,14 @@
       "Bed making only",
       "Serving food"
      ],
-     "a": 0
+     "a": 0,
+     "why": "ليه صح: حماية العين والوجه في الرشاش عالي الخطورة أثناء إجراءات توليد الهباء زي شفط رغامي الرضيع وتركيب الأنبوبة. ليه الباقي غلط: • B. قياس الضغط روتيني • C. ترتيب السرير مش رشاش • D. تقديم الأكل مش رشاش",
+     "wo": [
+      "",
+      "قياس الضغط روتيني.",
+      "ترتيب السرير مش رشاش.",
+      "الأكل مش رشاش."
+     ]
     },
     {
      "n": 548,
@@ -13330,7 +13596,14 @@
       "Diaper changes",
       "Invasive procedures"
      ],
-     "a": 3
+     "a": 3,
+     "why": "ليه صح: الجوانتي المعقم للإجراءات التداخلية. ليه الباقي غلط: • A. ترتيب السرير مش تداخلي • B. التغذية مش تداخلي • C. تغيير الحفاض مش تداخلي",
+     "wo": [
+      "ترتيب السرير مش تداخلي.",
+      "التغذية مش تداخلي.",
+      "الحفاض مش تداخلي.",
+      ""
+     ]
     },
     {
      "n": 549,
@@ -13342,77 +13615,94 @@
       "Prevent shed hair or dust from contaminating sterile fields and protect footwear from heavy fluid spills",
       "Improve appearance"
      ],
-     "a": 2
+     "a": 2,
+     "why": "ليه صح: غطاء الشعر والحذاء بيمنع الشعر والتراب من تلويث الميدان المعقم، وبيحمي الحذاء من انسكاب السوائل. ليه الباقي غلط: • A. مش بديل لغسل الإيد • B. مش بيعقم البيئة • D. مش للمظهر",
+     "wo": [
+      "مش بديل لغسل الإيد.",
+      "مش بيعقم البيئة.",
+      "",
+      "مش للمظهر."
+     ]
     },
     {
      "n": 550,
      "k": "blank",
      "t": "A community-acquired infection is present at the time of ______________________, while a healthcare- associated infection typically develops ≥ ______________________ hours post-admission.",
      "o": [],
-     "ans": "admission; 48"
+     "ans": "admission; 48",
+     "why": "ليه صح: عدوى المجتمع موجودة وقت الدخول، وعدوى المستشفى بتظهر بعد ٤٨ ساعة."
     },
     {
      "n": 551,
      "k": "blank",
      "t": "______________________ is growth of microorganisms on body surfaces without tissue invasion, damage or an immune response, while ______________________ is the transient presence of infectious agents on inanimate surfaces.",
      "o": [],
-     "ans": "Colonization; contamination"
+     "ans": "Colonization; contamination",
+     "why": "ليه صح: الـ colonization نمو بدون غزو، والـ contamination وجود عابر على الأسطح."
     },
     {
      "n": 552,
      "k": "blank",
      "t": "A ______________________ harbours a pathogen without symptoms and is a potential source of infection to others, for example a nurse carrying MRSA in the anterior nares.",
      "o": [],
-     "ans": "carrier"
+     "ans": "carrier",
+     "why": "ليه صح: الحامل بيشيل الميكروب من غير أعراض وبيبقى مصدر لغيره."
     },
     {
      "n": 553,
      "k": "blank",
      "t": "Extensive antibiotic use creates selection pressure favouring multidrug-resistant organisms such as ______________________, VRE and Pseudomonas aeruginosa.",
      "o": [],
-     "ans": "MRSA"
+     "ans": "MRSA",
+     "why": "ليه صح: الضغط الانتخابي بيختار MRSA وVRE والسيدوموناس."
     },
     {
      "n": 554,
      "k": "blank",
      "t": "______________________ sources are microorganisms from the patient's own normal flora that relocate to a normally sterile site, while ______________________ sources originate outside the patient's body.",
      "o": [],
-     "ans": "Endogenous; exogenous"
+     "ans": "Endogenous; exogenous",
+     "why": "ليه صح: المصادر الداخلية من فلورا المريض، والخارجية من برّه جسمه."
     },
     {
      "n": 555,
      "k": "blank",
      "t": "The TORCH complex stands for Toxoplasma, Other, ______________________, Cytomegalovirus and ______________________.",
      "o": [],
-     "ans": "Rubella; Herpes simplex virus (HSV)"
+     "ans": "Rubella; Herpes simplex virus (HSV)",
+     "why": "ليه صح: TORCH = توكسوبلازما، Other، روبيلا، CMV، هيربس."
     },
     {
      "n": 556,
      "k": "blank",
      "t": "The \"Big Four\" device-associated HAIs are CAUTI, CLABSI, ______________________ and ______________________.",
      "o": [],
-     "ans": "VAP (ventilator-associated pneumonia); SSI (surgical site infection)"
+     "ans": "VAP (ventilator-associated pneumonia); SSI (surgical site infection)",
+     "why": "ليه صح: الأربعة الكبار CAUTI وCLABSI وVAP وSSI."
     },
     {
      "n": 557,
      "k": "blank",
      "t": "CAUTI is associated with ______________________ urinary catheters, and CLABSI with ______________________ venous catheters.",
      "o": [],
-     "ans": "indwelling; central"
+     "ans": "indwelling; central",
+     "why": "ليه صح: CAUTI بالقسطرة البولية، وCLABSI بالكانيولا المركزية."
     },
     {
      "n": 558,
      "k": "blank",
      "t": "\"Scrub the hub\" is a ______________________-second friction rub with alcohol or chlorhexidine before accessing a line.",
      "o": [],
-     "ans": "15"
+     "ans": "15",
+     "why": "ليه صح: scrub the hub فرك ١٥ ثانية قبل الوصول للخط."
     },
     {
      "n": 559,
      "k": "blank",
      "t": "For VAP prevention, the head of the bed should be elevated to ______________________°– ______________________°.",
      "o": [],
-     "ans": "30; 45"
+     "ans": "30; 45",
+     "why": "ليه صح: رفع رأس السرير ٣٠°–٤٥° من أهم وقاية VAP."
     },
     {
      "n": 560,
