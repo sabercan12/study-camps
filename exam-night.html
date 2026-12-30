@@ -388,7 +388,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
            sub:'',pdf:'assets/summaries/micro-practice-navy-172p.pdf'},
           {id:'m_50',day:'بكرة ٣١',dur:'ساعة',title:'أهم ٥٠ سؤال في الميكرو',
            sub:'أهم ٥٠ سؤال — الفخاخ والاستثناءات والأرقام اللي بتتقلب.',
-           anchor:'n50'},
+           page:'./top50-micro.html?s=micro',pageTitle:'أهم ٥٠ سؤال في الميكرو',full:true},
           {id:'m_models',day:'بكرة ٣١',dur:'ساعتين',title:'النماذج العشرة',
            sub:'١٠ نماذج امتحانات على مادة الميكرو، في تاب الامتحانات.',
            route:'#/exams/s0'},
@@ -403,16 +403,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
            pdf:'assets/summaries/micro-tables-97.pdf'},
           {id:'m_brief',day:'الجمعة ١',dur:'ساعة',title:'البريف في رغيف',
            sub:'٢٤ صفحة — البريف كامل قبل يوم الامتحان.',
-           pdf:'assets/summaries/micro-brief-24p.pdf'},
-          {id:'m_364',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
-           sub:'كل الأسئلة باختياراتها، الصح معلّم، وتحت كل اختيار سبب صحته أو غلطه — ١٩٥ صفحة.',
-           pdf:'assets/summaries/micro-question-bank-364.pdf'}
+           pdf:'assets/summaries/micro-brief-24p.pdf'}
         ];
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
         var subM=document.getElementById('sub');
         if(subM){ subM.textContent='خطة الميكرو — خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
-        renderNight50();
         render();
         return;
       }
