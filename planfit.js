@@ -119,9 +119,9 @@
     if (qsub) {
       var dm = qbankDone(), dp = qsub.dp || '';
       (qsub.quizzes || []).forEach(function (z) {
-        var n = (typeof z.i1 === 'number' && typeof z.i0 === 'number') ? (z.i1 - z.i0 + 1) : null;
+        var qs = z.ids ? (qsub.q || []).filter(function (q) { return z.ids.indexOf(q.n) >= 0; }) : ((typeof z.i1 === 'number' && typeof z.i0 === 'number') ? (qsub.q || []).slice(z.i0, z.i1 + 1) : []);
+        var n = qs.length;
         if (!n) return;
-        var qs = (qsub.q || []).slice(z.i0, z.i1 + 1);
         var solved = qs.filter(function (q) { return dm[dp + q.n]; }).length;
         items.push({ kind: 'كويز', name: z.n, questions: n, solved: solved,
           done: qs.length > 0 && solved >= qs.length, min: Math.max(5, Math.round(n * RATE_Q)) });
