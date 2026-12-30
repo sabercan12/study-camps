@@ -408,7 +408,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
         var subM=document.getElementById('sub');
-        if(subM){ subM.textContent='خطة الميكرو — خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
+        if(subM){ subM.textContent=''; subM.hidden=true; }
         render();
         return;
       }
