@@ -275,29 +275,50 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     document.getElementById('fill').style.width=(BLOCKS.length?Math.round(done*100/BLOCKS.length):0)+'%';
   }
 
+  function openInViewer(src, title){
+    var vt=document.getElementById('vtitle'), fr=document.getElementById('vframe'), vw=document.getElementById('viewer');
+    if(!fr||!vw){ try{ (window.top||window).location.href=src; }catch(e){ location.href=src; } return; }
+    if(vt) vt.textContent=title||'';
+    fr.src=src;
+    vw.hidden=false;
+    try{ vw.scrollIntoView({block:'start'}); }catch(e){}
+  }
+
   function openPdf(file){
-    try{ (window.top||window).location.href='./'+file; }catch(e){ location.href='./'+file; }
+    /* الملفات بتفتح جوه صفحة الخطة نفسها، والرجوع بيرجّعه للخطة — مش تنقل بره التطبيق */
+    openInViewer('./'+file, 'الملف');
   }
 
   function openRoute(route){
+    /* بنفتح الوجهة جوه التطبيق نفسه: بنبعت الحالة لراوتر التطبيق بدل تنقل كامل للصفحة،
+       لأن التنقل الكامل هو اللي كان بيطلّع الطالب بره التطبيق على الموبايل. */
+    var t=null; try{ t=window.top; }catch(e){ t=null; }
+    if(t && t!==window && t.history && t.document){
+      try{
+        var m=/^#\/(bank|notes|exams)(?:\/s(\d+))?(?:\/e(\d+))?(?:\/(m|x|q)(\d+)?)?/.exec(route)||[];
+        var key=m[1]||'bank', hasS=!!m[2], hasE=!!m[3], hasM=m[4]==='m', hasQ=m[4]==='q';
+        var i=hasS?parseInt(m[2],10):0;
+        var j=hasE?parseInt(m[3],10):(hasQ&&m[5]?parseInt(m[5],10):-1);
+        var st={szSec:key, level:(key==='notes')?(hasS?1:0):(hasE?2:(hasQ?2:(hasS?1:0))), si:i};
+        if(key==='bank') st.quiz=hasM?-2:j;
+        if(key==='exams'){ st.exam=j; st.quiz=-1; }
+        t.history.pushState(st,'',route);
+        t.dispatchEvent(new PopStateEvent('popstate',{state:st}));
+        return;
+      }catch(e){}
+    }
     try{ (window.top||window).location.href='./index.html'+route; }catch(e){ location.href='./index.html'+route; }
   }
 
   function openStep(b){
-    if(b.full && b.page){
-      try{ (window.top||window).location.href=b.page; }catch(e){ location.href=b.page; }
-      return;
-    }
+    if(b.full && b.page){ openInViewer(b.page, b.pageTitle||b.title); return; }
     if(b.anchor){
       var t=document.getElementById(b.anchor);
       if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ t.scrollIntoView(); } }
       return;
     }
     if(b.pdf){ openPdf(b.pdf); return; }
-    if(b.route){
-      try{ (window.top||window).location.href='./index.html'+b.route; }catch(e){ location.href='./index.html'+b.route; }
-      return;
-    }
+    if(b.route){ openRoute(b.route); return; }
     document.getElementById('vtitle').textContent=b.pageTitle||b.title;
     var fr=document.getElementById('vframe'), loaded=false;
     try{ fr.addEventListener('load',function(){ loaded=true; }); }catch(e){}
