@@ -500,6 +500,8 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     var isOwner = false;
     try { isOwner = localStorage.getItem('camps3.owner.v1') === '1'; } catch (e) {}
     var OPEN = window.SZ_NIGHT_OPEN || {};
+    /* ليلة امتحان الميكرو مفتوحة لكل الطلبة */
+    if (SID === 'micro') OPEN.micro = 1;
     if (!isOwner && !OPEN[SID]) {
       var box = document.getElementById('steps');
       if (box) {
