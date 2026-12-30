@@ -300,10 +300,11 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   (function () {
     var isOwner = false;
     try { isOwner = localStorage.getItem('camps3.owner.v1') === '1'; } catch (e) {}
-    if (SID === 'micro' && !isOwner) {
+    var OPEN = window.SZ_NIGHT_OPEN || {};
+    if (!isOwner && !OPEN[SID]) {
       var box = document.getElementById('steps');
       if (box) {
-        box.innerHTML = '<div style="padding:30px 18px;text-align:center;font-weight:800;font-size:16px;line-height:1.9">\u0647\u062a\u062a\u0641\u062a\u062d \u0642\u0631\u064a\u0628 \u{1F512}<br><span style="font-weight:600;font-size:13px;opacity:.75">\u062e\u0637\u0629 \u0644\u064a\u0644\u0629 \u0627\u0644\u0645\u0627\u064a\u0643\u0631\u0648 \u0644\u0633\u0647 \u0628\u062a\u062a\u062c\u0647\u0632.</span></div>';
+        box.innerHTML = '<div style="padding:30px 18px;text-align:center;font-weight:800;font-size:16px;line-height:1.9">\u0647\u062a\u062a\u0641\u062a\u062d \u0642\u0631\u064a\u0628 \u{1F512}<br><span style="font-weight:600;font-size:13px;opacity:.75">\u062e\u0637\u0629 \u0644\u064a\u0644\u0629 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0644\u0633\u0647 \u0628\u062a\u062a\u062c\u0647\u0632.</span></div>';
       }
       var pm = document.getElementById('pmeta'); if (pm) pm.textContent = '';
       var fl = document.getElementById('fill'); if (fl) fl.style.width = '0%';
