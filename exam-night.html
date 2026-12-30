@@ -93,7 +93,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
 .pbar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s}
 .pmeta{font-size:12px;color:var(--ink2);margin:0 0 12px}
 .steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px}
+.step{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px}
 .step .top{display:flex;align-items:flex-start;gap:10px}
 .step .dur{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 9px;white-space:nowrap}
 .step .tx{flex:1 1 auto;min-width:0}
@@ -108,6 +108,21 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
 .step.on{border-color:var(--accent)}
 .step.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .step.on .tx strong{opacity:.6}
+.dayh{margin:16px 2px 6px;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.2px}
+.dayh:first-child{margin-top:4px}
+.lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.lk{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:800;
+  padding:8px 12px;border-radius:10px;cursor:pointer}
+.tw{margin:26px 0 0}
+.tw h2{font-size:16px;font-weight:800;margin:0 0 4px}
+.tw .tsub{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0 0 10px}
+.tw .it{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:11px 12px;margin:0 0 8px}
+.tw .it .num{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.tw .it .tx{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.65;font-weight:700}
+.tw .it .tx small{display:block;font-weight:600;color:var(--ink2);font-size:12px;margin-top:2px}
+.tw .it .open{flex:0 0 auto}
 .n50{margin:24px 0 0}
 .n50 h2{font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 5px}
 .n50 .nsub{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0 0 4px}
@@ -141,6 +156,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   <div class="pmeta" id="pmeta">—</div>
 </div>
 <div id="steps" class="steps"></div>
+<div id="twelve" class="tw" hidden></div>
 <div id="n50" class="n50" hidden></div>
 <div id="viewer" class="viewer" hidden>
   <div class="vhead"><strong id="vtitle">—</strong><button type="button" id="vback">→ رجوع</button></div>
@@ -208,7 +224,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     var box=document.getElementById('steps'); box.innerHTML='';
     var t=ticks(), done=0;
     var dmap=rd('sz.qbank.done.v1',{});
+    var lastDay='';
     BLOCKS.forEach(function(b,bi){
+      if(b.day && b.day!==lastDay){ lastDay=b.day; box.appendChild(el('div','dayh',b.day)); }
       var aon=false;
       if(b.autoIds&&b.autoIds.length){ aon=b.autoIds.every(function(n){ return !!dmap[b.dp+n]; }); }
       var on=!!t[b.id]||aon; if(on&&!t[b.id]&&aon){ setTick(b.id,1); t[b.id]=1; }
@@ -218,7 +236,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       var ck=el('button','ck','✓'); ck.type='button'; ck.setAttribute('aria-label','خلصت');
       ck.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); setTick(b.id,!on); render(); });
       top.appendChild(ck);
-      var _lbl=(bi===BLOCKS.length-1)?'آخر خطوة والأهم':('خطوة '+arNum(bi+1));
+      var _lbl=b.day?('خطوة '+arNum(bi+1)):((bi===BLOCKS.length-1)?'آخر خطوة والأهم':('خطوة '+arNum(bi+1)));
       top.appendChild(el('span','dur',_lbl));
       var tx=el('div','tx');
       tx.appendChild(el('strong',null,b.title));
@@ -241,6 +259,16 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         });
       }
       card.appendChild(acts);
+      if(b.links && b.links.length){
+        var lr=el('div','lrow');
+        b.links.forEach(function(lk){
+          var lb=el('button','lk',lk.label); lb.type='button';
+          lb.setAttribute('aria-label',lk.label+' — '+b.title);
+          lb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openRoute(lk.route); });
+          lr.appendChild(lb);
+        });
+        card.appendChild(lr);
+      }
       box.appendChild(card);
     });
     document.getElementById('pmeta').textContent='خلصت '+arNum(done)+' من '+arNum(BLOCKS.length)+' خطوات';
@@ -251,7 +279,16 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     try{ (window.top||window).location.href='./'+file; }catch(e){ location.href='./'+file; }
   }
 
+  function openRoute(route){
+    try{ (window.top||window).location.href='./index.html'+route; }catch(e){ location.href='./index.html'+route; }
+  }
+
   function openStep(b){
+    if(b.anchor){
+      var t=document.getElementById(b.anchor);
+      if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ t.scrollIntoView(); } }
+      return;
+    }
     if(b.pdf){ openPdf(b.pdf); return; }
     if(b.route){
       try{ (window.top||window).location.href='./index.html'+b.route; }catch(e){ location.href='./index.html'+b.route; }
@@ -267,6 +304,42 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       if(loaded) return;
       try{ (window.top||window).location.href=b.page; }catch(e){ location.href=b.page; }
     },8000);
+  }
+
+  function renderTwelve(){
+    if(SID!=='micro') return;
+    var host=document.getElementById('twelve'); if(!host) return;
+    var ITEMS=[
+      ['اقرا ملخص المحاضرتين اللي واقف فيهم بس','مراجعة سريعة، مش قراءة من الأول.',{route:'#/notes/s0'}],
+      ['حل ٢٠ سؤال من بنك الأخطاء','اللي غلطت فيه قبل كده هو اللي هيتكرر في الامتحان.',{route:'#/bank/s2/m'}],
+      ['راجع الأرقام اللي بتتنسي','٧٠S للبكتيريا · ٥٦٠ سعر لكل جرام · ١٢١° للأوتوكلاف · ٩٩٫٩٧٪ للـHEPA · ٦ حلقات لسلسلة العدوى',null],
+      ['راجع الفرق بين الموجب والسالبة','الموجبة: ببتيدوجليكان سميك بدون غشاء خارجي. السالبة: غشاء خارجي وLPS.',null],
+      ['راجع TORCH واللقاحات','TORCH: توكسوبلازما، أخرى، روبيلا، CMV، هربس. واللقاح الحي ممنوع على مثبطي المناعة.',null],
+      ['راجع المضادات والمقاومة','البيتالاكتام على الجدار، والميكوبلازما بلا جدار فمقاومة طبيعيًا.',null],
+      ['راجع التعقيم بالترتيب','أوتوكلاف ١٢١° · فرن هوائي ١٦٠° ساعة · ترشيح للسوائل الحساسة · HEPA للهوا.',null],
+      ['راجع الأربعة الكبار','CAUTI · CLABSI · VAP · SSI، وإزاي كل واحد بيتمنع.',null],
+      ['راجع العينات اللي ممنوع تبرد','مزرعة الدم والسائل المخي عمرهم ما بيتبرّدوا.',null],
+      ['حل كويز محاضرة ٥ مرة أخيرة','٦٠ سؤال، أطول محاضرة وأكترها أسئلة.',{route:'#/bank/s2/q4'}],
+      ['حضّر حاجتك','الكارنيه، القلم، والوصول قبل ١٢:٠٠.',null],
+      ['نام بدري','مفيش مذاكرة بعد ١٢ بالليل. النوم أهم من سؤال زيادة.',null]
+    ];
+    var h='<h2>١٢ حاجة تعملها</h2><p class="tsub">قايمة قصيرة ليلة ويوم الامتحان — من غير مذاكرة جديدة.</p>';
+    host.innerHTML=h;
+    ITEMS.forEach(function(it,i){
+      var row=document.createElement('div'); row.className='it';
+      var n=document.createElement('div'); n.className='num'; n.textContent=arNum(i+1);
+      var tx=document.createElement('div'); tx.className='tx';
+      var b=document.createElement('div'); b.textContent=it[0]; tx.appendChild(b);
+      if(it[1]){ var sm=document.createElement('small'); sm.textContent=it[1]; tx.appendChild(sm); }
+      row.appendChild(n); row.appendChild(tx);
+      if(it[2]&&it[2].route){
+        var ob=document.createElement('button'); ob.className='open'; ob.type='button'; ob.textContent='افتح';
+        ob.addEventListener('click',function(){ openRoute(it[2].route); });
+        row.appendChild(ob);
+      }
+      host.appendChild(row);
+    });
+    host.hidden=false;
   }
 
   function build(){
@@ -298,22 +371,45 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       /* خطة ليلة الميكرو — مبنية على ترتيب صابر: جرد الأولويات، أضعف محاضرة الأول، ثم الثلاثي،
          وبعد كل محاضرتين بنك، وقبل النوم ملف التدريبات، وآخر حاجة ورقة الأرقام، والصبح الأخطاء بس. */
       if(SID==='micro'){
-        /* الخطوات القديمة اتشالت بطلب صابر — الصفحة فاضية لحد ما الخطة الجديدة تتنزل */
-        BLOCKS=[];
-        var box0=document.getElementById('steps');
-        if(box0){
-          box0.innerHTML='<div style="padding:34px 20px;text-align:center;line-height:2">'
-            + '<div style="font-weight:800;font-size:17px">خطة ليلة الامتحان بتتبني من أول وجديد \u{1F319}</div>'
-            + '<div style="font-weight:600;font-size:13px;opacity:.75;margin-top:8px">الخطوات القديمة اتشالت، والخطة الجديدة هتنزل هنا أول ما تخلص.</div>'
-            + '</div>';
-        }
-        var subEl0=document.getElementById('sub');
-        if(subEl0){ subEl0.textContent='خطة ليلة الامتحان — الخطوات بتتبني دلوقتي.'; }
-        var pm0=document.getElementById('pmeta'); if(pm0) pm0.textContent='';
-        var fl0=document.getElementById('fill'); if(fl0) fl0.style.width='0%';
+        /* خطة الميكرو: أربع أيام بالترتيب، وكل خطوة بتفتح الشاشة اللي بتخصها */
+        BLOCKS=[
+          {id:'m_sum',day:'النهاردة',dur:'ساعة ونص',title:'الملخصات — ١٢ ملخص · ٦٠ صفحة',
+           sub:'ملخصات الميكرو الـ١٢، ٥ صفحات لكل محاضرة. ابدأ بالمحاضرة اللي واقف فيها.',
+           route:'#/notes/s0'},
+          {id:'m_bank',day:'النهاردة',dur:'ساعتين',title:'بنك الأسئلة — ٣٦٤ سؤال',
+           sub:'افتح بنك الميكرو نفسه، وابدأ بالمحاضرتين الأكبر: محاضرة ٥ (٦٠ سؤال) ومحاضرة ٢ (٤٨ سؤال).',
+           route:'#/bank/s2',
+           links:[{label:'محاضرة ٥ · ٦٠ سؤال',route:'#/bank/s2/q4'},
+                  {label:'محاضرة ٢ · ٤٨ سؤال',route:'#/bank/s2/q1'}]},
+          {id:'m_rest',day:'بكرة ٣١',dur:'ساعتين ونص',title:'باقي المحاضرات في البنك — ٢٥٦ سؤال',
+           sub:'عشر محاضرات من الأكبر للأصغر. كل واحدة بتفتح كويزها لوحده.',
+           route:'#/bank/s2',
+           links:[{label:'٤ · ٤٢',route:'#/bank/s2/q3'},
+                  {label:'٧ · ٣٩',route:'#/bank/s2/q6'},
+                  {label:'١٠ · ٣٩',route:'#/bank/s2/q9'},
+                  {label:'١١ · ٣٦',route:'#/bank/s2/q10'},
+                  {label:'١٢ · ٣٤',route:'#/bank/s2/q11'},
+                  {label:'١ · ٢٩',route:'#/bank/s2/q0'},
+                  {label:'٣ · ١٥',route:'#/bank/s2/q2'},
+                  {label:'٨ · ٩',route:'#/bank/s2/q7'},
+                  {label:'٦ · ٨',route:'#/bank/s2/q5'},
+                  {label:'٩ · ٥',route:'#/bank/s2/q8'}]},
+          {id:'m_mist',day:'الجمعة ١',dur:'ساعة',title:'بنك الأخطاء',
+           sub:'كل سؤال غلطت فيه في البنك بيتجمع هنا لوحده. حله تاني من غير ما تبص على الإجابة.',
+           route:'#/bank/s2/m'},
+          {id:'m_file',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
+           sub:'كل الأسئلة باختياراتها، الصح معلّم، وتحت كل اختيار سبب صحته أو غلطه — ١٩٥ صفحة.',
+           pdf:'assets/summaries/micro-question-bank-364.pdf'},
+          {id:'m_night',day:'السبت قبل الامتحان',dur:'قبل الامتحان',title:'صفحة ليلة الامتحان — ١٢ حاجة تعملها',
+           sub:'قايمة الـ١٢ حاجة الأخيرة قبل ما تدخل الامتحان.',
+           anchor:'twelve'}
+        ];
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
-        renderNight50();
+        var subM=document.getElementById('sub');
+        if(subM){ subM.textContent='خطة الميكرو — ٦ خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
+        renderTwelve();
+        render();
         return;
       }
       /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
