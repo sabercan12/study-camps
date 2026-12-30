@@ -174,7 +174,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         var hd=document.createElement('div'); hd.className='qh';
         var rn=document.createElement('div'); rn.className='rn'; rn.textContent=arNum(i+1); hd.appendChild(rn);
         var wrap=document.createElement('div');
-        var qt=document.createElement('div'); qt.className='qt'; qt.textContent=q.t; wrap.appendChild(qt);
+        var qt=document.createElement('div'); qt.className='qt'; qt.dir='ltr'; qt.style.textAlign='left'; qt.textContent=q.t; wrap.appendChild(qt);
         if(q.topic){ var tp=document.createElement('div'); tp.className='tp'; tp.textContent=q.topic; wrap.appendChild(tp); }
         hd.appendChild(wrap); c.appendChild(hd);
         var answered=false;
@@ -188,13 +188,14 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
           showEx();
         }
         q.o.forEach(function(txt,j){
-          var b=document.createElement('button'); b.type='button'; b.className='op';
+          var b=document.createElement('button'); b.type='button'; b.className='op'; b.dir='ltr';
           b.textContent=String.fromCharCode(65+j)+'. '+txt;
           b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); settle(j); });
           c.appendChild(b);
         });
         reveal.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); settle(null); });
         c.appendChild(reveal);
+        ex.dir='rtl';
         ex.innerHTML='<b>الإجابة: '+String.fromCharCode(65+q.a)+'</b><br>'+String(q.why||'');
         c.appendChild(ex);
         host.appendChild(c);
