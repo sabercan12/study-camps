@@ -381,6 +381,14 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
            route:'#/bank/s2',
            links:[{label:'محاضرة ٥ · ٦٠ سؤال',route:'#/bank/s2/q4'},
                   {label:'محاضرة ٢ · ٤٨ سؤال',route:'#/bank/s2/q1'}]},
+          {id:'m_file40',day:'النهاردة',dur:'ساعتين',title:'الملف اللي هتضمن بيه ٤٠% من الامتحان',
+           sub:'',pdf:'assets/summaries/micro-practice-12-lectures.pdf'},
+          {id:'m_50',day:'النهاردة',dur:'ساعة',title:'أهم ٥٠ سؤال في الميكرو',
+           sub:'أهم ٥٠ سؤال — الفخاخ والاستثناءات والأرقام اللي بتتقلب.',
+           anchor:'n50'},
+          {id:'m_models',day:'النهاردة',dur:'ساعتين',title:'النماذج العشرة',
+           sub:'١٠ نماذج امتحانات على مادة الميكرو، في تاب الامتحانات.',
+           route:'#/exams/s0'},
           {id:'m_rest',day:'بكرة ٣١',dur:'ساعتين ونص',title:'باقي المحاضرات في البنك — ٢٥٦ سؤال',
            sub:'عشر محاضرات من الأكبر للأصغر. كل واحدة بتفتح كويزها لوحده.',
            route:'#/bank/s2',
@@ -397,7 +405,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
           {id:'m_mist',day:'الجمعة ١',dur:'ساعة',title:'بنك الأخطاء',
            sub:'كل سؤال غلطت فيه في البنك بيتجمع هنا لوحده. حله تاني من غير ما تبص على الإجابة.',
            route:'#/bank/s2/m'},
-          {id:'m_file',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
+          {id:'m_364',day:'الجمعة ١',dur:'ساعة',title:'ملف الـ٣٦٤ سؤال بشرحهم',
            sub:'كل الأسئلة باختياراتها، الصح معلّم، وتحت كل اختيار سبب صحته أو غلطه — ١٩٥ صفحة.',
            pdf:'assets/summaries/micro-question-bank-364.pdf'},
           {id:'m_night',day:'السبت قبل الامتحان',dur:'قبل الامتحان',title:'صفحة ليلة الامتحان — ١٢ حاجة تعملها',
@@ -407,8 +415,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
         var subM=document.getElementById('sub');
-        if(subM){ subM.textContent='خطة الميكرو — ٦ خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
+        if(subM){ subM.textContent='خطة الميكرو — خطوات على ٤ أيام. كل خطوة ليها زرار يفتحها، وعلّم «خلصت» أول ما تخلصها.'; }
         renderTwelve();
+        renderNight50();
         render();
         return;
       }
