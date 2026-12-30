@@ -5665,6 +5665,36 @@
      "n": "المحاضرة ٦: العدوى البكتيرية: سلسلة العدوى والبكتيريا موجبة الجرام",
      "i0": 178,
      "i1": 199
+    },
+    {
+     "n": "المحاضرة ٧: البكتيريا سالبة الجرام والميكوباكتيريا والممرضات التانية",
+     "i0": 200,
+     "i1": 247
+    },
+    {
+     "n": "المحاضرة ٨: الفيروسات (Virology)",
+     "i0": 248,
+     "i1": 310
+    },
+    {
+     "n": "المحاضرة ٩: مضادات الميكروبات غير الحيوية والمضادات الحيوية والمقاومة",
+     "i0": 311,
+     "i1": 370
+    },
+    {
+     "n": "المحاضرة ١٠: التعقيم (Sterilization)",
+     "i0": 371,
+     "i1": 408
+    },
+    {
+     "n": "المحاضرة ١١: العدوى المرتبطة بالرعاية الصحية (HAIs)",
+     "i0": 409,
+     "i1": 458
+    },
+    {
+     "n": "المحاضرة ١٢: جمع العينات والتعامل الآمن معها",
+     "i0": 459,
+     "i1": 496
     }
    ],
    "q": [
@@ -9280,6 +9310,3290 @@
       "العكس: True: Hand hygiene بتشيل الـ transient flora اللي بتتاخد من المرضى وا سطح، وهي أهم إجراء لمكافحة العدوى.",
       ""
      ]
+    },
+    {
+     "n": 301,
+     "k": "mcq",
+     "t": "Neisseria species appear on Gram stain as:",
+     "o": [
+      "Gram-positive bacilli",
+      "Gram-negative rods",
+      "Gram-positive cocci in clusters",
+      "Gram-negative cocci (diplococci), kidney-shaped"
+     ],
+     "a": 3
+    },
+    {
+     "n": 302,
+     "k": "mcq",
+     "t": "Neisseria gonorrhoeae is transmitted by:",
+     "o": [
+      "Sexual intercourse and during birth from the birth canal of an infected mother",
+      "Insect bites",
+      "The faecal-oral route",
+      "Respiratory droplets only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 303,
+     "k": "mcq",
+     "t": "Neisseria gonorrhoeae causes:",
+     "o": [
+      "Whooping cough",
+      "Typhoid fever",
+      "Meningitis only",
+      "Gonorrhoea and neonatal conjunctivitis (ophthalmia neonatorum)"
+     ],
+     "a": 3
+    },
+    {
+     "n": 304,
+     "k": "mcq",
+     "t": "Neisseria meningitidis is transmitted by:",
+     "o": [
+      "Sexual contact",
+      "Respiratory droplets",
+      "Blood transfusion",
+      "Contaminated water"
+     ],
+     "a": 1
+    },
+    {
+     "n": 305,
+     "k": "mcq",
+     "t": "The vaccine available against Neisseria meningitidis is:",
+     "o": [
+      "A toxoid",
+      "A live attenuated vaccine",
+      "A capsular polysaccharide vaccine",
+      "No vaccine is available"
+     ],
+     "a": 2
+    },
+    {
+     "n": 306,
+     "k": "mcq",
+     "t": "Enterobacteriaceae are classified according to:",
+     "o": [
+      "Lactose fermentation on MacConkey's medium",
+      "Presence of spores",
+      "Gram stain result",
+      "Oxygen requirement"
+     ],
+     "a": 0
+    },
+    {
+     "n": 307,
+     "k": "mcq",
+     "t": "Which of the following is a lactose fermenter?",
+     "o": [
+      "Salmonella",
+      "Proteus",
+      "Klebsiella",
+      "Shigella"
+     ],
+     "a": 2
+    },
+    {
+     "n": 308,
+     "k": "mcq",
+     "t": "Which of the following is a non-lactose fermenter?",
+     "o": [
+      "Klebsiella",
+      "Salmonella",
+      "Escherichia coli",
+      "Enterobacter"
+     ],
+     "a": 1
+    },
+    {
+     "n": 309,
+     "k": "mcq",
+     "t": "Escherichia coli is:",
+     "o": [
+      "A gram-positive coccus",
+      "Part of the normal intestinal flora, but some strains cause gastroenteritis",
+      "Always a strict pathogen with no normal flora role",
+      "An acid-fast bacillus"
+     ],
+     "a": 1
+    },
+    {
+     "n": 310,
+     "k": "mcq",
+     "t": "Klebsiella is morphologically characterized by:",
+     "o": [
+      "A drum-stick appearance",
+      "A thick protective polysaccharide capsule",
+      "Absence of a cell wall",
+      "Spiral shape"
+     ],
+     "a": 1
+    },
+    {
+     "n": 311,
+     "k": "mcq",
+     "t": "Klebsiella is a common cause of:",
+     "o": [
+      "Botulism",
+      "Pneumonia, bacteraemia, wound infections and catheter-associated urinary tract infections",
+      "Gas gangrene",
+      "Typhoid fever"
+     ],
+     "a": 1
+    },
+    {
+     "n": 312,
+     "k": "mcq",
+     "t": "Salmonella typhi and paratyphi are transmitted by:",
+     "o": [
+      "Ingestion of contaminated food or drink contaminated by urine or stool from a case or carrier",
+      "Sexual contact",
+      "Insect bites",
+      "Respiratory droplets"
+     ],
+     "a": 0
+    },
+    {
+     "n": 313,
+     "k": "mcq",
+     "t": "The diagnosis of typhoid fever uses the Widal test, which detects:",
+     "o": [
+      "Bacterial DNA by PCR",
+      "The organism in the blood by culture in the first week",
+      "Antibodies that start appearing in the patient's serum at the second week",
+      "Antigens in the urine"
+     ],
+     "a": 2
+    },
+    {
+     "n": 314,
+     "k": "mcq",
+     "t": "The TAB vaccine used against typhoid fever contains:",
+     "o": [
+      "Live attenuated Typhi",
+      "Heat-killed Typhi and paratyphi A and B",
+      "Capsular polysaccharide of Typhi only",
+      "Typhoid toxoid"
+     ],
+     "a": 1
+    },
+    {
+     "n": 315,
+     "k": "mcq",
+     "t": "Shigella is transmitted by the faecal-oral route, described in the lecture as the 4F, which are:",
+     "o": [
+      "Faeces, food, fluids and fomites",
+      "Faeces, fluids, fomites and fingers",
+      "Food, fomites, flies and fingers",
+      "Faeces, flies, fingers and food"
+     ],
+     "a": 3
+    },
+    {
+     "n": 316,
+     "k": "mcq",
+     "t": "Shigella causes:",
+     "o": [
+      "Rice-water diarrhoea",
+      "Bacillary dysentery (shigellosis) with diarrhoea, blood, mucous and painful abdominal cramps",
+      "Gas gangrene",
+      "Undulant fever"
+     ],
+     "a": 1
+    },
+    {
+     "n": 317,
+     "k": "mcq",
+     "t": "Proteus is associated with:",
+     "o": [
+      "Tetanus",
+      "Typhoid fever",
+      "Diphtheria",
+      "Catheter-associated urinary tract infections and bacteraemia (nosocomial infections)"
+     ],
+     "a": 3
+    },
+    {
+     "n": 318,
+     "k": "mcq",
+     "t": "Pseudomonas aeruginosa is characterized by:",
+     "o": [
+      "Being highly resistant to antiseptics, disinfectants and antibiotics, and able to grow in commercial distilled water",
+      "Being easily killed by most disinfectants",
+      "Being a gram-positive coccus",
+      "Requiring an anaerobic environment"
+     ],
+     "a": 0
+    },
+    {
+     "n": 319,
+     "k": "mcq",
+     "t": "Pseudomonas aeruginosa wound and burn infections are characteristically associated with:",
+     "o": [
+      "Rice-water stool",
+      "A drum-stick appearance",
+      "Blue-green pus",
+      "A pseudomembrane"
+     ],
+     "a": 2
+    },
+    {
+     "n": 320,
+     "k": "mcq",
+     "t": "Pseudomonas aeruginosa eye infection is important because:",
+     "o": [
+      "It may cause blindness, particularly following contact lens infection",
+      "It never affects the cornea",
+      "It is always self-limiting",
+      "It is caused by a virus"
+     ],
+     "a": 0
+    },
+    {
+     "n": 321,
+     "k": "mcq",
+     "t": "Helicobacter pylori is morphologically described as:",
+     "o": [
+      "Acid-fast bacilli",
+      "Gram-positive cocci in clusters",
+      "Gram-negative rods, spiral-shaped and motile",
+      "Comma-shaped rods"
+     ],
+     "a": 2
+    },
+    {
+     "n": 322,
+     "k": "mcq",
+     "t": "Helicobacter pylori is transmitted person-to-person by:",
+     "o": [
+      "Oral-oral, gastro-oral and faecal-oral routes",
+      "Blood transfusion",
+      "Sexual contact only",
+      "Respiratory droplets only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 323,
+     "k": "mcq",
+     "t": "Helicobacter pylori causes:",
+     "o": [
+      "Typhoid fever",
+      "Whooping cough",
+      "Bacillary dysentery",
+      "Gastritis and peptic ulcer, with a risk of carcinoma"
+     ],
+     "a": 3
+    },
+    {
+     "n": 324,
+     "k": "mcq",
+     "t": "Helicobacter pylori can survive in the stomach because:",
+     "o": [
+      "It forms endospores",
+      "It has high urease activity, and the released NH₃ neutralizes gastric acidity, aided by the protective mucous layer",
+      "It has a thick peptidoglycan layer",
+      "It has a polysaccharide capsule"
+     ],
+     "a": 1
+    },
+    {
+     "n": 325,
+     "k": "mcq",
+     "t": "Vibrio cholerae is morphologically:",
+     "o": [
+      "Drum-stick bacilli",
+      "Kidney-shaped diplococci",
+      "Comma-shaped, motile, gram-negative rods",
+      "Spiral-shaped"
+     ],
+     "a": 2
+    },
+    {
+     "n": 326,
+     "k": "mcq",
+     "t": "The characteristic stool of cholera is described as:",
+     "o": [
+      "Blue-green pus",
+      "Greasy and bulky",
+      "Rice-water stool with mucous",
+      "Bloody and mucous diarrhoea"
+     ],
+     "a": 2
+    },
+    {
+     "n": 327,
+     "k": "mcq",
+     "t": "The major complication of cholera is:",
+     "o": [
+      "Liver failure with ascites",
+      "Pseudomembranous colitis",
+      "Meningitis",
+      "Rapid depletion of water and electrolytes causing severe dehydration, shock and renal failure"
+     ],
+     "a": 3
+    },
+    {
+     "n": 328,
+     "k": "mcq",
+     "t": "The vaccine available against cholera is:",
+     "o": [
+      "A live attenuated oral vaccine only",
+      "A toxoid",
+      "No vaccine is available",
+      "Koll's vaccine (killed bacteria)"
+     ],
+     "a": 3
+    },
+    {
+     "n": 329,
+     "k": "mcq",
+     "t": "Haemophilus influenzae causes:",
+     "o": [
+      "Diphtheria",
+      "Brucellosis",
+      "Sinusitis, otitis media, meningitis in children and respiratory tract infections",
+      "Typhoid fever"
+     ],
+     "a": 2
+    },
+    {
+     "n": 330,
+     "k": "mcq",
+     "t": "Bordetella pertussis causes whooping cough, characterized by:",
+     "o": [
+      "A cough with a characteristic \"whoop\", vomiting, cyanosis and convulsion",
+      "Undulant fever",
+      "Rice-water stool",
+      "A pseudomembrane over the tonsils"
+     ],
+     "a": 0
+    },
+    {
+     "n": 331,
+     "k": "mcq",
+     "t": "Brucella abortus causes brucellosis (undulant fever, Malta fever), characterized by:",
+     "o": [
+      "Bouts of intermittent fever, for example 3–4 weeks of fever followed by 3–4 weeks without, with muscle pain and sweating",
+      "Continuous high fever with a rash",
+      "Paralysis and hydrophobia",
+      "Bloody diarrhoea"
+     ],
+     "a": 0
+    },
+    {
+     "n": 332,
+     "k": "mcq",
+     "t": "Brucella is transmitted by all of the following EXCEPT:",
+     "o": [
+      "Sexual contact between humans",
+      "Inhalation of aerosolized bacteria",
+      "Contact with infected animals, such as in farmers",
+      "Ingestion of unpasteurized milk and milk products"
+     ],
+     "a": 0
+    },
+    {
+     "n": 333,
+     "k": "mcq",
+     "t": "Prevention of brucellosis in humans depends mainly on:",
+     "o": [
+      "Vaccination of animals, since there is no human vaccine",
+      "A human toxoid vaccine",
+      "A human live attenuated vaccine",
+      "Routine antibiotic prophylaxis"
+     ],
+     "a": 0
+    },
+    {
+     "n": 334,
+     "k": "mcq",
+     "t": "Mycobacterium tuberculosis is transmitted by:",
+     "o": [
+      "Sexual contact only",
+      "Direct skin contact",
+      "Insect bites",
+      "Inhalation of droplet nuclei from a patient with open pulmonary tuberculosis, or ingestion of milk contaminated with M. bovis"
+     ],
+     "a": 3
+    },
+    {
+     "n": 335,
+     "k": "mcq",
+     "t": "The microscopic examination for Mycobacterium tuberculosis uses:",
+     "o": [
+      "India ink",
+      "Methylene blue",
+      "Ziehl-Neelsen stain",
+      "Gram stain"
+     ],
+     "a": 2
+    },
+    {
+     "n": 336,
+     "k": "mcq",
+     "t": "Culture of Mycobacterium tuberculosis is done on:",
+     "o": [
+      "Mannitol salt agar",
+      "Blood agar",
+      "Lowenstein-Jensen medium, after collection of 3 morning sputum samples",
+      "MacConkey's medium"
+     ],
+     "a": 2
+    },
+    {
+     "n": 337,
+     "k": "mcq",
+     "t": "The BCG vaccine is:",
+     "o": [
+      "A capsular polysaccharide vaccine",
+      "A live attenuated vaccine given to the infant in the first month of life",
+      "A killed vaccine given at 6 years",
+      "A toxoid given to adults"
+     ],
+     "a": 1
+    },
+    {
+     "n": 338,
+     "k": "mcq",
+     "t": "The pathological lesion of tuberculosis described in the lecture is:",
+     "o": [
+      "Gas-filled muscle necrosis",
+      "Granuloma with caseation and cavitations",
+      "A vesicular rash",
+      "Pseudomembrane formation"
+     ],
+     "a": 1
+    },
+    {
+     "n": 339,
+     "k": "blank",
+     "t": "Neisseria species are gram-______________________ diplococci that are ______________________-shaped.",
+     "o": [],
+     "ans": "negative; kidney"
+    },
+    {
+     "n": 340,
+     "k": "blank",
+     "t": "Enterobacteriaceae are classified by their ability to ferment ______________________ on ______________________ medium.",
+     "o": [],
+     "ans": "lactose; MacConkey's"
+    },
+    {
+     "n": 341,
+     "k": "blank",
+     "t": "The Widal test detects antibodies that appear in the patient's serum at the ______________________ week of typhoid fever.",
+     "o": [],
+     "ans": "second"
+    },
+    {
+     "n": 342,
+     "k": "blank",
+     "t": "Shigella is transmitted by the faecal-oral route, known as the ______________________ (faeces, flies, fingers and food).",
+     "o": [],
+     "ans": "4F"
+    },
+    {
+     "n": 343,
+     "k": "blank",
+     "t": "Pseudomonas aeruginosa produces ______________________ pus in wound and burn infections and is highly resistant to ______________________, disinfectants and antibiotics.",
+     "o": [],
+     "ans": "blue-green; antiseptics"
+    },
+    {
+     "n": 344,
+     "k": "blank",
+     "t": "Helicobacter pylori survives gastric acid because of its high ______________________ activity, which releases ______________________ that neutralizes gastric acidity.",
+     "o": [],
+     "ans": "urease; NH₃ (ammonia)"
+    },
+    {
+     "n": 345,
+     "k": "blank",
+     "t": "Vibrio cholerae is ______________________-shaped and causes watery diarrhoea known as ______________________ stool.",
+     "o": [],
+     "ans": "comma; rice-water"
+    },
+    {
+     "n": 346,
+     "k": "blank",
+     "t": "The vaccine against Vibrio cholerae is ______________________ vaccine, made of killed bacteria.",
+     "o": [],
+     "ans": "Koll's"
+    },
+    {
+     "n": 347,
+     "k": "blank",
+     "t": "Mycobacterium tuberculosis is stained by the ______________________ stain and cultured on ______________________ medium.",
+     "o": [],
+     "ans": "Ziehl-Neelsen; Lowenstein-Jensen"
+    },
+    {
+     "n": 348,
+     "k": "blank",
+     "t": "The BCG vaccine is a ______________________ attenuated vaccine given in the first ______________________ of life.",
+     "o": [],
+     "ans": "live; month"
+    },
+    {
+     "n": 349,
+     "k": "mcq",
+     "t": "Influenza virus is:",
+     "o": [
+      "A DNA non-enveloped virus with two types",
+      "A DNA enveloped virus with one type",
+      "An RNA enveloped virus with three types A, B and C",
+      "An RNA non-enveloped virus with four types"
+     ],
+     "a": 2
+    },
+    {
+     "n": 350,
+     "k": "mcq",
+     "t": "Which influenza type is the most widely spread?",
+     "o": [
+      "Type C",
+      "Type B",
+      "Type A",
+      "All are equally spread"
+     ],
+     "a": 2
+    },
+    {
+     "n": 351,
+     "k": "mcq",
+     "t": "Influenza is complicated by a secondary bacterial infection caused by:",
+     "o": [
+      "Haemophilus influenzae, leading to pneumonia",
+      "Neisseria meningitidis",
+      "Streptococcus pneumoniae only",
+      "Mycobacterium tuberculosis"
+     ],
+     "a": 0
+    },
+    {
+     "n": 352,
+     "k": "mcq",
+     "t": "The influenza vaccine is:",
+     "o": [
+      "Not available",
+      "An inactivated vaccine given every year for persons more than 6 months of age",
+      "A live attenuated vaccine given once in childhood",
+      "A toxoid given every 5 years"
+     ],
+     "a": 1
+    },
+    {
+     "n": 353,
+     "k": "mcq",
+     "t": "Mumps is characterized by:",
+     "o": [
+      "Flaccid paralysis",
+      "Acute contagious parotid gland enlargement",
+      "A generalized vesicular eruption",
+      "Jaundice and dark urine"
+     ],
+     "a": 1
+    },
+    {
+     "n": 354,
+     "k": "mcq",
+     "t": "Measles is:",
+     "o": [
+      "A cause of gastroenteritis in infants",
+      "A zoonotic disease transmitted by animal bites",
+      "A highly contagious disease affecting children, characterized by high-grade fever and rash",
+      "A mild self-limited disease of adults only"
+     ],
+     "a": 2
+    },
+    {
+     "n": 355,
+     "k": "mcq",
+     "t": "Postnatal rubella is characterized by:",
+     "o": [
+      "Severe congenital defects in all cases",
+      "Chronic hepatitis",
+      "A mild, self-limited rash with lymphadenopathy and low-grade fever",
+      "Haemorrhagic fever"
+     ],
+     "a": 2
+    },
+    {
+     "n": 356,
+     "k": "mcq",
+     "t": "Congenital rubella is very dangerous:",
+     "o": [
+      "Only in the second trimester",
+      "Only after 30 weeks of gestation",
+      "Only during delivery",
+      "During the first trimester, causing congenital defects"
+     ],
+     "a": 3
+    },
+    {
+     "n": 357,
+     "k": "mcq",
+     "t": "The MMR vaccine is:",
+     "o": [
+      "A live attenuated vaccine given at 15 months with a second dose at 4–6 years",
+      "Given only to adults",
+      "A toxoid given at 6 months",
+      "An inactivated vaccine given at birth"
+     ],
+     "a": 0
+    },
+    {
+     "n": 358,
+     "k": "mcq",
+     "t": "COVID-19 is caused by:",
+     "o": [
+      "Influenza A",
+      "A rotavirus",
+      "SARS-CoV-2, a coronavirus",
+      "A paramyxovirus"
+     ],
+     "a": 2
+    },
+    {
+     "n": 359,
+     "k": "mcq",
+     "t": "Coronaviruses are named for:",
+     "o": [
+      "Their spiral shape",
+      "The crown-like (corona) spikes on their surfaces",
+      "Their bullet shape",
+      "Their ability to cause the common cold only"
+     ],
+     "a": 1
+    },
+    {
+     "n": 360,
+     "k": "mcq",
+     "t": "SARS-CoV-2 is:",
+     "o": [
+      "A DNA non-enveloped virus",
+      "An RNA non-enveloped virus",
+      "A DNA enveloped virus",
+      "An RNA enveloped virus"
+     ],
+     "a": 3
+    },
+    {
+     "n": 361,
+     "k": "mcq",
+     "t": "COVID-19 was first identified in:",
+     "o": [
+      "Cairo, Egypt, in 2020",
+      "Wuhan, China, in December 2019",
+      "The United States in January 2020",
+      "Italy in March 2020"
+     ],
+     "a": 1
+    },
+    {
+     "n": 362,
+     "k": "mcq",
+     "t": "COVID-19 symptoms may appear:",
+     "o": [
+      "Only after 3 months",
+      "2–14 days after exposure",
+      "30 days after exposure",
+      "Within 1 hour of exposure"
+     ],
+     "a": 1
+    },
+    {
+     "n": 363,
+     "k": "mcq",
+     "t": "Which symptom is characteristic of COVID-19?",
+     "o": [
+      "Rice-water diarrhoea",
+      "Hydrophobia",
+      "Loss of taste or smell",
+      "Flaccid paralysis"
+     ],
+     "a": 2
+    },
+    {
+     "n": 364,
+     "k": "mcq",
+     "t": "Real time PCR in COVID-19:",
+     "o": [
+      "Detects the RNA of the virus with high sensitivity and specificity, even in asymptomatic individuals",
+      "Detects antibodies formed against the virus",
+      "Is less sensitive than serology",
+      "Detects the virus only after 3 weeks"
+     ],
+     "a": 0
+    },
+    {
+     "n": 365,
+     "k": "mcq",
+     "t": "Serology testing in COVID-19:",
+     "o": [
+      "Is the most sensitive test available",
+      "Detects viral RNA directly",
+      "Replaces PCR in acute diagnosis",
+      "Detects antibodies against SARS-CoV-2 and is less sensitive than PCR, indicating past infection"
+     ],
+     "a": 3
+    },
+    {
+     "n": 366,
+     "k": "mcq",
+     "t": "Remdesivir was:",
+     "o": [
+      "An antibiotic used for secondary infection",
+      "The first vaccine approved for COVID-19",
+      "A corticosteroid used for severe cases",
+      "The first treatment for COVID-19 to receive full FDA approval, on October 22, 2020"
+     ],
+     "a": 3
+    },
+    {
+     "n": 367,
+     "k": "mcq",
+     "t": "In severe COVID-19 requiring hospitalization, treatment includes:",
+     "o": [
+      "Supplemental oxygen and mechanical ventilation, corticosteroids to reduce inflammation, and antiviral drugs",
+      "Antihistamines only",
+      "No treatment",
+      "Antibiotics alone"
+     ],
+     "a": 0
+    },
+    {
+     "n": 368,
+     "k": "mcq",
+     "t": "Varicella and zoster are:",
+     "o": [
+      "Both caused by HSV-2",
+      "Two diseases caused by the same virus",
+      "Two different viruses of the same family",
+      "Both caused by the measles virus"
+     ],
+     "a": 1
+    },
+    {
+     "n": 369,
+     "k": "mcq",
+     "t": "Varicella (chickenpox) is characterized by:",
+     "o": [
+      "Parotid gland enlargement",
+      "A localized eruption along a dermatome",
+      "A generalized eruption that rarely leaves scars",
+      "Flaccid paralysis"
+     ],
+     "a": 2
+    },
+    {
+     "n": 370,
+     "k": "mcq",
+     "t": "Zoster (shingles) is:",
+     "o": [
+      "A congenital syndrome",
+      "A vaccine-preventable bacterial infection",
+      "A recurrent form resulting from reactivation, characterized by a localized eruption",
+      "The primary infection in children"
+     ],
+     "a": 2
+    },
+    {
+     "n": 371,
+     "k": "mcq",
+     "t": "Varicella is transmitted by:",
+     "o": [
+      "Blood transfusion only",
+      "Sexual contact only",
+      "The faecal-oral route",
+      "Respiratory droplets or contact with lesions"
+     ],
+     "a": 3
+    },
+    {
+     "n": 372,
+     "k": "mcq",
+     "t": "The vaccines Varivax and Zostavax are:",
+     "o": [
+      "Inactivated vaccines for all ages",
+      "Live attenuated vaccines, Varivax for children and Zostavax for those over 60 years",
+      "Recombinant DNA vaccines",
+      "Toxoids given to infants"
+     ],
+     "a": 1
+    },
+    {
+     "n": 373,
+     "k": "mcq",
+     "t": "Viruses transmitted by the enteric (faecal-oral) route are typically:",
+     "o": [
+      "Non-enveloped, and therefore resistant to harsh stomach acid and environmental conditions",
+      "Unable to survive in water",
+      "Enveloped and heat labile",
+      "DNA viruses only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 374,
+     "k": "mcq",
+     "t": "Rotavirus is:",
+     "o": [
+      "A cause of hepatitis",
+      "A cause of viral meningitis",
+      "Transmitted by respiratory droplets",
+      "The most important worldwide cause of viral diarrhoea in young children, accounting for up to 50% of cases"
+     ],
+     "a": 3
+    },
+    {
+     "n": 375,
+     "k": "mcq",
+     "t": "The Rotarix vaccine is:",
+     "o": [
+      "Not available",
+      "A single dose given at 5 years",
+      "A live attenuated vaccine given as 2 oral doses in the first 6 months of life",
+      "An inactivated vaccine given intramuscularly"
+     ],
+     "a": 2
+    },
+    {
+     "n": 376,
+     "k": "mcq",
+     "t": "Poliomyelitis causes flaccid paralysis due to:",
+     "o": [
+      "Muscle necrosis",
+      "Destruction of the peripheral nerves",
+      "Demyelination of the cerebellum",
+      "Destruction of motor neurons in the spinal cord"
+     ],
+     "a": 3
+    },
+    {
+     "n": 377,
+     "k": "mcq",
+     "t": "Poliovirus is transmitted by:",
+     "o": [
+      "Animal bites",
+      "Respiratory droplets",
+      "Food or drink contaminated by the stool of a case or carrier",
+      "Sexual contact"
+     ],
+     "a": 2
+    },
+    {
+     "n": 378,
+     "k": "mcq",
+     "t": "Paralytic poliomyelitis occurs in what proportion of infections?",
+     "o": [
+      "Less than 1%",
+      "All cases",
+      "About 50%",
+      "About 10%"
+     ],
+     "a": 0
+    },
+    {
+     "n": 379,
+     "k": "mcq",
+     "t": "Compared with the Sabin vaccine, the Salk vaccine:",
+     "o": [
+      "Is inactivated, given intramuscularly, induces systemic immunity, has a shorter duration and does not induce herd immunity",
+      "Is live attenuated and given orally",
+      "Is used in Egypt",
+      "Requires refrigeration"
+     ],
+     "a": 0
+    },
+    {
+     "n": 380,
+     "k": "mcq",
+     "t": "Which vaccine can be given to pregnant and immunocompromised patients?",
+     "o": [
+      "Neither",
+      "Both are equally safe",
+      "Salk (inactivated)",
+      "Sabin (live attenuated)"
+     ],
+     "a": 2
+    },
+    {
+     "n": 381,
+     "k": "mcq",
+     "t": "Hepatitis A virus:",
+     "o": [
+      "Has multiple serotypes and causes chronic hepatitis",
+      "Has only one serotype, is transmitted by the faecal-oral route, and recovery occurs without complication, with no chronic hepatitis or carrier state",
+      "Has a chronic carrier state in 10% of cases",
+      "Is transmitted parenterally"
+     ],
+     "a": 1
+    },
+    {
+     "n": 382,
+     "k": "mcq",
+     "t": "The hepatitis A vaccine (Havrix) is:",
+     "o": [
+      "A live attenuated vaccine given orally",
+      "An inactivated vaccine given in 2 doses 6 months apart at 12 or 18 months",
+      "A single dose given at birth",
+      "Not available"
+     ],
+     "a": 1
+    },
+    {
+     "n": 383,
+     "k": "mcq",
+     "t": "Rabies virus is described morphologically as:",
+     "o": [
+      "Spherical, enveloped, DNA",
+      "Comma-shaped, non-enveloped, DNA",
+      "Bullet-shaped, enveloped, RNA",
+      "Spiral, non-enveloped, RNA"
+     ],
+     "a": 2
+    },
+    {
+     "n": 384,
+     "k": "mcq",
+     "t": "Rabies is transmitted by:",
+     "o": [
+      "A bite or scratch from an infected animal (zoonotic infection)",
+      "Blood transfusion",
+      "The faecal-oral route",
+      "Respiratory droplets"
+     ],
+     "a": 0
+    },
+    {
+     "n": 385,
+     "k": "mcq",
+     "t": "Which symptom is characteristic of rabies?",
+     "o": [
+      "Hydrophobia and photophobia with behavioural anomalies",
+      "Loss of taste and smell",
+      "Jaundice",
+      "Rice-water diarrhoea"
+     ],
+     "a": 0
+    },
+    {
+     "n": 386,
+     "k": "mcq",
+     "t": "Once symptoms of rabies appear:",
+     "o": [
+      "There is no treatment, and death usually occurs within 1–2 weeks",
+      "Treatment with antibiotics cures the patient",
+      "Antiviral therapy is fully effective",
+      "The patient recovers spontaneously"
+     ],
+     "a": 0
+    },
+    {
+     "n": 387,
+     "k": "mcq",
+     "t": "Post-exposure prophylaxis for rabies includes:",
+     "o": [
+      "Only a tetanus booster",
+      "Oral antibiotics for 5 days",
+      "No action if the wound is small",
+      "Immediate washing of the wound with soap and water or povidone iodine, plus human rabies immune globulin and rabies vaccine on the day of exposure"
+     ],
+     "a": 3
+    },
+    {
+     "n": 388,
+     "k": "mcq",
+     "t": "A person not previously vaccinated against rabies needs:",
+     "o": [
+      "2 doses 1 year apart",
+      "4 doses of IM rabies killed vaccine over 2 weeks, on days 0, 3, 7 and 14",
+      "1 dose only",
+      "3 doses over 6 months"
+     ],
+     "a": 1
+    },
+    {
+     "n": 389,
+     "k": "mcq",
+     "t": "Herpes simplex viruses are characterized by:",
+     "o": [
+      "Being non-enveloped and resistant to acid",
+      "Causing chronic hepatitis",
+      "The ability to establish latent infections that persist indefinitely with periodic reactivation",
+      "Being transmitted only by blood"
+     ],
+     "a": 2
+    },
+    {
+     "n": 390,
+     "k": "mcq",
+     "t": "HSV-1 is spread by:",
+     "o": [
+      "Contact with or droplets of infected saliva, causing herpes labialis, keratoconjunctivitis and encephalitis",
+      "The faecal-oral route",
+      "Sexual contact, causing genital herpes",
+      "Blood transfusion"
+     ],
+     "a": 0
+    },
+    {
+     "n": 391,
+     "k": "mcq",
+     "t": "HSV-2 is spread by:",
+     "o": [
+      "Sexual contact or to newborns during birth, causing genital and neonatal herpes",
+      "Respiratory droplets in schools",
+      "Infected saliva",
+      "Contaminated food"
+     ],
+     "a": 0
+    },
+    {
+     "n": 392,
+     "k": "mcq",
+     "t": "Hepatitis B virus is transmitted by:",
+     "o": [
+      "The faecal-oral route only",
+      "All body fluids, including contaminated needlestick injury, tattooing, piercing, sexual transmission and mother to child at birth",
+      "Insect bites",
+      "Respiratory droplets"
+     ],
+     "a": 1
+    },
+    {
+     "n": 393,
+     "k": "mcq",
+     "t": "About what percentage of hepatitis B patients become chronic carriers at risk of hepatocellular carcinoma?",
+     "o": [
+      "About 50%",
+      "About 85%",
+      "About 10%",
+      "Less than 1%"
+     ],
+     "a": 2
+    },
+    {
+     "n": 394,
+     "k": "mcq",
+     "t": "The hepatitis B vaccine is:",
+     "o": [
+      "Not available",
+      "An inactivated vaccine given in 2 doses",
+      "A live attenuated vaccine given orally",
+      "A recombinant DNA vaccine given IM in 3 doses at 0, 1 and 6 months"
+     ],
+     "a": 3
+    },
+    {
+     "n": 395,
+     "k": "mcq",
+     "t": "Hepatitis C virus is:",
+     "o": [
+      "Preventable by a routine vaccine",
+      "Transmitted mainly by the faecal-oral route",
+      "The same virus as hepatitis B",
+      "The most prevalent blood-borne pathogen, with 85% progressing to chronic disease and liver cancer"
+     ],
+     "a": 3
+    },
+    {
+     "n": 396,
+     "k": "mcq",
+     "t": "Sofosbuvir (Sovaldi) was approved in 2013 as:",
+     "o": [
+      "An interferon replacement for HIV",
+      "The first vaccine against HCV",
+      "A treatment for hepatitis B only",
+      "The first drug to treat certain types of HCV infection without the need for co-administration of interferon"
+     ],
+     "a": 3
+    },
+    {
+     "n": 397,
+     "k": "mcq",
+     "t": "HIV is transmitted by all of the following EXCEPT:",
+     "o": [
+      "Mother to fetus transplacentally, at birth, or via breast milk",
+      "Transfusion of blood",
+      "Casual hand contact",
+      "Sexual contact"
+     ],
+     "a": 2
+    },
+    {
+     "n": 398,
+     "k": "mcq",
+     "t": "The three stages of HIV infection are:",
+     "o": [
+      "Acute, latent (may extend for 10 years, asymptomatic), and late (AIDS)",
+      "Acute, chronic and cured",
+      "Latent, lytic and lysogenic",
+      "Primary, secondary and tertiary"
+     ],
+     "a": 0
+    },
+    {
+     "n": 399,
+     "k": "mcq",
+     "t": "AIDS is characterized by:",
+     "o": [
+      "A single bacterial infection only",
+      "Complete absence of symptoms",
+      "Immediate death after infection",
+      "Increased frequency of opportunistic viral, bacterial, fungal and protozoal infections and cancer"
+     ],
+     "a": 3
+    },
+    {
+     "n": 400,
+     "k": "mcq",
+     "t": "Cytomegalovirus infection is most dangerous in:",
+     "o": [
+      "Healthy children",
+      "Elderly patients with normal immunity",
+      "Pregnant women only",
+      "Immunocompromised and transplant patients, in whom it can be life-threatening and raise the chance of organ rejection"
+     ],
+     "a": 3
+    },
+    {
+     "n": 401,
+     "k": "mcq",
+     "t": "Congenital CMV infection can cause:",
+     "o": [
+      "Congenital cataracts only",
+      "Flaccid paralysis",
+      "Hearing loss, microcephaly and mental retardation",
+      "Hydrophobia"
+     ],
+     "a": 2
+    },
+    {
+     "n": 402,
+     "k": "blank",
+     "t": "Influenza viruses are ______________________ viruses with three types, of which type ______________________ is the most widely spread.",
+     "o": [],
+     "ans": "RNA; A"
+    },
+    {
+     "n": 403,
+     "k": "blank",
+     "t": "Congenital rubella is very dangerous during the ______________________ trimester, causing congenital defects.",
+     "o": [],
+     "ans": "first"
+    },
+    {
+     "n": 404,
+     "k": "blank",
+     "t": "The MMR vaccine is a ______________________ attenuated vaccine given at ______________________ months.",
+     "o": [],
+     "ans": "live; 15"
+    },
+    {
+     "n": 405,
+     "k": "blank",
+     "t": "Real time PCR detects the ______________________ of SARS-CoV-2 and is more sensitive than the ______________________ test, which detects antibodies.",
+     "o": [],
+     "ans": "RNA; serology"
+    },
+    {
+     "n": 406,
+     "k": "blank",
+     "t": "Remdesivir was the first treatment for COVID-19 to receive full approval from the ______________________, on October 22, 2020.",
+     "o": [],
+     "ans": "FDA"
+    },
+    {
+     "n": 407,
+     "k": "blank",
+     "t": "Varicella (chickenpox) is the ______________________ disease, while zoster (shingles) is a recurrent form resulting from ______________________.",
+     "o": [],
+     "ans": "primary; reactivation"
+    },
+    {
+     "n": 408,
+     "k": "blank",
+     "t": "Viruses transmitted by the enteric route are typically ______________________-enveloped, which makes them resistant to stomach acid.",
+     "o": [],
+     "ans": "non"
+    },
+    {
+     "n": 409,
+     "k": "blank",
+     "t": "Rotavirus is the most important cause of viral diarrhoea in young children, accounting for up to ______________________% of cases.",
+     "o": [],
+     "ans": "50"
+    },
+    {
+     "n": 410,
+     "k": "blank",
+     "t": "The ______________________ vaccine is live attenuated and given orally, while the ______________________ vaccine is inactivated and given intramuscularly.",
+     "o": [],
+     "ans": "Sabin; Salk"
+    },
+    {
+     "n": 411,
+     "k": "blank",
+     "t": "Hepatitis C progresses to chronic disease in ______________________% of cases, and no ______________________ is available against it.",
+     "o": [],
+     "ans": "85; vaccine"
+    },
+    {
+     "n": 412,
+     "k": "mcq",
+     "t": "A disinfectant is defined as a chemical compound that:",
+     "o": [
+      "Extends the shelf life of a preparation",
+      "Kills microorganisms on non-living surfaces",
+      "Inhibits or kills microorganisms on living surfaces",
+      "Reduces contamination to normal hygienic levels"
+     ],
+     "a": 1
+    },
+    {
+     "n": 413,
+     "k": "mcq",
+     "t": "An antiseptic is defined as a chemical compound that:",
+     "o": [
+      "Inhibits or kills microorganisms on living surfaces",
+      "Reduces contamination to normal hygienic levels",
+      "Is added to a product to kill all microorganisms",
+      "Kills microorganisms on non-living surfaces"
+     ],
+     "a": 0
+    },
+    {
+     "n": 414,
+     "k": "mcq",
+     "t": "A sanitizer is a chemical compound that:",
+     "o": [
+      "Is used only on living surfaces",
+      "Extends shelf life",
+      "Kills all microorganisms including spores",
+      "Reduces the level of contamination to normal hygienic levels"
+     ],
+     "a": 3
+    },
+    {
+     "n": 415,
+     "k": "mcq",
+     "t": "A preservative is a chemical compound that:",
+     "o": [
+      "Is used for hand antisepsis",
+      "Reduces contamination to hygienic levels",
+      "Is added to a product to kill all microorganisms and extend the shelf life of the preparation",
+      "Kills microorganisms on non-living surfaces"
+     ],
+     "a": 2
+    },
+    {
+     "n": 416,
+     "k": "mcq",
+     "t": "The same compound may be used as an antiseptic in low concentration and a disinfectant in high concentration. This statement is:",
+     "o": [
+      "True only for halogens",
+      "True only for alcohols",
+      "False, a compound can only be one or the other",
+      "True, according to the lecture"
+     ],
+     "a": 3
+    },
+    {
+     "n": 417,
+     "k": "mcq",
+     "t": "Black fluid and white fluid are:",
+     "o": [
+      "Coal tar phenol preparations used for disinfection of drains and in veterinary medicine",
+      "Quaternary ammonium compounds",
+      "Alcohol-based hand sanitizers",
+      "Biguanides"
+     ],
+     "a": 0
+    },
+    {
+     "n": 418,
+     "k": "mcq",
+     "t": "Hexylresorcinol is:",
+     "o": [
+      "A glutaraldehyde solution",
+      "An alcohol",
+      "A non-coal tar phenol used in lozenges and medicated sweets for throat infections",
+      "A chlorine compound"
+     ],
+     "a": 2
+    },
+    {
+     "n": 419,
+     "k": "mcq",
+     "t": "Organic and inorganic acids are used as:",
+     "o": [
+      "Preservatives in foods and pharmaceutical products, and in topical treatment of fungal infections",
+      "Hand sanitizers",
+      "Antiseptics for wounds only",
+      "Sterilizing agents for surgical instruments"
+     ],
+     "a": 0
+    },
+    {
+     "n": 420,
+     "k": "mcq",
+     "t": "Alcohols in hand sanitizers kill:",
+     "o": [
+      "Bacteria, fungi and viruses, but not bacterial spores",
+      "Only bacteria",
+      "Only viruses",
+      "All microorganisms including spores"
+     ],
+     "a": 0
+    },
+    {
+     "n": 421,
+     "k": "mcq",
+     "t": "Alcoholic solutions should contain:",
+     "o": [
+      "50% alcohol with no water",
+      "60% to 90% alcohol with 10% to 40% purified water",
+      "Less than 50% alcohol",
+      "100% absolute alcohol"
+     ],
+     "a": 1
+    },
+    {
+     "n": 422,
+     "k": "mcq",
+     "t": "Below what alcohol concentration does the usefulness for disinfection drop sharply?",
+     "o": [
+      "50%",
+      "60%",
+      "90%",
+      "70%"
+     ],
+     "a": 0
+    },
+    {
+     "n": 423,
+     "k": "mcq",
+     "t": "Why is water important in alcoholic disinfectants?",
+     "o": [
+      "It acts as a catalyst and plays a key role in denaturing the proteins of vegetative cell membranes",
+      "It prevents evaporation",
+      "It has no role",
+      "It dilutes the alcohol so it is cheaper"
+     ],
+     "a": 0
+    },
+    {
+     "n": 424,
+     "k": "mcq",
+     "t": "Methanol is dangerous because:",
+     "o": [
+      "It evaporates too quickly",
+      "It stains the skin",
+      "As little as 10 mL of pure methanol is metabolized into formic acid, which can cause permanent blindness by destruction of the optic nerve",
+      "It is explosive"
+     ],
+     "a": 2
+    },
+    {
+     "n": 425,
+     "k": "mcq",
+     "t": "Quaternary ammonium compounds such as cetrimide and benzalkonium chloride are:",
+     "o": [
+      "Aldehydes",
+      "Halogen compounds",
+      "Anionic agents used as detergents but not disinfectants",
+      "Cationic surface active agents that are very useful disinfectants but not detergents"
+     ],
+     "a": 3
+    },
+    {
+     "n": 426,
+     "k": "mcq",
+     "t": "Soaps and sodium lauryl sulfate are:",
+     "o": [
+      "Biguanides",
+      "Cationic agents used as disinfectants",
+      "Anionic agents used as detergents but not as disinfectants",
+      "Phenols"
+     ],
+     "a": 2
+    },
+    {
+     "n": 427,
+     "k": "mcq",
+     "t": "Chlorhexidine is:",
+     "o": [
+      "Bacteriostatic at high concentration and bactericidal at low",
+      "Bactericidal at high concentration and bacteriostatic at low concentration",
+      "Inactive against bacteria",
+      "Only sporicidal"
+     ],
+     "a": 1
+    },
+    {
+     "n": 428,
+     "k": "mcq",
+     "t": "Which of the following is a use of chlorhexidine?",
+     "o": [
+      "Sterilization of endoscopes only",
+      "Disinfection of drains",
+      "Food preservation",
+      "Topical antiseptic (Savlon), vaginal douches and mouth wash"
+     ],
+     "a": 3
+    },
+    {
+     "n": 429,
+     "k": "mcq",
+     "t": "Glutaraldehyde is used for:",
+     "o": [
+      "Food preservation",
+      "Mouth wash",
+      "Hand antisepsis",
+      "Sterilization of certain types of medical equipment"
+     ],
+     "a": 3
+    },
+    {
+     "n": 430,
+     "k": "mcq",
+     "t": "Formaldehyde is used:",
+     "o": [
+      "Only as a food preservative",
+      "As a disinfectant in both liquid and gaseous states, and in the production of certain viral vaccines such as inactivated polio vaccine",
+      "Only in mouth washes",
+      "Only for hand washing"
+     ],
+     "a": 1
+    },
+    {
+     "n": 431,
+     "k": "mcq",
+     "t": "Hypochlorites have the disadvantage of:",
+     "o": [
+      "Being ineffective against bacteria",
+      "Causing infertility",
+      "Being unstable at room temperature only",
+      "Irritant and bleaching effects on skin and tissues"
+     ],
+     "a": 3
+    },
+    {
+     "n": 432,
+     "k": "mcq",
+     "t": "Iodine is described as:",
+     "o": [
+      "One of the best antiseptics for skin and disinfectants for metal surgical tools, with the disadvantage of staining and irritation",
+      "A detergent with no antimicrobial action",
+      "A sporicidal gas",
+      "An alcohol"
+     ],
+     "a": 0
+    },
+    {
+     "n": 433,
+     "k": "mcq",
+     "t": "Iodophores such as povidone iodine are preferred because:",
+     "o": [
+      "They decrease irritancy and staining and are washable",
+      "They act only on viruses",
+      "They are sporicidal gases",
+      "They are cheaper only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 434,
+     "k": "mcq",
+     "t": "High level disinfectants are those that:",
+     "o": [
+      "Have no effect on tuberculosis bacilli",
+      "Are used only on living surfaces",
+      "Act only on vegetative cells and viruses",
+      "Can be used as sterilizing agents: bactericidal, fungicidal, virucidal, tuberculocidal and sporicidal"
+     ],
+     "a": 3
+    },
+    {
+     "n": 435,
+     "k": "mcq",
+     "t": "Intermediate level disinfectants:",
+     "o": [
+      "Have no effect on tubercle bacilli",
+      "Are sporicidal",
+      "Are bactericidal, fungicidal, virucidal and tuberculocidal but NOT sporicidal at practical concentration and time",
+      "Act only on spores"
+     ],
+     "a": 2
+    },
+    {
+     "n": 436,
+     "k": "mcq",
+     "t": "Low level disinfectants:",
+     "o": [
+      "Are used as sterilizing agents",
+      "Kill all microorganisms",
+      "Are sporicidal",
+      "Have no effect on tubercle bacilli or spores and act only on vegetative cells and viruses"
+     ],
+     "a": 3
+    },
+    {
+     "n": 437,
+     "k": "mcq",
+     "t": "Which of the following is antagonized by soaps and anionic surface active agents?",
+     "o": [
+      "Glutaraldehyde",
+      "QACs and chlorhexidine",
+      "Formaldehyde",
+      "Chlorine compounds"
+     ],
+     "a": 1
+    },
+    {
+     "n": 438,
+     "k": "mcq",
+     "t": "Heavy metals as disinfectants are antagonized by:",
+     "o": [
+      "Cationic surface active agents",
+      "Soaps",
+      "Water",
+      "-SH containing compounds"
+     ],
+     "a": 3
+    },
+    {
+     "n": 439,
+     "k": "mcq",
+     "t": "Phenol is classified as:",
+     "o": [
+      "An intermediate level disinfectant unaffected by organic matter",
+      "A high level disinfectant",
+      "A low level disinfectant, only slightly affected by organic matter, antagonized by cationic surface active agents",
+      "A sterilizing agent"
+     ],
+     "a": 2
+    },
+    {
+     "n": 440,
+     "k": "mcq",
+     "t": "Critical objects in hospital disinfection policy are those that:",
+     "o": [
+      "Need only to be disinfected, such as endoscopes",
+      "Need only hygienic conditions, such as bed pans",
+      "Must be sterile, such as surgical instruments, sutures, dressings and catheters",
+      "Need washing with water and soap only"
+     ],
+     "a": 2
+    },
+    {
+     "n": 441,
+     "k": "mcq",
+     "t": "Semicritical objects such as cystoscopes, endoscopes, bronchoscopes and thermometers:",
+     "o": [
+      "Cannot be disinfected",
+      "Need only hygienic conditions",
+      "Must be sterile",
+      "Need at least disinfection, for example with QACs, chlorhexidine plus alcohol"
+     ],
+     "a": 3
+    },
+    {
+     "n": 442,
+     "k": "mcq",
+     "t": "Non-critical objects such as food articles (forks, spoons, dishes):",
+     "o": [
+      "Require glutaraldehyde",
+      "Washing with water and soap is sufficient",
+      "Require ethylene oxide",
+      "Must be sterilized by autoclaving"
+     ],
+     "a": 1
+    },
+    {
+     "n": 443,
+     "k": "mcq",
+     "t": "For indirect contact items such as bed pans and urinals, the recommended agents are:",
+     "o": [
+      "Phenolics, hypochlorites or formalin",
+      "QACs and chlorhexidine only",
+      "Water and soap only",
+      "Glutaraldehyde only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 444,
+     "k": "mcq",
+     "t": "An antibiotic is defined as:",
+     "o": [
+      "A chemical substance produced by one microorganism which, in low concentration, is able to inhibit the growth of another microorganism",
+      "A synthetic compound that kills viruses only",
+      "A substance produced by the human body to fight infection",
+      "Any chemical substance that treats a disease"
+     ],
+     "a": 0
+    },
+    {
+     "n": 445,
+     "k": "mcq",
+     "t": "Cidal antibiotics:",
+     "o": [
+      "Are produced only by fungi",
+      "Are directly lethal to microorganisms at clinically achievable concentrations",
+      "Slow the growth of microorganisms without causing cell death",
+      "Are always broad spectrum"
+     ],
+     "a": 1
+    },
+    {
+     "n": 446,
+     "k": "mcq",
+     "t": "Static antibiotics:",
+     "o": [
+      "Kill microorganisms directly",
+      "Have no effect on growth",
+      "Are always synthetic",
+      "Slow the growth of microorganisms but do not cause cell death"
+     ],
+     "a": 3
+    },
+    {
+     "n": 447,
+     "k": "mcq",
+     "t": "Streptomycin and tetracycline are obtained from:",
+     "o": [
+      "Escherichia coli",
+      "Penicillium species",
+      "Bacillus species",
+      "Streptomyces species"
+     ],
+     "a": 3
+    },
+    {
+     "n": 448,
+     "k": "mcq",
+     "t": "Penicillins are obtained from:",
+     "o": [
+      "Penicillium species",
+      "Human plasma",
+      "Streptomyces species",
+      "Clostridium species"
+     ],
+     "a": 0
+    },
+    {
+     "n": 449,
+     "k": "mcq",
+     "t": "Semi-synthetic antibiotics are those in which:",
+     "o": [
+      "The compound is produced by genetic engineering only",
+      "The compound is obtained directly from a microorganism without modification",
+      "Part of the molecule is produced by a microorganism and then further modified chemically",
+      "The compound is totally synthesized chemically"
+     ],
+     "a": 2
+    },
+    {
+     "n": 450,
+     "k": "mcq",
+     "t": "Sulphonamides are an example of:",
+     "o": [
+      "Natural antibiotics",
+      "Synthetic antibiotics, totally synthesized chemically",
+      "Semi-synthetic antibiotics",
+      "Antifungal antibiotics"
+     ],
+     "a": 1
+    },
+    {
+     "n": 451,
+     "k": "mcq",
+     "t": "Narrow spectrum antibacterial antibiotics:",
+     "o": [
+      "Are effective only against a few bacterial genera, such as natural penicillins against mainly gram- positive bacteria",
+      "Act only on viruses",
+      "Act only on fungi",
+      "Are effective against a wide range of bacterial genera"
+     ],
+     "a": 0
+    },
+    {
+     "n": 452,
+     "k": "mcq",
+     "t": "Broad-spectrum antibiotics are more likely to:",
+     "o": [
+      "Be ineffective against all bacteria",
+      "Destroy normal flora, resulting in superinfections",
+      "Have no effect on normal flora",
+      "Cause no side effects"
+     ],
+     "a": 1
+    },
+    {
+     "n": 453,
+     "k": "mcq",
+     "t": "Antimicrobial resistance is defined as:",
+     "o": [
+      "An allergy to antibiotics",
+      "The ability of bacteria and other microorganisms, not humans or animals, to resist the effects of an antibiotic to which they were once sensitive",
+      "The ability of a hospital to resist infection",
+      "The ability of humans to resist antibiotics"
+     ],
+     "a": 1
+    },
+    {
+     "n": 454,
+     "k": "mcq",
+     "t": "Infections with antibiotic-resistant bacteria lead to:",
+     "o": [
+      "Cheaper treatment",
+      "No change in outcome",
+      "The use of more expensive and often more toxic drugs, and increased length of infection and hospital stay, which may lead to death",
+      "Shorter hospital stays"
+     ],
+     "a": 2
+    },
+    {
+     "n": 455,
+     "k": "mcq",
+     "t": "According to the general principles of antibiotic policy, it is bad to use:",
+     "o": [
+      "Bactericidal therapy in septicemia",
+      "Antibiotics in the proper dose",
+      "Broad-spectrum antibiotics when an infective condition can be treated with a more specific narrow- spectrum agent",
+      "Narrow-spectrum antibiotics when the organism is known"
+     ],
+     "a": 2
+    },
+    {
+     "n": 456,
+     "k": "mcq",
+     "t": "Bactericidal rather than bacteriostatic therapy is essential especially when:",
+     "o": [
+      "The infection is mild and localized",
+      "The patient's immunological defenses are seriously impaired or the infection is overwhelming, such as septicemia",
+      "The organism is fully sensitive",
+      "The patient is healthy"
+     ],
+     "a": 1
+    },
+    {
+     "n": 457,
+     "k": "mcq",
+     "t": "All specimens necessary for isolation of the causative organism should be collected:",
+     "o": [
+      "Only after the patient improves",
+      "At any time, treatment does not matter",
+      "After 3 days of antibiotic therapy",
+      "Before treatment is started, otherwise isolation is delayed or becomes difficult"
+     ],
+     "a": 3
+    },
+    {
+     "n": 458,
+     "k": "mcq",
+     "t": "Antibiotic combinations are essential, for example, in the treatment of:",
+     "o": [
+      "All infections",
+      "Tuberculosis, to reduce the emergence of resistance",
+      "Mild skin infections",
+      "Viral infections"
+     ],
+     "a": 1
+    },
+    {
+     "n": 459,
+     "k": "mcq",
+     "t": "To reduce the emergence of resistant strains in hospitals, it is recommended to:",
+     "o": [
+      "Use the same antibiotic continuously for years",
+      "Use antibiotics in rotation",
+      "Avoid all antibiotics",
+      "Use broad-spectrum antibiotics routinely"
+     ],
+     "a": 1
+    },
+    {
+     "n": 460,
+     "k": "mcq",
+     "t": "Last-resort antibiotics such as colistin should be kept for:",
+     "o": [
+      "Multi-drug resistant strains only",
+      "All gram-positive infections",
+      "Routine prophylaxis",
+      "Viral infections"
+     ],
+     "a": 0
+    },
+    {
+     "n": 461,
+     "k": "mcq",
+     "t": "Using antibiotics as food supplements for animals is discouraged because:",
+     "o": [
+      "It has no effect on resistance",
+      "It makes animals sick",
+      "It spreads microbial resistance",
+      "It is expensive only"
+     ],
+     "a": 2
+    },
+    {
+     "n": 462,
+     "k": "blank",
+     "t": "A ______________________ kills microorganisms on non-living surfaces, while an ______________________ inhibits or kills microorganisms on living surfaces.",
+     "o": [],
+     "ans": "disinfectant; antiseptic"
+    },
+    {
+     "n": 463,
+     "k": "blank",
+     "t": "A ______________________ reduces the level of contamination to normal hygienic levels, and a ______________________ is added to a product to kill all microorganisms and extend shelf life.",
+     "o": [],
+     "ans": "sanitizer; preservative"
+    },
+    {
+     "n": 464,
+     "k": "blank",
+     "t": "Alcoholic solutions should be used between ______________________% and ______________________% alcohol with 10–40% purified water.",
+     "o": [],
+     "ans": "60; 90"
+    },
+    {
+     "n": 465,
+     "k": "blank",
+     "t": "Once alcohol concentration drops below ______________________%, usefulness for disinfection drops sharply.",
+     "o": [],
+     "ans": "50"
+    },
+    {
+     "n": 466,
+     "k": "blank",
+     "t": "Methanol is metabolized into ______________________ acid, which can cause permanent blindness by destruction of the optic nerve.",
+     "o": [],
+     "ans": "formic"
+    },
+    {
+     "n": 467,
+     "k": "blank",
+     "t": "______________________ is bactericidal at high concentration and bacteriostatic at low concentration, and is used as a topical antiseptic such as Savlon.",
+     "o": [],
+     "ans": "Chlorhexidine"
+    },
+    {
+     "n": 468,
+     "k": "blank",
+     "t": "High level disinfectants can be used as ______________________ agents because they are sporicidal, while intermediate level disinfectants are not ______________________ at practical concentration and time.",
+     "o": [],
+     "ans": "sterilizing; sporicidal"
+    },
+    {
+     "n": 469,
+     "k": "blank",
+     "t": "Critical objects must be ______________________, and glutaraldehyde or ______________________ oxide could be used for them.",
+     "o": [],
+     "ans": "sterile; ethylene"
+    },
+    {
+     "n": 470,
+     "k": "blank",
+     "t": "An antibiotic is a chemical substance produced by one microorganism which, in ______________________ concentration, inhibits the growth of another microorganism.",
+     "o": [],
+     "ans": "low"
+    },
+    {
+     "n": 471,
+     "k": "blank",
+     "t": "______________________ antibiotics are directly lethal to microorganisms, while ______________________ antibiotics slow growth without causing cell death.",
+     "o": [],
+     "ans": "Cidal; static"
+    },
+    {
+     "n": 472,
+     "k": "mcq",
+     "t": "Sterilization is defined as:",
+     "o": [
+      "The process of killing only vegetative bacteria",
+      "The process of reducing contamination to hygienic levels",
+      "The process of freeing an article from all living organisms including spores, either by killing or removing",
+      "The process of inhibiting microbial growth"
+     ],
+     "a": 2
+    },
+    {
+     "n": 473,
+     "k": "mcq",
+     "t": "Sterility is:",
+     "o": [
+      "A relative term depending on the number of spores",
+      "Described as partially sterile when only spores remain",
+      "An absolute term: an article is sterile or non-sterile, and should never be described as partially or relatively sterile",
+      "Described as relatively sterile when most organisms are killed"
+     ],
+     "a": 2
+    },
+    {
+     "n": 474,
+     "k": "mcq",
+     "t": "Which of the following is a physical method of sterilization?",
+     "o": [
+      "Glutaraldehyde and formaldehyde",
+      "Ethylene oxide and heating with bactericide",
+      "Dry and moist heat, radiation and filtration",
+      "Chlorhexidine and alcohols"
+     ],
+     "a": 2
+    },
+    {
+     "n": 475,
+     "k": "mcq",
+     "t": "Which of the following is a chemical method of sterilization?",
+     "o": [
+      "Ethylene oxide and heating with bactericide",
+      "Filtration through membrane filters",
+      "Gamma rays and ultraviolet rays",
+      "Dry heat and moist heat"
+     ],
+     "a": 0
+    },
+    {
+     "n": 476,
+     "k": "mcq",
+     "t": "Incineration by direct flaming is used for:",
+     "o": [
+      "Highly infectious materials such as loops and scissors",
+      "Surgical dressings",
+      "Oils and powders",
+      "Microbiological media"
+     ],
+     "a": 0
+    },
+    {
+     "n": 477,
+     "k": "mcq",
+     "t": "The British Pharmacopoeia recommends for the hot air oven:",
+     "o": [
+      "56°C for 1 hour",
+      "100°C for 30 minutes",
+      "160°C for 60 minutes for glass and metals",
+      "121°C for 20 minutes"
+     ],
+     "a": 2
+    },
+    {
+     "n": 478,
+     "k": "mcq",
+     "t": "Items in a hot air oven should not be placed compact in order to:",
+     "o": [
+      "Reduce the sterilization time only",
+      "Save space",
+      "Prevent breakage",
+      "Allow circulation of air"
+     ],
+     "a": 3
+    },
+    {
+     "n": 479,
+     "k": "mcq",
+     "t": "The hot air oven must be allowed to cool to about 40°C before opening the door in order to:",
+     "o": [
+      "Maintain sterility of the air",
+      "Avoid cold shock and cracking of glass",
+      "Save energy",
+      "Prevent operator burns only"
+     ],
+     "a": 1
+    },
+    {
+     "n": 480,
+     "k": "mcq",
+     "t": "The hot air oven is suitable for:",
+     "o": [
+      "Aqueous solutions and vaccines",
+      "Plastics and rubber",
+      "Surgical dressings and all fibres",
+      "Empty glass (vials, ampoules) and metals (forceps, scissors)"
+     ],
+     "a": 3
+    },
+    {
+     "n": 481,
+     "k": "mcq",
+     "t": "The hot air oven is NOT suitable for:",
+     "o": [
+      "Metal scissors",
+      "Empty glass vials",
+      "Metal forceps",
+      "Water-containing substances, thermolabile substances, all fibres and plastics"
+     ],
+     "a": 3
+    },
+    {
+     "n": 482,
+     "k": "mcq",
+     "t": "The 560 calories required to convert one gram of water at 100°C to steam at 100°C are called:",
+     "o": [
+      "Specific heat",
+      "Latent heat",
+      "Enthalpy of fusion",
+      "Sensible heat"
+     ],
+     "a": 1
+    },
+    {
+     "n": 483,
+     "k": "mcq",
+     "t": "Cholera vaccine is sterilized by heating at:",
+     "o": [
+      "121°C for 20 minutes",
+      "160°C for 60 minutes",
+      "100°C for 10 minutes",
+      "56°C for one hour"
+     ],
+     "a": 3
+    },
+    {
+     "n": 484,
+     "k": "mcq",
+     "t": "In the preparation of vaccines by heating at normal pressure, the temperature used should:",
+     "o": [
+      "Be above 121°C",
+      "Be applied for 60 minutes at 160°C",
+      "Destroy all antigens to ensure safety",
+      "Just kill the microorganism without affecting its antigenicity"
+     ],
+     "a": 3
+    },
+    {
+     "n": 485,
+     "k": "mcq",
+     "t": "Moist heat sterilization at high pressure is typically operated at:",
+     "o": [
+      "100°C for 30 minutes",
+      "160°C for 60 minutes",
+      "121°C for 20 minutes",
+      "56°C for 1 hour"
+     ],
+     "a": 2
+    },
+    {
+     "n": 486,
+     "k": "mcq",
+     "t": "The relationship between the temperature of steam and pressure is:",
+     "o": [
+      "Directly proportional",
+      "Inversely proportional",
+      "Exponential but decreasing",
+      "Unrelated"
+     ],
+     "a": 0
+    },
+    {
+     "n": 487,
+     "k": "mcq",
+     "t": "The autoclave is suitable for:",
+     "o": [
+      "Oils and powders",
+      "Thermostable aqueous injections in final sealed containers, surgical dressings and microbiological media",
+      "Heat-labile solutions",
+      "Empty glass only"
+     ],
+     "a": 1
+    },
+    {
+     "n": 488,
+     "k": "mcq",
+     "t": "The autoclave is NOT suitable for:",
+     "o": [
+      "Sealed ampoules of aqueous injections",
+      "Surgical dressings",
+      "Oils and powders, and empty glass, since repeated autoclaving damages it",
+      "Microbiological media"
+     ],
+     "a": 2
+    },
+    {
+     "n": 489,
+     "k": "mcq",
+     "t": "During autoclave operation, the air vent is closed:",
+     "o": [
+      "Before the door is closed",
+      "Only after sterilization is complete",
+      "Immediately after heating is started",
+      "After complete removal of air, noticed by a continuous and vigorous flow of steam from the air vent"
+     ],
+     "a": 3
+    },
+    {
+     "n": 490,
+     "k": "mcq",
+     "t": "At the end of the sterilization period, the autoclave:",
+     "o": [
+      "Should be cooled with cold water",
+      "Should be opened immediately to release steam",
+      "Should be opened to add more items",
+      "Should not be opened before the pressure has fallen"
+     ],
+     "a": 3
+    },
+    {
+     "n": 491,
+     "k": "mcq",
+     "t": "The portable (bench) autoclave:",
+     "o": [
+      "Is used for routine industrial sterilization only",
+      "Has steam generated from a distant boiler",
+      "Cannot be used for instruments",
+      "Generates steam inside, may be vertical or horizontal, and is used for small scale sterilization in laboratories and clinics"
+     ],
+     "a": 3
+    },
+    {
+     "n": 492,
+     "k": "mcq",
+     "t": "The stationary autoclave is:",
+     "o": [
+      "Used only for culture media preparation in laboratories",
+      "A small vertical unit for clinics",
+      "Operated without steam",
+      "A large horizontal vessel with steam generated from a distant boiler, used for routine hospital or industrial sterilization"
+     ],
+     "a": 3
+    },
+    {
+     "n": 493,
+     "k": "mcq",
+     "t": "Gaseous sterilization uses:",
+     "o": [
+      "Gamma rays",
+      "Boiling water",
+      "Chemically reactive gases such as ethylene oxide and formaldehyde",
+      "Ultraviolet light"
+     ],
+     "a": 2
+    },
+    {
+     "n": 494,
+     "k": "mcq",
+     "t": "Gaseous sterilization is applied to:",
+     "o": [
+      "Reusable surgical instruments, certain medical and diagnostic equipment, and disposable medical devices",
+      "Aqueous injections only",
+      "Microbiological media only",
+      "Oils and powders"
+     ],
+     "a": 0
+    },
+    {
+     "n": 495,
+     "k": "mcq",
+     "t": "Ionizing radiation used in sterilization includes:",
+     "o": [
+      "Gamma rays and accelerated or high speed electrons (β particles)",
+      "Ultraviolet rays only",
+      "Microwaves",
+      "Infrared rays"
+     ],
+     "a": 0
+    },
+    {
+     "n": 496,
+     "k": "mcq",
+     "t": "Ultraviolet rays are classified as:",
+     "o": [
+      "Filtration",
+      "Non-ionizing radiation",
+      "Gaseous sterilization",
+      "Ionizing radiation"
+     ],
+     "a": 1
+    },
+    {
+     "n": 497,
+     "k": "mcq",
+     "t": "Sterilization by filtration is used for:",
+     "o": [
+      "Oils and powders",
+      "Surgical dressings",
+      "Thermolabile liquids or solutions, and air or gases",
+      "Thermostable aqueous injections"
+     ],
+     "a": 2
+    },
+    {
+     "n": 498,
+     "k": "mcq",
+     "t": "Depth filters include:",
+     "o": [
+      "Membrane filters only",
+      "Ultraviolet lamps",
+      "Ceramic, glass and fibrous filters",
+      "HEPA filters only"
+     ],
+     "a": 2
+    },
+    {
+     "n": 499,
+     "k": "mcq",
+     "t": "HEPA filters are:",
+     "o": [
+      "Depth filters made of ceramic",
+      "Used for sterilizing oils",
+      "Used only in autoclaves",
+      "A special type of membrane filter allowing filtration of air, with air passed in parallel lines without turbulence in a laminar flow system"
+     ],
+     "a": 3
+    },
+    {
+     "n": 500,
+     "k": "mcq",
+     "t": "A laminar flow cabinet is:",
+     "o": [
+      "A depth filter for liquids",
+      "A small cabinet supplied with sterile air, horizontally or vertically, through a HEPA filter in a parallel manner to avoid turbulence currents",
+      "A hot air oven",
+      "A large stationary autoclave"
+     ],
+     "a": 1
+    },
+    {
+     "n": 501,
+     "k": "mcq",
+     "t": "Which method would be chosen to sterilize a heat-labile solution?",
+     "o": [
+      "Hot air oven at 160°C",
+      "Direct flaming",
+      "Autoclaving at 121°C",
+      "Filtration through a membrane filter"
+     ],
+     "a": 3
+    },
+    {
+     "n": 502,
+     "k": "blank",
+     "t": "Sterilization frees an article from all living organisms including ______________________, either by killing or ______________________.",
+     "o": [],
+     "ans": "spores; removing"
+    },
+    {
+     "n": 503,
+     "k": "blank",
+     "t": "The hot air oven is recommended at ______________________°C for ______________________ minutes for glass and metals.",
+     "o": [],
+     "ans": "160; 60"
+    },
+    {
+     "n": 504,
+     "k": "blank",
+     "t": "The 560 calories needed to convert one gram of water at 100°C to steam at 100°C are called ______________________ heat.",
+     "o": [],
+     "ans": "latent"
+    },
+    {
+     "n": 505,
+     "k": "blank",
+     "t": "Cholera vaccine is sterilized by heating at ______________________°C for ______________________ hour(s).",
+     "o": [],
+     "ans": "56; one"
+    },
+    {
+     "n": 506,
+     "k": "blank",
+     "t": "Moist heat sterilization at high pressure is typically operated at ______________________°C for ______________________ minutes, at 1 atmosphere.",
+     "o": [],
+     "ans": "121; 20"
+    },
+    {
+     "n": 507,
+     "k": "blank",
+     "t": "Chemical sterilization gases include ______________________ oxide and ______________________.",
+     "o": [],
+     "ans": "ethylene; formaldehyde"
+    },
+    {
+     "n": 508,
+     "k": "blank",
+     "t": "Ionizing radiation includes gamma rays and accelerated high-speed electrons (______________________ particles), while ______________________ rays are non-ionizing.",
+     "o": [],
+     "ans": "β; ultraviolet (UV)"
+    },
+    {
+     "n": 509,
+     "k": "blank",
+     "t": "______________________ filters are a special type of membrane filter used to sterilize air, and a ______________________ flow cabinet supplies sterile air through them.",
+     "o": [],
+     "ans": "HEPA; laminar"
+    },
+    {
+     "n": 510,
+     "k": "mcq",
+     "t": "A community-acquired infection is one that is:",
+     "o": [
+      "Acquired at least 48 hours after admission",
+      "Acquired only during surgery",
+      "Present at the time of admission and acquired outside the medical setting",
+      "Always caused by multidrug-resistant organisms"
+     ],
+     "a": 2
+    },
+    {
+     "n": 511,
+     "k": "mcq",
+     "t": "A healthcare-associated infection (nosocomial infection) is:",
+     "o": [
+      "An infection present at the time of admission",
+      "An infection acquired only by healthcare workers",
+      "An infection acquired by a patient while receiving care in hospital, not present at admission, typically developing ≥48 hours post-admission",
+      "An infection acquired at home"
+     ],
+     "a": 2
+    },
+    {
+     "n": 512,
+     "k": "mcq",
+     "t": "A clinical infection is characterized by:",
+     "o": [
+      "Pathogen multiplication with an immune response but no noticeable signs",
+      "Pathogen multiplication causing detectable signs and symptoms",
+      "Growth on body surfaces without tissue invasion",
+      "Transient presence on inanimate surfaces"
+     ],
+     "a": 1
+    },
+    {
+     "n": 513,
+     "k": "mcq",
+     "t": "A subclinical (asymptomatic) infection is one in which:",
+     "o": [
+      "The organism is only on a fomite",
+      "The pathogen multiplies and stimulates an immune response, but no noticeable signs or symptoms are produced",
+      "There is tissue invasion and damage",
+      "There is no immune response at all"
+     ],
+     "a": 1
+    },
+    {
+     "n": 514,
+     "k": "mcq",
+     "t": "Colonization is defined as:",
+     "o": [
+      "An infection acquired in hospital",
+      "Transient presence on inanimate objects",
+      "Pathogen multiplication with signs and symptoms",
+      "Growth of microorganisms on body surfaces without tissue invasion, damage or an immune response"
+     ],
+     "a": 3
+    },
+    {
+     "n": 515,
+     "k": "mcq",
+     "t": "Contamination is:",
+     "o": [
+      "A symptomatic infection",
+      "Growth of organisms on body surfaces with invasion",
+      "A chronic carrier state",
+      "The transient presence of infectious agents on inanimate surfaces (fomites) or external body parts, without growth or invasion"
+     ],
+     "a": 3
+    },
+    {
+     "n": 516,
+     "k": "mcq",
+     "t": "A carrier is a person who:",
+     "o": [
+      "Harbours a pathogen without symptoms, yet is a potential source of infection to others",
+      "Is colonized on the perineum only",
+      "Has a contaminated stethoscope",
+      "Has a clinical infection with fever"
+     ],
+     "a": 0
+    },
+    {
+     "n": 517,
+     "k": "mcq",
+     "t": "Which of the following is given as an example of colonization?",
+     "o": [
+      "A nurse carrying MRSA in the anterior nares",
+      "A stethoscope contaminated with bacteria",
+      "Asymptomatic hepatitis B",
+      "Normal gut flora, or E. coli on the perineum"
+     ],
+     "a": 3
+    },
+    {
+     "n": 518,
+     "k": "mcq",
+     "t": "Which of the following is given as an example of a carrier?",
+     "o": [
+      "A nurse carrying MRSA in the anterior nares",
+      "Bed rails contaminated with bacteria",
+      "A patient with purulent wound drainage",
+      "E. coli on the perineum"
+     ],
+     "a": 0
+    },
+    {
+     "n": 519,
+     "k": "mcq",
+     "t": "Why is the hospital a primary source of infection? One reason is:",
+     "o": [
+      "The absence of antibiotics",
+      "The absence of medical devices",
+      "A high density of severely ill, immunocompromised and surgical patients concentrated in closed environments",
+      "Low numbers of vulnerable hosts"
+     ],
+     "a": 2
+    },
+    {
+     "n": 520,
+     "k": "mcq",
+     "t": "Extensive antibiotic use in hospitals creates selection pressure favouring:",
+     "o": [
+      "Viruses only",
+      "Normal flora only",
+      "Antibiotic-sensitive organisms",
+      "Multidrug-resistant organisms (MDROs) such as MRSA, VRE and Pseudomonas aeruginosa"
+     ],
+     "a": 3
+    },
+    {
+     "n": 521,
+     "k": "mcq",
+     "t": "Invasive diagnostic and therapeutic procedures increase infection risk because:",
+     "o": [
+      "They sterilize the patient",
+      "They reduce the need for hand hygiene",
+      "They eliminate environmental reservoirs",
+      "Natural anatomical barriers are constantly disrupted by IV lines, endotracheal tubes, urinary catheters and surgical incisions"
+     ],
+     "a": 3
+    },
+    {
+     "n": 522,
+     "k": "mcq",
+     "t": "Which of the following is an example of an environmental reservoir in hospitals?",
+     "o": [
+      "An infected staff member",
+      "The patient's own gut flora",
+      "Sink drains, bed rails, call buttons and HVAC air-handling systems",
+      "A contaminated IV fluid bag"
+     ],
+     "a": 2
+    },
+    {
+     "n": 523,
+     "k": "mcq",
+     "t": "Which patient group is at high risk because of immature immune systems, low IgG levels, fragile permeable skin and frequent heel sticks?",
+     "o": [
+      "Elderly patients",
+      "ICU patients",
+      "Surgical patients",
+      "Neonates and premature infants"
+     ],
+     "a": 3
+    },
+    {
+     "n": 524,
+     "k": "mcq",
+     "t": "Chemotherapy patients, organ transplant recipients and those with congenital immunodeficiency or HIV are high risk because they are:",
+     "o": [
+      "Carriers",
+      "Contaminated",
+      "Colonized",
+      "Immunocompromised"
+     ],
+     "a": 3
+    },
+    {
+     "n": 525,
+     "k": "mcq",
+     "t": "Endogenous sources of nosocomial infection are:",
+     "o": [
+      "Microorganisms from the patient's own normal flora that relocate to a normally sterile site during procedures",
+      "Organisms transmitted by insects",
+      "Microorganisms originating from outside the patient's body",
+      "Organisms from the hospital water supply only"
+     ],
+     "a": 0
+    },
+    {
+     "n": 526,
+     "k": "mcq",
+     "t": "Which of the following is an exogenous source of infection?",
+     "o": [
+      "The patient's own skin flora entering a CVC line",
+      "The patient's gut flora",
+      "Unwashed hands of healthcare personnel",
+      "The patient's oral flora"
+     ],
+     "a": 2
+    },
+    {
+     "n": 527,
+     "k": "mcq",
+     "t": "Contaminated IV fluids, liquid medications or blood products are examples of:",
+     "o": [
+      "Colonization",
+      "Vector transmission",
+      "Hospital solutions and biologicals as exogenous sources",
+      "Endogenous sources"
+     ],
+     "a": 2
+    },
+    {
+     "n": 528,
+     "k": "mcq",
+     "t": "Which viruses are listed as transfusion-transmitted infections?",
+     "o": [
+      "Influenza and measles",
+      "Rabies and HSV",
+      "Rotavirus and poliovirus",
+      "HBV, HCV, HIV-1/2 and CMV"
+     ],
+     "a": 3
+    },
+    {
+     "n": 529,
+     "k": "mcq",
+     "t": "Which parasitic infection is listed as transfusion-transmitted?",
+     "o": [
+      "Entamoeba",
+      "Toxoplasma only",
+      "Plasmodium species (malaria)",
+      "Giardia"
+     ],
+     "a": 2
+    },
+    {
+     "n": 530,
+     "k": "mcq",
+     "t": "The TORCH complex includes:",
+     "o": [
+      "Tetanus, Orchitis, Rabies, Cholera and HIV",
+      "Tuberculosis, Oral thrush, Rubella, Chlamydia and Hepatitis",
+      "Toxoid, Oral polio, Rotavirus, Coronavirus and Haemophilus",
+      "Toxoplasma gondii, Other (syphilis, varicella-zoster, Zika), Rubella, CMV and HSV/HIV"
+     ],
+     "a": 3
+    },
+    {
+     "n": 531,
+     "k": "mcq",
+     "t": "Intrapartum transmission of Group B Streptococcus and Neisseria gonorrhoeae occurs:",
+     "o": [
+      "From mother to fetus during delivery or via the birth canal",
+      "During pregnancy across the placenta",
+      "By insect bite",
+      "By blood transfusion"
+     ],
+     "a": 0
+    },
+    {
+     "n": 532,
+     "k": "mcq",
+     "t": "Which of the following is one of the \"Big Four\" device-associated HAIs?",
+     "o": [
+      "Diphtheria",
+      "Typhoid fever",
+      "Catheter-associated urinary tract infection (CAUTI)",
+      "Tetanus"
+     ],
+     "a": 2
+    },
+    {
+     "n": 533,
+     "k": "mcq",
+     "t": "CAUTI is associated with:",
+     "o": [
+      "Surgical incisions",
+      "Mechanical ventilators",
+      "Central venous catheters",
+      "Indwelling urinary catheters"
+     ],
+     "a": 3
+    },
+    {
+     "n": 534,
+     "k": "mcq",
+     "t": "Which organism is described as highly associated with catheters in CAUTI?",
+     "o": [
+      "Proteus mirabilis",
+      "Bordetella pertussis",
+      "Candida albicans",
+      "Staphylococcus aureus"
+     ],
+     "a": 0
+    },
+    {
+     "n": 535,
+     "k": "mcq",
+     "t": "A key nursing prevention strategy for CAUTI is:",
+     "o": [
+      "Raising the drainage bag above bladder level",
+      "Using the same catheter for all patients",
+      "Keeping the drainage bag below bladder level at all times",
+      "Disconnecting the closed drainage system routinely"
+     ],
+     "a": 2
+    },
+    {
+     "n": 536,
+     "k": "mcq",
+     "t": "CLABSI is associated with:",
+     "o": [
+      "Mechanical ventilators",
+      "Indwelling urinary catheters",
+      "Central venous catheters (CVCs)",
+      "Surgical wounds"
+     ],
+     "a": 2
+    },
+    {
+     "n": 537,
+     "k": "mcq",
+     "t": "Which organism is listed as a common cause of CLABSI?",
+     "o": [
+      "Staphylococcus aureus, including MRSA",
+      "Corynebacterium diphtheriae",
+      "Vibrio cholerae",
+      "Clostridium tetani"
+     ],
+     "a": 0
+    },
+    {
+     "n": 538,
+     "k": "mcq",
+     "t": "\"Scrub the hub\" refers to:",
+     "o": [
+      "Scrubbing the bed rails",
+      "Cleaning the wound with saline",
+      "A 15-second friction rub with alcohol or chlorhexidine before accessing the line",
+      "Cleaning the patient's skin before surgery"
+     ],
+     "a": 2
+    },
+    {
+     "n": 539,
+     "k": "mcq",
+     "t": "VAP is associated with:",
+     "o": [
+      "Central venous catheters",
+      "Mechanical ventilators and endotracheal tubes",
+      "Surgical incisions",
+      "Urinary catheters"
+     ],
+     "a": 1
+    },
+    {
+     "n": 540,
+     "k": "mcq",
+     "t": "Which organism is listed as a cause of VAP?",
+     "o": [
+      "Brucella abortus",
+      "Acinetobacter baumannii",
+      "Salmonella typhi",
+      "Neisseria meningitidis"
+     ],
+     "a": 1
+    },
+    {
+     "n": 541,
+     "k": "mcq",
+     "t": "A key nursing prevention strategy for VAP is:",
+     "o": [
+      "Avoiding sedation vacations",
+      "Keeping the patient flat",
+      "Avoiding oral hygiene",
+      "Elevating the head of the bed to 30°–45°"
+     ],
+     "a": 3
+    },
+    {
+     "n": 542,
+     "k": "mcq",
+     "t": "SSI stands for:",
+     "o": [
+      "Sterile specimen inspection",
+      "Surgical sterilization index",
+      "Systemic staphylococcal infection",
+      "Surgical site infection"
+     ],
+     "a": 3
+    },
+    {
+     "n": 543,
+     "k": "mcq",
+     "t": "Which organism is described as highly common in abdominal surgical site infections?",
+     "o": [
+      "E. coli",
+      "Mycobacterium tuberculosis",
+      "Bordetella pertussis",
+      "Clostridium botulinum"
+     ],
+     "a": 0
+    },
+    {
+     "n": 544,
+     "k": "mcq",
+     "t": "Preoperative skin preparation to reduce SSI may include:",
+     "o": [
+      "Shaving the surgical site with a razor",
+      "Chlorhexidine showers",
+      "Oral antibiotics only",
+      "Applying talcum powder"
+     ],
+     "a": 1
+    },
+    {
+     "n": 545,
+     "k": "mcq",
+     "t": "A surgical mask protects mucous membranes from:",
+     "o": [
+      "All airborne pathogens equally",
+      "Large droplets (>5 µm)",
+      "Blood splashes only",
+      "Airborne particles of 5 µm or less only"
+     ],
+     "a": 1
+    },
+    {
+     "n": 546,
+     "k": "mcq",
+     "t": "An N95 respirator:",
+     "o": [
+      "Is a loose-fitting mask",
+      "Protects against large droplets only",
+      "Is high-efficiency and tight-fitting, filtering ≥95% of airborne particles (≤5 µm) such as TB, measles or varicella",
+      "Is used only for eye protection"
+     ],
+     "a": 2
+    },
+    {
+     "n": 547,
+     "k": "mcq",
+     "t": "Eye and face protection is indicated during:",
+     "o": [
+      "High-risk splashes during aerosol-generating procedures such as infant endotracheal suctioning and tube placement",
+      "Routine blood pressure measurement",
+      "Bed making only",
+      "Serving food"
+     ],
+     "a": 0
+    },
+    {
+     "n": 548,
+     "k": "mcq",
+     "t": "Sterile gloves are indicated for:",
+     "o": [
+      "Making a bed",
+      "Feeding a patient",
+      "Diaper changes",
+      "Invasive procedures"
+     ],
+     "a": 3
+    },
+    {
+     "n": 549,
+     "k": "mcq",
+     "t": "Hair and shoe covers are worn to:",
+     "o": [
+      "Replace hand hygiene",
+      "Sterilize the environment",
+      "Prevent shed hair or dust from contaminating sterile fields and protect footwear from heavy fluid spills",
+      "Improve appearance"
+     ],
+     "a": 2
+    },
+    {
+     "n": 550,
+     "k": "blank",
+     "t": "A community-acquired infection is present at the time of ______________________, while a healthcare- associated infection typically develops ≥ ______________________ hours post-admission.",
+     "o": [],
+     "ans": "admission; 48"
+    },
+    {
+     "n": 551,
+     "k": "blank",
+     "t": "______________________ is growth of microorganisms on body surfaces without tissue invasion, damage or an immune response, while ______________________ is the transient presence of infectious agents on inanimate surfaces.",
+     "o": [],
+     "ans": "Colonization; contamination"
+    },
+    {
+     "n": 552,
+     "k": "blank",
+     "t": "A ______________________ harbours a pathogen without symptoms and is a potential source of infection to others, for example a nurse carrying MRSA in the anterior nares.",
+     "o": [],
+     "ans": "carrier"
+    },
+    {
+     "n": 553,
+     "k": "blank",
+     "t": "Extensive antibiotic use creates selection pressure favouring multidrug-resistant organisms such as ______________________, VRE and Pseudomonas aeruginosa.",
+     "o": [],
+     "ans": "MRSA"
+    },
+    {
+     "n": 554,
+     "k": "blank",
+     "t": "______________________ sources are microorganisms from the patient's own normal flora that relocate to a normally sterile site, while ______________________ sources originate outside the patient's body.",
+     "o": [],
+     "ans": "Endogenous; exogenous"
+    },
+    {
+     "n": 555,
+     "k": "blank",
+     "t": "The TORCH complex stands for Toxoplasma, Other, ______________________, Cytomegalovirus and ______________________.",
+     "o": [],
+     "ans": "Rubella; Herpes simplex virus (HSV)"
+    },
+    {
+     "n": 556,
+     "k": "blank",
+     "t": "The \"Big Four\" device-associated HAIs are CAUTI, CLABSI, ______________________ and ______________________.",
+     "o": [],
+     "ans": "VAP (ventilator-associated pneumonia); SSI (surgical site infection)"
+    },
+    {
+     "n": 557,
+     "k": "blank",
+     "t": "CAUTI is associated with ______________________ urinary catheters, and CLABSI with ______________________ venous catheters.",
+     "o": [],
+     "ans": "indwelling; central"
+    },
+    {
+     "n": 558,
+     "k": "blank",
+     "t": "\"Scrub the hub\" is a ______________________-second friction rub with alcohol or chlorhexidine before accessing a line.",
+     "o": [],
+     "ans": "15"
+    },
+    {
+     "n": 559,
+     "k": "blank",
+     "t": "For VAP prevention, the head of the bed should be elevated to ______________________°– ______________________°.",
+     "o": [],
+     "ans": "30; 45"
+    },
+    {
+     "n": 560,
+     "k": "mcq",
+     "t": "Poor-quality specimens:",
+     "o": [
+      "Have no effect on diagnosis",
+      "Waste time and resources, can drive inappropriate antimicrobial use, and increase contamination risk for patients and staff",
+      "Always give reliable results",
+      "Reduce the need for repeat sampling"
+     ],
+     "a": 1
+    },
+    {
+     "n": 561,
+     "k": "mcq",
+     "t": "The four golden rules of specimen collection are:",
+     "o": [
+      "Right antibiotic, right dose, right route, right duration",
+      "Right patient, right doctor, right nurse, right ward",
+      "Right patient, right specimen/site, right time, right container",
+      "Right label, right bag, right courier, right report"
+     ],
+     "a": 2
+    },
+    {
+     "n": 562,
+     "k": "mcq",
+     "t": "Patient identity must be confirmed using:",
+     "o": [
+      "A verbal statement by a relative",
+      "Two identifiers: full name and date of birth",
+      "The bed number only",
+      "The patient's diagnosis"
+     ],
+     "a": 1
+    },
+    {
+     "n": 563,
+     "k": "mcq",
+     "t": "Specimens should be collected before antimicrobial therapy when possible because:",
+     "o": [
+      "It shortens transport time",
+      "This prevents false-negative cultures",
+      "It makes labelling easier",
+      "Antibiotics improve culture yield"
+     ],
+     "a": 1
+    },
+    {
+     "n": 564,
+     "k": "mcq",
+     "t": "Aseptic technique is used in specimen collection to:",
+     "o": [
+      "Replace hand hygiene",
+      "Speed up the procedure",
+      "Reduce the cost",
+      "Maintain a strict sterile field to isolate true pathogens and eliminate contamination with normal flora"
+     ],
+     "a": 3
+    },
+    {
+     "n": 565,
+     "k": "mcq",
+     "t": "Hand hygiene in specimen collection should be performed:",
+     "o": [
+      "Only after collection",
+      "Only before collection",
+      "Only when the patient is infected",
+      "Before and after collection"
+     ],
+     "a": 3
+    },
+    {
+     "n": 566,
+     "k": "mcq",
+     "t": "Specimen labels should be applied:",
+     "o": [
+      "Immediately at the bedside, double-checking every field before the specimen leaves the patient",
+      "At the end of the shift",
+      "In the laboratory on arrival",
+      "After transport"
+     ],
+     "a": 0
+    },
+    {
+     "n": 567,
+     "k": "mcq",
+     "t": "The requisition form should include all of the following EXCEPT:",
+     "o": [
+      "Two patient identifiers",
+      "The patient's financial records",
+      "Specimen type and collection site",
+      "Date and time of collection"
+     ],
+     "a": 1
+    },
+    {
+     "n": 568,
+     "k": "mcq",
+     "t": "For blood cultures, the skin should be disinfected with:",
+     "o": [
+      "Water only",
+      "Soap and water without alcohol",
+      "Talcum powder",
+      "Chlorhexidine or 70% alcohol, allowed to dry completely before venipuncture"
+     ],
+     "a": 3
+    },
+    {
+     "n": 569,
+     "k": "mcq",
+     "t": "In blood culture collection, how much blood is inoculated into each bottle of a set?",
+     "o": [
+      "20 mL into the aerobic bottle only",
+      "5 mL total per set",
+      "10 mL into the aerobic and 10 mL into the anaerobic bottle",
+      "1 mL into each bottle"
+     ],
+     "a": 2
+    },
+    {
+     "n": 570,
+     "k": "mcq",
+     "t": "Blood culture bottles must be:",
+     "o": [
+      "Never refrigerated, kept at room temperature and transported promptly",
+      "Frozen",
+      "Kept at 4°C for 24 hours",
+      "Refrigerated immediately"
+     ],
+     "a": 0
+    },
+    {
+     "n": 571,
+     "k": "mcq",
+     "t": "Before midstream urine collection, the patient should:",
+     "o": [
+      "Collect the first flow",
+      "Avoid washing",
+      "Perform thorough genital (perineal or penile) cleansing before voiding",
+      "Drink nothing for 12 hours"
+     ],
+     "a": 2
+    },
+    {
+     "n": 572,
+     "k": "mcq",
+     "t": "In the clean-catch technique, the patient should:",
+     "o": [
+      "Collect urine from the drainage bag",
+      "Discard the initial flow and collect the midstream portion directly into a sterile container (≥3 mL), without touching the inside of the container",
+      "Collect the first flow into a non-sterile cup",
+      "Collect the whole volume into any container"
+     ],
+     "a": 1
+    },
+    {
+     "n": 573,
+     "k": "mcq",
+     "t": "Urine should be refrigerated only if:",
+     "o": [
+      "It is collected in the morning",
+      "Protocol specifies a delay, with transport exceeding 1–2 hours, to prevent bacterial overgrowth",
+      "The patient is female",
+      "It is being transported immediately"
+     ],
+     "a": 1
+    },
+    {
+     "n": 574,
+     "k": "mcq",
+     "t": "Before sputum collection, the patient should:",
+     "o": [
+      "Lie flat",
+      "Avoid drinking water for 24 hours",
+      "Rinse the mouth thoroughly with plain water to reduce normal oral flora",
+      "Rinse with antiseptic mouthwash"
+     ],
+     "a": 2
+    },
+    {
+     "n": 575,
+     "k": "mcq",
+     "t": "A good sputum specimen is:",
+     "o": [
+      "Nasal secretions",
+      "Watery saliva",
+      "A throat swab",
+      "1–5 mL of sputum produced by a deep cough, not watery saliva"
+     ],
+     "a": 3
+    },
+    {
+     "n": 576,
+     "k": "mcq",
+     "t": "Sputum should be refrigerated if delivery takes:",
+     "o": [
+      "Over 24 hours only",
+      "Never",
+      "Over 1 week",
+      "Over 1 hour, to inhibit upper-respiratory commensal flora"
+     ],
+     "a": 3
+    },
+    {
+     "n": 577,
+     "k": "mcq",
+     "t": "For wound specimens, the surrounding skin and superficial wound should be:",
+     "o": [
+      "Left uncleaned to preserve organisms",
+      "Covered with talcum powder",
+      "Cleaned with a disinfectant only",
+      "Cleansed per protocol, with sterile saline used to remove colonizing debris"
+     ],
+     "a": 3
+    },
+    {
+     "n": 578,
+     "k": "mcq",
+     "t": "A wound specimen should be taken from:",
+     "o": [
+      "The active wound-bed margin or aspirated exudate, avoiding pus or slough",
+      "The surrounding intact skin",
+      "The dressing",
+      "The surface debris"
+     ],
+     "a": 0
+    },
+    {
+     "n": 579,
+     "k": "mcq",
+     "t": "Storage of wound specimens:",
+     "o": [
+      "All wound specimens are refrigerated",
+      "Routine swabs are refrigerated, while tissue aspirates are kept at room temperature",
+      "All wound specimens are kept at 37°C",
+      "All wound specimens are frozen"
+     ],
+     "a": 1
+    },
+    {
+     "n": 580,
+     "k": "mcq",
+     "t": "In CSF collection, tubes are:",
+     "o": [
+      "Refrigerated immediately",
+      "Pooled into a single tube",
+      "Collected without numbering",
+      "Numbered sequentially (Tubes 1 to 4), following microbiology instructions"
+     ],
+     "a": 3
+    },
+    {
+     "n": 581,
+     "k": "mcq",
+     "t": "If the CSF volume is low, the microbiology culture should be:",
+     "o": [
+      "Skipped in favour of chemistry",
+      "Discarded",
+      "Refrigerated first",
+      "Allocated before other diagnostic testing"
+     ],
+     "a": 3
+    },
+    {
+     "n": 582,
+     "k": "mcq",
+     "t": "CSF should be:",
+     "o": [
+      "Kept at 4°C for 24 hours",
+      "Frozen for transport",
+      "Always refrigerated",
+      "Never refrigerated unless protocol explicitly requires it, because fastidious organisms such as N. meningitidis die in cold storage"
+     ],
+     "a": 3
+    },
+    {
+     "n": 583,
+     "k": "mcq",
+     "t": "Routine specimens should be delivered to microbiology within:",
+     "o": [
+      "24 hours",
+      "12 hours",
+      "1 week",
+      "2 hours to maintain organism viability"
+     ],
+     "a": 3
+    },
+    {
+     "n": 584,
+     "k": "mcq",
+     "t": "For biohazard containment, specimens are:",
+     "o": [
+      "Placed in leak-proof primary containers and sealed in approved secondary biohazard-labelled plastic bags",
+      "Sent without containers",
+      "Sent in paper envelopes",
+      "Placed in open trays"
+     ],
+     "a": 0
+    },
+    {
+     "n": 585,
+     "k": "mcq",
+     "t": "Which sharps safety rule applies during specimen transport?",
+     "o": [
+      "Discard needles in the regular waste bin",
+      "Transport the syringe with the needle attached",
+      "Do not recap needles, discard sharps immediately in a puncture-resistant container, and never transport a syringe with the needle attached",
+      "Recap needles carefully before transport"
+     ],
+     "a": 2
+    },
+    {
+     "n": 586,
+     "k": "mcq",
+     "t": "Which of the following is a reason a laboratory rejects a specimen?",
+     "o": [
+      "The specimen was delivered within 2 hours",
+      "The container was sterile and leak-proof",
+      "The specimen was collected before antibiotics",
+      "An unlabelled or mislabelled container, or patient information that does not match the requisition"
+     ],
+     "a": 3
+    },
+    {
+     "n": 587,
+     "k": "mcq",
+     "t": "\"QNS\" as a reason for rejection means:",
+     "o": [
+      "Quickly not sent",
+      "Quantity not sufficient",
+      "Question not solved",
+      "Quality not sterile"
+     ],
+     "a": 1
+    },
+    {
+     "n": 588,
+     "k": "mcq",
+     "t": "Holding room-temperature urine past 2 hours is a problem because:",
+     "o": [
+      "It kills all bacteria",
+      "It has no effect",
+      "It changes the colour only",
+      "It allows bacterial overgrowth, so the specimen is rejected"
+     ],
+     "a": 3
+    },
+    {
+     "n": 589,
+     "k": "mcq",
+     "t": "Rejection of a specimen means:",
+     "o": [
+      "An automatic repeat test by the laboratory",
+      "Recollection, delayed diagnosis and delayed treatment",
+      "No consequence",
+      "A faster diagnosis"
+     ],
+     "a": 1
+    },
+    {
+     "n": 590,
+     "k": "blank",
+     "t": "The four golden rules of specimen collection are right patient, right specimen/site, right ______________________ and right ______________________.",
+     "o": [],
+     "ans": "time; container"
+    },
+    {
+     "n": 591,
+     "k": "blank",
+     "t": "Patient identity is confirmed using two identifiers: full name and ______________________.",
+     "o": [],
+     "ans": "date of birth"
+    },
+    {
+     "n": 592,
+     "k": "blank",
+     "t": "Specimens should be collected before ______________________ therapy when possible, to prevent false- negative cultures.",
+     "o": [],
+     "ans": "antimicrobial"
+    },
+    {
+     "n": 593,
+     "k": "blank",
+     "t": "For blood cultures, disinfect the skin with chlorhexidine or 70% alcohol and let it ______________________ completely before venipuncture, and never ______________________ the bottles.",
+     "o": [],
+     "ans": "dry; refrigerate"
+    },
+    {
+     "n": 594,
+     "k": "blank",
+     "t": "For midstream urine, discard the initial flow and collect the ______________________ portion, at least ______________________ mL, into a sterile container.",
+     "o": [],
+     "ans": "midstream; 3"
+    },
+    {
+     "n": 595,
+     "k": "blank",
+     "t": "CSF is collected into numbered tubes and ______________________ be refrigerated, because fastidious organisms such as N. meningitidis die in ______________________ storage.",
+     "o": [],
+     "ans": "never; cold"
+    },
+    {
+     "n": 596,
+     "k": "blank",
+     "t": "Routine specimens should be delivered within ______________________ hours, and sharps must never be ______________________.",
+     "o": [],
+     "ans": "2; recapped"
+    },
+    {
+     "n": 597,
+     "k": "blank",
+     "t": "\"QNS\" stands for ______________________ not ______________________.",
+     "o": [],
+     "ans": "quantity; sufficient"
     }
    ]
   },
