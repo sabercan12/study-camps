@@ -122,6 +122,8 @@
       .sz-panel-title{font-size:20px;font-weight:700}
 
       .sz-night-main{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+      .sz-subj.is-locked{opacity:.72}
+      .sz-night-badge.is-soon{color:#7a5a12;background:#fff4dc}
       .sz-night-badge{flex:0 0 auto;font-size:12px;font-weight:800;color:#0f5132;background:#e6f4ec;border-radius:9px;padding:4px 9px;white-space:nowrap}
       .sz-night-badge.is-now{color:#8a2b1f;background:#fde8e4}
       html[data-sz-theme="dark"] .sz-night-badge{color:#8fe0b4;background:rgba(126,226,184,.14)}
@@ -535,6 +537,9 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 </style>
 <script>try{var p=localStorage.getItem("sz.palette.v1");var ok=["green","blue","violet","terracotta","blackgold"];document.documentElement.setAttribute("data-sz-palette",ok.indexOf(p)>=0?p:"green")}catch(e){document.documentElement.setAttribute("data-sz-palette","green")}</script>
 <script src="./assets/why-merge.js"></script>
+<script>/* قفل كروت ليالي الامتحانات — للفتح: شيل اسم المادة من الكائن ده (خطوة واحدة) */
+window.SZ_NIGHT_LOCKED = { micro: 1 };
+</script>
 </head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
@@ -578,7 +583,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v868';
+        var SZ_BUILD = 'camps-v869';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1111,7 +1116,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            الكارت بيفتح «أهم ٥٠ سؤال» بتاع المادة لو موجود، وإلا بيفتح شاشة ليلة الامتحان. */
         var EXD_URL = './assets/examdates.json';
         var exdData = null, exdState = 'idle', exdPending = null;
-        var NIGHT_MAP = { ethics: 'ethics', fundamentals: 'nursing', anatomy: 'anatomy', micro: 'micro', english: 'english', physiology: 'physiology', biochem: 'biochem' };
+        var NIGHT_MAP = { ethics: 'ethics', fundamentals: 'nursing', micro: 'micro', english: 'english', physiology: 'physiology', biochem: 'biochem' };
         var TOP50 = {};   /* مادة الفاندا اتشالت من المنصة */
         var PASTYEAR = [];   /* مادة الفاندا اتشالت من المنصة */
         var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -1209,7 +1214,9 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             return;
           }
           list.forEach(function (it) {
-            var card = el('div', 'sz-subj');
+            /* قفل كارت مادة لحد ما الخطة تخلص — للفتح: شيل اسم المادة من LOCKED تحت (خطوة واحدة) */
+            var locked = !!(window.SZ_NIGHT_LOCKED && (window.SZ_NIGHT_LOCKED[it.sid] || window.SZ_NIGHT_LOCKED[it.key]));
+            var card = el('div', 'sz-subj' + (locked ? ' is-locked' : ''));
             card.id = 'sz-night-' + it.key;
             var top = el('div', 'sz-subj-top');
             top.appendChild(el('span', 'sz-subj-ic', '\u{1F319}'));
@@ -1220,12 +1227,16 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
             if (it.time) bits.push(timeWord(it.time));
             txt.appendChild(el('span', 'sz-subj-sub', bits.length ? bits.join(' \u00b7 ') : 'التاريخ لسه مش منزل'));
             top.appendChild(txt);
-            if (it.left !== null) {
+            if (locked) {
+              var lb = el('span', 'sz-night-badge is-soon', '\u0647\u062a\u062a\u0641\u062a\u062d \u0642\u0631\u064a\u0628');
+              top.appendChild(lb);
+            } else if (it.left !== null) {
               var badge = el('span', 'sz-night-badge' + (it.left <= 1 ? ' is-now' : ''));
               badge.textContent = dayWord(it.left);
               top.appendChild(badge);
             }
             card.appendChild(top);
+            if (locked) { b.appendChild(card); return; }
             /* كل مادة ليها سطر واضح: أهم ٥٠ (لو موجود) و/أو ليلة الامتحان */
             var t50 = TOP50[it.sid] || '';
             if (t50) {
@@ -1908,29 +1919,33 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
 
         function renderQuizList(b) {
           setTitle(subj().name);
-          /* الأناتومي: مدخل المراجعة التفاعلية — ملخص لكل محاضرة وبعدها أسئلة بتصحّح له */
-          if (subj().id === 'anat') {
-            var rvCard = el('button', 'sz-quiz sz-mist');
-            rvCard.type = 'button';
-            rvCard.id = 'sz-anat-review';
-            var rvH = el('div', 'sz-quiz-head');
-            rvH.appendChild(el('strong', 'sz-quiz-name', '\u{1F3AF} مراجعة تفاعلية للمنهج'));
-            rvH.appendChild(el('span', 'sz-quiz-count', arNum(8)));
-            rvCard.appendChild(rvH);
-            rvCard.appendChild(el('span', 'sz-mist-sub', '٨ محاضرات: ملخص سريع، وبعدها أسئلة بتصحّح لك وترجّع اللي غلطت فيه'));
-            rvCard.addEventListener('click', function () { location.href = './anatomy-review.html'; });
-            b.appendChild(rvCard);
-            var t50Card = el('button', 'sz-quiz sz-mist');
-            t50Card.type = 'button';
-            t50Card.id = 'sz-anat-top50';
-            var t50H = el('div', 'sz-quiz-head');
-            t50H.appendChild(el('strong', 'sz-quiz-name', '\u{1F525} أهم ٥٠ سؤال'));
-            t50H.appendChild(el('span', 'sz-quiz-count', arNum(50)));
-            t50Card.appendChild(t50H);
-            t50Card.appendChild(el('span', 'sz-mist-sub', '٥٠ سؤال اختياري من بنك الأناتومي — تصحيح فوري وشرح لكل سؤال'));
-            t50Card.addEventListener('click', function () { location.href = './top50.html?s=anat'; });
-            b.appendChild(t50Card);
+          var qs = subj().quizzes || [];
+          if (i < 0 || i >= qs.length) return { name: 'كل الأسئلة بالترتيب', i0: 0, i1: subj().q.length - 1, all: true };
+          if (qs[i].r) return { name: qs[i].n, r: qs[i].r };
+          return { name: qs[i].n, i0: qs[i].i0, i1: qs[i].i1 };
+        }
+        /* إجابة المقالي مستخبية في كويز «مراجعة الجامعة» بس — باقي الكويزات زي ما كانت */
+        var HIDE_ESS_ANS = false;
+        function isUniReviewQuiz(i) {
+          try {
+            var r = quizRange(i);
+            return !!(r && /مراجعة الجامعة/.test(String(r.name || '')));
+          } catch (e) { return false; }
+        }
+        function quizQuestions(i) {
+          if (i === -2) return mistakesOf(subj());
+          var r = quizRange(i);
+          if (r.r) {
+            var out = [];
+            r.r.forEach(function (p) { out = out.concat(subj().q.slice(p[0], p[1] + 1)); });
+            return out;
           }
+          return subj().q.slice(r.i0, r.i1 + 1);
+        }
+
+        function renderQuizList(b) {
+          setTitle(subj().name);
+          /* الأناتومي: مدخل المراجعة التفاعلية — ملخص لكل محاضرة وبعدها أسئلة بتصحّح له */
           var qs = subj().quizzes || [];
           var pdfs = subj().pdfs || [];
           var mis = mistakesOf(subj());
@@ -4607,7 +4622,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* المحاضرات بعنوانها الرسمي (نفس عناوين تاب الملخصات) مش باسم الملف:
      summaries.json هو المصدر، والملفات بتتربط بيه عشان علامة «خلصت». */
   var LEC = {}, LECF = {}, lecReady = false;
-  var SUBJIDX = { biochem: 0, physiology: 1, anatomy: 2, micro: 3, nursing: 4, ethics: 5, english: 6 };
+  var SUBJIDX = { biochem: 0, physiology: 1, micro: 2, nursing: 3, ethics: 4, english: 5 };
   function normName(x) {
     var t = String(x || '').toLowerCase();
     while (/\.(pptx|docx|pdf|ppt|doc)$/.test(t)) t = t.replace(/\.(pptx|docx|pdf|ppt|doc)$/, '');
@@ -7487,7 +7502,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=868" defer></script>
+    <script src="./preview-camp-account.js?v=869" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}

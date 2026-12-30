@@ -238,8 +238,6 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       BLOCKS=[];
       /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
       if(SID==='anatomy'){
-        BLOCKS.push({id:'sum',dur:'ساعة',title:'الملخصات — ٨ محاضرات',sub:'ملخص كل محاضرة لوحده: النقط بالإنجليزي وتحتها سطر بالعربي. اقرا المحاضرة وبعدها انتقل للي بعدها، ومن غير أي سؤال.',page:'./anatomy-review.html?tab=sum&lec=1',pageTitle:'ملخصات الأناتومي'});
-        BLOCKS.push({id:'rev',dur:'٢٠ دقيقة',title:'المراجعة التفاعلية',sub:'ملخص سريع لكل محاضرة، وبعده أسئلة بتصحّح لك، واللي تغلط فيه بيرجعلك تاني.',page:'./anatomy-review.html',pageTitle:'مراجعة الأناتومي'});
       }
       var isFanda=(SID==='nursing');
       if(isFanda){
@@ -266,7 +264,6 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       }
       if(hasT50) BLOCKS.push({id:'top50',dur:'ساعتين',title:'أهم ٥٠ سؤال',sub:'حل الـ٥٠. كل غلطة اضغط «ليه؟» واقرا التفسير قبل ما تكمل.',page:'./top50.html?s='+qid,pageTitle:'أهم ٥٠ سؤال'});
       if(SID==='anatomy'){
-        BLOCKS.push({id:'mock',dur:'ساعتين',title:'الامتحانات التجريبية',sub:'٥ امتحانات على شكل ورقتك: ٤٠ درجة لكل واحد، ٣٠ اختياري و١٠ أكمل، من الأسهل للأصعب جدًا. الأسئلة من بنك الأناتومي نفسه، وكل غلطة بيظهر تحتها تفسيرها.',page:'./anatomy-mock.html',pageTitle:'امتحانات الأناتومي التجريبية'});
       }
       BLOCKS.push({id:'mist',dur:'ساعة',title:'الأخطاء بس',sub:'كل اللي غلطت فيه، مجمّع في ليستة واحدة — حلهم تاني من غير ما تبص على الإجابة.',page:'./ethics-mistakes.html?s='+qid,pageTitle:'أخطائي'});
       if(isFanda){
