@@ -264,7 +264,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
         b.links.forEach(function(lk){
           var lb=el('button','lk',lk.label); lb.type='button';
           lb.setAttribute('aria-label',lk.label+' — '+b.title);
-          lb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openRoute(lk.route); });
+          lb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openRoute(lk.route, lk.label||b.title); });
           lr.appendChild(lb);
         });
         card.appendChild(lr);
@@ -281,6 +281,9 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     if(vt) vt.textContent=title||'';
     fr.src=src;
     vw.hidden=false;
+    /* والخطة مفتوحة جوه التطبيق: بنخفي هيدر التطبيق اللي فوق الخطة،
+       عشان يفضل هيدر واحد بس هو اللي شايل «رجوع» */
+    try{ if(window.parent&&window.parent!==window&&window.parent.document){ window.parent.document.documentElement.classList.add('sz-plan-viewing'); } }catch(e){}
     try{ vw.scrollIntoView({block:'start'}); }catch(e){}
   }
 
@@ -289,10 +292,12 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     openInViewer('./'+file, 'الملف');
   }
 
-  function openRoute(route){
+  function openRoute(route, title){
     /* كل وجهة بتفتح جوه صفحة الخطة نفسها: التطبيق نفسه في فريم على المسار المطلوب،
        وزرار «رجوع» بيرجّع للخطة. مفيش تنقل للصفحة كلها ومفيش خروج من التطبيق على الموبايل. */
-    openInViewer('./index.html'+route, 'التطبيق');
+    /* ?emb=1: التطبيق عارف إنه مفتوح جوه صفحة الخطة، فما بيعرضش فورم الأناتومي
+       ولا هيدره الداخلي — الخطة ليها هيدر واحد بس */
+    openInViewer('./index.html?emb=1'+route, title||'التطبيق');
   }
 
   function openStep(b){
@@ -303,7 +308,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       return;
     }
     if(b.pdf){ openPdf(b.pdf); return; }
-    if(b.route){ openRoute(b.route); return; }
+    if(b.route){ openRoute(b.route, b.pageTitle||b.title); return; }
     document.getElementById('vtitle').textContent=b.pageTitle||b.title;
     var fr=document.getElementById('vframe'), loaded=false;
     try{ fr.addEventListener('load',function(){ loaded=true; }); }catch(e){}
@@ -478,6 +483,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   document.getElementById('vback').addEventListener('click',function(){
     document.getElementById('viewer').hidden=true;
     document.getElementById('vframe').src='about:blank';
+    try{ if(window.parent&&window.parent!==window&&window.parent.document){ window.parent.document.documentElement.classList.remove('sz-plan-viewing'); } }catch(e){}
   });
   SID=qs('s')||'ethics';
   /* كارت الميكرو مقفول للطلبة — الصفحة نفسها بتقفل كمان (?owner=KEY يفتحها على جهاز صاحب التطبيق) */

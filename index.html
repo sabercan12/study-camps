@@ -206,6 +206,10 @@
       /* صفحة المادة الواحدة: بتفتح جوه التطبيق في إطار، مش في تاب جديد */
       .sz-sum-pages.is-frame{overflow:hidden;padding:0;background:#fff}
       .sz-onepage-frame{width:100%;height:100%;border:0;display:block;background:#fff}
+      /* التطبيق جوّه صفحة الخطة (?emb=1): هيدر واحد بس — بتاع الخطة.
+         وكمان الخطة مفتوحة (sz-plan-viewing): بنخفي هيدر لوحة الصفحة اللي فوقها */
+      html.sz-emb .sz-panel-top{display:none!important}
+      html.sz-plan-viewing .sz-sum-view-top{display:none!important}
       /* في الوضع الدارك: الإطار بخلفية دارك بدل الأبيض، عشان أي تحميل متأخر أو فاشل مايبانش صفحة بيضا فاضية */
       html[data-sz-theme="dark"] .sz-sum-pages.is-frame{background:#0a1a14}
       html[data-sz-theme="dark"] .sz-onepage-frame{background:#0a1a14}
@@ -562,6 +566,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
   window.SZ_NIGHT_LOCKED = locked;
 })();
 </script>
+<script>/* التطبيق مفتوح جوه صفحة الخطة */try{if(/(?:^|[?&])emb=1(?:&|$)/.test(location.search))document.documentElement.classList.add('sz-emb');}catch(e){}</script>
 </head>
   <body>
     <script>/* تطبيق الوضع الليلي قبل أول رسم */try{var t=localStorage.getItem('sz.theme.v1'),f=localStorage.getItem('sz.font.v1');document.documentElement.setAttribute('data-sz-theme',t==='dark'?'dark':'light');document.documentElement.setAttribute('data-sz-font',(f==='l'||f==='xl')?f:'n');}catch(e){}</script>
@@ -605,7 +610,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v906';
+        var SZ_BUILD = 'camps-v907';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1564,6 +1569,15 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
           fr.setAttribute('loading', 'eager');
           fr.src = it.file;
           box.appendChild(fr);
+          /* ليلة الامتحان: مفيش فورم الأناتومي يغطي الخطة */
+          if (String(it.file || '').indexOf('exam-night') >= 0) {
+            try {
+              document.documentElement.classList.add('sz-plan-open');
+              var an = document.getElementById('sz-anat');
+              if (an && an.parentNode) an.parentNode.removeChild(an);
+              document.documentElement.classList.remove('sz-anat-lock');
+            } catch (e) {}
+          }
           /* صفحة المراجعة بتفتح بثيم لايت افتراضي: بنخليها تاخد ثيم التطبيق الحالي
              أول ما تحمّل، عشان الدارك مايبقاش فيه صفحة بيضا جوه التطبيق. */
           var frTheme = function () {
@@ -1586,6 +1600,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
           try { history.pushState({ szSum: 1, szOne: 1 }, '', '#/notes/onepage'); } catch (e) {}
         }
         function resetSumChrome() {
+          try { document.documentElement.classList.remove('sz-plan-open'); } catch (e) {}
           var c = document.getElementById('sz-sum-close');
           if (c) c.textContent = 'إغلاق \u2715';
           var b = document.getElementById('sz-sum-pages');
@@ -7516,7 +7531,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=906" defer></script>
+    <script src="./preview-camp-account.js?v=907" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
@@ -7890,6 +7905,8 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
 /* فيدباك امتحان الأناتومي — من ١٢ الظهر يوم ٣٠ ديسمبر لحد ٣ الفجر يوم ٣١ ديسمبر بتوقيت القاهرة.
    السيرفر هو اللي بيقول الفورم مفتوح ولا مقفول (/anatfb/state)، ومش بيخزّن أي رد بره النافذة. */
 (function () {
+  /* جوه صفحة ليلة الامتحان (الخطة بتحمّل التطبيق في فريم بـ ?emb=1) فورم الأناتومي ما يظهرش خالص */
+  if (document.documentElement.classList.contains('sz-emb')) return;
   var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
   var HIDE = 'camps3.anat.hide.v1', DONE = 'camps3.anat.done.v1';
   var Q1 = ['\u0633\u0647\u0644', '\u0645\u0639\u0642\u0648\u0644', '\u0635\u0639\u0628', '\u0635\u0639\u0628 \u062c\u062f\u064b\u0627'];
@@ -7909,6 +7926,8 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
   function open() {
     if (!gotState || !OPEN) return;
     if (ls(DONE)) return;
+    /* صفحة ليلة الامتحان مفتوحة: مفيش فورم فوقها */
+    if (document.documentElement.classList.contains('sz-plan-open')) return;
     if (document.getElementById('sz-anat') || !document.body) return;
     var w = document.createElement('div');
     w.id = 'sz-anat';
