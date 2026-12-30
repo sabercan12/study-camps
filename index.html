@@ -288,6 +288,7 @@
       .sz-q-why bdi{unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:bottom}
       .sz-q-why.is-wrong{background:#fff6f5;border-color:#f0cfcb;color:#7a2b23}
       .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
+      .sz-q-why.is-right{background:#eef8f1;border-color:#bfe3cd;color:#1e6b47}
       /* «ليه؟»: زرار بيفتح ويقفل شرح الإجابة — عرض لنص موجود بس */
       .sz-q-whybtn{display:inline-flex;align-items:center;gap:6px;margin:2px 0 0;border:1px solid #cfe5da;
         background:#f4fbf7;color:#0f5132;font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;
@@ -604,7 +605,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v884';
+        var SZ_BUILD = 'camps-v885';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -2530,22 +2531,32 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
              لو السؤال مالوش أي شرح مابيظهرش الزرار خالص. */
           function whyBox() {
             if (card.querySelector('.sz-q-whybtn')) return;
+            var wrArr = (q.wr && q.o && q.wr.length === q.o.length) ? q.wr : null;
             var hasWhy = !!(q.why && String(q.why).trim());
             var wrongNotes = [];
             (q.o || []).forEach(function (_, wi) {
               if (wi !== q.a && q.wo && q.wo[wi] && String(q.wo[wi]).trim()) wrongNotes.push({ i: wi, t: q.wo[wi] });
             });
-            if (!hasWhy && !wrongNotes.length) return;
+            if (!hasWhy && !wrongNotes.length && !wrArr) return;
             var wb = el('button', 'sz-q-whybtn', '\u{1F4A1} ليه؟');
             wb.type = 'button';
             var wpn = el('div', 'sz-q-whypanel');
             wpn.setAttribute('dir', 'rtl');
             wpn.style.display = 'none';
-            if (hasWhy) {
+            if (wrArr) {
+              /* شرح لكل اختيار في سطر لوحده: الحرف + نص الاختيار زي ما هو في البنك + السبب بالعربي */
+              wrArr.forEach(function (t, i) {
+                if (!t || !String(t).trim()) return;
+                var ln = el('div', 'sz-q-why' + (i === q.a ? ' is-right' : ' is-wrong'));
+                ln.innerHTML = szBidi(LETTERS[i] + ') ' + String(q.o[i]) + ' \u2014 ' + String(t));
+                wpn.appendChild(ln);
+              });
+            } else if (hasWhy) {
               var wl2 = el('div', 'sz-q-why');
               wl2.innerHTML = szBidi('ليه صح: ' + String(q.why).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
               wpn.appendChild(wl2);
             }
+            if (wrArr) wrongNotes.length = 0;
             wrongNotes.forEach(function (wn) {
               var x2 = el('div', 'sz-q-why is-wrong');
               x2.innerHTML = szBidi('ليه ' + LETTERS[wn.i] + ' غلط: ' + String(wn.t).replace(/^\s*ليه\s*صح\s*[:：]\s*/, ''));
@@ -7505,7 +7516,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=884" defer></script>
+    <script src="./preview-camp-account.js?v=885" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
