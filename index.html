@@ -578,7 +578,7 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v849';
+        var SZ_BUILD = 'camps-v850';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7491,7 +7491,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=849" defer></script>
+    <script src="./preview-camp-account.js?v=850" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
@@ -7701,48 +7701,48 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
 </script>
 <style id="sz-fand-css">
   /* فيدباك امتحان الفاندا — نفس شكل بوابة «فادك؟» بالظبط، وبيظهر أول ما التطبيق يفتح */
-  #sz-fand{position:fixed;inset:0;z-index:2147483550;background:rgba(8,40,32,.55);display:flex;
+#sz-fand, #sz-anat{position:fixed;inset:0;z-index:2147483550;background:rgba(8,40,32,.55);display:flex;
     align-items:center;justify-content:center;padding:16px;box-sizing:border-box;direction:rtl;font-family:inherit}
-  #sz-fand .szf-c{position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:#fff;
+#sz-fand .szf-c, #sz-anat .szf-c{position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:#fff;
     border:1px solid #cfe5da;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:16px 16px 14px;
     box-sizing:border-box;color:#123}
-  html[data-sz-theme="dark"] #sz-fand .szf-c{background:#16281f;border-color:#2c4a3a;color:#e8f5ee}
-  #sz-fand .szf-x{position:absolute;inset-inline-start:10px;top:10px;width:28px;height:28px;border:0;border-radius:9px;
+html[data-sz-theme="dark"] #sz-fand .szf-c, html[data-sz-theme="dark"] #sz-anat .szf-c{background:#16281f;border-color:#2c4a3a;color:#e8f5ee}
+#sz-fand .szf-x, #sz-anat .szf-x{position:absolute;inset-inline-start:10px;top:10px;width:28px;height:28px;border:0;border-radius:9px;
     background:#eef5f0;color:#4a6572;font:inherit;font-size:16px;line-height:1;cursor:pointer;z-index:2}
-  html[data-sz-theme="dark"] #sz-fand .szf-x{background:#1e3a2c;color:#cfe9dd}
-  #sz-fand .szf-t{font-weight:800;font-size:16px;margin:0 0 4px;padding-inline-start:32px}
-  #sz-fand .szf-h{font-size:12px;opacity:.72;margin:0 0 12px;line-height:1.65}
-  #sz-fand .szf-q{font-size:12.5px;font-weight:800;margin:10px 0 7px}
-  #sz-fand .szf-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
-  #sz-fand .szf-row[data-q="2"] .szf-b{flex:1 1 44%}
-  #sz-fand .szf-b{flex:1 1 0;min-width:74px;border:1.5px solid #b7dcc8;background:#f3faf6;color:#0f5132;
+html[data-sz-theme="dark"] #sz-fand .szf-x, html[data-sz-theme="dark"] #sz-anat .szf-x{background:#1e3a2c;color:#cfe9dd}
+#sz-fand .szf-t, #sz-anat .szf-t{font-weight:800;font-size:16px;margin:0 0 4px;padding-inline-start:32px}
+#sz-fand .szf-h, #sz-anat .szf-h{font-size:12px;opacity:.72;margin:0 0 12px;line-height:1.65}
+#sz-fand .szf-q, #sz-anat .szf-q{font-size:12.5px;font-weight:800;margin:10px 0 7px}
+#sz-fand .szf-row, #sz-anat .szf-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+#sz-fand .szf-row[data-q="2"] .szf-b, #sz-anat .szf-row[data-q="2"] .szf-b{flex:1 1 44%}
+#sz-fand .szf-b, #sz-anat .szf-b{flex:1 1 0;min-width:74px;border:1.5px solid #b7dcc8;background:#f3faf6;color:#0f5132;
     border-radius:999px;padding:10px 8px;font:inherit;font-size:13px;cursor:pointer}
-  #sz-fand .szf-b.on{background:#0f5132;border-color:#0f5132;color:#fff;font-weight:800}
-  html[data-sz-theme="dark"] #sz-fand .szf-b{background:#1e3a2c;border-color:#2f5643;color:#d9ede2}
-  html[data-sz-theme="dark"] #sz-fand .szf-b.on{background:#2f7a55;border-color:#2f7a55;color:#fff}
-  #sz-fand .szf-priv{font-size:11.5px;font-weight:700;color:#0f5132;margin:6px 2px 10px;line-height:1.65}
-  html[data-sz-theme="dark"] #sz-fand .szf-priv{color:#bfe6d0}
-  #sz-fand .szf-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
+#sz-fand .szf-b.on, #sz-anat .szf-b.on{background:#0f5132;border-color:#0f5132;color:#fff;font-weight:800}
+html[data-sz-theme="dark"] #sz-fand .szf-b, html[data-sz-theme="dark"] #sz-anat .szf-b{background:#1e3a2c;border-color:#2f5643;color:#d9ede2}
+html[data-sz-theme="dark"] #sz-fand .szf-b.on, html[data-sz-theme="dark"] #sz-anat .szf-b.on{background:#2f7a55;border-color:#2f7a55;color:#fff}
+#sz-fand .szf-priv, #sz-anat .szf-priv{font-size:11.5px;font-weight:700;color:#0f5132;margin:6px 2px 10px;line-height:1.65}
+html[data-sz-theme="dark"] #sz-fand .szf-priv, html[data-sz-theme="dark"] #sz-anat .szf-priv{color:#bfe6d0}
+#sz-fand .szf-n, #sz-anat .szf-n{margin:0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
-  html[data-sz-theme="dark"] #sz-fand .szf-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
-  #sz-fand .szf-cl{margin:12px 0 0;font-size:11.5px;font-weight:800;color:#0f5132;line-height:1.6}
-  html[data-sz-theme="dark"] #sz-fand .szf-cl{color:#bfe6d0}
-  #sz-fand .szf-ct{margin:7px 0 0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
+html[data-sz-theme="dark"] #sz-fand .szf-n, html[data-sz-theme="dark"] #sz-anat .szf-n{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+#sz-fand .szf-cl, #sz-anat .szf-cl{margin:12px 0 0;font-size:11.5px;font-weight:800;color:#0f5132;line-height:1.6}
+html[data-sz-theme="dark"] #sz-fand .szf-cl, html[data-sz-theme="dark"] #sz-anat .szf-cl{color:#bfe6d0}
+#sz-fand .szf-ct, #sz-anat .szf-ct{margin:7px 0 0;width:100%;box-sizing:border-box;border:1.5px solid #dfeae3;border-radius:11px;
     padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:inherit;direction:ltr;text-align:left}
-  html[data-sz-theme="dark"] #sz-fand .szf-ct{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
-  #sz-fand .szf-e{margin:8px 0 0;font-size:11.5px;color:#b3261e;min-height:14px}
-  html[data-sz-theme="dark"] #sz-fand .szf-e{color:#ff9d94}
-  #sz-fand .szf-s{margin:10px 0 0;width:100%;border:0;border-radius:12px;background:#0f5132;color:#fff;
+html[data-sz-theme="dark"] #sz-fand .szf-ct, html[data-sz-theme="dark"] #sz-anat .szf-ct{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
+#sz-fand .szf-e, #sz-anat .szf-e{margin:8px 0 0;font-size:11.5px;color:#b3261e;min-height:14px}
+html[data-sz-theme="dark"] #sz-fand .szf-e, html[data-sz-theme="dark"] #sz-anat .szf-e{color:#ff9d94}
+#sz-fand .szf-s, #sz-anat .szf-s{margin:10px 0 0;width:100%;border:0;border-radius:12px;background:#0f5132;color:#fff;
     font:inherit;font-weight:800;font-size:14px;padding:12px;cursor:pointer}
-  #sz-fand .szf-s:disabled{background:#c7d6ce;color:#6b7f76;cursor:not-allowed}
-  html[data-sz-theme="dark"] #sz-fand .szf-s:disabled{background:#2a3f35;color:#7d9589}
-  #sz-fand .szf-ok{display:none;font-size:14px;font-weight:800;color:#0f5132;margin:14px 0 4px;text-align:center}
-  html[data-sz-theme="dark"] #sz-fand .szf-ok{color:#a8e6c8}
-  #sz-fand.is-done .szf-form{display:none}
-  #sz-fand.is-done .szf-ok{display:block}
-  #sz-fand .szf-close{margin:10px 0 0;width:100%;border:1px solid #cfe0d6;border-radius:12px;background:#f7faf8;
+#sz-fand .szf-s:disabled, #sz-anat .szf-s:disabled{background:#c7d6ce;color:#6b7f76;cursor:not-allowed}
+html[data-sz-theme="dark"] #sz-fand .szf-s:disabled, html[data-sz-theme="dark"] #sz-anat .szf-s:disabled{background:#2a3f35;color:#7d9589}
+#sz-fand .szf-ok, #sz-anat .szf-ok{display:none;font-size:14px;font-weight:800;color:#0f5132;margin:14px 0 4px;text-align:center}
+html[data-sz-theme="dark"] #sz-fand .szf-ok, html[data-sz-theme="dark"] #sz-anat .szf-ok{color:#a8e6c8}
+#sz-fand.is-done .szf-form, #sz-anat.is-done .szf-form{display:none}
+#sz-fand.is-done .szf-ok, #sz-anat.is-done .szf-ok{display:block}
+#sz-fand .szf-close, #sz-anat .szf-close{margin:10px 0 0;width:100%;border:1px solid #cfe0d6;border-radius:12px;background:#f7faf8;
     color:#4a6572;font:inherit;font-size:12.5px;font-weight:700;padding:11px;cursor:pointer}
-  html[data-sz-theme="dark"] #sz-fand .szf-close{background:#16281f;border-color:#2c4a3a;color:#9fb5ab}
+html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-anat .szf-close{background:#16281f;border-color:#2c4a3a;color:#9fb5ab}
 </style>
 <script>
 /* فيدباك امتحان الفاندا — من ٣ العصر يوم ٢٨ ديسمبر لآخر ٢٩ ديسمبر ٢٣:٥٩ بتوقيت القاهرة.
@@ -7857,6 +7857,116 @@ html[data-sz-theme="dark"][data-sz-palette] #sz-install-card .in-go{background:v
   /* ?fand=1 بيعرض الشكل قبل الميعاد للمعاينة بس — الإرسال نفسه بيترفض على السيرفر بره النافذة */
   if (preview()) { gotState = true; OPEN = true; open(); }
   window.__szFand = { open: open, state: function () { return OPEN; }, preview: preview };
+})();
+</script>
+
+<script>
+/* فيدباك امتحان الأناتومي — من ١٢ الظهر يوم ٣٠ ديسمبر لحد ٣ الفجر يوم ٣١ ديسمبر بتوقيت القاهرة.
+   السيرفر هو اللي بيقول الفورم مفتوح ولا مقفول (/anatfb/state)، ومش بيخزّن أي رد بره النافذة. */
+(function () {
+  var AUTH = 'https://camps-auth.sabercamps-auth.workers.dev';
+  var HIDE = 'camps3.anat.hide.v1', DONE = 'camps3.anat.done.v1';
+  var Q1 = ['\u0633\u0647\u0644', '\u0645\u0639\u0642\u0648\u0644', '\u0635\u0639\u0628', '\u0635\u0639\u0628 \u062c\u062f\u064b\u0627'];
+  var Q2 = ['\u0641\u0627\u062f\u0646\u064a', '\u0639\u0627\u062f\u064a', '\u0645\u0634 \u0641\u0627\u062f\u0646\u064a', '\u0644\u0633\u0647 \u0645\u0627 \u0627\u0633\u062a\u062e\u062f\u0645\u062a\u0647\u0648\u0634'];
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function member() { try { var v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.visitor.v1') || 'null'); return (v && v.name) ? v : null; } catch (e) { return null; } }
+  function preview() { try { return new URLSearchParams(location.search).get('anat') === '1'; } catch (e) { return false; } }
+
+  var OPEN = false, gotState = false;
+  function drop() { var w = document.getElementById('sz-anat'); if (w && !ls(DONE) && !OPEN && w.parentNode) w.parentNode.removeChild(w); }
+  window.addEventListener('popstate', function () {
+    if (!gotState || !OPEN || ls(DONE) || ls(HIDE)) return;
+    if (!document.getElementById('sz-anat')) { setTimeout(function () { open(); }, 60); }
+    else { try { history.pushState({ szAnat: 1 }, ''); } catch (e) {} }
+  });
+  function open() {
+    if (!gotState || !OPEN) return;
+    if (ls(DONE) || ls(HIDE)) return;
+    if (document.getElementById('sz-anat') || !document.body) return;
+    var w = document.createElement('div');
+    w.id = 'sz-anat';
+    w.setAttribute('role', 'dialog');
+    w.setAttribute('aria-label', '\u0641\u064a\u062f\u0628\u0627\u0643 \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0623\u0646\u0627\u062a\u0648\u0645\u064a');
+    w.innerHTML = '<div class="szf-c">' +
+      '<div class="szf-t">\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0623\u0646\u0627\u062a\u0648\u0645\u064a</div>' +
+      '<div class="szf-h">\u0633\u0624\u0627\u0644\u064a\u0646 \u0635\u063a\u064a\u0631\u064a\u0646 \u0648\u062e\u0644\u0627\u0635\u060c \u0628\u064a\u0633\u0627\u0639\u062f\u0648\u0646\u064a \u0623\u0639\u0631\u0641 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u062c\u0647 \u0625\u0632\u0627\u064a \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0641\u064a\u0647 \u0648\u0644\u0627 \u0644\u0623.</div>' +
+      '<div class="szf-form">' +
+      '<div class="szf-q">\u0661) \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0623\u0646\u0627\u062a\u0648\u0645\u064a \u0643\u0627\u0646 \u0625\u064a\u0647\u061f</div>' +
+      '<div class="szf-row" data-q="1">' + Q1.map(function (t, i) { return '<button class="szf-b" type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="szf-q">\u0662) \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u0627\u062f\u0643 \u0641\u064a \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u061f</div>' +
+      '<div class="szf-row" data-q="2">' + Q2.map(function (t, i) { return '<button class="szf-b" type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="szf-priv">\u0631\u062f\u0651\u0643 \u0628\u064a\u0648\u0635\u0644 \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0639\u0633\u0643\u0631\u060c \u0648\u0645\u0639\u0627\u0647 \u0627\u0633\u0645\u0643 \u0644\u0648 \u062f\u0627\u062e\u0644 \u0628\u0643\u0648\u062f\u060c \u064a\u0639\u0646\u064a \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0631\u062f \u0648\u0645\u064a\u0646 \u0643\u062a\u0628\u0647. \u0648\u0644\u0648 \u0633\u064a\u0628\u062a \u0648\u0633\u064a\u0644\u0629 \u062a\u0648\u0627\u0635\u0644 \u0647\u0642\u062f\u0631 \u0623\u0631\u062f \u0639\u0644\u064a\u0643.</div>' +
+      '<input class="szf-n" type="text" maxlength="300" placeholder="\u062a\u062d\u0628 \u062a\u0642\u0648\u0644 \u062d\u0627\u062c\u0629 \u0639\u0646 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0623\u0648 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u061f (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)" />' +
+      '<div class="szf-cl">\u0648\u0633\u064a\u0644\u0629 \u062a\u0648\u0627\u0635\u0644 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a \u2014 \u0628\u062a\u0634\u0648\u0641\u0647\u0627 \u0623\u0646\u0627 \u0628\u0633\u060c \u0645\u0634 \u0628\u062a\u062a\u0646\u0634\u0631)</div>' +
+      '<input class="szf-ct" type="text" maxlength="120" placeholder="\u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064a\u0644\u060c \u062a\u0644\u064a\u062c\u0631\u0627\u0645\u060c \u0623\u0648 \u0625\u064a\u0645\u064a\u0644 \u2014 \u0644\u0648 \u062a\u062d\u0628 \u0623\u0631\u062f \u0639\u0644\u064a\u0643" />' +
+      '<div class="szf-e"></div>' +
+      '<button class="szf-s" type="button" disabled>\u0627\u0628\u0639\u062a \u0631\u0623\u064a\u0643</button>' +
+      '</div>' +
+      '<div class="szf-ok">\u2713 \u0631\u062f\u0643 \u0648\u0635\u0644\u060c \u0634\u0643\u0631\u064b\u0627 \u064a\u0627 \u0628\u0637\u0644.</div>' +
+      '</div>';
+    document.body.appendChild(w);
+    try { history.pushState({ szAnat: 1 }, ''); } catch (e) {}
+
+    var chosen1 = '', chosen2 = '';
+    var inp = w.querySelector('.szf-n');
+    var inpCt = w.querySelector('.szf-ct');
+    var btn = w.querySelector('.szf-s');
+    var err = w.querySelector('.szf-e');
+    function refresh() { btn.disabled = !(chosen1 && chosen2); if (chosen1 && chosen2) err.textContent = ''; }
+    Array.prototype.forEach.call(w.querySelectorAll('.szf-row'), function (row) {
+      var q = row.getAttribute('data-q');
+      Array.prototype.forEach.call(row.querySelectorAll('.szf-b'), function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute('data-i');
+          if (q === '1') chosen1 = Q1[i]; else chosen2 = Q2[i];
+          Array.prototype.forEach.call(row.querySelectorAll('.szf-b'), function (o) { o.className = 'szf-b'; });
+          b.className = 'szf-b on';
+          refresh();
+        };
+      });
+    });
+    inp.oninput = refresh;
+
+    var busy = false;
+    btn.onclick = function () {
+      if (busy || !chosen1 || !chosen2) { if (!chosen1 || !chosen2) err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f \u0641\u064a \u0627\u0644\u0633\u0624\u0627\u0644\u064a\u0646 \u0627\u0644\u0623\u0648\u0644'; return; }
+      var cm = String(inp.value || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (cm && cm.length < 5) { err.textContent = '\u0627\u0644\u062a\u0639\u0644\u064a\u0642 \u064a\u0628\u0642\u0649 \u0665 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0633\u064a\u0628\u0647 \u0641\u0627\u0636\u064a.'; return; }
+      busy = true; btn.disabled = true; err.textContent = '';
+      var m = member();
+      try { window.__szFb.push({ kind: 'anat', q1: chosen1, q2: chosen2, comment: cm, contact: String((inpCt && inpCt.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : '' }); } catch (e) {}
+      lss(DONE, '1'); w.classList.add('is-done');
+      setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1600);
+    };
+  }
+
+  /* لو السيرفر ما ردّش، بنحسب النافذة بساعة القاهرة على الجهاز. السيرفر برضه بيرفض
+     أي إرسال بره النافذة، فالساعة هنا بتحدد الظهور بس ومش بتفتح باب للتخزين. */
+  function localOpen() {
+    try {
+      var t = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false });
+      var day = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+      var hm = (t.split(', ')[1] || '0:0').split(':');
+      var mins = (parseInt(hm[0], 10) || 0) * 60 + (parseInt(hm[1], 10) || 0);
+      if (day < '2026-12-30' || day > '2026-12-31') return false;
+      if (day === '2026-12-30') return mins >= 12 * 60;   /* من ١٢ الضهر */
+      if (day === '2026-12-31') return mins < 3 * 60;     /* آخر يوم لحد ٣ الفجر */
+      return true;
+    } catch (e) { return false; }
+  }
+  function askState() {
+    fetch(AUTH + '/anatfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { gotState = true; OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen(); if (OPEN) open(); else drop(); })
+      .catch(function () { gotState = true; OPEN = localOpen(); if (OPEN) open(); else drop(); });
+  }
+  askState();
+  setInterval(askState, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) askState(); });
+  /* ?anat=1 بيعرض الشكل قبل الميعاد للمعاينة بس — الإرسال نفسه بيترفض على السيرفر بره النافذة */
+  if (preview()) { gotState = true; OPEN = true; open(); }
+  window.__szAnat = { open: open, state: function () { return OPEN; }, preview: preview };
 })();
 </script>
 

@@ -117,6 +117,11 @@ button:disabled{opacity:.6}
       <div id="fandQ2"></div>
       <div id="fandBox"></div>
       <div class="empty hidden" id="fandEmpty">مفيش ردود لسه.</div>
+      <h2>فيدباك امتحان الأناتومي <span class="note" id="anatMeta"></span></h2>
+      <div id="anatQ1"></div>
+      <div id="anatQ2"></div>
+      <div id="anatBox"></div>
+      <div class="empty hidden" id="anatEmpty">مفيش ردود لسه.</div>
     </div>
     <div class="card">
       <h2>اقتراحات الطلاب <span class="note" id="ideasMeta"></span></h2>
@@ -211,6 +216,13 @@ button:disabled{opacity:.6}
     barsInto('fandQ2',['فادني','عادي','مش فادني','لسه ما استخدمتهوش'],g2);
     var gb=$('fandBox');gb.textContent='';gs.filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));gb.appendChild(el)});
     $('fandEmpty').classList.toggle('hidden',gs.length>0);
+    var a0=d.anatfb||{},as=Array.isArray(a0.items)?a0.items.slice(0,200):[];
+    $('anatMeta').textContent=num(a0.count||0)+' رد';
+    var a1={},a2={};as.forEach(function(r){a1[r.q1]=(a1[r.q1]||0)+1;a2[r.q2]=(a2[r.q2]||0)+1;});
+    barsInto('anatQ1',['سهل','معقول','صعب','صعب جدًا'],a1);
+    barsInto('anatQ2',['فادني','عادي','مش فادني','لسه ما استخدمتهوش'],a2);
+    var ab=$('anatBox');ab.textContent='';as.filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));ab.appendChild(el)});
+    $('anatEmpty').classList.toggle('hidden',as.length>0);
     var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
   }
 
