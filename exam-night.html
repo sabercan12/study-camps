@@ -239,19 +239,21 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       /* خطة ليلة الميكرو — مبنية على ترتيب صابر: جرد الأولويات، أضعف محاضرة الأول، ثم الثلاثي،
          وبعد كل محاضرتين بنك، وقبل النوم ملف التدريبات، وآخر حاجة ورقة الأرقام، والصبح الأخطاء بس. */
       if(SID==='micro'){
-        var MAP='./mindnight.html?s=micro';
-        BLOCKS.push({id:'m1',dur:'١٥ دقيقة',title:'جرد الورقة البيضاء',sub:'ورق وقلم بس — مفيش حاجة تفتحها. اكتب أسماء الـ١٢ محاضرة، وجنب كل واحدة كل اللي فاكره من غير ما تبص على أي ملف. اللي فاضي أو ناقص هو أولويتك الليلة، واللي كامل هتعدي عليه بسرعة.'});
-        BLOCKS.push({id:'m2',dur:'أول محاضرة',title:'ابدأ بأضعف محاضرة من الجرد',sub:'مش من محاضرة ١. افتح المحاضرة اللي لقيتها أضعف في الجرد، وابدأ بيها وانت صاحي — لأنها اللي محتاجة دماغ، مش آخر الليل.',page:MAP,pageTitle:'خريطة الميكرو'});
-        BLOCKS.push({id:'m3',dur:'لكل محاضرة',title:'اكتب من دماغك ← صحّح ← الثلاثي',sub:'لكل محاضرة: اكتب اللي فاكره على ورقة فاضية الأول، وبعدين افتح المحاضرة وصحّح اللي ناقص، وبعدها استخرج الثلاثي (ميكروب ← مرض ← علاج) في ورقة واحدة منفصلة.',page:MAP,pageTitle:'خريطة الميكرو'});
-        BLOCKS.push({id:'m4',dur:'بعد كل محاضرتين',title:'١٠ أسئلة من البنك على المحاضرتين',sub:'بعد كل محاضرتين خلصتهم: ١٠ أسئلة من البنك عليهم بس. الغلط لوحده هو اللي تقرا تفسيره ويروح بنك الأخطاء — الصح عدّي عليه.',page:'./ethics-mistakes.html?s=micro',pageTitle:'بنك الأخطاء'});
-        BLOCKS.push({id:'m5',dur:'قبل النوم',title:'ملف التدريبات على اللي خلصته',sub:'Compare و Enumerate والمصطلح العلمي على المحاضرات اللي خلصتها، على ورق ومن غير ما تفتح الإجابات. صحّح بعد ما تخلص كله.',page:'./terms.html?s=micro',pageTitle:'المصطلح العلمي'});
-        BLOCKS.push({id:'m6',dur:'آخر ساعة',title:'ورقة الأرقام والفروقات',sub:'آخر حاجة قبل النوم: ورقة واحدة فيها الأرقام والفروقات اللي في المنهج. مفيش مادة جديدة خالص بعد كده.',page:'./onepage-micro.html',pageTitle:'صفحة الميكرو في ورقة'});
-        BLOCKS.push({id:'m7',dur:'الصبح',title:'بنك الأخطاء بس — وبعدها وقف',sub:'الصبح مراجعة أخطائك انت بس، من غير أي مادة جديدة. أول ما تخلصهم، اقفل وارتاح — مفيش مراجعة زيادة قبل الامتحان.',page:'./ethics-mistakes.html?s=micro',pageTitle:'بنك الأخطاء'});
+        /* الخطوات القديمة اتشالت بطلب صابر — الصفحة فاضية لحد ما الخطة الجديدة تتنزل */
+        BLOCKS=[];
+        var box0=document.getElementById('steps');
+        if(box0){
+          box0.innerHTML='<div style="padding:34px 20px;text-align:center;line-height:2">'
+            + '<div style="font-weight:800;font-size:17px">خطة ليلة الامتحان بتتبني من أول وجديد \u{1F319}</div>'
+            + '<div style="font-weight:600;font-size:13px;opacity:.75;margin-top:8px">الخطوات القديمة اتشالت، والخطة الجديدة هتنزل هنا أول ما تخلص.</div>'
+            + '</div>';
+        }
         var subEl0=document.getElementById('sub');
-        if(subEl0){ subEl0.textContent='خطة ليلة الامتحان — '+arNum(BLOCKS.length)+' خطوات بالترتيب. كل خطوة ليها زرار يفتح محتواها، وعلّم «خلصت» أول ما تخلصها.'; }
+        if(subEl0){ subEl0.textContent='خطة ليلة الامتحان — الخطوات بتتبني دلوقتي.'; }
+        var pm0=document.getElementById('pmeta'); if(pm0) pm0.textContent='';
+        var fl0=document.getElementById('fill'); if(fl0) fl0.style.width='0%';
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
-        document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' · ':'')+NAME;
-        render();
+        document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
         return;
       }
       /* الأناتومي: المراجعة التفاعلية أول خطوة قبل أي حاجة */
