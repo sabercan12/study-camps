@@ -136,6 +136,20 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
   var QID={nursing:'fund',physiology:'physio',anatomy:'anat',micro:'micro',ethics:'ethics',english:'english',biochem:'biochem'};
   var TICK='camps3.night.v1';
   var SID='ethics', BLOCKS=[], NAME='';
+  /* نفس قفل كارت الميكرو: الصفحة نفسها مقفولة لغير صاحب التطبيق (?owner=KEY يفتحها على جهازه) */
+  (function () {
+    var K = 'camps3.owner.v1', isOwner = false;
+    try { isOwner = localStorage.getItem(K) === '1'; } catch (e) {}
+    if (SID === 'micro' && !isOwner) {
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.getElementById('steps'); if (!b) return;
+        b.innerHTML = '<div style="padding:26px 18px;text-align:center;font-weight:800;font-size:16px;line-height:1.9">' +
+          '\u0647\u062a\u062a\u0641\u062a\u062d \u0642\u0631\u064a\u0628 \u{1F512}<br><span style="font-weight:600;font-size:13px;opacity:.75">' +
+          '\u062e\u0637\u0629 \u0644\u064a\u0644\u0629 \u0627\u0644\u0645\u0627\u064a\u0643\u0631\u0648 \u0644\u0633\u0647 \u0628\u062a\u062a\u062c\u0647\u0632.</span></div>';
+        var t = document.getElementById('title'); if (t) t.textContent = '\u0645\u0627\u064a\u0643\u0631\u0648\u0628\u064a\u0648\u0644\u0648\u062c\u064a \u0648\u0645\u0643\u0627\u0641\u062d\u0629 \u0627\u0644\u0639\u062f\u0648\u0649';
+      });
+    }
+  })();
   function qs(k){try{return new URLSearchParams(location.search).get(k)||''}catch(e){return ''}}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
