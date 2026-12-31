@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v926';
+        var SZ_BUILD = 'camps-v928';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1732,7 +1732,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             card.appendChild(prog);
             var mcq = 0, tf = 0, ess = 0, blank = 0, match = 0, typein = 0;
             if (s.mix && s.mix.length === 3) { mcq = s.mix[0]; tf = s.mix[1]; ess = s.mix[2]; }
-            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else if (q.k === 'blank') blank++; else if (q.k === 'match') match++; else if (q.k === 'typein') typein++; else ess++; });
+            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else if (q.k === 'blank') blank++; else if (q.k === 'match') match++; else if (q.k === 'typein') typein++; else if (q.k === 'essq') ess++; else ess++; });
             var bits = [arNum(mcq) + ' اختيار من متعدد'];
             if (tf) bits.push(arNum(tf) + ' صح / خطأ');
             if (blank) bits.push(arNum(blank) + ' أكمل الفراغ');
@@ -1887,7 +1887,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
               key.appendChild(kp);
               var btn = el('button', 'sz-ex-btn', 'أظهر إجابة التوصيل');
               btn.type = 'button';
-              btn.addEventListener('click', function () { key.hidden = !key.hidden; btn.textContent = key.hidden ? 'أظهر إجابة التوصيل' : 'اخفِ الإجابة'; });
+              btn.addEventListener('click', function () { key.hidden = !key.hidden; btn.textContent = key.hidden ? 'أظهر إجابة التوصيل' : 'إخفاء الإجابة'; });
               mw.appendChild(btn); mw.appendChild(key);
               b.appendChild(mw);
             }
@@ -1920,7 +1920,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
                 note.appendChild(body);
                 var btn2 = el('button', 'sz-ex-btn', 'أظهر الإجابة النموذجية');
                 btn2.type = 'button';
-                btn2.addEventListener('click', function () { note.hidden = !note.hidden; btn2.textContent = note.hidden ? 'أظهر الإجابة النموذجية' : 'اخفِ الإجابة'; });
+                btn2.addEventListener('click', function () { note.hidden = !note.hidden; btn2.textContent = note.hidden ? 'أظهر الإجابة النموذجية' : 'إخفاء الإجابة'; });
                 card.appendChild(btn2); card.appendChild(note);
                 b.appendChild(card);
               });
@@ -2510,6 +2510,59 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             return card;
           }
 
+          if (q.k === 'essq') {
+            /* «اكتب سؤال الممرض»: خانة كتابة + «تحقق» بيقول قريبة ولا لأ + النموذج مستخبي ورا زرار */
+            var ew = el('div', 'sz-typein');
+            var einp = document.createElement('input');
+            einp.type = 'text';
+            einp.className = 'sz-typein-i';
+            einp.setAttribute('dir', 'ltr');
+            einp.setAttribute('placeholder', '\u0627\u0643\u062a\u0628 \u0633\u0624\u0627\u0644 \u0627\u0644\u0645\u0645\u0631\u0636 \u0647\u0646\u0627');
+            var ebtn = el('button', 'sz-typein-b', '\u062a\u062d\u0642\u0642');
+            ebtn.type = 'button';
+            var eres = el('div', 'sz-typein-r');
+            eres.setAttribute('dir', 'rtl');
+            var ESTOP = { what: 1, is: 1, are: 1, do: 1, does: 1, did: 1, your: 1, you: 1, the: 1, a: 1, an: 1, of: 1, to: 1, in: 1, on: 1, at: 1, it: 1, has: 1, have: 1, any: 1, please: 1, and: 1, or: 1, be: 1 };
+            var etoks = function (v) {
+              return String(v || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(function (w) { return w && !ESTOP[w]; });
+            };
+            ebtn.addEventListener('click', function () {
+              var got = etoks(einp.value);
+              if (!got.length) return;
+              var want = etoks(q.ans), hit = 0, seen = {};
+              want.forEach(function (w) { if (!seen[w] && got.indexOf(w) >= 0) { seen[w] = 1; hit++; } });
+              var sim = want.length ? hit / want.length : 0;
+              var close = sim >= 0.6;
+              setDone(qKey(q), 1);
+              eres.textContent = '';
+              eres.appendChild(el('span', 'sz-q-ans-l' + (close ? ' is-ok' : ' is-no'), close ? '\u2713 \u0642\u0631\u064a\u0628\u0629 \u0645\u0646 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629' : '\u2717 \u0645\u0634 \u0642\u0631\u064a\u0628\u0629 \u0642\u0648\u064a'));
+              var eh = el('span', 'sz-q-ans-v', close ? ' \u00b7 \u062a\u0645\u0627\u0645' : ' \u00b7 \u0628\u0635 \u0639\u0644\u0649 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629');
+              eh.setAttribute('dir', 'rtl');
+              eres.appendChild(eh);
+            });
+            ew.appendChild(einp); ew.appendChild(ebtn); ew.appendChild(eres);
+            card.appendChild(ew);
+            var enote = el('div', 'sz-q-na');
+            enote.setAttribute('dir', 'rtl');
+            enote.appendChild(el('div', null, '\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629:'));
+            var ebody = el('div', null, q.ans);
+            ebody.setAttribute('dir', 'ltr');
+            ebody.style.textAlign = 'left';
+            enote.appendChild(ebody);
+            enote.hidden = true;
+            var erev = el('button', 'sz-ex-btn sz-q-rev', 'إظهار الإجابة');
+            erev.type = 'button';
+            erev.setAttribute('dir', 'rtl');
+            erev.addEventListener('click', function (ev) {
+              if (ev && ev.stopPropagation) ev.stopPropagation();
+              enote.hidden = !enote.hidden;
+              erev.textContent = enote.hidden ? 'إظهار الإجابة' : 'إخفاء الإجابة';
+            });
+            card.appendChild(erev);
+            card.appendChild(enote);
+            return card;
+          }
+
           if (q.k === 'ess') {
             /* إجابة المقالي مش ظاهرة قبل ما الطالب يحاول — بيتفتح بزرار لوحده */
             if (!q.ans) {
@@ -2527,13 +2580,13 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             note.appendChild(ansBody);
             if (!HIDE_ESS_ANS) { card.appendChild(note); return card; }
             note.hidden = true;
-            var revBtn = el('button', 'sz-ex-btn sz-q-rev', 'اعرض الإجابة');
+            var revBtn = el('button', 'sz-ex-btn sz-q-rev', 'إظهار الإجابة');
             revBtn.type = 'button';
             revBtn.setAttribute('dir', 'rtl');
             revBtn.addEventListener('click', function (ev) {
               if (ev && ev.stopPropagation) ev.stopPropagation();
               note.hidden = !note.hidden;
-              revBtn.textContent = note.hidden ? 'اعرض الإجابة' : 'اخفِ الإجابة';
+              revBtn.textContent = note.hidden ? 'إظهار الإجابة' : 'إخفاء الإجابة';
             });
             card.appendChild(revBtn);
             card.appendChild(note);
@@ -7690,7 +7743,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=926" defer></script>
+    <script src="./preview-camp-account.js?v=928" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
