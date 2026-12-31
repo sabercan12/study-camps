@@ -241,7 +241,7 @@ button:disabled{opacity:.6}
     var box=$('fbSummary'); if(!box)return; box.textContent='';
     cnt=cnt||{};
     function total(n,arr){ return (typeof n==='number'&&n>0)?n:arr.length; }
-    box.appendChild(sumBox(total(cnt.fb,fs),'رأي أول زيارة'));
+    box.appendChild(sumBox(total(window.__szFbCount||cnt.fb,fs),'رأي أول زيارة'));
     box.appendChild(sumBox(total(cnt.fb2,fs),'تقييم التطبيق'));
     box.appendChild(sumBox(total(cnt.anat,as),'رد فيدباك الأناتومي'));
     box.appendChild(sumBox(total(cnt.ideas,ia),'اقتراح طالب'));
@@ -362,6 +362,7 @@ button:disabled{opacity:.6}
     $('fbMeta').textContent = num(fb.total) + ' رد';
     var choices = fb.by_choice || {};
     var parts = Object.keys(choices).map(function(k){ return '<span class="pill">' + k + ': ' + num(choices[k]) + '</span>'; });
+    window.__szFbCount = fb.count || 0;
     $('fbBox').innerHTML = (parts.length ? '<div class="row" style="margin-bottom:8px">' + parts.join('') + '</div>' : '') + '<div class="note">' + num(fb.comments) + ' تعليق مكتوب</div><div id="fbList" style="margin-top:8px"></div>';
     renderPrivateItems(d);
 
