@@ -92,6 +92,7 @@ button:disabled{opacity:.6}
   <div id="app" class="hidden">
     <h1>إحصائيات المعسكرات</h1>
     <div class="sub" id="stamp"></div>
+    <button type="button" id="stampBtn" class="tab" style="margin:6px 0 0;border-radius:10px;padding:7px 13px;font-size:12.5px">تحديث التقييمات</button>
 
     <div class="tabs" id="statTabs">
       <button type="button" class="tab is-on" data-tab="nums">الأرقام</button>
@@ -466,8 +467,20 @@ button:disabled{opacity:.6}
 
   $('refresh').addEventListener('click', load);
   /* تحديث تلقائي كل دقيقة، ولما يرجع للتاب، عشان الأرقام تتحرك من غير ما يدوس زرار */
-  try { setInterval(function(){ if (!document.hidden) load(); }, 60000); } catch (e) {}
-  try { document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); }); } catch (e) {}
+  /* قوائم التقييمات من غير كاش: أول ما الصفحة تفتح، وكل ٦٠ ثانية، وزرار «تحديث» */
+  function loadFb(){
+    return post('/stats/fb', {}, true).then(function(j){
+      if (!j || !j.ok) return;
+      renderPrivateItems(j);
+      renderSummary(j.fb2 && j.fb2.items || [], j.anatfb && j.anatfb.items || [], j.ideas && j.ideas.items || [], null,
+        { fb2: (j.fb2 || {}).count, anat: (j.anatfb || {}).count, ideas: (j.ideas || {}).count });
+      var st = document.getElementById('stamp');
+      if (st && j.at) { try { st.textContent = 'آخر تحديث للتقييمات: ' + new Date(j.at).toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }); } catch (e) {} }
+    });
+  }
+  window.__szLoadFb = loadFb;
+  try { setInterval(function(){ if (!document.hidden) { load(); loadFb(); } }, 60000); } catch (e) {}
+  try { document.addEventListener('visibilitychange', function(){ if (!document.hidden) { load(); loadFb(); } }); } catch (e) {}
   $('nBtn').addEventListener('click', function(){
     var title = $('nTitle').value.trim(), body = $('nBody').value.trim();
     if (!title || !body) { $('nErr').textContent = 'اكتب العنوان والنص.'; return; }
@@ -479,7 +492,9 @@ button:disabled{opacity:.6}
     });
   });
 
-  showApp(); load();
+  showApp(); load(); setTimeout(function(){ try { loadFb(); } catch (e) {} }, 400);
+  var _sb = document.getElementById('stampBtn');
+  if (_sb) _sb.addEventListener('click', function(){ _sb.disabled = true; Promise.resolve(loadFb()).then(function(){ _sb.disabled = false; }); });
 })();
 </script>
 </body>
