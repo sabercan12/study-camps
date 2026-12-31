@@ -237,12 +237,14 @@ button:disabled{opacity:.6}
   }
   function withText(rows){return rows.filter(function(r){return String(r.comment||'').trim()||String(r.contact||'').trim();});}
   function sortText(rows){return rows.slice().sort(function(a,b){var ta=(String(a.comment||'').trim()||String(a.contact||'').trim())?1:0,tb=(String(b.comment||'').trim()||String(b.contact||'').trim())?1:0;if(ta!==tb)return tb-ta;return String(b.at||'').localeCompare(String(a.at||''));});}
-  function renderSummary(fs,as,ia,fbs){
+  function renderSummary(fs,as,ia,fbs,cnt){
     var box=$('fbSummary'); if(!box)return; box.textContent='';
-    box.appendChild(sumBox((fbs&&fbs.count)||fs.length,'رأي أول زيارة'));
-    box.appendChild(sumBox(fs.length,'تقييم التطبيق'));
-    box.appendChild(sumBox(as.length,'رد فيدباك الأناتومي'));
-    box.appendChild(sumBox(ia.length,'اقتراح طالب'));
+    cnt=cnt||{};
+    function total(n,arr){ return (typeof n==='number'&&n>0)?n:arr.length; }
+    box.appendChild(sumBox(total(cnt.fb,fs),'رأي أول زيارة'));
+    box.appendChild(sumBox(total(cnt.fb2,fs),'تقييم التطبيق'));
+    box.appendChild(sumBox(total(cnt.anat,as),'رد فيدباك الأناتومي'));
+    box.appendChild(sumBox(total(cnt.ideas,ia),'اقتراح طالب'));
     var c1=(fbs&&fbs.comments)||withText(fs).length, c2=withText(fs).length, c3=withText(as).length;
     box.appendChild(sumBox(c2,'تقييم فيه تعليق مكتوب'));
     box.appendChild(sumBox(c3,'فيدباك أناتومي فيه تعليق/تواصل'));
@@ -262,7 +264,7 @@ button:disabled{opacity:.6}
     var ab=$('anatBox');ab.textContent='';sortText(as).filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));ab.appendChild(el)});
     $('anatEmpty').classList.toggle('hidden',as.length>0);
     var ib=$('ideasBox');ib.textContent='';sortText(qs).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
-    renderSummary(fs,as,qs,d.fb||null);
+    renderSummary(fs,as,qs,d.fb||null,{fb:(d.fb||{}).count,fb2:(d.fb2||{}).count,anat:(d.anatfb||{}).count,ideas:(d.ideas||{}).count});
     markText('fb2Box');markText('anatBox');markText('ideasBox');
   }
   /* الردود اللي فيها تعليق أو وسيلة تواصل بتتعلّم وتطلع أول القايمة */
