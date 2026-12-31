@@ -244,7 +244,7 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
       top.appendChild(tx);
       card.appendChild(top);
       var acts=el('div','acts');
-      if(b.page||b.route||b.pdf){
+      if(b.page||b.route||b.pdf||b.url){
         var ob=el('button','open','افتح'); ob.type='button';
         ob.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openStep(b); });
         acts.appendChild(ob);
@@ -300,7 +300,22 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
     openInViewer('./index.html?emb=1'+route, title||'التطبيق');
   }
 
+  function openExternal(u){
+    /* روابط بره التطبيق بتفتح في تاب جديد عشان الطالب ما يتسجنش جوّا الفريم،
+       ولو المتصفح منع الفتح الجديد بنفتحها في نفس التاب بدل ما يفضل واقف */
+    try{
+      var a=document.createElement('a');
+      a.href=u; a.target='_blank'; a.rel='noopener noreferrer';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ a.remove(); }catch(e){} }, 400);
+      return;
+    }catch(e){}
+    try{ if(window.open(u,'_blank','noopener')) return; }catch(e){}
+    try{ (window.top||window).location.href=u; }catch(e){ location.href=u; }
+  }
+
   function openStep(b){
+    if(b.url){ openExternal(b.url); return; }
     if(b.full && b.page){ openInViewer(b.page, b.pageTitle||b.title); return; }
     if(b.anchor){
       var t=document.getElementById(b.anchor);
@@ -414,7 +429,10 @@ html[data-sz-theme="dark"] .frame{background:#0a1a14}
            pdf:'assets/summaries/micro-tables-97.pdf'},
           {id:'m_brief',dur:'ساعة',title:'البريف في رغيف',
            sub:'البريف الكامل في ملف واحد، مراجعة أخيرة قبل ما تدخل.',
-           pdf:'assets/summaries/micro-brief-24p.pdf'}
+           pdf:'assets/summaries/micro-brief-24p.pdf'},
+          {id:'m_rec',dur:'مراجعة',title:'تسجيلات المحاضرات',
+           sub:'تسجيلات المحاضرات على تليجرام — بتفتح في تاب جديد، وترجع للخطة في أي وقت.',
+           url:'https://t.me/nurse_onee1/21'}
         ];
         document.getElementById('title').textContent='ليلة الامتحان: '+NAME;
         document.getElementById('eyebrow').textContent=((sub&&sub.code)?sub.code+' \u00b7 ':'')+NAME;
