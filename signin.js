@@ -155,7 +155,7 @@
     fetch(AUTH + '/check', {
       method: 'POST', mode: 'cors', cache: 'no-store',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, code: code, device: devId(), fp: (window.__szFp ? window.__szFp() : ''), sig: (window.__szSig ? window.__szSig() : '') })
+      body: JSON.stringify({ name: name, code: code, device: devId() })
     }).then(function (r) { return r.json(); }).then(function (j) {
       go.disabled = false;
       if (!j || !j.ok) {
@@ -163,7 +163,6 @@
         if (why === 'nocode') say('الكود مش موجود. راجع الكود اللي معاك.');
         else if (why === 'noname') say('الاسم مش مطابق للكود. اكتب اسمك زي ما سجلت بيه بالظبط.');
         else if (why === 'devices') say('الكود ده متسجل على جهازين خلاص. لو محتاج جهاز تالت، كلم المسؤول يصفّر أجهزتك.');
-        else if (why === 'blocked') say('وصولك للتطبيق مقفول. لو ده حصل بالغلط، كلم صاحب المعسكر.');
         else if (why === 'lock') { var w = Math.max(1, Math.ceil(Number(j.wait) || 60)); var wt = w > 90 ? Math.ceil(w / 60) + ' دقيقة' : w + ' ثانية'; say('محاولات كتير على الاسم ده. استنى ' + wt + ' وجرب تاني.'); }
         else say('مش قادر أوصل للسيرفر دلوقتي. اتأكد من النت وجرب تاني.');
         return;

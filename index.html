@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v931';
+        var SZ_BUILD = 'camps-v932';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7212,56 +7212,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   setTimeout(function(){try{if(q().length&&(due()||stale()))flush(false)}catch(e){}},3000);
   try{setInterval(function(){try{if(q().length&&due())flush(false)}catch(e){}},300000)}catch(e){}
 })();
-/* بصمة الجهاز: بتفضل زي ما هي لو الطالب مسح بيانات المتصفح أو فتح نافذة جديدة.
-   بتتحسب من خصائص الجهاز نفسه (نوع المتصفح، الشاشة، المنطقة الزمنية، بصمة الرسم) مش من التخزين المحلي. */
-(function () {
-  var mem = '';
-  function simpleHash(str) {
-    var h1 = 0x811c9dc5, h2 = 0x1000193, i, c;
-    for (i = 0; i < str.length; i++) { c = str.charCodeAt(i); h1 = ((h1 ^ c) * 0x01000193) >>> 0; h2 = (h2 + c * 31) >>> 0; }
-    return h1.toString(16) + h2.toString(16);
-  }
-  function canvasSig() {
-    try {
-      var c = document.createElement('canvas'); c.width = 240; c.height = 60;
-      var x = c.getContext('2d'); if (!x) return '';
-      x.textBaseline = 'top'; x.font = '16px Arial';
-      x.fillStyle = '#f60'; x.fillRect(0, 0, 120, 30);
-      x.fillStyle = '#069'; x.fillText('Study Camps \u0661\u0662\u0663', 4, 8);
-      return String(c.toDataURL()).slice(-80);
-    } catch (e) { return ''; }
-  }
-  function glSig() {
-    try {
-      var c = document.createElement('canvas');
-      var g = c.getContext('webgl') || c.getContext('experimental-webgl'); if (!g) return '';
-      var d = g.getExtension('WEBGL_debug_renderer_info');
-      return d ? (String(g.getParameter(d.UNMASKED_VENDOR_WEBGL)) + '|' + String(g.getParameter(d.UNMASKED_RENDERER_WEBGL))) : '';
-    } catch (e) { return ''; }
-  }
-  window.__szFp = function () {
-    if (mem) return mem;
-    var parts = [];
-    try {
-      parts.push(navigator.userAgent || '', navigator.platform || '', navigator.language || '', (navigator.languages || []).join(','));
-      parts.push(String(screen.width || 0) + 'x' + String(screen.height || 0) + 'x' + String(screen.colorDepth || 0) + 'x' + String(Math.round((window.devicePixelRatio || 1) * 100)));
-      parts.push(String(new Date().getTimezoneOffset()));
-      parts.push(String(navigator.hardwareConcurrency || 0), String(navigator.deviceMemory || 0), String(navigator.maxTouchPoints || 0));
-      parts.push(canvasSig(), glSig());
-    } catch (e) {}
-    try { mem = simpleHash(parts.join('~')); } catch (e) { mem = ''; }
-    return mem;
-  };
-  /* توقيع أخشن للجهاز (عيلة المتصفح + الشاشة): بيتغيرش مع تحديث المتصفح، وبيمنع إن شبكة واحدة تقفل ناس تانية */
-  window.__szSig = function () {
-    try {
-      var ua = navigator.userAgent || '';
-      var fam = /iPhone/i.test(ua) ? 'iphone' : /iPad/i.test(ua) ? 'ipad' : /Android/i.test(ua) ? 'android'
-        : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : 'other';
-      return fam + '|' + String(screen.width || 0) + 'x' + String(screen.height || 0) + 'x' + String(Math.round((window.devicePixelRatio || 1) * 100));
-    } catch (e) { return ''; }
-  };
-})();
 /* بوابة سؤال الاستخدام — أول فتح لكل جهاز. مفيش تخطي ومفيش قفل: الطريق الوحيد جوه التطبيق هو «إرسال».
    لو النت قطع، البوابة بتتفتح برضه والرد بيتحفظ ويتعاد بعته بعدين — الطالب مايتحبسش. */
 (function () {
@@ -7288,44 +7238,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function answered() {
     try { var s = JSON.parse(ls(KEY) || 'null'); return !!(s && s.done) || !!ls(PEND); } catch (e) { return false; }
-  }
-  function memberRec() {
-    try {
-      var v = JSON.parse(ls('camps3.member.v1') || 'null');
-      if (!v || !v.code) v = JSON.parse(ls('camps3.visitor.v1') || 'null');
-      return (v && v.code) ? v : null;
-    } catch (e) { return null; }
-  }
-  function memberCode() { var m = memberRec(); return m ? String(m.code) : ''; }
-  /* شاشة القفل: اللي اتقفل وصوله ما يشوفش التطبيق خالص، والشاشة بترجع لو اتشالت */
-  function blockedScreen() {
-    var draw = function () {
-      if (document.getElementById('sz-blk') || !document.body) return;
-      var d = document.createElement('div');
-      d.id = 'sz-blk';
-      d.setAttribute('role', 'dialog');
-      d.setAttribute('aria-modal', 'true');
-      d.setAttribute('dir', 'rtl');
-      d.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b1512;color:#fff;text-align:center';
-      d.innerHTML = '<div style="max-width:430px;width:100%;padding:24px 20px;border:1px solid #2c4a3a;border-radius:20px;background:#11201a;box-shadow:0 18px 50px rgba(0,0,0,.45)">' +
-        '<div style="font:800 19px/1.5 inherit;margin:0 0 10px">\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0642\u0641\u0648\u0644</div>' +
-        '<div style="font:600 13.5px/1.9 inherit;color:#cfe5da">\u0623\u0646\u062a\u0020\u0642\u0644\u062a\u0020\u0625\u0646\u0020\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0020\u00ab\u0645\u0634\u0020\u0641\u0627\u062f\u0646\u064a\u00bb\u060c\u0020\u0648\u0628\u0646\u0627\u0621\u064b\u0020\u0639\u0644\u0649\u0020\u062f\u0647\u0020\u0648\u0635\u0648\u0644\u0643\u0020\u0644\u0644\u062a\u0637\u0628\u064a\u0642\u0020\u0627\u062a\u0642\u0641\u0644\u0020\u0646\u0647\u0627\u0626\u064a\u060c\u0020\u0648\u0645\u0634\u0020\u0647\u062a\u0642\u062f\u0631\u0020\u062a\u062f\u062e\u0644\u0020\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0020\u062a\u0627\u0646\u064a\u0020\u2014\u0020\u0644\u0627\u0020\u0645\u0646\u0020\u0627\u0644\u062c\u0647\u0627\u0632\u0020\u062f\u0647\u0020\u0648\u0644\u0627\u0020\u0628\u0639\u062f\u0020\u0645\u0627\u0020\u062a\u0645\u0633\u062d\u0020\u0628\u064a\u0627\u0646\u0627\u062a\u0020\u0627\u0644\u0645\u062a\u0635\u0641\u062d\u060c\u0020\u0648\u0644\u0627\u0020\u0628\u062d\u0633\u0627\u0628\u0643\u0020\u0644\u0648\u0020\u062f\u0627\u062e\u0644\u0020\u0628\u0643\u0648\u062f\u002e\u0020\u0644\u0648\u0020\u062f\u0647\u0020\u062d\u0635\u0644\u0020\u0628\u0627\u0644\u063a\u0644\u0637\u060c\u0020\u0643\u0644\u0645\u0020\u0635\u0627\u062d\u0628\u0020\u0627\u0644\u0645\u0639\u0633\u0643\u0631\u002e</div>' +
-        '</div>';
-      document.body.appendChild(d);
-      try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-    };
-    draw();
-    try { setInterval(draw, 800); } catch (e) {}
-  }
-  function blockCheck() {
-    try {
-      fetch(AUTH + '/fb/state', { method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ device: devId(), code: memberCode(), fp: (window.__szFp ? window.__szFp() : ''), sig: (window.__szSig ? window.__szSig() : '') }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.ok && j.blocked) blockedScreen(); })
-        .catch(function () {});
-    } catch (e) {}
   }
   function deviceType(){var ua=navigator.userAgent||'';if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return 'tablet';if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'phone';return 'computer'}
   function showFeedbackNotice(text){
@@ -7405,57 +7317,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     inp.oninput = refresh;
     dev.oninput = refresh;
     inp.onkeydown = function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); };
-    var confirming = false;
-    function sendIt() {
+    btn.onclick = function () {
       var n = String(needBox() ? dev.value : inp.value || '').trim().slice(0, 300);
+      if (!chosen) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f\u0643 \u0627\u0644\u0623\u0648\u0644'; return; }
       var ct2 = String((inpC && inpC.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-      var m = memberRec();
-      var item = { kind: 'gate', choice: chosen, comment: n, contact: ct2 };
-      try { item.fp = window.__szFp ? window.__szFp() : ''; item.sig = window.__szSig ? window.__szSig() : ''; } catch (e) {}
-      /* لو داخل بكود، الكود بيروح مع الرد عشان الحجب يمسك الحساب نفسه مش الجهاز بس */
-      if (m && m.code) { item.code = String(m.code); item.name = String(m.name || '').slice(0, 40); }
-      try { window.__szFb.push(item); } catch (e) {}
+      try { window.__szFb.push({ kind: 'gate', choice: chosen, comment: n, contact: ct2 }); } catch (e) {}
       /* التقييم بيتاخد مرة واحدة في العمر، فبيتبعت على طول بدل ما يستنى دفعة الساعتين */
       try { setTimeout(function () { try { window.__szFb.flush(false); } catch (e) {} }, 1200); } catch (e) {}
       lss(KEY, JSON.stringify({ done: 1, c: chosen, n: n, ts: new Date().toISOString() }));
-      var wasBad = chosen === BAD;
       unlock();
-      if (wasBad) blockedScreen();
-    }
-    btn.onclick = function () {
-      if (!chosen) { err.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0631\u062f\u0643 \u0627\u0644\u0623\u0648\u0644'; return; }
-      /* «مش فادني» = قفل نهائي، فبنأكد الأول: مفيش رد بيتسجل غير بعد تأكيد صريح */
-      if (chosen === BAD && !confirming) { askConfirm(); return; }
-      sendIt();
     };
-    function askConfirm() {
-      if (document.getElementById('szfq-cf')) return;
-      confirming = true;
-      var cf = document.createElement('div');
-      cf.id = 'szfq-cf';
-      cf.setAttribute('dir', 'rtl');
-      cf.style.cssText = 'margin:14px 0 0;padding:13px 14px;border:2px solid #b3261e;border-radius:14px;background:#fdecea;color:#7a1c16;text-align:right';
-      var h = document.createElement('div');
-      h.style.cssText = 'font:800 15px/1.5 inherit;margin:0 0 7px';
-      h.textContent = '\u0645\u062a\u0623\u0643\u062f\u061f \u062f\u0647 \u0642\u0631\u0627\u0631 \u0646\u0647\u0627\u0626\u064a';
-      var b = document.createElement('div');
-      b.style.cssText = 'font:600 13px/1.75 inherit;margin:0 0 11px';
-      b.textContent = '\u0644\u0648 \u0623\u0643\u062f\u062a \u0625\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u00ab\u0645\u0634 \u0641\u0627\u062f\u0646\u064a\u00bb\u060c \u0648\u0635\u0648\u0644\u0643 \u0644\u0644\u062a\u0637\u0628\u064a\u0642 \u0647\u064a\u062a\u0642\u0641\u0644 \u0646\u0647\u0627\u0626\u064a \u2014 \u0645\u0634 \u0645\u0624\u0642\u062a\u060c \u0648\u0645\u0634 \u0647\u064a\u0646\u0641\u0639 \u062a\u0631\u062c\u0639 \u062a\u0641\u062a\u062d\u0647 \u062a\u0627\u0646\u064a \u2014 \u0644\u0627 \u0645\u0646 \u0627\u0644\u062c\u0647\u0627\u0632 \u062f\u0647 \u0648\u0644\u0627 \u0628\u062d\u0633\u0627\u0628\u0643 \u0644\u0648 \u062f\u0627\u062e\u0644 \u0628\u0643\u0648\u062f. \u0648\u0645\u0641\u064a\u0634 \u0631\u062c\u0648\u0639 \u0628\u0639\u062f \u0643\u062f\u0647.';
-      var row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:9px;flex-wrap:wrap';
-      var back = document.createElement('button');
-      back.type = 'button'; back.textContent = '\u0631\u062c\u0648\u0639';
-      back.style.cssText = 'flex:1 1 40%;min-height:42px;border:1.5px solid #0f5132;border-radius:11px;background:#fff;color:#0f5132;font:800 13px/1 inherit;cursor:pointer';
-      var ok = document.createElement('button');
-      ok.type = 'button'; ok.textContent = '\u0645\u062a\u0623\u0643\u062f \u2014 \u0627\u0642\u0641\u0644 \u0648\u0635\u0648\u0644\u064a';
-      ok.style.cssText = 'flex:1 1 40%;min-height:42px;border:0;border-radius:11px;background:#b3261e;color:#fff;font:800 13px/1 inherit;cursor:pointer';
-      back.onclick = function () { confirming = false; if (cf.parentNode) cf.parentNode.removeChild(cf); };
-      ok.onclick = function () { confirming = false; sendIt(); };
-      row.appendChild(back); row.appendChild(ok);
-      cf.appendChild(h); cf.appendChild(b); cf.appendChild(row);
-      w.querySelector('.szfq-c').appendChild(cf);
-      try { ok.focus(); } catch (e) {}
-    }
     /* البوابة ما تتقفلش بالكيبورد ولا بالرجوع */
     w.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } }, true);
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
@@ -7526,17 +7397,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try {
       fetch(AUTH + '/fb/state', { method: 'POST', mode: 'cors', cache: 'no-store',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ device: devId(), fp: (window.__szFp ? window.__szFp() : ''), sig: (window.__szSig ? window.__szSig() : '') }) })
+        body: JSON.stringify({ device: devId() }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j && j.ok && j.blocked) { blockedScreen(); return; }
           if (j && j.ok && j.done) { try { lss(KEY, JSON.stringify({ done: 1 })); } catch (e) {} return; }
           go();
         })
         .catch(go);
     } catch (e) { go(); }
   }
-  blockCheck();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
@@ -7560,7 +7429,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script src="motiv.js?v=515" defer></script>
 <script src="motiv2.js?v=520" defer></script>
-<script src="signin.js?v=656" defer></script>
+<script src="signin.js?v=655" defer></script>
 <script src="install.js?v=655" defer></script>
 
 <style id="sz-dl-css">
@@ -7874,7 +7743,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=931" defer></script>
+    <script src="./preview-camp-account.js?v=932" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
