@@ -155,7 +155,7 @@
     fetch(AUTH + '/check', {
       method: 'POST', mode: 'cors', cache: 'no-store',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, code: code, device: devId() })
+      body: JSON.stringify({ name: name, code: code, device: devId(), fp: (window.__szFp ? window.__szFp() : ''), sig: (window.__szSig ? window.__szSig() : '') })
     }).then(function (r) { return r.json(); }).then(function (j) {
       go.disabled = false;
       if (!j || !j.ok) {
