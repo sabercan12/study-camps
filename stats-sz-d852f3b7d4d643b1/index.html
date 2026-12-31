@@ -71,6 +71,19 @@ button:disabled{opacity:.6}
 .acc .acts a{color:var(--accent);text-decoration:none}
 .acc .acts span.del{color:var(--bad);border-color:var(--bad);cursor:pointer;margin-inline-start:auto}
 .acc .gap{color:var(--muted);font-size:12px;margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.tabs{display:flex;gap:8px;margin:14px 0 12px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tabs .tab{flex:0 0 auto;border:1px solid var(--line);border-bottom:0;background:transparent;color:var(--muted);
+  font:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;border-radius:11px 11px 0 0;cursor:pointer}
+.tabs .tab.is-on{background:var(--card,#141b22);color:var(--accent);border-color:var(--accent)}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sumbox{flex:1 1 46%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:150px}
+.sumbox .n{font-size:18px;font-weight:800;color:var(--accent)}
+.sumbox .l{font-size:12px;color:var(--muted);margin-top:2px}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);margin:4px 4px 0 0;color:var(--muted)}
+.chip b{color:var(--accent);font-weight:800}
+.notice.hastext{border-color:#0f5132}
+.notice .tagtxt{display:inline-block;font-size:11px;font-weight:800;color:#0f5132;background:#eef7f2;border-radius:7px;padding:2px 7px;margin-bottom:4px}
+
 </style>
 </head>
 <body>
@@ -79,6 +92,13 @@ button:disabled{opacity:.6}
   <div id="app" class="hidden">
     <h1>إحصائيات المعسكرات</h1>
     <div class="sub" id="stamp"></div>
+
+    <div class="tabs" id="statTabs">
+      <button type="button" class="tab is-on" data-tab="nums">الأرقام</button>
+      <button type="button" class="tab" data-tab="fb">التقييمات</button>
+    </div>
+
+    <div id="tabNums">
 
     <div class="kpis">
       <div class="kpi big"><div class="n" id="kPeople">0</div><div class="l">إجمالي عدد الناس اللي دخلوا (من أول يوم)</div></div>
@@ -102,6 +122,13 @@ button:disabled{opacity:.6}
     </div>
 
     <div class="card">
+      <h2>ملخص التقييمات <span class="note">الأرقام بس — التفاصيل في تاب «التقييمات»</span></h2>
+      <div class="sumrow" id="fbSummary"></div>
+    </div>
+    </div><!-- /tabNums -->
+
+    <div id="tabFb" class="hidden">
+    <div class="card">
       <h2>الآراء <span class="note" id="fbMeta"></span></h2>
       <div id="fbBox"></div>
     </div>
@@ -123,6 +150,7 @@ button:disabled{opacity:.6}
       <div id="ideasBox"></div>
       <div class="empty hidden" id="ideasEmpty">مفيش اقتراحات مسجلة.</div>
     </div>
+    </div><!-- /tabFb -->
     <div class="card">
       <h2>نوع الجهاز والبلد <span class="note">زيارات النهاردة</span></h2>
       <div class="bars" id="devBars"></div>
@@ -198,10 +226,32 @@ button:disabled{opacity:.6}
 
   function contactLine(parent,val){if(!val)return;var ce=textLine(parent,'c','');var cl=document.createElement('span');cl.textContent='\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u0648\u0627\u0635\u0644: ';var cv=document.createElement('bdi');cv.setAttribute('dir','ltr');cv.textContent=String(val);ce.appendChild(cl);ce.appendChild(cv);}
   function textLine(parent,cls,text){var e=document.createElement('div');if(cls)e.className=cls;e.textContent=text||'';parent.appendChild(e);return e;}
+  function sumBox(n,l){var b=document.createElement('div');b.className='sumbox';var a=document.createElement('div');a.className='n';a.textContent=num(n);var c=document.createElement('div');c.className='l';c.textContent=l;b.appendChild(a);b.appendChild(c);return b;}
+  function distChips(box, rows, key){
+    var m={},order=[];
+    rows.forEach(function(r){var v=String(r[key]||'').trim(); if(!v)return; if(!(v in m)){m[v]=0;order.push(v);} m[v]++;});
+    if(!order.length)return;
+    var wrap=document.createElement('div');
+    order.forEach(function(v){var c=document.createElement('span');c.className='chip';var b=document.createElement('b');b.textContent=num(m[v]);c.appendChild(b);c.appendChild(document.createTextNode(' '+v));wrap.appendChild(c);});
+    box.appendChild(wrap);
+  }
+  function withText(rows){return rows.filter(function(r){return String(r.comment||'').trim()||String(r.contact||'').trim();});}
+  function sortText(rows){return rows.slice().sort(function(a,b){var ta=(String(a.comment||'').trim()||String(a.contact||'').trim())?1:0,tb=(String(b.comment||'').trim()||String(b.contact||'').trim())?1:0;if(ta!==tb)return tb-ta;return String(b.at||'').localeCompare(String(a.at||''));});}
+  function renderSummary(fs,as,ia,fbs){
+    var box=$('fbSummary'); if(!box)return; box.textContent='';
+    box.appendChild(sumBox((fbs&&fbs.count)||fs.length,'رأي أول زيارة'));
+    box.appendChild(sumBox(fs.length,'تقييم التطبيق'));
+    box.appendChild(sumBox(as.length,'رد فيدباك الأناتومي'));
+    box.appendChild(sumBox(ia.length,'اقتراح طالب'));
+    var c1=(fbs&&fbs.comments)||withText(fs).length, c2=withText(fs).length, c3=withText(as).length;
+    box.appendChild(sumBox(c2,'تقييم فيه تعليق مكتوب'));
+    box.appendChild(sumBox(c3,'فيدباك أناتومي فيه تعليق/تواصل'));
+    distChips(box, fs, 'choice');
+  }
   function renderPrivateItems(d){
     var f=d.fb2||{},q=d.ideas||{},fs=Array.isArray(f.items)?f.items.slice(0,50):[],qs=Array.isArray(q.items)?q.items.slice(0,50):[];
     $('fb2Meta').textContent=num(f.count||0)+' رد';$('ideasMeta').textContent=num(q.count||0)+' اقتراح';
-    var fb=$('fb2Box');fb.textContent='';fs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.choice||'تقييم'));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));fb.appendChild(el)});$('fb2Empty').classList.toggle('hidden',fs.length>0);
+    var fb=$('fb2Box');fb.textContent='';sortText(fs).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.choice||'تقييم'));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));fb.appendChild(el)});$('fb2Empty').classList.toggle('hidden',fs.length>0);
     function barsInto(box,order,counts){var b=$(box);b.textContent='';var tot=0;order.forEach(function(k){tot+=counts[k]||0});
       order.forEach(function(k){var n=counts[k]||0;var row=document.createElement('div');row.className='notice';var pct=tot?Math.round(n*100/tot):0;textLine(row,'t',k+' \u2014 '+num(n)+(tot?(' ('+num(pct)+'\u066a)'):''));var bar=document.createElement('div');bar.style.height='6px';bar.style.borderRadius='99px';bar.style.background='var(--line)';var fill=document.createElement('i');fill.style.display='block';fill.style.height='100%';fill.style.borderRadius='99px';fill.style.background='#1d8a6b';fill.style.width=pct+'%';bar.appendChild(fill);row.appendChild(bar);b.appendChild(row)});}
     var a0=d.anatfb||{},as=Array.isArray(a0.items)?a0.items.slice(0,200):[];
@@ -209,10 +259,38 @@ button:disabled{opacity:.6}
     var a1={},a2={};as.forEach(function(r){a1[r.q1]=(a1[r.q1]||0)+1;a2[r.q2]=(a2[r.q2]||0)+1;});
     barsInto('anatQ1',['سهل','معقول','صعب','صعب جدًا'],a1);
     barsInto('anatQ2',['فادني','عادي','مش فادني','لسه ما استخدمتهوش'],a2);
-    var ab=$('anatBox');ab.textContent='';as.filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));ab.appendChild(el)});
+    var ab=$('anatBox');ab.textContent='';sortText(as).filter(function(r){return r.comment||r.contact}).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'زائر')+' · '+String(r.q1||'')+' · '+String(r.q2||''));if(r.comment)textLine(el,'b',String(r.comment));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.device_type||'',r.country||'',r.build||''].filter(Boolean).join(' · '));ab.appendChild(el)});
     $('anatEmpty').classList.toggle('hidden',as.length>0);
-    var ib=$('ideasBox');ib.textContent='';qs.forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
+    var ib=$('ideasBox');ib.textContent='';sortText(qs).forEach(function(r){var el=document.createElement('div');el.className='notice';textLine(el,'t',String(r.name||'طالب'));textLine(el,'b',String(r.text||''));contactLine(el,r.contact);textLine(el,'d',[r.at||'',r.has_code?'معرّف حساب مرتبط':'',r.device_type||'',r.country||'',r.build||'',r.ref||''].filter(Boolean).join(' · '));ib.appendChild(el)});$('ideasEmpty').classList.toggle('hidden',qs.length>0);
+    renderSummary(fs,as,qs,d.fb||null);
+    markText('fb2Box');markText('anatBox');markText('ideasBox');
   }
+  /* الردود اللي فيها تعليق أو وسيلة تواصل بتتعلّم وتطلع أول القايمة */
+  function markText(id){
+    var box=$(id); if(!box)return;
+    Array.prototype.forEach.call(box.children,function(el){
+      var b=el.querySelector('.b,.c'); if(!b||!String(b.textContent||'').trim())return;
+      el.classList.add('hastext');
+      var tag=document.createElement('span');tag.className='tagtxt';
+      tag.textContent=el.querySelector('.c')?'فيه وسيلة تواصل':'فيه تعليق مكتوب';
+      el.insertBefore(tag,el.firstChild);
+    });
+  }
+  /* تابات صفحة الإحصائيات: الأرقام / التقييمات */
+  (function(){
+    var bar=document.getElementById('statTabs'); if(!bar)return;
+    var btns=[].slice.call(bar.querySelectorAll('.tab'));
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        var want=b.getAttribute('data-tab');
+        btns.forEach(function(o){o.classList.toggle('is-on',o===b);});
+        var nums=document.getElementById('tabNums'),fb=document.getElementById('tabFb');
+        if(nums)nums.classList.toggle('hidden',want!=='nums');
+        if(fb)fb.classList.toggle('hidden',want!=='fb');
+        window.scrollTo(0,0);
+      });
+    });
+  })();
 
   function render(d){
     $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
