@@ -287,6 +287,21 @@
       .sz-q-rev{display:block;width:100%;margin:0;text-align:center;font-size:12.5px}
       .sz-qbank-pdfs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
       .sz-quiz-note{display:block;margin:4px 0 0;font-size:12px;line-height:1.6;color:#0f5132;opacity:.85}
+      .sz-match{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+      .sz-match-b{text-align:start;border:1.5px solid #cfe5da;background:#f7fbf9;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;cursor:pointer;color:#123}
+      .sz-match-b .sz-match-t{display:block;line-height:1.6}
+      .sz-match-b.is-right{border-color:#0f5132;background:#e8f6ee}
+      .sz-match-b.is-wrong{border-color:#b3261e;background:#fdecea}
+      .sz-match-b.is-locked{cursor:default;opacity:.85}
+      html[data-sz-theme="dark"] .sz-match-b{background:#16281f;border-color:#2c4a3a;color:#e8f5ee}
+      html[data-sz-theme="dark"] .sz-match-b.is-right{background:#1b3a2a;border-color:#3fbf85}
+      html[data-sz-theme="dark"] .sz-match-b.is-wrong{background:#3a1d1a;border-color:#c0564c}
+      .sz-typein{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+      .sz-typein-i{flex:1 1 60%;min-width:180px;border:1.5px solid #cfe5da;border-radius:11px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;color:inherit}
+      .sz-typein-b{border:0;border-radius:11px;background:#0f5132;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:10px 16px;cursor:pointer}
+      .sz-typein-b:disabled{background:#c7d6ce;color:#6b7f76}
+      .sz-typein-r{flex:1 1 100%;font-size:13px;line-height:1.7}
+      html[data-sz-theme="dark"] .sz-typein-i{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
       .sz-q-note{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f1f7f3;border:1px solid #cfe3d6;font-size:12px;line-height:1.7;color:#14532d}
       .sz-qbank-pdfs a.sz-sum-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:12px;background:#0f5132;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:0}
       .sz-q-why bdi{unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:bottom}
@@ -610,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v921';
+        var SZ_BUILD = 'camps-v922';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1715,12 +1730,14 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             bar.appendChild(fill);
             prog.appendChild(bar);
             card.appendChild(prog);
-            var mcq = 0, tf = 0, ess = 0, blank = 0;
+            var mcq = 0, tf = 0, ess = 0, blank = 0, match = 0, typein = 0;
             if (s.mix && s.mix.length === 3) { mcq = s.mix[0]; tf = s.mix[1]; ess = s.mix[2]; }
-            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else if (q.k === 'blank') blank++; else ess++; });
+            else s.q.forEach(function (q) { if (q.k === 'mcq') mcq++; else if (q.k === 'tf') tf++; else if (q.k === 'blank') blank++; else if (q.k === 'match') match++; else if (q.k === 'typein') typein++; else ess++; });
             var bits = [arNum(mcq) + ' اختيار من متعدد'];
             if (tf) bits.push(arNum(tf) + ' صح / خطأ');
             if (blank) bits.push(arNum(blank) + ' أكمل الفراغ');
+            if (match) bits.push(arNum(match) + ' توصيل');
+            if (typein) bits.push(arNum(typein) + ' تصحيح بالكتابة');
             if (ess) bits.push(arNum(ess) + ' مقالي');
             card.appendChild(el('span', 'sz-subj-mix', bits.join(' \u00b7 ')));
             card.addEventListener('click', function () { openQuizList(i); });
@@ -2585,6 +2602,67 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             card.appendChild(wb);
             card.appendChild(wpn);
           }
+          if (q.k === 'match') {
+            var mw = el('div', 'sz-match');
+            mw.setAttribute('dir', 'rtl');
+            var mdone = false;
+            q.o.forEach(function (text, i) {
+              var mb = el('button', 'sz-match-b');
+              mb.type = 'button';
+              var mt = el('span', 'sz-match-t', text);
+              mt.setAttribute('dir', 'ltr');
+              mb.appendChild(mt);
+              mb.addEventListener('click', function () {
+                if (mdone) return;
+                mdone = true;
+                var okm = i === q.a;
+                setDone(qKey(q), okm ? 1 : 'w');
+                Array.prototype.forEach.call(mw.children, function (o) { o.classList.add('is-locked'); });
+                mb.classList.add(okm ? 'is-right' : 'is-wrong');
+                if (!okm) mw.children[q.a].classList.add('is-right');
+                var mline = el('div', 'sz-q-ans');
+                mline.appendChild(el('span', 'sz-q-ans-l' + (okm ? ' is-ok' : ' is-no'), okm ? '\u2713 صح' : '\u2717 غلط'));
+                var mval = el('span', 'sz-q-ans-v', okm ? 'التوصيل صح' : ('التوصيل الصح: ' + q.o[q.a]));
+                mval.setAttribute('dir', 'rtl');
+                mline.appendChild(mval);
+                card.appendChild(mline);
+              });
+              mw.appendChild(mb);
+            });
+            card.appendChild(mw);
+            return card;
+          }
+
+          if (q.k === 'typein') {
+            var tw = el('div', 'sz-typein');
+            var tinp = document.createElement('input');
+            tinp.type = 'text';
+            tinp.className = 'sz-typein-i';
+            tinp.setAttribute('dir', 'ltr');
+            tinp.setAttribute('placeholder', '\u0627\u0643\u062a\u0628 \u0627\u0644\u062a\u0635\u062d\u064a\u062d \u0647\u0646\u0627');
+            var tbtn = el('button', 'sz-typein-b', '\u062a\u062d\u0642\u0642');
+            tbtn.type = 'button';
+            var tres = el('div', 'sz-typein-r');
+            tres.setAttribute('dir', 'rtl');
+            var normT = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+            tbtn.addEventListener('click', function () {
+              var got = normT(tinp.value);
+              if (!got) return;
+              var acc = [q.ans].concat(q.accept || []);
+              var okt = acc.some(function (x) { return normT(x) === got; });
+              setDone(qKey(q), okt ? 1 : 'w');
+              tres.textContent = '';
+              tres.appendChild(el('span', 'sz-q-ans-l' + (okt ? ' is-ok' : ' is-no'), okt ? '\u2713 صح' : '\u2717 غلط'));
+              var tv = el('span', 'sz-q-ans-v', ' \u00b7 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d: ' + q.ans);
+              tv.setAttribute('dir', 'rtl');
+              tres.appendChild(tv);
+              tinp.disabled = true; tbtn.disabled = true;
+            });
+            tw.appendChild(tinp); tw.appendChild(tbtn); tw.appendChild(tres);
+            card.appendChild(tw);
+            return card;
+          }
+
           var wrap = el('div', 'sz-opts');
           q.o.forEach(function (text, i) {
             var btn = el('button', 'sz-opt');
@@ -7583,7 +7661,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=921" defer></script>
+    <script src="./preview-camp-account.js?v=922" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
