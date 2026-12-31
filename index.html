@@ -610,7 +610,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v912';
+        var SZ_BUILD = 'camps-v913';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -7531,7 +7531,7 @@ html[data-sz-theme="dark"] #sz-ver-foot{background:#16241d;border-color:#2c463a;
       })();
     </script>
     <link rel="stylesheet" href="./preview-camp-account.css?v=655">
-    <script src="./preview-camp-account.js?v=912" defer></script>
+    <script src="./preview-camp-account.js?v=913" defer></script>
   <style id="sz-palette-themes">
 html[data-sz-palette="green"]{--g-ink:#0d2b21;--g-ink2:rgba(13,43,33,.66);--g-card:rgba(255,255,255,.60);--g-card-soft:rgba(255,255,255,.44);--g-line:rgba(255,255,255,.85);--g-line-soft:rgba(255,255,255,.65);--g-shadow:0 16px 34px rgba(15,61,45,.14),inset 0 1px 0 rgba(255,255,255,.75);--g-accent:#126f52;--g-accent2:#3a9b78;--g-accent-ink:#fff;--g-accent-soft:rgba(18,111,82,.10);--g-title-shadow:0 2px 14px rgba(255,255,255,.35);--g-page:radial-gradient(58% 38% at 12% 4%,#a9f0cd 0%,rgba(169,240,205,0) 62%),radial-gradient(52% 34% at 92% 12%,#bcd8ff 0%,rgba(188,216,255,0) 64%),radial-gradient(60% 40% at 76% 92%,#dfe0ff 0%,rgba(223,224,255,0) 66%),linear-gradient(180deg,#eef8f2 0%,#e9f4ef 46%,#eef2fb 100%);--p-card-radius:16px;--p-button-radius:12px}
 html[data-sz-theme="dark"][data-sz-palette="green"]{--g-ink:#eaf7f0;--g-ink2:rgba(234,247,240,.70);--g-card:rgba(255,255,255,.075);--g-card-soft:rgba(255,255,255,.05);--g-line:rgba(255,255,255,.18);--g-line-soft:rgba(255,255,255,.12);--g-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);--g-accent:#7ee2b8;--g-accent2:#4fc999;--g-accent-ink:#06251a;--g-accent-soft:rgba(126,226,184,.12);--g-title-shadow:0 4px 26px rgba(0,0,0,.45);--g-page:radial-gradient(60% 40% at 14% 6%,#1f7a5a 0%,rgba(31,122,90,0) 62%),radial-gradient(52% 34% at 92% 16%,#2a4d8f 0%,rgba(42,77,143,0) 64%),radial-gradient(60% 40% at 74% 92%,#573a86 0%,rgba(87,58,134,0) 66%),linear-gradient(180deg,#0a1a14 0%,#08130f 52%,#0a1a24 100%)}
@@ -7916,16 +7916,18 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
   function member() { try { var v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.visitor.v1') || 'null'); return (v && v.name) ? v : null; } catch (e) { return null; } }
   function preview() { try { return new URLSearchParams(location.search).get('anat') === '1'; } catch (e) { return false; } }
 
-  var OPEN = false, gotState = false;
+  var OPEN = false, gotState = false, ADDON = false;
+  /* معرّف الجهاز: السيرفر بيعرف بيه إن الجهاز ده بعت رد خلاص، فما بيتسألش تاني */
+  function devIdA() { try { var v = localStorage.getItem('camps3.devid2.v1'); return v ? String(v).slice(0, 64) : ''; } catch (e) { return ''; } }
   function drop() { var w = document.getElementById('sz-anat'); if (w && !ls(DONE) && !OPEN && w.parentNode) w.parentNode.removeChild(w); }
   window.addEventListener('popstate', function () {
-    if (!gotState || !OPEN || ls(DONE)) return;
+    if (!gotState || !OPEN || (ls(DONE) && !ADDON)) return;
     if (!document.getElementById('sz-anat')) { setTimeout(function () { open(); }, 60); }
     else { try { history.pushState({ szAnat: 1 }, ''); } catch (e) {} }
   });
   function open() {
     if (!gotState || !OPEN) return;
-    if (ls(DONE)) return;
+    if (ls(DONE) && !ADDON) return;
     /* صفحة ليلة الامتحان مفتوحة: مفيش فورم فوقها */
     if (document.documentElement.classList.contains('sz-plan-open')) return;
     if (document.getElementById('sz-anat') || !document.body) return;
@@ -7992,7 +7994,7 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
       try { window.__szFb.push({ kind: 'anat', q1: chosen1, q2: chosen2, comment: cm, contact: String((inpCt && inpCt.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : '' }); } catch (e) {}
       /* رد الأناتومي مرة واحدة بس، فبيتبعت على طول بدل ما يستنى دفعة الساعتين */
       try { setTimeout(function () { try { window.__szFb.flush(false); } catch (e) {} }, 1500); } catch (e) {}
-      lss(DONE, '1'); w.classList.add('is-done');
+      lss(DONE, '1'); ADDON = false; w.classList.add('is-done');
       try { document.documentElement.classList.remove('sz-anat-lock'); } catch (e) {}
       setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1600);
     }
@@ -8002,11 +8004,19 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
   /* لو السيرفر ما ردّش: الفورم مفتوح على طول (مفيش نافذة وقت). القفل بقى بأمر من صابر
      بس، والسيرفر هو اللي بيحتفظ بالحالة (/anatfb/state). */
   function localOpen() { return true; }
+  function applyState(j) {
+    gotState = true;
+    ADDON = !!(j && j.canAddon);
+    OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen();
+    /* السيرفر هو اللي بيقول بعتت ولا لأ؛ لو ما ردّش بنعتمد على الجهاز نفسه */
+    var done = (j && typeof j.done === 'boolean') ? (j.done && !ADDON) : !!ls(DONE);
+    if (OPEN && (!done || ADDON)) open(); else drop();
+  }
   function askState() {
-    fetch(AUTH + '/anatfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: '{}' })
+    fetch(AUTH + '/anatfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devIdA() }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (preview()) return; gotState = true; OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen(); if (OPEN) open(); else drop(); })
-      .catch(function () { if (preview()) return; gotState = true; OPEN = localOpen(); if (OPEN) open(); else drop(); });
+      .then(function (j) { if (preview()) return; applyState(j); })
+      .catch(function () { if (preview()) return; applyState(null); });
   }
   askState();
   setInterval(askState, 60000);
