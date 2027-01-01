@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v950';
+        var SZ_BUILD = 'camps-v951';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -8167,18 +8167,19 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
   function member() { try { var v = JSON.parse(ls('camps3.member.v1') || 'null'); if (!v || !v.name) v = JSON.parse(ls('camps3.visitor.v1') || 'null'); return (v && v.name) ? v : null; } catch (e) { return null; } }
   function preview() { try { return new URLSearchParams(location.search).get('anat') === '1'; } catch (e) { return false; } }
 
-  var OPEN = false, gotState = false, ADDON = false;
+  var OPEN = false, gotState = false;
   /* معرّف الجهاز: السيرفر بيعرف بيه إن الجهاز ده بعت رد خلاص، فما بيتسألش تاني */
   function devIdA() { try { var v = localStorage.getItem('camps3.devid2.v1'); if (!v) { v = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2)); try { localStorage.setItem('camps3.devid2.v1', v); } catch (e2) {} } return v ? String(v).slice(0, 64) : ''; } catch (e) { return ''; } }
   function drop() { var w = document.getElementById('sz-anat'); if (w && !ls(DONE) && !OPEN && w.parentNode) w.parentNode.removeChild(w); }
   window.addEventListener('popstate', function () {
-    if (!gotState || !OPEN || (ls(DONE) && !ADDON)) return;
+    if (!gotState || !OPEN || ls(DONE) || ls(ADDONK)) return;
     if (!document.getElementById('sz-anat')) { setTimeout(function () { open(); }, 60); }
     else { try { history.pushState({ szAnat: 1 }, ''); } catch (e) {} }
   });
   function open() {
     if (!gotState || !OPEN) return;
-    if ((ls(DONE) || ls(ADDONK)) && !ADDON) return;
+    /* صوت واحد مسجّل = خلاص للجهاز ده: مفيش سؤال تاني ولا فرصة إضافة تعليق. */
+    if (ls(DONE) || ls(ADDONK)) return;
     /* صفحة ليلة الامتحان مفتوحة: مفيش فورم فوقها */
     if (document.documentElement.classList.contains('sz-plan-open')) return;
     if (document.getElementById('sz-anat') || !document.body) return;
@@ -8245,7 +8246,7 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
       try { window.__szFb.push({ kind: 'anat', q1: chosen1, q2: chosen2, comment: cm, contact: String((inpCt && inpCt.value) || '').replace(/\s+/g, ' ').trim().slice(0, 120), name: m ? String(m.name).slice(0, 40) : '', code: (m && m.code) ? String(m.code) : '' }); } catch (e) {}
       /* رد الأناتومي مرة واحدة بس، فبيتبعت على طول بدل ما يستنى دفعة الساعتين */
       try { setTimeout(function () { try { window.__szFb.flush(false); } catch (e) {} }, 1500); } catch (e) {}
-      lss(DONE, '1'); lss(ADDONK, '1'); ADDON = false; w.classList.add('is-done');
+      lss(DONE, '1'); lss(ADDONK, '1'); w.classList.add('is-done');
       try { document.documentElement.classList.remove('sz-anat-lock'); } catch (e) {}
       setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1600);
     }
@@ -8260,12 +8261,11 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
     /* الجهاز بيعرف إنه بعت خلاص حتى لو السيرفر ما سجّلش (كتابة اترفضت مثلاً).
        العلامة المحلية بتغلب رد السيرفر، والسيرفر بيغلب بس في اتجاه "بعت". */
     var localDone = !!ls(DONE), localAddon = !!ls(ADDONK);
-    /* إضافة التعليق لرد قديم بتتسأل مرة واحدة على الجهاز ده، ومش بتظهر لجهاز بعت خلاص */
-    ADDON = !!(j && j.canAddon) && !localDone && !localAddon;
     OPEN = (j && typeof j.open === 'boolean') ? j.open : localOpen();
     var srvDone = (j && typeof j.done === 'boolean') ? j.done : localDone;
-    var done = (srvDone || localDone) && !ADDON;
-    if (OPEN && (!done || ADDON)) open(); else drop();
+    /* أي صوت مسجّل — على الجهاز أو على السيرفر — معناه إن الفورم خلص خلاص للجهاز ده. */
+    var done = srvDone || localDone || localAddon;
+    if (OPEN && !done) open(); else drop();
   }
   function askState() {
     fetch(AUTH + '/anatfb/state', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ device: devIdA() }) })
