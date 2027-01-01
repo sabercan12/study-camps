@@ -304,7 +304,7 @@
       html[data-sz-theme="dark"] .sz-typein-i{background:#12231b;border-color:#2c4a3a;color:#e8f5ee}
       .sz-q-note{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f1f7f3;border:1px solid #cfe3d6;font-size:12px;line-height:1.7;color:#14532d}
       .sz-qbank-pdfs a.sz-sum-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:12px;background:#0f5132;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:0}
-      .sz-q-why bdi{unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:bottom}
+      .sz-q-why bdi{unicode-bidi:isolate;display:inline}
       .sz-q-why.is-wrong{background:#fff6f5;border-color:#f0cfcb;color:#7a2b23}
       .sz-q-why.is-none{background:#f6f7f7;border-color:#d9e0dc;color:#4a6572}
       .sz-q-why.is-right{background:#eef8f1;border-color:#bfe3cd;color:#1e6b47}
@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v941';
+        var SZ_BUILD = 'camps-v942';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -996,7 +996,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             var row = el('div', 'sz-opt is-locked' + (i === it.a ? ' is-right' : (i === it.pick ? ' is-wrong' : '')));
             row.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
             var rt = el('span', 'sz-opt-t', txt);
-            rt.setAttribute('dir', 'ltr');
+            rt.setAttribute('dir', 'auto');
             row.appendChild(rt);
             opts.appendChild(row);
           });
@@ -1533,7 +1533,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
         function szBidi(txt) {
           var s = String(txt == null ? '' : txt);
           s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          s = s.replace(/([A-Za-z][A-Za-z0-9'\u2019\-]*(?:[ ,.;:()\/&+\-]+[A-Za-z0-9'\u2019\-]+)*)/g, '<bdi dir="ltr">$1</bdi>');
+          s = s.replace(/([\(\[]?[A-Za-z0-9][A-Za-z0-9'\u2019\u2018_.\/&+%°#@\-]*(?:[ ][A-Za-z0-9'\u2019\u2018_.\/&+%°#@\-]+)*[\)\]\},.;:!?]*)/g, '<bdi dir="ltr">$1</bdi>');
           /* حرف العطف العربي بين كلمتين إنجليزي: يتعزل لوحده عشان مايتلخبطش معاهم */
           return s;
         }
@@ -1812,7 +1812,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             row.type = 'button';
             row.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
             var rt = el('span', 'sz-opt-t', txt);
-            rt.setAttribute('dir', 'ltr');
+            rt.setAttribute('dir', 'auto');
             row.appendChild(rt);
             row.addEventListener('click', function () {
               if (chosen >= 0) return;
@@ -1823,12 +1823,13 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
               if (why) {
                 var line = el('div', 'sz-q-ans');
                 line.appendChild(el('span', 'sz-q-ans-l' + (ok ? ' is-ok' : ' is-no'), ok ? '\u2713 صح' : '\u2717 غلط'));
-                var val = el('span', 'sz-q-ans-v', 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+                var val = el('span', 'sz-q-ans-v');
                 val.setAttribute('dir', 'rtl');
+                val.innerHTML = szBidi('الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
                 line.appendChild(val);
                 why.appendChild(line);
-                if (q.wo && q.wo[i]) { var wl = el('div', 'sz-q-why', q.wo[i]); wl.setAttribute('dir', 'rtl'); why.appendChild(wl); }
-                if (q.why) { var w2 = el('div', 'sz-q-why', q.why); w2.setAttribute('dir', 'rtl'); why.appendChild(w2); }
+                if (q.wo && q.wo[i]) { var wl = el('div', 'sz-q-why'); wl.setAttribute('dir', 'rtl'); wl.innerHTML = szBidi(q.wo[i]); why.appendChild(wl); }
+                if (q.why) { var w2 = el('div', 'sz-q-why'); w2.setAttribute('dir', 'rtl'); w2.innerHTML = szBidi(q.why); why.appendChild(w2); }
                 why.hidden = false;
               }
             });
@@ -2773,7 +2774,8 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
               tagPick(i);
               var line = el('div', 'sz-q-ans');
               line.appendChild(el('span', 'sz-q-ans-l' + (right ? ' is-ok' : ' is-no'), right ? '\u2713 صح' : '\u2717 غلط'));
-              var val = el('span', 'sz-q-ans-v', 'اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              var val = el('span', 'sz-q-ans-v');
+              val.innerHTML = szBidi('اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
               val.setAttribute('dir', 'rtl');
               line.appendChild(val);
               card.appendChild(line);
@@ -2812,7 +2814,8 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
               var rok = (pk === q.a);
               var rl = el('div', 'sz-q-ans');
               rl.appendChild(el('span', 'sz-q-ans-l' + (rok ? ' is-ok' : ' is-no'), rok ? '\u2713 صح' : '\u2717 غلط'));
-              var rv = el('span', 'sz-q-ans-v', 'اختيارك: ' + LETTERS[pk] + ' \u2014 ' + (rok ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+              var rv = el('span', 'sz-q-ans-v');
+              rv.innerHTML = szBidi('اختيارك: ' + LETTERS[pk] + ' \u2014 ' + (rok ? 'صح' : 'غلط') + ' \u00b7 الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
               rv.setAttribute('dir', 'rtl');
               rl.appendChild(rv);
               card.appendChild(rl);
@@ -5773,7 +5776,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       btn.type = 'button';
       btn.appendChild(el('span', 'sz-opt-l', LETTERS[i]));
       var ot = el('span', 'sz-opt-t', text);
-      ot.setAttribute('dir', 'ltr');
+      ot.setAttribute('dir', 'auto');
       btn.appendChild(ot);
       btn.addEventListener('click', function () {
         if (c.getAttribute('data-answered')) return;
@@ -5807,8 +5810,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       var line = el('div', 'sz-q-ans');
       line.appendChild(el('span', 'sz-q-ans-l' + (right ? ' is-ok' : ' is-no'), right ? '\u2713 صح' : '\u2717 غلط'));
-      var val = el('span', 'sz-q-ans-v', (typeof i === 'number' && i >= 0 ? ('اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 ') : '') + 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
+      var val = el('span', 'sz-q-ans-v');
       val.setAttribute('dir', 'rtl');
+      val.innerHTML = szBidi((typeof i === 'number' && i >= 0 ? ('اختيارك: ' + LETTERS[i] + ' \u2014 ' + (right ? 'صح' : 'غلط') + ' \u00b7 ') : '') + 'الإجابة الصح: ' + LETTERS[q.a] + ' \u00b7 ' + q.o[q.a]);
       line.appendChild(val);
       c.appendChild(line);
       if (q.why) {
