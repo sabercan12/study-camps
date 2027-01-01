@@ -1,7 +1,7 @@
 /* Study Zone account and event bridge for camps-v655. */
 (function(){
   var AUTH='https://camps-auth.sabercamps-auth.workers.dev';
-  var BUILD='camps-v945';
+  var BUILD='camps-v946';
   var MK='camps3.member.v1',VK='camps3.visitor.v1',DK='camps2.done.v1',DEV='camps3.devid2.v1',THEME_KEY='sz.palette.v1';
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
