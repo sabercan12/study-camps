@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v944';
+        var SZ_BUILD = 'camps-v945';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -4110,9 +4110,27 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
       paintBadge(b);
       return true;
     }
+    /* تنبيهات موجّهة: "show_if":"fb" بيظهر بس للجهاز اللي بعت تقييم/فيدباك قبل كده في أي فورم. */
+    var FB_MARKS = ['camps3.fbq.v1', 'camps3.fb.done.v1', 'camps3.eth.done.v1', 'camps3.fand.done.v1', 'camps3.anat.done.v1'];
+    function gaveFeedback() {
+      for (var i = 0; i < FB_MARKS.length; i++) {
+        var v = null;
+        try { v = localStorage.getItem(FB_MARKS[i]); } catch (e) { v = null; }
+        if (!v) continue;
+        if (i === 0) { try { if (JSON.parse(v) && JSON.parse(v).done) return true; } catch (e) {} continue; }
+        return true;
+      }
+      return false;
+    }
     function bootBell() {
       fetch(URL_, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
         list = (j && Array.isArray(j.notices)) ? j.notices.slice() : [];
+        var fbOK = null;
+        list = list.filter(function (n) {
+          if (!n || !n.show_if) return true;
+          if (n.show_if === 'fb') { if (fbOK === null) fbOK = gaveFeedback(); return fbOK; }
+          return false;
+        });
         list.sort(function (a, b) { return tsOf(b) - tsOf(a); });
         seenTs = Number(ls(SEEN) || 0) || 0;
         if (!list.length) return;
