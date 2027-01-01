@@ -625,7 +625,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v949';
+        var SZ_BUILD = 'camps-v950';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -8274,8 +8274,8 @@ html[data-sz-theme="dark"] #sz-fand .szf-close, html[data-sz-theme="dark"] #sz-a
       .catch(function () { if (preview()) return; applyState(null); });
   }
   askState();
-  setInterval(askState, 60000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) askState(); });
+  /* مفيش مؤقت ومفيش إعادة فحص عند الرجوع للتطبيق: الفورم بيفتح مرة واحدة على الجهاز،
+     ويفضل مفتوح (إجباري) لحد ما الطالب يجاوب — وبعدها ما يرجعش أبدًا. */
   /* ?anat=1 بيعرض الشكل للمعاينة بس */
   if (preview()) { gotState = true; OPEN = true; open(); }
   window.__szAnat = { open: open, state: function () { return OPEN; }, preview: preview };
