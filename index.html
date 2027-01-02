@@ -2,7 +2,11 @@
 <html lang="ar" dir="rtl">
   <head>
 <script>/* الفيدباك كله مقفول بأمر صاحب المعسكر (٢ يناير ٢٠٢٧) — يتفتح لما يقول */
-window.SZ_FB_OFF = true;</script>
+window.SZ_FB_OFF = true;
+/* مواد مش على المنصة دلوقتي — بياناتها كلها موجودة، بترجع بمفتاح واحد هنا */
+window.SZ_OFF_SUBJECTS = { micro: true };
+window.__szOff = function (id) { try { return !!(window.SZ_OFF_SUBJECTS || {})[String(id)]; } catch (e) { return false; } };
+</script>
 <meta name="robots" content="noai, noimageai">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -564,8 +568,8 @@ html[data-sz-theme="dark"] #sz-notice-card>span:nth-child(1){filter:drop-shadow(
    فتح مادة للجميع: ضيف اسمها في SZ_NIGHT_OPEN تحت (خطوة واحدة لكل مادة).
    فتحها على جهاز صاحب التطبيق بس: افتح مرة واحدة ?owner=KEY */
 window.SZ_OWNER_KEY = 'sz-own-7Qm2Xp9R4tL8vN3';
-window.SZ_NIGHT_OPEN = { micro: 1 };            /* الميكرو مفتوح للجميع بطلب صابر */
-window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro','english','physiology','biochem'];
+window.SZ_NIGHT_OPEN = {};                      /* مفيش مادة مفتوحة للجميع دلوقتي */
+window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','english','physiology','biochem'];
 (function () {
   var K = 'camps3.owner.v1', isOwner = false;
   try {
@@ -627,7 +631,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
            العلم المحفوظ كان ممكن يسبق الصفحة (لو الريفريش رجّع الشِل القديم من الكاش)
            فيفضل الجهاز على نسخة قديمة للأبد من غير ما حد يحس. */
         try { window.__szBorn = Date.now(); } catch (e) {}
-        var SZ_BUILD = 'camps-v953';
+        var SZ_BUILD = 'camps-v954';
         window.__szBuild = SZ_BUILD;
         var BKEY = 'camps3.build.v1', RKEY = 'camps3.build.tries';
         /* لو حاولنا ٣ مرات والصفحة لسه على القديم (كاش عنيد)، بنقولها للطالب بزرار واحد
@@ -1097,7 +1101,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
 
         function sumSubjects() {
           return (sumData && sumData.subjects ? sumData.subjects : []).filter(function (s) {
-            return s && s.items && s.items.length;
+            return s && s.items && s.items.length && !(window.__szOff && window.__szOff(s.id));
           });
         }
 
@@ -1710,6 +1714,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
           data.subjects.forEach(function (s, i) {
             if (s && s.id === 'ethics') return;   /* مادة الأخلاقيات اتشالت من المنصة */
             if (s && s.id === 'fund') return;     /* مادة الفاندا اتشالت من المنصة */
+            if (s && window.__szOff(s.id)) return; /* مادة مش على المنصة دلوقتي */
             var total = s.q.length;
             var card = el('button', 'sz-subj');
             card.type = 'button';
@@ -2243,6 +2248,7 @@ window.SZ_NIGHT_SUBJECTS = ['ethics','fundamentals','nursing','anatomy','micro',
             data.subjects.forEach(function (s, i) {
               if (s && s.id === 'ethics') return;   /* مادة الأخلاقيات اتشالت من المنصة */
               if (s && s.id === 'fund') return;     /* مادة الفاندا اتشالت من المنصة */
+              if (s && window.__szOff(s.id)) return; /* مادة مش على المنصة دلوقتي */
               var n = answeredOf(s).length;
               var card = el('button', 'sz-subj');
               card.type = 'button';
